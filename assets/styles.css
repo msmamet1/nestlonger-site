@@ -554,7 +554,7 @@ img { display: block; max-width: 100%; }
   letter-spacing: -0.01em;
 }
 .nl-vert-meta-label {
-  font-size: var(--nl-type-eyebrow); color: var(--nl-mid);
+  font-size: var(--nl-type-fine); color: var(--nl-mid);
   letter-spacing: 0.06em; text-transform: uppercase;
   margin-top: 2px;
 }
@@ -1206,7 +1206,7 @@ img { display: block; max-width: 100%; }
   overflow-wrap: break-word;
 }
 .nl-post-sources h2 {
-  font-family: var(--nl-font-sans); font-size: var(--nl-type-eyebrow); font-weight: 500;
+  font-family: var(--nl-font-sans); font-size: var(--nl-type-fine); font-weight: 500;
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--nl-sage);
   margin-bottom: 12px;
 }
@@ -1217,7 +1217,7 @@ img { display: block; max-width: 100%; }
 .nl-post-faq { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--nl-border); }
 .nl-post-faq > h2,
 .nl-post-related > h2 {
-  font-family: var(--nl-font-sans); font-size: var(--nl-type-eyebrow); font-weight: 500;
+  font-family: var(--nl-font-sans); font-size: var(--nl-type-fine); font-weight: 500;
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--nl-sage);
   margin-bottom: 20px;
 }
@@ -1333,6 +1333,7 @@ img { display: block; max-width: 100%; }
   .nl-nav-mobile { flex-shrink: 0; }
   .nl-post-body table { font-size: var(--nl-type-small); }
   .nl-post-body th, .nl-post-body td { padding: 10px 8px; }
+  .nl-post-body td sup, .nl-post-body th sup { font-size: var(--nl-type-fine); }
 }
 
 /* ===== MOTION =====
@@ -1444,7 +1445,7 @@ img { display: block; max-width: 100%; }
 .nl-prob-source {
   margin-top: 14px; padding-top: 10px;
   border-top: 1px solid var(--nl-border);
-  font-size: var(--nl-type-eyebrow); font-weight: 500;
+  font-size: var(--nl-type-fine); font-weight: 500;
   letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--nl-mid);
 }
