@@ -9,6 +9,10 @@ This script does that one job and nothing else:
    and in the mobile panel, with class="is-active" on bathroom-safety.html.
 2. Footer: rewrites the links in the "Verticals" column to the list in
    VERTICALS below, in that order.
+3. Landmarks: makes sure every page has one <main id="main"> (wrapping
+   everything between the nav's </header> and the <footer> where a page has
+   none) and a "Skip to content" link to it as the first element in <body>.
+   The link is styled by .nl-skip in assets/styles.css (design-pass piece 3).
 
 It keeps each page's own path prefix ("" at the root, "../" one level down,
 "/" on 404.html, taken from the page's existing Grab bars link) and its
@@ -54,6 +58,10 @@ FOOTER_COL = re.compile(
 )
 NAV = re.compile(r'<nav class="nl-nav-links">.*?</nav>', re.S)
 NAV_GRAB = re.compile(r'^([ \t]*)<a href="([^"]*?)grab-bars\.html"( class="is-active")?>Grab bars</a>\n', re.M)
+BODY = re.compile(r'(<body[^>]*>\n)')
+HEADER_END = re.compile(r'(</header>\n)')
+FOOTER_START = re.compile(r'\n([ \t]*)<footer\b')
+SKIP = '  <a class="nl-skip" href="#main">Skip to content</a>\n'
 
 
 def prefix_of(html):
@@ -90,6 +98,20 @@ def fix_nav(html, page):
     return NAV.sub(lambda m: fix_block(m.group(0)), html, count=1)
 
 
+def fix_landmarks(html):
+    """One <main id="main"> and a skip link to it. Retry-safe."""
+    if "<main" not in html:
+        if len(HEADER_END.findall(html)) != 1 or len(FOOTER_START.findall(html)) != 1:
+            return html
+        html = HEADER_END.sub(lambda m: m.group(1) + '\n  <main id="main">\n', html, count=1)
+        html = FOOTER_START.sub(lambda m: "\n  </main>\n\n" + m.group(1) + "<footer", html, count=1)
+    elif 'id="main"' not in html:
+        html = html.replace("<main>", '<main id="main">', 1)
+    if 'class="nl-skip"' not in html:
+        html = BODY.sub(lambda m: m.group(1) + SKIP, html, count=1)
+    return html
+
+
 def pages():
     for path in sorted(ROOT.rglob("*.html")):
         rel = path.relative_to(ROOT)
@@ -112,7 +134,7 @@ def main():
             print(f"  skip (no Grab bars link): {path.relative_to(ROOT)}")
             continue
         page = path.relative_to(ROOT).as_posix()
-        new = fix_nav(fix_footer(html, prefix), page)
+        new = fix_landmarks(fix_nav(fix_footer(html, prefix), page))
         if new != html:
             path.write_text(new, encoding="utf-8")
             changed += 1

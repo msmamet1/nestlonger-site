@@ -222,6 +222,18 @@ img { display: block; max-width: 100%; }
 .nl-nav-mobile-panel a:hover { background: var(--nl-sage-light); }
 .nl-nav-mobile-panel a.is-active { color: var(--nl-sage); font-weight: 500; }
 
+/* ===== SKIP LINK =====
+   design-pass piece 3: the first focusable element on every page, inserted by
+   tools/sync-shared-links.py. Off screen until it takes keyboard focus. */
+.nl-skip {
+  position: absolute; left: 16px; top: -64px; z-index: 100;
+  padding: 8px 16px;
+  background: var(--nl-sage); color: white;
+  font-size: var(--nl-type-small); font-weight: 500;
+  border-radius: var(--nl-radius-s);
+}
+.nl-skip:focus { top: 8px; outline: 2px solid var(--nl-sage); outline-offset: 2px; }
+
 /* ===== BUTTONS ===== */
 .nl-btn {
   display: inline-block; font-family: var(--nl-font-sans);
