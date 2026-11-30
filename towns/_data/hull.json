@@ -1,0 +1,129 @@
+{
+  "slug": "hull",
+  "name": "Hull",
+  "checked": "2026-11-29",
+  "summary": "Hull amended its ADU bylaw, Section 410-4.10, at the May 2025 Annual Town Meeting, and the Attorney General approved it in October 2025. One ADU per lot, up to the smaller of 900 square feet or half the main house, through site plan review with the Board of Appeals. The bylaw still carries an owner occupancy rule and a six-month rental minimum that the Attorney General says cannot be applied to a protected ADU.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. State law allows one ADU by right wherever a single-family home is allowed by right. Hull's amended bylaw lists the ADU as a permitted use in Single-Family Residence Districts A, B and C, subject to site plan review.",
+      "src": [
+        "state-adu",
+        "state-faq",
+        "town-article",
+        "town-results",
+        "town-ag"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of 900 square feet or half the gross floor area of the main house. Where a lot has more than one main dwelling, the largest one sets the cap.",
+      "src": [
+        "town-article"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One, with a main dwelling, in the zoning districts where single-family homes are allowed.",
+      "src": [
+        "town-article"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed: the bylaw prohibits use as a short-term rental as defined in state law (stays of 31 days or less). The bylaw text also sets a six-month minimum rental term, which the Attorney General says cannot be applied to a protected ADU; see below.",
+      "src": [
+        "town-article",
+        "town-ag"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "One off-street space for the ADU, except within 0.5 miles of a transit station, where none is required. The Board of Appeals can waive the space where it finds that better for the neighborhood.",
+      "src": [
+        "town-article"
+      ]
+    },
+    {
+      "label": "Ownership",
+      "value": "The ADU and the main house cannot be sold or transferred separately.",
+      "src": [
+        "town-article"
+      ]
+    },
+    {
+      "label": "Owner occupancy",
+      "value": "The bylaw text still requires the owner to live in the house or the ADU. The Attorney General says this conflicts with state law and cannot be applied to a protected ADU; see below.",
+      "src": [
+        "town-article",
+        "town-ag"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Apply to the Building Commissioner for a building permit, with building plans and a survey and site plans of the existing and proposed conditions.",
+      "src": [
+        "town-article"
+      ]
+    },
+    {
+      "text": "If the Building Commissioner finds the ADU complies with the bylaw and the residential codes, the application goes to the Board of Appeals for site plan review, with a public hearing. The review is limited to the ADU's location, parking and driveways, exterior lighting, screening and any local design guidelines, and the board aims to decide within 45 days.",
+      "src": [
+        "town-article"
+      ]
+    },
+    {
+      "text": "Site plan review for an ADU has to be clear and objective, and the Attorney General says the town cannot use it to deny a protected ADU, only to set reasonable conditions.",
+      "src": [
+        "town-ag",
+        "state-reg"
+      ]
+    },
+    {
+      "text": "Once the ADU is in use, the bylaw requires the owner to apply each year for a Board of Health Housing Code Division certificate of occupancy.",
+      "src": [
+        "town-article"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "Owner occupancy: Section 410-4.10 (D)(1) requires the owner to live in the house or the ADU and to file a yearly affidavit. The Attorney General's October 2025 decision says this conflicts with state law, cannot be applied to a protected ADU, and asked the town not to enforce it. Ask the town how it applies this section today.",
+      "src": [
+        "town-ag",
+        "state-adu"
+      ]
+    },
+    {
+      "text": "Rental term: Section 410-4.10 (D)(5) sets a six-month minimum rental term. The Attorney General says a town can only prohibit short-term rentals of 31 days or less, so the six-month minimum cannot be applied to a protected ADU.",
+      "src": [
+        "town-ag"
+      ]
+    },
+    {
+      "text": "Single-family wording: parts of the bylaw describe an ADU only alongside a single-family dwelling. The Attorney General says state law allows a protected ADU on the same lot as any type of main dwelling, attached or detached.",
+      "src": [
+        "town-ag"
+      ]
+    }
+  ],
+  "town_page": "https://www.town.hull.ma.us/DocumentCenter/View/2203/MLU-Decision-10-17-2025-11904--HULL-ADUS",
+  "sources": [
+    {
+      "id": "town-article",
+      "name": "Town of Hull, Annual Town Meeting Warrant, May 5, 2025, Article 28, Amendment to Accessory Dwelling Unit Zoning Bylaw (text as printed for the vote; added text underlined, removed text struck out)",
+      "url": "https://www.town.hull.ma.us/DocumentCenter/View/1167/Town-Meeting-Warrant-Facsimile-PDF"
+    },
+    {
+      "id": "town-results",
+      "name": "Town of Hull, 2025 Annual Town Meeting Results (Article 28 passed)",
+      "url": "https://www.town.hull.ma.us/DocumentCenter/View/1173/2025-Annual-Town-Meeting---Results-PDF"
+    },
+    {
+      "id": "town-ag",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Hull Annual Town Meeting of May 5, 2025, Case 11904, Article 28, October 17, 2025",
+      "url": "https://www.town.hull.ma.us/DocumentCenter/View/2203/MLU-Decision-10-17-2025-11904--HULL-ADUS"
+    }
+  ]
+}
