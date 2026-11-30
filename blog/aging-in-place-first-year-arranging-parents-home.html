@@ -279,5 +279,85 @@
       targets.forEach(function (t) { t.classList.add('nl-reveal'); io.observe(t); });
     })();
   </script>
+  <script>
+    // Post components (tools/post-components.md). Each one is plain HTML that
+    // reads correctly with JavaScript off; this only adds to it. Nothing is
+    // stored and nothing is sent, except a GA4 post_component_use event the
+    // first time a reader uses a checklist or a quick-check on this page.
+    (function () {
+      var used = {};
+      function track(name) {
+        if (used[name] || typeof gtag !== 'function') return;
+        used[name] = true;
+        gtag('event', 'post_component_use', { post_slug: 'aging-in-place-first-year-arranging-parents-home', component: name });
+      }
+      // Bar chart from a table: the last cell of each body row holds the value.
+      document.querySelectorAll('table.nl-barchart').forEach(function (t) {
+        var cells = [], max = 0;
+        t.querySelectorAll('tbody tr').forEach(function (r) {
+          var c = r.cells[r.cells.length - 1];
+          if (!c) return;
+          var v = parseFloat(c.textContent.replace(/[^0-9.\-]/g, ''));
+          if (isNaN(v) || v < 0) return;
+          cells.push([c, v]);
+          if (v > max) max = v;
+        });
+        if (!max) return;
+        cells.forEach(function (cv) {
+          var track = document.createElement('span'), fill = document.createElement('span');
+          track.className = 'nl-bar-track'; fill.className = 'nl-bar-fill';
+          track.setAttribute('aria-hidden', 'true');
+          fill.style.width = (cv[1] / max * 100).toFixed(1) + '%';
+          track.appendChild(fill);
+          cv[0].classList.add('nl-bar-cell');
+          cv[0].appendChild(track);
+        });
+      });
+      // Checklist: keep "n of m done" current when the list carries a count.
+      document.querySelectorAll('.nl-checklist').forEach(function (list) {
+        var boxes = list.querySelectorAll('input[type="checkbox"]');
+        var out = list.parentNode.querySelector('.nl-checklist-count[data-for="' + list.id + '"]');
+        function update() {
+          if (!out) return;
+          var n = 0;
+          boxes.forEach(function (b) { if (b.checked) n++; });
+          out.textContent = n + ' of ' + boxes.length + ' done';
+        }
+        list.addEventListener('change', function () { update(); track('checklist'); });
+        update();
+      });
+      // Quick-check: once every question is answered, show the results whose
+      // data-when conditions all match ("q1=yes q2=no"; "*" matches any answer).
+      document.querySelectorAll('form.nl-quickcheck').forEach(function (f) {
+        f.classList.add('is-js');
+        f.addEventListener('submit', function (e) { e.preventDefault(); });
+        var names = [];
+        f.querySelectorAll('input[type="radio"]').forEach(function (i) {
+          if (names.indexOf(i.name) < 0) names.push(i.name);
+        });
+        var results = f.querySelectorAll('.nl-qc-result');
+        var none = f.querySelector('.nl-qc-none');
+        f.addEventListener('change', function () {
+          track('quickcheck');
+          var a = {}, done = true;
+          names.forEach(function (n) {
+            var c = f.querySelector('input[name="' + n + '"]:checked');
+            if (c) a[n] = c.value; else done = false;
+          });
+          var any = false;
+          results.forEach(function (r) {
+            var ok = done && (r.getAttribute('data-when') || '').split(/\s+/).every(function (cond) {
+              if (!cond) return true;
+              var kv = cond.split('=');
+              return kv[1] === '*' || a[kv[0]] === kv[1];
+            });
+            r.classList.toggle('is-match', ok);
+            if (ok) any = true;
+          });
+          if (none) none.classList.toggle('is-match', done && !any);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
