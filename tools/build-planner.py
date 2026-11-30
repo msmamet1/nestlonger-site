@@ -11,9 +11,11 @@ the statewide rules from tools/build-towns.py, so a fact appears once: the page
 lists the towns and fetches the chosen town's data file when the reader asks. Edit the
 JSON or the programs list below, never the generated HTML.
 
-No cost figure, no loan amount, no eligibility claim and no coverage claim in
-the output (CLAUDE.md and the product holds): cost links to the sourced figures
-on adus.html, and each program is described and linked, never matched to a
+No eligibility claim and no coverage claim in the output (CLAUDE.md and the
+product holds). The loan caps and the cost benchmarks are the ones adus.html and
+the ADU finance post already publish, each cited where it appears to the same
+source (decided 2026-11-30, ventures/nestlonger/decisions.md, adu-planner-figures);
+no computed estimate. Each program is described and linked, never matched to a
 family. Runs with no JavaScript as a list of town pages; with JavaScript the
 plan renders in the page. No third-party script. Standard library only.
 """
@@ -37,7 +39,10 @@ PROGRAMS = [
     {"id": "prog-hmlp", "title": "Home Modification Loan Program, MassAbility",
      "text": "A zero-interest, deferred-payment loan for home modifications, which can include an accessory dwelling unit, for a Massachusetts household with a member who has a disability or is over 60. Eligibility is set by the program; check it with the program.",
      "src": {"name": "MassAbility, \"Home Modification Loan Program (HMLP)\", mass.gov",
-             "url": "https://www.mass.gov/home-modification-loan-program-hmlp"}},
+             "url": "https://www.mass.gov/home-modification-loan-program-hmlp"},
+     "figure": ("CEDAC, which administers the program, lists loans of up to $50,000 for property owners at 0% interest.",
+                {"id": "fig-cedac", "name": "CEDAC, \"Home Modification Loan Program\"",
+                 "url": "https://cedac.org/hmlp/"})},
     {"id": "prog-mhp", "title": "ADU Incentive Program, Massachusetts Housing Partnership",
      "text": "Phase One, launched July 21, 2026, helps a homeowner get a professional feasibility study before committing to an ADU: site conditions, local zoning and permitting, utilities, preliminary design options and high-level cost estimates. A study does not oblige the homeowner to build or to use the study provider again.",
      "src": {"name": "Executive Office of Housing and Livable Communities, \"Governor Healey Launches Statewide Program to Help Homeowners Build Accessory Dwelling Units\", mass.gov, July 21, 2026",
@@ -45,7 +50,20 @@ PROGRAMS = [
     {"id": "prog-mh", "title": "ADU loan program, MassHousing",
      "text": "A fixed-rate second mortgage for building an ADU, offered through participating lenders since March 17, 2026, for eligible Massachusetts homeowners. Eligibility is set by the program; check it with MassHousing.",
      "src": {"name": "Executive Office of Housing and Livable Communities, \"Governor Healey and MassHousing Launch Affordable ADU Financing for Massachusetts Residents\", mass.gov, March 17, 2026",
-             "url": "https://www.mass.gov/news/governor-healey-and-masshousing-launch-affordable-adu-financing-for-massachusetts-residents"}},
+             "url": "https://www.mass.gov/news/governor-healey-and-masshousing-launch-affordable-adu-financing-for-massachusetts-residents"},
+     "figure": ("MassHousing lists loans of up to $250,000 for a detached ADU and up to $150,000 for an attached one.",
+                {"id": "fig-mh", "name": "MassHousing, \"Accessory Dwelling Unit Loan Program\"",
+                 "url": "https://www.masshousing.com/en/home-ownership/homeowners/adu"})},
+]
+
+# The cost benchmarks adus.html publishes, from the same sources.
+COSTS = [
+    ("As a rough benchmark, the City of Boston says ADU project costs can start at about $275 per square foot, and that costs vary widely with the project.",
+     {"id": "fig-boston", "name": "City of Boston, \"Planning your accessory dwelling unit\"",
+      "url": "https://content.boston.gov/departments/housing/planning-your-accessory-dwelling-unit"}),
+    ("The state housing office reports that, according to some inspectors it surveyed, labor and materials, fire separation required by the building code and septic upgrades can drive the total cost of an ADU to $500,000.",
+     {"id": "fig-eohlc", "name": "Executive Office of Housing and Livable Communities, \"Remaining barriers to accessory dwelling units (ADUs)\", mass.gov",
+      "url": "https://www.mass.gov/info-details/remaining-barriers-to-accessory-dwelling-units-adus"}),
 ]
 
 WHO = [
@@ -140,7 +158,8 @@ def page(towns):
     title = "ADU planner for South Shore towns"
     desc = "Pick a South Shore town and who the unit is for: see what the town's bylaw and state law allow for an ADU, the state programs that help with planning and paying, and the next step. Free, no email needed."
     blob = json.dumps(WHO, ensure_ascii=False).replace("</", "<\\/")
-    sources = bt.STATE_SOURCES + [p["src"] | {"id": p["id"]} for p in PROGRAMS]
+    sources = (bt.STATE_SOURCES + [p["src"] | {"id": p["id"]} for p in PROGRAMS]
+               + [p["figure"][1] for p in PROGRAMS if "figure" in p] + [c[1] for c in COSTS])
     order = [s["id"] for s in sources]
     jsonld = {
         "@context": "https://schema.org",
@@ -189,9 +208,14 @@ def page(towns):
     out.append('        <h2>State help with planning and paying</h2>')
     for p in PROGRAMS:
         out.append(f'        <h3>{e(p["title"])}</h3>\n        <p>{e(p["text"])}{bt.cite([p["id"]], order)}</p>')
+        if "figure" in p:
+            text, src = p["figure"]
+            out.append(f'        <p>{e(text)}{bt.cite([src["id"]], order)}</p>')
     out.append('        <p>This planner does not check whether a family or a lot qualifies for any of these programs.</p>')
     out.append('        <h2>What it costs</h2>')
-    out.append('        <p>Cost figures, each with its source, are on <a href="../adus.html">our ADU page</a>. For how families pay for one, see <a href="../blog/how-to-finance-an-adu-massachusetts-2026.html">how to finance an ADU in Massachusetts</a>.</p>')
+    for text, src in COSTS:
+        out.append(f'        <p>{e(text)}{bt.cite([src["id"]], order)}</p>')
+    out.append('        <p>These are benchmarks, not an estimate for any project. More on cost is on <a href="../adus.html">our ADU page</a>. For how families pay for one, see <a href="../blog/how-to-finance-an-adu-massachusetts-2026.html">how to finance an ADU in Massachusetts</a>.</p>')
     out.append('        <p>The planner is a summary, not a permit decision. It covers the South Shore towns whose rules have been checked; more are added as their sources are read.</p>')
     out.append('      </div>')
     out.append('      <div class="nl-post-sources">\n        <h2>Sources</h2>\n        <ol>')
