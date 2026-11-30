@@ -82,7 +82,11 @@ Specs live in `msmamet1/mamet` at `ventures/nestlonger/product/specs/`, written 
 
 ## Architecture
 
-**Ten standalone HTML pages, no templating.** Six content pages (`index`, `grab-bars`, `adus`, `partners`, `about`, `privacy`), three form pages (`get-matched`, `partner-apply`, `thanks`), and `404.html`. Every page carries its own full copy of the nav, footer, and GA4 snippet. Changing any shared block means editing all of them.
+**Standalone HTML pages, no templating.** Seven hand-written content pages (`index`, `grab-bars`, `bathroom-safety`, `adus`, `partners`, `about`, `privacy`), three form pages (`get-matched`, `partner-apply`, `thanks`), and `404.html`. Every page carries its own full copy of the nav, footer, and GA4 snippet.
+
+**Generated pages.** `tools/build-sitemap.py` is the one entry point CI runs (after `build-blog.py`). Before it discovers pages it runs `tools/build-towns.py` (the town pages and `/towns/`, from `towns/_data/*.json`), `tools/build-planner.py` (`/adu-planner/`, from the same data files), `tools/build-permits.py` (`/adu-permits/`, from the figures in that script), and last `tools/sync-shared-links.py`. A town page lands by committing its `towns/_data/<town>.json` alone; CI renders the rest. A generator failure prints a CI `::error::` line and does not stop the sitemap.
+
+**Shared links.** `tools/sync-shared-links.py` keeps the product links in the nav and the footer "Verticals" column the same on every page, including `tools/blog-post.tmpl.html` and the generated pages, keeping each page's path prefix. To add a product page to every footer, add it to `VERTICALS` in that script; to add it to the nav, extend `NAV_AFTER_GRAB_BARS`. Running a generator alone leaves its pages without the synced links until the next `build-sitemap.py`. Any other change to a shared block still means editing every page.
 
 **The shared blocks are not byte-identical**, so blind find-and-replace across pages will corrupt them. Per-page variations to preserve:
 
@@ -149,7 +153,7 @@ This rule exists because three consecutive specs each removed the same class of 
 ## When adding or renaming a page
 
 1. Run `python3 tools/build-sitemap.py` — **never hand-edit `sitemap.xml`**. It discovers pages from the filesystem and skips anything with a `noindex` meta tag.
-2. Add the nav/footer link to every other page (they are independent copies)
+2. Add the nav/footer link to every other page through `tools/sync-shared-links.py` (see Architecture), not by hand
 3. Pick a `?src=` value for its CTAs
 4. Set canonical, OG, and Twitter meta to the `https://www.nestlonger.com/…` absolute URL
 5. Reference the shared schema `@id`s rather than redeclaring the Organization
