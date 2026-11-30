@@ -15,7 +15,9 @@ tools/build-blog.py before this script runs.
 Before discovering pages, this script also runs tools/build-towns.py and
 tools/build-planner.py, so the town pages, /towns/ and /adu-planner/ are rendered
 from towns/_data/*.json on every CI push. It also runs tools/build-permits.py,
-which renders /adu-permits/ from the figures in that script. A town piece is then the data file
+which renders /adu-permits/ from the figures in that script, and last
+tools/sync-shared-links.py, which keeps the product links in the nav and footer
+the same on every page. A town piece is then the data file
 alone. A failure in either generator is reported and does not stop the sitemap,
 so a bad town file can never block a blog post from publishing.
 """
@@ -93,7 +95,7 @@ def entry(rel):
     return f"/{rel}", *DEFAULT, lastmod
 
 
-GENERATORS = ["build-towns.py", "build-planner.py", "build-permits.py"]
+GENERATORS = ["build-towns.py", "build-planner.py", "build-permits.py", "sync-shared-links.py"]
 
 
 def run_generators():
