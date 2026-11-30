@@ -57,12 +57,14 @@ into a hidden `source` field, preserving the per-vertical routing the old Tally
 
 The `source` value is `<surface>` or `<surface>/<post-slug>`, so a lead can be traced to
 the blog post that produced it. A post's Get matched links and its newsletter form send
-`blog/<slug>`. A post's links to `grab-bars.html` or `adus.html` carry `?from=<slug>`,
-added by `tools/build-blog.py` at render time, and an inline script on those two pages
-turns their Get matched links into `src=grab-bars/<slug>` or `src=adus/<slug>`. A product
-page reached any other way still sends plain `grab-bars` or `adus`, as does a post-to-product
-visit with JavaScript off. `get-matched.html` accepts up to 120 characters of
-`[a-z0-9/_-]` and falls back to `site` for anything else. The Worker stores the value as
+`blog/<slug>`. A post's links to a product page (`grab-bars.html`, `adus.html`,
+`bathroom-safety.html`, `stairlifts-ramps.html`, `paying-for-it.html`, `in-home-care.html`;
+`PRODUCT_PAGES` in `tools/build-blog.py`) carry `?from=<slug>`, added by `tools/build-blog.py`
+at render time, and an inline script on those pages turns their Get matched links into
+`src=<page>/<slug>`, for example `src=adus/<slug>`. A product page reached any other way
+still sends its plain surface, as does a post-to-product visit with JavaScript off.
+`get-matched.html` accepts up to 120 characters of `[a-z0-9/_-]` and falls back to
+`site` for anything else. The Worker stores the value as
 given. Leads by surface and post:
 
 ```sql
@@ -77,10 +79,11 @@ Run the same query against `subscribers` for newsletter signups.
 
 Four GA4 events trace a reader from post to form, all sent with the existing
 `G-D2CB1LRG5P` tag and no other script. `post_product_click` (`post_slug`, `product`)
-fires on a post, from `tools/blog-post.tmpl.html`, when a link to `grab-bars.html` or
-`adus.html` is clicked. `product_cta_click` (`product`, `post_slug`, `none` when the
-visitor did not arrive from a post) fires on `grab-bars.html` and `adus.html` when a
-Get matched link is clicked. `generate_lead` and `sign_up` (`form_type`) fire on
+fires on a post, from `tools/blog-post.tmpl.html`, when a link to a product page, to
+`/adu-planner/`, `/adu-permits/`, `/contractors/` or to `/towns/` and any town page is
+clicked; `product` is the page name (`towns` for every town page). `product_cta_click`
+(`product`, `post_slug`, `none` when the visitor did not arrive from a post) fires on
+each product page when a Get matched link is clicked. `generate_lead` and `sign_up` (`form_type`) fire on
 `thanks.html` from the `type` the Worker puts on its redirect. None carries anything a
 visitor typed.
 

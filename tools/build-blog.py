@@ -243,13 +243,19 @@ def render_body(body):
 # A post's links to a product page carry ?from=<slug>, which the product page folds
 # into its Get matched links so a lead is credited to the post that sent it (README,
 # "Lead capture"). Applied here so the content owner keeps writing plain links.
+# PRODUCT_PAGES is every page that reads from=; keep it in step with the
+# post_product_click pattern in tools/blog-post.tmpl.html.
+PRODUCT_PAGES = (
+    "grab-bars", "adus", "bathroom-safety", "stairlifts-ramps",
+    "paying-for-it", "in-home-care",
+)
 PRODUCT_LINK_RE = re.compile(
-    r'href="(\.\./(?:grab-bars|adus)\.html)(\?[^"#]*)?(#[^"]*)?"'
+    r'href="(\.\./(?:' + "|".join(PRODUCT_PAGES) + r')\.html)(\?[^"#]*)?(#[^"]*)?"'
 )
 
 
 def tag_product_links(fragment, slug):
-    """Append from=<slug> to every ../grab-bars.html or ../adus.html link. A link
+    """Append from=<slug> to every link to a page in PRODUCT_PAGES. A link
     that already carries from= is left alone, so a re-run changes nothing."""
     def sub(m):
         path, query, frag = m.group(1), m.group(2) or "", m.group(3) or ""
