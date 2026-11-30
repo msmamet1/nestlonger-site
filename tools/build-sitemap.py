@@ -11,9 +11,16 @@ automatically, which is why 404.html, thanks.html and any future-dated blog draf
 stay out without needing to be special-cased. Blog post source lives in
 blog/_posts/*.md (skipped via SKIP_DIRS) and is rendered to blog/<slug>.html by
 tools/build-blog.py before this script runs.
+
+Before discovering pages, this script also runs tools/build-towns.py and
+tools/build-planner.py, so the town pages, /towns/ and /adu-planner/ are rendered
+from towns/_data/*.json on every CI push. A town piece is then the data file
+alone. A failure in either generator is reported and does not stop the sitemap,
+so a bad town file can never block a blog post from publishing.
 """
 
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -84,7 +91,21 @@ def entry(rel):
     return f"/{rel}", *DEFAULT, lastmod
 
 
+GENERATORS = ["build-towns.py", "build-planner.py"]
+
+
+def run_generators():
+    for name in GENERATORS:
+        script = ROOT / "tools" / name
+        if not script.exists():
+            continue
+        result = subprocess.run([sys.executable, str(script)], cwd=ROOT)
+        if result.returncode != 0:
+            print(f"::error::{name} failed (exit {result.returncode}); its pages were not regenerated.")
+
+
 def main():
+    run_generators()
     pages = discover()
     if not pages:
         sys.exit("No indexable pages found — refusing to write an empty sitemap.")

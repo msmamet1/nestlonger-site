@@ -90,6 +90,7 @@ FOOTER = """  <footer class="nl-footer">
           <a href="../grab-bars.html">Grab bars</a>
           <a href="../adus.html">ADUs</a>
           <a href="../towns/">Town ADU rules</a>
+          <a href="../adu-planner/">ADU planner</a>
         </div>
         <div class="nl-footer-col">
           <div class="nl-footer-col-h">Company</div>
@@ -255,7 +256,7 @@ def town_page(t):
         out.append(f'          <li>{e(text)}{cite(ids, order)}</li>')
     out.append('        </ul>')
     out.append('        <h2>Before you design</h2>')
-    out.append(f'        <p>This page is a summary, not a permit decision. Confirm your lot with the town before you pay for plans: start at <a href="{e(t["town_page"], quote=True)}">the {e(name)} ADU page</a>. For what an ADU involves and how families pay for one, see <a href="../adus.html">ADUs</a>, <a href="../blog/massachusetts-adu-rules-2026.html">Massachusetts ADU rules in 2026</a> and <a href="../blog/how-to-finance-an-adu-massachusetts-2026.html">how to finance an ADU in Massachusetts</a>.</p>')
+    out.append(f'        <p>This page is a summary, not a permit decision. Confirm your lot with the town before you pay for plans: start at <a href="{e(t["town_page"], quote=True)}">the {e(name)} ADU page</a>. For what an ADU involves and how families pay for one, see <a href="../adus.html">ADUs</a>, <a href="../blog/massachusetts-adu-rules-2026.html">Massachusetts ADU rules in 2026</a> and <a href="../blog/how-to-finance-an-adu-massachusetts-2026.html">how to finance an ADU in Massachusetts</a>. To see these rules next to the state planning and financing programs, use the <a href="../adu-planner/?town={e(t["slug"], quote=True)}">ADU planner</a>.</p>')
     out.append('      </div>')
     out.append('      <div class="nl-post-sources">\n        <h2>Sources</h2>\n        <ol>')
     for n, s in enumerate(sources, 1):
@@ -293,6 +294,7 @@ def index_page(towns):
     out.append('      <div class="nl-eyebrow">Town ADU rules</div>')
     out.append(f'      <h1 class="nl-blog-h1">{e(title)}</h1>')
     out.append('      <p class="nl-blog-lede">Each page states one town\'s ADU rules from its own bylaw, next to the rules the state sets for every town, with every rule sourced. More South Shore towns are added as their sources are checked.</p>')
+    out.append('      <p class="nl-blog-lede">To see a town\'s rules next to the state planning and financing programs, use the <a href="../adu-planner/">ADU planner</a>.</p>')
     out.append('      <div class="nl-blog-list">')
     for t in towns:
         out.append(f"""        <a class="nl-blog-item" href="{t['slug']}.html">
