@@ -1253,6 +1253,8 @@ img { display: block; max-width: 100%; }
     .nl-partner-pillars { grid-template-columns: 1fr; }
   .nl-partner-pillar { border-right: none; border-bottom: 1px solid var(--nl-border); }
   .nl-partner-pillar:last-child { border-bottom: none; }
+  /* design-pass piece 1: the brand guide's 24px mobile page padding; the hero kept 40px. */
+  .nl-hero { padding-left: 24px; padding-right: 24px; }
   .nl-hero-stats { grid-template-columns: 1fr 1fr 1fr; }
   .nl-hero-stat, .nl-hero-stat:last-child, .nl-hero-stat:nth-child(2) {
     padding: 0 10px;
@@ -1289,6 +1291,15 @@ img { display: block; max-width: 100%; }
 @media (max-width: 620px) {
   .nl-stats, .nl-steps, .nl-ins-grid,
   .nl-trustsig-grid, .nl-fin-grid { grid-template-columns: 1fr; }
+  /* design-pass piece 1: three 38px numerals do not fit three columns on a phone
+     ($500K on adus.html pushed the page 40px wide at 375px). Stack them, set apart
+     with rules, as the guide sets sequences. */
+  .nl-hero-stats { grid-template-columns: 1fr; }
+  .nl-hero-stat, .nl-hero-stat:last-child, .nl-hero-stat:nth-child(2) {
+    padding: 16px 0; border-right: none; border-bottom: 1px solid var(--nl-border);
+  }
+  .nl-hero-stat:first-child { padding-top: 0; }
+  .nl-hero-stat:last-child { border-bottom: none; padding-bottom: 0; }
   .nl-field-row .nl-field { margin-bottom: 18px; }
 }
 
