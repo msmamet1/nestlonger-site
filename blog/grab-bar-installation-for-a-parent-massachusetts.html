@@ -324,14 +324,16 @@
   </footer>
 
   <script>
-    // Funnel measurement: a click from this post to a product page is a GA4
-    // post_product_click, tagged with the post and the product. Does nothing
-    // without gtag, and never holds up the navigation.
+    // Funnel measurement: a click from this post to a product page, a tool or a
+    // reference section is a GA4 post_product_click, tagged with the post and the
+    // page. Product pages keep PRODUCT_PAGES in tools/build-blog.py in step. Does
+    // nothing without gtag, and never holds up the navigation.
     (function () {
       document.addEventListener('click', function (ev) {
         var a = ev.target.closest && ev.target.closest('a[href]');
         if (!a || typeof gtag !== 'function') return;
-        var m = a.pathname.match(/\/(grab-bars|adus)\.html$/);
+        var m = a.pathname.match(/\/(grab-bars|adus|bathroom-safety|stairlifts-ramps|paying-for-it|in-home-care)\.html$/) ||
+          a.pathname.match(/\/(adu-planner|adu-permits|towns|contractors)\//);
         if (!m) return;
         gtag('event', 'post_product_click', {
           post_slug: 'grab-bar-installation-for-a-parent-massachusetts', product: m[1], transport_type: 'beacon'
