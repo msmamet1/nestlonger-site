@@ -1,0 +1,351 @@
+#!/usr/bin/env python3
+"""Render the town ADU rules pages from their data files.
+
+    python3 tools/build-towns.py
+
+Each town is one file, towns/_data/<slug>.json, holding the town's ADU rules
+as read from its own primary sources on the date in "checked", with the source
+URLs. This script renders towns/<slug>.html for every data file and rewrites
+towns/index.html to list them. The data files are the single source for every
+fact: edit the JSON, never the generated HTML. The ADU planner reads the same
+files.
+
+The statewide rules block is defined once here, sourced to mass.gov, and
+appears on every town page.
+
+Rules that bind every fact here (CLAUDE.md): every rule carries a numbered
+source; a fact the town's source does not state is left out, never filled from
+memory or a third-party summary; no cost figure, no coverage claim, no bare
+scope quantifier, no named business or individual.
+
+Standard library only.
+"""
+
+import html
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "towns" / "_data"
+OUT = ROOT / "towns"
+SITE = "https://www.nestlonger.com"
+
+STATE_SOURCES = [
+    {"id": "state-adu", "name": "Executive Office of Housing and Livable Communities, \"Accessory Dwelling Units\", mass.gov",
+     "url": "https://www.mass.gov/info-details/accessory-dwelling-units"},
+    {"id": "state-faq", "name": "Executive Office of Housing and Livable Communities, \"Accessory Dwelling Unit (ADU) - FAQs\", mass.gov",
+     "url": "https://www.mass.gov/info-details/accessory-dwelling-units-adus-faqs"},
+    {"id": "state-reg", "name": "760 CMR 71.00: Protected Use Accessory Dwelling Units, mass.gov",
+     "url": "https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units"},
+]
+
+STATE_RULES = [
+    ("Since February 2, 2025, one ADU is allowed by right in every zoning district where a single-family home is allowed by right. A town cannot require a special permit or other discretionary zoning approval for it.", ["state-adu", "state-faq"]),
+    ("The state size cap is the smaller of 900 square feet or half the gross floor area of the main house. A town can allow a larger ADU, not a smaller one.", ["state-adu", "state-faq"]),
+    ("The ADU needs a separate entrance, from outside or through a shared hall that meets the state building code for safe egress.", ["state-adu"]),
+    ("A town cannot require that the owner live on the property, or that the ADU's occupant be family.", ["state-adu"]),
+    ("A town cannot require more than one parking space for an ADU, or any space for an ADU within 0.5 miles of a commuter rail, subway, ferry or bus station.", ["state-adu"]),
+    ("A town can set reasonable rules on site plan review, Title 5 septic, setbacks, bulk and height, and can restrict or prohibit short-term rentals.", ["state-adu", "state-faq"]),
+    ("Every ADU still needs a building permit and has to meet local codes.", ["state-faq"]),
+    ("The state proposed revisions to 760 CMR 71.00 in 2026; the public comment period closed October 9. These pages are rechecked when revisions take effect.", ["state-adu", "state-reg"]),
+]
+
+NAV = """  <header class="nl-nav">
+    <div class="nl-nav-inner">
+      <a href="../index.html" class="nl-wordmark" aria-label="NestLonger">Nest<span>Longer</span></a>
+      <nav class="nl-nav-links">
+        <a href="../grab-bars.html">Grab bars</a>
+        <a href="../adus.html">ADUs</a>
+        <a href="../partners.html">For partners</a>
+        <a href="../blog/">Blog</a>
+        <a href="../get-matched.html?src=@@SRC@@" class="nl-btn nl-btn-primary nl-btn-sm">Get matched</a>
+        <details class="nl-nav-mobile">
+          <summary aria-label="Menu"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg></summary>
+          <div class="nl-nav-mobile-panel">
+          <a href="../grab-bars.html">Grab bars</a>
+          <a href="../adus.html">ADUs</a>
+          <a href="../partners.html">For partners</a>
+          <a href="../blog/">Blog</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>"""
+
+FOOTER = """  <footer class="nl-footer">
+    <div class="nl-footer-inner">
+      <div class="nl-footer-brand">
+        <div class="nl-wordmark nl-wordmark-footer">Nest<span>Longer</span></div>
+        <div class="nl-footer-tag">Stay home, safely.</div>
+        <p class="nl-footer-blurb">
+          NestLonger helps adult children get ahead of the hard stuff, connecting families with certified professionals before the crisis forces their hand.
+        </p>
+      </div>
+      <div class="nl-footer-cols">
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">Verticals</div>
+          <a href="../grab-bars.html">Grab bars</a>
+          <a href="../adus.html">ADUs</a>
+          <a href="../towns/">Town ADU rules</a>
+        </div>
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">Company</div>
+          <a href="../partners.html">For partners</a>
+          <a href="../about.html">About</a>
+          <a href="../blog/">Blog</a>
+        </div>
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">Legal</div>
+          <a href="../privacy.html">Privacy policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="nl-footer-fine">© 2026 NestLonger. The home you love, for as long as possible.</div>
+  </footer>"""
+
+EMAIL = """  <section class="nl-email-cta">
+    <div class="nl-email-cta-inner">
+      <div class="nl-eyebrow">Stay in the loop</div>
+      <h2 class="nl-email-cta-h">
+        One short email a month, <em>just the useful stuff.</em>
+      </h2>
+      <p class="nl-email-cta-lede">
+        New verticals as we launch them, what insurance is actually covering this year, and the occasional reminder to schedule the install you’ve been putting off.
+      </p>
+      <form class="nl-email-form" action="/api/subscribe" method="POST">
+        <input type="hidden" name="source" value="@@SRC@@" />
+        <div class="nl-hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+          <label for="nl-fax">Company website</label>
+          <input type="text" name="website" id="nl-fax" tabindex="-1" autocomplete="off" />
+        </div>
+        <label class="nl-hp" for="nl-news-email">Email address</label>
+        <input class="nl-input" type="email" name="email" id="nl-news-email" required autocomplete="email" placeholder="you@example.com" />
+        <button type="submit" class="nl-btn nl-btn-primary">Subscribe</button>
+      </form>
+      <div class="nl-email-cta-fine">No spam. Unsubscribe in one click.</div>
+    </div>
+  </section>"""
+
+NAV_SCRIPT = """  <script>
+    (function () {
+      var nav = document.querySelector('.nl-nav');
+      if (!nav) return;
+      var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 40); };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>"""
+
+
+def css_href():
+    """Use the fingerprint the rest of the site is linking right now."""
+    m = re.search(r'assets/styles\.css\?v=([0-9a-f]+)', (ROOT / "about.html").read_text())
+    return f"../assets/styles.css?v={m.group(1)}"
+
+
+def head(title, description, path, jsonld):
+    e = html.escape
+    url = f"{SITE}/{path}"
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- GENERATED FILE - do not edit by hand. Source: towns/_data/*.json. Rebuild: python3 tools/build-towns.py -->
+  <title>{e(title)}, NestLonger</title>
+  <meta name="description" content="{e(description, quote=True)}" />
+  <link rel="canonical" href="{url}" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{url}" />
+  <meta property="og:title" content="{e(title, quote=True)}" />
+  <meta property="og:description" content="{e(description, quote=True)}" />
+  <meta property="og:site_name" content="NestLonger" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="{e(title, quote=True)}" />
+  <meta name="twitter:description" content="{e(description, quote=True)}" />
+
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" />
+  <link rel="stylesheet" href="{css_href()}" />
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', 'G-D2CB1LRG5P');
+  </script>
+
+  <script type="application/ld+json">
+{json.dumps(jsonld, indent=2, ensure_ascii=False)}
+  </script>
+</head>
+<body id="top">
+"""
+
+
+def human(d):
+    y, m, dd = (int(x) for x in d.split("-"))
+    return date(y, m, dd).strftime("%B %-d, %Y")
+
+
+def cite(ids, order):
+    nums = sorted(order.index(i) + 1 for i in ids)
+    return "".join(f'<sup><a href="#src-{n}">[{n}]</a></sup>' for n in nums)
+
+
+def town_page(t):
+    e = html.escape
+    slug, name = t["slug"], t["name"]
+    src = f"towns/{slug}"
+    sources = t["sources"] + STATE_SOURCES
+    order = [s["id"] for s in sources]
+    known = set(order)
+    for item in t["facts"] + t["process"] + t["conflicts"]:
+        missing = set(item["src"]) - known
+        if missing:
+            sys.exit(f"{slug}: unknown source id(s) {missing}")
+    title = f"ADU rules in {name}, Massachusetts"
+    path = f"towns/{slug}.html"
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": f"{SITE}/{path}#webpage",
+        "url": f"{SITE}/{path}",
+        "name": title,
+        "description": t["summary"],
+        "dateModified": t["checked"],
+        "isPartOf": {"@id": f"{SITE}/#website"},
+        "publisher": {"@id": f"{SITE}/#organization"},
+        "about": {"@type": "City", "name": name,
+                  "containedInPlace": {"@type": "State", "name": "Massachusetts"}},
+        "citation": [s["url"] for s in sources],
+        "inLanguage": "en-US",
+    }
+    out = [head(title, t["summary"], path, jsonld), NAV.replace("@@SRC@@", src), ""]
+    out.append('  <article class="nl-blog">\n    <div class="nl-blog-inner">')
+    out.append('      <div class="nl-eyebrow"><a href="index.html">Town ADU rules</a> · South Shore</div>')
+    out.append(f'      <h1 class="nl-blog-h1">{e(title)}</h1>')
+    out.append(f'      <div class="nl-post-meta">Last checked against the town and state sources <time datetime="{t["checked"]}">{human(t["checked"])}</time></div>')
+    out.append('      <div class="nl-post-body">')
+    out.append(f'        <p>{e(t["summary"])}</p>')
+    out.append(f'        <h2>The rules in {e(name)}</h2>')
+    out.append('        <table>\n          <tbody>')
+    for f in t["facts"]:
+        out.append(f'            <tr><th scope="row">{e(f["label"])}</th><td>{e(f["value"])}{cite(f["src"], order)}</td></tr>')
+    out.append('          </tbody>\n        </table>')
+    out.append(f'        <h2>How to apply in {e(name)}</h2>\n        <ol>')
+    for p in t["process"]:
+        out.append(f'          <li>{e(p["text"])}{cite(p["src"], order)}</li>')
+    out.append('        </ol>')
+    if t["conflicts"]:
+        out.append(f"        <h2>Where {e(name)}'s published text and state law differ</h2>\n        <ul>")
+        for c in t["conflicts"]:
+            out.append(f'          <li>{e(c["text"])}{cite(c["src"], order)}</li>')
+        out.append('        </ul>')
+    out.append('        <h2>What state law sets for every town</h2>\n        <ul>')
+    for text, ids in STATE_RULES:
+        out.append(f'          <li>{e(text)}{cite(ids, order)}</li>')
+    out.append('        </ul>')
+    out.append('        <h2>Before you design</h2>')
+    out.append(f'        <p>This page is a summary, not a permit decision. Confirm your lot with the town before you pay for plans: start at <a href="{e(t["town_page"], quote=True)}">the {e(name)} ADU page</a>. For what an ADU involves and how families pay for one, see <a href="../adus.html">ADUs</a>, <a href="../blog/massachusetts-adu-rules-2026.html">Massachusetts ADU rules in 2026</a> and <a href="../blog/how-to-finance-an-adu-massachusetts-2026.html">how to finance an ADU in Massachusetts</a>.</p>')
+    out.append('      </div>')
+    out.append('      <div class="nl-post-sources">\n        <h2>Sources</h2>\n        <ol>')
+    for n, s in enumerate(sources, 1):
+        out.append(f'          <li id="src-{n}"><a href="{e(s["url"], quote=True)}">{e(s["name"])}</a>. Retrieved {human(t["checked"])}.</li>')
+    out.append('        </ol>\n      </div>')
+    out.append(f"""      <div class="nl-post-cta">
+        <div class="nl-post-cta-h">Not sure where to start?</div>
+        <p>Tell us what your parent needs. We’ll match you with a certified professional in your area, usually within one business day. Free to families.</p>
+        <a href="../get-matched.html?src={src}" class="nl-btn nl-btn-primary">Get matched</a>
+      </div>""")
+    out.append('    </div>\n  </article>\n')
+    out += [EMAIL.replace("@@SRC@@", src), "", FOOTER, "", NAV_SCRIPT, "</body>", "</html>", ""]
+    return path, "\n".join(out)
+
+
+def index_page(towns):
+    e = html.escape
+    title = "ADU rules by town, South Shore of Massachusetts"
+    desc = "What each South Shore town allows for an accessory dwelling unit, read from the town's own bylaw and the state rules, with sources and the date each page was checked."
+    path = "towns/index.html"
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": f"{SITE}/towns/#webpage",
+        "url": f"{SITE}/towns/",
+        "name": title,
+        "description": desc,
+        "isPartOf": {"@id": f"{SITE}/#website"},
+        "publisher": {"@id": f"{SITE}/#organization"},
+        "hasPart": [{"@id": f"{SITE}/towns/{t['slug']}.html#webpage"} for t in towns],
+        "inLanguage": "en-US",
+    }
+    out = [head(title, desc, "towns/", jsonld), NAV.replace("@@SRC@@", "towns"), ""]
+    out.append('  <section class="nl-blog">\n    <div class="nl-blog-inner">')
+    out.append('      <div class="nl-eyebrow">Town ADU rules</div>')
+    out.append(f'      <h1 class="nl-blog-h1">{e(title)}</h1>')
+    out.append('      <p class="nl-blog-lede">Each page states one town\'s ADU rules from its own bylaw, next to the rules the state sets for every town, with every rule sourced. More South Shore towns are added as their sources are checked.</p>')
+    out.append('      <div class="nl-blog-list">')
+    for t in towns:
+        out.append(f"""        <a class="nl-blog-item" href="{t['slug']}.html">
+          <div class="nl-blog-item-meta">Checked <time datetime="{t['checked']}">{human(t['checked'])}</time></div>
+          <h2 class="nl-blog-item-h">{e(t['name'])}</h2>
+          <p class="nl-blog-item-body">{e(t['summary'])}</p>
+        </a>""")
+    out.append('      </div>\n    </div>\n  </section>\n')
+    out += [EMAIL.replace("@@SRC@@", "towns"), "", FOOTER, "", NAV_SCRIPT, "</body>", "</html>", ""]
+    return path, "\n".join(out)
+
+
+LLMS_START = "<!-- TOWN-PAGES:START -->"
+LLMS_END = "<!-- TOWN-PAGES:END -->"
+
+
+def update_llms(towns):
+    """Rewrite the town section of llms.txt between its markers, adding the
+    section after the blog posts on first run."""
+    p = ROOT / "llms.txt"
+    t = p.read_text()
+    lines = [LLMS_START, ""]
+    lines.append(f"- [ADU rules by town, South Shore of Massachusetts]({SITE}/towns/): Each South Shore town's ADU rules from its own bylaw, next to the state rules, with sources and the date checked.")
+    for tw in towns:
+        lines.append(f"- [ADU rules in {tw['name']}, Massachusetts]({SITE}/towns/{tw['slug']}.html): {tw['summary']}")
+    lines += ["", LLMS_END]
+    block = "\n".join(lines)
+    if LLMS_START in t:
+        t = re.sub(re.escape(LLMS_START) + r".*?" + re.escape(LLMS_END), lambda m: block, t, flags=re.S)
+    else:
+        anchor = "<!-- BLOG-POSTS:END -->"
+        if t.count(anchor) != 1:
+            sys.exit("llms.txt: blog end marker not found exactly once")
+        header = "\n\n## Town ADU rules\n\n<!-- Regenerated by tools/build-towns.py; do not hand-edit. -->\n"
+        t = t.replace(anchor, anchor + header + block, 1)
+    p.write_text(t)
+    print("updated llms.txt")
+
+
+def main():
+    towns = [json.loads(p.read_text()) for p in sorted(DATA.glob("*.json"))]
+    order = ["plymouth", "hingham", "scituate", "marshfield", "duxbury", "milton", "cohasset",
+             "hull", "norwell", "hanover", "pembroke", "kingston", "weymouth"]
+    towns.sort(key=lambda t: order.index(t["slug"]) if t["slug"] in order else len(order))
+    for t in towns:
+        path, body = town_page(t)
+        (ROOT / path).write_text(body)
+        print("wrote", path)
+    path, body = index_page(towns)
+    (ROOT / path).write_text(body)
+    print("wrote", path)
+    update_llms(towns)
+
+
+if __name__ == "__main__":
+    main()

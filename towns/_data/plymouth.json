@@ -1,0 +1,104 @@
+{
+  "slug": "plymouth",
+  "name": "Plymouth",
+  "checked": "2026-11-29",
+  "summary": "Plymouth's zoning bylaw allows one ADU of up to 900 square feet on a lot with a single-family home in a residential or mixed-use district. You file a zoning application first, then a building permit.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. State law allows one ADU by right wherever a single-family home is allowed by right. Plymouth's bylaw allows one ADU on a lot in a Residential or Mixed Use zoning district.",
+      "src": [
+        "state-adu",
+        "state-faq",
+        "town-page"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "No larger than 900 square feet of floor area under the town bylaw. State law also caps it at half the gross floor area of the main house, whichever is smaller.",
+      "src": [
+        "town-page",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One.",
+      "src": [
+        "town-page"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed. The ADU may not be used as a short-term rental as defined in M.G.L. c. 64G.",
+      "src": [
+        "town-page"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "The town bylaw applies its parking requirements based on the total bedroom count on the lot. See the note below on the state parking limit.",
+      "src": [
+        "town-page"
+      ]
+    },
+    {
+      "label": "Ownership",
+      "value": "The ADU stays in single ownership with the main house, on the same lot.",
+      "src": [
+        "town-page"
+      ]
+    },
+    {
+      "label": "Entrance",
+      "value": "A separate entrance, from outside or through a shared hall that meets the state building code for safe egress.",
+      "src": [
+        "town-page"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "File a zoning application with a site plan showing setbacks and dimensions, and a floor plan of the existing and proposed living space.",
+      "src": [
+        "town-page"
+      ]
+    },
+    {
+      "text": "File a building permit: a new construction application for a detached ADU, or an addition/alteration application for an ADU inside or added onto the house.",
+      "src": [
+        "town-page"
+      ]
+    },
+    {
+      "text": "The town accepts an ADU building permit application only after the zoning permit is approved.",
+      "src": [
+        "town-page"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "The town's ADU page describes the ADU as accessory to an owner-occupied single-family home. State rules say a town cannot require owner occupancy for the ADU or the main house. Ask the town how it applies this before you plan around it.",
+      "src": [
+        "town-page",
+        "state-adu"
+      ]
+    },
+    {
+      "text": "State rules say a town cannot require more than one parking space for an ADU, or any space within 0.5 miles of a commuter rail, subway, ferry or bus station. Ask the town how its bedroom-based parking rule applies to your lot.",
+      "src": [
+        "state-adu",
+        "town-page"
+      ]
+    }
+  ],
+  "town_page": "https://plymouth-ma.gov/1342/Accessory-Dwelling-Unit-ADU-Information",
+  "sources": [
+    {
+      "id": "town-page",
+      "name": "Town of Plymouth, \"Accessory Dwelling Unit (ADU) Information\", quoting Zoning Bylaw §201-3",
+      "url": "https://plymouth-ma.gov/1342/Accessory-Dwelling-Unit-ADU-Information"
+    }
+  ]
+}

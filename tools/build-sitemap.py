@@ -37,6 +37,8 @@ RULES = [
     (r"^partner-apply\.html$", "monthly", "0.6", None),
     (r"^about\.html$",        "monthly", "0.6", None),
     (r"^privacy\.html$",      "yearly",  "0.3", None),
+    (r"^towns/index\.html$",  "monthly", "0.7", "/towns/"),
+    (r"^towns/.+\.html$",     "monthly", "0.7", None),
 ]
 DEFAULT = ("monthly", "0.5")
 

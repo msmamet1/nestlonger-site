@@ -1,0 +1,87 @@
+{
+  "slug": "hingham",
+  "name": "Hingham",
+  "checked": "2026-11-29",
+  "summary": "Hingham updated its ADU bylaw, Section V-K, at the April 2025 Annual Town Meeting to reflect the state ADU law. One ADU per lot, up to the smaller of 900 square feet or half the main house, with a building permit and no short-term rental.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes, with a building permit from the Building Department. Before the state law changed, Hingham allowed ADUs only by special permit from the Zoning Board of Appeals; the town says state law now allows them by right in residential districts.",
+      "src": [
+        "town-page",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of 900 square feet or half the gross floor area of the main house.",
+      "src": [
+        "town-bylaw",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed. The main house and the ADU have a minimum occupancy or rental term of 30 days.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "One space for the ADU, in addition to the main house's spaces. No space is required within 0.5 miles of a transit station as defined in 760 CMR 71.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Ownership",
+      "value": "The main house and the ADU cannot be sold or transferred separately.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Design",
+      "value": "The ADU meets the district's setbacks and height limits. A new entrance goes on the side or rear. Stairs to an ADU above the ground floor are enclosed, with a possible exception for a rear stair to a second floor of an existing building.",
+      "src": [
+        "town-bylaw"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "The town recommends meeting the Building Department or the Land Use and Development Department to confirm the project meets local and state rules before you have plans drawn.",
+      "src": [
+        "town-page"
+      ]
+    },
+    {
+      "text": "Apply for a building permit through the Building Department's online permitting system. The department requires professionally developed plans.",
+      "src": [
+        "town-page"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://hingham-ma.gov/1090/Accessory-Dwelling-Units",
+  "sources": [
+    {
+      "id": "town-page",
+      "name": "Town of Hingham, \"Accessory Dwelling Units\"",
+      "url": "https://hingham-ma.gov/1090/Accessory-Dwelling-Units"
+    },
+    {
+      "id": "town-bylaw",
+      "name": "Town of Hingham, Section V-K Accessory Dwelling Units, Planning Board recommendation to the 2025 Annual Town Meeting",
+      "url": "https://www.hingham-ma.gov/DocumentCenter/View/23854"
+    }
+  ]
+}
