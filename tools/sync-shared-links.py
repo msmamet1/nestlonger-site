@@ -36,6 +36,7 @@ VERTICALS = [
     ("grab-bars.html", "Grab bars"),
     ("bathroom-safety.html", "Bathroom safety"),
     ("stairlifts-ramps.html", "Stair lifts and ramps"),
+    ("paying-for-it.html", "Paying for it"),
     ("adus.html", "ADUs"),
     ("towns/", "Town ADU rules"),
     ("adu-planner/", "ADU planner"),
