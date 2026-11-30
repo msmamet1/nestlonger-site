@@ -138,14 +138,14 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.nestlonger.com/partner-apply.html</loc>
+    <loc>https://www.nestlonger.com/contractors/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.nestlonger.com/contractors/index.html</loc>
+    <loc>https://www.nestlonger.com/partner-apply.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.nestlonger.com/privacy.html</loc>
