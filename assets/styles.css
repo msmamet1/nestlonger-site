@@ -1249,6 +1249,84 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .nl-post-cta p { font-size: var(--nl-type-small); color: var(--nl-mid); margin-bottom: 18px; }
 
+/* ===== POST COMPONENTS =====
+   Shared building blocks for posts (spec post-components, 2026-11-30). Written
+   as plain HTML in a post's markdown; class names and markup are in
+   tools/post-components.md. Every component reads correctly with JavaScript off: the
+   small script in tools/blog-post.tmpl.html only adds bars, a count and the
+   quick-check answer. Nothing is stored and nothing is sent anywhere. */
+
+/* "In short" box, directly under the lead. */
+.nl-post-body .nl-inshort {
+  padding: 20px 24px; background: var(--nl-cream);
+  border: 1px solid var(--nl-border); border-left: 3px solid var(--nl-sage);
+  border-radius: var(--nl-radius-m);
+}
+.nl-post-body .nl-inshort > * + * { margin-top: 8px; }
+.nl-inshort-h {
+  font-size: var(--nl-type-fine); font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--nl-sage-dark);
+}
+.nl-post-body .nl-inshort ul { padding-left: 20px; }
+.nl-post-body .nl-inshort li + li { margin-top: 4px; }
+
+/* Figure: a chart, schematic or comparison table with its sourced caption. */
+.nl-post-body .nl-post-figure {
+  margin-left: 0; margin-right: 0; padding: 20px;
+  background: var(--nl-cream); border: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius-l);
+}
+.nl-post-figure-title {
+  font-family: var(--nl-font-serif); font-size: var(--nl-type-lede);
+  line-height: 1.3; color: var(--nl-charcoal); margin-bottom: 12px;
+}
+.nl-post-figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+.nl-post-figure-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.nl-post-body .nl-post-figure figcaption { margin-top: 12px; line-height: 1.55; font-style: normal; }
+
+/* Bar chart from a table: the table is the data and stays readable; with
+   JavaScript on, a bar is drawn in the value cell, scaled to the largest value. */
+.nl-barchart td.nl-bar-cell { width: 55%; }
+.nl-bar-track { display: block; height: 10px; margin-top: 6px;
+  background: var(--nl-sage-light); border-radius: var(--nl-radius-pill); overflow: hidden; }
+.nl-bar-fill { display: block; height: 100%; background: var(--nl-sage);
+  border-radius: var(--nl-radius-pill); }
+
+/* Checklist the reader can tick. */
+.nl-post-body ul.nl-checklist { list-style: none; padding-left: 0; }
+.nl-post-body .nl-checklist li + li { margin-top: 0; }
+.nl-checklist li { border-bottom: 1px solid var(--nl-border); }
+.nl-checklist label { display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px 0; cursor: pointer; }
+.nl-checklist input[type="checkbox"] { flex: none; width: 20px; height: 20px;
+  margin-top: 4px; accent-color: var(--nl-sage); }
+.nl-checklist input:checked + span { color: var(--nl-mid); text-decoration: line-through; }
+.nl-checklist-count { font-size: var(--nl-type-small); color: var(--nl-mid); }
+
+/* Quick-check: a few questions, then the answer that fits. */
+.nl-post-body .nl-quickcheck {
+  padding: 24px; background: var(--nl-cream);
+  border: 1px solid var(--nl-border); border-radius: var(--nl-radius-l);
+}
+.nl-post-body .nl-quickcheck > * + * { margin-top: 20px; }
+.nl-quickcheck fieldset { border: 0; padding: 0; margin-left: 0; margin-right: 0; }
+.nl-quickcheck legend { font-weight: 500; margin-bottom: 8px; padding: 0; }
+.nl-quickcheck label { display: inline-flex; gap: 8px; align-items: center;
+  margin-right: 20px; padding: 6px 0; cursor: pointer; }
+.nl-quickcheck input[type="radio"] { width: 18px; height: 18px; accent-color: var(--nl-sage); }
+.nl-qc-result, .nl-qc-none {
+  padding: 16px 20px; background: var(--nl-linen);
+  border-left: 3px solid var(--nl-sage); border-radius: var(--nl-radius-s);
+}
+.nl-quickcheck.is-js .nl-qc-result,
+.nl-quickcheck.is-js .nl-qc-none { display: none; }
+.nl-quickcheck.is-js .nl-qc-result.is-match,
+.nl-quickcheck.is-js .nl-qc-none.is-match { display: block; }
+.nl-qc-nojs-note { font-size: var(--nl-type-small); color: var(--nl-mid); }
+.nl-quickcheck.is-js .nl-qc-nojs-note { display: none; }
+.nl-checklist input:focus-visible, .nl-quickcheck input:focus-visible {
+  outline: 2px solid var(--nl-sage); outline-offset: 2px; }
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 880px) {
   .nl-hero-inner, .nl-section-cta-inner { grid-template-columns: 1fr; gap: 40px; }
@@ -1471,4 +1549,3 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .nl-founder-moment .nl-founder-portrait { width: 120px; height: 140px; }
   .nl-hero-actions .nl-btn { flex: 1 1 auto; }
 }
-
