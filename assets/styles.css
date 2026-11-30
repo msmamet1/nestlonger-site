@@ -1303,6 +1303,26 @@ img { display: block; max-width: 100%; }
   .nl-field-row .nl-field { margin-bottom: 18px; }
 }
 
+/* design-pass piece 2: below 400px the nav bar did not fit. Wordmark, CTA and menu
+   button measured 24px to 43px wider than a 320px screen, which pushed the menu
+   button off the edge on every page with a nav CTA. The wordmark steps down, the gaps
+   take the 8px spacing step, and the CTA may wrap to two lines rather than push the
+   menu button out. Tables in post and data pages take the Small step and tighter
+   cell padding so a three-column table fits (adu-permits was 42px wide at 320px). */
+@media (max-width: 399px) {
+  .nl-nav-inner { gap: 8px; }
+  /* 22px kept raw: brand mark, sized to the narrowest nav bar; see .nl-wordmark. */
+  .nl-nav .nl-wordmark { font-size: 22px; flex-shrink: 0; }
+  .nl-nav-links { gap: 8px; min-width: 0; }
+  .nl-nav-links .nl-btn {
+    white-space: normal; text-align: center; line-height: 1.25;
+    padding: 9px 10px;
+  }
+  .nl-nav-mobile { flex-shrink: 0; }
+  .nl-post-body table { font-size: var(--nl-type-small); }
+  .nl-post-body th, .nl-post-body td { padding: 10px 8px; }
+}
+
 /* ===== MOTION =====
    5.5 entrance treatment. Content is visible by default; the script ADDS the
    animated state, so nothing is hidden when JavaScript is off.
