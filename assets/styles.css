@@ -200,7 +200,7 @@ img { display: block; max-width: 100%; }
 .nl-nav-mobile > summary::-webkit-details-marker { display: none; }
 .nl-nav-mobile > summary::marker { content: ""; }
 .nl-nav-mobile > summary:focus-visible {
-  outline: none; border-color: var(--nl-sage);
+  border-color: var(--nl-sage);
   box-shadow: 0 0 0 3px var(--nl-sage-light);
 }
 .nl-nav-mobile[open] > summary { border-color: var(--nl-sage); color: var(--nl-sage); }
@@ -233,6 +233,16 @@ img { display: block; max-width: 100%; }
   border-radius: var(--nl-radius-s);
 }
 .nl-skip:focus { top: 8px; outline: 2px solid var(--nl-sage); outline-offset: 2px; }
+
+/* ===== FOCUS =====
+   design-pass piece 5: the brand guide's focus state, a Deep Sage ring with a 2px
+   offset on every link, button and disclosure. On the sage and charcoal blocks a
+   Deep Sage ring does not show, so it takes Sage Light there. Form fields keep
+   their own border-and-glow focus state below. */
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--nl-sage); outline-offset: 2px;
+}
+.nl-email-cta :focus-visible, .nl-footer :focus-visible { outline-color: var(--nl-sage-light); }
 
 /* ===== BUTTONS ===== */
 .nl-btn {
@@ -1182,6 +1192,9 @@ img { display: block; max-width: 100%; }
   font-size: 19px; margin-top: 36px;
 }
 .nl-post-body a { color: var(--nl-sage); text-decoration: underline; text-underline-offset: 3px; }
+/* design-pass piece 5: the prose link rule above turned a primary button's label
+   Deep Sage on Deep Sage (contrast 1:1) on /contractors/ and /adu-permits/. */
+.nl-post-body a.nl-btn-primary { color: white; text-decoration: none; }
 .nl-post-body ul, .nl-post-body ol { padding-left: 24px; }
 .nl-post-body li + li { margin-top: 8px; }
 .nl-post-body img { border-radius: 10px; border: 1px solid var(--nl-border); }
