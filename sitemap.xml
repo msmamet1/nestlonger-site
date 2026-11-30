@@ -88,6 +88,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/towns/hull.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/towns/pembroke.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
