@@ -361,6 +361,30 @@
       </aside>
     </div>
   </section>
+
+  <section class="nl-email-cta">
+    <div class="nl-email-cta-inner">
+      <div class="nl-eyebrow">Stay in the loop</div>
+      <h2 class="nl-email-cta-h">
+        One short email a month, <em>just the useful stuff.</em>
+      </h2>
+      <p class="nl-email-cta-lede">
+        New verticals as we launch them, what insurance is actually covering this year, and the occasional reminder to schedule the install you’ve been putting off.
+      </p>
+      <form class="nl-email-form" action="/api/subscribe" method="POST">
+        <input type="hidden" name="source" value="bathroom-safety" />
+        <div class="nl-hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+          <label for="nl-fax">Company website</label>
+          <input type="text" name="website" id="nl-fax" tabindex="-1" autocomplete="off" />
+        </div>
+        <label class="nl-hp" for="nl-news-email">Email address</label>
+        <input class="nl-input" type="email" name="email" id="nl-news-email" required autocomplete="email" placeholder="you@example.com" />
+        <button type="submit" class="nl-btn nl-btn-primary">Subscribe</button>
+      </form>
+      <div class="nl-email-cta-fine">No spam. Unsubscribe in one click.</div>
+    </div>
+  </section>
+
   </main>
 
   <footer class="nl-footer">
