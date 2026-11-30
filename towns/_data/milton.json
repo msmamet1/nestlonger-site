@@ -1,0 +1,102 @@
+{
+  "slug": "milton",
+  "name": "Milton",
+  "checked": "2026-11-30",
+  "summary": "Milton added an ADU section, 275-3.23, to its Zoning Bylaw at the May 6, 2025 Special Town Meeting. One ADU per lot, by right, from 350 square feet up to the smaller of 900 square feet or half the main house. An ADU in an addition or a separate building needs site plan approval from the Planning Board. No rental shorter than 31 days. This page is read from the Town Clerk's certified copy of the vote; the Attorney General's review of the article was not read.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes, in single-family residential zoning districts. An ADU inside the existing house needs a building permit. An ADU in an expansion of the main house or in a detached accessory structure also needs site plan approval from the Planning Board.",
+      "src": [
+        "town-vote",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of 900 square feet or half the gross floor area of the main house, and not less than 350 square feet. Once built, the ADU cannot be enlarged past that cap.",
+      "src": [
+        "town-vote"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One, inside the house or detached.",
+      "src": [
+        "town-vote"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed. The ADU cannot be rented for less than 31 consecutive days, by the week or by the day, or used for boarding, lodging or another commercial use. The warrant printed a 12-month minimum; the text Town Meeting voted sets 31 days.",
+      "src": [
+        "town-vote"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "One space for an ADU on a lot more than 0.5 mile from a subway, commuter rail or bus station, in addition to the main house's parking. The bylaw requires no ADU space on a lot within 0.5 mile.",
+      "src": [
+        "town-vote",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Ownership",
+      "value": "The ADU cannot be split off as a condominium or owned, sold or transferred separately from the main house.",
+      "src": [
+        "town-vote"
+      ]
+    },
+    {
+      "label": "Septic and setbacks",
+      "value": "The ADU meets Title 5 septic rules for a single-family home in its district. A detached ADU meets the dimensional rules for a single-family home or an accessory structure in the district, whichever is less strict. An ADU can go in an existing house or accessory building with nonconforming setbacks if any new floor area meets the setbacks.",
+      "src": [
+        "town-vote"
+      ]
+    },
+    {
+      "label": "Existing temporary apartments",
+      "value": "An owner with a Temporary Apartment approved under Section 275-3.1, Subsection I, can apply in writing to the Building Commissioner to have it approved as an ADU.",
+      "src": [
+        "town-vote"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "For an ADU in an addition or a detached accessory structure, file for site plan approval with the Planning Department: the application form and fee set by Inspectional Services, the square footage of the main house and the ADU, existing and proposed floor layouts, exterior elevations, any exterior changes to the main house, and a site plan by a registered land surveyor showing buildings, setbacks, parking, drives, grading, drainage, utilities and landscaping. Submit one hard copy and one electronic file.",
+      "src": [
+        "town-vote"
+      ]
+    },
+    {
+      "text": "The Planning Board considers the submission at a meeting at least 30 days after it is complete and issues a written decision within 75 days. If no decision is issued in that time, or a longer time agreed with the applicant, the site plan is deemed approved. The board can set reasonable conditions to meet the bylaw's design standards.",
+      "src": [
+        "town-vote"
+      ]
+    },
+    {
+      "text": "Apply to the Building Commissioner for a building permit. The Building Commissioner applies the Dover analysis in 760 CMR 71.03(3)(a) to an ADU permit request and waives any zoning requirement found unreasonable under it.",
+      "src": [
+        "town-vote",
+        "state-reg"
+      ]
+    },
+    {
+      "text": "Get a certificate of occupancy from the Building Commissioner, where one is required, before anyone moves in.",
+      "src": [
+        "town-vote"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://ecode360.com/MI3881/laws/LF2475513.pdf",
+  "sources": [
+    {
+      "id": "town-vote",
+      "name": "Town of Milton, Town Clerk's certified copy of Article 38 of the Special Town Meeting of May 6, 2025, and the vote passed under it (Zoning Bylaw Section 275-3.23 Accessory Dwelling Units)",
+      "url": "https://ecode360.com/MI3881/laws/LF2475513.pdf"
+    }
+  ]
+}
