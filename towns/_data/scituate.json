@@ -1,0 +1,110 @@
+{
+  "slug": "scituate",
+  "name": "Scituate",
+  "checked": "2026-11-29",
+  "summary": "Scituate allows one ADU of up to 900 square feet, or half the main house if that is smaller, through Site Plan Review with the Planning Board. A larger ADU needs a special permit. No short-term rental, and no owner occupancy requirement for a standard ADU.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. State law allows one ADU by right wherever a single-family home is allowed by right. Scituate permits this ADU through Site Plan Review with the Planning Board, not a special permit.",
+      "src": [
+        "state-adu",
+        "state-faq",
+        "town-faq"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of 900 square feet or half the gross floor area of the main house. A large ADU, over 900 square feet and up to 40 percent of the main house's gross floor area, is allowed only by special permit.",
+      "src": [
+        "town-faq"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One by right. The article text put to Town Meeting in April 2025 says an existing ADU on the lot rules out a second one, except that a lot whose first ADU is a large one under special permit can still add one by right with Site Plan Review.",
+      "src": [
+        "town-article",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed. The article text sets a minimum lease or rental term of 31 consecutive days and requires a restrictive covenant recorded against the property before the ADU's occupancy permit.",
+      "src": [
+        "town-faq",
+        "town-article"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "No space is required for an ADU within half a mile of a transit station. Otherwise the article text requires one off-street space for the ADU's occupants.",
+      "src": [
+        "town-faq",
+        "town-article"
+      ]
+    },
+    {
+      "label": "Owner occupancy",
+      "value": "Not required for the ADU or the main house. A large ADU under special permit is different: the owner must live in one of the units and certify it to the Planning Office each year.",
+      "src": [
+        "town-faq",
+        "town-article"
+      ]
+    },
+    {
+      "label": "Ownership",
+      "value": "The ADU cannot be owned or sold separately from the main house.",
+      "src": [
+        "town-article"
+      ]
+    },
+    {
+      "label": "Placement",
+      "value": "Inside the house, attached to it, or in a separate building. A separate building has to meet the setbacks for a single-family home.",
+      "src": [
+        "town-faq"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "The town recommends a review with the Planning Office before you file.",
+      "src": [
+        "town-faq"
+      ]
+    },
+    {
+      "text": "Prepare a site plan and floor plans and have them approved by the Planning Board under Section 530 of the Zoning Bylaw before you apply for a building permit.",
+      "src": [
+        "town-faq"
+      ]
+    },
+    {
+      "text": "Get a letter from the Board of Health or the Sewer Division that the sewage system is adequate for the ADU, as part of Site Plan Review.",
+      "src": [
+        "town-article"
+      ]
+    },
+    {
+      "text": "Ask about water and sewer: the town may require a new water service and connection fee, and there may be sewer connection fees for an ADU.",
+      "src": [
+        "town-faq"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://www.scituatema.gov/FAQ.aspx?QID=128",
+  "sources": [
+    {
+      "id": "town-faq",
+      "name": "Town of Scituate Planning Board, \"How do I add an Accessory Dwelling to my house?\"",
+      "url": "https://www.scituatema.gov/FAQ.aspx?QID=128"
+    },
+    {
+      "id": "town-article",
+      "name": "Town of Scituate, Article 16, Zoning Bylaw Amendment - Accessory Dwelling Units, as printed in the Advisory Committee report for the April 2025 Special and Annual Town Meetings (text before the vote)",
+      "url": "https://www.scituatema.gov/DocumentCenter/View/1088/2025-Spring-Special-and-Annual-Town-Meeting-Advisory-Booklet-April-14-2025"
+    }
+  ]
+}

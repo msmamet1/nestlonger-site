@@ -1,0 +1,94 @@
+{
+  "slug": "duxbury",
+  "name": "Duxbury",
+  "checked": "2026-11-29",
+  "summary": "Duxbury's zoning bylaw, Section 410.6, allows one protected-use ADU per lot in its single-family residential districts, up to the smaller of 900 square feet or half the main house. A new building for the ADU goes through Site Plan Review with a public hearing before the building permit.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. State law allows one ADU by right wherever a single-family home is allowed by right. Duxbury's bylaw allows one protected-use ADU in its single-family residential zoning districts, subject to the standards in Section 410.6.",
+      "src": [
+        "state-adu",
+        "state-faq",
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of 900 square feet or half the gross floor area of the main house. Where a lot has more than one main dwelling, the largest one sets the cap.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed. Where the ADU or the main house is rented, the minimum term is 31 days, and advertising it for less than 31 days counts as a violation.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "One space for the ADU, unless it is within 0.5 miles of a subway station, commuter rail station, ferry terminal or bus station.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Ownership",
+      "value": "The ADU cannot be legally separated from the main house or sold apart from it.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Design",
+      "value": "An attached or detached ADU keeps the character of the main house, apart from an added entrance or exit.",
+      "src": [
+        "town-bylaw"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "If the ADU is in a newly built structure, apply for Site Plan Review. It includes a public hearing with notice to abutters, and the plan is drawn by a registered professional engineer or land surveyor.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "text": "Get a written report from the Board of Health on sewage disposal, and a sewage disposal works permit where one applies.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "text": "Apply to the Building Commissioner for the building permit. It is issued only after Site Plan Review where that applies, and the ADU needs a certificate of occupancy before anyone lives in it.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "text": "If the house or lot is nonconforming and the ADU would add to that, the Zoning Board of Appeals has to find the change is not substantially more detrimental to the neighborhood. No special permit is required.",
+      "src": [
+        "town-bylaw"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://www.town.duxbury.ma.us/sites/g/files/vyhlif10506/f/uploads/zoning_bylaws_-_amended_through_2025_0.pdf",
+  "sources": [
+    {
+      "id": "town-bylaw",
+      "name": "Town of Duxbury, Zoning Bylaws, amended through the June 2025 Special Town Meeting, Section 410.6 Protected Use Accessory Dwelling Units",
+      "url": "https://www.town.duxbury.ma.us/sites/g/files/vyhlif10506/f/uploads/zoning_bylaws_-_amended_through_2025_0.pdf"
+    }
+  ]
+}
