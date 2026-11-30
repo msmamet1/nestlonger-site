@@ -1,0 +1,88 @@
+{
+  "slug": "pembroke",
+  "name": "Pembroke",
+  "checked": "2026-11-29",
+  "summary": "Pembroke's zoning bylaw, February 2026 edition, allows one ADU as of right with an existing or proposed house in the zoning districts that allow a residential use, up to the smaller of 900 square feet or half the main house. No short-term rental, and the ADU stays in common ownership with the house.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. State law allows one ADU by right wherever a single-family home is allowed by right. Pembroke's bylaw allows one ADU as of right to a proposed or existing house in all zoning districts that allow a residential use, if the ADU meets the bylaw's requirements.",
+      "src": [
+        "state-adu",
+        "state-faq",
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of 900 square feet or half the gross floor area of the main house.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed. The bylaw says no ADU shall be used as a short-term rental.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "One space for the ADU, unless it is within 0.5 miles of a commuter rail station or bus station, where no space is required.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Ownership",
+      "value": "The house and the ADU stay in common ownership.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Design",
+      "value": "Exterior changes to the house for the ADU have to keep it looking like a house. Added exterior stairways and exits go at the side or rear.",
+      "src": [
+        "town-bylaw"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "The bylaw's ADU section names no special permit or other zoning approval for an ADU that meets its requirements.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "text": "Ask the town whether Site Plan Approval applies. The bylaw exempts a lot used solely for single-family residential purposes and does not say whether a lot with an ADU counts as one.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "text": "Apply for a building permit. Every ADU needs one and has to meet local codes.",
+      "src": [
+        "state-faq"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://www.pembroke-ma.gov/DocumentCenter/View/7796/Zoning-Bylaws",
+  "sources": [
+    {
+      "id": "town-bylaw",
+      "name": "Town of Pembroke, Zoning Bylaws, February 2026 edition, Section II Definitions (Accessory Dwelling Unit), Section IV.1.A.5 and Section V.7 Site Plan Approval",
+      "url": "https://www.pembroke-ma.gov/DocumentCenter/View/7796/Zoning-Bylaws"
+    }
+  ]
+}
