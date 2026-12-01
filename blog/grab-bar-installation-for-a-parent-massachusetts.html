@@ -337,7 +337,7 @@
       document.addEventListener('click', function (ev) {
         var a = ev.target.closest && ev.target.closest('a[href]');
         if (!a || typeof gtag !== 'function') return;
-        var m = a.pathname.match(/\/(grab-bars|adus|bathroom-safety|stairlifts-ramps|paying-for-it|in-home-care)\.html$/) ||
+        var m = a.pathname.match(/\/(grab-bars|adus|bathroom-safety|stairlifts-ramps|paying-for-it|in-home-care|paperwork)\.html$/) ||
           a.pathname.match(/\/(adu-planner|adu-permits|towns|contractors)\//);
         if (!m) return;
         gtag('event', 'post_product_click', {
