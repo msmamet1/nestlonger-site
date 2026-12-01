@@ -48,7 +48,15 @@ DEFAULT_OG_IMAGE = f"{SITE}/assets/images/grab-bars.webp"
 
 # The content owner edits this list. An unknown category fails the build rather
 # than inventing a section.
-CATEGORIES = ["Grab bars", "ADUs", "Paying for it", "Planning ahead"]
+CATEGORIES = [
+    "Grab bars",
+    "ADUs",
+    "Bathroom safety",
+    "Stair lifts and ramps",
+    "Paying for it",
+    "In-home care",
+    "Planning ahead",
+]
 
 REQUIRED = ["title", "description", "date", "category"]
 SLUG_RE = re.compile(r"^[a-z0-9-]+$")
