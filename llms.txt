@@ -94,5 +94,3 @@ NestLonger does not state whether any specific insurance plan covers any specifi
 ## Contact
 
 Business and partnership inquiries: https://www.nestlonger.com/partners.html
-
-Shell cwd was reset to /home/claude
