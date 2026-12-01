@@ -256,7 +256,7 @@ def render_body(body):
 # post_product_click pattern in tools/blog-post.tmpl.html.
 PRODUCT_PAGES = (
     "grab-bars", "adus", "bathroom-safety", "stairlifts-ramps",
-    "paying-for-it", "in-home-care",
+    "paying-for-it", "in-home-care", "paperwork",
 )
 PRODUCT_LINK_RE = re.compile(
     r'href="(\.\./(?:' + "|".join(PRODUCT_PAGES) + r')\.html)(\?[^"#]*)?(#[^"]*)?"'
