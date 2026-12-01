@@ -49,6 +49,7 @@ VERTICALS = [
     ("contractors/", "Check a contractor"),
     ("readiness/", "Readiness check"),
     ("bathroom-check/", "Bathroom check"),
+    ("ramp-calculator/", "Ramp calculator"),
 ]
 
 # Nav links inserted after "Grab bars", in order.
