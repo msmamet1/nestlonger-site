@@ -203,6 +203,17 @@ def cite(ids, order):
     return "".join(f'<sup><a href="#src-{n}">[{n}]</a></sup>' for n in nums)
 
 
+def breadcrumb(bid, trail):
+    """BreadcrumbList for the visible trail; the last item is the page itself and carries no URL."""
+    items = []
+    for n, (label, url) in enumerate(trail, 1):
+        item = {"@type": "ListItem", "position": n, "name": label}
+        if url:
+            item["item"] = url
+        items.append(item)
+    return {"@type": "BreadcrumbList", "@id": bid, "itemListElement": items}
+
+
 def town_page(t):
     e = html.escape
     slug, name = t["slug"], t["name"]
@@ -216,8 +227,7 @@ def town_page(t):
             sys.exit(f"{slug}: unknown source id(s) {missing}")
     title = f"ADU rules in {name}, Massachusetts"
     path = f"towns/{slug}.html"
-    jsonld = {
-        "@context": "https://schema.org",
+    page = {
         "@type": "WebPage",
         "@id": f"{SITE}/{path}#webpage",
         "url": f"{SITE}/{path}",
@@ -229,8 +239,12 @@ def town_page(t):
         "about": {"@type": "City", "name": name,
                   "containedInPlace": {"@type": "State", "name": "Massachusetts"}},
         "citation": [s["url"] for s in sources],
+        "breadcrumb": {"@id": f"{SITE}/{path}#breadcrumb"},
         "inLanguage": "en-US",
     }
+    jsonld = {"@context": "https://schema.org", "@graph": [page, breadcrumb(
+        f"{SITE}/{path}#breadcrumb",
+        [("Home", f"{SITE}/"), ("Town ADU rules", f"{SITE}/towns/"), (name, None)])]}
     out = [head(title, t["summary"], path, jsonld), NAV.replace("@@SRC@@", src), ""]
     out.append('  <article class="nl-blog">\n    <div class="nl-blog-inner">')
     out.append('      <div class="nl-eyebrow"><a href="index.html">Town ADU rules</a> · South Shore</div>')
@@ -278,8 +292,7 @@ def index_page(towns):
     title = "ADU rules by town, South Shore of Massachusetts"
     desc = "What each South Shore town allows for an accessory dwelling unit, read from the town's own bylaw and the state rules, with sources and the date each page was checked."
     path = "towns/index.html"
-    jsonld = {
-        "@context": "https://schema.org",
+    page = {
         "@type": "CollectionPage",
         "@id": f"{SITE}/towns/#webpage",
         "url": f"{SITE}/towns/",
@@ -288,8 +301,11 @@ def index_page(towns):
         "isPartOf": {"@id": f"{SITE}/#website"},
         "publisher": {"@id": f"{SITE}/#organization"},
         "hasPart": [{"@id": f"{SITE}/towns/{t['slug']}.html#webpage"} for t in towns],
+        "breadcrumb": {"@id": f"{SITE}/towns/#breadcrumb"},
         "inLanguage": "en-US",
     }
+    jsonld = {"@context": "https://schema.org", "@graph": [page, breadcrumb(
+        f"{SITE}/towns/#breadcrumb", [("Home", f"{SITE}/"), ("Town ADU rules", None)])]}
     out = [head(title, desc, "towns/", jsonld), NAV.replace("@@SRC@@", "towns"), ""]
     out.append('  <section class="nl-blog">\n    <div class="nl-blog-inner">')
     out.append('      <div class="nl-eyebrow">Town ADU rules</div>')
