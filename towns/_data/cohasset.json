@@ -1,0 +1,81 @@
+{
+  "slug": "cohasset",
+  "name": "Cohasset",
+  "checked": "2026-11-30",
+  "summary": "Cohasset's ADU rules are in Section 300-4.3 B(1) of its Zoning Bylaw, with the size cap in the definition in Section 300-2.1, as codified with legislation through May 4, 2026. One ADU is allowed by right in a single-family district, inside the house or in an accessory building, up to the smaller of 900 square feet or half the main house. A larger ADU needs a Zoning Board of Appeals special permit. The section read does not say how to apply, and any Attorney General decision was not read.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes, in a single-family district: one ADU inside an existing main house or inside an accessory building on the same lot.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of 900 square feet or half the main house. A larger ADU (an ADU-L) needs a Zoning Board of Appeals special permit, and the owner lives on the property.",
+      "src": [
+        "town-def",
+        "town-code"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One. Not allowed on a lot with more than one main dwelling.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed, as short-term rental is defined in Chapter 64G.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "One off-street space. None on a lot within 0.5 mile of a commuter rail station, subway station, ferry terminal or bus station.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Lot, exterior and septic",
+      "value": "The lot and buildings meet the district's dimensional rules, the exterior stays residential in appearance, and water and sewage meet Board of Health requirements.",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Section 300-4.3 B(1) does not say how to apply for a by-right ADU. Ask the town's Building Department which permits it requires, and confirm Board of Health sign-off on water and sewage.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "An ADU larger than the cap: apply to the Zoning Board of Appeals for a special permit under Section 300-4.3 B(1.1).",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://ecode360.com/45067914",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Cohasset, Code, Chapter 300 Zoning, Section 300-4.3 B(1) and B(1.1), as codified on eCode360 with legislation through May 4, 2026 (amended at the June 3, 2024 Annual Town Meeting, Article 18, and the December 9, 2024 Special Town Meeting, Article 15)",
+      "url": "https://ecode360.com/45067914"
+    },
+    {
+      "id": "town-def",
+      "name": "Town of Cohasset, Code, Chapter 300 Zoning, Section 300-2.1, Definitions (accessory dwelling unit)",
+      "url": "https://ecode360.com/47005599"
+    }
+  ]
+}

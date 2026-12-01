@@ -1,0 +1,89 @@
+{
+  "slug": "weymouth",
+  "name": "Weymouth",
+  "checked": "2026-11-30",
+  "summary": "Weymouth's ADU rules are in Article XXIX of its Zoning Ordinance, Chapter 120, as codified with legislation through February 17, 2026. ADUs are allowed as of right wherever a single-family home is allowed, with a building permit from the Inspector of Buildings and site plan review with a public hearing. The size cap is the smaller of 900 square feet or half the main house, 750 square feet on a lot under 25,000 square feet, and a lot under 5,000 square feet is not eligible. eCode heads the article \"Added 2-3-2024 by Order No. 24-119\"; that date was not checked against the town's records.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes, as of right in any district that allows single-family housing as of right or by special permit. Every ADU goes through site plan review with a public hearing.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of half the main house or 900 square feet, or 750 square feet on a lot under 25,000 square feet; at least 350 square feet. An ADU inside an existing building is limited to one third of that dwelling's gross floor area.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One ADU within an existing single-family home. The single-family house is the only other dwelling on the lot.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed, for the ADU or the main house.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "One off-street space when the lot is 0.5 mile or more from a commuter rail station.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Lot and building",
+      "value": "A lot under 5,000 square feet is not eligible. The house and lot meet the district's dimensional rules except lot size. No taller than two stories or 25 feet, and not above the main house. A detached ADU cannot sit in front of the main house and is on a permanent foundation.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Ownership",
+      "value": "The ADU and the house stay on one lot and cannot be sold separately.",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Site plan review by the Director of Planning and Community Development, with a public hearing, for every ADU. The ordinance also sets design guidelines in Section 120-138.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "Apply to the Inspector of Buildings, the permit-granting authority for ADUs, for the building permit.",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "Parking near transit: the ordinance drops the parking space only within 0.5 mile of a commuter rail station. State law says a town cannot require any parking for an ADU within 0.5 mile of a commuter rail, subway, ferry or bus station. Ask the town how it applies the rule near a subway, ferry or bus stop.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    }
+  ],
+  "town_page": "https://ecode360.com/46630019",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Weymouth, Code of Ordinances, Chapter 120 Zoning, Article XXIX Accessory Dwelling Unit, Sections 120-135 to 120-138, as codified on eCode360 with legislation through February 17, 2026",
+      "url": "https://ecode360.com/46630019"
+    }
+  ]
+}

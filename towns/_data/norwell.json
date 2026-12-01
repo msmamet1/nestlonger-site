@@ -1,0 +1,96 @@
+{
+  "slug": "norwell",
+  "name": "Norwell",
+  "checked": "2026-11-30",
+  "summary": "Norwell's ADU rules are in Section 201-8.1 E of its Zoning Bylaw, protected accessory dwelling units, as codified with legislation through May 4, 2026. One protected ADU per lot is allowed by right, with no special permit or other discretionary approval, up to the smaller of 900 square feet or half the main house. Short-term rental is not allowed. The detached ADU rules past the size cap, and any Attorney General decision, were not read.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. One protected ADU per lot, by right, with no special permit, variance, waiver or other discretionary approval.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of 900 square feet or half the main house, for an ADU inside the house or detached.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One protected ADU.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed. A restrictive covenant barring it is recorded before any occupancy permit is issued.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "At least one dedicated space for the ADU on the lot, using the same driveway, plus two for the main house, unless the lot is within 0.5 mile of a transit station.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Entrance and use",
+      "value": "An ADU inside the house has its own entrance. No commercial use beyond one home occupation.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "ADUs approved under the old bylaw",
+      "value": "An ADU permitted under the earlier bylaw by May 1, 2025 no longer carries that bylaw's owner-occupancy or bedroom conditions.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Detached ADU",
+      "value": "Same size cap. The section's other criteria for a detached ADU were not read for this page.",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Give the Board of Health documentation on sewage disposal before a building or occupancy permit is issued.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "Apply for a building permit. The bylaw requires no special permit, variance or other discretionary approval for a protected ADU.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "text": "Record a restrictive covenant barring short-term rental before any occupancy permit is issued.",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://ecode360.com/32060630",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Norwell, Code, Chapter 201 Zoning, Section 201-8.1 E, Protected accessory dwelling units, and E.1, as codified on eCode360 with legislation through May 4, 2026",
+      "url": "https://ecode360.com/32060630"
+    }
+  ]
+}

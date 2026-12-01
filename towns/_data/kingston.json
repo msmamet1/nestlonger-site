@@ -1,0 +1,101 @@
+{
+  "slug": "kingston",
+  "name": "Kingston",
+  "checked": "2026-11-30",
+  "summary": "Kingston's ADU rules are in Section 7.8 of its Zoning Bylaw, added at the 2024 Annual Town Meeting and changed at the 2025 Annual Town Meeting. A protected ADU, up to the smaller of 900 square feet or half the main house, is allowed by right with a Zoning Permit and a building permit. A larger ADU, or a second one, is an unprotected ADU and needs a Planning Board special permit. This page is read from the town's bylaw edition through the 2025 Annual Town Meeting; the Attorney General's partial approval of December 19, 2025 is cited in that edition but was not read.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes, for a protected ADU, attached or detached, in the R20, R40 and R80 districts, the Town Center District, the 3A Design District and the Conservancy District (the last added by the Attorney General's partial approval of December 19, 2025). It needs a Zoning Permit and a building permit.",
+      "src": [
+        "town-bylaw",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "Protected ADU: the smaller of 900 square feet or half the gross floor area of the main house. An ADU larger than that is an unprotected ADU: from 350 square feet up to 30% of the habitable floor area of the main house and ADU together, by Planning Board special permit.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One protected ADU. The bylaw defines an additional ADU on a lot that already has a protected ADU as an unprotected ADU, and its special permit criteria allow one ADU per lot.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed for a protected ADU. An unprotected ADU that is rented has a minimum rental term of 45 days, and short-term rental is not allowed.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "One space for a protected ADU. No space is required if any part of the lot is within 0.5 mile of public transit as 760 CMR 71.00 defines it.",
+      "src": [
+        "town-bylaw",
+        "state-reg"
+      ]
+    },
+    {
+      "label": "Setbacks and size of the building",
+      "value": "Every ADU meets the setback, height, open space and lot coverage rules of Section 8.2 that apply to homes. A protected ADU attached to a pre-existing nonconforming house uses the setbacks in Section 8.1.5. A note in the bylaw says that under the Attorney General's partial approval the most permissive dimensional standard applies to a protected ADU.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Other permits",
+      "value": "A protected ADU is subject to the Building Code, Title 5, the Fire Code, and the Sewer Commission and Water Commission requirements.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "label": "Unprotected ADU",
+      "value": "Planning Board special permit, with: a lot of at least 20,000 square feet; a main house of at least 1,200 square feet; one extra parking space per ADU bedroom; the owner living in the house or the ADU, recertified every January; structures covering no more than 25% of the lot; a Board of Health sewage report before the hearing; and the special permit recorded at the Registry of Deeds.",
+      "src": [
+        "town-bylaw"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "A protected ADU: apply to the Zoning Enforcement Officer for a Zoning Permit, on the town's form, with enough information to show the ADU meets the bylaw. The officer issues the permit within 14 days of the application if it complies, or tells you in writing what does not.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "text": "Apply in writing to the Building Commissioner for a building permit, with a plot plan. The building permit is issued only after the Zoning Permit.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "text": "Get an occupancy permit from the Building Commissioner before anyone moves in.",
+      "src": [
+        "town-bylaw"
+      ]
+    },
+    {
+      "text": "An unprotected ADU: apply to the Planning Board for a special permit under Section 10.7, with the square footage and floor layouts of each unit, any exterior changes, and a site plan prepared by a registered land surveyor.",
+      "src": [
+        "town-bylaw"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://www.kingstonma.gov/230/Bylaws-Regulations",
+  "sources": [
+    {
+      "id": "town-bylaw",
+      "name": "Town of Kingston, Zoning Bylaw through the 2025 Annual Town Meeting: Section 2.2 (protected and unprotected ADU definitions), Section 7.8 Residential Accessory Dwelling Units, and Section 10.1 Permits",
+      "url": "https://www.kingstonma.gov/DocumentCenter/View/670/"
+    }
+  ]
+}
