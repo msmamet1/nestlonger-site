@@ -52,6 +52,7 @@ RULES = [
     (r"^adu-planner/index\.html$", "monthly", "0.8", "/adu-planner/"),
     (r"^adu-permits/index\.html$", "monthly", "0.7", "/adu-permits/"),
     (r"^contractors/index\.html$", "monthly", "0.6", "/contractors/"),
+    (r"^readiness/index\.html$", "monthly", "0.8", "/readiness/"),
 ]
 DEFAULT = ("monthly", "0.5")
 
