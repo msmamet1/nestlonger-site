@@ -52,6 +52,7 @@ VERTICALS = [
     ("bathroom-check/", "Bathroom check"),
     ("ramp-calculator/", "Ramp calculator"),
     ("bathroom-measurements/", "Bathroom measurements"),
+    ("doorways/", "Doorway measurements"),
 ]
 
 # Nav links inserted after "Grab bars", in order.
