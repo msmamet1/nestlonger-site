@@ -182,6 +182,7 @@ def head(title, description, path, jsonld):
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
     gtag('js', new Date());
+    if (navigator.webdriver) window['ga-disable-G-D2CB1LRG5P'] = true;
     gtag('config', 'G-D2CB1LRG5P');
   </script>
 

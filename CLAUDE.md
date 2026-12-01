@@ -114,7 +114,7 @@ Two further Cloudflare settings were corrected on 2026-08-11 and must not regres
 
 Disabling the AI crawler block also removed Cloudflare's `Content-Signal` directives, including `ai-train=no`, which was a rights reservation under Article 4 of the EU copyright directive. That removal was intentional.
 
-**Analytics**: GA4 `G-D2CB1LRG5P`, inline on every page including 404.
+**Analytics**: GA4 `G-D2CB1LRG5P`, inline on every page including 404. Each snippet sets `window['ga-disable-G-D2CB1LRG5P'] = true` when `navigator.webdriver` is true, so headless verification browsers (Playwright, the build loop's live checks) send no hits and GA4 sessions stay readable as real visitors. Keep that line in every page, `tools/blog-post.tmpl.html` and `tools/build-towns.py`.
 
 **Styling** is one consolidated `assets/styles.css` (~900 lines), organized by `/* ===== SECTION ===== */` comments — design tokens first, then the shared UI kit (nav, buttons, sections, stats, steps, footer), then page-specific blocks (`HOMEPAGE`, `PARTNER PAGE`, `ABOUT PAGE`, `PRIVACY PAGE`, `404`), with `RESPONSIVE` last. Everything is driven by `--nl-*` custom properties in `:root` (colors, semantic aliases, type, spacing, radius, borders, shadows) — use the existing tokens rather than introducing raw hex values or new one-off variables. Google Fonts arrive via `@import` at the top of the stylesheet, not via `<link>` tags in the HTML.
 
