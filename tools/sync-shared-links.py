@@ -42,6 +42,7 @@ VERTICALS = [
     ("stairlifts-ramps.html", "Stair lifts and ramps"),
     ("paying-for-it.html", "Paying for it"),
     ("in-home-care.html", "In-home care"),
+    ("paperwork.html", "The paperwork"),
     ("adus.html", "ADUs"),
     ("towns/", "Town ADU rules"),
     ("adu-planner/", "ADU planner"),
