@@ -48,6 +48,7 @@ VERTICALS = [
     ("adu-permits/", "ADU permit data"),
     ("contractors/", "Check a contractor"),
     ("readiness/", "Readiness check"),
+    ("bathroom-check/", "Bathroom check"),
 ]
 
 # Nav links inserted after "Grab bars", in order.
