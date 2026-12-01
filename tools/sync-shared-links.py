@@ -50,6 +50,7 @@ VERTICALS = [
     ("readiness/", "Readiness check"),
     ("bathroom-check/", "Bathroom check"),
     ("ramp-calculator/", "Ramp calculator"),
+    ("bathroom-measurements/", "Bathroom measurements"),
 ]
 
 # Nav links inserted after "Grab bars", in order.

@@ -55,6 +55,7 @@ RULES = [
     (r"^readiness/index\.html$", "monthly", "0.8", "/readiness/"),
     (r"^bathroom-check/index\.html$", "monthly", "0.7", "/bathroom-check/"),
     (r"^ramp-calculator/index\.html$", "monthly", "0.7", "/ramp-calculator/"),
+    (r"^bathroom-measurements/index\.html$", "monthly", "0.7", "/bathroom-measurements/"),
 ]
 DEFAULT = ("monthly", "0.5")
 
