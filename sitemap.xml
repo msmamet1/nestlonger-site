@@ -46,6 +46,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/readiness/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/adu-permits/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -161,11 +166,6 @@
     <loc>https://www.nestlonger.com/partner-apply.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.nestlonger.com/readiness/index.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.nestlonger.com/privacy.html</loc>
