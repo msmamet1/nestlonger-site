@@ -54,6 +54,7 @@ VERTICALS = [
     ("bathroom-measurements/", "Bathroom measurements"),
     ("doorways/", "Doorway measurements"),
     ("handrails/", "Handrail measurements"),
+    ("reach-and-counters/", "Counter and reach measurements"),
 ]
 
 # Nav links inserted after "Grab bars", in order.

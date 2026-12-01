@@ -58,6 +58,7 @@ RULES = [
     (r"^bathroom-measurements/index\.html$", "monthly", "0.7", "/bathroom-measurements/"),
     (r"^doorways/index\.html$", "monthly", "0.7", "/doorways/"),
     (r"^handrails/index\.html$", "monthly", "0.7", "/handrails/"),
+    (r"^reach-and-counters/index\.html$", "monthly", "0.7", "/reach-and-counters/"),
 ]
 DEFAULT = ("monthly", "0.5")
 
