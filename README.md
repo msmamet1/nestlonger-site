@@ -101,6 +101,8 @@ Browser ──POST /api/lead──▶ Worker "nestlonger-forms"
                               ├─▶ honeypot + validation + rate limit
                               ├─▶ INSERT into D1 "nestlonger-leads"
                               ├─▶ Slack webhook (if SLACK_WEBHOOK_URL is set)
+                              ├─▶ wake the decisions routine (leads only, if
+                              │     CC_ROUTINE_TOKEN_DECISIONS is set)
                               └─▶ 303 ──▶ /thanks.html
 ```
 
@@ -114,8 +116,12 @@ This works because the zone is proxied through Cloudflare, so the Worker interce
 `/api/*` before the request reaches GitHub Pages. Everything else still comes from Pages.
 
 Source lives in [`worker/`](worker/) — `index.js` and `schema.sql`. It holds no secrets
-(`SLACK_WEBHOOK_URL` and `IP_SALT` are Worker secrets), so its being publicly served is
-harmless. Redeploy after editing:
+(`SLACK_WEBHOOK_URL`, `IP_SALT` and `CC_ROUTINE_TOKEN_DECISIONS` are Worker secrets), so
+its being publicly served is harmless. With `CC_ROUTINE_TOKEN_DECISIONS` set, each stored
+lead fires the decisions routine once, after the redirect is sent, so a lead is
+acknowledged within minutes rather than at the next scheduled run. Without it, leads are
+picked up by the ops sweep. Set it with `npx wrangler secret put CC_ROUTINE_TOKEN_DECISIONS
+--name nestlonger-forms`. Redeploy after editing:
 
 ```bash
 npx wrangler deploy worker/index.js --name nestlonger-forms

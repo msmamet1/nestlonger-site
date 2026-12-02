@@ -1,0 +1,29 @@
+# Runs tools/claim-lint.py over the lines each push adds to public content, per the
+# "No unsourced statistics", "Bare scope quantifiers" and "Coverage claims" rules in
+# CLAUDE.md. It reads only the diff, so older pages do not fail it. A red run means a
+# number without a nearby source, a bare quantifier, or a coverage claim was pushed;
+# fix the line or mark a reviewed exception with <!-- claim-ok: why -->.
+name: Claim check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  claims:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check added lines
+        env:
+          BEFORE: ${{ github.event.before || github.event.pull_request.base.sha }}
+          AFTER: ${{ github.event.after || github.event.pull_request.head.sha }}
+        run: |
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            BEFORE=$(git merge-base origin/main "$AFTER" 2>/dev/null || git rev-parse "$AFTER~1")
+          fi
+          python3 tools/claim-lint.py "$BEFORE" "$AFTER"

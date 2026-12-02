@@ -136,6 +136,8 @@ If a task hands you a claim without a citation, stop and flag it. Do not source 
 
 Insurance and public-program coverage claims carry a further rule. State the plan year, and never assert that a specific plan covers a specific modification. CMS narrowed Special Supplemental Benefits for the Chronically Ill for 2026, and coverage now depends on plan, county, plan year, and documented condition.
 
+Before committing any content change, run `python3 tools/claim-lint.py --staged`. It checks the added lines for numbers with no source nearby, bare scope quantifiers and coverage claims, and `.github/workflows/claim-check.yml` runs the same check on every push. A reviewed exception is marked on the line with `<!-- claim-ok: why -->`. It is a floor, not the rule: a clean run does not make a claim sourced.
+
 ### Bare scope quantifiers
 
 A bare scope quantifier is a statistic. "Most", "many", "a lot of", "usually", "often" and "commonly" all assert a proportion without stating one, and they are subject to the no-unsourced-statistics rule exactly as a percentage is. Do not soften an unsourceable "most" to "many"; that is the same claim with a smaller number. Either state the real figure with a source, or make the sentence about something you can support. The site has produced eight of these; assume there is a ninth.

@@ -12,7 +12,12 @@
  *   POST /api/subscribe  newsletter      -> subscribers
  *
  * Bindings:  DB (D1: nestlonger-leads)
- * Secrets:   SLACK_WEBHOOK_URL (optional), IP_SALT (optional)
+ * Secrets:   SLACK_WEBHOOK_URL (optional), IP_SALT (optional),
+ *            CC_ROUTINE_TOKEN_DECISIONS (optional): the API token of the NestLonger
+ *            decisions routine. When set, every stored family lead fires that routine,
+ *            which acknowledges the lead and alerts Matthew (msmamet1/mamet,
+ *            routines/nestlonger-decisions.md). The fire carries no text and no lead
+ *            data: the routine reads the lead from D1.
  *
  * Deliberately no CAPTCHA: Turnstile would reintroduce the third-party script this
  * whole setup exists to remove. Spam is handled by a honeypot plus per-IP rate
@@ -52,8 +57,12 @@ const FORMS = {
   },
 };
 
+// The NestLonger decisions routine (msmamet1/mamet, ventures/nestlonger/wake-rules.md).
+const DECISIONS_ROUTINE_FIRE =
+  'https://api.anthropic.com/v1/claude_code/routines/trig_015JKjS56yAJ82y4P1noaMqG/fire';
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const config = FORMS[url.pathname];
 
@@ -126,6 +135,13 @@ export default {
 
     const notified = await notifySlack(env, config.label, values, createdAt);
 
+    // A stored family lead wakes the decisions routine. Fire and forget: the family's
+    // redirect never waits on it, and the nightly ops sweep is the backstop if it fails.
+    if (stored && config.table === 'leads' && env.CC_ROUTINE_TOKEN_DECISIONS) {
+      const wake = fireDecisionsRoutine(env);
+      if (ctx && ctx.waitUntil) ctx.waitUntil(wake);
+    }
+
     if (!stored && !notified) {
       return problem('Something went wrong on our end and your details were not saved. Please try again.');
     }
@@ -189,6 +205,25 @@ async function recordSubmission(env, ipHash, createdAt) {
     ]);
   } catch (err) {
     console.error('rate_limit write failed', String(err));
+  }
+}
+
+async function fireDecisionsRoutine(env) {
+  try {
+    const res = await fetch(DECISIONS_ROUTINE_FIRE, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.CC_ROUTINE_TOKEN_DECISIONS}`,
+        'anthropic-version': '2023-06-01',
+        'anthropic-beta': 'experimental-cc-routine-2026-04-01',
+        'Content-Type': 'application/json',
+      },
+      // No text: a fire that carries text makes the routine run twice.
+      body: '{}',
+    });
+    if (!res.ok) console.error('Decisions routine fire failed', res.status);
+  } catch (err) {
+    console.error('Decisions routine fire failed', String(err));
   }
 }
 
