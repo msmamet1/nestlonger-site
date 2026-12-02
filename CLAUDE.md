@@ -152,6 +152,8 @@ Coverage claims hide in eight places, and a fix that touches only one of them is
 
 This rule exists because three consecutive specs each removed the same class of claim from one artifact and left it standing on another — the JSON-LD, then the card copy, then the heading, stat label, and trust bar above them. Scope by claim, not by component.
 
+**One named exception (Marty, `decisions.md` in `msmamet1/mamet`, 2026-12-01).** It covers two programs only: the Medicare Savings Program (spec `medicare-savings-program-massachusetts`) and Home Energy Assistance, HEAP or fuel assistance (spec `fuel-assistance-massachusetts`), both on `paying-for-it.html`. For these two, a page may say what the program pays in general, in words quoted from and linked to the program's own state page, with the program year stated. Every other limit stands: no line says a parent qualifies or what a family would get, no line says an insurer or plan covers anything, every income limit or dollar figure carries its source and year inline, and the same limits hold in all eight places listed above. The lines carry `<!-- claim-ok: MSP/HEAP exception, decisions 2026-12-01 -->` where the lint fires. Any third program that wants the same treatment goes back to Marty; it does not extend this paragraph.
+
 ## When adding or renaming a page
 
 1. Run `python3 tools/build-sitemap.py` — **never hand-edit `sitemap.xml`**. It discovers pages from the filesystem and skips anything with a `noindex` meta tag.
