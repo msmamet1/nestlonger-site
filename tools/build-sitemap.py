@@ -54,6 +54,7 @@ RULES = [
     (r"^contractors/index\.html$", "monthly", "0.6", "/contractors/"),
     (r"^readiness/index\.html$", "monthly", "0.8", "/readiness/"),
     (r"^bathroom-check/index\.html$", "monthly", "0.7", "/bathroom-check/"),
+    (r"^benefits-check/index\.html$", "monthly", "0.7", "/benefits-check/"),
     (r"^ramp-calculator/index\.html$", "monthly", "0.7", "/ramp-calculator/"),
     (r"^bathroom-measurements/index\.html$", "monthly", "0.7", "/bathroom-measurements/"),
     (r"^doorways/index\.html$", "monthly", "0.7", "/doorways/"),

@@ -49,6 +49,7 @@ VERTICALS = [
     ("adu-permits/", "ADU permit data"),
     ("contractors/", "Check a contractor"),
     ("readiness/", "Readiness check"),
+    ("benefits-check/", "Benefits check"),
     ("bathroom-check/", "Bathroom check"),
     ("ramp-calculator/", "Ramp calculator"),
     ("bathroom-measurements/", "Bathroom measurements"),
