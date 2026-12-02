@@ -14,7 +14,7 @@ JSON or the programs list below, never the generated HTML.
 No eligibility claim and no coverage claim in the output (CLAUDE.md and the
 product holds). The loan caps and the cost benchmarks are the ones adus.html and
 the ADU finance post already publish, each cited where it appears to the same
-source (decided 2026-11-30, ventures/nestlonger/decisions.md, adu-planner-figures);
+source (decided 2026-11-30, decisions.md, adu-planner-figures);
 no computed estimate. Each program is described and linked, never matched to a
 family. Runs with no JavaScript as a list of town pages; with JavaScript the
 plan renders in the page. No third-party script. Standard library only.

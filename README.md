@@ -31,7 +31,7 @@ Static HTML site for **www.nestlonger.com**. Hosted on GitHub Pages, served from
 
 Pages serves every file in the repository, and there is no way to make one private.
 Internal working documents — the brand guide, the Search Console disavow list — live
-in `mamet/ventures/nestlonger`, not here. Keep it that way.
+in `msmamet1/nestlonger`, not here. Keep it that way.
 
 ## Deployment
 
@@ -210,7 +210,7 @@ crawlers this site attributes its claims:
   post. That is how crawl equity reaches the pages that convert.
 
 Voice, palette, and the "Never Say" list live in the brand guide in
-`mamet/ventures/nestlonger`, not this repo.
+`msmamet1/nestlonger`, not this repo.
 
 ## Verifying a deploy
 

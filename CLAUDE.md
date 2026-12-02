@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The public marketing site for **www.nestlonger.com** — a matchmaking service connecting families with certified professionals for aging-in-place home modifications (grab bars, ADUs). Hand-written static HTML served by GitHub Pages from the repository root.
 
+This repo is `msmamet1/nestlonger-site`, renamed from `msmamet1/nestlonger` on 2026-12-02. `msmamet1/nestlonger` is now the private repo that runs NestLonger: its agents, specs, decisions, logs and routines. Nothing from it is copied here.
+
 ## Commands
 
 There is no build, bundler, package manager, test suite, or linter. `.nojekyll` disables Jekyll processing, so files are served exactly as committed.
@@ -78,7 +80,7 @@ A task is done when every acceptance criterion is verifiably true against the li
 
 Matthew works in a local checkout that has diverged from `origin/main` before. Pull and rebase before starting, and say so when you finish.
 
-Specs live in `msmamet1/mamet` at `ventures/nestlonger/product/specs/`, written by Donny (`ventures/nestlonger/product.md`) and executed here. Open both repos in one VS Code workspace rather than copying specs into this one, since everything tracked here is served publicly. Completion notes, research inputs, and measurement baselines are written back to the mamet repo.
+Specs live in `msmamet1/nestlonger` at `product/specs/`, written by Donny (`product.md`) and executed here. Open both repos in one VS Code workspace rather than copying specs into this one, since everything tracked here is served publicly. Completion notes, research inputs, and measurement baselines are written back to `msmamet1/nestlonger`.
 
 ## Architecture
 
@@ -104,7 +106,7 @@ The per-vertical routing that Tally's `data-source` used to provide now rides on
 
 Spam protection is a `website` honeypot plus per-IP rate limiting in the Worker — deliberately no CAPTCHA, since Turnstile would reintroduce a third-party script.
 
-⚠️ **Cloudflare Bot Fight Mode must stay off.** It was enabled until 2026-08-11. Free-plan Bot Fight Mode has no verified-crawler exemption, and it would block form POSTs to the Worker, so it stays off. It was previously blamed for the site's near-zero search traffic. That is false. Search Console shows Googlebot smartphone fetched `grab-bars.html` successfully on 8 August 2026 and indexed it, with crawl allowed and indexing allowed, three days before the mode was disabled. The 0 organic keywords and 3 impressions over 3.5 months is a ranking problem, not an access problem, which is an ordinary result for a three-month-old domain with thin content and a spam-only link profile. No separate write-up was kept; this paragraph and the Corrected findings section of `ventures/nestlonger/product/specs/README.md` in `msmamet1/mamet` are the record.
+⚠️ **Cloudflare Bot Fight Mode must stay off.** It was enabled until 2026-08-11. Free-plan Bot Fight Mode has no verified-crawler exemption, and it would block form POSTs to the Worker, so it stays off. It was previously blamed for the site's near-zero search traffic. That is false. Search Console shows Googlebot smartphone fetched `grab-bars.html` successfully on 8 August 2026 and indexed it, with crawl allowed and indexing allowed, three days before the mode was disabled. The 0 organic keywords and 3 impressions over 3.5 months is a ranking problem, not an access problem, which is an ordinary result for a three-month-old domain with thin content and a spam-only link profile. No separate write-up was kept; this paragraph and the Corrected findings section of `product/specs/README.md` in `msmamet1/nestlonger` are the record.
 
 Two further Cloudflare settings were corrected on 2026-08-11 and must not regress.
 
@@ -122,7 +124,7 @@ Class names are all `nl-` prefixed and semantic (`nl-vert-card`, `nl-prob-cell`,
 
 ## Brand and copy
 
-The brand guide lives **outside this repo**, in `msmamet1/mamet` at `ventures/nestlonger/brand/` — it is the source of truth for voice, palette, type, and UI patterns, and it is prescriptive, including a **Never Say** list (notably: "loved one", "senior/elderly", "journey", "seamless/robust/holistic", "empowering families to"). Read it before writing any user-facing copy or adding visual components; ask for it if the mamet repo is not attached to the session.
+The brand guide lives **outside this repo**, in `msmamet1/nestlonger` at `brand/` — it is the source of truth for voice, palette, type, and UI patterns, and it is prescriptive, including a **Never Say** list (notably: "loved one", "senior/elderly", "journey", "seamless/robust/holistic", "empowering families to"). Read it before writing any user-facing copy or adding visual components; ask for it if `msmamet1/nestlonger` is not attached to the session.
 
 Write for the adult child, not the aging parent. Clear, warm, practical.
 
@@ -152,7 +154,7 @@ Coverage claims hide in eight places, and a fix that touches only one of them is
 
 This rule exists because three consecutive specs each removed the same class of claim from one artifact and left it standing on another — the JSON-LD, then the card copy, then the heading, stat label, and trust bar above them. Scope by claim, not by component.
 
-**One named exception (Marty, `decisions.md` in `msmamet1/mamet`, 2026-12-01).** It covers two programs only: the Medicare Savings Program (spec `medicare-savings-program-massachusetts`) and Home Energy Assistance, HEAP or fuel assistance (spec `fuel-assistance-massachusetts`), both on `paying-for-it.html`. For these two, a page may say what the program pays in general, in words quoted from and linked to the program's own state page, with the program year stated. Every other limit stands: no line says a parent qualifies or what a family would get, no line says an insurer or plan covers anything, every income limit or dollar figure carries its source and year inline, and the same limits hold in all eight places listed above. The lines carry `<!-- claim-ok: MSP/HEAP exception, decisions 2026-12-01 -->` where the lint fires. Any third program that wants the same treatment goes back to Marty; it does not extend this paragraph.
+**One named exception (Marty, `decisions.md` in `msmamet1/nestlonger`, 2026-12-01).** It covers two programs only: the Medicare Savings Program (spec `medicare-savings-program-massachusetts`) and Home Energy Assistance, HEAP or fuel assistance (spec `fuel-assistance-massachusetts`), both on `paying-for-it.html`. For these two, a page may say what the program pays in general, in words quoted from and linked to the program's own state page, with the program year stated. Every other limit stands: no line says a parent qualifies or what a family would get, no line says an insurer or plan covers anything, every income limit or dollar figure carries its source and year inline, and the same limits hold in all eight places listed above. The lines carry `<!-- claim-ok: MSP/HEAP exception, decisions 2026-12-01 -->` where the lint fires. Any third program that wants the same treatment goes back to Marty; it does not extend this paragraph.
 
 ## When adding or renaming a page
 
@@ -168,6 +170,6 @@ Blog posts are generated from markdown, not hand-authored HTML. Commit one file,
 
 `robots.txt` points at the sitemap; `CNAME` pins the custom domain, do not remove it. `llms.txt` is the AEO site summary and page index — update it when pages are added or their purpose changes.
 
-**GitHub Pages serves every file in this repository**, with no way to make one private. Internal working documents therefore do not belong here — the brand guide and the Google Search Console disavow list were moved out to `mamet/ventures/nestlonger` for exactly this reason. Anything added here should be assumed public.
+**GitHub Pages serves every file in this repository**, with no way to make one private. Internal working documents therefore do not belong here — the brand guide and the Google Search Console disavow list were moved out to `msmamet1/nestlonger` for exactly this reason. Anything added here should be assumed public.
 
-The disavow list is maintained in the mamet repo. The rule that matters when editing it: **disavow uploads replace the live list rather than merging into it**, so that file is the cumulative source of truth — merge new Ahrefs exports into it and re-upload the whole thing, never upload a raw export. As of 2026-08-11 the live list is 422 domains / 0 URLs.
+The disavow list is maintained in `msmamet1/nestlonger`. The rule that matters when editing it: **disavow uploads replace the live list rather than merging into it**, so that file is the cumulative source of truth — merge new Ahrefs exports into it and re-upload the whole thing, never upload a raw export. As of 2026-08-11 the live list is 422 domains / 0 URLs.
