@@ -74,6 +74,7 @@ FOOTER_COLS = [
         ("doorways/", "Doorway measurements"),
         ("handrails/", "Handrail measurements"),
         ("reach-and-counters/", "Counter and reach measurements"),
+        ("bed-rails/", "Bed rail safety"),
     ])],
     [("Company", [
         ("about.html", "About"),
