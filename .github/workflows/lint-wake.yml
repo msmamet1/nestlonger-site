@@ -1,0 +1,40 @@
+# Wakes the site build routine when the Claim check (claim-lint or site-lint) fails
+# on main, so the failure is fixed in minutes instead of at the next scheduled run.
+# Fix commits carry [lint-fix]; a failure on one fires nothing, so a fix that does
+# not hold cannot loop.
+#
+# Secrets: CC_ROUTINE_TOKEN_SITE_BUILD (the routine's API trigger token) and
+# SITE_BUILD_TRIGGER_ID. Without them the workflow skips with a notice.
+name: Lint wake
+
+on:
+  workflow_run:
+    workflows: [Claim check]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  wake:
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      !contains(github.event.workflow_run.head_commit.message, '[lint-fix]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fire the site build
+        env:
+          TOKEN: ${{ secrets.CC_ROUTINE_TOKEN_SITE_BUILD }}
+          ID: ${{ secrets.SITE_BUILD_TRIGGER_ID }}
+        run: |
+          set -u
+          if [ -z "$ID" ] || [ -z "$TOKEN" ]; then echo "::notice::secrets not set; skipped"; exit 0; fi
+          code=$(curl -sS -o /tmp/resp.json -w '%{http_code}' -X POST \
+            "https://api.anthropic.com/v1/claude_code/routines/$ID/fire" \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "anthropic-version: 2023-06-01" \
+            -H "anthropic-beta: experimental-cc-routine-2026-04-01" \
+            -H "Content-Type: application/json" -d '{}')
+          echo "Site build: HTTP $code"
+          case "$code" in 2*) ;; *) echo "::error::fire returned HTTP $code"; exit 1;; esac
