@@ -3,6 +3,10 @@
 # CLAUDE.md. It reads only the diff, so older pages do not fail it. A red run means a
 # number without a nearby source, a bare quantifier, or a coverage claim was pushed;
 # fix the line or mark a reviewed exception with <!-- claim-ok: why -->.
+#
+# The structure job renders the generated pages in this throwaway checkout (nothing
+# is committed) and runs tools/site-lint.py over the whole site: every JSON-LD block
+# must parse and every internal link and asset must resolve.
 name: Claim check
 
 on:
@@ -27,3 +31,21 @@ jobs:
             BEFORE=$(git merge-base origin/main "$AFTER" 2>/dev/null || git rev-parse "$AFTER~1")
           fi
           python3 tools/claim-lint.py "$BEFORE" "$AFTER"
+
+  structure:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install dependencies
+        run: pip install markdown
+      - name: Render generated pages
+        run: |
+          python3 tools/build-blog.py
+          python3 tools/build-sitemap.py
+      - name: Check JSON-LD and internal links
+        run: python3 tools/site-lint.py

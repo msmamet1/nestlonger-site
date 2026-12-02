@@ -136,7 +136,7 @@ If a task hands you a claim without a citation, stop and flag it. Do not source 
 
 Insurance and public-program coverage claims carry a further rule. State the plan year, and never assert that a specific plan covers a specific modification. CMS narrowed Special Supplemental Benefits for the Chronically Ill for 2026, and coverage now depends on plan, county, plan year, and documented condition.
 
-Before committing any content change, run `python3 tools/claim-lint.py --staged`. It checks the added lines for numbers with no source nearby, bare scope quantifiers and coverage claims, and `.github/workflows/claim-check.yml` runs the same check on every push. A reviewed exception is marked on the line with `<!-- claim-ok: why -->`. It is a floor, not the rule: a clean run does not make a claim sourced.
+Before committing any content change, run `python3 tools/claim-lint.py --staged`. It checks the added lines for numbers with no source nearby, bare scope quantifiers and coverage claims, and `.github/workflows/claim-check.yml` runs the same check on every push. A reviewed exception is marked on the line with `<!-- claim-ok: why -->`. It is a floor, not the rule: a clean run does not make a claim sourced. The same workflow also renders the generated pages and runs `python3 tools/site-lint.py` over the whole site, which fails on any JSON-LD block that does not parse or any internal link or asset that resolves to no file; run it locally after the generators before pushing a page change.
 
 ### Bare scope quantifiers
 

@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Structural check of the whole site: every JSON-LD block parses, and every
+internal link and asset reference resolves to a file in the repo.
+
+Run it after the generators (tools/build-blog.py, tools/build-sitemap.py), so pages
+CI renders from blog/_posts/*.md and towns/_data/*.json exist when links to them are
+checked. .github/workflows/claim-check.yml does exactly that on every push.
+
+A JSON-LD block that does not parse is dropped by search engines without a warning,
+and a broken internal link is a dead end for a visitor and a crawler. Neither shows
+anywhere else until rich results or rankings quietly drop.
+
+Usage: python3 tools/site-lint.py      exit 1 when anything is found
+"""
+import json
+import os
+import re
+import sys
+from urllib.parse import unquote, urlsplit
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SKIP_DIRS = {'.git', '.github', 'tools', 'worker', 'node_modules'}
+LD = re.compile(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', re.S | re.I)
+REF = re.compile(r'''<(?:a|link|img|script|source|iframe)\b[^>]*?\b(?:href|src)\s*=\s*["']([^"']+)["']''', re.I)
+EXTERNAL = re.compile(r'^(?:[a-z][a-z0-9+.-]*:|//)', re.I)  # http:, mailto:, tel:, data:, //host
+SERVED_ELSEWHERE = ('api/',)  # the forms Worker answers /api/*
+
+
+def pages():
+    for d, dirs, files in os.walk(ROOT):
+        dirs[:] = [x for x in dirs if x not in SKIP_DIRS and not x.startswith('_')]
+        for f in files:
+            if f.endswith('.html'):
+                yield os.path.relpath(os.path.join(d, f), ROOT)
+
+
+def resolves(page, ref):
+    path = unquote(urlsplit(ref).path)
+    if not path:
+        return True  # "#anchor" or "?query" on the same page
+    target = path.lstrip('/') if path.startswith('/') else os.path.normpath(os.path.join(os.path.dirname(page), path))
+    target = target.replace(os.sep, '/')
+    if target in ('', '.') or target.startswith(SERVED_ELSEWHERE):
+        return True
+    if target.startswith('..'):
+        return False
+    full = os.path.join(ROOT, target)
+    if os.path.isdir(full) or path.endswith('/'):
+        return os.path.isfile(os.path.join(full, 'index.html'))
+    return os.path.isfile(full) or os.path.isfile(full + '.html')
+
+
+def main():
+    problems = []
+    count = 0
+    for page in sorted(pages()):
+        count += 1
+        text = open(os.path.join(ROOT, page), encoding='utf-8').read()
+        for i, m in enumerate(LD.finditer(text), 1):
+            try:
+                json.loads(m.group(1))
+            except json.JSONDecodeError as e:
+                line = text.count('\n', 0, m.start(1)) + e.lineno
+                problems.append(f'{page}:{line}: JSON-LD block {i} does not parse: {e.msg}')
+        seen = set()
+        for m in REF.finditer(text):
+            ref = m.group(1).strip()
+            if EXTERNAL.match(ref) or ref in seen:
+                continue
+            seen.add(ref)
+            if not resolves(page, ref):
+                line = text.count('\n', 0, m.start()) + 1
+                problems.append(f'{page}:{line}: internal reference "{ref}" resolves to no file')
+    for p in problems:
+        print(p)
+    print(f'site-lint: {len(problems)} problem(s) across {count} page(s).')
+    return 1 if problems else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
