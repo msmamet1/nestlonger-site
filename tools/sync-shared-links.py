@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Keep the product links in the shared nav and footer the same on every page.
+"""Keep the shared nav and footer the same on every page.
 
 Every page carries its own copy of the nav and footer (see CLAUDE.md,
 "Architecture"), so a new product page used to mean editing every file by hand.
 This script does that one job and nothing else:
 
-1. Nav: makes sure "Bathroom safety" sits after "Grab bars", in the inline bar
-   and in the mobile panel, with class="is-active" on bathroom-safety.html.
-2. Footer: rewrites the links in the "Verticals" column to the list in
-   VERTICALS below, in that order.
+1. Nav: rewrites the <nav class="nl-nav-links"> block to NAV_LINKS, in the
+   inline bar and in the mobile panel (the panel also carries MOBILE_ONLY),
+   keeps the page's own call-to-action button line exactly as it was, and sets
+   class="is-active" on the link that names the page.
+2. Footer: rewrites the <div class="nl-footer-cols"> block to FOOTER_COLS, four
+   named columns, and the fine-print line under it.
 3. Landmarks: makes sure every page has one <main id="main"> (wrapping
    everything between the nav's </header> and the <footer> where a page has
    none) and a "Skip to content" link to it as the first element in <body>.
@@ -21,8 +23,8 @@ changes no byte.
 
 tools/build-sitemap.py runs it after the page generators, so on every CI push it
 also covers the town pages, /towns/, /adu-planner/, /adu-permits/ and the blog
-pages that build-blog.py rendered. To add a product page to every footer, add a
-line to VERTICALS. To add it to the nav, extend NAV_AFTER_GRAB_BARS.
+pages that build-blog.py rendered. To add a product page to every footer, add it
+to FOOTER_COLS. To add it to the nav, extend NAV_LINKS.
 
     python3 tools/sync-shared-links.py
 """
@@ -35,38 +37,70 @@ ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".git", "assets", "worker", "node_modules", ".github", "_posts"}
 EXTRA = [ROOT / "tools" / "blog-post.tmpl.html"]
 
-# Footer "Verticals" column, in order: (href relative to the site root, label).
-VERTICALS = [
+# Nav, in order: (href relative to the site root, label). "index.html#tools" is
+# written as "#tools" on the homepage itself.
+NAV_LINKS = [
     ("grab-bars.html", "Grab bars"),
     ("bathroom-safety.html", "Bathroom safety"),
-    ("stairlifts-ramps.html", "Stair lifts and ramps"),
-    ("paying-for-it.html", "Paying for it"),
-    ("in-home-care.html", "In-home care"),
-    ("paperwork.html", "The paperwork"),
     ("adus.html", "ADUs"),
-    ("towns/", "Town ADU rules"),
-    ("adu-planner/", "ADU planner"),
-    ("adu-permits/", "ADU permit data"),
-    ("contractors/", "Check a contractor"),
-    ("readiness/", "Readiness check"),
-    ("benefits-check/", "Benefits check"),
-    ("bathroom-check/", "Bathroom check"),
-    ("ramp-calculator/", "Ramp calculator"),
-    ("bathroom-measurements/", "Bathroom measurements"),
-    ("doorways/", "Doorway measurements"),
-    ("handrails/", "Handrail measurements"),
-    ("reach-and-counters/", "Counter and reach measurements"),
+    ("paying-for-it.html", "Paying for it"),
+    ("index.html#tools", "Free tools"),
+    ("blog/", "Blog"),
 ]
+# Added to the mobile panel only, before Blog.
+MOBILE_ONLY = [("partners.html", "For partners")]
 
-# Nav links inserted after "Grab bars", in order.
-NAV_AFTER_GRAB_BARS = [("bathroom-safety.html", "Bathroom safety")]
+# Footer columns, in order. Each column is a list of (heading, links).
+FOOTER_COLS = [
+    [("The home", [
+        ("grab-bars.html", "Grab bars"),
+        ("bathroom-safety.html", "Bathroom safety"),
+        ("stairlifts-ramps.html", "Stair lifts and ramps"),
+        ("adus.html", "ADUs"),
+        ("towns/", "Town ADU rules"),
+        ("adu-permits/", "ADU permit data"),
+        ("contractors/", "Check a contractor"),
+    ])],
+    [("The money", [("paying-for-it.html", "Paying for it")]),
+     ("The care", [("in-home-care.html", "In-home care")]),
+     ("The paperwork", [("paperwork.html", "The paperwork")])],
+    [("Free tools", [
+        ("readiness/", "Readiness check"),
+        ("benefits-check/", "Benefits check"),
+        ("bathroom-check/", "Bathroom check"),
+        ("adu-planner/", "ADU planner"),
+        ("ramp-calculator/", "Ramp calculator"),
+        ("bathroom-measurements/", "Bathroom measurements"),
+        ("doorways/", "Doorway measurements"),
+        ("handrails/", "Handrail measurements"),
+        ("reach-and-counters/", "Counter and reach measurements"),
+    ])],
+    [("Company", [
+        ("about.html", "About"),
+        ("blog/", "Blog"),
+        ("partners.html", "For partners"),
+        ("privacy.html", "Privacy policy"),
+    ])],
+]
+FINE = (
+    '<div class="nl-footer-fine"><span>© 2026 NestLonger.</span>'
+    '<span>The home you love, for as long as possible.</span></div>'
+)
+MENU_SVG = (
+    '<svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" fill="none" '
+    'stroke="currentColor" stroke-width="1.6" stroke-linecap="round">'
+    '<path d="M1 1h16M1 6h16M1 11h16"/></svg>'
+)
 
 GRAB = re.compile(r'<a href="([^"]*?)grab-bars\.html"')
-FOOTER_COL = re.compile(
-    r'(<div class="nl-footer-col-h">Verticals</div>\n)((?:[ \t]*<a [^\n]*</a>\n)+)'
-)
 NAV = re.compile(r'<nav class="nl-nav-links">.*?</nav>', re.S)
-NAV_GRAB = re.compile(r'^([ \t]*)<a href="([^"]*?)grab-bars\.html"( class="is-active")?>Grab bars</a>\n', re.M)
+NAV_CTA = re.compile(r'^[ \t]*<a href="[^"]*" class="nl-btn[^"]*">[^\n]*</a>\n', re.M)
+FOOTER_COLS_RE = re.compile(
+    r'(?P<open>[ \t]*<div class="nl-footer-cols">\n)(?P<body>.*?)'
+    r'(?P<close>\n[ \t]*</div>\n[ \t]*</div>\n)'
+    r'(?P<fine>[ \t]*<div class="nl-footer-fine">.*?</div>\n)',
+    re.S,
+)
 BODY = re.compile(r'(<body[^>]*>\n)')
 HEADER_END = re.compile(r'(</header>\n)')
 FOOTER_START = re.compile(r'\n([ \t]*)<footer\b')
@@ -78,33 +112,67 @@ def prefix_of(html):
     return m.group(1) if m else None
 
 
+def is_active(page, href):
+    """The nav link that names the page. Blog pages light up Blog."""
+    if href == "blog/":
+        return page.startswith("blog/") or page == "tools/blog-post.tmpl.html"
+    return page == href
+
+
+def link(prefix, page, href, label, indent):
+    if href == "index.html#tools":
+        target = "#tools" if page == "index.html" else prefix + "index.html#tools"
+    else:
+        target = prefix + href
+    active = ' class="is-active"' if is_active(page, href) else ""
+    return f'{indent}<a href="{target}"{active}>{label}</a>\n'
+
+
+def fix_nav(html, page, prefix):
+    m = NAV.search(html)
+    if not m:
+        return html
+    block = m.group(0)
+    line_start = html.rfind("\n", 0, m.start()) + 1
+    indent = html[line_start:m.start()]
+    cta = NAV_CTA.search(block)
+    i1, i2 = indent + "  ", indent + "    "
+    out = ['<nav class="nl-nav-links">\n']
+    for href, label in NAV_LINKS:
+        out.append(link(prefix, page, href, label, i1))
+    if cta:
+        out.append(i1 + cta.group(0).strip() + "\n")
+    out.append(i1 + '<details class="nl-nav-mobile">\n')
+    out.append(i2 + f'<summary aria-label="Menu">{MENU_SVG}</summary>\n')
+    out.append(i2 + '<div class="nl-nav-mobile-panel">\n')
+    mobile = NAV_LINKS[:-1] + MOBILE_ONLY + NAV_LINKS[-1:]
+    for href, label in mobile:
+        out.append(link(prefix, page, href, label, i2))
+    out.append(i2 + "</div>\n")
+    out.append(i1 + "</details>\n")
+    out.append(indent + "</nav>")
+    return html[: m.start()] + "".join(out) + html[m.end():]
+
+
 def fix_footer(html, prefix):
-    def repl(m):
-        first = m.group(2).splitlines()[0]
-        indent = first[: len(first) - len(first.lstrip())]
-        lines = []
-        for href, label in VERTICALS:
-            lines.append(f'{indent}<a href="{prefix}{href}">{label}</a>\n')
-        return m.group(1) + "".join(lines)
-
-    return FOOTER_COL.sub(repl, html, count=1)
-
-
-def fix_nav(html, page):
-    def fix_block(block):
-        def repl(m):
-            indent, prefix = m.group(1), m.group(2)
-            out = m.group(0)
-            for href, label in NAV_AFTER_GRAB_BARS:
-                if f'href="{prefix}{href}"' in block:
-                    continue
-                active = ' class="is-active"' if page == href else ""
-                out += f'{indent}<a href="{prefix}{href}"{active}>{label}</a>\n'
-            return out
-
-        return NAV_GRAB.sub(repl, block)
-
-    return NAV.sub(lambda m: fix_block(m.group(0)), html, count=1)
+    m = FOOTER_COLS_RE.search(html)
+    if not m:
+        return html
+    opening = m.group("open")
+    indent = opening[: len(opening) - len(opening.lstrip())]
+    c, h = indent + "  ", indent + "    "
+    lines = []
+    for col in FOOTER_COLS:
+        lines.append(c + '<div class="nl-footer-col">\n')
+        for heading, links in col:
+            lines.append(h + f'<div class="nl-footer-col-h">{heading}</div>\n')
+            for href, label in links:
+                lines.append(h + f'<a href="{prefix}{href}">{label}</a>\n')
+        lines.append(c + "</div>\n")
+    fine = m.group("fine")
+    fine_indent = fine[: len(fine) - len(fine.lstrip())]
+    new = opening + "".join(lines).rstrip("\n") + m.group("close") + fine_indent + FINE + "\n"
+    return html[: m.start()] + new + html[m.end():]
 
 
 def fix_landmarks(html):
@@ -143,7 +211,7 @@ def main():
             print(f"  skip (no Grab bars link): {path.relative_to(ROOT)}")
             continue
         page = path.relative_to(ROOT).as_posix()
-        new = fix_landmarks(fix_nav(fix_footer(html, prefix), page))
+        new = fix_landmarks(fix_nav(fix_footer(html, prefix), page, prefix))
         if new != html:
             path.write_text(new, encoding="utf-8")
             changed += 1

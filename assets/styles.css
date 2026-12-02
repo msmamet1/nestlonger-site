@@ -365,7 +365,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-figure { margin-top: 8px; }
 .nl-figure img {
   width: 100%; border-radius: 10px; border: 1px solid var(--nl-border);
-  filter: saturate(0.85) contrast(0.96) brightness(1.02) sepia(0.04);
 }
 .nl-figure figcaption {
   font-size: var(--nl-type-fine); color: var(--nl-mid); margin-top: 10px;
@@ -507,7 +506,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border: 1px solid var(--nl-border);
   background-size: cover;
   background-position: center 35%;
-  filter: saturate(0.85) contrast(0.96) brightness(1.02) sepia(0.04);
 }
 
 .nl-vert-grid {
@@ -531,7 +529,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   width: 100%; height: 240px;
   display: block; object-fit: cover; object-position: center;
   border-bottom: 1px solid var(--nl-border);
-  filter: saturate(0.85) contrast(0.96) brightness(1.02) sepia(0.04);
 }
 /* 5.4 framing, grab-bars card only. Portrait source in a landscape slot, so
    object-position picks the visible band; 65% biases it to fixture level (basin
@@ -784,7 +781,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border-radius: var(--nl-radius-l);
   border: 1px solid var(--nl-border);
   display: block; object-fit: cover; object-position: center;
-  filter: saturate(0.85) contrast(0.96) brightness(1.02) sepia(0.04);
 }
 .nl-founder-name {
   font-family: var(--nl-font-serif); font-weight: 400;
@@ -906,7 +902,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .nl-figure-wide img {
   width: 100%; display: block;
-  filter: saturate(0.85) contrast(0.96) brightness(1.02) sepia(0.04);
 }
 .nl-figure-wide figcaption {
   background: var(--nl-cream);
@@ -932,7 +927,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border-radius: var(--nl-radius-l);
   border: 1px solid var(--nl-border);
   display: block; object-fit: cover; object-position: center;
-  filter: saturate(0.85) contrast(0.96) brightness(1.02) sepia(0.04);
 }
 /* Same portrait source and same reasoning as .nl-vert-card-img--grab: 65% seats
    the basin and the wainscot line rather than empty ceiling. The ADU source is
@@ -1468,7 +1462,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border-radius: var(--nl-radius-l);
   border: 1px solid var(--nl-border);
   object-fit: cover; object-position: center;
-  filter: saturate(0.85) contrast(0.96) brightness(1.02) sepia(0.04);
 }
 .nl-founder-moment-copy .nl-eyebrow { margin-bottom: 10px; }
 .nl-founder-moment .nl-founder-name {
@@ -1512,7 +1505,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   width: 56px; height: 56px; border-radius: 50%;
   object-fit: cover; object-position: center top;
   border: 1px solid var(--nl-border);
-  filter: saturate(0.85) contrast(0.96) brightness(1.02) sepia(0.04);
 }
 .nl-rail-quote {
   font-family: var(--nl-font-serif); font-size: var(--nl-type-small); line-height: 1.5;
@@ -1778,7 +1770,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   font-family: var(--nl-font-serif); font-style: italic; font-size: var(--nl-type-h4);
   line-height: 1.45; color: var(--nl-cream); max-width: 34ch;
 }
-.nl-section-dark .nl-pull em { color: var(--nl-terracotta); font-style: italic; }
+.nl-section-dark .nl-pull em { color: var(--nl-sage-light); font-style: italic; } /* Terracotta on charcoal is 4.0:1 at this size */
 .nl-section-dark .nl-pull-attr {
   display: block; margin-top: 14px; font-family: var(--nl-font-sans); font-style: normal;
   font-size: var(--nl-type-fine); color: var(--nl-light); letter-spacing: 0.06em; text-transform: uppercase;
@@ -1791,7 +1783,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   width: 52px; height: 52px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
   background: var(--nl-terracotta-light); color: var(--nl-terracotta);
-  font-size: var(--nl-type-h4); font-weight: 700; letter-spacing: 0;
+  /* 20px kept raw: bold at 18.66px and up is large text, so the Terracotta numeral meets the 3:1 floor at every width. */
+  font-size: 20px; font-weight: 700; letter-spacing: 0;
   margin-bottom: 20px; position: relative;
 }
 .nl-steps .nl-step:not(:last-child) .nl-step-num::after {
@@ -1868,6 +1861,23 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-footer-blurb { font-size: var(--nl-type-small); }
 .nl-footer-fine {
   display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+
+/* --- Product pages (piece 4): proof row, cards with chips, no photo grading --- */
+.nl-trust { background: transparent; border-top: none; border-bottom: 1px solid var(--nl-border); }
+.nl-trust .nl-hero-proof {
+  max-width: var(--nl-content-max); margin: 0 auto; padding: 18px var(--nl-page-pad);
+  border-top: none; justify-content: center; gap: 10px 36px;
+}
+.nl-ins-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.nl-ins-card { border-radius: var(--nl-radius-l); padding: 26px 28px; }
+.nl-ins-card .nl-icon { width: 40px; height: 40px; border-radius: 10px; margin-bottom: 16px; }
+.nl-ins-card .nl-icon svg { width: 20px; height: 20px; }
+.nl-ins-name { font-size: var(--nl-type-h4); margin-bottom: 10px; }
+.nl-footer-col a + .nl-footer-col-h { margin-top: 22px; }
+@media (max-width: 880px) {
+  .nl-trust .nl-hero-proof { padding: 14px var(--nl-page-pad-mobile); justify-content: flex-start; }
+  .nl-ins-grid { grid-template-columns: 1fr; }
 }
 
 /* --- Responsive --- */
