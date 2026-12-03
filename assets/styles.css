@@ -1244,7 +1244,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-post-cta p { font-size: var(--nl-type-small); color: var(--nl-mid); margin-bottom: 18px; }
 
 /* ===== POST COMPONENTS =====
-   Shared building blocks for posts (spec post-components, 2026-11-30). Written
+   Shared building blocks for posts (2026-11-30). Written
    as plain HTML in a post's markdown; class names and markup are in
    tools/post-components.md. Every component reads correctly with JavaScript off: the
    small script in tools/blog-post.tmpl.html only adds bars, a count and the

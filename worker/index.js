@@ -15,8 +15,7 @@
  * Secrets:   SLACK_WEBHOOK_URL (optional), IP_SALT (optional),
  *            CC_ROUTINE_TOKEN_DECISIONS (optional): the API token of the NestLonger
  *            decisions routine. When set, every stored family lead fires that routine,
- *            which acknowledges the lead and alerts Matthew (msmamet1/nestlonger,
- *            routines/nestlonger-decisions.md). The fire carries no text and no lead
+ *            which acknowledges the lead and alerts Matthew. The fire carries no text and no lead
  *            data: the routine reads the lead from D1.
  *
  * Deliberately no CAPTCHA: Turnstile would reintroduce the third-party script this
@@ -57,7 +56,7 @@ const FORMS = {
   },
 };
 
-// The NestLonger decisions routine (msmamet1/nestlonger, wake-rules.md).
+// The NestLonger decisions routine.
 const DECISIONS_ROUTINE_FIRE =
   'https://api.anthropic.com/v1/claude_code/routines/trig_015JKjS56yAJ82y4P1noaMqG/fire';
 
