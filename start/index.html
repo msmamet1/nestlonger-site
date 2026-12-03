@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Where to start - NestLonger</title>
+  <meta name="description" content="A few questions about your family's situation, then a clear first step." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://www.nestlonger.com/start/" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" />
+  <link rel="stylesheet" href="../assets/styles.css?v=7776d86fdf" />
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    if (navigator.webdriver) window['ga-disable-G-D2CB1LRG5P'] = true;
+    gtag('config', 'G-D2CB1LRG5P');
+  </script>
+</head>
+<body id="top">
+  <a class="nl-skip" href="#main">Skip to content</a>
+
+  <header class="nl-nav">
+    <div class="nl-nav-inner">
+      <a href="../index.html" class="nl-wordmark" aria-label="NestLonger">Nest<span>Longer</span></a>
+      <nav class="nl-nav-links">
+        <a href="../grab-bars.html">Grab bars</a>
+        <a href="../bathroom-safety.html">Bathroom safety</a>
+        <a href="../adus.html">ADUs</a>
+        <a href="../paying-for-it.html">Paying for it</a>
+        <a href="../index.html#tools">Free tools</a>
+        <a href="../blog/">Blog</a>
+        <details class="nl-nav-mobile">
+          <summary aria-label="Menu"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg></summary>
+          <div class="nl-nav-mobile-panel">
+          <a href="../grab-bars.html">Grab bars</a>
+          <a href="../bathroom-safety.html">Bathroom safety</a>
+          <a href="../adus.html">ADUs</a>
+          <a href="../paying-for-it.html">Paying for it</a>
+          <a href="../index.html#tools">Free tools</a>
+          <a href="../partners.html">For partners</a>
+          <a href="../blog/">Blog</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+  <section class="nl-form-page nl-start">
+    <div class="nl-form-inner">
+      <div class="nl-start-bar" aria-hidden="true"><span id="nl-start-progress"></span></div>
+
+      <div id="nl-start-app" aria-live="polite"></div>
+
+      <!-- With JavaScript off, the same questions on one page. The script hides this. -->
+      <form id="nl-start-nojs" class="nl-start-nojs" action="/api/start/submit" method="POST">
+        <h1 class="nl-form-h1">Tell us what's going on</h1>
+        <p class="nl-form-lede">A few questions, then where to start. Free.</p>
+        <fieldset class="nl-field">
+          <legend class="nl-label">Who are you asking about?</legend>
+          <label class="nl-start-radio"><input type="radio" name="who" value="mom" required /> My mom</label>
+          <label class="nl-start-radio"><input type="radio" name="who" value="dad" /> My dad</label>
+          <label class="nl-start-radio"><input type="radio" name="who" value="both" /> Both my parents</label>
+          <label class="nl-start-radio"><input type="radio" name="who" value="self" /> Myself</label>
+          <label class="nl-start-radio"><input type="radio" name="who" value="other" /> Someone else in my family</label>
+        </fieldset>
+        <div class="nl-field">
+          <label class="nl-label" for="nl-nojs-zip">Their ZIP code</label>
+          <input class="nl-input" id="nl-nojs-zip" name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" required />
+        </div>
+        <fieldset class="nl-field">
+          <legend class="nl-label">What's on your mind?</legend>
+          <label class="nl-start-radio"><input type="radio" name="topic" value="house" required /> The house and getting around</label>
+          <label class="nl-start-radio"><input type="radio" name="topic" value="money" /> Paying for it</label>
+          <label class="nl-start-radio"><input type="radio" name="topic" value="care" /> Help at home</label>
+          <label class="nl-start-radio"><input type="radio" name="topic" value="paperwork" /> The paperwork, wills and trusts</label>
+          <label class="nl-start-radio"><input type="radio" name="topic" value="alone" /> Feeling alone or cut off</label>
+          <label class="nl-start-radio"><input type="radio" name="topic" value="fall" /> A fall or a hospital stay</label>
+          <label class="nl-start-radio"><input type="radio" name="topic" value="other" /> Something else</label>
+        </fieldset>
+        <div class="nl-field">
+          <label class="nl-label" for="nl-nojs-text">In your own words <span class="nl-label-opt">(optional)</span></label>
+          <textarea class="nl-textarea" id="nl-nojs-text" name="topic_text" rows="3" maxlength="600"></textarea>
+        </div>
+        <fieldset class="nl-field">
+          <legend class="nl-label">Want help with the first step?</legend>
+          <label class="nl-start-radio"><input type="radio" name="path" value="help" required /> Yes, help me get it done</label>
+          <label class="nl-start-radio"><input type="radio" name="path" value="plan" /> No, I'll take it from here</label>
+        </fieldset>
+        <div class="nl-field">
+          <label class="nl-label" for="nl-nojs-name">First name</label>
+          <input class="nl-input" id="nl-nojs-name" name="name" autocomplete="given-name" required />
+        </div>
+        <div class="nl-field">
+          <label class="nl-label" for="nl-nojs-email">Email</label>
+          <input class="nl-input" id="nl-nojs-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="nl-field">
+          <label class="nl-label" for="nl-nojs-phone">Phone <span class="nl-label-opt">(optional, if you want a call)</span></label>
+          <input class="nl-input" id="nl-nojs-phone" name="phone" type="tel" autocomplete="tel" />
+        </div>
+        <div class="nl-hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+          <label for="nl-nojs-website">Company website</label>
+          <input id="nl-nojs-website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name="src" id="nl-nojs-src" value="" />
+        <button type="submit" class="nl-btn nl-btn-primary">See where to start</button>
+        <p class="nl-field-help">How we use what you tell us: <a href="../privacy.html">privacy</a>.</p>
+      </form>
+    </div>
+  </section>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+    var KEY = 'nl_start_v1';
+    var MAX_STEPS = 12;
+    var app = document.getElementById('nl-start-app');
+    var bar = document.getElementById('nl-start-progress');
+    var nojs = document.getElementById('nl-start-nojs');
+    nojs.hidden = true;
+
+    var WHO = [
+      ['mom', 'My mom'], ['dad', 'My dad'], ['both', 'Both my parents'],
+      ['self', 'Myself'], ['other', 'Someone else in my family']
+    ];
+    var TOPICS = [
+      ['house', 'The house and getting around'], ['money', 'Paying for it'], ['care', 'Help at home'],
+      ['paperwork', 'The paperwork, wills and trusts'], ['alone', 'Feeling alone or cut off'],
+      ['fall', 'A fall or a hospital stay'], ['other', 'Something else, in my own words']
+    ];
+    var SRC_TOPIC = {
+      'grab-bars': 'house', 'bathroom-safety': 'house', 'stairlifts-ramps': 'house', 'adus': 'house',
+      'bathroom-check': 'house', 'ramp-calculator': 'house', 'adu-planner': 'house',
+      'paying-for-it': 'money', 'benefits-check': 'money', 'in-home-care': 'care', 'paperwork': 'paperwork'
+    };
+    var THEM = { mom: 'your mom', dad: 'your dad', both: 'your parents', self: 'you', other: 'this person' };
+    var WHERE = { mom: 'Where does your mom live?', dad: 'Where does your dad live?', both: 'Where do your parents live?', self: 'Where do you live?', other: 'Where do they live?' };
+
+    function gtagEv(name, params) { if (window.gtag) window.gtag('event', name, params || {}); }
+
+    // ---------- state ----------
+    var s = load() || fresh();
+    function fresh() {
+      var q = new URLSearchParams(location.search);
+      var src = (q.get('src') || '').slice(0, 80);
+      var zip = /^\d{5}$/.test(q.get('zip') || '') ? q.get('zip') : '';
+      var topic = q.get('topic') || SRC_TOPIC[src] || '';
+      return { v: 1, src: src, who: '', zip: zip, zipFromEntry: !!zip, topic: topic, topicFromEntry: !!topic,
+               topic_text: '', intake: [], pending: null, answer: null, brief: null, path: '', name: '', email: '',
+               claim: '', saved: false, screen: 'who', history: [], started: false };
+    }
+    function load() { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { return null; } }
+    function persist() { try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+    function profile() {
+      return { who: s.who, zip: s.zip, topic: s.topic, topic_text: s.topic_text, src: s.src,
+               intake: s.intake.map(function (x) { return { q: x.q, a: x.a }; }) };
+    }
+    document.getElementById('nl-nojs-src').value = s.src;
+
+    // ---------- navigation ----------
+    function go(screen, opts) {
+      var replace = opts && opts.replace;
+      if (!replace) s.history.push(s.screen);
+      s.screen = screen;
+      persist();
+      if (replace) history.replaceState({ nl: s.history.length }, '', location.href);
+      else history.pushState({ nl: s.history.length }, '', location.href);
+      render();
+    }
+    function back() {
+      if (!s.history.length) return;
+      var prev = s.history.pop();
+      if (s.screen === 'answer') { s.answer = null; s.brief = null; }
+      if (prev === 'intake' && s.intake.length) s.pending = s.intake.pop();
+      else if (prev !== 'intake') s.pending = null;
+      s.screen = prev;
+      persist();
+      render();
+    }
+    window.addEventListener('popstate', function () { back(); });
+
+    function stepNumber() {
+      var base = { who: 1, zip: 2, topic: 3 }[s.screen];
+      if (base) return base;
+      var n = 3 + s.intake.length;
+      if (s.screen === 'intake' || s.screen === 'loading') return n + 1;
+      return { answer: n + 1, path: n + 2, contact: n + 3, save: n + 4, done: n + 4 }[s.screen] || n;
+    }
+    function progress() {
+      var n = stepNumber();
+      bar.style.width = (s.screen === 'done' ? 100 : Math.min(100, Math.round(100 * n / MAX_STEPS))) + '%';
+      gtagEv('flow_step', { step_number: n, screen_id: s.screen });
+    }
+
+    // ---------- small DOM helpers ----------
+    function el(tag, attrs, kids) {
+      var e = document.createElement(tag);
+      for (var k in (attrs || {})) {
+        if (k === 'text') e.textContent = attrs[k];
+        else if (k === 'on') for (var ev in attrs.on) e.addEventListener(ev, attrs.on[ev]);
+        else e.setAttribute(k, attrs[k]);
+      }
+      (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+      return e;
+    }
+    function screen(title, kids, opts) {
+      app.innerHTML = '';
+      var wrap = el('div', { 'class': 'nl-start-screen' });
+      if (s.history.length && !(opts && opts.noBack)) {
+        wrap.appendChild(el('button', { type: 'button', 'class': 'nl-start-back', on: { click: function () { history.back(); } }, text: 'Back' }));
+      }
+      var h = el('h1', { 'class': 'nl-form-h1', tabindex: '-1', text: title });
+      wrap.appendChild(h);
+      kids.forEach(function (k) { if (k) wrap.appendChild(k); });
+      app.appendChild(wrap);
+      h.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+      progress();
+    }
+    function tiles(options, current, onPick) {
+      var box = el('div', { 'class': 'nl-start-tiles' });
+      options.forEach(function (o) {
+        var val = Array.isArray(o) ? o[0] : o, label = Array.isArray(o) ? o[1] : o;
+        box.appendChild(el('button', { type: 'button', 'class': 'nl-start-tile' + (val === current ? ' is-picked' : ''),
+          on: { click: function () { onPick(val, label); } }, text: label }));
+      });
+      return box;
+    }
+    function multiTiles(options, current, onDone) {
+      var picked = (current || '').split(' / ').filter(Boolean);
+      var box = el('div', { 'class': 'nl-start-tiles' });
+      options.forEach(function (o) {
+        var b = el('button', { type: 'button', 'class': 'nl-start-tile' + (picked.indexOf(o) > -1 ? ' is-picked' : ''), 'aria-pressed': String(picked.indexOf(o) > -1), text: o });
+        b.addEventListener('click', function () {
+          var i = picked.indexOf(o);
+          if (i > -1) picked.splice(i, 1); else picked.push(o);
+          b.classList.toggle('is-picked'); b.setAttribute('aria-pressed', String(i === -1));
+        });
+        box.appendChild(b);
+      });
+      var go_ = el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Continue',
+        on: { click: function () { if (picked.length) onDone(picked.join(' / ')); } } });
+      var frag = el('div', {}, [box, go_]);
+      return frag;
+    }
+    function api(path, body) {
+      return fetch('/api/start/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin', body: JSON.stringify(body) })
+        .then(function (r) { return r.json().then(function (j) { j._status = r.status; return j; }); });
+    }
+
+    // ---------- screens ----------
+    function render() {
+      if (!s.started) { s.started = true; persist(); gtagEv('flow_start', { src: s.src || 'direct' }); }
+      var f = SCREENS[s.screen] || SCREENS.who;
+      f();
+    }
+
+    var SCREENS = {
+      who: function () {
+        screen('Who are you asking about?', [tiles(WHO, s.who, function (v) {
+          s.who = v;
+          go(s.zipFromEntry ? (s.topicFromEntry ? 'intake' : 'topic') : 'zip');
+        })]);
+      },
+      zip: function () {
+        var input = el('input', { 'class': 'nl-input', inputmode: 'numeric', maxlength: '5', autocomplete: 'postal-code', 'aria-label': 'ZIP code', value: s.zip });
+        var err = el('p', { 'class': 'nl-start-err', role: 'alert' });
+        function next() {
+          var v = input.value.trim();
+          if (!/^\d{5}$/.test(v)) { err.textContent = 'Please enter a 5-digit ZIP code.'; return; }
+          s.zip = v;
+          go(s.topicFromEntry ? 'intake' : 'topic');
+        }
+        input.addEventListener('keydown', function (e) { if (e.key === 'Enter') next(); });
+        screen(WHERE[s.who] || WHERE.other, [
+          el('div', { 'class': 'nl-field' }, [input]), err,
+          el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Continue', on: { click: next } })
+        ]);
+      },
+      topic: function () {
+        var text = el('textarea', { 'class': 'nl-textarea', rows: '3', maxlength: '600', 'aria-label': 'In your own words', placeholder: 'What is going on?' });
+        text.value = s.topic_text || '';
+        var own = el('div', { 'class': 'nl-start-own', hidden: '' }, [text,
+          el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Continue',
+            on: { click: function () { s.topic_text = text.value.trim(); if (s.topic_text) go('intake'); } } })]);
+        screen("What's on your mind?", [tiles(TOPICS, s.topic, function (v) {
+          s.topic = v;
+          if (v === 'other') { own.hidden = false; text.focus(); return; }
+          s.topic_text = '';
+          go('intake');
+        }), own]);
+        if (s.topic === 'other') own.hidden = false;
+      },
+      intake: function () {
+        if (s.pending && s.pending.question) return showQuestion(s.pending);
+        screen('One moment...', [el('p', { 'class': 'nl-form-lede', text: 'Picking the next question.' })], { noBack: true });
+        api('next', { profile: profile() }).then(function (r) {
+          if (s.screen !== 'intake') return;
+          if (r.done || !r.question) { s.pending = null; go('answer', { replace: true }); return; }
+          s.pending = { q: r.question.text, question: r.question, a: '' };
+          persist();
+          showQuestion(s.pending);
+        }).catch(function () { s.pending = null; go('answer', { replace: true }); });
+      },
+      answer: function () {
+        if (s.answer) return showAnswer();
+        screen('Putting your answer together...', [el('p', { 'class': 'nl-form-lede', text: 'This takes a few seconds.' })], { noBack: true });
+        api('answer', { profile: profile() }).then(function (r) {
+          if (s.screen !== 'answer') return;
+          s.answer = r.answer; s.brief = r.brief || null; persist();
+          gtagEv('flow_answer', { topics: 1, steps: (r.answer && r.answer.steps || []).length, source: r.source || '' });
+          showAnswer();
+        }).catch(function () {
+          app.innerHTML = '';
+          app.appendChild(el('p', { 'class': 'nl-start-err', text: 'Something went wrong on our end. Please try again.' }));
+        });
+      },
+      path: function () {
+        screen('Want help with the first step?', [tiles([['help', 'Yes, help me get it done'], ['plan', "No, I'll take it from here"]], s.path, function (v) {
+          s.path = v; go('contact');
+        })]);
+      },
+      contact: function () {
+        var name = el('input', { 'class': 'nl-input', autocomplete: 'given-name', id: 'nl-st-name', value: s.name || '' });
+        var email = el('input', { 'class': 'nl-input', type: 'email', autocomplete: 'email', id: 'nl-st-email', value: s.email || '' });
+        var phone = el('input', { 'class': 'nl-input', type: 'tel', autocomplete: 'tel', id: 'nl-st-phone' });
+        var hp = el('input', { name: 'website', tabindex: '-1', autocomplete: 'off' });
+        var err = el('p', { 'class': 'nl-start-err', role: 'alert' });
+        var btn = el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Continue' });
+        btn.addEventListener('click', function () {
+          var n = name.value.trim(), e = email.value.trim();
+          if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { err.textContent = 'Please add your first name and a working email.'; return; }
+          btn.disabled = true;
+          api('submit', { profile: profile(), answer: s.answer, brief: s.brief, path: s.path, name: n, email: e, phone: phone.value.trim(), website: hp.value })
+            .then(function (r) {
+              btn.disabled = false;
+              if (!r.ok) { err.textContent = r.error || 'Something went wrong. Please try again.'; return; }
+              s.name = n; s.email = e; s.claim = r.claim || ''; persist();
+              gtagEv('flow_complete', { path: s.path });
+              go('save');
+            })
+            .catch(function () { btn.disabled = false; err.textContent = 'Something went wrong. Please try again.'; });
+        });
+        var hpBox = el('div', { 'class': 'nl-hp', 'aria-hidden': 'true', style: 'position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden' }, [hp]);
+        screen('Where should we send this?', [
+          el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-name', text: 'First name' }), name]),
+          el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-email', text: 'Email' }), email]),
+          s.path === 'help' ? el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-phone' }, ['Phone ', el('span', { 'class': 'nl-label-opt', text: "(optional, if you'd like a call)" })]), phone]) : null,
+          hpBox, err, btn,
+          el('p', { 'class': 'nl-field-help' }, ['How we use what you tell us: ', el('a', { href: '../privacy.html', text: 'privacy' }), '.'])
+        ]);
+      },
+      save: function () {
+        var pw = el('input', { 'class': 'nl-input', type: 'password', autocomplete: 'new-password', id: 'nl-st-pw', minlength: '12' });
+        var err = el('p', { 'class': 'nl-start-err', role: 'alert' });
+        var btn = el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Save my progress' });
+        btn.addEventListener('click', function () {
+          if (pw.value.length < 12) { err.textContent = 'Use at least 12 characters.'; return; }
+          btn.disabled = true;
+          api('save', { claim: s.claim, password: pw.value }).then(function (r) {
+            btn.disabled = false;
+            if (!r.ok) { err.textContent = r.error || 'Something went wrong. Please try again.'; return; }
+            s.saved = true; s.claim = ''; persist();
+            gtagEv('flow_save', { saved: 'yes' });
+            go('done');
+          }).catch(function () { btn.disabled = false; err.textContent = 'Something went wrong. Please try again.'; });
+        });
+        screen('Save your progress?', [
+          el('p', { 'class': 'nl-form-lede', text: 'Pick a password to come back to your answer and add to it later.' }),
+          el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', text: 'Username' }), el('p', { 'class': 'nl-start-user', text: s.email })]),
+          el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-pw', text: 'Password (12 characters or more)' }), pw]),
+          err, btn,
+          el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Not now',
+            on: { click: function () { gtagEv('flow_save', { saved: 'no' }); go('done'); } } })
+        ], { noBack: true });
+      },
+      done: function () {
+        var kids = [];
+        kids.push(el('p', { 'class': 'nl-form-lede', text: s.path === 'help'
+          ? "We have your request. We'll follow up by email."
+          : 'Your answer is below.' }));
+        if (s.saved) kids.push(el('p', {}, ['Saved. Come back anytime: ', el('a', { href: 'plan/', text: 'your plan' }), '.']));
+        kids.push(answerBlock());
+        kids.push(el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Start a new question',
+          on: { click: function () { sessionStorage.removeItem(KEY); s = fresh(); s.history = []; persist(); render(); } } }));
+        screen('Thanks, ' + (s.name || 'and welcome') + '.', kids, { noBack: true });
+      }
+    };
+
+    function showQuestion(p) {
+      var q = p.question;
+      var prev = p.a || '';
+      var pick = function (val, label) {
+        s.intake.push({ q: q.text, a: label || val, question: q });
+        s.pending = null;
+        persist();
+        go('intake');
+      };
+      screen(q.text, [q.multi ? multiTiles(q.options, prev, function (v) { pick(v, v); }) : tiles(q.options, prev, pick)]);
+    }
+
+    function answerBlock() {
+      var a = s.answer || { steps: [] };
+      var list = el('ol', { 'class': 'nl-start-steps' });
+      a.steps.forEach(function (st, i) {
+        var li = el('li', { 'class': i === 0 ? 'is-first' : '' }, [
+          el('a', { href: st.href, target: '_blank', rel: 'noopener', text: st.title }),
+          el('p', { text: st.text })
+        ]);
+        if (st.rate) {
+          li.appendChild(el('p', { 'class': 'nl-start-rate' }, [
+            'Published estimate: ' + st.rate.range + ', ' + st.rate.unit + ' (',
+            el('a', { href: st.rate.url, target: '_blank', rel: 'noopener', text: st.rate.source }),
+            '). Not a quote.'
+          ]));
+        }
+        list.appendChild(li);
+      });
+      var box = el('div', { 'class': 'nl-start-answer' });
+      if (a.summary) box.appendChild(el('p', { 'class': 'nl-start-summary', text: a.summary }));
+      if (a.out_of_area) box.appendChild(el('p', { 'class': 'nl-start-note', text: 'NestLonger is starting in Massachusetts, so some of these pages are about Massachusetts rules and programs.' }));
+      box.appendChild(list);
+      return box;
+    }
+
+    function showAnswer() {
+      screen('Here is where to start', [answerBlock(),
+        el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Continue', on: { click: function () { go('path'); } } })]);
+    }
+
+    history.replaceState({ nl: 0 }, '', location.href);
+    render();
+  })();
+  </script>
+
+  <footer class="nl-footer">
+    <div class="nl-footer-inner">
+      <div class="nl-footer-brand">
+        <div class="nl-wordmark nl-wordmark-footer">Nest<span>Longer</span></div>
+        <div class="nl-footer-tag">Stay home, safely.</div>
+        <p class="nl-footer-blurb">
+          NestLonger helps adult children get ahead of the hard stuff, connecting families with certified professionals before the crisis forces their hand.
+        </p>
+      </div>
+      <div class="nl-footer-cols">
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">The home</div>
+          <a href="../grab-bars.html">Grab bars</a>
+          <a href="../bathroom-safety.html">Bathroom safety</a>
+          <a href="../stairlifts-ramps.html">Stair lifts and ramps</a>
+          <a href="../adus.html">ADUs</a>
+          <a href="../towns/">Town ADU rules</a>
+          <a href="../adu-permits/">ADU permit data</a>
+          <a href="../contractors/">Check a contractor</a>
+        </div>
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">The money</div>
+          <a href="../paying-for-it.html">Paying for it</a>
+          <div class="nl-footer-col-h">The care</div>
+          <a href="../in-home-care.html">In-home care</a>
+          <div class="nl-footer-col-h">The paperwork</div>
+          <a href="../paperwork.html">The paperwork</a>
+        </div>
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">Free tools</div>
+          <a href="../readiness/">Readiness check</a>
+          <a href="../benefits-check/">Benefits check</a>
+          <a href="../bathroom-check/">Bathroom check</a>
+          <a href="../adu-planner/">ADU planner</a>
+          <a href="../ramp-calculator/">Ramp calculator</a>
+          <a href="../bathroom-measurements/">Bathroom measurements</a>
+          <a href="../doorways/">Doorway measurements</a>
+          <a href="../handrails/">Handrail measurements</a>
+          <a href="../reach-and-counters/">Counter and reach measurements</a>
+          <a href="../bed-rails/">Bed rail safety</a>
+        </div>
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">Company</div>
+          <a href="../about.html">About</a>
+          <a href="../blog/">Blog</a>
+          <a href="../partners.html">For partners</a>
+          <a href="../privacy.html">Privacy policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="nl-footer-fine"><span>© 2026 NestLonger.</span><span>The home you love, for as long as possible.</span></div>
+  </footer>
+</body>
+</html>

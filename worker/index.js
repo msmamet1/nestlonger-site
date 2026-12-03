@@ -10,8 +10,11 @@
  *   POST /api/lead       families        -> leads
  *   POST /api/partner    contractors     -> partners
  *   POST /api/subscribe  newsletter      -> subscribers
+ *   /api/start/*         the onboarding flow at /start/ (see the START section below)
  *
  * Bindings:  DB (D1: nestlonger-leads)
+ *            ANTHROPIC_API_KEY (secret): the onboarding flow's model calls. Without it
+ *            the flow runs on its fixed questions and fixed answers.
  * Secrets:   SLACK_WEBHOOK_URL (optional), IP_SALT (optional),
  *            CC_ROUTINE_TOKEN_DECISIONS (optional): the API token of the NestLonger
  *            decisions routine. When set, every stored family lead fires that routine,
@@ -63,6 +66,7 @@ const DECISIONS_ROUTINE_FIRE =
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith(START_PREFIX)) return handleStart(request, env, ctx, url);
     const config = FORMS[url.pathname];
 
     if (!config) return new Response('Not found', { status: 404 });
@@ -243,4 +247,785 @@ async function notifySlack(env, label, values, createdAt) {
     console.error('Slack notify failed', String(err));
     return false;
   }
+}
+
+/* ===================================================================== START
+ * The onboarding flow at /start/.
+ *
+ *   POST /api/start/next     answers so far -> the next question, or done
+ *   POST /api/start/answer   answers so far -> the answer: summary and steps
+ *   POST /api/start/submit   answers + contact -> profile, lead or subscriber, case brief
+ *                            (JSON from the page, or a plain form post with JavaScript off)
+ *   POST /api/start/save     one-time claim + password -> account and session cookie
+ *   POST /api/start/login    email + password -> session cookie
+ *   GET  /api/start/me       session -> the saved profile and answer
+ *   POST /api/start/logout   ends the session
+ *   POST /api/start/delete   deletes the account, profile and case briefs
+ *
+ * Nothing is stored before /submit. Name, email and phone never go to the model.
+ * Every model call has a fixed fallback, and the model stops at the monthly ceiling.
+ */
+
+const START_PREFIX = '/api/start/';
+const ANTHROPIC_URL = 'https://api.anthropic.com/v1/messages';
+const MODEL_INTAKE = 'claude-haiku-5-5';
+const MODEL_ANSWER = 'claude-sonnet-5-5';
+const MODEL_CHECK = 'claude-haiku-5-5';
+// USD per million tokens, input and output (Claude API list prices, 2026-11).
+const MODEL_PRICE = { 'claude-haiku-5-5': [0.10, 0.50], 'claude-sonnet-5-5': [2.00, 10.00] };
+const MONTHLY_CEILING_USD = 50; // Matthew, 2026-12-03. Raised only by Matthew.
+const INTAKE_TIMEOUT_MS = 4000;
+const ANSWER_TIMEOUT_MS = 25000;
+const INTAKE_MAX = 5;
+const MODEL_CALLS_PER_HOUR = 60; // per hashed IP
+const PBKDF2_ITERATIONS = 100000; // the Workers WebCrypto maximum
+const SESSION_DAYS = 30;
+const CLAIM_MINUTES = 60;
+const PAGES_URL = `${SITE}/start/pages.json`;
+
+const WHO = {
+  mom: { them: 'your mom', they: 'she', their: 'her' },
+  dad: { them: 'your dad', they: 'he', their: 'his' },
+  both: { them: 'your parents', they: 'they', their: 'their' },
+  self: { them: 'you', they: 'you', their: 'your' },
+  other: { them: 'this person', they: 'they', their: 'their' },
+};
+
+// Fixed questions per topic: the fallback when the model is off, slow, or over budget,
+// and the required fields the model is told to learn. {them} {they} {their} follow `who`.
+const TOPICS = {
+  house: {
+    label: 'The house and getting around',
+    required: 'which room or stairs, what worries them (getting in and out, steps, slippery floors), who owns the home, whether there is a full bathroom on the main floor, how soon',
+    fixed: [
+      { id: 'where', text: 'Where is the trouble?', options: ['The bathroom', 'Stairs inside the house', 'Steps into the house', 'Getting around in general'] },
+      { id: 'own', text: 'Who owns the home?', options: ['Owned', 'Rented', 'Living with family'] },
+      { id: 'when', text: 'How soon does this need to happen?', options: ['As soon as possible', 'In the next few months', 'Just planning ahead'] },
+    ],
+  },
+  money: {
+    label: 'Paying for it',
+    required: 'what needs paying for (care at home, a change to the house, everyday bills), whether they served in the military, whether they already have MassHealth, how soon',
+    fixed: [
+      { id: 'what', text: 'What needs paying for?', options: ['Help at home', 'A change to the house', 'Everyday bills', 'Not sure yet'] },
+      { id: 'vet', text: 'Did {them} serve in the military?', options: ['Yes', 'No', 'Not sure'] },
+      { id: 'mh', text: 'Do {them} have MassHealth now?', options: ['Yes', 'No', 'Not sure'] },
+    ],
+  },
+  care: {
+    label: 'Help at home',
+    required: 'what kind of help (everyday tasks like bathing and dressing, chores and meals and rides, nursing or therapy), how many days a week, how it is paid for today, whether anyone helps now',
+    fixed: [
+      { id: 'kind', text: 'What kind of help?', options: ['Bathing, dressing and getting around', 'Chores, meals and rides', 'Nursing or therapy at home', 'Not sure'] },
+      { id: 'days', text: 'How often is help needed?', options: ['A few hours a week', 'Most days', 'Every day', 'Not sure'] },
+      { id: 'now', text: 'Is anyone helping now?', options: ['Family helps', 'A paid helper or agency', 'No one yet'] },
+    ],
+  },
+  paperwork: {
+    label: 'The paperwork, wills and trusts',
+    required: 'which documents are signed (health care proxy, power of attorney, will, trust), whether the person can still sign for themself, what prompted the question',
+    fixed: [
+      { id: 'signed', text: 'Which of these are already signed?', multi: true, options: ['Health care proxy', 'Power of attorney', 'A will', 'A trust', 'None of these', 'Not sure'] },
+      { id: 'sign', text: 'Can {them} still sign papers for {themself}?', options: ['Yes', 'It is getting harder', 'No', 'Not sure'] },
+    ],
+  },
+  alone: {
+    label: 'Feeling alone or cut off',
+    required: 'whether they live alone, whether they still drive, how often they see people, what they used to enjoy',
+    fixed: [
+      { id: 'alone', text: 'Do {them} live alone?', options: ['Yes', 'No'] },
+      { id: 'drive', text: 'Do {them} still drive?', options: ['Yes', 'No', 'Only short trips'] },
+      { id: 'see', text: 'How often is there someone to see or talk to?', options: ['Every day or nearly', 'Once or twice a week', 'Rarely'] },
+    ],
+  },
+  fall: {
+    label: 'A fall or a hospital stay',
+    required: 'when it happened, whether they are home or still in the hospital or rehab, whether a discharge date is set, what they need help with now',
+    fixed: [
+      { id: 'where', text: 'Where are things right now?', options: ['Home again', 'Still in the hospital', 'In rehab or a nursing facility'] },
+      { id: 'need', text: 'What is hardest right now?', options: ['Getting around the house safely', 'Bathing and dressing', 'Meals and everyday chores', 'Not sure'] },
+      { id: 'when', text: 'When did it happen?', options: ['In the last week', 'In the last month', 'Longer ago'] },
+    ],
+  },
+  other: {
+    label: 'Something else',
+    required: 'what the situation is, what has already been tried, what would help first',
+    fixed: [
+      { id: 'area', text: 'Which is closest?', options: ['The house', 'Money', 'Care and help at home', 'Legal papers', 'Not sure'] },
+    ],
+  },
+};
+const TOPIC_KEYS = Object.keys(TOPICS);
+
+// Fixed answers per topic: the steps the page shows when the model is off, and the
+// pages the model may cite. Paths are site paths; every one is a live page.
+const FIXED_STEPS = {
+  house: [
+    { href: '/grab-bars.html', title: 'Start with grab bars', text: 'Where grab bars go in the bathroom and how they are installed.' },
+    { href: '/bathroom-safety.html', title: 'Look at the tub or shower', text: 'Tub-to-shower conversions, walk-in tubs and roll-in showers.' },
+    { href: '/stairlifts-ramps.html', title: 'Plan for the stairs', text: 'Ramps, stair lifts and home elevators, and how to choose.' },
+    { href: '/contractors/', title: 'Check a contractor before anyone starts', text: 'How to check a Massachusetts contractor.' },
+  ],
+  money: [
+    { href: '/benefits-check/', title: 'See which programs to ask about', text: 'A short check of the public programs that may help.' },
+    { href: '/paying-for-it.html', title: 'Read how families pay for it', text: 'Public programs, financing and what each option costs to use.' },
+  ],
+  care: [
+    { href: '/in-home-care.html#kinds', title: 'Know the kinds of help at home', text: 'Home care, home health and care management, and how they differ.' },
+    { href: '/in-home-care.html#questions', title: 'Ask an agency the right questions', text: 'What to ask a home care agency before anyone starts.' },
+    { href: '/paying-for-it.html', title: 'Work out how to pay for it', text: 'The public programs to check before paying privately.' },
+  ],
+  paperwork: [
+    { href: '/paperwork.html', title: 'Get the core documents signed', text: 'The health care proxy and power of attorney, as Massachusetts law states them.' },
+  ],
+  alone: [
+    { href: '/in-home-care.html#kinds', title: 'Look at help that brings people in', text: 'Chores, meals, rides and companionship are kinds of help at home.' },
+  ],
+  fall: [
+    { href: '/readiness/', title: 'Make a list of what to look at first', text: 'Twelve questions about the house, money and care, with a list of first steps.' },
+    { href: '/grab-bars.html', title: 'Make the bathroom safer', text: 'Grab bars are the first change in the bathroom.' },
+    { href: '/in-home-care.html#kinds', title: 'Line up help at home', text: 'The kinds of help at home and how to check an agency.' },
+  ],
+  other: [
+    { href: '/readiness/', title: 'Start with the readiness check', text: 'Twelve questions about the house, money and care, with a list of first steps.' },
+  ],
+};
+// A general next step for situations no page covers. No named business.
+const GENERAL_STEP = {
+  href: 'https://www.mass.gov/info-details/find-your-local-council-on-aging',
+  title: 'Call the local Council on Aging',
+  text: 'Every Massachusetts town has a Council on Aging; the state keeps the list.',
+};
+
+// Published cost ranges, each named and linked to its source.
+// A row is shown only when `confirmed` is the date it was read on its page.
+const RATE_CARD = [
+  { job: 'stairlift_straight', words: ['stair lift', 'stairlift'], range: '$3,300 to $5,000', unit: 'installed, straight stair lift, single flight', source: 'Savaria, "How much does a curved stairlift cost in 2026"', url: 'https://www.savaria.com/news/how-much-does-a-curved-stairlift-cost-in-2026', confirmed: '2026-12-03' },
+  { job: 'stairlift_curved', words: ['curved'], range: '$10,000 to $25,000', unit: 'installed, curved stair lift', source: 'Savaria, "How much does a curved stairlift cost in 2026"', url: 'https://www.savaria.com/news/how-much-does-a-curved-stairlift-cost-in-2026', confirmed: '2026-12-03' },
+  { job: 'home_care_hourly', words: ['home aide', 'home care'], range: '$24.81 to $28.01 an hour', unit: 'Massachusetts average starting and top rates for a home aide, December 2026', source: 'Care.com, home aide cost in Massachusetts', url: 'https://www.care.com/cost/home-aides/marshfield-ma', confirmed: '2026-12-03' },
+  { job: 'grab_bar', words: ['grab bar'], range: '', unit: 'per bar, installed', source: 'HomeGuide', url: 'https://homeguide.com/costs/grab-bar-installation-cost', confirmed: '' },
+  { job: 'ramp', words: ['ramp'], range: '', unit: 'per linear foot, installed', source: 'Angi', url: 'https://angi.com/articles/how-much-does-it-cost-build-handicap-ramp.htm', confirmed: '' },
+];
+const RATES = RATE_CARD.filter((r) => r.confirmed && r.range);
+
+// Words the brand guide never says, and claims the site never makes. Checked on every
+// model answer before it is shown; a hit falls back to the fixed answer.
+const NEVER_SAY = [/loved one/i, /\bseniors?\b/i, /\belderly\b/i, /\bjourney\b/i, /\bseamless/i, /\brobust\b/i, /\bholistic\b/i, /empowering families/i];
+const CLAIM_WORDS = [/\bqualif(y|ies|ied)\b/i, /\bcover(s|ed|age)?\b/i, /\breimburs/i, /\bwill pay\b/i, /\bguarantee/i, /\bcertified\b/i, /\bendorse/i, /\bmost\b/i, /\bmany\b/i, /\busually\b/i, /\boften\b/i, /\bcommonly\b/i, /\bwe recommend [A-Z]/];
+
+async function handleStart(request, env, ctx, url) {
+  const route = url.pathname.slice(START_PREFIX.length).replace(/\/$/, '');
+  try {
+    if (route === 'me' && request.method === 'GET') return await startMe(request, env);
+    if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+    if (route === 'submit') return await startSubmit(request, env, ctx);
+    if (route === 'login') return await startLogin(request, env);
+    if (route === 'logout') return await startLogout(request, env);
+    let body;
+    try { body = await request.json(); } catch { return json({ error: 'Bad request' }, 400); }
+    if (route === 'next') return json(await startNext(request, env, body));
+    if (route === 'answer') return json(await startAnswer(request, env, ctx, body));
+    if (route === 'save') return await startSave(request, env, body);
+    if (route === 'delete') return await startDelete(request, env);
+    return json({ error: 'Not found' }, 404);
+  } catch (err) {
+    console.error('start route failed', route, String(err));
+    return json({ error: 'Something went wrong on our end. Please try again.' }, 500);
+  }
+}
+
+function json(obj, status = 200, headers = {}) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers },
+  });
+}
+
+// ---------- the profile coming in from the page ----------
+
+function cleanProfile(raw) {
+  const p = raw && typeof raw === 'object' ? raw : {};
+  const who = WHO[p.who] ? p.who : 'other';
+  const topic = TOPICS[p.topic] ? p.topic : 'other';
+  const zip = /^\d{5}$/.test(String(p.zip || '')) ? String(p.zip) : '';
+  const intake = Array.isArray(p.intake) ? p.intake.slice(0, INTAKE_MAX + 4).map((x) => ({
+    q: String((x && x.q) || '').slice(0, 300),
+    a: String((x && x.a) || '').slice(0, 400),
+  })).filter((x) => x.q && x.a) : [];
+  return {
+    who, topic, zip,
+    out_of_area: zip ? (isMassachusettsZip(zip) ? 0 : 1) : 0,
+    topic_text: String(p.topic_text || '').slice(0, 600),
+    src: String(p.src || '').slice(0, 80),
+    intake,
+  };
+}
+
+function isMassachusettsZip(zip) {
+  const n = Number(zip.slice(0, 3));
+  return (n >= 10 && n <= 27) || zip.startsWith('055');
+}
+
+function personalize(text, who) {
+  const w = WHO[who] || WHO.other;
+  const self = who === 'self';
+  return text
+    .replace(/\{them\}/g, w.them).replace(/\{they\}/g, w.they).replace(/\{They\}/g, cap(w.they))
+    .replace(/\{their\}/g, w.their).replace(/\{themself\}/g, self ? 'yourself' : who === 'both' ? 'themselves' : who === 'mom' ? 'herself' : who === 'dad' ? 'himself' : 'themself')
+    .replace(/^Do (your mom|your dad|this person)\b/, (m, x) => `Does ${x}`);
+}
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+// ---------- /next ----------
+
+async function startNext(request, env, body) {
+  const p = cleanProfile(body.profile);
+  if (p.intake.length >= INTAKE_MAX) return { done: true, source: 'cap' };
+  const fixed = fixedNext(p);
+  if (!(await modelAllowed(request, env))) return fixed;
+  const out = await callModel(env, {
+    model: MODEL_INTAKE,
+    timeout: INTAKE_TIMEOUT_MS,
+    max_tokens: 1500,
+    effort: 'low',
+    system: intakeSystem(),
+    user: JSON.stringify(modelProfile(p)),
+    schema: {
+      type: 'object',
+      properties: {
+        done: { type: 'boolean' },
+        question: { type: 'string' },
+        options: { type: 'array', items: { type: 'string' } },
+        multi: { type: 'boolean' },
+      },
+      required: ['done', 'question', 'options', 'multi'],
+      additionalProperties: false,
+    },
+  });
+  if (!out) return fixed;
+  if (out.done) return { done: true, source: 'model' };
+  const q = String(out.question || '').trim();
+  const opts = (out.options || []).map((o) => String(o).trim()).filter(Boolean).slice(0, 6);
+  if (!q || opts.length < 2 || q.length > 200 || failsIntakeRules(q + ' ' + opts.join(' '))) return fixed;
+  return { question: { text: q, options: opts, multi: !!out.multi }, source: 'model' };
+}
+
+function fixedNext(p) {
+  const tree = TOPICS[p.topic].fixed;
+  const asked = new Set(p.intake.map((x) => x.q));
+  for (const f of tree) {
+    const text = personalize(f.text, p.who);
+    if (!asked.has(text)) {
+      return { question: { text, options: f.options.map((o) => personalize(o, p.who)), multi: !!f.multi }, source: 'fixed' };
+    }
+  }
+  return { done: true, source: 'fixed' };
+}
+
+const INTAKE_FORBIDDEN = [/diagnos/i, /condition/i, /disease/i, /medication/i, /\bmedicine/i, /prescription/i, /dementia/i, /alzheimer/i, /parkinson/i, /cancer/i, /income/i, /savings/i, /assets/i, /account number/i, /social security number/i, /how much money/i, /net worth/i];
+function failsIntakeRules(text) { return INTAKE_FORBIDDEN.some((r) => r.test(text)); }
+
+function intakeSystem() {
+  return [
+    'You run the intake for NestLonger, a free service in Massachusetts that helps families keep a parent at home. You do the first conversation a geriatric care manager would have.',
+    'You get the answers so far as JSON. Return the single next question that most improves the advice, or done=true when the required fields for the topic are known.',
+    'Rules:',
+    '- One question, plain words, under 15 words. Two to six short tap answers. The last answer may be "Not sure" or "Something else".',
+    '- Write to the person filling this in. `who` says who it is about: mom, dad, both (parents), self (the person themself), other (someone else in the family). Say "your mom", "your dad", "your parents", "you" or "them" to match, and never "loved one", "senior" or "elderly".',
+    '- Ask about function and the house, never health: never ask for a diagnosis, a condition, a disease, a medication, income, savings, assets or account numbers. "Needs help with bathing" is a function and is fine.',
+    '- Never repeat a question already answered, and never ask something the answers already settle.',
+    '- Follow the answers where they lead: a fall leads to the bathroom, then to who helps at home.',
+    '- multi=true only when several answers can be true at once.',
+    'Return JSON with done, question, options, multi. When done is true, question is "" and options is [].',
+  ].join('\n');
+}
+
+function modelProfile(p) {
+  return {
+    who: p.who,
+    zip_in_massachusetts: !p.out_of_area,
+    topic: TOPICS[p.topic].label,
+    in_their_words: p.topic_text || undefined,
+    required_fields: TOPICS[p.topic].required,
+    answers_so_far: p.intake,
+    questions_left: INTAKE_MAX - p.intake.length,
+  };
+}
+
+// ---------- /answer ----------
+
+async function startAnswer(request, env, ctx, body) {
+  const p = cleanProfile(body.profile);
+  const fixed = fixedAnswer(p);
+  if (!(await modelAllowed(request, env))) return fixed;
+  const pages = await loadPages(env, ctx, p.topic);
+  if (!pages.length) return fixed;
+  const out = await callModel(env, {
+    model: MODEL_ANSWER,
+    timeout: ANSWER_TIMEOUT_MS,
+    max_tokens: 8000,
+    effort: 'low',
+    system: answerSystem(),
+    user: JSON.stringify({ situation: modelProfile(p), pages: pages.map((x) => ({ url: x.url, title: x.title, text: x.text })), published_cost_ranges: RATES.map(({ job, range, unit, source }) => ({ job, range, unit, source })) }),
+    schema: {
+      type: 'object',
+      properties: {
+        summary: { type: 'string' },
+        steps: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: { title: { type: 'string' }, text: { type: 'string' }, url: { type: 'string' }, cost_job: { type: 'string' } },
+            required: ['title', 'text', 'url', 'cost_job'],
+            additionalProperties: false,
+          },
+        },
+        uncovered: { type: 'string' },
+        professional: { type: 'string', enum: ['contractor', 'home care agency', 'elder law attorney', 'care manager', 'other'] },
+        brief_ask: { type: 'string' },
+      },
+      required: ['summary', 'steps', 'uncovered', 'professional', 'brief_ask'],
+      additionalProperties: false,
+    },
+  });
+  if (!out) return fixed;
+  const allowed = new Map(pages.map((x) => [x.url, x]));
+  const steps = [];
+  for (const s of (out.steps || []).slice(0, 5)) {
+    const page = allowed.get(String(s.url || '').replace(SITE, ''));
+    if (!page) continue;
+    const rate = RATES.find((r) => r.job === s.cost_job);
+    steps.push({ title: String(s.title).slice(0, 120), text: String(s.text).slice(0, 500), href: page.url, rate: rate ? rateOut(rate) : null });
+  }
+  const summary = String(out.summary || '').slice(0, 700);
+  if (out.uncovered && String(out.uncovered).trim()) {
+    await logGap(env, p.topic, String(out.uncovered).slice(0, 200));
+    if (steps.length < 5) steps.push({ ...GENERAL_STEP, rate: null });
+  }
+  if (steps.length < 2) return fixed;
+  const pageText = pages.map((x) => x.text).join(' ');
+  const shown = [summary, ...steps.map((s) => s.title + ' ' + s.text)].join(' ');
+  if (!passesClaimRules(shown, pageText)) return { ...fixed, check: 'rules' };
+  const verdict = await modelCheck(env, shown);
+  if (verdict === false) return { ...fixed, check: 'model' };
+  return {
+    answer: { summary, steps, out_of_area: p.out_of_area },
+    brief: { professional: out.professional || 'other', ask: String(out.brief_ask || '').slice(0, 400) },
+    source: 'model',
+  };
+}
+
+function rateOut(r) { return { range: r.range, unit: r.unit, source: r.source, url: r.url }; }
+
+function fixedAnswer(p) {
+  const steps = (FIXED_STEPS[p.topic] || FIXED_STEPS.other).map((s) => ({ ...s, rate: null }));
+  if (p.topic === 'alone' || p.topic === 'other') steps.push({ ...GENERAL_STEP, rate: null });
+  const label = TOPICS[p.topic].label.toLowerCase();
+  return {
+    answer: { summary: `You asked about ${label}. Here is where to start, in order.`, steps, out_of_area: p.out_of_area },
+    brief: { professional: p.topic === 'house' ? 'contractor' : p.topic === 'care' ? 'home care agency' : p.topic === 'paperwork' ? 'elder law attorney' : 'care manager', ask: '' },
+    source: 'fixed',
+  };
+}
+
+// A number on screen must be on a cited page or in the rate card; no claim words, no
+// Never Say words. A floor under the model check, not a substitute for it.
+function passesClaimRules(shown, pageText) {
+  if (NEVER_SAY.some((r) => r.test(shown))) return false;
+  if (CLAIM_WORDS.some((r) => r.test(shown))) return false;
+  const allowedNums = new Set([...(pageText.match(/\d[\d,.]*/g) || []), ...RATES.flatMap((r) => r.range.match(/\d[\d,.]*/g) || [])]);
+  const nums = shown.match(/\d[\d,.]*/g) || [];
+  return nums.every((n) => allowedNums.has(n));
+}
+
+async function modelCheck(env, shown) {
+  const out = await callModel(env, {
+    model: MODEL_CHECK,
+    timeout: 8000,
+    max_tokens: 1000,
+    effort: 'low',
+    system: [
+      'You check text for a Massachusetts aging-at-home site before it is shown. Return ok=false if the text does any of these:',
+      '- says a person qualifies for a program, or that an insurer, plan or program covers or pays for something;',
+      '- presents a cost as a quote or a promise;',
+      '- recommends or endorses a named business or person;',
+      '- gives medical, legal or financial advice beyond saying when to ask a professional;',
+      '- states a share or proportion ("most", "many", "usually") about the world;',
+      '- says "loved one", "senior", "elderly", "journey", "seamless", "robust" or "holistic".',
+      'Otherwise ok=true. Return JSON with ok and reason.',
+    ].join('\n'),
+    user: shown,
+    schema: { type: 'object', properties: { ok: { type: 'boolean' }, reason: { type: 'string' } }, required: ['ok', 'reason'], additionalProperties: false },
+  });
+  if (!out) return null; // unknown: the deterministic rules already passed
+  return !!out.ok;
+}
+
+function answerSystem() {
+  return [
+    'You are the advocate at NestLonger, a free service in Massachusetts that helps families keep a parent at home. You do the job of a geriatric care manager: you read the situation and say what to do first, how, and what comes after.',
+    'You get the situation as JSON, the NestLonger pages you may draw on, and any published cost ranges.',
+    'Write:',
+    '- summary: two or three sentences that restate the situation in the family\'s own terms and name the first thing to do. Speak to the person filling this in ("your mom", "your dad", "your parents", "you", per `who`).',
+    '- steps: the first step, then two to four after it, in order. Each has a short title that starts with a verb, one or two sentences on how, and the url of the one page it rests on, copied exactly from the pages given. cost_job is the `job` of a published cost range when the step is that job, else "".',
+    '- uncovered: if part of the situation is not covered by any page given, name that part in under 12 words with no personal details; else "".',
+    '- professional and brief_ask: the kind of professional the first step needs, and one sentence on what to ask them.',
+    'Rules: use only facts that are on the pages given. No number that is not on a page or in the cost ranges. Never say a person qualifies for a program or that anything is covered or paid for. Never present a cost as a quote. Never name a business or a person. No medical, legal or financial advice; say when to ask a professional. No proportions about the world ("most", "many", "usually", "often"). Never say "loved one", "senior", "elderly" or "journey". Plain, warm, practical words.',
+  ].join('\n');
+}
+
+let PAGES_CACHE = null;
+async function loadPages(env, ctx, topic) {
+  try {
+    if (!PAGES_CACHE || Date.now() - PAGES_CACHE.at > 3600_000) {
+      const res = await fetch(PAGES_URL, { cf: { cacheTtl: 3600 } });
+      if (!res.ok) throw new Error(`pages.json ${res.status}`);
+      PAGES_CACHE = { at: Date.now(), pages: (await res.json()).pages || [] };
+    }
+    const want = topic === 'fall' ? ['fall', 'house', 'care'] : topic === 'other' ? TOPIC_KEYS : [topic];
+    return PAGES_CACHE.pages.filter((x) => (x.topics || []).some((t) => want.includes(t))).slice(0, 12);
+  } catch (err) {
+    console.error('loadPages failed', String(err));
+    return [];
+  }
+}
+
+async function logGap(env, topic, question) {
+  try {
+    const now = new Date().toISOString();
+    await env.DB.prepare(
+      `INSERT INTO content_gaps (topic, question, count, first_seen, last_seen) VALUES (?, ?, 1, ?, ?)
+       ON CONFLICT(topic, question) DO UPDATE SET count = count + 1, last_seen = excluded.last_seen`
+    ).bind(topic, question.toLowerCase(), now, now).run();
+  } catch (err) {
+    console.error('content gap log failed', String(err));
+  }
+}
+
+// ---------- the model, its ceiling and its rate limit ----------
+
+async function modelAllowed(request, env) {
+  if (!env.ANTHROPIC_API_KEY) return false;
+  try {
+    const month = new Date().toISOString().slice(0, 7);
+    const row = await env.DB.prepare('SELECT COALESCE(SUM(cost_usd), 0) AS c FROM model_usage WHERE month = ?').bind(month).first();
+    if ((row?.c || 0) >= MONTHLY_CEILING_USD) return false;
+    const ipHash = await hashIp(request.headers.get('CF-Connecting-IP') || '', env.IP_SALT);
+    if (ipHash) {
+      const cutoff = new Date(Date.now() - 3600_000).toISOString();
+      const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM model_calls WHERE ip_hash = ? AND created_at > ?').bind(ipHash, cutoff).first();
+      if ((n?.n || 0) >= MODEL_CALLS_PER_HOUR) return false;
+      await env.DB.batch([
+        env.DB.prepare('INSERT INTO model_calls (ip_hash, created_at) VALUES (?, ?)').bind(ipHash, new Date().toISOString()),
+        env.DB.prepare('DELETE FROM model_calls WHERE created_at < ?').bind(cutoff),
+      ]);
+    }
+    return true;
+  } catch (err) {
+    console.error('modelAllowed failed', String(err));
+    return false; // fail closed: the fixed flow still works
+  }
+}
+
+async function callModel(env, { model, timeout, max_tokens, effort, system, user, schema }) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeout);
+  try {
+    const body = {
+      model,
+      max_tokens,
+      system,
+      messages: [{ role: 'user', content: user }],
+      output_config: { effort, format: { type: 'json_schema', schema } },
+    };
+    const headers = {
+      'Content-Type': 'application/json',
+      'x-api-key': env.ANTHROPIC_API_KEY,
+      'anthropic-version': '2026-10-21',
+    };
+    if (model === 'claude-sonnet-5-5') {
+      body.fallbacks = 'default';
+      headers['anthropic-beta'] = 'server-side-fallback-2026-07-01';
+    }
+    const res = await fetch(ANTHROPIC_URL, { method: 'POST', headers, body: JSON.stringify(body), signal: ctrl.signal });
+    const data = await res.json();
+    if (!res.ok) { console.error('model call failed', model, res.status, JSON.stringify(data.error || {})); return null; }
+    await recordUsage(env, data.model || model, data.usage || {});
+    if (data.stop_reason !== 'end_turn') { console.error('model stop', model, data.stop_reason); return null; }
+    const text = (data.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
+    return JSON.parse(text);
+  } catch (err) {
+    console.error('model call error', model, String(err));
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function recordUsage(env, model, usage) {
+  try {
+    const [pin, pout] = MODEL_PRICE[model] || MODEL_PRICE['claude-sonnet-5-5'];
+    const inTok = (usage.input_tokens || 0) + (usage.cache_creation_input_tokens || 0) + (usage.cache_read_input_tokens || 0);
+    const outTok = usage.output_tokens || 0;
+    const cost = (inTok * pin + outTok * pout) / 1e6;
+    const month = new Date().toISOString().slice(0, 7);
+    await env.DB.prepare(
+      `INSERT INTO model_usage (month, model, calls, input_tokens, output_tokens, cost_usd) VALUES (?, ?, 1, ?, ?, ?)
+       ON CONFLICT(month, model) DO UPDATE SET calls = calls + 1, input_tokens = input_tokens + excluded.input_tokens,
+       output_tokens = output_tokens + excluded.output_tokens, cost_usd = cost_usd + excluded.cost_usd`
+    ).bind(month, model, inTok, outTok, cost).run();
+  } catch (err) {
+    console.error('usage record failed', String(err));
+  }
+}
+
+// ---------- /submit ----------
+
+async function startSubmit(request, env, ctx) {
+  const isJson = (request.headers.get('Content-Type') || '').includes('application/json');
+  let body;
+  if (isJson) {
+    try { body = await request.json(); } catch { return json({ error: 'Bad request' }, 400); }
+  } else {
+    const f = await request.formData();
+    body = {
+      profile: { who: f.get('who'), zip: f.get('zip'), topic: f.get('topic'), topic_text: f.get('topic_text'), src: f.get('src'), intake: [] },
+      path: f.get('path'), name: f.get('name'), email: f.get('email'), phone: f.get('phone'), website: f.get('website'),
+    };
+  }
+  const reply = (obj, status = 200) => isJson ? json(obj, status) : (obj.error ? problemStart(obj.error) : answerPage(obj));
+
+  const p = cleanProfile(body.profile);
+  const path = body.path === 'help' ? 'help' : 'plan';
+  const name = String(body.name || '').trim().slice(0, 120);
+  const email = String(body.email || '').trim().toLowerCase().slice(0, 200);
+  const phone = path === 'help' ? String(body.phone || '').trim().slice(0, 40) : '';
+  const fallback = fixedAnswer(p);
+  // The answer is the one the page showed; with JavaScript off it is the fixed answer.
+  const answer = sanitizeAnswer(body.answer) || fallback.answer;
+  const brief = body.brief && typeof body.brief === 'object' ? body.brief : fallback.brief;
+
+  if (String(body.website || '').trim() !== '') return reply({ ok: true, answer, path });
+  if (!name || !email) return reply({ error: 'Please add your first name and email.' }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply({ error: 'That email address does not look right.' }, 400);
+
+  const ipHash = await hashIp(request.headers.get('CF-Connecting-IP') || '', env.IP_SALT);
+  if (await isRateLimited(env, ipHash)) return reply({ error: 'That is a lot of submissions in a short time. Please try again later.' }, 429);
+
+  const now = new Date().toISOString();
+  const claim = randomToken();
+  const claimHash = await sha256(claim);
+  const claimExpires = new Date(Date.now() + CLAIM_MINUTES * 60_000).toISOString();
+
+  const prof = await env.DB.prepare(
+    `INSERT INTO profiles (schema_version, created_at, updated_at, src, who, zip, out_of_area, topic, topic_text, intake, answer, path, name, email, phone, claim_hash, claim_expires)
+     VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`
+  ).bind(now, now, p.src, p.who, p.zip, p.out_of_area, p.topic, p.topic_text, JSON.stringify(p.intake), JSON.stringify(answer), path, name, email, phone || null, claimHash, claimExpires).first();
+  const profileId = prof.id;
+  await recordSubmission(env, ipHash, now);
+
+  const source = p.src ? `start/${p.src}` : 'start';
+  if (path === 'help') {
+    const situation = { who: p.who, zip: p.zip, out_of_area: p.out_of_area, topic: TOPICS[p.topic].label, in_their_words: p.topic_text, answers: p.intake };
+    await env.DB.batch([
+      env.DB.prepare(
+        `INSERT INTO leads (created_at, source, name, email, phone, zip, need, who, details, ip_hash, user_agent, profile_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?)`
+      ).bind(now, source, name, email, phone || null, p.zip || '00000', p.topic, p.who, ipHash, (request.headers.get('User-Agent') || '').slice(0, 300), profileId),
+      env.DB.prepare(
+        `INSERT INTO case_briefs (profile_id, created_at, professional, brief, price_low, price_high, price_source) VALUES (?, ?, ?, ?, ?, ?, ?)`
+      ).bind(profileId, now, String(brief.professional || 'other').slice(0, 40), JSON.stringify({
+        situation, first_step: answer.steps[0] || null, next_steps: answer.steps.slice(1), ask: String(brief.ask || '').slice(0, 400),
+      }), ...priceFields(answer)),
+    ]);
+    await notifySlack(env, 'New family lead (onboarding flow)', { source, need: p.topic, who: p.who, zip: p.zip }, now);
+    if (env.CC_ROUTINE_TOKEN_DECISIONS) {
+      const wake = fireDecisionsRoutine(env);
+      if (ctx && ctx.waitUntil) ctx.waitUntil(wake);
+    }
+  } else {
+    await env.DB.prepare(
+      `INSERT INTO subscribers (created_at, email, source, ip_hash, profile_id) VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT(email) DO UPDATE SET profile_id = excluded.profile_id`
+    ).bind(now, email, source, ipHash, profileId).run();
+  }
+  return reply({ ok: true, claim, answer, path, email });
+}
+
+function priceFields(answer) {
+  const r = (answer.steps || []).map((s) => s.rate).find(Boolean);
+  if (!r) return [null, null, null];
+  const nums = (r.range.match(/[\d,.]+/g) || []).map((n) => Number(n.replace(/,/g, '')));
+  return [nums[0] ?? null, nums[1] ?? null, r.source];
+}
+
+function sanitizeAnswer(a) {
+  if (!a || typeof a !== 'object' || !Array.isArray(a.steps) || !a.steps.length) return null;
+  const okHref = (h) => typeof h === 'string' && (h.startsWith('/') || h === GENERAL_STEP.href);
+  const steps = a.steps.slice(0, 6).filter((s) => s && okHref(s.href)).map((s) => ({
+    title: String(s.title || '').slice(0, 120), text: String(s.text || '').slice(0, 500), href: s.href,
+    rate: s.rate && RATES.find((r) => r.url === s.rate.url && r.range === s.rate.range) ? s.rate : null,
+  }));
+  if (!steps.length) return null;
+  return { summary: String(a.summary || '').slice(0, 700), steps, out_of_area: a.out_of_area ? 1 : 0 };
+}
+
+// ---------- accounts ----------
+
+async function startSave(request, env, body) {
+  const claim = String(body.claim || '');
+  const password = String(body.password || '');
+  if (password.length < 12) return json({ error: 'Use at least 12 characters.' }, 400);
+  if (!claim) return json({ error: 'This page has expired. Start again to save.' }, 400);
+  const prof = await env.DB.prepare('SELECT id, email, claim_expires FROM profiles WHERE claim_hash = ?').bind(await sha256(claim)).first();
+  if (!prof || prof.claim_expires < new Date().toISOString()) return json({ error: 'This page has expired. Start again to save.' }, 400);
+  const existing = await env.DB.prepare('SELECT email FROM accounts WHERE email = ?').bind(prof.email).first();
+  if (existing) return json({ error: 'There is already an account for this email. Log in to see it.', login: true }, 409);
+  const salt = randomToken(16);
+  const hash = await pbkdf2(password, salt);
+  const now = new Date().toISOString();
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO accounts (email, profile_id, password_hash, salt, iterations, created_at, last_login) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind(prof.email, prof.id, hash, salt, PBKDF2_ITERATIONS, now, now),
+    env.DB.prepare('UPDATE profiles SET claim_hash = NULL, claim_expires = NULL WHERE id = ?').bind(prof.id),
+  ]);
+  return json({ ok: true }, 200, { 'Set-Cookie': await newSession(env, prof.email) });
+}
+
+async function startLogin(request, env) {
+  const isJson = (request.headers.get('Content-Type') || '').includes('application/json');
+  let email, password;
+  if (isJson) { const b = await request.json().catch(() => ({})); email = b.email; password = b.password; }
+  else { const f = await request.formData(); email = f.get('email'); password = f.get('password'); }
+  email = String(email || '').trim().toLowerCase();
+  password = String(password || '');
+  const ipHash = await hashIp(request.headers.get('CF-Connecting-IP') || '', env.IP_SALT);
+  if (await isRateLimited(env, ipHash)) return json({ error: 'Too many tries. Please wait and try again.' }, 429);
+  await recordSubmission(env, ipHash, new Date().toISOString());
+  const acct = await env.DB.prepare('SELECT email, password_hash, salt, iterations FROM accounts WHERE email = ?').bind(email).first();
+  const hash = await pbkdf2(password, acct ? acct.salt : 'no-such-account', acct ? acct.iterations : PBKDF2_ITERATIONS);
+  if (!acct || !timingSafeEqual(hash, acct.password_hash)) return json({ error: 'That email and password do not match.' }, 401);
+  await env.DB.prepare('UPDATE accounts SET last_login = ? WHERE email = ?').bind(new Date().toISOString(), email).run();
+  return json({ ok: true }, 200, { 'Set-Cookie': await newSession(env, email) });
+}
+
+async function startMe(request, env) {
+  const email = await sessionEmail(request, env);
+  if (!email) return json({ error: 'Not logged in' }, 401);
+  const row = await env.DB.prepare(
+    `SELECT p.who, p.zip, p.topic, p.topic_text, p.intake, p.answer, p.path, p.name, p.created_at
+     FROM accounts a JOIN profiles p ON p.id = a.profile_id WHERE a.email = ?`
+  ).bind(email).first();
+  if (!row) return json({ error: 'Not logged in' }, 401);
+  return json({
+    email, name: row.name, who: row.who, topic: row.topic, topic_label: (TOPICS[row.topic] || TOPICS.other).label,
+    intake: JSON.parse(row.intake || '[]'), answer: JSON.parse(row.answer || '{}'), path: row.path, created_at: row.created_at,
+  });
+}
+
+async function startLogout(request, env) {
+  const token = readCookie(request, 'nl_session');
+  if (token) await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await sha256(token)).run();
+  return json({ ok: true }, 200, { 'Set-Cookie': 'nl_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0' });
+}
+
+async function startDelete(request, env) {
+  const email = await sessionEmail(request, env);
+  if (!email) return json({ error: 'Not logged in' }, 401);
+  const ids = (await env.DB.prepare('SELECT id FROM profiles WHERE email = ?').bind(email).all()).results.map((r) => r.id);
+  const stmts = [
+    env.DB.prepare('DELETE FROM sessions WHERE email = ?').bind(email),
+    env.DB.prepare('DELETE FROM accounts WHERE email = ?').bind(email),
+  ];
+  for (const id of ids) {
+    stmts.push(env.DB.prepare('DELETE FROM case_briefs WHERE profile_id = ?').bind(id));
+    stmts.push(env.DB.prepare(`UPDATE leads SET name = 'deleted', email = 'deleted', phone = NULL, zip = '00000', need = NULL, who = NULL, details = NULL, ip_hash = NULL, user_agent = NULL WHERE profile_id = ?`).bind(id));
+    stmts.push(env.DB.prepare('DELETE FROM subscribers WHERE profile_id = ?').bind(id));
+    stmts.push(env.DB.prepare('DELETE FROM profiles WHERE id = ?').bind(id));
+  }
+  await env.DB.batch(stmts);
+  return json({ ok: true }, 200, { 'Set-Cookie': 'nl_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0' });
+}
+
+async function newSession(env, email) {
+  const token = randomToken();
+  const now = Date.now();
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO sessions (token_hash, email, created_at, expires_at) VALUES (?, ?, ?, ?)')
+      .bind(await sha256(token), email, new Date(now).toISOString(), new Date(now + SESSION_DAYS * 86400_000).toISOString()),
+    env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(new Date(now).toISOString()),
+  ]);
+  return `nl_session=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}`;
+}
+
+async function sessionEmail(request, env) {
+  const token = readCookie(request, 'nl_session');
+  if (!token) return null;
+  const row = await env.DB.prepare('SELECT email, expires_at FROM sessions WHERE token_hash = ?').bind(await sha256(token)).first();
+  if (!row || row.expires_at < new Date().toISOString()) return null;
+  return row.email;
+}
+
+function readCookie(request, name) {
+  const m = (request.headers.get('Cookie') || '').match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`));
+  return m ? m[1] : null;
+}
+
+function randomToken(bytes = 32) {
+  const a = new Uint8Array(bytes);
+  crypto.getRandomValues(a);
+  return [...a].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function sha256(s) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function pbkdf2(password, salt, iterations = PBKDF2_ITERATIONS) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations }, key, 256);
+  return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function timingSafeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let r = 0;
+  for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return r === 0;
+}
+
+// ---------- pages for the no-JavaScript version ----------
+
+function answerPage(obj) {
+  const a = obj.answer || { steps: [] };
+  const items = a.steps.map((s) => `<li><a href="${escapeHtml(s.href)}">${escapeHtml(s.title)}</a>. ${escapeHtml(s.text)}</li>`).join('');
+  const after = obj.path === 'help'
+    ? 'We have your request. We will follow up by email.'
+    : 'Come back to this list anytime from the start page.';
+  const body = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Your answer - NestLonger</title>
+<link rel="stylesheet" href="/assets/styles.css"></head><body>
+<section class="nl-form-page"><div class="nl-form-inner">
+<h1 class="nl-form-h1">Your answer</h1>
+<p class="nl-form-lede">${escapeHtml(a.summary || '')}</p>
+${a.out_of_area ? '<p>NestLonger is starting in Massachusetts, so some of these pages are about Massachusetts rules and programs.</p>' : ''}
+<ol class="nl-start-steps">${items}</ol>
+<p>${escapeHtml(after)}</p>
+<div class="nl-404-actions"><a href="/" class="nl-btn nl-btn-primary">Back to NestLonger</a></div>
+</div></section></body></html>`;
+  return new Response(body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+}
+
+function problemStart(message) {
+  const body = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Something went wrong - NestLonger</title>
+<link rel="stylesheet" href="/assets/styles.css"></head><body>
+<section class="nl-form-page"><div class="nl-form-inner nl-thanks">
+<h1 class="nl-form-h1">That didn't go through.</h1>
+<p class="nl-form-lede">${escapeHtml(message)}</p>
+<div class="nl-404-actions"><a href="/start/" class="nl-btn nl-btn-primary">Back to the start</a></div>
+</div></section></body></html>`;
+  return new Response(body, { status: 400, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }

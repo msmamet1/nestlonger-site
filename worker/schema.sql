@@ -58,3 +58,96 @@ CREATE TABLE IF NOT EXISTS rate_limit (
 );
 
 CREATE INDEX IF NOT EXISTS idx_rate_limit ON rate_limit (ip_hash, created_at);
+
+-- ===== The onboarding flow at /start/ (added 2026-12-03) =====
+-- Additive. On a database created before 2026-12-03, also run once:
+--   ALTER TABLE leads ADD COLUMN profile_id INTEGER;
+--   ALTER TABLE subscribers ADD COLUMN profile_id INTEGER;
+-- Rollback: DROP TABLE profiles, case_briefs, accounts, sessions, content_gaps,
+-- model_usage, model_calls; the two profile_id columns can stay (they are NULL).
+--
+-- PII: profiles hold a name, email, optional phone, ZIP and the family's answers,
+-- including any "in my own words" text, which is also sent to the model provider.
+-- Name, email and phone are never sent to the model.
+
+CREATE TABLE IF NOT EXISTS profiles (
+  id              INTEGER PRIMARY KEY AUTOINCREMENT,
+  schema_version  INTEGER NOT NULL DEFAULT 1,
+  created_at      TEXT NOT NULL,
+  updated_at      TEXT NOT NULL,
+  src             TEXT,
+  who             TEXT,           -- mom | dad | both | self | other
+  zip             TEXT,
+  out_of_area     INTEGER NOT NULL DEFAULT 0,
+  topic           TEXT,           -- house | money | care | paperwork | alone | fall | other
+  topic_text      TEXT,
+  intake          TEXT,           -- JSON: [{q, a}]
+  answer          TEXT,           -- JSON: {summary, steps:[{title, text, href, rate}], out_of_area}
+  path            TEXT,           -- help | plan
+  name            TEXT,
+  email           TEXT,
+  phone           TEXT,
+  claim_hash      TEXT,           -- one-time token that lets the submitter attach a password
+  claim_expires   TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_profiles_email ON profiles (email);
+CREATE INDEX IF NOT EXISTS idx_profiles_claim ON profiles (claim_hash);
+
+CREATE TABLE IF NOT EXISTS case_briefs (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  profile_id    INTEGER NOT NULL,
+  created_at    TEXT NOT NULL,
+  professional  TEXT,           -- contractor | home care agency | elder law attorney | care manager | other
+  brief         TEXT,           -- JSON
+  price_low     REAL,
+  price_high    REAL,
+  price_source  TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_case_briefs_profile ON case_briefs (profile_id);
+
+CREATE TABLE IF NOT EXISTS accounts (
+  email          TEXT PRIMARY KEY,
+  profile_id     INTEGER NOT NULL,
+  password_hash  TEXT NOT NULL,   -- PBKDF2-SHA256, hex
+  salt           TEXT NOT NULL,
+  iterations     INTEGER NOT NULL,
+  created_at     TEXT NOT NULL,
+  last_login     TEXT
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash  TEXT PRIMARY KEY,   -- SHA-256 of the cookie token; the token itself is never stored
+  email       TEXT NOT NULL,
+  created_at  TEXT NOT NULL,
+  expires_at  TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sessions_email ON sessions (email);
+
+-- What families asked that no page answers. No family words: the topic and a short
+-- description written by the model.
+CREATE TABLE IF NOT EXISTS content_gaps (
+  topic       TEXT NOT NULL,
+  question    TEXT NOT NULL,
+  count       INTEGER NOT NULL DEFAULT 1,
+  first_seen  TEXT NOT NULL,
+  last_seen   TEXT NOT NULL,
+  PRIMARY KEY (topic, question)
+);
+
+-- Model spend by month, for the monthly ceiling.
+CREATE TABLE IF NOT EXISTS model_usage (
+  month          TEXT NOT NULL,   -- YYYY-MM
+  model          TEXT NOT NULL,
+  calls          INTEGER NOT NULL DEFAULT 0,
+  input_tokens   INTEGER NOT NULL DEFAULT 0,
+  output_tokens  INTEGER NOT NULL DEFAULT 0,
+  cost_usd       REAL NOT NULL DEFAULT 0,
+  PRIMARY KEY (month, model)
+);
+
+-- Per-IP model calls in the last hour, pruned on write.
+CREATE TABLE IF NOT EXISTS model_calls (
+  ip_hash     TEXT NOT NULL,
+  created_at  TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_model_calls ON model_calls (ip_hash, created_at);
