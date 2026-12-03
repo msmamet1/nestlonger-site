@@ -68,7 +68,30 @@
         </div>
         <p class="nl-start-err" id="nl-login-err" role="alert"></p>
         <button type="submit" class="nl-btn nl-btn-primary">Log in</button>
+        <button type="button" class="nl-start-skip" id="nl-forgot-open">Forgot your password?</button>
         <p class="nl-field-help">No account yet? <a href="../">Start here</a>.</p>
+      </form>
+
+      <form id="nl-forgot" class="nl-start-login" hidden>
+        <h1 class="nl-form-h1">Reset your password</h1>
+        <p class="nl-form-lede">We'll email you a link. It works once, for one hour.</p>
+        <div class="nl-field">
+          <label class="nl-label" for="nl-forgot-email">Email</label>
+          <input class="nl-input" id="nl-forgot-email" name="email" type="email" autocomplete="username" required />
+        </div>
+        <p class="nl-start-err" id="nl-forgot-err" role="alert"></p>
+        <button type="submit" class="nl-btn nl-btn-primary">Email me a link</button>
+        <button type="button" class="nl-start-skip" id="nl-forgot-back">Back to log in</button>
+      </form>
+
+      <form id="nl-reset" class="nl-start-login" hidden>
+        <h1 class="nl-form-h1">Pick a new password</h1>
+        <div class="nl-field">
+          <label class="nl-label" for="nl-reset-pw">New password (12 characters or more)</label>
+          <input class="nl-input" id="nl-reset-pw" name="password" type="password" autocomplete="new-password" minlength="12" required />
+        </div>
+        <p class="nl-start-err" id="nl-reset-err" role="alert"></p>
+        <button type="submit" class="nl-btn nl-btn-primary">Save new password</button>
       </form>
     </div>
   </section>
@@ -95,9 +118,35 @@
         headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
         .then(function (r) { return r.json().then(function (j) { j._status = r.status; return j; }); });
     }
-    function showLogin() { app.innerHTML = ''; form.hidden = false; }
+    var forgot = document.getElementById('nl-forgot');
+    var reset = document.getElementById('nl-reset');
+    function only(f) { [form, forgot, reset].forEach(function (x) { x.hidden = x !== f; }); }
+    function showLogin() { app.innerHTML = ''; only(form); }
+    document.getElementById('nl-forgot-open').addEventListener('click', function () { forgot.email.value = form.email.value; only(forgot); });
+    document.getElementById('nl-forgot-back').addEventListener('click', function () { only(form); });
+    forgot.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ferr = document.getElementById('nl-forgot-err');
+      post('reset-request', { email: forgot.email.value }).then(function (r) {
+        if (!r.ok) { ferr.textContent = r.error || 'Something went wrong. Please try again.'; return; }
+        forgot.innerHTML = '';
+        forgot.appendChild(el('h1', { 'class': 'nl-form-h1', text: 'Check your email' }));
+        forgot.appendChild(el('p', { 'class': 'nl-form-lede', text: 'If there is an account for that email, a reset link is on its way. It works for one hour.' }));
+      }).catch(function () { ferr.textContent = 'Something went wrong. Please try again.'; });
+    });
+    var resetToken = new URLSearchParams(location.search).get('reset');
+    reset.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var rerr = document.getElementById('nl-reset-err');
+      post('reset', { token: resetToken, password: reset.password.value }).then(function (r) {
+        if (!r.ok) { rerr.textContent = r.error || 'Something went wrong. Please try again.'; return; }
+        history.replaceState(null, '', location.pathname);
+        resetToken = null;
+        load();
+      }).catch(function () { rerr.textContent = 'Something went wrong. Please try again.'; });
+    });
     function showPlan(me) {
-      form.hidden = true;
+      only(null);
       app.innerHTML = '';
       var a = me.answer || { steps: [] };
       var list = el('ol', { 'class': 'nl-start-steps' });
@@ -141,7 +190,7 @@
         .then(function (me) { if (me && me.email) showPlan(me); else showLogin(); })
         .catch(showLogin);
     }
-    load();
+    if (resetToken) { app.innerHTML = ''; only(reset); } else load();
   })();
   </script>
 

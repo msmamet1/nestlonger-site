@@ -368,7 +368,11 @@
           btn.disabled = true;
           api('save', { claim: s.claim, password: pw.value }).then(function (r) {
             btn.disabled = false;
-            if (!r.ok) { err.textContent = r.error || 'Something went wrong. Please try again.'; return; }
+            if (!r.ok) {
+              err.textContent = r.error || 'Something went wrong. Please try again.';
+              if (r.login) err.appendChild(el('span', {}, [' ', el('a', { href: 'plan/', text: 'Log in' })]));
+              return;
+            }
             s.saved = true; s.claim = ''; persist();
             gtagEv('flow_save', { saved: 'yes' });
             go('done');
@@ -386,8 +390,8 @@
       done: function () {
         var kids = [];
         kids.push(el('p', { 'class': 'nl-form-lede', text: s.path === 'help'
-          ? "We have your request. We'll follow up by email."
-          : 'Your answer is below.' }));
+          ? "We have your request. We'll follow up by email. A copy of this answer is on its way to " + s.email + '.'
+          : 'A copy of this answer is on its way to ' + s.email + '.' }));
         if (s.saved) kids.push(el('p', {}, ['Saved. Come back anytime: ', el('a', { href: 'plan/', text: 'your plan' }), '.']));
         kids.push(answerBlock());
         kids.push(el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Start a new question',

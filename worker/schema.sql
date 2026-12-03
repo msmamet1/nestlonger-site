@@ -63,8 +63,10 @@ CREATE INDEX IF NOT EXISTS idx_rate_limit ON rate_limit (ip_hash, created_at);
 -- Additive. On a database created before 2026-12-03, also run once:
 --   ALTER TABLE leads ADD COLUMN profile_id INTEGER;
 --   ALTER TABLE subscribers ADD COLUMN profile_id INTEGER;
+--   ALTER TABLE profiles ADD COLUMN plan_email_pending INTEGER NOT NULL DEFAULT 0;
+--   ALTER TABLE profiles ADD COLUMN plan_emailed_at TEXT;
 -- Rollback: DROP TABLE profiles, case_briefs, accounts, sessions, content_gaps,
--- model_usage, model_calls; the two profile_id columns can stay (they are NULL).
+-- model_usage, model_calls, password_resets, email_sends; the two profile_id columns can stay (they are NULL).
 --
 -- PII: profiles hold a name, email, optional phone, ZIP and the family's answers,
 -- including any "in my own words" text, which is also sent to the model provider.
@@ -88,7 +90,9 @@ CREATE TABLE IF NOT EXISTS profiles (
   email           TEXT,
   phone           TEXT,
   claim_hash      TEXT,           -- one-time token that lets the submitter attach a password
-  claim_expires   TEXT
+  claim_expires   TEXT,
+  plan_email_pending INTEGER NOT NULL DEFAULT 0,  -- 1 when the daily email cap deferred the plan email
+  plan_emailed_at TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_profiles_email ON profiles (email);
 CREATE INDEX IF NOT EXISTS idx_profiles_claim ON profiles (claim_hash);
@@ -151,3 +155,19 @@ CREATE TABLE IF NOT EXISTS model_calls (
   created_at  TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_model_calls ON model_calls (ip_hash, created_at);
+
+-- One-time password reset links. The token is emailed; only its SHA-256 is stored.
+CREATE TABLE IF NOT EXISTS password_resets (
+  token_hash  TEXT PRIMARY KEY,
+  email       TEXT NOT NULL,
+  created_at  TEXT NOT NULL,
+  expires_at  TEXT NOT NULL,
+  used_at     TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_password_resets_email ON password_resets (email);
+
+-- Emails sent per UTC day, for the Resend free-plan cap.
+CREATE TABLE IF NOT EXISTS email_sends (
+  day    TEXT PRIMARY KEY,   -- YYYY-MM-DD
+  count  INTEGER NOT NULL DEFAULT 0
+);

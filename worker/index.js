@@ -404,7 +404,7 @@ const RATE_CARD = [
   { job: 'stairlift_curved', words: ['curved'], range: '$10,000 to $25,000', unit: 'installed, curved stair lift', source: 'Savaria, "How much does a curved stairlift cost in 2026"', url: 'https://www.savaria.com/news/how-much-does-a-curved-stairlift-cost-in-2026', confirmed: '2026-12-03' },
   { job: 'home_care_hourly', words: ['home aide', 'home care'], range: '$24.81 to $28.01 an hour', unit: 'Massachusetts average starting and top rates for a home aide, December 2026', source: 'Care.com, home aide cost in Massachusetts', url: 'https://www.care.com/cost/home-aides/marshfield-ma', confirmed: '2026-12-03' },
   { job: 'grab_bar', words: ['grab bar'], range: '', unit: 'per bar, installed', source: 'HomeGuide', url: 'https://homeguide.com/costs/grab-bar-installation-cost', confirmed: '' },
-  { job: 'ramp', words: ['ramp'], range: '', unit: 'per linear foot, installed', source: 'Angi', url: 'https://angi.com/articles/how-much-does-it-cost-build-handicap-ramp.htm', confirmed: '' },
+  { job: 'ramp', words: ['ramp'], range: '$100 to $250', unit: 'per linear foot, installed (2026 national figures)', source: 'Angi, "How Much Does a Wheelchair Ramp Cost? [2026 Data]"', url: 'https://www.angi.com/articles/how-much-does-it-cost-build-handicap-ramp.htm', confirmed: '2026-12-03' },
 ];
 const RATES = RATE_CARD.filter((r) => r.confirmed && r.range);
 
@@ -427,6 +427,8 @@ async function handleStart(request, env, ctx, url) {
     if (route === 'answer') return json(await startAnswer(request, env, ctx, body));
     if (route === 'save') return await startSave(request, env, body);
     if (route === 'delete') return await startDelete(request, env);
+    if (route === 'reset-request') return await startResetRequest(request, env, ctx, body);
+    if (route === 'reset') return await startReset(request, env, body);
     return json({ error: 'Not found' }, 404);
   } catch (err) {
     console.error('start route failed', route, String(err));
@@ -848,6 +850,8 @@ async function startSubmit(request, env, ctx) {
        ON CONFLICT(email) DO UPDATE SET profile_id = excluded.profile_id`
     ).bind(now, email, source, ipHash, profileId).run();
   }
+  const mail = sendPlanEmail(env, profileId, { name, email, path, answer }).catch((e) => console.error('plan email failed', String(e)));
+  if (ctx && ctx.waitUntil) ctx.waitUntil(mail);
   return reply({ ok: true, claim, answer, path, email });
 }
 
@@ -935,6 +939,7 @@ async function startDelete(request, env) {
   const stmts = [
     env.DB.prepare('DELETE FROM sessions WHERE email = ?').bind(email),
     env.DB.prepare('DELETE FROM accounts WHERE email = ?').bind(email),
+    env.DB.prepare('DELETE FROM password_resets WHERE email = ?').bind(email),
   ];
   for (const id of ids) {
     stmts.push(env.DB.prepare('DELETE FROM case_briefs WHERE profile_id = ?').bind(id));
@@ -1028,4 +1033,110 @@ function problemStart(message) {
 <div class="nl-404-actions"><a href="/start/" class="nl-btn nl-btn-primary">Back to the start</a></div>
 </div></section></body></html>`;
   return new Response(body, { status: 400, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
+// ---------- email (Resend) ----------
+// Sent from hello@nestlonger.com with a sending-only key (RESEND_API_KEY). The
+// free plan allows 100 emails a day across the account; past EMAIL_DAILY_SOFT_CAP
+// a plan email is not sent and the profile keeps plan_email_pending = 1 for the
+// next morning's sweep. Reset emails are always sent.
+
+const EMAIL_FROM = 'NestLonger <hello@nestlonger.com>';
+const EMAIL_DAILY_SOFT_CAP = 80;
+const RESET_MINUTES = 60;
+
+async function sendEmail(env, { to, subject, text, html }) {
+  if (!env.RESEND_API_KEY) throw new Error('no RESEND_API_KEY');
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: EMAIL_FROM, to: [to], subject, text, html }),
+  });
+  if (!res.ok) throw new Error(`resend ${res.status}`);
+  const day = new Date().toISOString().slice(0, 10);
+  await env.DB.prepare('INSERT INTO email_sends (day, count) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET count = count + 1').bind(day).run();
+}
+
+async function emailsSentToday(env) {
+  const row = await env.DB.prepare('SELECT count FROM email_sends WHERE day = ?').bind(new Date().toISOString().slice(0, 10)).first();
+  return row ? row.count : 0;
+}
+
+function absHref(h) { return h.startsWith('/') ? SITE + h : h; }
+
+function planEmail({ name, path, answer }) {
+  const steps = (answer.steps || []);
+  const lines = [`Hi ${name},`, '', 'Here is where to start, from what you told us on NestLonger.', ''];
+  if (answer.summary) lines.push(answer.summary, '');
+  steps.forEach((s, i) => {
+    lines.push(`${i + 1}. ${s.title}`, `   ${s.text}`, `   ${absHref(s.href)}`);
+    if (s.rate) lines.push(`   Published estimate: ${s.rate.range}, ${s.rate.unit} (${s.rate.source}, ${s.rate.url}). Not a quote.`);
+    lines.push('');
+  });
+  if (path === 'help') lines.push('You asked for help with the first step. We have your request and will follow up by email.', '');
+  lines.push(`Your plan, if you saved it: ${SITE}/start/plan/`, '', 'NestLonger', `${SITE}/privacy.html`);
+  const text = lines.join('\n');
+  const li = steps.map((s) => `<li style="margin-bottom:14px"><a href="${escapeHtml(absHref(s.href))}" style="color:#3C5535;font-weight:600">${escapeHtml(s.title)}</a><br>${escapeHtml(s.text)}${s.rate ? `<br><span style="color:#6B6860">Published estimate: ${escapeHtml(s.rate.range)}, ${escapeHtml(s.rate.unit)} (<a href="${escapeHtml(s.rate.url)}" style="color:#6B6860">${escapeHtml(s.rate.source)}</a>). Not a quote.</span>` : ''}</li>`).join('');
+  const html = `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#2C2C2A;max-width:560px">
+<p>Hi ${escapeHtml(name)},</p><p>Here is where to start, from what you told us on NestLonger.</p>
+${answer.summary ? `<p>${escapeHtml(answer.summary)}</p>` : ''}<ol style="padding-left:20px">${li}</ol>
+${path === 'help' ? '<p>You asked for help with the first step. We have your request and will follow up by email.</p>' : ''}
+<p>Your plan, if you saved it: <a href="${SITE}/start/plan/" style="color:#3C5535">nestlonger.com/start/plan</a></p>
+<p style="color:#6B6860;font-size:13px">NestLonger. <a href="${SITE}/privacy.html" style="color:#6B6860">Privacy</a></p></div>`;
+  return { subject: 'Where to start, from NestLonger', text, html };
+}
+
+async function sendPlanEmail(env, profileId, { name, email, path, answer }) {
+  if (await emailsSentToday(env) >= EMAIL_DAILY_SOFT_CAP) {
+    await env.DB.prepare('UPDATE profiles SET plan_email_pending = 1 WHERE id = ?').bind(profileId).run();
+    return;
+  }
+  await sendEmail(env, { to: email, ...planEmail({ name, path, answer }) });
+  await env.DB.prepare('UPDATE profiles SET plan_email_pending = 0, plan_emailed_at = ? WHERE id = ?').bind(new Date().toISOString(), profileId).run();
+}
+
+// ---------- password reset ----------
+
+async function startResetRequest(request, env, ctx, body) {
+  const email = String(body.email || '').trim().toLowerCase();
+  const ipHash = await hashIp(request.headers.get('CF-Connecting-IP') || '', env.IP_SALT);
+  if (await isRateLimited(env, ipHash)) return json({ error: 'Too many tries. Please wait and try again.' }, 429);
+  await recordSubmission(env, ipHash, new Date().toISOString());
+  // Same reply whether or not an account exists, so the form does not reveal who has one.
+  const done = json({ ok: true });
+  const acct = await env.DB.prepare('SELECT email FROM accounts WHERE email = ?').bind(email).first();
+  if (!acct) return done;
+  const token = randomToken();
+  const now = new Date();
+  await env.DB.prepare('INSERT INTO password_resets (token_hash, email, created_at, expires_at) VALUES (?, ?, ?, ?)')
+    .bind(await sha256(token), email, now.toISOString(), new Date(now.getTime() + RESET_MINUTES * 60_000).toISOString()).run();
+  const link = `${SITE}/start/plan/?reset=${token}`;
+  const mail = sendEmail(env, {
+    to: email,
+    subject: 'Reset your NestLonger password',
+    text: `Someone asked to reset the password for this email on NestLonger. To pick a new one, open this link within an hour:\n\n${link}\n\nIf it was not you, ignore this email and nothing changes.\n\nNestLonger`,
+    html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#2C2C2A;max-width:560px"><p>Someone asked to reset the password for this email on NestLonger. To pick a new one, open this link within an hour:</p><p><a href="${link}" style="color:#3C5535;font-weight:600">Reset my password</a></p><p>If it was not you, ignore this email and nothing changes.</p><p>NestLonger</p></div>`,
+  }).catch((e) => console.error('reset email failed', String(e)));
+  if (ctx && ctx.waitUntil) ctx.waitUntil(mail); else await mail;
+  return done;
+}
+
+async function startReset(request, env, body) {
+  const token = String(body.token || '');
+  const password = String(body.password || '');
+  if (password.length < 12) return json({ error: 'Use at least 12 characters.' }, 400);
+  const expired = json({ error: 'This reset link has expired or was already used. Ask for a new one.' }, 400);
+  if (!token) return expired;
+  const tokenHash = await sha256(token);
+  const row = await env.DB.prepare('SELECT email, expires_at, used_at FROM password_resets WHERE token_hash = ?').bind(tokenHash).first();
+  if (!row || row.used_at || row.expires_at < new Date().toISOString()) return expired;
+  const salt = randomToken(16);
+  const hash = await pbkdf2(password, salt);
+  const now = new Date().toISOString();
+  await env.DB.batch([
+    env.DB.prepare('UPDATE password_resets SET used_at = ? WHERE token_hash = ?').bind(now, tokenHash),
+    env.DB.prepare('UPDATE accounts SET password_hash = ?, salt = ?, iterations = ? WHERE email = ?').bind(hash, salt, PBKDF2_ITERATIONS, row.email),
+    env.DB.prepare('DELETE FROM sessions WHERE email = ?').bind(row.email),
+  ]);
+  return json({ ok: true }, 200, { 'Set-Cookie': await newSession(env, row.email) });
 }
