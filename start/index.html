@@ -313,7 +313,7 @@
       },
       answer: function () {
         if (s.answer) return showAnswer();
-        screen('Putting your answer together...', [el('p', { 'class': 'nl-form-lede', text: 'This takes a few seconds.' })], { noBack: true });
+        screen('Putting your answer together...', [el('p', { 'class': 'nl-form-lede', text: 'This can take up to 20 seconds.' })], { noBack: true });
         api('answer', { profile: profile() }).then(function (r) {
           if (s.screen !== 'answer') return;
           s.answer = r.answer; s.brief = r.brief || null; persist();

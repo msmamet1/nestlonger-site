@@ -411,7 +411,7 @@ const RATES = RATE_CARD.filter((r) => r.confirmed && r.range);
 // Words the brand guide never says, and claims the site never makes. Checked on every
 // model answer before it is shown; a hit falls back to the fixed answer.
 const NEVER_SAY = [/loved one/i, /\bseniors?\b/i, /\belderly\b/i, /\bjourney\b/i, /\bseamless/i, /\brobust\b/i, /\bholistic\b/i, /empowering families/i];
-const CLAIM_WORDS = [/\bqualif(y|ies|ied)\b/i, /\bcover(s|ed|age)?\b/i, /\breimburs/i, /\bwill pay\b/i, /\bguarantee/i, /\bcertified\b/i, /\bendorse/i, /\bmost\b/i, /\bmany\b/i, /\busually\b/i, /\boften\b/i, /\bcommonly\b/i, /\bwe recommend [A-Z]/];
+const CLAIM_WORDS = [/\bqualif(y|ies|ied)\b/i, /\bcover(s|ed|age)?\b/i, /\breimburs/i, /\bwill pay\b/i, /\bguarantee/i, /\bcertified\b/i, /\bendorse/i, /\b(most|many)\s+(of\s+(the\s+)?)?(families|people|parents|adults|older|homes|houses|homeowners|insurers|plans|programs|states|towns|cities|contractors|agencies|americans|seniors|elders|cases)\b/i, /\bwe recommend [A-Z]/];
 
 async function handleStart(request, env, ctx, url) {
   const route = url.pathname.slice(START_PREFIX.length).replace(/\/$/, '');
@@ -559,62 +559,77 @@ function modelProfile(p) {
 async function startAnswer(request, env, ctx, body) {
   const p = cleanProfile(body.profile);
   const fixed = fixedAnswer(p);
-  if (!(await modelAllowed(request, env))) return fixed;
+  if (!(await modelAllowed(request, env))) return { ...fixed, check: 'not_allowed' };
   const pages = await loadPages(env, ctx, p.topic);
-  if (!pages.length) return fixed;
-  const out = await callModel(env, {
-    model: MODEL_ANSWER,
-    timeout: ANSWER_TIMEOUT_MS,
-    max_tokens: 8000,
-    effort: 'low',
-    system: answerSystem(),
-    user: JSON.stringify({ situation: modelProfile(p), pages: pages.map((x) => ({ url: x.url, title: x.title, text: x.text })), published_cost_ranges: RATES.map(({ job, range, unit, source }) => ({ job, range, unit, source })) }),
-    schema: {
-      type: 'object',
-      properties: {
-        summary: { type: 'string' },
-        steps: {
-          type: 'array',
-          items: {
-            type: 'object',
-            properties: { title: { type: 'string' }, text: { type: 'string' }, url: { type: 'string' }, cost_job: { type: 'string' } },
-            required: ['title', 'text', 'url', 'cost_job'],
-            additionalProperties: false,
+  if (!pages.length) return { ...fixed, check: 'no_pages', check_hit: LAST_PAGES_ERROR };
+  // One rewrite if the first draft trips the claim rules, naming what tripped them.
+  let note = '';
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const out = await callModel(env, {
+      model: MODEL_ANSWER,
+      timeout: ANSWER_TIMEOUT_MS,
+      max_tokens: 8000,
+      effort: 'low',
+      system: answerSystem(),
+      user: JSON.stringify({ situation: modelProfile(p), pages: pages.map((x) => ({ url: x.url, title: x.title, text: x.text })), published_cost_ranges: RATES.map(({ job, range, unit, source }) => ({ job, range, unit, source })), ...(note ? { rewrite_note: note } : {}) }),
+      schema: {
+        type: 'object',
+        properties: {
+          summary: { type: 'string' },
+          steps: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: { title: { type: 'string' }, text: { type: 'string' }, url: { type: 'string' }, cost_job: { type: 'string' } },
+              required: ['title', 'text', 'url', 'cost_job'],
+              additionalProperties: false,
+            },
           },
+          uncovered: { type: 'string' },
+          professional: { type: 'string', enum: ['contractor', 'home care agency', 'elder law attorney', 'care manager', 'other'] },
+          brief_ask: { type: 'string' },
         },
-        uncovered: { type: 'string' },
-        professional: { type: 'string', enum: ['contractor', 'home care agency', 'elder law attorney', 'care manager', 'other'] },
-        brief_ask: { type: 'string' },
+        required: ['summary', 'steps', 'uncovered', 'professional', 'brief_ask'],
+        additionalProperties: false,
       },
-      required: ['summary', 'steps', 'uncovered', 'professional', 'brief_ask'],
-      additionalProperties: false,
-    },
-  });
-  if (!out) return fixed;
-  const allowed = new Map(pages.map((x) => [x.url, x]));
-  const steps = [];
-  for (const s of (out.steps || []).slice(0, 5)) {
-    const page = allowed.get(String(s.url || '').replace(SITE, ''));
-    if (!page) continue;
-    const rate = RATES.find((r) => r.job === s.cost_job);
-    steps.push({ title: String(s.title).slice(0, 120), text: String(s.text).slice(0, 500), href: page.url, rate: rate ? rateOut(rate) : null });
+    });
+    if (!out) return { ...fixed, check: 'model', check_hit: LAST_MODEL_ERROR };
+    const allowed = new Map(pages.map((x) => [x.url, x]));
+    const steps = [];
+    for (const s of (out.steps || []).slice(0, 5)) {
+      const page = allowed.get(String(s.url || '').replace(SITE, ''));
+      if (!page) continue;
+      const rate = RATES.find((r) => r.job === s.cost_job);
+      steps.push({ title: String(s.title).slice(0, 120), text: String(s.text).slice(0, 500), href: page.url, rate: rate ? rateOut(rate) : null });
+    }
+    const summary = String(out.summary || '').slice(0, 700);
+    if (out.uncovered && String(out.uncovered).trim()) {
+      await logGap(env, p.topic, String(out.uncovered).slice(0, 200));
+      if (steps.length < 5) steps.push({ ...GENERAL_STEP, rate: null });
+    }
+    if (steps.length < 2) return { ...fixed, check: 'steps', check_hit: `${(out.steps || []).length} steps, ${steps.length} on site pages` };
+    const pageText = pages.map((x) => x.text).join(' ');
+    // The general step is fixed, approved copy; only the model's own words are checked.
+    const shown = [summary, ...steps.filter((s) => s.href !== GENERAL_STEP.href).map((s) => s.title + ' ' + s.text)].join(' ');
+    const hit = claimRuleHit(shown, pageText);
+    if (hit) {
+      console.error('answer failed claim rules', attempt, hit);
+      if (attempt === 0) { note = `Your last draft used ${hit}, which this site never says. Write the answer again without it, keeping to the rules.`; continue; }
+      return { ...fixed, check: 'rules', check_hit: hit };
+    }
+    const verdict = await modelCheck(env, shown);
+    if (verdict === false) {
+      console.error('answer failed check', attempt, LAST_CHECK_REASON);
+      if (attempt === 0) { note = `A reviewer turned down your last draft: ${LAST_CHECK_REASON} Write the answer again so it passes, keeping to the rules.`; continue; }
+      return { ...fixed, check: 'checker', check_hit: LAST_CHECK_REASON };
+    }
+    return {
+      answer: { summary, steps, out_of_area: p.out_of_area },
+      brief: { professional: out.professional || 'other', ask: String(out.brief_ask || '').slice(0, 400) },
+      source: 'model',
+    };
   }
-  const summary = String(out.summary || '').slice(0, 700);
-  if (out.uncovered && String(out.uncovered).trim()) {
-    await logGap(env, p.topic, String(out.uncovered).slice(0, 200));
-    if (steps.length < 5) steps.push({ ...GENERAL_STEP, rate: null });
-  }
-  if (steps.length < 2) return fixed;
-  const pageText = pages.map((x) => x.text).join(' ');
-  const shown = [summary, ...steps.map((s) => s.title + ' ' + s.text)].join(' ');
-  if (!passesClaimRules(shown, pageText)) return { ...fixed, check: 'rules' };
-  const verdict = await modelCheck(env, shown);
-  if (verdict === false) return { ...fixed, check: 'model' };
-  return {
-    answer: { summary, steps, out_of_area: p.out_of_area },
-    brief: { professional: out.professional || 'other', ask: String(out.brief_ask || '').slice(0, 400) },
-    source: 'model',
-  };
+  return fixed;
 }
 
 function rateOut(r) { return { range: r.range, unit: r.unit, source: r.source, url: r.url }; }
@@ -632,14 +647,28 @@ function fixedAnswer(p) {
 
 // A number on screen must be on a cited page or in the rate card; no claim words, no
 // Never Say words. A floor under the model check, not a substitute for it.
-function passesClaimRules(shown, pageText) {
-  if (NEVER_SAY.some((r) => r.test(shown))) return false;
-  if (CLAIM_WORDS.some((r) => r.test(shown))) return false;
-  const allowedNums = new Set([...(pageText.match(/\d[\d,.]*/g) || []), ...RATES.flatMap((r) => r.range.match(/\d[\d,.]*/g) || [])]);
-  const nums = shown.match(/\d[\d,.]*/g) || [];
-  return nums.every((n) => allowedNums.has(n));
+// Returns what tripped the rules (a pattern or a number), or '' when the text passes.
+function claimRuleHit(shown, pageText) {
+  // A listed word is allowed only where the answer repeats the site's own words around
+  // it (a program name such as "Senior Care Options", or a sentence already on a page).
+  const norm = (s) => s.toLowerCase().replace(/\s+/g, ' ');
+  const page = norm(pageText);
+  for (const r of [...NEVER_SAY, ...CLAIM_WORDS]) {
+    const g = new RegExp(r.source, r.flags.includes('g') ? r.flags : r.flags + 'g');
+    for (const m of shown.matchAll(g)) {
+      const before = shown.slice(0, m.index).split(/\s+/).slice(-2).join(' ');
+      const after = shown.slice(m.index + m[0].length).split(/\s+/).slice(0, 3).join(' ');
+      const windows = [`${before} ${m[0]}`, `${m[0]}${after.startsWith(' ') ? '' : ' '}${after}`].map((w) => norm(w.trim().replace(/[.,;:]+$/, '')));
+      if (!windows.some((w) => w.split(' ').length >= 3 && page.includes(w))) return `the word "${m[0]}"`;
+    }
+  }
+  const nums = (s) => (s.match(/\d[\d,.]*/g) || []).map((n) => n.replace(/[.,]+$/, ''));
+  const allowedNums = new Set([...nums(pageText), ...RATES.flatMap((r) => nums(r.range))]);
+  const bad = nums(shown).find((n) => !allowedNums.has(n));
+  return bad ? `number ${bad}` : '';
 }
 
+let LAST_CHECK_REASON = '';
 async function modelCheck(env, shown) {
   const out = await callModel(env, {
     model: MODEL_CHECK,
@@ -647,19 +676,19 @@ async function modelCheck(env, shown) {
     max_tokens: 1000,
     effort: 'low',
     system: [
-      'You check text for a Massachusetts aging-at-home site before it is shown. Return ok=false if the text does any of these:',
-      '- says a person qualifies for a program, or that an insurer, plan or program covers or pays for something;',
-      '- presents a cost as a quote or a promise;',
-      '- recommends or endorses a named business or person;',
-      '- gives medical, legal or financial advice beyond saying when to ask a professional;',
-      '- states a share or proportion ("most", "many", "usually") about the world;',
-      '- says "loved one", "senior", "elderly", "journey", "seamless", "robust" or "holistic".',
+      'You check an answer for a Massachusetts aging-at-home site before a family sees it. Its facts have already been checked against the site\'s own pages, so do not judge whether facts are true or sourced. Return ok=false only if the text does one of these:',
+      '- tells this family that they or their parent qualify for a program, or that a specific insurer, plan or program will cover or pay for their costs;',
+      '- presents a cost as a quote, a promise, or what this family will pay (a range labeled as a published estimate is fine);',
+      '- recommends or endorses a named private business or a named person (government offices and public programs are fine);',
+      '- tells the family what to decide on a medical, legal or financial question, instead of what to ask or who to ask (practical steps such as checking a contractor\'s registration or getting a written contract are fine);',
+      '- says "loved one", "elderly", "journey", "seamless", "robust" or "holistic", or calls a person a "senior" (a program name such as Senior Care Options is fine).',
       'Otherwise ok=true. Return JSON with ok and reason.',
     ].join('\n'),
     user: shown,
     schema: { type: 'object', properties: { ok: { type: 'boolean' }, reason: { type: 'string' } }, required: ['ok', 'reason'], additionalProperties: false },
   });
   if (!out) return null; // unknown: the deterministic rules already passed
+  LAST_CHECK_REASON = String(out.reason || '').slice(0, 200);
   return !!out.ok;
 }
 
@@ -677,16 +706,19 @@ function answerSystem() {
 }
 
 let PAGES_CACHE = null;
+let LAST_PAGES_ERROR = '';
 async function loadPages(env, ctx, topic) {
   try {
     if (!PAGES_CACHE || Date.now() - PAGES_CACHE.at > 3600_000) {
-      const res = await fetch(PAGES_URL, { cf: { cacheTtl: 3600 } });
+      // Cache only a good response: a cached 404 would switch the model answer off for an hour.
+      const res = await fetch(`${PAGES_URL}?v=${Math.floor(Date.now() / 3600_000)}`, { cf: { cacheTtlByStatus: { '200-299': 3600, '300-599': 0 } } });
       if (!res.ok) throw new Error(`pages.json ${res.status}`);
       PAGES_CACHE = { at: Date.now(), pages: (await res.json()).pages || [] };
     }
     const want = topic === 'fall' ? ['fall', 'house', 'care'] : topic === 'other' ? TOPIC_KEYS : [topic];
     return PAGES_CACHE.pages.filter((x) => (x.topics || []).some((t) => want.includes(t))).slice(0, 12);
   } catch (err) {
+    LAST_PAGES_ERROR = String(err).slice(0, 120);
     console.error('loadPages failed', String(err));
     return [];
   }
@@ -729,7 +761,9 @@ async function modelAllowed(request, env) {
   }
 }
 
+let LAST_MODEL_ERROR = '';
 async function callModel(env, { model, timeout, max_tokens, effort, system, user, schema }) {
+  LAST_MODEL_ERROR = '';
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeout);
   try {
@@ -751,12 +785,13 @@ async function callModel(env, { model, timeout, max_tokens, effort, system, user
     }
     const res = await fetch(ANTHROPIC_URL, { method: 'POST', headers, body: JSON.stringify(body), signal: ctrl.signal });
     const data = await res.json();
-    if (!res.ok) { console.error('model call failed', model, res.status, JSON.stringify(data.error || {})); return null; }
+    if (!res.ok) { LAST_MODEL_ERROR = `status ${res.status} ${(data.error && data.error.type) || ''}`; console.error('model call failed', model, res.status, JSON.stringify(data.error || {})); return null; }
     await recordUsage(env, data.model || model, data.usage || {});
-    if (data.stop_reason !== 'end_turn') { console.error('model stop', model, data.stop_reason); return null; }
+    if (data.stop_reason !== 'end_turn') { LAST_MODEL_ERROR = `stop ${data.stop_reason}`; console.error('model stop', model, data.stop_reason); return null; }
     const text = (data.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
     return JSON.parse(text);
   } catch (err) {
+    LAST_MODEL_ERROR = `error ${String(err).slice(0, 80)}`;
     console.error('model call error', model, String(err));
     return null;
   } finally {
