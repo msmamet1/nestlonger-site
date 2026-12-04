@@ -121,7 +121,9 @@ its being publicly served is harmless. With `CC_ROUTINE_TOKEN_DECISIONS` set, ea
 lead fires the decisions routine once, after the redirect is sent, so a lead is
 acknowledged within minutes rather than at the next scheduled run. Without it, leads are
 picked up by the ops sweep. Set it with `npx wrangler secret put CC_ROUTINE_TOKEN_DECISIONS
---name nestlonger-forms`. Redeploy after editing:
+--name nestlonger-forms`. The routine it fires defaults to the id in `index.js`; the
+`CC_ROUTINE_ID_DECISIONS` secret overrides it, so the token and the id change together
+without a code change. Redeploy after editing:
 
 ```bash
 npx wrangler deploy worker/index.js --name nestlonger-forms

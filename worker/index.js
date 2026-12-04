@@ -20,6 +20,9 @@
  *            decisions routine. When set, every stored family lead fires that routine,
  *            which acknowledges the lead and alerts Matthew. The fire carries no text and no lead
  *            data: the routine reads the lead from D1.
+ *            CC_ROUTINE_ID_DECISIONS (optional): the trigger id that token belongs to.
+ *            Unset, the Worker fires the original decisions routine. Change the id and
+ *            the token together.
  *
  * Deliberately no CAPTCHA: Turnstile would reintroduce the third-party script this
  * whole setup exists to remove. Spam is handled by a honeypot plus per-IP rate
@@ -59,9 +62,11 @@ const FORMS = {
   },
 };
 
-// The NestLonger decisions routine.
-const DECISIONS_ROUTINE_FIRE =
-  'https://api.anthropic.com/v1/claude_code/routines/trig_015JKjS56yAJ82y4P1noaMqG/fire';
+// The NestLonger decisions routine. CC_ROUTINE_ID_DECISIONS overrides the default id,
+// so the routine can move without a redeploy.
+const DECISIONS_ROUTINE_ID = 'trig_015JKjS56yAJ82y4P1noaMqG';
+const decisionsRoutineFire = (env) =>
+  `https://api.anthropic.com/v1/claude_code/routines/${env.CC_ROUTINE_ID_DECISIONS || DECISIONS_ROUTINE_ID}/fire`;
 
 export default {
   async fetch(request, env, ctx) {
@@ -213,7 +218,7 @@ async function recordSubmission(env, ipHash, createdAt) {
 
 async function fireDecisionsRoutine(env) {
   try {
-    const res = await fetch(DECISIONS_ROUTINE_FIRE, {
+    const res = await fetch(decisionsRoutineFire(env), {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${env.CC_ROUTINE_TOKEN_DECISIONS}`,
