@@ -703,6 +703,46 @@
     })();
   </script>
   <script>
+    // Hero ZIP box. With JavaScript on, an optional ZIP field sits above the
+    // hero button, and a valid ZIP rides into the start flow so it skips that
+    // question. The ZIP goes only into the link, never to analytics. Without
+    // JavaScript the button works as before.
+    (function () {
+      var a = document.querySelector('.nl-hero-form a.nl-btn-block[href^="start/?src="]');
+      if (!a) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'nl-field';
+      wrap.style.marginBottom = '14px';
+      var label = document.createElement('label');
+      label.className = 'nl-label';
+      label.htmlFor = 'nl-hero-zip';
+      label.textContent = 'Their ZIP code ';
+      var opt = document.createElement('span');
+      opt.className = 'nl-label-opt';
+      opt.textContent = '(optional)';
+      label.appendChild(opt);
+      var input = document.createElement('input');
+      input.className = 'nl-input';
+      input.id = 'nl-hero-zip';
+      input.inputMode = 'numeric';
+      input.maxLength = 5;
+      input.autocomplete = 'postal-code';
+      input.setAttribute('pattern', '[0-9]{5}');
+      wrap.appendChild(label);
+      wrap.appendChild(input);
+      a.parentNode.insertBefore(wrap, a);
+      function sync() {
+        var href = a.getAttribute('href').replace(/&zip=\d{5}$/, '');
+        var v = input.value.trim();
+        a.setAttribute('href', /^\d{5}$/.test(v) ? href + '&zip=' + v : href);
+      }
+      input.addEventListener('input', sync);
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); sync(); a.click(); }
+      });
+    })();
+  </script>
+  <script>
     // Funnel measurement: a Get matched click here is a GA4 product_cta_click,
     // tagged with the post the reader came from (the validated from), or none.
     // Does nothing without gtag, and never holds up the navigation.

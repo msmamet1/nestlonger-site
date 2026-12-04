@@ -19,6 +19,17 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     if (navigator.webdriver) window['ga-disable-G-D2CB1LRG5P'] = true;
+    // A ZIP passed in from a product page is kept for the flow and taken out of
+    // the address before GA4 records the page, so no ZIP is sent to GA4.
+    window.nlEntryZip = '';
+    try {
+      var nlZ = /[?&]zip=([^&#]*)/.exec(location.search);
+      if (nlZ) {
+        if (/^\d{5}$/.test(nlZ[1])) window.nlEntryZip = nlZ[1];
+        var nlQ = location.search.replace(/([?&])zip=[^&#]*&?/, '$1').replace(/[?&]$/, '');
+        history.replaceState(history.state, '', location.pathname + nlQ + location.hash);
+      }
+    } catch (e) {}
     gtag('config', 'G-D2CB1LRG5P');
   </script>
 </head>
@@ -152,7 +163,7 @@
     function fresh() {
       var q = new URLSearchParams(location.search);
       var src = (q.get('src') || '').slice(0, 80);
-      var zip = /^\d{5}$/.test(q.get('zip') || '') ? q.get('zip') : '';
+      var zip = window.nlEntryZip || (/^\d{5}$/.test(q.get('zip') || '') ? q.get('zip') : '');
       var topic = q.get('topic') || SRC_TOPIC[src] || SRC_TOPIC[src.split('/')[0]] || '';
       return { v: 1, src: src, who: '', zip: zip, zipFromEntry: !!zip, topic: topic, topicFromEntry: !!topic,
                topic_text: '', intake: [], pending: null, answer: null, brief: null, path: '', name: '', email: '',
