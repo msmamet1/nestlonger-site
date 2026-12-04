@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" />
-  <link rel="stylesheet" href="../assets/styles.css?v=7776d86fdf" />
+  <link rel="stylesheet" href="../assets/styles.css?v=e9c4c2caa4" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -138,7 +138,9 @@
     var SRC_TOPIC = {
       'grab-bars': 'house', 'bathroom-safety': 'house', 'stairlifts-ramps': 'house', 'adus': 'house',
       'bathroom-check': 'house', 'ramp-calculator': 'house', 'adu-planner': 'house',
-      'paying-for-it': 'money', 'benefits-check': 'money', 'in-home-care': 'care', 'paperwork': 'paperwork'
+      'paying-for-it': 'money', 'benefits-check': 'money', 'in-home-care': 'care', 'paperwork': 'paperwork',
+      'towns': 'house', 'adu-permits': 'house', 'contractors': 'house', 'doorways': 'house', 'handrails': 'house',
+      'reach-and-counters': 'house', 'bathroom-measurements': 'house', 'bed-rails': 'house', 'aging-in-place-modifications': 'house'
     };
     var THEM = { mom: 'your mom', dad: 'your dad', both: 'your parents', self: 'you', other: 'this person' };
     var WHERE = { mom: 'Where does your mom live?', dad: 'Where does your dad live?', both: 'Where do your parents live?', self: 'Where do you live?', other: 'Where do they live?' };
@@ -151,7 +153,7 @@
       var q = new URLSearchParams(location.search);
       var src = (q.get('src') || '').slice(0, 80);
       var zip = /^\d{5}$/.test(q.get('zip') || '') ? q.get('zip') : '';
-      var topic = q.get('topic') || SRC_TOPIC[src] || '';
+      var topic = q.get('topic') || SRC_TOPIC[src] || SRC_TOPIC[src.split('/')[0]] || '';
       return { v: 1, src: src, who: '', zip: zip, zipFromEntry: !!zip, topic: topic, topicFromEntry: !!topic,
                topic_text: '', intake: [], pending: null, answer: null, brief: null, path: '', name: '', email: '',
                claim: '', saved: false, screen: 'who', history: [], started: false };

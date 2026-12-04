@@ -124,7 +124,7 @@ SCRIPT = """  <script>
         var wp = el('p', null, w.text + ' '); wp.appendChild(el('a', {href: w.link.href}, w.link.text)); out.appendChild(wp);
         out.appendChild(el('h2', null, 'Your next step'));
         out.appendChild(el('p', null, 'Confirm your lot with the town before you pay for plans. When you are ready to talk to a professional, tell us what your parent needs.'));
-        out.appendChild(el('a', {href: '../get-matched.html?src=planner/' + t.slug, 'class': 'nl-btn nl-btn-primary'}, 'Get matched'));
+        out.appendChild(el('a', {href: '../start/?src=planner/' + t.slug, 'class': 'nl-btn nl-btn-primary'}, 'Get your answer'));
         out.hidden = false;
         if (window.gtag) gtag('event', 'planner_result', {town: t.slug, who: w.id});
       }

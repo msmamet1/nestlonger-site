@@ -12,7 +12,7 @@ Static HTML site for **www.nestlonger.com**. Hosted on GitHub Pages, served from
 ├── partners.html
 ├── about.html
 ├── privacy.html
-├── get-matched.html   ← family lead form
+├── start/             ← family intake flow (get-matched.html redirects here)
 ├── partner-apply.html ← contractor application form
 ├── thanks.html        ← post-submit confirmation (noindex)
 ├── 404.html
@@ -45,9 +45,9 @@ the POST. There is no backend to run.
 
 | Form | Page | Reached from |
 |---|---|---|
-| Family lead | `get-matched.html` | every "Get matched" CTA |
+| Family intake and lead | `start/` (the flow, posting to `/api/start/*`) | every "Get your answer" CTA and email band |
 | Partner application | `partner-apply.html` | both CTAs on `partners.html` |
-| Newsletter | inline on `index.html` | homepage email block |
+| Newsletter | removed 2026-12-04; the email band now links into `start/` | - |
 
 CTAs are plain `<a>` links styled with `.nl-btn`, not buttons. The entry point rides
 along as `?src=<source>` and a four-line inline script on `get-matched.html` copies it
@@ -108,9 +108,9 @@ Browser ──POST /api/lead──▶ Worker "nestlonger-forms"
 
 | Endpoint | Table | Form |
 |---|---|---|
-| `/api/lead` | `leads` | `get-matched.html` |
+| `/api/lead` | `leads` | none since 2026-12-04 (the flow writes `leads` on its help path) |
 | `/api/partner` | `partners` | `partner-apply.html` |
-| `/api/subscribe` | `subscribers` | homepage newsletter |
+| `/api/subscribe` | `subscribers` | none since 2026-12-04 (the flow writes `subscribers` on its plan path) |
 
 This works because the zone is proxied through Cloudflare, so the Worker intercepts
 `/api/*` before the request reaches GitHub Pages. Everything else still comes from Pages.

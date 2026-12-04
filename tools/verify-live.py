@@ -82,7 +82,7 @@ CSSV = re.compile(r"styles\.css\?v=([0-9a-f]+)")
 # Top-level served pages that must carry the Blog nav link.
 CONTENT_PAGES = [
     "index.html", "grab-bars.html", "adus.html", "partners.html",
-    "about.html", "privacy.html", "get-matched.html", "partner-apply.html",
+    "about.html", "privacy.html", "start/", "partner-apply.html",
     "thanks.html",
 ]
 

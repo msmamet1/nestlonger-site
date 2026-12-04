@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" />
-  <link rel="stylesheet" href="assets/styles.css?v=7776d86fdf" />
+  <link rel="stylesheet" href="assets/styles.css?v=e9c4c2caa4" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -121,7 +121,7 @@
         <a href="paying-for-it.html">Paying for it</a>
         <a href="index.html#tools">Free tools</a>
         <a href="blog/">Blog</a>
-        <a href="get-matched.html?src=adus" class="nl-btn nl-btn-primary nl-btn-sm">Get matched</a>
+        <a href="start/?src=adus" class="nl-btn nl-btn-primary nl-btn-sm">Get your answer</a>
         <details class="nl-nav-mobile">
           <summary aria-label="Menu"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg></summary>
           <div class="nl-nav-mobile-panel">
@@ -173,7 +173,7 @@
         <p class="nl-hero-form-body">
           Free to families. We’ll review your lot and zoning, then connect you with an ADU-experienced contractor in your area.
         </p>
-        <a href="get-matched.html?src=adus" class="nl-btn nl-btn-primary nl-btn-block">See what’s possible</a>
+        <a href="start/?src=adus" class="nl-btn nl-btn-primary nl-btn-block">See what’s possible</a>
         <div class="nl-lead-fineprint">
           Free to families. We share your info only with the contractor matched to your area and project.
         </div>
@@ -336,7 +336,7 @@
         <p class="nl-hero-form-body">
           We read every request and follow up by email.
         </p>
-        <a href="get-matched.html?src=adus" class="nl-btn nl-btn-primary nl-btn-block">See what’s possible</a>
+        <a href="start/?src=adus" class="nl-btn nl-btn-primary nl-btn-block">See what’s possible</a>
         <div class="nl-lead-fineprint">
           Free to families. We share your info only with the contractor in your area.
         </div>
@@ -405,7 +405,7 @@
     (function() {
       var from = new URLSearchParams(window.location.search).get('from');
       if (!from || !/^[a-z0-9-]+$/.test(from)) return;
-      document.querySelectorAll('a[href^="get-matched.html?src="]').forEach(function(a) {
+      document.querySelectorAll('a[href^="start/?src="]').forEach(function(a) {
         a.setAttribute('href', a.getAttribute('href') + '/' + from);
       });
     })();
@@ -418,7 +418,7 @@
       var from = new URLSearchParams(window.location.search).get('from');
       var post = from && /^[a-z0-9-]+$/.test(from) ? from : 'none';
       document.addEventListener('click', function (ev) {
-        var a = ev.target.closest && ev.target.closest('a[href^="get-matched.html"]');
+        var a = ev.target.closest && ev.target.closest('a[href^="start/"]');
         if (!a || typeof gtag !== 'function') return;
         gtag('event', 'product_cta_click', {
           product: 'adus', post_slug: post, transport_type: 'beacon'

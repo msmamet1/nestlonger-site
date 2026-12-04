@@ -168,7 +168,7 @@ function problem(message) {
 <section class="nl-form-page"><div class="nl-form-inner nl-thanks">
 <h1 class="nl-form-h1">That didn't go through.</h1>
 <p class="nl-form-lede">${escapeHtml(message)}</p>
-<div class="nl-404-actions"><a href="/get-matched.html" class="nl-btn nl-btn-primary">Back to the form</a></div>
+<div class="nl-404-actions"><a href="/start/" class="nl-btn nl-btn-primary">Back to the start</a></div>
 </div></section></body></html>`;
   return new Response(body, { status: 400, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
@@ -535,7 +535,7 @@ function intakeSystem() {
     '- One question, plain words, under 15 words. Two to six short tap answers. The last answer may be "Not sure" or "Something else".',
     '- Write to the person filling this in. `who` says who it is about: mom, dad, both (parents), self (the person themself), other (someone else in the family). Say "your mom", "your dad", "your parents", "you" or "them" to match, and never "loved one", "senior" or "elderly".',
     '- Ask about function and the house, never health: never ask for a diagnosis, a condition, a disease, a medication, income, savings, assets or account numbers. "Needs help with bathing" is a function and is fine.',
-    '- Never repeat a question already answered, and never ask something the answers already settle.',
+    '- Never repeat a question already answered, and never ask something the answers already settle. A question that asks the same thing in other words (for example which room worries them most, after they already said the bathroom) counts as a repeat.',
     '- Follow the answers where they lead: a fall leads to the bathroom, then to who helps at home.',
     '- multi=true only when several answers can be true at once.',
     'Return JSON with done, question, options, multi. When done is true, question is "" and options is [].',

@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" />
-  <link rel="stylesheet" href="../assets/styles.css?v=7776d86fdf" />
+  <link rel="stylesheet" href="../assets/styles.css?v=e9c4c2caa4" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -120,7 +120,7 @@
         <a href="../paying-for-it.html">Paying for it</a>
         <a href="../index.html#tools">Free tools</a>
         <a href="../blog/">Blog</a>
-        <a href="../get-matched.html?src=reach-and-counters" class="nl-btn nl-btn-primary nl-btn-sm">Get matched</a>
+        <a href="../start/?src=reach-and-counters" class="nl-btn nl-btn-primary nl-btn-sm">Get your answer</a>
         <details class="nl-nav-mobile">
           <summary aria-label="Menu"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg></summary>
           <div class="nl-nav-mobile-panel">
@@ -226,7 +226,7 @@
         <h2>What applies at your parent's home</h2>
         <p>The ADA standards are written for public places, not private homes. At a home, these measurements are a reference for a kitchen and switches an older person can reach and use, not a rule the house has to meet. For new wiring or a kitchen change, ask the town's building department which rules apply and whether the work needs a permit.</p>
         <p>This page compares numbers. It is not a design, a safety rating or a permit decision, and it does not check whether your parent qualifies for any program. Nothing you enter is stored or sent anywhere; the page counts only that a result was shown.</p>
-        <p>When you are ready to talk to a professional about the work, <a href="../get-matched.html?src=reach-and-counters">tell us what your parent needs</a>. For the bathroom, see the <a href="../bathroom-measurements/">bathroom measurements</a>; for doors and stairs, the <a href="../doorways/">doorway</a> and <a href="../handrails/">handrail</a> measurements; for the rest of the house, try the <a href="../readiness/">readiness check</a>.</p>
+        <p>When you are ready to talk to a professional about the work, <a href="../start/?src=reach-and-counters">tell us what your parent needs</a>. For the bathroom, see the <a href="../bathroom-measurements/">bathroom measurements</a>; for doors and stairs, the <a href="../doorways/">doorway</a> and <a href="../handrails/">handrail</a> measurements; for the rest of the house, try the <a href="../readiness/">readiness check</a>.</p>
       </div>
 
       <div class="nl-post-sources">
@@ -292,7 +292,7 @@
         var more = el('p');
         more.appendChild(el('a', {href: '../readiness/'}, 'Try the readiness check'));
         out.appendChild(more);
-        out.appendChild(el('a', {href: '../get-matched.html?src=reach-and-counters', 'class': 'nl-btn nl-btn-primary'}, 'Get matched'));
+        out.appendChild(el('a', {href: '../start/?src=reach-and-counters', 'class': 'nl-btn nl-btn-primary'}, 'Get your answer'));
         out.hidden = false;
         out.classList.add('is-match');
         out.focus();
@@ -303,24 +303,14 @@
 
   <section class="nl-email-cta">
     <div class="nl-email-cta-inner">
-      <div class="nl-eyebrow">Stay in the loop</div>
+      <div class="nl-eyebrow">Not sure where to start?</div>
       <h2 class="nl-email-cta-h">
-        One short email a month, <em>just the useful stuff.</em>
+        A few questions, <em>then a clear first step.</em>
       </h2>
       <p class="nl-email-cta-lede">
-        New verticals as we launch them, what insurance is actually covering this year, and the occasional reminder to schedule the install you’ve been putting off.
+        Tell us what is going on with your parent: the house, the money, help at home, the paperwork. You get an answer for your situation, free.
       </p>
-      <form class="nl-email-form" action="/api/subscribe" method="POST">
-        <input type="hidden" name="source" value="reach-and-counters" />
-        <div class="nl-hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
-          <label for="nl-fax">Company website</label>
-          <input type="text" name="website" id="nl-fax" tabindex="-1" autocomplete="off" />
-        </div>
-        <label class="nl-hp" for="nl-news-email">Email address</label>
-        <input class="nl-input" type="email" name="email" id="nl-news-email" required autocomplete="email" placeholder="you@example.com" />
-        <button type="submit" class="nl-btn nl-btn-primary">Subscribe</button>
-      </form>
-      <div class="nl-email-cta-fine">No spam. Unsubscribe in one click.</div>
+      <a href="../start/?src=reach-and-counters" class="nl-btn nl-btn-primary">Get your answer</a>
     </div>
   </section>
 

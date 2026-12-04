@@ -1961,3 +1961,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-start-radio { display: flex; align-items: center; gap: var(--nl-space-s); min-height: 44px; }
 .nl-start-nojs fieldset { border: 0; padding: 0; }
 .nl-start-acct { display: flex; gap: var(--nl-space-l); margin-top: var(--nl-space-xl); }
+/* The email band now holds one link into the flow, on the band's own green. */
+.nl-email-cta > .nl-email-cta-inner > .nl-btn-primary { background: var(--nl-cream); color: var(--nl-sage-dark); border-color: var(--nl-cream); margin-top: var(--nl-space-m); }
+.nl-email-cta > .nl-email-cta-inner > .nl-btn-primary:hover { background: var(--nl-sage-light); border-color: var(--nl-sage-light); }

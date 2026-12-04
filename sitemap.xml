@@ -46,11 +46,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.nestlonger.com/get-matched.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.nestlonger.com/readiness/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

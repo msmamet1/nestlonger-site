@@ -40,7 +40,6 @@ SKIP_DIRS = {".git", "assets", "tools", "worker", "node_modules", ".github", "_p
 RULES = [
     (r"^index\.html$",        "weekly",  "1.0", "/"),
     (r"^(grab-bars|adus|bathroom-safety|stairlifts-ramps|paying-for-it|in-home-care|paperwork)\.html$", "weekly",  "0.9", None),
-    (r"^get-matched\.html$",  "monthly", "0.8", None),
     (r"^blog/index\.html$",   "weekly",  "0.7", "/blog/"),
     (r"^blog/.+\.html$",      "monthly", "0.7", None),
     (r"^partners\.html$",     "monthly", "0.7", None),

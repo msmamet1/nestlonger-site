@@ -61,7 +61,7 @@ NAV = """  <header class="nl-nav">
         <a href="../adus.html">ADUs</a>
         <a href="../partners.html">For partners</a>
         <a href="../blog/">Blog</a>
-        <a href="../get-matched.html?src=@@SRC@@" class="nl-btn nl-btn-primary nl-btn-sm">Get matched</a>
+        <a href="../start/?src=@@SRC@@" class="nl-btn nl-btn-primary nl-btn-sm">Get your answer</a>
         <details class="nl-nav-mobile">
           <summary aria-label="Menu"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg></summary>
           <div class="nl-nav-mobile-panel">
@@ -110,24 +110,14 @@ FOOTER = """  <footer class="nl-footer">
 
 EMAIL = """  <section class="nl-email-cta">
     <div class="nl-email-cta-inner">
-      <div class="nl-eyebrow">Stay in the loop</div>
+      <div class="nl-eyebrow">Not sure where to start?</div>
       <h2 class="nl-email-cta-h">
-        One short email a month, <em>just the useful stuff.</em>
+        A few questions, <em>then a clear first step.</em>
       </h2>
       <p class="nl-email-cta-lede">
-        New verticals as we launch them, what insurance is actually covering this year, and the occasional reminder to schedule the install you’ve been putting off.
+        Tell us what is going on with your parent: the house, the money, help at home, the paperwork. You get an answer for your situation, free.
       </p>
-      <form class="nl-email-form" action="/api/subscribe" method="POST">
-        <input type="hidden" name="source" value="@@SRC@@" />
-        <div class="nl-hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
-          <label for="nl-fax">Company website</label>
-          <input type="text" name="website" id="nl-fax" tabindex="-1" autocomplete="off" />
-        </div>
-        <label class="nl-hp" for="nl-news-email">Email address</label>
-        <input class="nl-input" type="email" name="email" id="nl-news-email" required autocomplete="email" placeholder="you@example.com" />
-        <button type="submit" class="nl-btn nl-btn-primary">Subscribe</button>
-      </form>
-      <div class="nl-email-cta-fine">No spam. Unsubscribe in one click.</div>
+      <a href="../start/?src=@@SRC@@" class="nl-btn nl-btn-primary">Get your answer</a>
     </div>
   </section>"""
 
@@ -281,7 +271,7 @@ def town_page(t):
     out.append(f"""      <div class="nl-post-cta">
         <div class="nl-post-cta-h">Not sure where to start?</div>
         <p>Tell us what your parent needs. We read every request and follow up by email. Free to families.</p>
-        <a href="../get-matched.html?src={src}" class="nl-btn nl-btn-primary">Get matched</a>
+        <a href="../start/?src={src}" class="nl-btn nl-btn-primary">Get your answer</a>
       </div>""")
     out.append('    </div>\n  </article>\n')
     out += [EMAIL.replace("@@SRC@@", src), "", FOOTER, "", NAV_SCRIPT, "</body>", "</html>", ""]

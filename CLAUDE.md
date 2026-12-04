@@ -92,7 +92,7 @@ Specs live in `msmamet1/nestlonger` at `product/specs/`, written by Donny (`prod
 
 **The shared blocks are not byte-identical**, so blind find-and-replace across pages will corrupt them. Per-page variations to preserve:
 
-- nav CTA target and label (`Get matched` → `get-matched.html?src=<page>`, except partners → `Apply to join` → `partner-apply.html`); form pages have no nav CTA at all
+- nav CTA target and label (`Get your answer` → `start/?src=<page>`; `get-matched.html` only redirects to `/start/` since 2026-12-04, except partners → `Apply to join` → `partner-apply.html`); form pages have no nav CTA at all
 - `class="is-active"` on the nav link matching the current page — **in two places**, the inline bar link and the mobile disclosure panel link
 - `404.html` uses root-absolute paths (`/adus.html`, `/assets/styles.css`); all other pages use relative paths (`adus.html`); `blog/` uses `../`
 
