@@ -21,7 +21,7 @@
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preload" href="assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/styles.css?v=5f81230143" />
+  <link rel="stylesheet" href="assets/styles.css?v=0f1d84b141" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -313,26 +313,26 @@
         <h2 class="nl-h2">What families <em>ask first.</em></h2>
       </div>
       <div class="nl-faq-list">
-        <div class="nl-faq-item">
-          <h3 class="nl-faq-q">Does a stair lift in a home need a state elevator permit in Massachusetts?</h3>
+        <details class="nl-faq-item" id="faq-does-a-stair-lift-in-a-home-need-a-state-elevator-permit-in">
+          <summary><h3 class="nl-faq-q">Does a stair lift in a home need a state elevator permit in Massachusetts?</h3></summary>
           <p class="nl-faq-a">No. <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter143/Section71E">Massachusetts General Laws chapter 143, section 71E</a>, which defines what counts as an elevator, excludes inclined stair lifts located and installed in residential homes, and the Board of Elevator Regulations repeats that exemption in <a href="https://www.mass.gov/doc/524-cmr-chapter-38-safety-standards-for-platform-lifts-and-stairway-chairlifts/download">524 CMR 38.00</a>. Ask your parent’s town building department whether the install needs a local permit.</p>
-        </div>
-        <div class="nl-faq-item">
-          <h3 class="nl-faq-q">Does a wheelchair lift or a home elevator need a permit in Massachusetts?</h3>
+        </details>
+        <details class="nl-faq-item" id="faq-does-a-wheelchair-lift-or-a-home-elevator-need-a-permit-in">
+          <summary><h3 class="nl-faq-q">Does a wheelchair lift or a home elevator need a permit in Massachusetts?</h3></summary>
           <p class="nl-faq-a">Yes. Section 71E counts wheelchair lifts and limited use elevators as elevators. Under <a href="https://www.mass.gov/doc/524-cmr-chapter-1-scope-and-administration/download">524 CMR 1.08</a> it is unlawful to install an elevator without first filing a permit application with the Office of Public Safety and Inspections, and the application must be filed by a registered elevator contractor. The permit holder notifies the state inspector when the work is ready for inspection.</p>
-        </div>
-        <div class="nl-faq-item">
-          <h3 class="nl-faq-q">What is a vertical platform lift, and what rules apply to one in Massachusetts?</h3>
+        </details>
+        <details class="nl-faq-item" id="faq-what-is-a-vertical-platform-lift-and-what-rules-apply-to-one">
+          <summary><h3 class="nl-faq-q">What is a vertical platform lift, and what rules apply to one in Massachusetts?</h3></summary>
           <p class="nl-faq-a">A vertical platform lift is the kind of wheelchair lift described above: a platform that a wheelchair rolls onto and that rises straight up, at a porch or between two levels inside. In <a href="https://www.mass.gov/doc/524-cmr-chapter-38-safety-standards-for-platform-lifts-and-stairway-chairlifts/download">524 CMR 38.00</a>, read December 3, 2026, the Board of Elevator Regulations incorporates by reference ASME A18.1-2014, the Safety Standard for Platform Lifts and Stairway Chairlifts, with Massachusetts modifications: section 2 of that standard covers vertical platform lifts, their code data plate must also include the state identification that 524 CMR 1.07 requires, and their tests and inspections follow 524 CMR 8.00. The chapter also adds that the requirements of 521 CMR, the state’s architectural access regulations, must be satisfied to use the standard. Because section 71E counts wheelchair lifts as elevators, the permit rule in the answer above applies as well.</p>
-        </div>
-        <div class="nl-faq-item">
-          <h3 class="nl-faq-q">Is there a Massachusetts program that helps pay for a ramp or a stair lift?</h3>
+        </details>
+        <details class="nl-faq-item" id="faq-is-there-a-massachusetts-program-that-helps-pay-for-a-ramp">
+          <summary><h3 class="nl-faq-q">Is there a Massachusetts program that helps pay for a ramp or a stair lift?</h3></summary>
           <p class="nl-faq-a">The Home Modification Loan Program, run by MassAbility, gives eligible borrowers a zero-interest deferred-payment loan, according to its <a href="https://www.mass.gov/home-modification-loan-program-hmlp">mass.gov page</a>. The page lists ramps, stair-lifts and platform lifts among the modifications it can include. Whether a family qualifies is decided by the program, not by NestLonger.</p>
-        </div>
-        <div class="nl-faq-item">
-          <h3 class="nl-faq-q">Will the VA’s HISA benefit pay for a stair lift?</h3>
+        </details>
+        <details class="nl-faq-item" id="faq-will-the-vas-hisa-benefit-pay-for-a-stair-lift">
+          <summary><h3 class="nl-faq-q">Will the VA’s HISA benefit pay for a stair lift?</h3></summary>
           <p class="nl-faq-a">Ask the VA first. The VA’s <a href="https://www.prosthetics.va.gov/psas/HISA2.asp">HISA page</a> lists construction of permanent ramping among what the benefit is for, and lists removable equipment such as portable ramps, porch lifts and stair glides among the alterations it excludes.</p>
-        </div>
+        </details>
       </div>
     </div>
   </section>
@@ -523,6 +523,7 @@
       targets.forEach(function (t) { t.classList.add('nl-reveal'); io.observe(t); });
     })();
   </script>
+  <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
   <script id="nl-cta-track">
     // Conversion path measurement, the same on every page (tools/sync-shared-links.py).
     // A click on a link into Get matched or the start flow is one GA4 cta_click with

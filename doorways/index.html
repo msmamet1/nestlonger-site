@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=5f81230143" />
+  <link rel="stylesheet" href="../assets/styles.css?v=0f1d84b141" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -195,18 +195,18 @@
         <section class="nl-post-faq" id="questions">
           <h2>Questions about door handles</h2>
           <div class="nl-faq-list">
-            <div class="nl-faq-item">
-              <h3 class="nl-faq-q">Does the ADA require lever door handles?</h3>
+            <details class="nl-faq-item" id="faq-does-the-ada-require-lever-door-handles">
+              <summary><h3 class="nl-faq-q">Does the ADA require lever door handles?</h3></summary>
               <p class="nl-faq-a">The 2010 ADA Standards do not name a type of handle. They ask that door hardware work with one hand, without tight grasping, pinching or twisting of the wrist, with 5 pounds of force at most (404.2.7 and 309.4), and their advisory note says hardware that can be worked with a closed fist or a loose grip suits the widest range of people (Advisory 404.2.7).<sup><a href="#src-1">[1]</a></sup></p>
-            </div>
-            <div class="nl-faq-item">
-              <h3 class="nl-faq-q">How high should a door handle be?</h3>
+            </details>
+            <details class="nl-faq-item" id="faq-how-high-should-a-door-handle-be">
+              <summary><h3 class="nl-faq-q">How high should a door handle be?</h3></summary>
               <p class="nl-faq-a">Handles, pulls, latches and locks are 34 to 48 inches above the floor in the ADA standard (404.2.7).<sup><a href="#src-1">[1]</a></sup></p>
-            </div>
-            <div class="nl-faq-item">
-              <h3 class="nl-faq-q">How do I check the handles in my parent's home?</h3>
+            </details>
+            <details class="nl-faq-item" id="faq-how-do-i-check-the-handles-in-my-parent-s-home">
+              <summary><h3 class="nl-faq-q">How do I check the handles in my parent's home?</h3></summary>
               <p class="nl-faq-a">The standard's own test is whether the hardware works with one hand and no tight grip, pinch or wrist twist, and the advisory's is whether it works with a closed fist. Try each door your parent uses that way, and measure the handle height against the 34 to 48 inch range above.<sup><a href="#src-1">[1]</a></sup></p>
-            </div>
+            </details>
           </div>
         </section>
 
@@ -364,6 +364,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
   <script id="nl-cta-track">
     // Conversion path measurement, the same on every page (tools/sync-shared-links.py).
     // A click on a link into Get matched or the start flow is one GA4 cta_click with

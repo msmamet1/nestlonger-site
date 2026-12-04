@@ -312,16 +312,30 @@ def faq_block(meta):
         '        <h2>Common questions</h2>',
         '        <div class="nl-faq-list">',
     ]
+    seen = set()
     for entry in faq:
         q = html.escape(entry["q"])
         a = html.escape(entry["a"])
+        # Each question is a closed native disclosure with its own anchor, the
+        # same pattern as the guide pages; the answer stays in the HTML.
+        base = "faq-" + (re.sub(r"[^a-z0-9]+", "-", entry["q"].lower().replace("\u2019", "").replace("'", "")).strip("-")[:60].rstrip("-") or "q")
+        fid, k = base, 2
+        while fid in seen:
+            fid, k = f"{base}-{k}", k + 1
+        seen.add(fid)
         lines += [
-            '          <div class="nl-faq-item">',
-            f'            <h3 class="nl-faq-q">{q}</h3>',
+            f'          <details class="nl-faq-item" id="{fid}">',
+            f'            <summary><h3 class="nl-faq-q">{q}</h3></summary>',
             f'            <p class="nl-faq-a">{a}</p>',
-            "          </div>",
+            "          </details>",
         ]
-    lines += ["        </div>", "      </section>"]
+    lines += [
+        "        </div>",
+        '        <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));'
+        'if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}'
+        'o();window.addEventListener("hashchange",o);})();</script>',
+        "      </section>",
+    ]
     return "\n".join(lines) + "\n"
 
 

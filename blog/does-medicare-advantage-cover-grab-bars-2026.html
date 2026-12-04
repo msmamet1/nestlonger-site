@@ -31,7 +31,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=5f81230143" />
+  <link rel="stylesheet" href="../assets/styles.css?v=0f1d84b141" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -209,19 +209,20 @@
       <section class="nl-post-faq">
         <h2>Common questions</h2>
         <div class="nl-faq-list">
-          <div class="nl-faq-item">
-            <h3 class="nl-faq-q">Does Original Medicare (Part A and Part B) pay for grab bars?</h3>
+          <details class="nl-faq-item" id="faq-does-original-medicare-part-a-and-part-b-pay-for-grab-bars">
+            <summary><h3 class="nl-faq-q">Does Original Medicare (Part A and Part B) pay for grab bars?</h3></summary>
             <p class="nl-faq-a">No. Grab bars are treated as a home safety fixture rather than durable medical equipment, so Part B does not cover their purchase or installation. Coverage, when it exists, comes through a Medicare Advantage (Part C) plan&#x27;s supplemental benefits, not Original Medicare.</p>
-          </div>
-          <div class="nl-faq-item">
-            <h3 class="nl-faq-q">Which Medicare Advantage enrollees can a grab-bar benefit be offered to?</h3>
+          </details>
+          <details class="nl-faq-item" id="faq-which-medicare-advantage-enrollees-can-a-grab-bar-benefit-be">
+            <summary><h3 class="nl-faq-q">Which Medicare Advantage enrollees can a grab-bar benefit be offered to?</h3></summary>
             <p class="nl-faq-a">Under 42 CFR 422.102(f), a Special Supplemental Benefit for the Chronically Ill can be offered only to an enrollee a plan has documented as chronically ill: someone with a life-threatening or function-limiting chronic condition, a high risk of hospitalization, and a need for intensive care coordination. All three must be met and documented.</p>
-          </div>
-          <div class="nl-faq-item">
-            <h3 class="nl-faq-q">What changed for 2026?</h3>
+          </details>
+          <details class="nl-faq-item" id="faq-what-changed-for-2026">
+            <summary><h3 class="nl-faq-q">What changed for 2026?</h3></summary>
             <p class="nl-faq-a">CMS&#x27;s Contract Year 2026 final rule tightened the evidence plans must hold for these benefits and codified a list of things that can never be offered this way. Home safety modifications were not banned, but a plan must be able to show the benefit reasonably improves or maintains health or function.</p>
-          </div>
+          </details>
         </div>
+        <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
       </section>
       <div class="nl-post-related">
         <h2>More on Grab bars</h2>

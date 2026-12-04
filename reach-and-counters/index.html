@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=5f81230143" />
+  <link rel="stylesheet" href="../assets/styles.css?v=0f1d84b141" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -202,22 +202,22 @@
         <section class="nl-post-faq" id="questions">
           <h2>Questions about reach and counter heights</h2>
           <div class="nl-faq-list">
-            <div class="nl-faq-item">
-              <h3 class="nl-faq-q">What is the ADA reach range?</h3>
+            <details class="nl-faq-item" id="faq-what-is-the-ada-reach-range">
+              <summary><h3 class="nl-faq-q">What is the ADA reach range?</h3></summary>
               <p class="nl-faq-a">15 to 48 inches above the floor where nothing is in the way, reaching forward or to the side (308.2.1, 308.3.1). Reaching forward over a counter, the reach is 48 inches high at most where the counter is 20 inches deep or less, and 44 inches high at most where it is deeper, up to 25 inches deep (308.2.2).<sup><a href="#src-1">[1]</a></sup></p>
-            </div>
-            <div class="nl-faq-item">
-              <h3 class="nl-faq-q">How high should light switches, outlets and a thermostat be?</h3>
+            </details>
+            <details class="nl-faq-item" id="faq-how-high-should-light-switches-outlets-and-a-thermostat-be">
+              <summary><h3 class="nl-faq-q">How high should light switches, outlets and a thermostat be?</h3></summary>
               <p class="nl-faq-a">Within the reach ranges, which is 15 to 48 inches above the floor where nothing is in the way (309.3, 308.2.1, 308.3.1). The standard does not name thermostats; its advisory to 205.1 lists light switches, circuit breakers, outlets, and environmental and appliance controls among the controls the rule covers. Each works with one hand, without tight grasping, pinching or twisting of the wrist, at 5 pounds of force at most (309.4).<sup><a href="#src-1">[1]</a></sup></p>
-            </div>
-            <div class="nl-faq-item">
-              <h3 class="nl-faq-q">What is the ADA kitchen counter height?</h3>
+            </details>
+            <details class="nl-faq-item" id="faq-what-is-the-ada-kitchen-counter-height">
+              <summary><h3 class="nl-faq-q">What is the ADA kitchen counter height?</h3></summary>
               <p class="nl-faq-a">A section of counter at least 30 inches wide is no more than 34 inches high (804.3, 804.3.2), or the counter adjusts between 29 and 36 inches high (804.3.2, exception), with room to pull up facing it and knee and toe clearance under it (804.3.1).<sup><a href="#src-1">[1]</a></sup></p>
-            </div>
-            <div class="nl-faq-item">
-              <h3 class="nl-faq-q">What makes a kitchen wheelchair accessible under the ADA?</h3>
+            </details>
+            <details class="nl-faq-item" id="faq-what-makes-a-kitchen-wheelchair-accessible-under-the-ada">
+              <summary><h3 class="nl-faq-q">What makes a kitchen wheelchair accessible under the ADA?</h3></summary>
               <p class="nl-faq-a">Section 804 sets the clearances and the work surface: at least 40 inches between counters, appliances or cabinets that face each other or a wall in a galley kitchen (804.2.1), at least 60 inches between opposite sides in a U-shaped kitchen (804.2.2), the 34 inch work surface with room to pull up under it (804.3), appliance controls within reach and usable with one hand (804.6.2), range and cooktop controls that do not mean reaching across a burner (804.6.4), and at least half the freezer space 54 inches high at most (804.6.6).<sup><a href="#src-1">[1]</a></sup> At a home these are a reference, not a rule the house has to meet.</p>
-            </div>
+            </details>
           </div>
         </section>
 
@@ -375,6 +375,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
   <script id="nl-cta-track">
     // Conversion path measurement, the same on every page (tools/sync-shared-links.py).
     // A click on a link into Get matched or the start flow is one GA4 cta_click with

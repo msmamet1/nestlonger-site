@@ -1135,19 +1135,59 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border-top: 1px solid var(--nl-border);
   max-width: 720px;
 }
+/* Each question is a native <details>, closed on load, so a long list reads as
+   a list of questions on a phone. The answer stays in the HTML (and in the
+   FAQPage JSON-LD); a link to the item's id opens it (inline script per page). */
 .nl-faq-item {
   border-bottom: 1px solid var(--nl-border);
-  padding: 24px 0;
+  scroll-margin-top: 96px; /* clears the sticky nav when a link opens the item */
 }
+.nl-faq-item > summary {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  padding: 20px 0; cursor: pointer; list-style: none;
+}
+.nl-faq-item > summary::-webkit-details-marker { display: none; }
+.nl-faq-item > summary::marker { content: ""; }
+.nl-faq-item > summary::after {
+  content: "+"; flex: none; width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--nl-border); border-radius: 50%;
+  font-family: var(--nl-font-sans); font-size: var(--nl-type-body); line-height: 1;
+  color: var(--nl-sage);
+}
+.nl-faq-item[open] > summary::after { content: "\2212"; border-color: var(--nl-sage); }
+.nl-faq-item > summary:hover .nl-faq-q { color: var(--nl-sage); }
+.nl-faq-item > summary:focus-visible { outline: none; }
+.nl-faq-item > summary:focus-visible::after {
+  border-color: var(--nl-sage);
+  box-shadow: 0 0 0 3px var(--nl-sage-light);
+}
+.nl-faq-item > summary:focus-visible .nl-faq-q { color: var(--nl-sage); text-decoration: underline; text-underline-offset: 4px; }
 .nl-faq-q {
   font-family: var(--nl-font-serif); font-weight: 400;
   font-size: var(--nl-type-lede); line-height: 1.3; letter-spacing: -0.01em;
-  color: var(--nl-charcoal); margin-bottom: 10px;
+  color: var(--nl-charcoal); margin: 0;
 }
 .nl-faq-a {
   font-size: var(--nl-type-body); line-height: 1.7; color: var(--nl-mid);
+  padding: 0 0 24px;
 }
 .nl-faq-a a { color: var(--nl-sage); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Long step groups fold behind one native <details>: the section heading and
+   lede stay visible, the summary is a ghost button labelled with the count. */
+.nl-steps-fold > summary { list-style: none; }
+.nl-steps-fold > summary::-webkit-details-marker { display: none; }
+.nl-steps-fold > summary::marker { content: ""; }
+.nl-steps-fold > summary::after {
+  content: "+"; font-size: var(--nl-type-lede); line-height: 1; margin-left: 2px;
+}
+.nl-steps-fold[open] > summary::after { content: "\2212"; }
+.nl-steps-fold > summary:focus-visible { box-shadow: 0 0 0 3px var(--nl-sage-light); outline: none; }
+.nl-steps-fold-hide { display: none; }
+.nl-steps-fold[open] .nl-steps-fold-show { display: none; }
+.nl-steps-fold[open] .nl-steps-fold-hide { display: inline; }
+.nl-steps-fold[open] > summary { margin-bottom: 40px; }
 
 /* ===== BLOG =====
    Listing at /blog/, posts at /blog/<slug>.html. Hand-authored HTML: copy

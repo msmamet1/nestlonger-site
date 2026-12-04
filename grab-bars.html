@@ -21,7 +21,7 @@
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preload" href="assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/styles.css?v=5f81230143" />
+  <link rel="stylesheet" href="assets/styles.css?v=0f1d84b141" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -300,22 +300,22 @@
         <h2 class="nl-h2">What families <em>ask us first.</em></h2>
       </div>
       <div class="nl-faq-list">
-        <div class="nl-faq-item">
-          <h3 class="nl-faq-q">How effective are grab bars at preventing falls?</h3>
+        <details class="nl-faq-item" id="faq-how-effective-are-grab-bars-at-preventing-falls">
+          <summary><h3 class="nl-faq-q">How effective are grab bars at preventing falls?</h3></summary>
           <p class="nl-faq-a">Reducing hazards in the home, including installing grab bars, cuts the overall rate of falls among older adults by about 26%, according to a 2023 <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD013258.pub2/full">Cochrane systematic review</a> of 22 studies covering 8,463 people (<a href="https://pubmed.ncbi.nlm.nih.gov/36893804/">PubMed 36893804</a>). The review measures home hazard reduction as a whole rather than grab bars alone. What matters in practice is anchoring into wall framing rather than drywall, and placing bars where the user will actually reach.</p>
-        </div>
-        <div class="nl-faq-item">
-          <h3 class="nl-faq-q">How high should a grab bar be?</h3>
+        </details>
+        <details class="nl-faq-item" id="faq-how-high-should-a-grab-bar-be">
+          <summary><h3 class="nl-faq-q">How high should a grab bar be?</h3></summary>
           <p class="nl-faq-a">The <a href="https://www.access-board.gov/ada/">2010 ADA Standards for Accessible Design</a> put a grab bar horizontal, 33 to 36 inches above the floor, measured to the top of the bar (609.4). At a bathtub, a second bar on the back wall sits 8 to 10 inches above the rim (607.4). A round bar is 1 1/4 to 2 inches across, with 1 1/2 inches between the bar and the wall (609.2.1, 609.3), and the bar, its fasteners and the wall behind it hold a force of 250 pounds applied at any point (609.8). The standard is written for public places. In a home it lets the walls be reinforced for grab bars to be added later instead of having them installed (604.5, 607.4, 608.3), so at your parent's house these measurements are a reference to work from, not a rule. Every measurement for the toilet, tub and shower is on our <a href="bathroom-measurements/">bathroom measurements page</a>.</p>
-        </div>
-        <div class="nl-faq-item">
-          <h3 class="nl-faq-q">Where do grab bars go at a toilet?</h3>
+        </details>
+        <details class="nl-faq-item" id="faq-where-do-grab-bars-go-at-a-toilet">
+          <summary><h3 class="nl-faq-q">Where do grab bars go at a toilet?</h3></summary>
           <p class="nl-faq-a">On the side wall closest to the toilet and on the rear wall, in the <a href="https://www.access-board.gov/ada/">2010 ADA Standards for Accessible Design</a> (604.5). The side wall bar is at least 42 inches long, no more than 12 inches from the rear wall, and reaches at least 54 inches from the rear wall (604.5.1). The rear wall bar is at least 36 inches long and reaches at least 12 inches past the toilet's centerline on one side and 24 inches on the other (604.5.2). Both are horizontal, 33 to 36 inches above the floor to the top of the bar (609.4).</p>
-        </div>
-        <div class="nl-faq-item">
-          <h3 class="nl-faq-q">What should I do if my parent keeps falling?</h3>
+        </details>
+        <details class="nl-faq-item" id="faq-what-should-i-do-if-my-parent-keeps-falling">
+          <summary><h3 class="nl-faq-q">What should I do if my parent keeps falling?</h3></summary>
           <p class="nl-faq-a">The CDC’s <a href="https://www.cdc.gov/falls/prevention/index.html">Preventing Falls and Hip Fractures</a> page (dated January 27, 2026, read December 4, 2026) lists these steps. Ask your parent’s doctor or health care provider to evaluate their risk of falling, and ask the doctor or pharmacist to review every medicine, prescription and over the counter, for any that might make your parent dizzy or sleepy. Ask about vitamin D, get screened for osteoporosis, do exercises that make the legs stronger and improve balance, such as Tai Chi, and have an eye doctor check your parent’s eyes at least once a year. <!-- claim-ok: CDC recommendation quoted from the linked page --> For the house it lists getting rid of things your parent could trip over, grab bars inside and outside the tub or shower and next to the toilet, railings on both sides of stairs, and more or brighter light bulbs. The heights for the bars are in the answers above, and the rest of the house, room by room, is on our <a href="aging-in-place-modifications/">aging in place modifications page</a>.</p>
-        </div>
+        </details>
       </div>
     </div>
   </section>
@@ -494,6 +494,7 @@
       targets.forEach(function (t) { t.classList.add('nl-reveal'); io.observe(t); });
     })();
   </script>
+  <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
   <script id="nl-cta-track">
     // Conversion path measurement, the same on every page (tools/sync-shared-links.py).
     // A click on a link into Get matched or the start flow is one GA4 cta_click with

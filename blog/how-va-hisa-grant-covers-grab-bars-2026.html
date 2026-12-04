@@ -31,7 +31,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=5f81230143" />
+  <link rel="stylesheet" href="../assets/styles.css?v=0f1d84b141" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -195,19 +195,20 @@
       <section class="nl-post-faq">
         <h2>Common questions</h2>
         <div class="nl-faq-list">
-          <div class="nl-faq-item">
-            <h3 class="nl-faq-q">How much does the VA HISA grant pay for grab bars?</h3>
+          <details class="nl-faq-item" id="faq-how-much-does-the-va-hisa-grant-pay-for-grab-bars">
+            <summary><h3 class="nl-faq-q">How much does the VA HISA grant pay for grab bars?</h3></summary>
             <p class="nl-faq-a">HISA is a lifetime benefit, not a per-project one. It pays up to $6,800 for a service-connected disability, or up to $2,000 for a disability that is not service-connected. Whether a project fits under the cap depends on its itemized cost estimate, which the application requires anyway.</p>
-          </div>
-          <div class="nl-faq-item">
-            <h3 class="nl-faq-q">Does HISA require a doctor&#x27;s prescription?</h3>
+          </details>
+          <details class="nl-faq-item" id="faq-does-hisa-require-a-doctors-prescription">
+            <summary><h3 class="nl-faq-q">Does HISA require a doctor&#x27;s prescription?</h3></summary>
             <p class="nl-faq-a">Yes. A HISA application must include a prescription written or approved by a VA physician, with the diagnosis and a medical justification for the specific modification, plus VA Form 10-0103 and an itemized cost estimate. Renters also need the property owner&#x27;s notarized authorization.</p>
-          </div>
-          <div class="nl-faq-item">
-            <h3 class="nl-faq-q">What does HISA not cover?</h3>
+          </details>
+          <details class="nl-faq-item" id="faq-what-does-hisa-not-cover">
+            <summary><h3 class="nl-faq-q">What does HISA not cover?</h3></summary>
             <p class="nl-faq-a">HISA does not pay for new construction, exterior decking, hot tubs, or routine home repairs, and it specifically excludes porch lifts and stair glides. It covers modifications inside and at the entrance to the primary residence that are medically necessary, such as grab bars, roll-in showers, and permanent ramps.</p>
-          </div>
+          </details>
         </div>
+        <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
       </section>
       <div class="nl-post-related">
         <h2>More on Grab bars</h2>

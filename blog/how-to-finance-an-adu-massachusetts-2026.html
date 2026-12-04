@@ -31,7 +31,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=5f81230143" />
+  <link rel="stylesheet" href="../assets/styles.css?v=0f1d84b141" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -194,19 +194,20 @@
       <section class="nl-post-faq">
         <h2>Common questions</h2>
         <div class="nl-faq-list">
-          <div class="nl-faq-item">
-            <h3 class="nl-faq-q">What is the MassHousing ADU loan?</h3>
+          <details class="nl-faq-item" id="faq-what-is-the-masshousing-adu-loan">
+            <summary><h3 class="nl-faq-q">What is the MassHousing ADU loan?</h3></summary>
             <p class="nl-faq-a">It is a state second-mortgage program for income-eligible Massachusetts homeowners, offering up to $250,000 for a detached ADU or up to $150,000 for an attached one. It combines an interest-bearing amortizing loan with additional zero-interest, deferred-repayment financing, and the money must go to ADU construction.</p>
-          </div>
-          <div class="nl-faq-item">
-            <h3 class="nl-faq-q">Which loan makes sense if the ADU is for an aging parent?</h3>
+          </details>
+          <details class="nl-faq-item" id="faq-which-loan-makes-sense-if-the-adu-is-for-an-aging-parent">
+            <summary><h3 class="nl-faq-q">Which loan makes sense if the ADU is for an aging parent?</h3></summary>
             <p class="nl-faq-a">Look at the Home Modification Loan Program first. If the unit is being built to let an older or disabled family member live on the property, HMLP offers up to $50,000 at zero interest with no payments until the home is sold. For a larger detached build beyond that, the MassHousing ADU loan carries more but at a market rate.</p>
-          </div>
-          <div class="nl-faq-item">
-            <h3 class="nl-faq-q">Do I need my plans and permits before I apply?</h3>
+          </details>
+          <details class="nl-faq-item" id="faq-do-i-need-my-plans-and-permits-before-i-apply">
+            <summary><h3 class="nl-faq-q">Do I need my plans and permits before I apply?</h3></summary>
             <p class="nl-faq-a">Yes for the MassHousing loan. Homeowners must have all plans, permits, and pre-development materials in hand and be ready to move forward with construction before applying, and a project started before closing is not eligible. This is why sorting the town&#x27;s permit process comes before financing.</p>
-          </div>
+          </details>
         </div>
+        <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
       </section>
       <div class="nl-post-related">
         <h2>More on ADUs</h2>

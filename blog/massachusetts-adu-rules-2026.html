@@ -31,7 +31,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=5f81230143" />
+  <link rel="stylesheet" href="../assets/styles.css?v=0f1d84b141" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -193,19 +193,20 @@
       <section class="nl-post-faq">
         <h2>Common questions</h2>
         <div class="nl-faq-list">
-          <div class="nl-faq-item">
-            <h3 class="nl-faq-q">Does my town still get to approve my ADU?</h3>
+          <details class="nl-faq-item" id="faq-does-my-town-still-get-to-approve-my-adu">
+            <summary><h3 class="nl-faq-q">Does my town still get to approve my ADU?</h3></summary>
             <p class="nl-faq-a">Not through a special permit or public hearing, if the unit qualifies as a Protected Use ADU. The state made qualifying ADUs allowed by right in single-family zones, so a homeowner takes the plans straight to the local building inspector for a building permit. The town&#x27;s review is a code check, not a discretionary yes or no.</p>
-          </div>
-          <div class="nl-faq-item">
-            <h3 class="nl-faq-q">Can my town require me to live on the property?</h3>
+          </details>
+          <details class="nl-faq-item" id="faq-can-my-town-require-me-to-live-on-the-property">
+            <summary><h3 class="nl-faq-q">Can my town require me to live on the property?</h3></summary>
             <p class="nl-faq-a">No. The state regulations say a Protected Use ADU may not be subject to owner-occupancy restrictions. A town cannot require you or a family member to occupy the main house as a condition of building the ADU.</p>
-          </div>
-          <div class="nl-faq-item">
-            <h3 class="nl-faq-q">What can a town still regulate?</h3>
+          </details>
+          <details class="nl-faq-item" id="faq-what-can-a-town-still-regulate">
+            <summary><h3 class="nl-faq-q">What can a town still regulate?</h3></summary>
             <p class="nl-faq-a">Municipalities may adopt reasonable regulations governing ADUs with administrative approval, and can set stricter design rules in historic districts and restrict short-term rentals. What they cannot do is ban qualifying ADUs, require a special permit, or impose owner-occupancy.</p>
-          </div>
+          </details>
         </div>
+        <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
       </section>
       <div class="nl-post-related">
         <h2>More on ADUs</h2>

@@ -31,7 +31,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=5f81230143" />
+  <link rel="stylesheet" href="../assets/styles.css?v=0f1d84b141" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -219,19 +219,20 @@
       <section class="nl-post-faq">
         <h2>Common questions</h2>
         <div class="nl-faq-list">
-          <div class="nl-faq-item">
-            <h3 class="nl-faq-q">Can my town require that the ADU be lived in by a family member?</h3>
+          <details class="nl-faq-item" id="faq-can-my-town-require-that-the-adu-be-lived-in-by-a-family-mem">
+            <summary><h3 class="nl-faq-q">Can my town require that the ADU be lived in by a family member?</h3></summary>
             <p class="nl-faq-a">No. Under 760 CMR 71.00, a town may not limit who occupies a protected-use ADU based on familial relationship, age, or income. You do not have to prove the person living there is your parent, and the unit does not have to be reserved for family later.</p>
-          </div>
-          <div class="nl-faq-item">
-            <h3 class="nl-faq-q">Can my parent move into the ADU and rent out the main house?</h3>
+          </details>
+          <details class="nl-faq-item" id="faq-can-my-parent-move-into-the-adu-and-rent-out-the-main-house">
+            <summary><h3 class="nl-faq-q">Can my parent move into the ADU and rent out the main house?</h3></summary>
             <p class="nl-faq-a">The state zoning rules allow it: a town may not require owner occupancy of either the ADU or the principal dwelling. A town can still restrict short-term rentals, and a lender or loan program can set its own occupancy conditions, so check those separately.</p>
-          </div>
-          <div class="nl-faq-item">
-            <h3 class="nl-faq-q">Can the state&#x27;s home modification loan be used for an ADU?</h3>
+          </details>
+          <details class="nl-faq-item" id="faq-can-the-states-home-modification-loan-be-used-for-an-adu">
+            <summary><h3 class="nl-faq-q">Can the state&#x27;s home modification loan be used for an ADU?</h3></summary>
             <p class="nl-faq-a">CEDAC, which administers the Home Modification Loan Program, lists creation of additional living space, including accessory dwelling units, among the uses it can fund in certain circumstances. Loans run up to $50,000 at 0% interest and are repaid when the property is sold or transferred. The regional provider decides whether a specific project qualifies.</p>
-          </div>
+          </details>
         </div>
+        <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
       </section>
       <div class="nl-post-related">
         <h2>More on ADUs</h2>

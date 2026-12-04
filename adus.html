@@ -21,7 +21,7 @@
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preload" href="assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/styles.css?v=5f81230143" />
+  <link rel="stylesheet" href="assets/styles.css?v=0f1d84b141" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -299,18 +299,18 @@
         <h2 class="nl-h2">What families <em>ask us first.</em></h2>
       </div>
       <div class="nl-faq-list">
-        <div class="nl-faq-item">
-          <h3 class="nl-faq-q">How can families finance an ADU?</h3>
+        <details class="nl-faq-item" id="faq-how-can-families-finance-an-adu">
+          <summary><h3 class="nl-faq-q">How can families finance an ADU?</h3></summary>
           <p class="nl-faq-a">Four common financing paths: cash-out refinance (cheapest with strong equity), HELOC (flexible draw, interest-only during construction), renovation loans like Fannie Mae HomeStyle and FHA 203(k), and state ADU programs in California, Oregon, and a growing list of states.</p>
-        </div>
-        <div class="nl-faq-item">
-          <h3 class="nl-faq-q">Will an ADU increase my property value?</h3>
+        </details>
+        <details class="nl-faq-item" id="faq-will-an-adu-increase-my-property-value">
+          <summary><h3 class="nl-faq-q">Will an ADU increase my property value?</h3></summary>
           <p class="nl-faq-a">Published estimates vary widely, from roughly 7% to over 40%, and nearly all of the research comes from California and Oregon markets with acute housing shortages. There is no reliable Massachusetts figure. The dependable returns are rental income and the option of housing a parent nearby, not a specific percentage lift.</p>
-        </div>
-        <div class="nl-faq-item">
-          <h3 class="nl-faq-q">Are ADUs allowed everywhere?</h3>
+        </details>
+        <details class="nl-faq-item" id="faq-are-adus-allowed-everywhere">
+          <summary><h3 class="nl-faq-q">Are ADUs allowed everywhere?</h3></summary>
           <p class="nl-faq-a">Not everywhere, but in Massachusetts the statewide rule is settled. Since 2 February 2025, one accessory dwelling unit of up to 900 square feet, or half the primary home’s floor area if that is smaller, can be built <a href="https://www.mass.gov/info-details/accessory-dwelling-units">by right in any single-family zone</a>, with no special permit. Local zoning still governs details like setbacks and parking, so NestLonger checks what’s allowed on your specific lot before matching you with a contractor.</p>
-        </div>
+        </details>
       </div>
     </div>
   </section>
@@ -489,6 +489,7 @@
       targets.forEach(function (t) { t.classList.add('nl-reveal'); io.observe(t); });
     })();
   </script>
+  <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
   <script id="nl-cta-track">
     // Conversion path measurement, the same on every page (tools/sync-shared-links.py).
     // A click on a link into Get matched or the start flow is one GA4 cta_click with
