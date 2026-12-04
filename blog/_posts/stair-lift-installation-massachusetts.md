@@ -201,4 +201,4 @@ The state's Home Modification Loan Program is administered by CEDAC, which names
 
 ## Where to go next
 
-If the stairs are the problem, the decision is which equipment fits your parent's body and house, and then which path in the chart above the job follows. [See how stair lifts, ramps and home elevators compare, and get matched with a professional who installs them](../stairlifts-ramps.html).
+If the stairs are the problem, the decision is which equipment fits your parent's body and house, and then which path in the chart above the job follows. [See how stair lifts, ramps and home elevators compare](../stairlifts-ramps.html).

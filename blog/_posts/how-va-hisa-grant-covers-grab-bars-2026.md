@@ -47,4 +47,4 @@ If your parent's HISA benefit is used up, or the work falls outside what HISA co
 
 So the two stack: use the HISA grant first for what it covers, and the state loan for the caps and exclusions it leaves behind.
 
-Related: <a href="../grab-bars.html">how grab bar installation works, and how we match you with a certified installer</a>.
+Related: <a href="../grab-bars.html">how grab bar installation works</a>.

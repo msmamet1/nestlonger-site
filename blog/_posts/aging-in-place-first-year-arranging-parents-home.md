@@ -39,4 +39,4 @@ Steps one and two are the year's work. Steps three and four only happen if the h
 
 ## Where each decision leads
 
-None of this is a project you do alone, and none of it has a generic answer. The grab-bar coverage question turns on your parent's specific plan. The ADU question turns on your specific lot and town. If you want the specific answer for your situation rather than the general one, that is what we do: <a href="../grab-bars.html">start with the bathroom</a>, or <a href="../adus.html">look at a unit on the property</a>, and we match you with someone who has done it on the South Shore.
+None of this is a project you do alone, and none of it has a generic answer. The grab-bar coverage question turns on your parent's specific plan. The ADU question turns on your specific lot and town. If you want the specific answer for your situation rather than the general one, that is what we do: <a href="../grab-bars.html">start with the bathroom</a>, or <a href="../adus.html">look at a unit on the property</a>.

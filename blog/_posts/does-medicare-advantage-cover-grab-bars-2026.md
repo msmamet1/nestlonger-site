@@ -68,4 +68,4 @@ If your parent is in Massachusetts and their Medicare Advantage plan does not co
 
 That last detail matters for the decision you are actually making. A zero-interest loan repaid only on sale means the cost of keeping your parent's bathroom safe comes out of the house's eventual value, not this month's budget, which can make it possible to do it now rather than wait for a fall to force it.
 
-Related: <a href="../grab-bars.html">how grab bar installation works, and how we match you with a certified installer</a>.
+Related: <a href="../grab-bars.html">how grab bar installation works</a>.

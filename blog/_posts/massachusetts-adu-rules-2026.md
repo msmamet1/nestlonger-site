@@ -43,4 +43,4 @@ The other thing that has not gone away is cost, and here the state is blunt abou
 
 The permit is now the predictable part. The variables that decide your project are the ones the state left with the town and the site: the building code, whether your lot is on town sewer or septic, whether you are converting existing space or building new, and any local design rules. Before you design anything, the two questions worth answering are which of those apply to your specific lot, and whether the unit is an internal conversion or a detached build, because that split drives both the cost and which local rules bite.
 
-Related: <a href="../adus.html">how an ADU project works, and how we match you with a builder who has done them on the South Shore</a>.
+Related: <a href="../adus.html">how an ADU project works</a>.

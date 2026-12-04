@@ -82,4 +82,4 @@ Bring a tape measure. Measure from the floor to the top of each horizontal bar a
 
 If the next question is who pays for it, that depends on your parent's coverage: start with [whether a Medicare Advantage plan includes it](does-medicare-advantage-cover-grab-bars-2026.html), and for a veteran, [how the VA HISA grant works](how-va-hisa-grant-covers-grab-bars-2026.html).
 
-If you would rather not vet installers yourself, start with [how we match families with a certified installer](../grab-bars.html).
+Start with [how grab bar installation works](../grab-bars.html).

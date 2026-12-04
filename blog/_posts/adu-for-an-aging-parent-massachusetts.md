@@ -88,4 +88,4 @@ Four answers make the first conversation useful:
 3. Whether the lot is on town sewer or septic.
 4. Whether your parent's age or disability makes the household eligible for the Home Modification Loan Program, and roughly what share of the project it could cover.
 
-With those in hand, <a href="../adus.html">see how an ADU project works and how we match you with a builder who has done them on the South Shore</a>.
+With those in hand, <a href="../adus.html">see how an ADU project works</a>.

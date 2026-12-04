@@ -46,4 +46,4 @@ For a family building an ADU so a parent can age in place, the sequence looks li
 
 Either way, the move that has to come first is not choosing a lender. It is getting the town's permit and your plans in hand, because the MassHousing loan will not close without them, and knowing your real construction number is what tells you which program, or which combination, you actually need.
 
-Related: <a href="../adus.html">how an ADU project works, and how we match you with a builder who has done them on the South Shore</a>.
+Related: <a href="../adus.html">how an ADU project works</a>.
