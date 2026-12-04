@@ -176,7 +176,7 @@ def main():
     def probe_page(page):
         def p():
             status, body, _ = fetch(f"/{page}")
-            has_blog = re.search(r'<a href="/?blog/">Blog</a>', body) is not None
+            has_blog = re.search(r'<a href="(?:\.\./|/)?blog/">Blog</a>', body) is not None
             return status == 200 and has_blog, f"status={status} blogNav={has_blog}"
         return p
     for page in CONTENT_PAGES:
