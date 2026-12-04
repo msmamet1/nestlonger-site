@@ -53,7 +53,7 @@ NAV_LINKS = [
     ("blog/", "Blog"),
 ]
 # Added to the mobile panel only, before Blog.
-MOBILE_ONLY = [("partners.html", "For partners")]
+MOBILE_ONLY = []  # "For partners" removed 2026-12-03 under the supply pause
 
 # Footer columns, in order. Each column is a list of (heading, links).
 FOOTER_COLS = [
@@ -84,7 +84,6 @@ FOOTER_COLS = [
     [("Company", [
         ("about.html", "About"),
         ("blog/", "Blog"),
-        ("partners.html", "For partners"),
         ("privacy.html", "Privacy policy"),
     ])],
 ]

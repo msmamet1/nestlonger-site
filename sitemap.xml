@@ -155,11 +155,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.nestlonger.com/partners.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.nestlonger.com/ramp-calculator/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -241,11 +236,6 @@
   </url>
   <url>
     <loc>https://www.nestlonger.com/contractors/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.nestlonger.com/partner-apply.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

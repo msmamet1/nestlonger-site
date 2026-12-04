@@ -27,10 +27,8 @@ Service area: South Shore of Massachusetts, including Marshfield, Duxbury, Scitu
 - [Aging in Place Home Modifications](https://www.nestlonger.com/aging-in-place-modifications/): Aging in place and home accessibility modifications room by room (the entry and outside, stairs, floors, doorways and lighting, bathroom, kitchen, bedroom, and a first-floor bedroom or an ADU when the stairs cannot be made to work), each change in the words of the National Institute on Aging's Home Safety Checklist and linked to the NestLonger guide with the measurements, then paying for the work and checking the contractor. No prices, no product or contractor named.
 - [Bed Rail Safety](https://www.nestlonger.com/bed-rails/): Adult portable bed rails (bed rails, bed assist rails) under the federal Safety Standard for Adult Portable Bed Rails, 16 CFR part 1270 (88 FR 46979, July 21, 2023): rails manufactured after August 21, 2023 must meet ASTM F3186-17 as CPSC amended it, with entrapment testing using the FDA test probe, a retention system that cannot be removed without a tool, parts that cannot be misassembled, instructions naming the bed, mattress and thickness range and a distance of more than 12.5 inches from a headboard or footboard, and an entrapment warning on an installation component. Then CPSC's setup tips and where to check recalls, each linked to eCFR or CPSC, with a check of a parent's rail. Names no product, rates nothing, stores nothing.
 - [Check a Contractor](https://www.nestlonger.com/contractors/): How to check a Massachusetts contractor's Home Improvement Contractor registration and Construction Supervisor License before hiring, what a home improvement contract must include, the deposit limit, what to do if a job goes wrong, each sourced to mass.gov, and what a Certified Aging-in-Place Specialist (CAPS) credential is as the National Association of Home Builders describes it (a trade association credential, not a Massachusetts license). Lists no contractors.
-- [For Partners](https://www.nestlonger.com/partners.html): How contractors receive qualified leads from NestLonger, and the pay-on-close commercial model.
 - [About](https://www.nestlonger.com/about.html): Why NestLonger exists and the background of its founder.
 - [Get Matched](https://www.nestlonger.com/get-matched.html): The intake form for families. Collects ZIP code, what the parent needs, and contact details; NestLonger reads every request and follows up by email.
-- [Partner Application](https://www.nestlonger.com/partner-apply.html): The intake form for contractors applying to join the network. Collects business name, trade, coverage area, and license and insurance details.
 
 ## Writing
 
@@ -100,4 +98,4 @@ NestLonger does not state whether any specific insurance plan covers any specifi
 
 ## Contact
 
-Business and partnership inquiries: https://www.nestlonger.com/partners.html
+Business and partnership inquiries: hello@nestlonger.com
