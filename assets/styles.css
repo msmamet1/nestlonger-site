@@ -3,11 +3,33 @@
                 styles.css (marketing UI kit),
                 site.css (multi-page extensions). */
 
-/* Fonts are linked from each page's <head>, NOT @imported here. An @import inside
-   this stylesheet serialises the fetch: HTML -> styles.css -> parse -> Google Fonts
-   CSS -> font files, four round trips before text renders in the brand face. The
-   <link> version lets the browser start both stylesheets at once. Do not move it
-   back. */
+/* Fonts are self-hosted from assets/fonts/ (Latin subset, woff2, SIL Open Font
+   License), declared here. Each page preloads the upright Libre Baskerville file,
+   the H1 face. Before 2026-12-04 they came from Google Fonts, which cost two extra
+   origins (DNS, TLS) and a CSS round trip before text rendered in the brand face.
+   DM Sans and upright Libre Baskerville are variable fonts: one file per family
+   covers every weight the site uses. */
+@font-face {
+  font-family: 'Libre Baskerville';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/libre-baskerville-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Libre Baskerville';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/libre-baskerville-italic-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url(fonts/dm-sans-latin.woff2) format('woff2');
+}
 
 :root {
   /* Colors */
