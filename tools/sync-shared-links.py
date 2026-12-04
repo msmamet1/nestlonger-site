@@ -15,6 +15,11 @@ This script does that one job and nothing else:
    everything between the nav's </header> and the <footer> where a page has
    none) and a "Skip to content" link to it as the first element in <body>.
    The link is styled by .nl-skip in assets/styles.css (design-pass piece 3).
+4. Conversion clicks: writes TRACK, one inline script, just before </body>.
+   It sends a GA4 cta_click (src, page) for any click on a link to
+   get-matched.html or /start/, and a form_start (src, page) on the first focus
+   in a lead form, so a page added later is measured without anyone adding it.
+   The older product_cta_click and post_product_click scripts are left alone.
 
 It keeps each page's own path prefix ("" at the root, "../" one level down,
 "/" on 404.html, taken from the page's existing Grab bars link) and its
@@ -107,6 +112,41 @@ HEADER_END = re.compile(r'(</header>\n)')
 FOOTER_START = re.compile(r'\n([ \t]*)<footer\b')
 SKIP = '  <a class="nl-skip" href="#main">Skip to content</a>\n'
 
+# Shared conversion-path measurement. Sends no field values, does nothing
+# without gtag, never holds up the navigation; with JavaScript off nothing runs.
+TRACK = """  <script id="nl-cta-track">
+    // Conversion path measurement, the same on every page (tools/sync-shared-links.py).
+    // A click on a link into Get matched or the start flow is one GA4 cta_click with
+    // its src and this page; the first focus in a lead form is one form_start.
+    // Sends no field values, does nothing without gtag, never holds up navigation.
+    (function () {
+      if (!window.URL || !document.addEventListener) return;
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href]');
+        if (!a || typeof gtag !== 'function') return;
+        var u;
+        try { u = new URL(a.href, location.href); } catch (e) { return; }
+        if (u.origin !== location.origin) return;
+        if (!/\\/get-matched\\.html$/.test(u.pathname) && u.pathname.indexOf('/start/') !== 0) return;
+        gtag('event', 'cta_click', {
+          src: u.searchParams.get('src') || 'none', page: location.pathname, transport_type: 'beacon'
+        });
+      });
+      var started = false;
+      document.addEventListener('focusin', function (ev) {
+        if (started || typeof gtag !== 'function') return;
+        var f = ev.target.closest && ev.target.closest('form[action="/api/lead"]');
+        if (!f) return;
+        started = true;
+        var s = f.querySelector('input[name="source"]');
+        gtag('event', 'form_start', { src: (s && s.value) || 'none', page: location.pathname });
+      });
+    })();
+  </script>
+"""
+TRACK_RE = re.compile(r'[ \t]*<script id="nl-cta-track">.*?</script>\n', re.S)
+BODY_END = re.compile(r'</body>')
+
 
 def prefix_of(html):
     m = GRAB.search(html)
@@ -190,6 +230,16 @@ def fix_landmarks(html):
     return html
 
 
+def fix_track(html):
+    """One TRACK block, just before </body>. Retry-safe."""
+    html = TRACK_RE.sub("", html)
+    ends = list(BODY_END.finditer(html))
+    if not ends:
+        return html
+    i = ends[-1].start()
+    return html[:i] + TRACK + html[i:]
+
+
 def pages():
     for path in sorted(ROOT.rglob("*.html")):
         rel = path.relative_to(ROOT)
@@ -212,7 +262,7 @@ def main():
             print(f"  skip (no Grab bars link): {path.relative_to(ROOT)}")
             continue
         page = path.relative_to(ROOT).as_posix()
-        new = fix_landmarks(fix_nav(fix_footer(html, prefix), page, prefix))
+        new = fix_track(fix_landmarks(fix_nav(fix_footer(html, prefix), page, prefix)))
         if new != html:
             path.write_text(new, encoding="utf-8")
             changed += 1
