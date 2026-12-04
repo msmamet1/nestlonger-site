@@ -61,7 +61,7 @@ const FORMS = {
 
 // The NestLonger decisions routine.
 const DECISIONS_ROUTINE_FIRE =
-  'https://api.anthropic.com/v1/claude_code/routines/trig_015gtdf9syzgukGENkYdkTVR/fire';
+  'https://api.anthropic.com/v1/claude_code/routines/trig_015JKjS56yAJ82y4P1noaMqG/fire';
 
 export default {
   async fetch(request, env, ctx) {
