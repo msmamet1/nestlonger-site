@@ -64,7 +64,7 @@ const FORMS = {
 
 // The NestLonger decisions routine. CC_ROUTINE_ID_DECISIONS overrides the default id,
 // so the routine can move without a redeploy.
-const DECISIONS_ROUTINE_ID = 'trig_01L32zXMabAiSCHe3hYzJ6Th';
+const DECISIONS_ROUTINE_ID = 'trig_01N61GzCEMprD2U19sur1vVP';
 const decisionsRoutineFire = (env) =>
   `https://api.anthropic.com/v1/claude_code/routines/${env.CC_ROUTINE_ID_DECISIONS || DECISIONS_ROUTINE_ID}/fire`;
 
