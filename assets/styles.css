@@ -444,6 +444,28 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   font-size: var(--nl-type-fine); color: var(--nl-mid);
   font-style: italic; max-width: 640px;
 }
+/* A long card grid folds each card's detail behind its name (native
+   <details>, closed on load); the icon and name stay visible as the list. */
+.nl-ins-fold { scroll-margin-top: 96px; }
+.nl-ins-fold > summary {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  cursor: pointer; list-style: none;
+}
+.nl-ins-fold > summary::-webkit-details-marker { display: none; }
+.nl-ins-fold > summary::marker { content: ""; }
+.nl-ins-fold > summary::after {
+  content: "+"; flex: none; width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--nl-border); border-radius: 50%;
+  font-family: var(--nl-font-sans); font-size: var(--nl-type-body); line-height: 1;
+  color: var(--nl-sage);
+}
+.nl-ins-fold[open] > summary::after { content: "\2212"; border-color: var(--nl-sage); }
+.nl-ins-fold > summary .nl-ins-name { margin-bottom: 0; }
+.nl-ins-fold[open] > summary { margin-bottom: 10px; }
+.nl-ins-fold > summary:hover .nl-ins-name { color: var(--nl-sage); }
+.nl-ins-fold > summary:focus-visible { outline: none; }
+.nl-ins-fold > summary:focus-visible::after { border-color: var(--nl-sage); box-shadow: 0 0 0 3px var(--nl-sage-light); }
 
 /* ===== BOTTOM CTA ===== */
 .nl-section-cta {
