@@ -574,11 +574,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   display: block; object-fit: cover; object-position: center;
   border-bottom: 1px solid var(--nl-border);
 }
-/* 5.4 framing, grab-bars card only. Portrait source in a landscape slot, so
-   object-position picks the visible band; 65% biases it to fixture level (basin
-   and wainscot) instead of empty ceiling and blown-out upper wall. The ADU card
-   keeps the shared centre. */
-.nl-vert-card-img--grab { object-position: center 65%; }
+/* 5.4 framing, grab-bars card only. The 4:3 source is taller than this slot, so
+   object-position picks the visible band; 60% keeps the bar and the tub rim in
+   frame rather than the ceiling. The ADU card keeps the shared centre. */
+.nl-vert-card-img--grab { object-position: center 60%; }
 .nl-vert-card-inner { padding: 32px 36px 32px; display: flex; flex-direction: column; flex: 1; }
 .nl-vert-card .nl-eyebrow { margin-bottom: 16px; }
 .nl-vert-card-h {
@@ -972,10 +971,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border: 1px solid var(--nl-border);
   display: block; object-fit: cover; object-position: center;
 }
-/* Same portrait source and same reasoning as .nl-vert-card-img--grab: 65% seats
-   the basin and the wainscot line rather than empty ceiling. The ADU source is
-   landscape and keeps the shared centre. */
-.nl-split-img--grab { object-position: center 65%; }
+/* The grab bar source is 4:3, the same shape as this slot, so it shows whole;
+   the ADU source is landscape and keeps the shared centre. */
+.nl-split-img--grab { object-position: center; }
 .nl-split-copy h3 {
   font-family: var(--nl-font-serif); font-weight: 400;
   /* 36px kept raw: sits in the --nl-type-h3 (26) to --nl-type-h2 (48) gap; no step fits. */
@@ -1985,7 +1983,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .nl-home-hero { padding: 48px var(--nl-page-pad-mobile) 56px; }
   .nl-home-hero-inner { grid-template-columns: 1fr; gap: 36px; }
   .nl-home-h1 { max-width: 16ch; }
-  .nl-hero-visual img { aspect-ratio: 4 / 3; border-radius: 16px; object-position: center 70%; }
+  .nl-hero-visual img { aspect-ratio: 4 / 3; border-radius: 16px; object-position: center 40%; }
   .nl-section-head--row { grid-template-columns: 1fr; gap: 12px; align-items: start; }
   .nl-prob-wrap { grid-template-columns: 1fr; gap: 32px; }
   .nl-section-dark .nl-prob-cell { grid-template-columns: 1fr; gap: 4px; padding: 20px 0; }
