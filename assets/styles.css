@@ -987,6 +987,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   font-size: var(--nl-type-body); color: var(--nl-mid); line-height: 1.65;
   margin-bottom: 14px;
 }
+/* A section head beside a photograph: the split carries the section's existing
+   head, so the photo adds no copy. Used on paperwork.html and in-home-care.html. */
+.nl-split--head { margin-top: 0; margin-bottom: 48px; }
+.nl-split--head .nl-section-head { margin-bottom: 0; }
 
 /* Pull quote */
 .nl-pull {
