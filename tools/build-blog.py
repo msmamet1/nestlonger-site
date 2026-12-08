@@ -44,7 +44,7 @@ LLMS = ROOT / "llms.txt"
 SITE = "https://www.nestlonger.com"
 ORG = f"{SITE}/#organization"
 WEBSITE = f"{SITE}/#website"
-DEFAULT_OG_IMAGE = f"{SITE}/assets/images/grab-bars.webp"
+DEFAULT_OG_IMAGE = f"{SITE}/assets/images/hero-family-1440.webp"
 
 # The content owner edits this list. An unknown category fails the build rather
 # than inventing a section.
