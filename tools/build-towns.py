@@ -302,6 +302,12 @@ def index_page(towns):
     out.append('      <p class="nl-blog-lede">Each page states one town\'s ADU rules from its own bylaw, next to the rules the state sets for every town, with every rule sourced. More South Shore towns are added as their sources are checked.</p>')
     out.append('      <p class="nl-blog-lede">To see a town\'s rules next to the state planning and financing programs, use the <a href="../adu-planner/">ADU planner</a>.</p>')
     out.append('      <p class="nl-blog-lede">For how many ADUs each town has approved, see <a href="../adu-permits/">ADU permits on the South Shore, town by town</a>.</p>')
+    out.append('      <img class="nl-split-img nl-blog-photo" src="../assets/images/chatham-house-960.webp"')
+    out.append('           srcset="../assets/images/chatham-house-480.webp 480w, ../assets/images/chatham-house-960.webp 960w, ../assets/images/chatham-house.webp 1440w"')
+    out.append('           sizes="(max-width: 880px) calc(100vw - 48px), 720px"')
+    out.append('           width="960" height="720"')
+    out.append('           alt="A grey shingled house with dark shutters, a front porch and blue hydrangeas, under tall trees in Chatham, Massachusetts."')
+    out.append('           loading="lazy" decoding="async" />')
     out.append('      <div class="nl-blog-list">')
     for t in towns:
         out.append(f"""        <a class="nl-blog-item" href="{t['slug']}.html">

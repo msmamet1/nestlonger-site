@@ -1243,6 +1243,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   font-size: var(--nl-type-lede); color: var(--nl-mid); line-height: 1.65;
   margin-bottom: 48px;
 }
+/* A photograph between the lede and the list on /towns/; the shared split
+   image styling (4:3, radius, border) without the split. */
+.nl-blog-photo { margin: -16px 0 48px; }
 
 /* Listing */
 .nl-blog-list { display: grid; gap: 1px; background: var(--nl-border);
