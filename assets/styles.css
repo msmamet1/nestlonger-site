@@ -989,6 +989,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
    head, so the photo adds no copy. Used on paperwork.html and in-home-care.html. */
 .nl-split--head { margin-top: 0; margin-bottom: 48px; }
 .nl-split--head .nl-section-head { margin-bottom: 0; }
+/* A photograph shown whole, never cropped: CC BY-SA images are used unmodified
+   (brand guide photography rule 7). The image keeps its own shape and is capped
+   by height; its credit sits under it, small and low contrast but complete.
+   Used for the portrait stair lift on stairlifts-ramps.html. */
+.nl-split-figure { margin: 0; justify-self: center; }
+.nl-split-img--whole {
+  aspect-ratio: auto; object-fit: contain;
+  width: auto; max-width: 100%; max-height: 520px;
+}
+.nl-credit {
+  font-size: var(--nl-type-fine); line-height: 1.5; color: var(--nl-mid);
+  margin-top: 8px; max-width: 346px;
+}
+.nl-credit a { color: inherit; text-underline-offset: 2px; }
 
 /* Pull quote */
 .nl-pull {
