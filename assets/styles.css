@@ -1211,6 +1211,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   padding: 0 0 24px;
 }
 .nl-faq-a a { color: var(--nl-sage); text-decoration: underline; text-underline-offset: 3px; }
+.nl-faq-a.nl-faq-lead { padding-bottom: 8px; }
+.nl-faq-a.nl-faq-steps { margin: 0; padding: 0 0 24px 1.4em; }
+.nl-faq-steps li { margin-bottom: 8px; padding-left: 4px; }
+.nl-faq-steps li::marker { color: var(--nl-sage); font-weight: 600; }
 
 /* Long step groups fold behind one native <details>: the section heading and
    lede stay visible, the summary is a ghost button labelled with the count. */
