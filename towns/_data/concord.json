@@ -1,0 +1,62 @@
+{
+  "slug": "concord",
+  "name": "Concord",
+  "region": "MetroWest",
+  "checked": "2026-12-10",
+  "summary": "Concord's ADU rules are in Section 4.2.2.2 of its Zoning Bylaw, as amended through the April 2026 Annual Town Meeting. The Building Commissioner may grant a building permit for one ADU in a new or existing single-family house or detached accessory building, up to 1,000 square feet of gross floor area. Neither the house nor the ADU may be used as a bed and breakfast or tourist home.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes, under state law. The bylaw lets a building permit be granted for one ADU in an existing or proposed single-family house or detached accessory building. The lot must be at least the district's minimum lot size; a special permit can give relief on a smaller lawful lot or for reduced setbacks on a detached ADU.",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "label": "Size cap",
+      "value": "No more than 1,000 square feet of gross floor area, not counting garage space, or the size defined in 760 CMR 71.02, whichever is greater.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Neither the house nor the ADU may be used as a bed and breakfast or tourist home under Section 5.3.15.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Parking",
+      "value": "One space for the ADU, except none for a lot within half a mile of a transit stop as defined in M.G.L. c. 40A, section 1A.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Detached ADU",
+      "value": "Allowed in a detached accessory building. It must meet the setbacks and location rules for the main building, the district's height limits and the lot's floor area ratio, and it may not be legally separated or sold apart from the house.",
+      "src": ["town-code"]
+    }
+  ],
+  "process": [
+    {
+      "text": "Apply to the Building Commissioner for a building permit, with dimensioned floor plans of the ADU and a site plan to scale showing where the ADU and the parking spaces go.",
+      "src": ["town-code"]
+    },
+    {
+      "text": "The property must be on town sewer, or its septic system must be adequate for the added flow.",
+      "src": ["town-code"]
+    },
+    {
+      "text": "No one may live in the ADU until the Building Commissioner issues a certificate of occupancy.",
+      "src": ["town-code"]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://www.concordma.gov/592/Zoning-Bylaws",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Concord, Zoning Bylaw, Section 4.2.2.2, amended through the April 2026 Annual Town Meeting",
+      "url": "https://www.concordma.gov/DocumentCenter/View/1394"
+    }
+  ]
+}
