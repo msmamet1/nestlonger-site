@@ -1,0 +1,59 @@
+# Tells IndexNow (Bing, and the engines that share its feed) which live pages
+# changed, so new and edited pages reach Bing's index, which ChatGPT search and
+# Copilot draw on, within minutes instead of whenever Bing recrawls.
+#
+# Runs after a push to main. It waits for GitHub Pages to deploy and for the
+# Generated files workflow to commit its rendered pages, then diffs from the
+# push's base to the current main, so a town page committed as JSON alone is
+# sent as its rendered URL. Only URLs in sitemap.xml are sent (tools/indexnow.py).
+# A failed ping never fails anything else; the next push sends again.
+#
+# The key file <key>.txt at the repo root must stay served at the site root.
+# Run it by hand with "all" to send every sitemap URL once.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Send every URL in sitemap.xml'
+        type: boolean
+        default: false
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Wait for Pages and generated files
+        if: github.event_name == 'push'
+        run: sleep 150
+
+      - name: Send changed URLs
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+          ALL: ${{ inputs.all }}
+        run: |
+          git fetch -q origin main
+          git checkout -q origin/main
+          if [ "$ALL" = "true" ]; then
+            python3 tools/indexnow.py --all
+            exit $?
+          fi
+          if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            BEFORE=$(git rev-parse HEAD~1)
+          fi
+          git diff --name-only --diff-filter=AM "$BEFORE" HEAD > changed.txt
+          xargs -a changed.txt python3 tools/indexnow.py
