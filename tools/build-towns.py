@@ -214,7 +214,7 @@ def town_page(t):
         missing = set(item["src"]) - known
         if missing:
             sys.exit(f"{slug}: unknown source id(s) {missing}")
-    title = f"ADU rules in {name}, Massachusetts"
+    title = f"Accessory dwelling units in {name}, MA"
     path = f"towns/{slug}.html"
     page = {
         "@type": "WebPage",
@@ -332,7 +332,7 @@ def update_llms(towns):
     lines = [LLMS_START, ""]
     lines.append(f"- [ADU rules by town, South Shore of Massachusetts]({SITE}/towns/): Each South Shore town's ADU rules from its own bylaw, next to the state rules, with sources and the date checked.")
     for tw in towns:
-        lines.append(f"- [ADU rules in {tw['name']}, Massachusetts]({SITE}/towns/{tw['slug']}.html): {tw['summary']}")
+        lines.append(f"- [Accessory dwelling units in {tw['name']}, MA]({SITE}/towns/{tw['slug']}.html): {tw['summary']}")
     lines += ["", LLMS_END]
     block = "\n".join(lines)
     if LLMS_START in t:

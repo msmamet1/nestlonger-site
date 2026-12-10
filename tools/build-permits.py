@@ -160,7 +160,7 @@ def page():
             detail += " The figures do not add up as a sequence; they are shown as the town reported them."
         line = f'        <p>{e(detail)}{c(["csv"])}'
         if t["slug"] in published:
-            line += f' What {e(t["name"])} allows: <a href="../towns/{t["slug"]}.html">ADU rules in {e(t["name"])}</a>.'
+            line += f' What {e(t["name"])} allows: <a href="../towns/{t["slug"]}.html">accessory dwelling units in {e(t["name"])}</a>.'
         out.append(line + '</p>')
     out.append('        <h2>How to read these figures</h2>\n        <ul>')
     out.append(f'          <li>The state surveyed municipal building officials in July 2025, January 2026 and July 2026. The 2026 figures are from 265 responses to the July 2026 survey; 293 municipalities responded to one or both 2025 surveys{c(["tracker"])}.</li>')
