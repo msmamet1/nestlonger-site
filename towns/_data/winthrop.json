@@ -1,0 +1,77 @@
+{
+  "slug": "winthrop",
+  "name": "Winthrop",
+  "region": "Greater Boston",
+  "checked": "2026-12-10",
+  "summary": "Winthrop's ADU rules are in Section 17.49.051 of its zoning ordinances, adopted by the Town Council on September 25, 2025. One ADU is allowed per lot, inside the house or detached, up to the smaller of 900 square feet or half the main house. The Inspector of Buildings reviews it with the building permit, and a detached ADU or a change to the house's footprint also needs administrative site plan review. An ADU may not be a short-term rental.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Allowed in any single-family zoning district as defined in 760 CMR 71.02. The Inspector of Buildings is the permit granting authority for as-of-right ADUs.",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "label": "Size cap",
+      "value": "No larger in gross floor area than the smaller of 900 square feet or half the gross floor area of the main house.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One. More than one ADU on a lot is prohibited, and the main house may have no more than one legally occupied unit when the ADU is proposed.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "An ADU may not be used as a short-term rental.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Parking",
+      "value": "No space is required for an ADU inside a main house within half a mile of an MBTA transit station, if the main house already has its required parking. Farther away, one more space is required, not in the front yard; tandem parking for up to two cars may go in the side yard.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Detached ADU",
+      "value": "Allowed on the same lot, but not between the road and the front of the main house. A detached ADU is no taller than one and a half stories or 18 feet and follows the ordinance's rules for accessory buildings.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Where an ADU is not allowed",
+      "value": "Not in a duplex, townhouse or condominium building; not in a building that is not connected to public water and sewer; and not below the FEMA 100-year base flood elevation on the town's flood map.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Changes to the house",
+      "value": "No enlargement of the main house to create the ADU, except small additions needed for building, fire or health codes, or to enclose an entry or a stairway to a second story. Stairs to an ADU on a second or third story are enclosed inside the outside walls unless the building code requires otherwise. The house keeps the look of a single main dwelling.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Ownership and use",
+      "value": "The ADU may not be owned separately from the main house, and commercial use inside it is prohibited. The owner agrees to yearly inspections by the building, health and fire departments on 48 hours' notice.",
+      "src": ["town-code"]
+    }
+  ],
+  "process": [
+    {
+      "text": "Apply for a building permit. The Inspector of Buildings reviews the plans for compliance as part of the building permit application.",
+      "src": ["town-code"]
+    },
+    {
+      "text": "If the ADU is detached, or the main house's footprint changes to fit it, the project also needs administrative site plan review. The Inspector of Buildings can also call for it when the fire, health, police or public works departments need to review the plans.",
+      "src": ["town-code"]
+    },
+    {
+      "text": "A special permit request goes to the Winthrop Board of Appeals.",
+      "src": ["town-code"]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://www.winthropma.gov/DocumentCenter/View/2554/ORDINANCEADU1749051",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Winthrop, Zoning Ordinances, Section 17.49.051 Accessory Dwelling Units, adopted by the Town Council September 25, 2025",
+      "url": "https://www.winthropma.gov/DocumentCenter/View/2554/ORDINANCEADU1749051"
+    }
+  ]
+}
