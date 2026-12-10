@@ -168,7 +168,7 @@ Blog posts are generated from markdown, not hand-authored HTML. Commit one file,
 
 ## SEO artifacts
 
-`robots.txt` points at the sitemap; `CNAME` pins the custom domain, do not remove it. `llms.txt` is the AEO site summary and page index — update it when pages are added or their purpose changes.
+`robots.txt` points at the sitemap; `CNAME` pins the custom domain, do not remove it. `24a41b651e8616f0bf3d990277d8ca10.txt` is the IndexNow key file, do not remove or rename it: `.github/workflows/indexnow.yml` runs `tools/indexnow.py` after every push to `main` and sends the changed sitemap URLs to IndexNow (Bing and the engines that share it). `llms.txt` is the AEO site summary and page index — update it when pages are added or their purpose changes.
 
 **GitHub Pages serves every file in this repository**, with no way to make one private. Internal working documents therefore do not belong here — the brand guide and the Google Search Console disavow list were moved out to `msmamet1/nestlonger` for exactly this reason. Anything added here should be assumed public.
 
