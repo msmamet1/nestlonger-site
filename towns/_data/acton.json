@@ -1,0 +1,54 @@
+{
+  "slug": "acton",
+  "name": "Acton",
+  "region": "MetroWest",
+  "checked": "2026-12-10",
+  "summary": "Acton's ADU rules are in Section 3.8.1.6 of its Zoning Bylaw, as revised through the May 2026 Town Meeting. One ADU is allowed by right per lot in single-family residential districts, smaller than half the main house or 900 square feet, with larger limits for some long-standing basements and detached buildings. It needs building and occupancy permits from the Building Commissioner.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes, in single-family residential zoning districts, under M.G.L. c. 40A, section 3 and 760 CMR 71.00.",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "label": "Size cap",
+      "value": "Less than half the gross floor area of the main house or 900 square feet, whichever is smaller. An ADU in a basement used continuously since before May 6, 2025 has no maximum. An ADU in a detached building that has stood since before April 2, 2019, and has not been enlarged since, may be up to 2,000 square feet, not counting attic or basement.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not stated in Section 3.8.1.6.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Parking",
+      "value": "An ADU on a lot outside a 0.5-mile radius of a transit station has one more parking space for its resident. Inside that radius, no space is added.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Detached ADU",
+      "value": "Allowed, built on a foundation. A lot with the main house and a detached ADU may not be divided to separate them unless both new lots and their buildings meet all of the district's area, frontage, width and yard rules.",
+      "src": ["town-code"]
+    }
+  ],
+  "process": [
+    {
+      "text": "Apply to the Building Commissioner. No ADU may be built or lived in without a building permit and an occupancy permit.",
+      "src": ["town-code"]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://actonma.gov/DocumentCenter/View/659",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Acton, Zoning Bylaw, Section 3.8.1.6 Accessory Dwelling Units, revised through the May 2026 Town Meeting",
+      "url": "https://actonma.gov/DocumentCenter/View/659"
+    }
+  ]
+}

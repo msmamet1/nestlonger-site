@@ -1,0 +1,76 @@
+{
+  "slug": "natick",
+  "name": "Natick",
+  "region": "MetroWest",
+  "checked": "2026-12-10",
+  "summary": "Natick's ADU rules are in Section III-M of its Zoning Bylaws, as amended through the 2025 Fall Annual Town Meeting. One ADU is allowed by right in single-family zoning districts, up to the smaller of 900 square feet or half the main house. The Building Commissioner reviews a single ADU with the building permit or an as-of-right site review; a second ADU on a lot needs a Zoning Board of Appeals special permit. No ADU may be a short-term rental.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes, in single-family zoning districts, under state law. The main house and lot must meet the district's maximum building coverage, and the main house must be the only home on the lot before the ADU is built.",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "label": "Size cap",
+      "value": "No larger in floor area than half the main house or 900 square feet, whichever is smaller, measured under 760 CMR 71.00.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One by right. Two or more on a lot need a special permit from the Zoning Board of Appeals by super-majority vote, and one of them is deed restricted as affordable under the town's inclusionary housing rules.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Neither the ADU nor the main house may be used as a short-term rental.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Parking",
+      "value": "One off-street space on the lot when the ADU is half a mile or more from a commuter rail station.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Detached ADU",
+      "value": "Allowed inside the lot's allowable building envelope, at least 10 feet from any other structure on the lot, and not between the road and the front of the main house. An ADU with its own outside entrance needs a path or walkway to it.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Ownership and lot",
+      "value": "The ADU and the main house stay on one lot, which may not be divided, and the ADU may not be sold separately as a condominium or otherwise.",
+      "src": ["town-code"]
+    }
+  ],
+  "process": [
+    {
+      "text": "An ADU inside the house or an existing attached garage with no outside increase in square footage, an ADU in an existing detached garage more than 10 feet from the house, or an ADU built with a new house: the Building Commissioner reviews it as part of the building permit application.",
+      "src": ["town-code"]
+    },
+    {
+      "text": "A new detached ADU more than 10 feet from the house, an addition for the ADU that needs no zoning relief, or an ADU on a lot short only on area or frontage: the Building Commissioner holds an as-of-right ADU Site Review of its bulk, height, scale and placement.",
+      "src": ["town-code"]
+    },
+    {
+      "text": "On a pre-existing nonconforming lot, the Zoning Board of Appeals holds the ADU Site Review at a public meeting, with notice to abutters within 300 feet and a decision within 35 days of the first meeting.",
+      "src": ["town-code"]
+    },
+    {
+      "text": "Town staff encourage a consultation before applying to convert an existing Family Suite into an ADU.",
+      "src": ["town-code"]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "Parking near transit: the bylaw drops the parking space only within half a mile of a commuter rail station. State law says a town cannot require any parking for an ADU within 0.5 mile of a commuter rail, subway, ferry or bus station. Ask the town how it applies the rule near a bus stop.",
+      "src": ["town-code", "state-adu"]
+    }
+  ],
+  "town_page": "https://natickma.gov/DocumentCenter/View/20906/November-2025-Zoning-Bylaws",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Natick, Zoning Bylaws, Section III-M Accessory Dwelling Unit, edition of June 2026 including amendments through the 2025 Fall Annual Town Meeting",
+      "url": "https://natickma.gov/DocumentCenter/View/20906/November-2025-Zoning-Bylaws"
+    }
+  ]
+}
