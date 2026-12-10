@@ -155,8 +155,8 @@ def load_towns():
 
 def page(towns):
     e = html.escape
-    title = "ADU planner for South Shore towns"
-    desc = "Pick a South Shore town and who the unit is for: see what the town's bylaw and state law allow for an ADU, the state programs that help with planning and paying, and the next step. Free, no email needed."
+    title = "ADU planner for Massachusetts towns"
+    desc = "Pick a Massachusetts town and who the unit is for: see what the town's bylaw and state law allow for an ADU, the state programs that help with planning and paying, and the next step. Free, no email needed."
     blob = json.dumps(WHO, ensure_ascii=False).replace("</", "<\\/")
     sources = (bt.STATE_SOURCES + [p["src"] | {"id": p["id"]} for p in PROGRAMS]
                + [p["figure"][1] for p in PROGRAMS if "figure" in p] + [c[1] for c in COSTS])
@@ -216,7 +216,7 @@ def page(towns):
     for text, src in COSTS:
         out.append(f'        <p>{e(text)}{bt.cite([src["id"]], order)}</p>')
     out.append('        <p>These are benchmarks, not an estimate for any project. More on cost is on <a href="../adus.html">our ADU page</a>. For how families pay for one, see <a href="../blog/how-to-finance-an-adu-massachusetts-2026.html">how to finance an ADU in Massachusetts</a>.</p>')
-    out.append('        <p>The planner is a summary, not a permit decision. It covers the South Shore towns whose rules have been checked; more are added as their sources are read.</p>')
+    out.append('        <p>The planner is a summary, not a permit decision. It covers the Massachusetts towns whose rules have been checked; more are added as their sources are read.</p>')
     out.append('      </div>')
     out.append('      <div class="nl-post-sources">\n        <h2>Sources</h2>\n        <ol>')
     for n, s in enumerate(sources, 1):
@@ -236,7 +236,7 @@ def update_llms():
     p = ROOT / "llms.txt"
     t = p.read_text()
     block = "\n".join([LLMS_START, "",
-                       f"- [ADU planner for South Shore towns]({SITE}/{PATH}): Pick a South Shore town and who the unit is for; shows what the town's bylaw and state law allow, the state ADU planning and financing programs, and the next step.",
+                       f"- [ADU planner for Massachusetts towns]({SITE}/{PATH}): Pick a Massachusetts town and who the unit is for; shows what the town's bylaw and state law allow, the state ADU planning and financing programs, and the next step.",
                        "", LLMS_END])
     if LLMS_START in t:
         t = re.sub(re.escape(LLMS_START) + r".*?" + re.escape(LLMS_END), lambda m: block, t, flags=re.S)

@@ -1,0 +1,72 @@
+{
+  "slug": "belmont",
+  "name": "Belmont",
+  "region": "Greater Boston",
+  "checked": "2026-12-10",
+  "summary": "Belmont's ADU rules are in Section 6.14 of its Zoning By-Law, adopted under Article 2 at the March 2025 Special Town Meeting. One ADU is allowed by right, up to the smaller of 900 square feet or half the main house. Short-term rental is not allowed. One parking space is required, or none on a lot within 0.5 mile of a subway, commuter rail or bus station. Any Attorney General decision on the section was not read.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. One ADU is allowed by right as an accessory use to another dwelling unit.",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of 900 square feet or half the main house's gross floor area, for a protected use ADU.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One by right. Only one ADU on a lot can be a protected use ADU.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Parking",
+      "value": "One additional space, or none on a lot any part of which is within 0.5 mile of a subway, commuter rail or bus station. The ADU uses the main house's driveway opening unless the lot already has more than one.",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "label": "Where it sits",
+      "value": "Height and front setback follow the main house. Unless it is in an existing building, the ADU sits no closer to the street than the main house, and a detached ADU is at least 5 feet from other buildings. A new detached ADU or an addition must meet the lot coverage and open space limits in the bylaw's ADU table.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Ownership",
+      "value": "The ADU is not sold separately from the main house. No separate utility meter is required.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Historic districts",
+      "value": "An ADU in a historic district needs a Certificate of Appropriateness from the Historic District Commission.",
+      "src": ["town-code"]
+    }
+  ],
+  "process": [
+    {
+      "text": "Apply for a building permit with a certified plot plan stamped by a Massachusetts land surveyor, showing the house and the ADU with their square footage, every building on the lot, a zoning table and the parking. Add before and after elevations if the outside of the building changes.",
+      "src": ["town-code"]
+    },
+    {
+      "text": "Expect Design and Site Plan Review if the ADU is taller than the main house, is a two-story accessory building or adds a story to one, goes past the base lot coverage or open space limits, or uses a building with an existing nonconformity.",
+      "src": ["town-code"]
+    },
+    {
+      "text": "To go past the ADU table's lot coverage or open space limits, apply to the Planning Board for a special permit.",
+      "src": ["town-code"]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://www.belmont-ma.gov/DocumentCenter/View/9040",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Belmont, Zoning By-Law, Section 6.14 Accessory Dwelling Units, adopted under Article 2 at the March 2025 Special Town Meeting (town PDF of May 23, 2025)",
+      "url": "https://www.belmont-ma.gov/DocumentCenter/View/9040"
+    }
+  ]
+}

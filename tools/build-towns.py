@@ -37,7 +37,7 @@ STATE_SOURCES = [
     {"id": "state-adu", "name": "Executive Office of Housing and Livable Communities, \"Accessory Dwelling Units\", mass.gov",
      "url": "https://www.mass.gov/info-details/accessory-dwelling-units"},
     {"id": "state-faq", "name": "Executive Office of Housing and Livable Communities, \"Accessory Dwelling Unit (ADU) - FAQs\", mass.gov",
-     "url": "https://www.mass.gov/info-details/accessory-dwelling-units-adus-faqs"},
+     "url": "https://www.mass.gov/info-details/accessory-dwelling-unit-adu-faqs"},
     {"id": "state-reg", "name": "760 CMR 71.00: Protected Use Accessory Dwelling Units, mass.gov",
      "url": "https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units"},
 ]
@@ -236,7 +236,7 @@ def town_page(t):
         [("Home", f"{SITE}/"), ("Town ADU rules", f"{SITE}/towns/"), (name, None)])]}
     out = [head(title, t["summary"], path, jsonld), NAV.replace("@@SRC@@", src), ""]
     out.append('  <article class="nl-blog">\n    <div class="nl-blog-inner">')
-    out.append('      <div class="nl-eyebrow"><a href="index.html">Town ADU rules</a> · South Shore</div>')
+    out.append(f'      <div class="nl-eyebrow"><a href="index.html">Town ADU rules</a> · {e(t.get("region", "South Shore"))}</div>')
     out.append(f'      <h1 class="nl-blog-h1">{e(title)}</h1>')
     out.append(f'      <div class="nl-post-meta">Last checked against the town and state sources <time datetime="{t["checked"]}">{human(t["checked"])}</time></div>')
     out.append('      <div class="nl-post-body">')
@@ -278,8 +278,8 @@ def town_page(t):
 
 def index_page(towns):
     e = html.escape
-    title = "ADU rules by town, South Shore of Massachusetts"
-    desc = "What each South Shore town allows for an accessory dwelling unit, read from the town's own bylaw and the state rules, with sources and the date each page was checked."
+    title = "ADU rules by town in Massachusetts"
+    desc = "What each Massachusetts town allows for an accessory dwelling unit, read from the town's own bylaw and the state rules, with sources and the date each page was checked."
     path = "towns/index.html"
     page = {
         "@type": "CollectionPage",
@@ -299,7 +299,7 @@ def index_page(towns):
     out.append('  <section class="nl-blog">\n    <div class="nl-blog-inner">')
     out.append('      <div class="nl-eyebrow">Town ADU rules</div>')
     out.append(f'      <h1 class="nl-blog-h1">{e(title)}</h1>')
-    out.append('      <p class="nl-blog-lede">Each page states one town\'s ADU rules from its own bylaw, next to the rules the state sets for every town, with every rule sourced. More South Shore towns are added as their sources are checked.</p>')
+    out.append('      <p class="nl-blog-lede">Each page states one town\'s ADU rules from its own bylaw, next to the rules the state sets for every town, with every rule sourced. Towns are added as their sources are checked, the South Shore first, then Greater Boston.</p>')
     out.append('      <p class="nl-blog-lede">To see a town\'s rules next to the state planning and financing programs, use the <a href="../adu-planner/">ADU planner</a>.</p>')
     out.append('      <p class="nl-blog-lede">For how many ADUs each town has approved, see <a href="../adu-permits/">ADU permits on the South Shore, town by town</a>.</p>')
     out.append('      <img class="nl-split-img nl-blog-photo" src="../assets/images/chatham-house-960.webp"')
@@ -311,7 +311,7 @@ def index_page(towns):
     out.append('      <div class="nl-blog-list">')
     for t in towns:
         out.append(f"""        <a class="nl-blog-item" href="{t['slug']}.html">
-          <div class="nl-blog-item-meta">Checked <time datetime="{t['checked']}">{human(t['checked'])}</time></div>
+          <div class="nl-blog-item-meta">{e(t.get('region', 'South Shore'))} · Checked <time datetime="{t['checked']}">{human(t['checked'])}</time></div>
           <h2 class="nl-blog-item-h">{e(t['name'])}</h2>
           <p class="nl-blog-item-body">{e(t['summary'])}</p>
         </a>""")
@@ -330,7 +330,7 @@ def update_llms(towns):
     p = ROOT / "llms.txt"
     t = p.read_text()
     lines = [LLMS_START, ""]
-    lines.append(f"- [ADU rules by town, South Shore of Massachusetts]({SITE}/towns/): Each South Shore town's ADU rules from its own bylaw, next to the state rules, with sources and the date checked.")
+    lines.append(f"- [ADU rules by town in Massachusetts]({SITE}/towns/): Each Massachusetts town's ADU rules from its own bylaw, next to the state rules, with sources and the date checked.")
     for tw in towns:
         lines.append(f"- [Accessory dwelling units in {tw['name']}, MA]({SITE}/towns/{tw['slug']}.html): {tw['summary']}")
     lines += ["", LLMS_END]

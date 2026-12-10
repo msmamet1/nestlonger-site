@@ -1,0 +1,72 @@
+{
+  "slug": "wellesley",
+  "name": "Wellesley",
+  "region": "Greater Boston",
+  "checked": "2026-12-10",
+  "summary": "Wellesley's ADU rules are in Section 5.13 of its Zoning Bylaw, as amended through the 2025 Annual Town Meeting. An ADU can be inside the house or detached, from 250 square feet up to the smaller of 900 square feet or half the main house. The Planning Department certifies the ADU before the building permit, and the owner records a notice at the Registry of Deeds and files a yearly certification. Leases run 30 days or more.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Not stated in Section 5.13. State law allows one ADU by right where a single-family home is allowed by right.",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "label": "Size cap",
+      "value": "At least 250 square feet and no more than the smaller of 900 square feet or half the main house, not counting the ADU, basement, garage or unenclosed deck or patio.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "Not stated in Section 5.13.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "The minimum lease is 30 days, or a longer period the town bylaws set for short-term rentals, and the ADU may not be leased more than once in any 30 days.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Parking",
+      "value": "Not stated in Section 5.13.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Detached ADU",
+      "value": "Allowed in the rear or side yard of the main house, or in a building on the lot that existed before Section 5.13 was adopted.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Look and height",
+      "value": "A detached ADU, or an outside change to the house for the ADU, matches the main house's style, siding, roof pitch, trim, windows and doors. ADU doors do not face a street, except in a detached building that existed when Section 5.13 was adopted. Outside stairs are not visible from a public way. The ADU does not raise the building above the main house's height.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Ownership and use",
+      "value": "The ADU is not owned separately from the main house and the building may not be split into condominiums. The ADU may not be used for a home occupation.",
+      "src": ["town-code"]
+    }
+  ],
+  "process": [
+    {
+      "text": "Say in the building permit application that the project includes an ADU. The Inspector of Buildings issues no building permit or certificate of occupancy until the Planning Department certifies the ADU meets Section 5.13.",
+      "src": ["town-code"]
+    },
+    {
+      "text": "Record a notice at the Registry of Deeds, in a form the Planning Board approves, that the property includes an ADU subject to the Zoning Bylaw.",
+      "src": ["town-code"]
+    },
+    {
+      "text": "File a certification with the Planning Department every year that the ADU is built, owned and run as the bylaw requires, and tell the Planning Department when the property is sold.",
+      "src": ["town-code"]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://wellesleyma.gov/DocumentCenter/View/49369/Wellesley-ADU-Zoning-Bylaw",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Wellesley, Zoning Bylaw, Section 5.13 Accessory Dwelling Units, as amended through the 2025 Annual Town Meeting, pages 187 to 189",
+      "url": "https://wellesleyma.gov/DocumentCenter/View/49369/Wellesley-ADU-Zoning-Bylaw"
+    }
+  ]
+}
