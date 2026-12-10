@@ -61,7 +61,7 @@ NAV = """  <header class="nl-nav">
         <a href="../adus.html">ADUs</a>
         <a href="../partners.html">For partners</a>
         <a href="../blog/">Blog</a>
-        <a href="../start/?src=@@SRC@@" class="nl-btn nl-btn-primary nl-btn-sm">Get your answer</a>
+        <a href="../start/?src=@@SRC@@" class="nl-btn nl-btn-primary nl-btn-sm">Get a free plan</a>
         <details class="nl-nav-mobile">
           <summary aria-label="Menu"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg></summary>
           <div class="nl-nav-mobile-panel">
@@ -117,7 +117,7 @@ EMAIL = """  <section class="nl-email-cta">
       <p class="nl-email-cta-lede">
         Tell us what is going on with your parent: the house, the money, help at home, the paperwork. You get an answer for your situation, free.
       </p>
-      <a href="../start/?src=@@SRC@@" class="nl-btn nl-btn-primary">Get your answer</a>
+      <a href="../start/?src=@@SRC@@" class="nl-btn nl-btn-primary">Get a free plan</a>
     </div>
   </section>"""
 
@@ -269,7 +269,7 @@ def town_page(t):
     out.append(f"""      <div class="nl-post-cta">
         <div class="nl-post-cta-h">Not sure where to start?</div>
         <p>Tell us what your parent needs. We read every request and follow up by email. Free to families.</p>
-        <a href="../start/?src={src}" class="nl-btn nl-btn-primary">Get your answer</a>
+        <a href="../start/?src={src}" class="nl-btn nl-btn-primary">Get a free plan</a>
       </div>""")
     out.append('    </div>\n  </article>\n')
     out += [EMAIL.replace("@@SRC@@", src), "", FOOTER, "", NAV_SCRIPT, "</body>", "</html>", ""]

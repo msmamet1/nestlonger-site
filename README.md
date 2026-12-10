@@ -45,7 +45,7 @@ the POST. There is no backend to run.
 
 | Form | Page | Reached from |
 |---|---|---|
-| Family intake and lead | `start/` (the flow, posting to `/api/start/*`) | every "Get your answer" CTA and email band |
+| Family intake and lead | `start/` (the flow, posting to `/api/start/*`) | every "Get a free plan" CTA (and its topic variants) and email band |
 | Partner application | `partner-apply.html` | both CTAs on `partners.html` |
 | Newsletter | removed 2026-12-04; the email band now links into `start/` | - |
 

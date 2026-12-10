@@ -1552,6 +1552,25 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   margin-top: 28px;
 }
 
+/* ===== HERO ZIP FORM =====
+   Homepage hero entry: the parent's ZIP goes to /start/ as ?zip=, which the
+   flow keeps and strips before GA4 records the page. */
+.nl-hero-zip { margin-top: 28px; max-width: 480px; }
+.nl-hero-zip-label {
+  display: block; margin-bottom: 8px;
+  font-weight: 600; color: var(--nl-text);
+}
+.nl-hero-zip-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.nl-hero-zip-row .nl-input { flex: 1 1 140px; width: auto; min-width: 0; }
+.nl-hero-zip-row .nl-btn { flex: 0 0 auto; }
+.nl-hero-zip-alt {
+  display: inline-block; margin-top: 14px;
+  color: var(--nl-sage); text-decoration: underline; text-underline-offset: 3px;
+}
+@media (max-width: 560px) {
+  .nl-hero-zip-row .nl-btn { flex: 1 1 100%; }
+}
+
 /* ===== FOUNDER MOMENT (3.2) =====
    Homepage strip. In a category with no brands, a named accountable human
    is the brand. Portrait and copy both already existed in the repo. */

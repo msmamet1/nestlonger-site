@@ -170,7 +170,7 @@ def page():
     out.append('        </ul>')
     out.append('        <h2>If you are thinking about one</h2>')
     out.append('        <p>What a town allows comes from its own bylaw and the state rules: see <a href="../towns/">ADU rules by town</a>, or pick a town in the <a href="../adu-planner/">ADU planner</a> to see its rules next to the state planning and financing programs. Cost figures, each with its source, are on <a href="../adus.html">our ADU page</a>.</p>')
-    out.append(f'        <p><a class="nl-btn nl-btn-primary" href="../start/?src={SRC}">Get your answer</a></p>')
+    out.append(f'        <p><a class="nl-btn nl-btn-primary" href="../start/?src={SRC}">Get a free plan</a></p>')
     out.append('      </div>')
     out.append('      <div class="nl-post-sources">\n        <h2>Sources</h2>\n        <ol>')
     for i, s in enumerate(SOURCES, 1):
