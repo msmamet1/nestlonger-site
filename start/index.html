@@ -266,6 +266,8 @@
       options.forEach(function (o) {
         var b = el('button', { type: 'button', 'class': 'nl-start-tile' + (picked.indexOf(o) > -1 ? ' is-picked' : ''), 'aria-pressed': String(picked.indexOf(o) > -1), text: o });
         b.addEventListener('click', function () {
+          // "Not sure" or "None of these" stands alone, so it answers at once.
+          if (/^(not sure|none of these|none)$/i.test(o)) { onDone(o); return; }
           var i = picked.indexOf(o);
           if (i > -1) picked.splice(i, 1); else picked.push(o);
           b.classList.toggle('is-picked'); b.setAttribute('aria-pressed', String(i === -1));
@@ -274,7 +276,7 @@
       });
       var go_ = el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Continue',
         on: { click: function () { if (picked.length) onDone(picked.join(' / ')); } } });
-      var frag = el('div', {}, [box, go_]);
+      var frag = el('div', {}, [el('p', { 'class': 'nl-start-hint', text: 'Pick all that apply, then Continue.' }), box, go_]);
       return frag;
     }
     // A waiting screen that names what is happening, a line at a time, so a long

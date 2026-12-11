@@ -529,7 +529,10 @@ async function startNext(request, env, body) {
   const q = String(out.question || '').trim();
   const opts = (out.options || []).map((o) => String(o).trim()).filter(Boolean).slice(0, 6);
   if (!q || opts.length < 2 || q.length > 200 || failsIntakeRules(q + ' ' + opts.join(' '))) return fixed;
-  return { question: { text: q, options: opts, multi: !!out.multi }, source: 'model' };
+  // A tap answers a question unless it truly asks for every answer that applies; the
+  // model sometimes marks "what comes first" questions multi, which forced a Continue.
+  const multi = !!out.multi && /^which\b/i.test(q) && !/\b(first|most|main|biggest|best|top|one|single|soonest)\b/i.test(q);
+  return { question: { text: q, options: opts, multi }, source: 'model' };
 }
 
 function fixedNext(p) {
@@ -557,7 +560,7 @@ function intakeSystem() {
     '- Ask about function and the house, never health: never ask for a diagnosis, a condition, a disease, a medication, income, savings, assets or account numbers. "Needs help with bathing" is a function and is fine.',
     '- Never repeat a question already answered, and never ask something the answers already settle. A question that asks the same thing in other words (for example which room worries them most, after they already said the bathroom) counts as a repeat.',
     '- Follow the answers where they lead: a fall leads to the bathroom, then to who helps at home.',
-    '- multi=true only when several answers can be true at once.',
+    '- multi=false almost always: one tap answers the question. multi=true only for a "Which of these..." question where several answers can be true at once. A question about what comes first, matters most, or the main one is never multi.',
     'Return JSON with done, question, options, multi. When done is true, question is "" and options is [].',
   ].join('\n');
 }
