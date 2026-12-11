@@ -283,7 +283,6 @@ const INTAKE_TIMEOUT_MS = 4000;
 const ANSWER_TIMEOUT_MS = 25000;
 const INTAKE_MAX = 5;
 const OWN_WORDS_MAX = 3;
-const TOPIC_KEYS = ['house', 'money', 'care', 'paperwork', 'alone', 'fall', 'other'];
 const MODEL_CALLS_PER_HOUR = 60; // per hashed IP
 const PBKDF2_ITERATIONS = 100000; // the Workers WebCrypto maximum
 const SESSION_DAYS = 30;
