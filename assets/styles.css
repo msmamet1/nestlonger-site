@@ -1714,7 +1714,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-home-hero { padding: 72px var(--nl-page-pad) 80px; }
 .nl-home-hero-inner {
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 64px; align-items: center;
+  gap: 64px; align-items: start;
 }
 .nl-home-h1 { max-width: 20ch; margin-bottom: 24px; }
 .nl-home-lede { max-width: 560px; }
@@ -1731,13 +1731,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .nl-hero-proof svg { width: 18px; height: 18px; color: var(--nl-sage); flex: none; }
 .nl-hero-visual { position: relative; }
+.nl-hero-visual picture { display: block; }
 .nl-hero-visual img {
-  width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 60%;
+  width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: center top;
   border-radius: 20px; border: 1px solid var(--nl-border);
   filter: none;
 }
 .nl-hero-stat-card {
-  position: absolute; left: -28px; bottom: 36px;
+  position: absolute; right: -28px; bottom: -72px;
   background: var(--nl-cream); border: 1px solid var(--nl-border);
   border-radius: var(--nl-radius-l); padding: 18px 22px;
   box-shadow: var(--nl-shadow-lift); max-width: 240px;
@@ -1985,7 +1986,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .nl-parts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nl-trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nl-home-hero-inner { gap: 40px; }
-  .nl-hero-stat-card { left: 16px; bottom: 16px; }
+  .nl-hero-stat-card { right: 16px; bottom: -72px; }
   .nl-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 880px) {
@@ -1993,10 +1994,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .nl-nav-links { gap: 10px; }
   .nl-nav-links .nl-btn-sm { padding: 9px 13px; }
   .nl-section { padding: var(--nl-section-pad-mobile) var(--nl-page-pad-mobile); }
-  .nl-home-hero { padding: 48px var(--nl-page-pad-mobile) 56px; }
-  .nl-home-hero-inner { grid-template-columns: 1fr; gap: 36px; }
+  .nl-home-hero { padding: 20px var(--nl-page-pad-mobile) 56px; }
+  .nl-home-hero-inner { grid-template-columns: 1fr; gap: 28px; }
   .nl-home-h1 { max-width: 16ch; }
-  .nl-hero-visual img { aspect-ratio: 4 / 3; border-radius: 16px; object-position: center 40%; }
+  /* Photo above the headline on small screens; the stat card drops below the form. */
+  .nl-hero-visual { display: contents; }
+  .nl-hero-visual picture { order: -1; }
+  .nl-hero-visual img { aspect-ratio: 3 / 2; border-radius: 16px; object-position: center 20%; }
+  .nl-hero-stat-card { position: static; max-width: none; box-shadow: none; }
   .nl-section-head--row { grid-template-columns: 1fr; gap: 12px; align-items: start; }
   .nl-prob-wrap { grid-template-columns: 1fr; gap: 32px; }
   .nl-section-dark .nl-prob-cell { grid-template-columns: 1fr; gap: 4px; padding: 20px 0; }
@@ -2020,7 +2025,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (max-width: 620px) {
   .nl-parts-grid, .nl-tools-grid, .nl-trust-grid { grid-template-columns: 1fr; }
   .nl-hero-actions .nl-btn { width: 100%; }
-  .nl-hero-stat-card { position: relative; left: auto; bottom: auto; z-index: 1; margin: -40px 16px 0; max-width: none; }
+
   .nl-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nl-footer-col a { overflow-wrap: anywhere; }
 }
