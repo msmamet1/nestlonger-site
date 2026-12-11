@@ -1,0 +1,71 @@
+{
+  "slug": "sudbury",
+  "name": "Sudbury",
+  "region": "MetroWest",
+  "checked": "2026-12-11",
+  "summary": "Sudbury's ADU rules are in Section 5500 of its Zoning Bylaw, rewritten under Article 28 of the May 5, 2025 Annual Town Meeting. The Attorney General approved it on October 14, 2025 but struck a minimum lot size for detached ADUs, a setback tied to the main house, and a parking rule that read \"at least\" one space. One ADU is allowed on a lot, up to the smaller of 900 square feet or half the main house, with a building permit, and short-term rental is prohibited.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. Section 5520 allows one ADU per lot with a principal dwelling as of right in Single Residence Districts A and C, the Wayside Inn Historic Preservation Zone, the Limited Business District and the Village Business District.",
+      "src": ["town-article", "state-adu"]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of 900 square feet or half the gross floor area of the main house. Where a lot has more than one principal dwelling, the largest one sets the limit.",
+      "src": ["town-article"]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One. The ADU stays accessory to the main house and may not be sold or transferred separately from it.",
+      "src": ["town-article", "ag-decision"]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Prohibited.",
+      "src": ["town-article"]
+    },
+    {
+      "label": "Parking",
+      "value": "One dedicated off-street space, or none within 0.5 miles of a commuter rail station, subway station, ferry terminal or bus station. The space must connect to the existing driveway; no new curb cut is allowed, garage spaces do not count, and spaces more than two deep are not counted.",
+      "src": ["town-article", "ag-decision"]
+    },
+    {
+      "label": "Detached ADU",
+      "value": "Allowed, within the size cap. A detached ADU must look like an accessory building and match the main house in scale, design quality, materials and proportions. The lot size and main-house setback conditions in Section 5522 were struck by the Attorney General.",
+      "src": ["town-article", "ag-decision"]
+    }
+  ],
+  "process": [
+    {
+      "text": "Get a written report from the Board of Health that sewage, waste and drainage are provided for, including a reserve area on the lot, and file it with the building permit application to the Building Inspector.",
+      "src": ["town-article"]
+    },
+    {
+      "text": "Apply for a building permit. The ADU must meet building code egress, fire separation and fire alarm rules, with two separate means of egress from each unit.",
+      "src": ["town-article"]
+    },
+    {
+      "text": "Design rules: stairs to an upper-floor ADU sit inside the walls or on the rear of the building, and where two entrances face the street one must read as the main entrance.",
+      "src": ["town-article"]
+    },
+    {
+      "text": "On a nonconforming lot or building, any finding needed is made by the Zoning Board of Appeals under G.L. c. 40A, section 6, not by special permit. An ADU approved by special permit before February 2, 2025 that meets the new section counts as a protected ADU.",
+      "src": ["town-article", "ag-decision"]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://sudbury.ma.us/clerk/town-bylaws-attorney_general/",
+  "sources": [
+    {
+      "id": "town-article",
+      "name": "Town of Sudbury, 2025 Annual Town Meeting Warrant, Article 28, Amend Zoning Bylaw Section 5500 Accessory Dwelling Units in Residence Districts, as printed in the warrant; the Attorney General's decision quotes the voted text to match",
+      "url": "https://sudbury.ma.us/townmeeting/wp-content/uploads/sites/358/2025/04/Sudbury-2025-ATM-Warrant.pdf"
+    },
+    {
+      "id": "ag-decision",
+      "name": "Office of the Attorney General, decision on Sudbury Annual Town Meeting of May 5, 2025, Case 11774, Article 28, partial approval, October 14, 2025",
+      "url": "https://cdn.sudbury.ma.us/wp-content/uploads/sites/270/2025/10/2025-Oct-Bylaw-Approval-Attorney-General.pdf"
+    }
+  ]
+}
