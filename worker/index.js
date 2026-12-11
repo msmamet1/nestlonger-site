@@ -617,7 +617,7 @@ async function startAnswer(request, env, ctx, body) {
             },
           },
           uncovered: { type: 'string' },
-          professional: { type: 'string', enum: ['contractor', 'home care agency', 'elder law attorney', 'care manager', 'other'] },
+          professional: { type: 'string', enum: ['care manager', 'home care agency', 'contractor', 'handyman', 'benefits specialist', 'elder law attorney', 'other'] },
           brief_ask: { type: 'string' },
         },
         required: ['summary', 'steps', 'uncovered', 'professional', 'brief_ask'],
@@ -671,7 +671,7 @@ function fixedAnswer(p) {
   const label = TOPICS[p.topic].label.toLowerCase();
   return {
     answer: { summary: `You asked about ${label}. Here is where to start, in order.`, steps, out_of_area: p.out_of_area },
-    brief: { professional: p.topic === 'house' ? 'contractor' : p.topic === 'care' ? 'home care agency' : p.topic === 'paperwork' ? 'elder law attorney' : 'care manager', ask: '' },
+    brief: { professional: p.topic === 'house' ? 'contractor' : p.topic === 'care' ? 'home care agency' : p.topic === 'paperwork' ? 'elder law attorney' : p.topic === 'money' ? 'benefits specialist' : 'care manager', ask: '' },
     source: 'fixed',
   };
 }
@@ -731,7 +731,7 @@ function answerSystem() {
     '- summary: two or three sentences that restate the situation in the family\'s own terms and name the first thing to do. Speak to the person filling this in ("your mom", "your dad", "your parents", "you", per `who`).',
     '- steps: the first step, then two to four after it, in order. Each has a short title that starts with a verb, one or two sentences on how, and the url of the one page it rests on, copied exactly from the pages given. cost_job is the `job` of a published cost range when the step is that job, else "".',
     '- uncovered: if part of the situation is not covered by any page given, name that part in under 12 words with no personal details; else "".',
-    '- professional and brief_ask: the kind of professional the first step needs, and one sentence on what to ask them.',
+    '- professional and brief_ask: the kind of professional who can help with the first step, and one sentence on what to ask them. care manager: a geriatric care manager, who plans care and helps families talk with doctors and arrange help. home care agency: aides at home. contractor: changes to the house or an ADU. handyman: small jobs such as grab bars or railings. benefits specialist: programs, bills and benefit forms. elder law attorney: wills, proxies, trusts. other: none of these.',
     'Rules: use only facts that are on the pages given. No number that is not on a page or in the cost ranges. Never say a person qualifies for a program or that anything is covered or paid for. Never present a cost as a quote. Never name a business or a person. No medical, legal or financial advice; say when to ask a professional. No proportions about the world ("most", "many", "usually", "often"). Never say "loved one", "senior", "elderly" or "journey". Plain, warm, practical words.',
   ].join('\n');
 }

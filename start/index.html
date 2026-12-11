@@ -542,13 +542,25 @@
         // A summary short enough to fit needs no Read more.
         requestAnimationFrame(function () { if (sum.scrollHeight <= sum.clientHeight + 1) more.hidden = true; });
       }
+      // The kind of person the first step needs, named so the family knows who they
+      // are asking for: [who, what they do, button words].
+      var PROS = {
+        'care manager': ['a geriatric care manager', 'who plans care and helps you talk with doctors', 'a care manager'],
+        'home care agency': ['a home care agency', 'which sends aides to help at home', 'a home care agency'],
+        'contractor': ['a home modification contractor', 'who makes changes to the house', 'a contractor'],
+        'handyman': ['a handyman who does accessibility work', 'for smaller jobs like grab bars and railings', 'a handyman'],
+        'benefits specialist': ['a benefits specialist', 'who helps with programs, bills and benefit forms', 'a benefits specialist'],
+        'elder law attorney': ['an elder law attorney', 'for wills, proxies and trusts', 'an attorney']
+      };
+      var pro = s.brief && PROS[s.brief.professional];
       function choose(path) { s.path = path; gtagEv('flow_path', { path: path }); go('contact'); }
       var cta = el('div', { 'class': 'nl-plan-cta' }, [
         el('p', { 'class': 'nl-plan-cta-k', text: 'Your first step' }),
         el('h2', { 'class': 'nl-plan-cta-h', text: (s.answer && s.answer.steps && s.answer.steps[0] ? s.answer.steps[0].title : 'Your first step') }),
-        el('p', { text: 'Want help getting it done? A NestLonger expert can help, free and with no obligation. Or we can email you the whole plan.' }),
+        pro ? el('p', {}, ['Who can help: ', el('strong', { text: pro[0] }), ', ' + pro[1] + '. We can help you find one near you, free.'])
+          : el('p', { text: 'Want help getting it done? We can help, free and with no obligation.' }),
         el('div', { 'class': 'nl-plan-cta-btns' }, [
-          el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary', text: 'Get help with step 1', on: { click: function () { choose('help'); } } }),
+          el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary', text: pro ? 'Help me find ' + pro[2] : 'Get help with step 1', on: { click: function () { choose('help'); } } }),
           el('button', { type: 'button', 'class': 'nl-btn nl-btn-ghost', text: 'Email me the plan', on: { click: function () { choose('plan'); } } })
         ])
       ]);
