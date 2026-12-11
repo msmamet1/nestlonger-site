@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=48bf2066ca" />
+  <link rel="stylesheet" href="../assets/styles.css?v=15f6fea79e" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -82,9 +82,10 @@
     <div class="nl-blog-inner">
       <div class="nl-eyebrow">Free tool · Readiness check</div>
       <h1 class="nl-blog-h1">Aging parents checklist: what to look at first to age in place</h1>
-      <p class="nl-blog-lede">Twelve questions about your parent's house, money and care. Answer what you know and pick "Not sure" for the rest. You get a list of what to look at first, in order, and each step links to a guide with its sources. Free, and no email needed.</p>
+      <p class="nl-blog-lede">Twelve questions about your parent's house, money and care, one at a time. Answer what you know and pick "Not sure" for the rest. You get a list of what to look at first, in order, and each step links to a guide with its sources. Free, and no email needed.</p>
 
       <div class="nl-post-body">
+        <div class="nl-rd-app" id="nl-rd-app" hidden></div>
         <form class="nl-quickcheck" id="nl-rd-form" action="./" method="get">
           <h2>The house</h2>
           <fieldset data-step="1" data-when="no">
@@ -176,7 +177,6 @@
             <p class="nl-qc-nojs-note">If no or not sure: <a href="../in-home-care.html#questions">questions to ask a home care agency</a>.</p>
           </fieldset>
 
-          <div id="nl-rd-result" class="nl-qc-result" aria-live="polite" tabindex="-1" hidden></div>
         </form>
 
         <h2 id="caring-for-aging-parents">Caring for aging parents: where to start</h2>
@@ -218,63 +218,138 @@
   </article>
 
   <script>
+    // One question per screen, the same pattern as the free plan flow at /start/.
+    // The questions, links and rules are read from the no-JS form below, which this hides.
+    // Answers stay in this tab (sessionStorage) and are not sent anywhere.
     (function () {
       var form = document.getElementById('nl-rd-form');
-      var out = document.getElementById('nl-rd-result');
-      if (!form || !out || !form.querySelectorAll) return;
-      form.classList.add('is-js');
-      var button = document.createElement('button');
-      button.type = 'submit';
-      button.className = 'nl-btn nl-btn-primary';
-      button.textContent = 'Show what to look at first';
-      form.insertBefore(button, out);
-      function el(tag, attrs, text) {
+      var app = document.getElementById('nl-rd-app');
+      if (!form || !app || !form.querySelectorAll || !document.addEventListener) return;
+      var KEY = 'nl_readiness_v1';
+      var Q = [], section = '';
+      var kids = form.children;
+      for (var i = 0; i < kids.length; i++) {
+        var k = kids[i];
+        if (k.tagName === 'H2') { section = k.textContent; continue; }
+        if (k.tagName !== 'FIELDSET' || !k.getAttribute('data-step')) continue;
+        var a = k.querySelector('.nl-qc-nojs-note a');
+        var opts = [], inputs = k.querySelectorAll('label');
+        for (var j = 0; j < inputs.length; j++) {
+          var inp = inputs[j].querySelector('input');
+          opts.push([inp.value, inputs[j].textContent.trim()]);
+        }
+        Q.push({
+          name: k.querySelector('input').name,
+          text: k.querySelector('legend').textContent.replace(/^\d+\.\s*/, ''),
+          section: section, when: k.getAttribute('data-when'), opts: opts,
+          href: a ? a.getAttribute('href') : '', link: a ? a.textContent : ''
+        });
+      }
+      if (!Q.length) return;
+      var TOPIC = { 'The house': 'house', 'The money': 'money', 'The care': 'care' };
+      var s;
+      try { s = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { s = null; }
+      if (!s || !s.answers) s = { i: 0, answers: {} };
+      function save() { try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+      function el(tag, attrs, kids) {
         var n = document.createElement(tag);
-        if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
-        if (text) n.textContent = text;
+        for (var k in (attrs || {})) {
+          if (k === 'text') n.textContent = attrs[k];
+          else if (k === 'on') for (var ev in attrs.on) n.addEventListener(ev, attrs.on[ev]);
+          else n.setAttribute(k, attrs[k]);
+        }
+        (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
         return n;
       }
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var steps = [], answered = 0;
-        var sets = form.querySelectorAll('fieldset[data-step]');
-        for (var i = 0; i < sets.length; i++) {
-          var fs = sets[i];
-          var picked = fs.querySelector('input:checked');
-          if (!picked) continue;
+      var bar = el('span');
+      app.appendChild(el('div', { 'class': 'nl-start-bar', 'aria-hidden': 'true' }, [bar]));
+      var body = el('div', { 'aria-live': 'polite' });
+      app.appendChild(body);
+      form.hidden = true;
+      app.hidden = false;
+      var first = true;
+      function show(nodes, headText, back) {
+        body.innerHTML = '';
+        var wrap = el('div', { 'class': 'nl-start-screen' });
+        if (back) wrap.appendChild(el('button', { type: 'button', 'class': 'nl-start-back', text: 'Back', on: { click: back } }));
+        nodes.forEach(function (n) { if (n) wrap.appendChild(n); });
+        body.appendChild(wrap);
+        var h = wrap.querySelector('.nl-rd-q');
+        if (!first && h) {
+          h.focus({ preventScroll: true });
+          var top = app.getBoundingClientRect().top;
+          if (top < 80) window.scrollTo(0, window.pageYOffset + top - 96);
+        }
+        first = false;
+      }
+      function ask() {
+        var q = Q[s.i];
+        bar.style.width = Math.round(100 * s.i / Q.length) + '%';
+        var tiles = el('div', { 'class': 'nl-start-tiles' });
+        q.opts.forEach(function (o) {
+          tiles.appendChild(el('button', {
+            type: 'button', 'class': 'nl-start-tile' + (s.answers[q.name] === o[0] ? ' is-picked' : ''),
+            text: o[1], on: { click: function () {
+              s.answers[q.name] = o[0];
+              if (s.i === 0 && window.gtag) gtag('event', 'readiness_start', {});
+              s.i++; save();
+              s.i < Q.length ? ask() : result();
+            } }
+          }));
+        });
+        show([
+          el('p', { 'class': 'nl-rd-count', text: q.section + ' · Question ' + (s.i + 1) + ' of ' + Q.length }),
+          el('h2', { 'class': 'nl-rd-q', tabindex: '-1', text: q.text }),
+          tiles
+        ], q.text, s.i ? function () { s.i--; save(); ask(); } : null);
+      }
+      function result() {
+        bar.style.width = '100%';
+        var steps = [], seen = {}, topic = '', answered = 0;
+        Q.forEach(function (q) {
+          var v = s.answers[q.name];
+          if (!v) return;
           answered++;
-          var v = picked.value;
-          if (v === fs.getAttribute('data-when') || v === 'unsure') {
-            var a = fs.querySelector('.nl-qc-nojs-note a');
-            if (a) steps.push({href: a.getAttribute('href'), text: a.textContent, unsure: v === 'unsure'});
+          if ((v === q.when || v === 'unsure') && q.href && !seen[q.href]) {
+            seen[q.href] = true;
+            if (!topic) topic = TOPIC[q.section] || '';
+            steps.push({ href: q.href, text: q.link, unsure: v === 'unsure' });
           }
-        }
-        while (out.firstChild) out.removeChild(out.firstChild);
-        if (!answered) {
-          out.appendChild(el('p', null, 'Answer at least one question to see your list.'));
-        } else if (!steps.length) {
-          out.appendChild(el('p', null, 'Nothing you answered points to a step yet. Questions you skipped may still be worth a look, and the guides are linked under each question.'));
-        } else {
-          out.appendChild(el('p', {'class': 'nl-inshort-h'}, 'What to look at first'));
-          var seen = {}, ol = el('ol');
-          steps.forEach(function (s) {
-            if (seen[s.href]) return;
-            seen[s.href] = true;
-            var li = el('li');
-            li.appendChild(el('a', {href: s.href}, s.text.charAt(0).toUpperCase() + s.text.slice(1)));
-            if (s.unsure) li.appendChild(document.createTextNode(' (you were not sure)'));
-            ol.appendChild(li);
+        });
+        var list = null, intro;
+        if (steps.length) {
+          intro = 'Start with the first one. Each links to a guide with its sources.';
+          list = el('ol', { 'class': 'nl-start-steps' });
+          steps.forEach(function (st, n) {
+            var li = el('li', n === 0 ? { 'class': 'is-first' } : null, [
+              el('a', { href: st.href, text: st.text.charAt(0).toUpperCase() + st.text.slice(1) })
+            ]);
+            if (st.unsure) li.appendChild(el('p', { 'class': 'nl-start-note', text: 'You were not sure.' }));
+            list.appendChild(li);
           });
-          out.appendChild(ol);
+        } else {
+          intro = 'Nothing you answered points to a step yet. The guides below cover the house, the money and the care.';
         }
-        var next = el('p', null, 'When you are ready to talk to a professional about the work, tell us what your parent needs. ');
-        out.appendChild(next);
-        out.appendChild(el('a', {href: '../start/?src=readiness', 'class': 'nl-btn nl-btn-primary'}, 'Get a free plan'));
-        out.hidden = false;
-        out.classList.add('is-match');
-        out.focus();
-        if (window.gtag) gtag('event', 'readiness_result', {steps: steps.length, answered: answered});
-      });
+        var href = '../start/?src=readiness' + (topic ? '&topic=' + topic : '');
+        var cta = el('div', { 'class': 'nl-rd-cta' }, [
+          el('p', { 'class': 'nl-rd-cta-h', text: 'Next: a free plan for the home' }),
+          el('p', { text: 'A few more questions about the house and what is going on, then the first step to take and who can do it. Free, and you can stop at any point.' }),
+          el('a', { href: href, 'class': 'nl-btn nl-btn-primary', text: 'Get a free plan' })
+        ]);
+        show([
+          el('p', { 'class': 'nl-rd-count', text: 'Your list' }),
+          el('h2', { 'class': 'nl-rd-q', tabindex: '-1', text: steps.length ? 'What to look at first' : 'No steps flagged' }),
+          el('p', { text: intro }),
+          list, cta,
+          el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Start over',
+            on: { click: function () { s = { i: 0, answers: {} }; save(); ask(); } } })
+        ], null, function () { s.i = Q.length - 1; save(); ask(); });
+        if (window.gtag && !s.reported) {
+          gtag('event', 'readiness_result', { steps: steps.length, answered: answered });
+          s.reported = true; save();
+        }
+      }
+      s.i >= Q.length ? result() : ask();
     })();
   </script>
 

@@ -2060,6 +2060,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-start-radio { display: flex; align-items: center; gap: var(--nl-space-s); min-height: 44px; }
 .nl-start-nojs fieldset { border: 0; padding: 0; }
 .nl-start-acct { display: flex; gap: var(--nl-space-l); margin-top: var(--nl-space-xl); }
+/* Readiness check: one question per screen inside a content page, reusing the /start/ tiles. */
+.nl-rd-app { padding: var(--nl-space-l); background: var(--nl-cream); border: 1px solid var(--nl-border); border-radius: var(--nl-radius-l); }
+.nl-rd-app[hidden] { display: none; }
+.nl-rd-app .nl-start-bar { margin-bottom: var(--nl-space-m); }
+.nl-rd-count { margin: 0; color: var(--nl-mid); font-size: var(--nl-type-small); }
+.nl-post-body .nl-rd-q { margin: var(--nl-space-s) 0 0; font-size: var(--nl-type-h3); outline: none; }
+.nl-rd-app .nl-start-tile { background: var(--nl-linen); }
+.nl-post-body .nl-rd-app .nl-start-steps { margin-top: var(--nl-space-m); padding-left: 0; }
+.nl-rd-cta { padding: var(--nl-space-l); background: var(--nl-sage-light); border-radius: var(--nl-radius-m); }
+.nl-rd-cta p { margin: 0 0 var(--nl-space-m); }
+.nl-post-body .nl-rd-cta-h { font-family: var(--nl-font-serif); font-size: var(--nl-type-h3); line-height: 1.25; margin-bottom: var(--nl-space-s); }
+@media (max-width: 600px) { .nl-rd-app, .nl-rd-cta { padding: var(--nl-space-m); } }
 /* The email band now holds one link into the flow, on the band's own green. */
 .nl-email-cta > .nl-email-cta-inner > .nl-btn-primary { background: var(--nl-cream); color: var(--nl-sage-dark); border-color: var(--nl-cream); margin-top: var(--nl-space-m); }
 .nl-email-cta > .nl-email-cta-inner > .nl-btn-primary:hover { background: var(--nl-sage-light); border-color: var(--nl-sage-light); }
