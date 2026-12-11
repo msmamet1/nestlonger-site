@@ -140,8 +140,26 @@
             <input class="nl-input" id="nl-hero-zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="ZIP code of the home" aria-label="ZIP code of the home" required />
             <button type="submit" class="nl-btn nl-btn-primary">Get a free plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           </div>
+          <p class="nl-start-hint nl-hero-zip-hint" id="nl-hero-zip-hint" aria-live="polite"></p>
         </form>
         <script>
+          // Fill the empty ZIP field with a guess from the visitor's connection
+          // (Cloudflare's IP lookup, US only). Never replaces what the visitor typed.
+          (function () {
+            var z = document.getElementById('nl-hero-zip'), hint = document.getElementById('nl-hero-zip-hint');
+            if (!z || !window.fetch || z.value) return;
+            var typed = false;
+            z.addEventListener('input', function () { typed = true; hint.textContent = ''; });
+            fetch('/api/start/geo', { credentials: 'same-origin' })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (g) {
+                if (!g || !/^\d{5}$/.test(g.zip || '') || typed || z.value) return;
+                z.value = g.zip;
+                var place = [g.city, g.region].filter(Boolean).join(', ');
+                hint.textContent = 'Filled in from your internet connection' + (place ? ', near ' + place : '') + '. Change it if the home is somewhere else.';
+              })
+              .catch(function () {});
+          })();
           // The hero ZIP form is a form, not a link, so the shared click tracker misses it.
           // One GA4 cta_click per submit, same shape as the links; the ZIP is never sent.
           (function () {
