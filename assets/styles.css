@@ -2046,6 +2046,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-start-err:empty { display: none; }
 .nl-start-hint { color: var(--nl-text-secondary); font-size: var(--nl-type-small); margin: var(--nl-space-s) 0; }
 .nl-start-hint:empty { display: none; }
+.nl-start-wait { list-style: none; padding: 0; margin: var(--nl-space-m) 0 0; }
+.nl-start-wait li { position: relative; padding-left: 1.75rem; margin: 0 0 var(--nl-space-s); color: var(--nl-text-secondary); }
+.nl-start-wait li::before { content: ''; position: absolute; left: 0.25rem; top: 0.45em; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--nl-accent); }
+.nl-start-wait li.is-done::before { content: '\2713'; background: none; width: auto; height: auto; top: 0; color: var(--nl-accent); font-weight: 600; }
+.nl-start-wait li.is-now { color: var(--nl-text); }
+.nl-start-wait li.is-now::before { animation: nl-start-pulse 1.2s ease-in-out infinite; }
+@keyframes nl-start-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.7); } }
+@media (prefers-reduced-motion: reduce) { .nl-start-wait li.is-now::before { animation: none; } }
 .nl-start-skip { display: block; background: none; border: 0; padding: var(--nl-space-m) 0; color: var(--nl-mid); font: inherit; text-decoration: underline; cursor: pointer; }
 .nl-start-danger { color: var(--nl-terracotta); }
 .nl-start-user { margin: 0; font-weight: 500; }

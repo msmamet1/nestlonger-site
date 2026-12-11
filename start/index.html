@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://www.nestlonger.com/start/" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=14213c4691" />
+  <link rel="stylesheet" href="../assets/styles.css?v=f20e06c406" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -261,6 +261,23 @@
       var frag = el('div', {}, [box, go_]);
       return frag;
     }
+    // A waiting screen that names what is happening, a line at a time, so a long
+    // wait never looks frozen. Lines follow the server's real order of work; the
+    // timings are rough and the last line holds until the answer arrives.
+    var waitTimer = null;
+    function waitScreen(title, lines, forScreen) {
+      clearTimeout(waitTimer);
+      var list = el('ul', { 'class': 'nl-start-wait', 'aria-live': 'polite' });
+      screen(title, [list], { noBack: true });
+      var i = 0;
+      (function step() {
+        if (s.screen !== forScreen || !list.isConnected) return;
+        var prev = list.querySelector('.is-now');
+        if (prev) prev.className = 'is-done';
+        list.appendChild(el('li', { 'class': 'is-now', text: lines[i][0] }));
+        if (i < lines.length - 1) waitTimer = setTimeout(step, lines[i++][1]);
+      })();
+    }
     function api(path, body) {
       return fetch('/api/start/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' },
         credentials: 'same-origin', body: JSON.stringify(body) })
@@ -325,7 +342,7 @@
       },
       intake: function () {
         if (s.pending && s.pending.question) return showQuestion(s.pending);
-        screen('One moment...', [el('p', { 'class': 'nl-form-lede', text: 'Picking the next question.' })], { noBack: true });
+        waitScreen('One moment...', [['Reading your answer', 1500], ['Picking the next question', 0]], 'intake');
         api('next', { profile: profile() }).then(function (r) {
           if (s.screen !== 'intake') return;
           if (r.done || !r.question) { s.pending = null; go('answer', { replace: true }); return; }
@@ -336,7 +353,15 @@
       },
       answer: function () {
         if (s.answer) return showAnswer();
-        screen('Putting your answer together...', [el('p', { 'class': 'nl-form-lede', text: 'This can take up to 20 seconds.' })], { noBack: true });
+        waitScreen('Putting your answer together...', [
+          ['Reading your answers', 1500],
+          ['Finding the NestLonger guides that fit', 2500],
+          ['Writing your first steps', 6000],
+          ['Adding published cost ranges where we have them', 4000],
+          ['Checking each step against its source', 6000],
+          ['Double-checking the wording', 8000],
+          ['Almost done. Thanks for waiting.', 0]
+        ], 'answer');
         api('answer', { profile: profile() }).then(function (r) {
           if (s.screen !== 'answer') return;
           s.answer = r.answer; s.brief = r.brief || null; persist();
