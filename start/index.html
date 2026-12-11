@@ -230,10 +230,26 @@
       var h = el('h1', { 'class': 'nl-form-h1', tabindex: '-1', text: title });
       wrap.appendChild(h);
       kids.forEach(function (k) { if (k) wrap.appendChild(k); });
+      if (s.screen !== 'who' && s.screen !== 'done') {
+        wrap.appendChild(el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Start over', on: { click: startOver } }));
+      }
       app.appendChild(wrap);
       h.focus({ preventScroll: true });
       window.scrollTo(0, 0);
       progress();
+    }
+    // Clears every answer, including a ZIP brought from another page, and goes back
+    // to the first question.
+    function startOver() {
+      clearTimeout(waitTimer);
+      try { sessionStorage.removeItem(KEY); } catch (e) {}
+      window.nlEntryZip = '';
+      s = fresh(); s.zip = ''; s.zipFromEntry = false;
+      persist();
+      history.replaceState({ nl: 0 }, '', location.pathname + location.search);
+      if (!geo) askGeo();
+      gtagEv('flow_restart', {});
+      render();
     }
     function tiles(options, current, onPick) {
       var box = el('div', { 'class': 'nl-start-tiles' });
@@ -443,7 +459,7 @@
         if (s.saved) kids.push(el('p', {}, ['Saved. Come back anytime: ', el('a', { href: 'plan/', text: 'your plan' }), '.']));
         kids.push(answerBlock());
         kids.push(el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Start a new question',
-          on: { click: function () { sessionStorage.removeItem(KEY); s = fresh(); s.history = []; persist(); render(); } } }));
+          on: { click: startOver } }));
         screen('Thanks, ' + (s.name || 'and welcome') + '.', kids, { noBack: true });
       }
     };
@@ -493,7 +509,8 @@
     // Asked once, only when no ZIP came in with the visit. A failure or a non-US
     // visitor leaves the field empty, as before.
     var geo = null, geoWaiters = [];
-    if (!s.zip && window.fetch) {
+    function askGeo() {
+      if (!window.fetch) return;
       fetch('/api/start/geo', { credentials: 'same-origin' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (g) {
@@ -503,6 +520,7 @@
         })
         .catch(function () {});
     }
+    if (!s.zip) askGeo();
 
     history.replaceState({ nl: 0 }, '', location.href);
     render();
