@@ -539,6 +539,8 @@
         var more = el('button', { type: 'button', 'class': 'nl-plan-more', text: 'Read more',
           on: { click: function () { sum.classList.remove('is-folded'); more.hidden = true; } } });
         sum.parentNode.insertBefore(more, sum.nextSibling);
+        // A summary short enough to fit needs no Read more.
+        requestAnimationFrame(function () { if (sum.scrollHeight <= sum.clientHeight + 1) more.hidden = true; });
       }
       function choose(path) { s.path = path; gtagEv('flow_path', { path: path }); go('contact'); }
       var cta = el('div', { 'class': 'nl-plan-cta' }, [
