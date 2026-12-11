@@ -2042,6 +2042,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-start-tile.is-picked { border-color: var(--nl-sage); background: var(--nl-sage-light); }
 .nl-start-continue { margin-top: var(--nl-space-m); min-height: 48px; }
 .nl-start-own { margin-bottom: var(--nl-space-l); }
+.nl-start-or { margin: var(--nl-space-l) 0 var(--nl-space-s); color: var(--nl-text-secondary); font-size: var(--nl-type-small); }
 .nl-start-err { color: var(--nl-terracotta); font-size: var(--nl-type-small); min-height: 1em; margin: var(--nl-space-s) 0; }
 .nl-start-err:empty { display: none; }
 .nl-start-hint { color: var(--nl-text-secondary); font-size: var(--nl-type-small); margin: var(--nl-space-s) 0; }

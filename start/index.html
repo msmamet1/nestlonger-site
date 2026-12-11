@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://www.nestlonger.com/start/" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=f20e06c406" />
+  <link rel="stylesheet" href="../assets/styles.css?v=71f7ad116d" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -230,9 +230,6 @@
       var h = el('h1', { 'class': 'nl-form-h1', tabindex: '-1', text: title });
       wrap.appendChild(h);
       kids.forEach(function (k) { if (k) wrap.appendChild(k); });
-      if (s.screen !== 'who' && s.screen !== 'done') {
-        wrap.appendChild(el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Start over', on: { click: startOver } }));
-      }
       app.appendChild(wrap);
       h.focus({ preventScroll: true });
       window.scrollTo(0, 0);
@@ -345,24 +342,38 @@
         ]);
       },
       topic: function () {
-        var text = el('textarea', { 'class': 'nl-textarea', rows: '3', maxlength: '600', 'aria-label': 'In your own words', placeholder: 'What is going on?' });
+        // Their own words first; the tiles stay as a faster way in. Typed words go to the
+        // model, which follows up on them and picks the closest topic.
+        var text = el('textarea', { 'class': 'nl-textarea', rows: '4', maxlength: '600', 'aria-label': 'What brought you here, in your own words',
+          placeholder: 'For example: Mom fell last month and the stairs worry me.' });
         text.value = s.topic_text || '';
-        var own = el('div', { 'class': 'nl-start-own', hidden: '' }, [text,
-          el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Continue',
-            on: { click: function () { s.topic_text = text.value.trim(); if (s.topic_text) go('intake'); } } })]);
-        screen("What's on your mind?", [tiles(TOPICS, s.topic, function (v) {
-          s.topic = v;
-          if (v === 'other') { own.hidden = false; text.focus(); return; }
-          s.topic_text = '';
+        var err = el('p', { 'class': 'nl-start-err', role: 'alert' });
+        function sendWords() {
+          var v = text.value.trim();
+          if (v.length < 3) { err.textContent = 'Write a few words, or pick a topic below.'; return; }
+          s.topic = 'other'; s.topic_text = v;
+          gtagEv('flow_own_words', { length: v.length });
           go('intake');
-        }), own]);
-        if (s.topic === 'other') own.hidden = false;
+        }
+        screen('What brought you here today?', [
+          el('p', { 'class': 'nl-form-lede', text: 'In your own words. A sentence or two is plenty.' }),
+          el('div', { 'class': 'nl-field' }, [text]), err,
+          el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Continue', on: { click: sendWords } }),
+          el('p', { 'class': 'nl-start-or', text: 'Or pick a topic' }),
+          tiles(TOPICS.filter(function (o) { return o[0] !== 'other'; }), s.topic_text ? '' : s.topic, function (v) {
+            s.topic = v; s.topic_text = '';
+            go('intake');
+          })
+        ]);
       },
       intake: function () {
         if (s.pending && s.pending.question) return showQuestion(s.pending);
-        waitScreen('One moment...', [['Reading your answer', 1500], ['Picking the next question', 0]], 'intake');
+        waitScreen('One moment...', s.topic_text && !s.intake.length
+          ? [['Reading what you wrote', 2000], ['Picking a question to understand it better', 0]]
+          : [['Reading your answer', 1500], ['Picking the next question', 0]], 'intake');
         api('next', { profile: profile() }).then(function (r) {
           if (s.screen !== 'intake') return;
+          if (r.topic && s.topic === 'other') s.topic = r.topic;
           if (r.done || !r.question) { s.pending = null; go('answer', { replace: true }); return; }
           s.pending = { q: r.question.text, question: r.question, a: '' };
           persist();
@@ -460,7 +471,7 @@
           : 'A copy of this answer is on its way to ' + s.email + '.' }));
         if (s.saved) kids.push(el('p', {}, ['Saved. Come back anytime: ', el('a', { href: 'plan/', text: 'your plan' }), '.']));
         kids.push(answerBlock());
-        kids.push(el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Start a new question',
+        kids.push(el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Start over',
           on: { click: startOver } }));
         screen('Thanks, ' + (s.name || 'and welcome') + '.', kids, { noBack: true });
       }
@@ -475,7 +486,16 @@
         persist();
         go('intake');
       };
-      screen(q.text, [q.multi ? multiTiles(q.options, prev, function (v) { pick(v, v); }) : tiles(q.options, prev, pick)]);
+      var kids = [q.multi ? multiTiles(q.options, prev, function (v) { pick(v, v); }) : tiles(q.options, prev, pick)];
+      if (!q.multi) {
+        var own = el('textarea', { 'class': 'nl-textarea', rows: '3', maxlength: '400', 'aria-label': 'Your answer, in your own words' });
+        var ownBox = el('div', { 'class': 'nl-start-own', hidden: '' }, [own,
+          el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Continue',
+            on: { click: function () { var v = own.value.trim(); if (v) pick(v, v); } } })]);
+        kids.push(el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Or answer in your own words',
+          on: { click: function (e) { e.currentTarget.hidden = true; ownBox.hidden = false; own.focus(); } } }), ownBox);
+      }
+      screen(q.text, kids);
     }
 
     function answerBlock() {
