@@ -1,0 +1,94 @@
+{
+  "slug": "maynard",
+  "name": "Maynard",
+  "region": "MetroWest",
+  "checked": "2026-12-11",
+  "summary": "Maynard's ADU rules are in Section 8.1 of its Protective Zoning By-Laws, rewritten under Article 29 of the May 19, 2025 Annual Town Meeting, which removed the old owner-occupancy, rent and two-bedroom limits. One ADU is allowed on a lot with a building permit, up to the smaller of 900 square feet or half the main house. Short-term rental is not allowed and each tenancy starts at 90 days or more. Any Attorney General decision on the article was not read.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. The use table allows an ADU in the S-1, S-2, General Residence and Business districts, by Planning Board special permit in the Central Business and Industrial districts, and not in the HCI, Garden Apartment or Open Space districts. The Building Commissioner issues the building permit.",
+      "src": [
+        "town-code",
+        "town-article",
+        "town-results",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of 900 square feet or half the gross floor area of the main house.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed in the ADU or the main house. Each tenant's first rental period is at least 90 days.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "No more than one additional space for the ADU, and none within half a mile of a transit station. The bylaw does not define a transit station. No new curb cut or front-yard parking is allowed.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Where it sits",
+      "value": "Attached or detached, inside the main house or in an accessory building. Not between the street lot line and the front of the main house. It follows the main house's setbacks, lot coverage and height limits, except on a lot of 10,000 square feet or less, where side and rear setbacks are at most 5 feet, detached buildings sit at least 5 feet apart, and floor area ratio, lot coverage and open space limits do not apply.",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Apply to the Building Commissioner for a building permit under Section 8.1. The ADU must meet the building, fire, health and sanitary codes.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "Entry can be directly from outside or through a hall or corridor shared with the main house.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "The Building Commissioner may adopt regulations to administer the section; ask the Building Department whether any are in force.",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://townofmaynard-ma.gov/549/Annual-Town-Meeting-May-19-2025",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Maynard, Protective Zoning By-Laws as amended May 19, 2025, Table A and Section 8.1 Accessory Dwelling Unit (town PDF of November 25, 2025)",
+      "url": "https://townofmaynard-ma.gov/DocumentCenter/View/4103"
+    },
+    {
+      "id": "town-article",
+      "name": "Town of Maynard, Annual Town Meeting Warrant, May 19, 2025, Article 29, Zoning By-law Amendments, Accessory Dwelling Units",
+      "url": "https://townofmaynard-ma.gov/DocumentCenter/View/3784/Annual-Town-Meeting-Warrant-May-19-2025"
+    },
+    {
+      "id": "town-results",
+      "name": "Town of Maynard, Town Meeting Results, May 19, 2025 (Article 29 passed, 95 to 22)",
+      "url": "https://www.townofmaynard-ma.gov/DocumentCenter/View/3832/Town-Meeting-Results"
+    }
+  ]
+}
