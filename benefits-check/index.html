@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=71f7ad116d" />
+  <link rel="stylesheet" href="../assets/styles.css?v=9ffb63e73c" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -366,6 +366,107 @@
         out.focus();
         if (window.gtag) gtag('event', 'benefits_check_result', {programs: lined, answered: answered});
       });
+    })();
+  </script>
+  <script>
+    // One question per screen, the same pattern as the free plan flow at /start/ and the
+    // readiness check. It walks the form above one fieldset at a time and then submits it,
+    // so the result is the one the form's own script builds. Without JavaScript the form shows whole.
+    (function () {
+      var form = document.getElementById('nl-bn-form');
+      var out = document.getElementById('nl-bn-result');
+      if (!form || !out || !form.querySelectorAll || !document.addEventListener) return;
+      var sets = [].slice.call(form.querySelectorAll('fieldset'));
+      if (sets.length < 4) return;
+      function el(tag, attrs, kids) {
+        var n = document.createElement(tag);
+        for (var k in (attrs || {})) {
+          if (k === 'text') n.textContent = attrs[k];
+          else if (k === 'on') for (var ev in attrs.on) n.addEventListener(ev, attrs.on[ev]);
+          else n.setAttribute(k, attrs[k]);
+        }
+        (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+        return n;
+      }
+      var section = '', Q = [];
+      [].slice.call(form.children).forEach(function (n) {
+        if (n === out) return;
+        if (n.tagName === 'H2') section = n.textContent;
+        if (n.tagName === 'FIELDSET') Q.push({ fs: n, section: section });
+        n.hidden = true;
+      });
+      var bar = el('span'), body = el('div', { 'aria-live': 'polite' });
+      var app = el('div', { 'class': 'nl-rd-app' }, [el('div', { 'class': 'nl-start-bar', 'aria-hidden': 'true' }, [bar]), body]);
+      form.insertBefore(app, form.firstChild);
+      app.appendChild(out);
+      form.hidden = false;
+      form.classList.add('is-stepped');
+      var i = 0, first = true;
+      function show(nodes, back) {
+        while (body.firstChild) body.removeChild(body.firstChild);
+        var wrap = el('div', { 'class': 'nl-start-screen' });
+        if (back) wrap.appendChild(el('button', { type: 'button', 'class': 'nl-start-back', text: 'Back', on: { click: back } }));
+        nodes.forEach(function (n) { if (n) wrap.appendChild(n); });
+        body.appendChild(wrap);
+        var h = wrap.querySelector('.nl-rd-q');
+        if (!first && h) {
+          h.focus({ preventScroll: true });
+          var top = app.getBoundingClientRect().top;
+          if (top < 80) window.scrollTo(0, window.pageYOffset + top - 96);
+        }
+        first = false;
+      }
+      function next() { i++; i < Q.length ? ask() : done(); }
+      function ask() {
+        out.hidden = true;
+        out.classList.remove('is-match');
+        var q = Q[i], fs = q.fs;
+        bar.style.width = Math.round(100 * i / Q.length) + '%';
+        var radios = [].slice.call(fs.querySelectorAll('input[type="radio"]'));
+        var kids = [
+          el('p', { 'class': 'nl-rd-count', text: (q.section ? q.section + ' · ' : '') + 'Question ' + (i + 1) + ' of ' + Q.length }),
+          el('h2', { 'class': 'nl-rd-q', tabindex: '-1', text: fs.querySelector('legend').textContent.replace(/^\d+\.\s*/, '') })
+        ];
+        if (radios.length) {
+          var tiles = el('div', { 'class': 'nl-start-tiles' });
+          radios.forEach(function (r) {
+            tiles.appendChild(el('button', { type: 'button', 'class': 'nl-start-tile' + (r.checked ? ' is-picked' : ''),
+              text: r.parentNode.textContent.trim(), on: { click: function () { r.checked = true; next(); } } }));
+          });
+          kids.push(tiles);
+        } else {
+          var real = fs.querySelector('input, select');
+          var help = fs.querySelector('label');
+          var proxy = el('input', { 'class': 'nl-input', id: real.id + '-step' });
+          ['type', 'min', 'max', 'step', 'inputmode', 'placeholder'].forEach(function (a) { if (real.getAttribute(a)) proxy.setAttribute(a, real.getAttribute(a)); });
+          proxy.value = real.value;
+          var err = el('p', { 'class': 'nl-start-err', role: 'alert' });
+          var go = function () {
+            if (proxy.validity && !proxy.validity.valid) { err.textContent = 'Please check that number.'; return; }
+            real.value = proxy.value; next();
+          };
+          proxy.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+          kids.push(el('div', { 'class': 'nl-field' }, [
+            help ? el('label', { 'class': 'nl-label', 'for': proxy.id, text: help.textContent }) : null, proxy]));
+          kids.push(err);
+          kids.push(el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Continue', on: { click: go } }));
+        }
+        show(kids, i ? function () { i--; ask(); } : null);
+      }
+      function done() {
+        bar.style.width = '100%';
+        show([
+          el('p', { 'class': 'nl-rd-count', text: 'Your result' }),
+          el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Start over',
+            on: { click: function () { form.reset(); i = 0; ask(); } } })
+        ], function () { i = Q.length - 1; ask(); });
+        body.firstChild.insertBefore(out, body.firstChild.lastChild);
+        form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        out.focus({ preventScroll: true });
+        var top = app.getBoundingClientRect().top;
+        if (top < 80) window.scrollTo(0, window.pageYOffset + top - 96);
+      }
+      ask();
     })();
   </script>
 
