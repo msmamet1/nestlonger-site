@@ -1,0 +1,62 @@
+{
+  "slug": "bedford",
+  "name": "Bedford",
+  "region": "MetroWest",
+  "checked": "2026-12-11",
+  "summary": "Bedford's ADU rules are in Section 8.4 of its Zoning Bylaw as approved by Town Meeting on March 25, 2025, which the Attorney General approved in November 2025. One ADU is allowed on a lot, up to the smaller of 900 square feet or half the main house, with 100 more square feet allowed for universal design or extra energy efficiency. Short-term rental needs a special permit, and a detached ADU needs Planning Board site plan approval.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. The bylaw's use table allows an internal or detached ADU in every residential district (R, A, B, C and D) without a special permit.",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of 900 square feet or half the main house's floor area, or as defined in 760 CMR 71.02 if that is more permissive. An extra 100 square feet may be allowed for an ADU built to the bylaw's universal design standard (a low entrance threshold, a bedroom on the entry level, backing for grab bars, 32-inch doorways) or its enhanced energy efficiency standard.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One. The lot may not be divided, and the units may not be made into condominiums.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Only if the Zoning Board of Appeals grants a special permit. No boarders or lodgers in either unit.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Parking",
+      "value": "One off-street space for the ADU, except none if any part of the lot is within half a mile of a stop for a bus run by a transit authority. Spaces must have direct access to the street, and more than two outdoor spaces need screening.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Detached ADU",
+      "value": "Allowed. It must sit farther from the front lot line than the back wall of the main house, at least 10 feet from it, and it needs site plan approval from the Planning Board, with notice to abutters.",
+      "src": ["town-code"]
+    }
+  ],
+  "process": [
+    {
+      "text": "For an ADU inside or attached to the house, no site plan review is required; apply for a building permit.",
+      "src": ["town-code"]
+    },
+    {
+      "text": "For a detached ADU, apply to the Planning Board for site plan approval with a certified list of abutters within 300 feet and plans showing the ADU against nearby buildings and the lie of the land.",
+      "src": ["town-code"]
+    },
+    {
+      "text": "Height and setbacks are those of the main house or of an accessory building in the district, whichever are less strict. An ADU on a nonconforming lot follows Section 6 of the bylaw as modified by 760 CMR 71.",
+      "src": ["town-code"]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://bedfordma.gov/CivicAlerts.asp?AID=628",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Bedford, Zoning Bylaw, Section 8.4 and Table 4.3-1, as approved by Town Meeting March 25, 2025 (post 2025 ATM recodified edition)",
+      "url": "https://www.bedfordma.gov/DocumentCenter/View/5904/Bedford-Zoning-Bylaw-post-2025-ATM---recodified-and-with-tables-as-appendices-PDF"
+    }
+  ]
+}
