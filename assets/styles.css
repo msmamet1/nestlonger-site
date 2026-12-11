@@ -2044,6 +2044,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-start-own { margin-bottom: var(--nl-space-l); }
 .nl-start-err { color: var(--nl-terracotta); font-size: var(--nl-type-small); min-height: 1em; margin: var(--nl-space-s) 0; }
 .nl-start-err:empty { display: none; }
+.nl-start-hint { color: var(--nl-text-secondary); font-size: var(--nl-type-small); margin: var(--nl-space-s) 0; }
+.nl-start-hint:empty { display: none; }
 .nl-start-skip { display: block; background: none; border: 0; padding: var(--nl-space-m) 0; color: var(--nl-mid); font: inherit; text-decoration: underline; cursor: pointer; }
 .nl-start-danger { color: var(--nl-terracotta); }
 .nl-start-user { margin: 0; font-weight: 500; }

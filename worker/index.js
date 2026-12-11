@@ -422,6 +422,7 @@ async function handleStart(request, env, ctx, url) {
   const route = url.pathname.slice(START_PREFIX.length).replace(/\/$/, '');
   try {
     if (route === 'me' && request.method === 'GET') return await startMe(request, env);
+    if (route === 'geo' && request.method === 'GET') return startGeo(request);
     if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
     if (route === 'submit') return await startSubmit(request, env, ctx);
     if (route === 'login') return await startLogin(request, env);
@@ -439,6 +440,20 @@ async function handleStart(request, env, ctx, url) {
     console.error('start route failed', route, String(err));
     return json({ error: 'Something went wrong on our end. Please try again.' }, 500);
   }
+}
+
+// A starting guess at the visitor's ZIP, from Cloudflare's own IP geolocation
+// (request.cf), so no third party sees the address. US only, and only a 5-digit ZIP;
+// anything else answers empty and the page leaves the field blank. Nothing is stored.
+function startGeo(request) {
+  const cf = request.cf || {};
+  const zip = String(cf.postalCode || '');
+  if (cf.country !== 'US' || !/^\d{5}$/.test(zip)) return json({ zip: '' });
+  return json({
+    zip,
+    city: String(cf.city || '').slice(0, 60),
+    region: String(cf.regionCode || '').slice(0, 4),
+  });
 }
 
 function json(obj, status = 200, headers = {}) {

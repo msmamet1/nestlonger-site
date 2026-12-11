@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://www.nestlonger.com/start/" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=8e8237e970" />
+  <link rel="stylesheet" href="../assets/styles.css?v=5ea10eb636" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -284,6 +284,19 @@
       zip: function () {
         var input = el('input', { 'class': 'nl-input', inputmode: 'numeric', maxlength: '5', autocomplete: 'postal-code', 'aria-label': 'ZIP code', value: s.zip });
         var err = el('p', { 'class': 'nl-start-err', role: 'alert' });
+        var hint = el('p', { 'class': 'nl-start-hint' });
+        // Fill an empty field with the ZIP guessed from the visitor's connection. It
+        // never replaces a ZIP the visitor typed or brought from another page.
+        function fillGeo() {
+          if (!geo || !geo.zip || input.value.trim() || s.zip) return;
+          input.value = geo.zip;
+          var place = [geo.city, geo.region].filter(Boolean).join(', ');
+          hint.textContent = 'Filled in from your internet connection' + (place ? ', near ' + place : '') +
+            '. Change it if ' + ({ self: 'you live', mom: 'your mom lives', dad: 'your dad lives' }[s.who] || 'they live') + ' somewhere else.';
+        }
+        geoWaiters = [fillGeo];
+        fillGeo();
+        input.addEventListener('input', function () { hint.textContent = ''; });
         function next() {
           var v = input.value.trim();
           if (!/^\d{5}$/.test(v)) { err.textContent = 'Please enter a 5-digit ZIP code.'; return; }
@@ -292,7 +305,7 @@
         }
         input.addEventListener('keydown', function (e) { if (e.key === 'Enter') next(); });
         screen(WHERE[s.who] || WHERE.other, [
-          el('div', { 'class': 'nl-field' }, [input]), err,
+          el('div', { 'class': 'nl-field' }, [input]), hint, err,
           el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Continue', on: { click: next } })
         ]);
       },
@@ -449,6 +462,21 @@
     function showAnswer() {
       screen('Here is where to start', [answerBlock(),
         el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Continue', on: { click: function () { go('path'); } } })]);
+    }
+
+    // ---------- location guess ----------
+    // Asked once, only when no ZIP came in with the visit. A failure or a non-US
+    // visitor leaves the field empty, as before.
+    var geo = null, geoWaiters = [];
+    if (!s.zip && window.fetch) {
+      fetch('/api/start/geo', { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (g) {
+          if (!g || !/^\d{5}$/.test(g.zip || '')) return;
+          geo = g;
+          if (s.screen === 'zip') geoWaiters.forEach(function (f) { f(); });
+        })
+        .catch(function () {});
     }
 
     history.replaceState({ nl: 0 }, '', location.href);
