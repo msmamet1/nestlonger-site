@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=9ea20a462b" />
+  <link rel="stylesheet" href="../assets/styles.css?v=8e8237e970" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -308,9 +308,9 @@
       // situations, not gaps, so they do not lower the score.
       var TOTAL = Q.filter(function (q) { return q.when === 'no'; }).length;
       var BANDS = [
-        [TOTAL - 1, 'On track', 'You have the basics covered. A plan can pick up what is left.', 'Want a plan for what is left?'],
-        [Math.ceil(TOTAL / 2), 'Getting there', 'Some of the basics are covered, and a few things are worth a look soon.', 'Not comfortable with your score? We are here to help.'],
-        [0, 'Not ready yet', 'There are a few things to sort out, and that is what this check is for.', 'Not comfortable with your score? We are here to help.']
+        [TOTAL - 1, 'On track', 'You have the basics covered. A plan can pick up what is left.', 'Want the rest sorted? Let us take it from here.'],
+        [Math.ceil(TOTAL / 2), 'Getting there', 'Some of the basics are covered, and a few things are worth a look soon.', 'Not comfortable with your score? Let us take it from here.'],
+        [0, 'Not ready yet', 'There are a few things to sort out, and that is what this check is for.', 'Not comfortable with your score? Let us take it from here.']
       ];
       function result() {
         bar.style.width = '100%';
@@ -357,7 +357,12 @@
         var href = '../start/?src=readiness' + (topic ? '&topic=' + topic : '');
         var cta = el('div', { 'class': 'nl-rd-cta' }, [
           el('p', { 'class': 'nl-rd-cta-h', text: band[3] }),
-          el('p', { text: 'Get a free plan for the home: a few more questions about the house and what is going on, then the first step to take and who can do it. You can stop at any point.' }),
+          el('p', { text: 'We\u2019re aging in place experts, and sorting this out is what we do. Tell us about the home and we\u2019ll put together your plan: what to do first, and who can do it.' }),
+          el('ul', { 'class': 'nl-rd-cta-list' }, [
+            el('li', { text: 'Free, with no obligation' }),
+            el('li', { text: 'One short form, then your plan' }),
+            el('li', { text: 'Want help with the first step? We\u2019ll get it moving' })
+          ]),
           el('a', { href: href, 'class': 'nl-btn nl-btn-primary', text: 'Get a free plan' })
         ]);
         var list = null;
