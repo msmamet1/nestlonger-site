@@ -7,10 +7,16 @@
 # The structure job renders the generated pages in this throwaway checkout (nothing
 # is committed) and runs tools/site-lint.py over the whole site: every JSON-LD block
 # must parse and every internal link and asset must resolve.
+#
+# Runs on pull requests and on pushes to main only. Branch pushes without a PR are
+# not checked here: they cannot reach the site without a PR or a push to main, both
+# of which are checked, and checking every claude/* push emailed Matthew a failure
+# notice per push. Run `python3 tools/claim-lint.py --branch` before pushing instead.
 name: Claim check
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
@@ -24,10 +30,14 @@ jobs:
           fetch-depth: 0
       - name: Check added lines
         env:
-          BEFORE: ${{ github.event.before || github.event.pull_request.base.sha }}
-          AFTER: ${{ github.event.after || github.event.pull_request.head.sha }}
+          # A PR is checked as a whole (base to head), not just its newest push, so a
+          # force-pushed branch cannot point BEFORE at a commit that no longer exists.
+          BEFORE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          AFTER: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.event.after }}
         run: |
-          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            BEFORE=$(git merge-base "$BEFORE" "$AFTER")
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
             BEFORE=$(git merge-base origin/main "$AFTER" 2>/dev/null || git rev-parse "$AFTER~1")
           fi
           python3 tools/claim-lint.py "$BEFORE" "$AFTER"

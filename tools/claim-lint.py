@@ -24,6 +24,8 @@ exception is marked on the line with an HTML comment: <!-- claim-ok: why -->.
 Usage:
   python3 tools/claim-lint.py BASE HEAD     lines added between two commits
   python3 tools/claim-lint.py --staged      lines added in the staged diff
+  python3 tools/claim-lint.py --branch      lines this branch adds over origin/main
+                                            (run before every push; same check as CI)
 Exit 1 when anything is found, so CI shows red; 0 otherwise.
 """
 import re
@@ -153,8 +155,17 @@ def check(f, n, raw, lines, blocks):
 def main(argv):
     if argv[:1] == ['--staged']:
         rows = added_lines(['--cached'], None)
+    elif argv[:1] == ['--branch']:
+        base = git('merge-base', 'origin/main', 'HEAD').strip()
+        rows = added_lines([base, 'HEAD'], 'HEAD')
     elif len(argv) == 2:
-        rows = added_lines([argv[0], argv[1]], argv[1])
+        base = argv[0]
+        if subprocess.run(['git', 'cat-file', '-e', f'{base}^{{commit}}'], capture_output=True).returncode:
+            # BASE was rewritten away (a force-push or rebase), so diff from where the
+            # branch left main instead of crashing on an unknown commit.
+            base = git('merge-base', 'origin/main', argv[1]).strip()
+            print(f'claim-lint: {argv[0][:12]} is not in this clone; checking from merge-base {base[:12]}.')
+        rows = added_lines([base, argv[1]], argv[1])
     else:
         print(__doc__)
         return 2
