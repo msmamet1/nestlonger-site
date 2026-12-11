@@ -1556,55 +1556,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
    Homepage hero entry: the parent's ZIP goes to /start/ as ?zip=, which the
    flow keeps and strips before GA4 records the page. */
 .nl-hero-zip { margin-top: 28px; max-width: 480px; }
-.nl-hero-zip-label {
-  display: block; margin-bottom: 8px;
-  font-weight: 600; color: var(--nl-text);
-}
 .nl-hero-zip-row { display: flex; gap: 12px; flex-wrap: wrap; }
 .nl-hero-zip-row .nl-input { flex: 1 1 140px; width: auto; min-width: 0; }
 .nl-hero-zip-row .nl-btn { flex: 0 0 auto; }
-.nl-hero-zip-alt {
-  display: inline-block; margin-top: 14px;
-  color: var(--nl-sage); text-decoration: underline; text-underline-offset: 3px;
+.nl-hero-free {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 20px; padding: 10px 18px;
+  background: var(--nl-sage-light); color: var(--nl-charcoal);
+  border-radius: var(--nl-radius-btn);
+  font-size: var(--nl-type-body); line-height: 1.4;
 }
+.nl-hero-free strong { color: var(--nl-sage-dark); font-weight: 600; }
+.nl-hero-free svg { width: 22px; height: 22px; color: var(--nl-sage); flex: none; }
 @media (max-width: 560px) {
   .nl-hero-zip-row .nl-btn { flex: 1 1 100%; }
-}
-
-/* ===== FOUNDER MOMENT (3.2) =====
-   Homepage strip. In a category with no brands, a named accountable human
-   is the brand. Portrait and copy both already existed in the repo. */
-.nl-founder-strip {
-  background: var(--nl-cream);
-  border-top: 1px solid var(--nl-border);
-  border-bottom: 1px solid var(--nl-border);
-}
-.nl-founder-moment {
-  display: grid; grid-template-columns: 160px 1fr; gap: 36px;
-  align-items: start;
-}
-.nl-founder-moment .nl-founder-portrait {
-  width: 160px; height: 190px;
-  border-radius: var(--nl-radius-l);
-  border: 1px solid var(--nl-border);
-  object-fit: cover; object-position: center;
-}
-.nl-founder-moment-copy .nl-eyebrow { margin-bottom: 10px; }
-.nl-founder-moment .nl-founder-name {
-  font-family: var(--nl-font-serif);
-  color: var(--nl-charcoal); letter-spacing: -0.01em;
-}
-.nl-founder-moment .nl-founder-role {
-  font-size: var(--nl-type-fine); color: var(--nl-mid);
-  margin-top: 4px; margin-bottom: 14px;
-}
-.nl-founder-line {
-  font-size: var(--nl-type-small); color: var(--nl-mid);
-  line-height: 1.7; max-width: 56ch;
-}
-.nl-founder-link {
-  display: inline-block; margin-top: 16px;
-  font-size: var(--nl-type-small); color: var(--nl-sage);
 }
 
 /* ===== CONVERSION PAGE RAIL (4.1-4.3) =====
@@ -1663,8 +1628,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   /* 4.1: rail above the form on mobile, where it is read first. */
   .nl-form-layout { grid-template-columns: 1fr; gap: 32px; }
   .nl-form-rail { order: -1; }
-  .nl-founder-moment { grid-template-columns: 1fr; gap: 20px; }
-  .nl-founder-moment .nl-founder-portrait { width: 120px; height: 140px; }
   .nl-hero-actions .nl-btn { flex: 1 1 auto; }
 }
 
@@ -1693,12 +1656,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .nl-section { padding: var(--nl-section-pad) var(--nl-page-pad); }
 .nl-section-head { max-width: 680px; margin-bottom: 48px; }
-.nl-section-head--row {
-  max-width: none;
-  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 24px 64px; align-items: end;
-}
-.nl-section-head--row .nl-lede { max-width: none; margin-top: 0; }
+.nl-section-head--wide { max-width: none; }
+.nl-section-head--wide .nl-lede { max-width: 62ch; }
 .nl-section-head--center { margin-left: auto; margin-right: auto; text-align: center; }
 .nl-section-head--center .nl-lede { margin-left: auto; margin-right: auto; }
 
@@ -1798,9 +1757,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   background: var(--nl-cream); border: 1px solid var(--nl-border);
   border-radius: var(--nl-radius-l); padding: 28px 26px 24px;
   display: flex; flex-direction: column;
-  transition: border-color 0.15s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
-.nl-part:hover { border-color: var(--nl-sage); box-shadow: var(--nl-shadow-card); }
 .nl-part .nl-icon { margin-bottom: 20px; }
 .nl-part-h {
   font-family: var(--nl-font-serif); font-weight: 400;
@@ -1840,36 +1797,53 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .nl-vert-card:hover .nl-vert-card-arrow { background: var(--nl-sage); color: white; transform: none; }
 
-/* --- Tools grid --- */
-.nl-tools-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+/* --- Free tools: one place to start, then a list of specific questions --- */
+.nl-tools-split {
+  display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 40px; align-items: start;
 }
-.nl-tool {
-  position: relative;
-  background: var(--nl-cream); border: 1px solid var(--nl-border);
-  border-radius: var(--nl-radius-l); padding: 26px 26px 24px;
-  display: flex; flex-direction: column; gap: 14px;
-  color: inherit; text-decoration: none;
-  transition: border-color 0.15s ease, box-shadow 0.2s ease, transform 0.2s ease;
+.nl-tool-start {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+  background: var(--nl-sage); color: var(--nl-cream);
+  border-radius: var(--nl-radius-l); padding: 36px 36px 40px;
+  text-decoration: none;
+  transition: background 0.15s ease, box-shadow 0.2s ease;
 }
-.nl-tool:hover { border-color: var(--nl-sage); box-shadow: var(--nl-shadow-card); transform: translateY(-2px); }
-.nl-tool-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.nl-tool-arrow {
-  width: 36px; height: 36px; border-radius: 50%; flex: none;
-  display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid var(--nl-border); color: var(--nl-sage);
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+.nl-tool-start:hover { background: var(--nl-sage-dark); box-shadow: var(--nl-shadow-card); }
+.nl-tool-start-tag {
+  font-size: var(--nl-type-eyebrow); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--nl-sage-light);
 }
-.nl-tool-arrow svg { width: 16px; height: 16px; }
-.nl-tool:hover .nl-tool-arrow { background: var(--nl-sage); border-color: var(--nl-sage); color: white; }
-.nl-tool-h {
+.nl-tool-start-h {
   font-family: var(--nl-font-serif); font-weight: 400;
-  font-size: var(--nl-type-h4); line-height: 1.25; letter-spacing: -0.01em; color: var(--nl-charcoal);
+  font-size: var(--nl-type-h2s); line-height: 1.15; letter-spacing: -0.01em; color: white;
 }
-.nl-tool-body { font-size: var(--nl-type-small); color: var(--nl-mid); line-height: 1.6; }
-.nl-tool-cta {
-  margin-top: auto; padding-top: 4px;
-  font-size: var(--nl-type-small); font-weight: 500; color: var(--nl-sage);
+.nl-tool-start-body { font-size: var(--nl-type-body); line-height: 1.6; color: var(--nl-cream); }
+.nl-tool-start .nl-btn { margin-top: 10px; }
+.nl-tool-start:hover .nl-btn-light { background: white; }
+.nl-tool-questions-h {
+  font-family: var(--nl-font-serif); font-weight: 400;
+  font-size: var(--nl-type-h4); color: var(--nl-charcoal);
+  padding-bottom: 14px; border-bottom: 1px solid var(--nl-border);
+}
+.nl-q-list { list-style: none; }
+.nl-q-list li { border-bottom: 1px solid var(--nl-border); }
+.nl-q-link {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; gap: 16px; align-items: center;
+  padding: 14px 4px; color: var(--nl-charcoal); text-decoration: none;
+}
+.nl-q-text { font-size: var(--nl-type-body); font-weight: 500; line-height: 1.4; }
+.nl-q-tool { font-size: var(--nl-type-fine); color: var(--nl-mid); text-align: right; }
+.nl-q-link svg { width: 18px; height: 18px; color: var(--nl-sage); transition: transform 0.15s ease; }
+.nl-q-link:hover .nl-q-text { color: var(--nl-sage); }
+.nl-q-link:hover svg { transform: translateX(3px); }
+@media (max-width: 880px) {
+  .nl-tools-split { grid-template-columns: 1fr; gap: 32px; }
+  .nl-tool-start { padding: 28px 24px 32px; }
+}
+@media (max-width: 560px) {
+  .nl-q-link { grid-template-columns: minmax(0, 1fr) 18px; }
+  .nl-q-tool { display: none; }
 }
 
 /* --- Problem band --- */
@@ -2009,7 +1983,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* --- Responsive --- */
 @media (max-width: 1024px) {
   .nl-parts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .nl-tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nl-trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nl-home-hero-inner { gap: 40px; }
   .nl-hero-stat-card { left: 16px; bottom: 16px; }

@@ -21,7 +21,7 @@
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preload" href="assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/styles.css?v=4e41ee97be" />
+  <link rel="stylesheet" href="assets/styles.css?v=48bf2066ca" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -132,16 +132,14 @@
           Keep your parent <em>at home</em>, for as long as possible.
         </h1>
         <p class="nl-home-lede">
-          The house, the money, the care and the paperwork. NestLonger shows you what to decide, in what order, and who can do the work, starting on the South Shore of Massachusetts. Free to families.
+          The house, the money, the care and the paperwork. NestLonger shows you what to decide, in what order, and who can do the work, starting on the South Shore of Massachusetts.
         </p>
         <form class="nl-hero-zip" action="start/" method="get">
           <input type="hidden" name="src" value="homepage" />
-          <label class="nl-hero-zip-label" for="nl-hero-zip">ZIP code of the home</label>
           <div class="nl-hero-zip-row">
-            <input class="nl-input" id="nl-hero-zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="ZIP code" required />
+            <input class="nl-input" id="nl-hero-zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="ZIP code of the home" aria-label="ZIP code of the home" required />
             <button type="submit" class="nl-btn nl-btn-primary">Get a free plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           </div>
-          <a href="#domains" class="nl-hero-zip-alt">Or see what we cover</a>
         </form>
         <script>
           // The hero ZIP form is a form, not a link, so the shared click tracker misses it.
@@ -154,9 +152,7 @@
             });
           })();
         </script>
-        <ul class="nl-hero-proof">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.3 2.3L15.5 10"/></svg> Free to families</li>
-        </ul>
+        <p class="nl-hero-free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.3 2.3L15.5 10"/></svg> <span><strong>Free to families.</strong> You never pay NestLonger.</span></p>
       </div>
       <div class="nl-hero-visual">
         <img src="assets/images/hero-family-960.webp"
@@ -175,13 +171,11 @@
 
   <section class="nl-section nl-section-cream" id="domains">
     <div class="nl-section-inner">
-      <div class="nl-section-head nl-section-head--row">
-        <div>
-          <div class="nl-eyebrow">Everything in one place</div>
-          <h2 class="nl-h2">The four parts of keeping a parent <em>at home</em>.</h2>
-        </div>
+      <div class="nl-section-head nl-section-head--wide">
+        <div class="nl-eyebrow">Everything in one place</div>
+        <h2 class="nl-h2">The four parts of keeping a parent <em>at home</em>.</h2>
         <p class="nl-lede nl-prose">
-          Start with whichever one is pressing. Each one links to what we have published so far, and we add to it each week. Not sure where to begin? Read <a href="blog/aging-in-place-first-year-arranging-parents-home.html">what the first year of arranging a parent’s home involves</a>.
+          Start with whichever one is pressing. Not sure where to begin? Read <a href="blog/aging-in-place-first-year-arranging-parents-home.html">what the first year of arranging a parent’s home involves</a>.
         </p>
       </div>
       <div class="nl-parts-grid">
@@ -288,76 +282,31 @@
 
   <section class="nl-section nl-section-cream" id="tools">
     <div class="nl-section-inner">
-      <div class="nl-section-head nl-section-head--row">
-        <div>
-          <div class="nl-eyebrow">Free tools</div>
-          <h2 class="nl-h2">Real answers <em>before</em> anyone asks for your email.</h2>
-        </div>
-        <p class="nl-lede">
-          We are building a set of free tools. Each one looks at one part of your parent’s situation and ends with a clear next step.
-        </p>
+      <div class="nl-section-head nl-section-head--wide">
+        <div class="nl-eyebrow">Free tools</div>
+        <h2 class="nl-h2">Real answers <em>before</em> anyone asks for your email.</h2>
       </div>
-      <div class="nl-tools-grid">
-        <a href="adu-planner/" class="nl-tool">
-          <div class="nl-tool-top"><span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 14v6M14 17h6"/></svg></span><span class="nl-tool-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <h3 class="nl-tool-h">ADU planner</h3>
-          <p class="nl-tool-body">Pick your town and who the unit is for. See what the town allows, the size cap, the financing that fits and a sourced cost benchmark.</p>
-          <span class="nl-tool-cta">Open the ADU planner</span>
+      <div class="nl-tools-split">
+        <a href="readiness/" class="nl-tool-start">
+          <span class="nl-tool-start-tag">Start here</span>
+          <h3 class="nl-tool-start-h">Readiness check</h3>
+          <p class="nl-tool-start-body">Twelve questions about the house, the money and the care. You get a list of what to look at first.</p>
+          <span class="nl-btn nl-btn-light">Start the readiness check <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a href="bathroom-check/" class="nl-tool">
-          <div class="nl-tool-top"><span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/></svg></span><span class="nl-tool-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <h3 class="nl-tool-h">Bathroom safety check</h3>
-          <p class="nl-tool-body">Eight questions about your parent’s bathroom. You get a short list of what to change first.</p>
-          <span class="nl-tool-cta">Start the bathroom check</span>
-        </a>
-        <a href="ramp-calculator/" class="nl-tool">
-          <div class="nl-tool-top"><span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18 21 8"/><path d="M3 18h18v-4"/><path d="M8 15.2V11"/></svg></span><span class="nl-tool-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <h3 class="nl-tool-h">Ramp calculator</h3>
-          <p class="nl-tool-body">Enter how high the steps at the door are. See the ramp length, runs, landings and handrails the ADA rules call for, each rule with its source.</p>
-          <span class="nl-tool-cta">Open the ramp calculator</span>
-        </a>
-        <a href="bathroom-measurements/" class="nl-tool">
-          <div class="nl-tool-top"><span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg></span><span class="nl-tool-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <h3 class="nl-tool-h">Bathroom measurements</h3>
-          <p class="nl-tool-body">The shower, grab bar and toilet measurements in the ADA standards, each with its source. Check a seat height and a grab bar height against them.</p>
-          <span class="nl-tool-cta">See the bathroom measurements</span>
-        </a>
-        <a href="doorways/" class="nl-tool">
-          <div class="nl-tool-top"><span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><path d="M14.5 12h.01"/></svg></span><span class="nl-tool-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <h3 class="nl-tool-h">Doorway measurements</h3>
-          <p class="nl-tool-body">The door width, threshold and hallway measurements in the ADA standards, each with its source. Check a door’s clear width and threshold height against them.</p>
-          <span class="nl-tool-cta">See the doorway measurements</span>
-        </a>
-        <a href="handrails/" class="nl-tool">
-          <div class="nl-tool-top"><span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18"/><path d="M6 9v10M18 9v10M12 9v10"/><path d="M3 9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3"/></svg></span><span class="nl-tool-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <h3 class="nl-tool-h">Handrail measurements</h3>
-          <p class="nl-tool-body">The handrail height, grip size and extension measurements in the ADA standards, each with its source. Check a handrail’s height and width against them.</p>
-          <span class="nl-tool-cta">See the handrail measurements</span>
-        </a>
-        <a href="reach-and-counters/" class="nl-tool">
-          <div class="nl-tool-top"><span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18"/><path d="M5 9v11M19 9v11"/><path d="M12 9V4M9 4h6"/></svg></span><span class="nl-tool-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <h3 class="nl-tool-h">Counter and reach measurements</h3>
-          <p class="nl-tool-body">The counter height, reach range and switch and outlet measurements in the ADA standards, each with its source. Check a counter’s height and a switch’s height against them.</p>
-          <span class="nl-tool-cta">See the counter and reach measurements</span>
-        </a>
-        <a href="bed-rails/" class="nl-tool">
-          <div class="nl-tool-top"><span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V8M3 14h18v4"/><path d="M7 14v-3h8a3 3 0 0 1 3 3"/><path d="M20 14V9h-3"/></svg></span><span class="nl-tool-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <h3 class="nl-tool-h">Bed rail safety</h3>
-          <p class="nl-tool-body">What the federal safety standard requires of an adult bed rail and how CPSC says to set one up, each with its source. Check the rail on your parent’s bed against them.</p>
-          <span class="nl-tool-cta">See bed rail safety</span>
-        </a>
-        <a href="benefits-check/" class="nl-tool">
-          <div class="nl-tool-top"><span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 1.5 1.5L8 6M4 13l1.5 1.5L8 12M4 19l1.5 1.5L8 18"/><path d="M11 7h9M11 13h9M11 19h9"/></svg></span><span class="nl-tool-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <h3 class="nl-tool-h">Benefits check</h3>
-          <p class="nl-tool-body">Six questions about your parent. See which published rules of eleven programs for care at home, changes to the house and property taxes your answers line up with, and where to ask.</p>
-          <span class="nl-tool-cta">Start the benefits check</span>
-        </a>
-        <a href="readiness/" class="nl-tool">
-          <div class="nl-tool-top"><span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="m8.5 13 2 2 4.5-4.5"/></svg></span><span class="nl-tool-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <h3 class="nl-tool-h">Readiness check</h3>
-          <p class="nl-tool-body">Twelve questions about the house, the money and the care. You get a list of what to look at first.</p>
-          <span class="nl-tool-cta">Start the readiness check</span>
-        </a>
+        <div class="nl-tool-questions">
+          <h3 class="nl-tool-questions-h">Have a specific question?</h3>
+          <ul class="nl-q-list">
+          <li><a href="bathroom-check/" class="nl-q-link"><span class="nl-q-text">Is the bathroom safe enough?</span><span class="nl-q-tool">Bathroom safety check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="benefits-check/" class="nl-q-link"><span class="nl-q-text">Which programs could help pay?</span><span class="nl-q-tool">Benefits check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="adu-planner/" class="nl-q-link"><span class="nl-q-text">Can we build an ADU in this town?</span><span class="nl-q-tool">ADU planner</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="ramp-calculator/" class="nl-q-link"><span class="nl-q-text">How long does the ramp need to be?</span><span class="nl-q-tool">Ramp calculator</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="bathroom-measurements/" class="nl-q-link"><span class="nl-q-text">Is the grab bar at the right height?</span><span class="nl-q-tool">Bathroom measurements</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="doorways/" class="nl-q-link"><span class="nl-q-text">Will a wheelchair fit through the door?</span><span class="nl-q-tool">Doorway measurements</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="handrails/" class="nl-q-link"><span class="nl-q-text">Is the handrail the right height and size?</span><span class="nl-q-tool">Handrail measurements</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="reach-and-counters/" class="nl-q-link"><span class="nl-q-text">Can counters and switches be reached?</span><span class="nl-q-tool">Counter and reach measurements</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="bed-rails/" class="nl-q-link"><span class="nl-q-text">Is the bed rail set up safely?</span><span class="nl-q-tool">Bed rail safety</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -421,31 +370,6 @@
     </div>
   </section>
 
-  <section class="nl-section nl-section-cream">
-    <div class="nl-section-inner">
-      <div class="nl-section-head">
-        <div class="nl-eyebrow">Why families trust us</div>
-        <h2 class="nl-h2">Not a lead auction.</h2>
-      </div>
-      <div class="nl-trust-grid">
-        <div class="nl-trust-card">
-          <span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h3.2a1.8 1.8 0 0 1 0 3.6H9.8a1.8 1.8 0 0 0 0 3.6h4.7"/></svg></span>
-          <div class="nl-trust-card-h">Free to families</div>
-          <div class="nl-trust-card-b">You never pay us.</div>
-        </div>
-        <div class="nl-trust-card">
-          <span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/><path d="m4 19 6-6M20 19l-6-6"/></svg></span>
-          <div class="nl-trust-card-h">No spam, ever</div>
-          <div class="nl-trust-card-b">We never give your info to a list of bidders.</div>
-        </div>
-        <div class="nl-trust-card">
-          <span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
-          <div class="nl-trust-card-h">Built by an EnergySage alum</div>
-          <div class="nl-trust-card-b">Same playbook that brought solar to the mainstream, applied to home safety.</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="nl-section">
     <div class="nl-section-inner">
@@ -455,31 +379,13 @@
           <h2 class="nl-h2">An advocate on your family’s side, <em>free to families</em>.</h2>
         </div>
         <div class="nl-callout-body nl-prose">
-          <p>Next, we are building a free advocate that does what a care manager does. It learns your parent’s situation, builds a plan for the years ahead, helps with the applications and the calls, and brings in a professional when the job needs one. It explains and puts things in order. It does not replace a doctor, a lawyer or a financial advisor.</p>
+          <p>Next comes a free advocate that does what a care manager does. It learns your parent’s situation, builds a plan for the years ahead, helps with the applications and the calls, and brings in a professional when the job needs one. It explains and puts things in order. It does not replace a doctor, a lawyer or a financial advisor.</p>
           <p>Its first step is live: <a href="start/?src=homepage">answer a few questions</a> about your parent and get where to start.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3.2: the one human asset in the repo, on the page most visitors reach.
-       Provenance line lifted verbatim from about.html. -->
-  <section class="nl-section nl-founder-strip">
-    <div class="nl-section-inner">
-      <div class="nl-founder-moment">
-        <img class="nl-founder-portrait" src="assets/images/founder-400.webp"
-             width="400" height="325" alt="Matthew Mamet, founder of NestLonger."
-             loading="lazy" decoding="async" />
-        <div class="nl-founder-moment-copy">
-          <div class="nl-eyebrow">Who is behind this</div>
-          <div class="nl-founder-name">Matthew Mamet</div>
-          <div class="nl-founder-role">Fractional Chief Growth Officer · Founder, NestLonger</div>
-          <p class="nl-founder-line">Matthew has spent two decades building demand-generation businesses where the consumer’s biggest enemy is information asymmetry, travel, solar, insurance. NestLonger applies the same playbook to a category that needs it more than any of them.</p>
-          <a href="about.html" class="nl-founder-link">More about why we built this →</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="nl-email-cta" id="subscribe">
     <div class="nl-email-cta-inner">
@@ -563,7 +469,7 @@
       }
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (!('IntersectionObserver' in window)) return;
-      var targets = document.querySelectorAll('.nl-section-head, .nl-vert-grid, .nl-steps, .nl-parts-grid, .nl-tools-grid, .nl-trust-grid, .nl-callout, .nl-prob-grid, .nl-founder-moment');
+      var targets = document.querySelectorAll('.nl-section-head, .nl-vert-grid, .nl-steps, .nl-parts-grid, .nl-tools-split, .nl-callout, .nl-prob-grid');
       if (!targets.length) return;
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e, i) {
