@@ -2070,6 +2070,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-post-body .nl-rd-app .nl-start-steps { margin-top: var(--nl-space-m); padding-left: 0; }
 .nl-rd-cta { padding: var(--nl-space-l); background: var(--nl-sage-light); border-radius: var(--nl-radius-m); }
 .nl-rd-cta p { margin: 0 0 var(--nl-space-m); }
+.nl-post-body .nl-rd-cta-list { list-style: none; padding: 0; margin: 0 0 var(--nl-space-l); }
+.nl-post-body .nl-rd-cta-list li { position: relative; padding-left: 28px; margin: 0 0 var(--nl-space-xs); }
+.nl-rd-cta-list li::before { content: "\2713"; position: absolute; left: 0; top: 0; color: var(--nl-sage-dark); font-weight: 600; }
 .nl-post-body .nl-rd-cta-h { font-family: var(--nl-font-serif); font-size: var(--nl-type-h3); line-height: 1.25; margin-bottom: var(--nl-space-s); }
 @media (max-width: 600px) { .nl-rd-app, .nl-rd-cta { padding: var(--nl-space-m); } }
 .nl-rd-score { display: flex; gap: var(--nl-space-l); align-items: flex-start; margin: var(--nl-space-l) 0; }
