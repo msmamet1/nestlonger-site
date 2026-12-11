@@ -2078,10 +2078,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-post-body .nl-rd-cta-h { font-family: var(--nl-font-serif); font-size: var(--nl-type-h3); line-height: 1.25; margin-bottom: var(--nl-space-s); }
 @media (max-width: 600px) { .nl-rd-app, .nl-rd-cta { padding: var(--nl-space-m); } }
 .nl-rd-score { display: flex; gap: var(--nl-space-l); align-items: flex-start; margin: var(--nl-space-l) 0; }
-.nl-rd-ring { --nl-rd-fill: var(--nl-sage); flex: none; width: 112px; height: 112px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+.nl-rd-ring { --nl-rd-fill: var(--nl-sage); flex: none; width: 136px; height: 136px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
   background: radial-gradient(closest-side, var(--nl-cream) 78%, transparent 79%), conic-gradient(var(--nl-rd-fill) var(--nl-rd-pct), var(--nl-border) 0); }
 .nl-rd-score--low .nl-rd-ring { --nl-rd-fill: var(--nl-terracotta); }
-.nl-rd-ring-n { font-family: var(--nl-font-serif); font-size: 2.25rem; line-height: 1; color: var(--nl-charcoal); }
+.nl-rd-ring-n { font-family: var(--nl-font-serif); font-size: 2.75rem; line-height: 1; color: var(--nl-charcoal); }
 .nl-rd-ring-of { font-size: var(--nl-type-small); color: var(--nl-mid); }
 .nl-rd-score-body { flex: 1; min-width: 0; }
 .nl-rd-score-body p { margin: 0 0 var(--nl-space-s); }
@@ -2092,6 +2092,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-rd-sec-bar { height: 6px; background: var(--nl-border); border-radius: var(--nl-radius-pill); overflow: hidden; }
 .nl-rd-sec-bar span { display: block; height: 100%; background: var(--nl-sage); }
 .nl-rd-sec-n { color: var(--nl-mid); }
+.nl-rd-sec-bar span { transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.nl-rd-ring-n { font-variant-numeric: tabular-nums; }
+.nl-post-body .nl-rd-calc { list-style: none; padding: 0; margin: var(--nl-space-l) 0 var(--nl-space-m); }
+.nl-post-body .nl-rd-calc li { display: flex; align-items: center; gap: var(--nl-space-s); min-height: 40px; margin: 0; color: var(--nl-charcoal); transition: color 0.2s; }
+.nl-post-body .nl-rd-calc li.is-waiting { color: var(--nl-mid); }
+.nl-rd-calc-mark { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--nl-border); box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 12px; line-height: 1; color: var(--nl-cream); }
+.nl-rd-calc li.is-working .nl-rd-calc-mark { border-color: var(--nl-sage); border-right-color: transparent; animation: nl-rd-spin 0.7s linear infinite; }
+.nl-rd-calc li.is-done .nl-rd-calc-mark { background: var(--nl-sage); border-color: var(--nl-sage); }
+.nl-rd-calc li.is-done .nl-rd-calc-mark::before { content: "\2713"; }
+@keyframes nl-rd-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .nl-rd-sec-bar span { transition: none; } .nl-rd-calc li.is-working .nl-rd-calc-mark { animation: none; } }
 .nl-post-body .nl-rd-list-h { margin: var(--nl-space-xl) 0 var(--nl-space-s); }
 @media (max-width: 600px) { .nl-rd-score { flex-direction: column; align-items: center; } .nl-rd-score-body { width: 100%; text-align: center; } .nl-post-body .nl-rd-secs li { text-align: left; } }
 /* The email band now holds one link into the flow, on the band's own green. */
