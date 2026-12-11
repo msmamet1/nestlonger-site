@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://www.nestlonger.com/start/" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=9ffb63e73c" />
+  <link rel="stylesheet" href="../assets/styles.css?v=ccf965a8d9" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -412,7 +412,7 @@
         var phone = el('input', { 'class': 'nl-input', type: 'tel', autocomplete: 'tel', id: 'nl-st-phone' });
         var hp = el('input', { name: 'website', tabindex: '-1', autocomplete: 'off' });
         var err = el('p', { 'class': 'nl-start-err', role: 'alert' });
-        var btn = el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Continue' });
+        var btn = el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: s.path === 'help' ? 'Send my request' : 'Email me the plan' });
         btn.addEventListener('click', function () {
           var n = name.value.trim(), e = email.value.trim();
           if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { err.textContent = 'Please add your first name and a working email.'; return; }
@@ -428,7 +428,8 @@
             .catch(function () { btn.disabled = false; err.textContent = 'Something went wrong. Please try again.'; });
         });
         var hpBox = el('div', { 'class': 'nl-hp', 'aria-hidden': 'true', style: 'position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden' }, [hp]);
-        screen('Where should we send this?', [
+        screen(s.path === 'help' ? 'Where can we reach you?' : 'Where should we send the plan?', [
+          el('p', { 'class': 'nl-form-lede', text: s.path === 'help' ? "We'll email you the plan and follow up about step 1." : "We'll email you the plan so you have it when you need it." }),
           el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-name', text: 'First name' }), name]),
           el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-email', text: 'Email' }), email]),
           s.path === 'help' ? el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-phone' }, ['Phone ', el('span', { 'class': 'nl-label-opt', text: "(optional, if you'd like a call)" })]), phone]) : null,
@@ -470,7 +471,7 @@
           ? "We have your request. We'll follow up by email. A copy of this answer is on its way to " + s.email + '.'
           : 'A copy of this answer is on its way to ' + s.email + '.' }));
         if (s.saved) kids.push(el('p', {}, ['Saved. Come back anytime: ', el('a', { href: 'plan/', text: 'your plan' }), '.']));
-        kids.push(answerBlock());
+        kids.push(answerBlock(true));
         kids.push(el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Start over',
           on: { click: startOver } }));
         screen('Thanks, ' + (s.name || 'and welcome') + '.', kids, { noBack: true });
@@ -498,22 +499,25 @@
       screen(q.text, kids);
     }
 
-    function answerBlock() {
+    // The plan: the summary, then each step as a title that opens to its detail, so the
+    // page reads in one glance. The first step starts open; on the thanks screen all do.
+    function answerBlock(openAll, noneOpen) {
       var a = s.answer || { steps: [] };
-      var list = el('ol', { 'class': 'nl-start-steps' });
+      var list = el('ol', { 'class': 'nl-plan-steps' });
       a.steps.forEach(function (st, i) {
-        var li = el('li', { 'class': i === 0 ? 'is-first' : '' }, [
-          el('a', { href: st.href, target: '_blank', rel: 'noopener', text: st.title }),
-          el('p', { text: st.text })
-        ]);
+        var body = el('div', { 'class': 'nl-plan-step-body' }, [el('p', { text: st.text })]);
         if (st.rate) {
-          li.appendChild(el('p', { 'class': 'nl-start-rate' }, [
+          body.appendChild(el('p', { 'class': 'nl-start-rate' }, [
             'Published estimate: ' + st.rate.range + ', ' + st.rate.unit + ' (',
             el('a', { href: st.rate.url, target: '_blank', rel: 'noopener', text: st.rate.source }),
             '). Not a quote.'
           ]));
         }
-        list.appendChild(li);
+        body.appendChild(el('p', {}, [el('a', { 'class': 'nl-plan-step-link', href: st.href, target: '_blank', rel: 'noopener', text: 'Read the guide' })]));
+        var d = el('details', (openAll || (i === 0 && !noneOpen)) ? { open: '' } : {}, [
+          el('summary', {}, [el('span', { 'class': 'nl-plan-step-n', text: String(i + 1) }), el('span', { text: st.title })]), body
+        ]);
+        list.appendChild(el('li', {}, [d]));
       });
       var box = el('div', { 'class': 'nl-start-answer' });
       if (a.summary) box.appendChild(el('p', { 'class': 'nl-start-summary', text: a.summary }));
@@ -522,9 +526,32 @@
       return box;
     }
 
+    // The answer screen leads with the summary and the one thing to do next, getting
+    // the plan by email or help with step 1, above the steps themselves.
     function showAnswer() {
-      screen('Here is where to start', [answerBlock(),
-        el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Continue', on: { click: function () { go('path'); } } })]);
+      var a = answerBlock(false, true);
+      var list = a.querySelector('.nl-plan-steps');
+      a.removeChild(list);
+      // On a phone the summary folds to a few lines so the next step shows without scrolling.
+      var sum = a.querySelector('.nl-start-summary');
+      if (sum) {
+        sum.classList.add('is-folded');
+        var more = el('button', { type: 'button', 'class': 'nl-plan-more', text: 'Read more',
+          on: { click: function () { sum.classList.remove('is-folded'); more.hidden = true; } } });
+        sum.parentNode.insertBefore(more, sum.nextSibling);
+      }
+      function choose(path) { s.path = path; gtagEv('flow_path', { path: path }); go('contact'); }
+      var cta = el('div', { 'class': 'nl-plan-cta' }, [
+        el('p', { 'class': 'nl-plan-cta-k', text: 'Your first step' }),
+        el('h2', { 'class': 'nl-plan-cta-h', text: (s.answer && s.answer.steps && s.answer.steps[0] ? s.answer.steps[0].title : 'Your first step') }),
+        el('p', { text: 'Want help getting it done? A NestLonger expert can help, free and with no obligation. Or we can email you the whole plan.' }),
+        el('div', { 'class': 'nl-plan-cta-btns' }, [
+          el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary', text: 'Get help with step 1', on: { click: function () { choose('help'); } } }),
+          el('button', { type: 'button', 'class': 'nl-btn nl-btn-ghost', text: 'Email me the plan', on: { click: function () { choose('plan'); } } })
+        ])
+      ]);
+      screen('Here is where to start', [a, cta,
+        el('h2', { 'class': 'nl-plan-steps-h', text: 'The whole plan, step by step' }), list]);
     }
 
     // ---------- location guess ----------
