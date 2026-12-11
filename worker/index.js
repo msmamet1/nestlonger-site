@@ -282,6 +282,8 @@ const MONTHLY_CEILING_USD = 50; // Matthew, 2026-12-03. Raised only by Matthew.
 const INTAKE_TIMEOUT_MS = 4000;
 const ANSWER_TIMEOUT_MS = 25000;
 const INTAKE_MAX = 5;
+const OWN_WORDS_MAX = 3;
+const TOPIC_KEYS = ['house', 'money', 'care', 'paperwork', 'alone', 'fall', 'other'];
 const MODEL_CALLS_PER_HOUR = 60; // per hashed IP
 const PBKDF2_ITERATIONS = 100000; // the Workers WebCrypto maximum
 const SESSION_DAYS = 30;
@@ -502,7 +504,8 @@ function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
 async function startNext(request, env, body) {
   const p = cleanProfile(body.profile);
-  if (p.intake.length >= INTAKE_MAX) return { done: true, source: 'cap' };
+  // Typed words get two or three follow-ups, not the full tap intake.
+  if (p.intake.length >= (p.topic_text ? OWN_WORDS_MAX : INTAKE_MAX)) return { done: true, source: 'cap' };
   const fixed = fixedNext(p);
   if (!(await modelAllowed(request, env))) return fixed;
   const out = await callModel(env, {
@@ -519,20 +522,24 @@ async function startNext(request, env, body) {
         question: { type: 'string' },
         options: { type: 'array', items: { type: 'string' } },
         multi: { type: 'boolean' },
+        topic: { type: 'string', enum: TOPIC_KEYS },
       },
-      required: ['done', 'question', 'options', 'multi'],
+      required: ['done', 'question', 'options', 'multi', 'topic'],
       additionalProperties: false,
     },
   });
   if (!out) return fixed;
-  if (out.done) return { done: true, source: 'model' };
+  // When they wrote in their own words, the model names the closest topic, so the
+  // answer draws on the right guides.
+  const topic = p.topic === 'other' && TOPICS[out.topic] && out.topic !== 'other' ? out.topic : undefined;
+  if (out.done) return { done: true, source: 'model', topic };
   const q = String(out.question || '').trim();
   const opts = (out.options || []).map((o) => String(o).trim()).filter(Boolean).slice(0, 6);
   if (!q || opts.length < 2 || q.length > 200 || failsIntakeRules(q + ' ' + opts.join(' '))) return fixed;
   // A tap answers a question unless it truly asks for every answer that applies; the
   // model sometimes marks "what comes first" questions multi, which forced a Continue.
   const multi = !!out.multi && /^which\b/i.test(q) && !/\b(first|most|main|biggest|best|top|one|single|soonest)\b/i.test(q);
-  return { question: { text: q, options: opts, multi }, source: 'model' };
+  return { question: { text: q, options: opts, multi }, source: 'model', topic };
 }
 
 function fixedNext(p) {
@@ -561,7 +568,9 @@ function intakeSystem() {
     '- Never repeat a question already answered, and never ask something the answers already settle. A question that asks the same thing in other words (for example which room worries them most, after they already said the bathroom) counts as a repeat.',
     '- Follow the answers where they lead: a fall leads to the bathroom, then to who helps at home.',
     '- multi=false almost always: one tap answers the question. multi=true only for a "Which of these..." question where several answers can be true at once. A question about what comes first, matters most, or the main one is never multi.',
-    'Return JSON with done, question, options, multi. When done is true, question is "" and options is [].',
+    '- When in_their_words is given, this is a short back-and-forth about what they wrote, at most three questions. Start from their own words: ask about the thing they named, in their terms, to learn what happened, what worries them most and what would help first. Never ask what their words already answer. Set done=true once you understand the situation well enough to help.',
+    '- topic: the closest of house (the house and getting around), money (paying for it), care (help at home), paperwork (wills, trusts, proxies), alone (feeling alone or cut off), fall (a fall or a hospital stay), or other. Use the topic given unless it is "Something else".',
+    'Return JSON with done, question, options, multi, topic. When done is true, question is "" and options is [].',
   ].join('\n');
 }
 
@@ -573,7 +582,7 @@ function modelProfile(p) {
     in_their_words: p.topic_text || undefined,
     required_fields: TOPICS[p.topic].required,
     answers_so_far: p.intake,
-    questions_left: INTAKE_MAX - p.intake.length,
+    questions_left: (p.topic_text ? OWN_WORDS_MAX : INTAKE_MAX) - p.intake.length,
   };
 }
 
