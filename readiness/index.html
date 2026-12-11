@@ -309,8 +309,8 @@
       var TOTAL = Q.filter(function (q) { return q.when === 'no'; }).length;
       var BANDS = [
         [TOTAL - 1, 'On track', 'You have the basics covered. A plan can pick up what is left.', 'Want the rest sorted? Let us take it from here.'],
-        [Math.ceil(TOTAL / 2), 'Getting there', 'Some of the basics are covered, and a few things are worth a look soon.', 'Not comfortable with your score? Let us take it from here.'],
-        [0, 'Not ready yet', 'There are a few things to sort out, and that is what this check is for.', 'Not comfortable with your score? Let us take it from here.']
+        [Math.ceil(TOTAL / 2), 'Getting there', 'Some of the basics are covered, and a few things are worth a look soon.', 'Let us take it from here.'],
+        [0, 'Not ready yet', 'There are a few things to sort out, and that is what this check is for.', 'Let us take it from here.']
       ];
       function result() {
         bar.style.width = '100%';
