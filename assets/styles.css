@@ -2074,6 +2074,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* Readiness check: one question per screen inside a content page, reusing the /start/ tiles. */
 .nl-rd-app { padding: var(--nl-space-l); background: var(--nl-cream); border: 1px solid var(--nl-border); border-radius: var(--nl-radius-l); }
 .nl-rd-app[hidden] { display: none; }
+.nl-post-body .nl-quickcheck.is-stepped { padding: 0; background: none; border: 0; }
+.nl-quickcheck.is-stepped [hidden] { display: none; }
+.nl-rd-app .nl-qc-result { margin: var(--nl-space-m) 0; }
 .nl-rd-app .nl-start-bar { margin-bottom: var(--nl-space-m); }
 .nl-rd-count { margin: 0; color: var(--nl-mid); font-size: var(--nl-type-small); }
 .nl-post-body .nl-rd-q { margin: var(--nl-space-s) 0 0; font-size: var(--nl-type-h3); outline: none; }
