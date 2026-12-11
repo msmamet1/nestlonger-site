@@ -1,0 +1,67 @@
+{
+  "slug": "sherborn",
+  "name": "Sherborn",
+  "region": "MetroWest",
+  "checked": "2026-12-11",
+  "summary": "Sherborn's ADU rules were rewritten under Article 19 of the April 29, 2025 Annual Town Meeting, which passed 143 to 5, and the Attorney General approved them on November 7, 2025. One protected-use ADU is allowed by right in every zoning district, within the state size cap, and may only be rented for terms of more than 30 days. Other ADUs need a special permit. This page is written from the Attorney General's decision, which quotes the new section; the codified bylaw was not read.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. Section 240-3.2 (2A), added in 2025, allows a protected-use ADU, attached or detached, in all zoning districts, and the Table of Use Regulations marks it allowed in every district.",
+      "src": ["ag-decision", "town-results", "state-adu"]
+    },
+    {
+      "label": "Size cap",
+      "value": "The state cap, the smaller of 900 square feet or half the gross floor area of the main house. Section 240-3.2 (2A) defines the protected-use ADU by reference to state law rather than stating its own figure.",
+      "src": ["ag-decision", "state-adu"]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "Only one ADU on a lot can be the protected-use ADU. Other ADUs, the bylaw's former apartments, are allowed by special permit in every district.",
+      "src": ["ag-decision"]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "An ADU may only be rented or licensed for terms of more than 30 days. The Attorney General read this as a short-term rental ban and suggested the town reword it to say so.",
+      "src": ["ag-decision"]
+    },
+    {
+      "label": "Parking",
+      "value": "Article 19 does not address parking. State law allows a town to require at most one space, and none within half a mile of a commuter rail, subway, ferry or bus station.",
+      "src": ["ag-decision", "state-adu"]
+    },
+    {
+      "label": "Nonconforming lots",
+      "value": "An ADU that does not conform to zoning still counts as the protected-use ADU if it otherwise meets the definition.",
+      "src": ["ag-decision"]
+    }
+  ],
+  "process": [
+    {
+      "text": "A protected-use ADU needs no special permit or other discretionary zoning approval. It still needs a building permit and must meet the state building code.",
+      "src": ["ag-decision", "state-adu"]
+    },
+    {
+      "text": "A second ADU on the lot, or one that does not qualify as the protected-use ADU, goes through the special permit ADU rules in Section 240-3.2 (2). Their final text was not read for this page; ask the town before planning one.",
+      "src": ["ag-decision"]
+    },
+    {
+      "text": "The Attorney General's decision asks the town to apply the new rules consistent with state law and to keep a record of every ADU permit applied for, approved and denied.",
+      "src": ["ag-decision"]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://www.sherbornma.org/296/Town-Meeting",
+  "sources": [
+    {
+      "id": "ag-decision",
+      "name": "Office of the Attorney General, decision on Sherborn Annual Town Meeting of April 29, 2025, Case 11785, Article 19, approved November 7, 2025 (quotes Section 240-3.2 (2A) as voted)",
+      "url": "https://sherbornma.org/DocumentCenter/View/3814/AG-Decision---ADU-Regulations-MBTA-3A-Zoning--Public-Meeting-Recording-Bylaws"
+    },
+    {
+      "id": "town-results",
+      "name": "Town of Sherborn, Summary Index, April 29, 2025 Annual Town Meeting (Article 19, Amend Zoning Bylaws: ADU Regulations, passed 143 to 5)",
+      "url": "https://sherbornma.org/DocumentCenter/View/3364/SUMMARY-INDEX-April-29-2025-ATM"
+    }
+  ]
+}
