@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=15f6fea79e" />
+  <link rel="stylesheet" href="../assets/styles.css?v=9ea20a462b" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -211,7 +211,7 @@
         </ul>
 
         <h2>What this checklist is, and is not</h2>
-        <p>It is a way to decide where to start. It does not rate how safe a home is, it does not check whether your parent qualifies for any program, and it is not medical advice. Your answers are not stored or sent anywhere; the page counts only how many steps it showed.</p>
+        <p>It is a way to decide where to start. The score counts how many of the nine questions about gaps you have covered. The other three, about a unit on the property, a veteran, and help at home, add steps to your list but do not change the score. It does not rate how safe a home is, it does not check whether your parent qualifies for any program, and it is not medical advice. Your answers are not stored or sent anywhere; the page counts only the score and how many steps it showed.</p>
         <p>When you are ready to talk to a professional about the work, <a href="../start/?src=readiness">tell us what your parent needs</a>.</p>
       </div>
     </div>
@@ -303,22 +303,65 @@
           tiles
         ], q.text, s.i ? function () { s.i--; save(); ask(); } : null);
       }
+      // The score counts the questions where a no or not sure is a gap (data-when="no").
+      // The yes questions (an ADU, a veteran, help at home) add steps to the list but are
+      // situations, not gaps, so they do not lower the score.
+      var TOTAL = Q.filter(function (q) { return q.when === 'no'; }).length;
+      var BANDS = [
+        [TOTAL - 1, 'On track', 'You have the basics covered. A plan can pick up what is left.', 'Want a plan for what is left?'],
+        [Math.ceil(TOTAL / 2), 'Getting there', 'Some of the basics are covered, and a few things are worth a look soon.', 'Not comfortable with your score? We are here to help.'],
+        [0, 'Not ready yet', 'There are a few things to sort out, and that is what this check is for.', 'Not comfortable with your score? We are here to help.']
+      ];
       function result() {
         bar.style.width = '100%';
-        var steps = [], seen = {}, topic = '', answered = 0;
+        var steps = [], seen = {}, topic = '', answered = 0, ready = 0, secs = [], byName = {};
         Q.forEach(function (q) {
+          if (!byName[q.section]) { byName[q.section] = { name: q.section, ready: 0, total: 0 }; secs.push(byName[q.section]); }
+          var sec = byName[q.section];
+          var scored = q.when === 'no';
+          if (scored) sec.total++;
           var v = s.answers[q.name];
           if (!v) return;
           answered++;
-          if ((v === q.when || v === 'unsure') && q.href && !seen[q.href]) {
-            seen[q.href] = true;
-            if (!topic) topic = TOPIC[q.section] || '';
-            steps.push({ href: q.href, text: q.link, unsure: v === 'unsure' });
-          }
+          if (v === q.when || v === 'unsure') {
+            if (q.href && !seen[q.href]) {
+              seen[q.href] = true;
+              if (!topic) topic = TOPIC[q.section] || '';
+              steps.push({ href: q.href, text: q.link, unsure: v === 'unsure' });
+            }
+          } else if (scored) { ready++; sec.ready++; }
         });
-        var list = null, intro;
+        var band = BANDS.filter(function (b) { return ready >= b[0]; })[0];
+        var pct = Math.round(100 * ready / TOTAL);
+        var ring = el('div', { 'class': 'nl-rd-ring', role: 'img', 'aria-label': 'Readiness score ' + ready + ' of ' + TOTAL,
+          style: '--nl-rd-pct: ' + pct + '%' }, [
+          el('span', { 'class': 'nl-rd-ring-n', text: String(ready) }),
+          el('span', { 'class': 'nl-rd-ring-of', text: 'of ' + TOTAL })
+        ]);
+        var meters = el('ul', { 'class': 'nl-rd-secs' });
+        secs.forEach(function (sec) {
+          if (!sec.total) return;
+          meters.appendChild(el('li', null, [
+            el('span', { 'class': 'nl-rd-sec-name', text: sec.name }),
+            el('span', { 'class': 'nl-rd-sec-bar', 'aria-hidden': 'true' }, [el('span', { style: 'width: ' + Math.round(100 * sec.ready / sec.total) + '%' })]),
+            el('span', { 'class': 'nl-rd-sec-n', text: sec.ready + ' of ' + sec.total })
+          ]));
+        });
+        var score = el('div', { 'class': 'nl-rd-score nl-rd-score--' + (band === BANDS[0] ? 'ok' : band === BANDS[1] ? 'mid' : 'low') }, [
+          ring,
+          el('div', { 'class': 'nl-rd-score-body' }, [
+            el('p', { text: band[2] }),
+            meters
+          ])
+        ]);
+        var href = '../start/?src=readiness' + (topic ? '&topic=' + topic : '');
+        var cta = el('div', { 'class': 'nl-rd-cta' }, [
+          el('p', { 'class': 'nl-rd-cta-h', text: band[3] }),
+          el('p', { text: 'Get a free plan for the home: a few more questions about the house and what is going on, then the first step to take and who can do it. You can stop at any point.' }),
+          el('a', { href: href, 'class': 'nl-btn nl-btn-primary', text: 'Get a free plan' })
+        ]);
+        var list = null;
         if (steps.length) {
-          intro = 'Start with the first one. Each links to a guide with its sources.';
           list = el('ol', { 'class': 'nl-start-steps' });
           steps.forEach(function (st, n) {
             var li = el('li', n === 0 ? { 'class': 'is-first' } : null, [
@@ -327,25 +370,19 @@
             if (st.unsure) li.appendChild(el('p', { 'class': 'nl-start-note', text: 'You were not sure.' }));
             list.appendChild(li);
           });
-        } else {
-          intro = 'Nothing you answered points to a step yet. The guides below cover the house, the money and the care.';
         }
-        var href = '../start/?src=readiness' + (topic ? '&topic=' + topic : '');
-        var cta = el('div', { 'class': 'nl-rd-cta' }, [
-          el('p', { 'class': 'nl-rd-cta-h', text: 'Next: a free plan for the home' }),
-          el('p', { text: 'A few more questions about the house and what is going on, then the first step to take and who can do it. Free, and you can stop at any point.' }),
-          el('a', { href: href, 'class': 'nl-btn nl-btn-primary', text: 'Get a free plan' })
-        ]);
         show([
-          el('p', { 'class': 'nl-rd-count', text: 'Your list' }),
-          el('h2', { 'class': 'nl-rd-q', tabindex: '-1', text: steps.length ? 'What to look at first' : 'No steps flagged' }),
-          el('p', { text: intro }),
-          list, cta,
+          el('p', { 'class': 'nl-rd-count', text: 'Your readiness score' }),
+          el('h2', { 'class': 'nl-rd-q nl-rd-band nl-rd-band--' + (band === BANDS[0] ? 'ok' : band === BANDS[1] ? 'mid' : 'low'), tabindex: '-1', text: band[1] }),
+          score, cta,
+          list ? el('h3', { 'class': 'nl-rd-list-h', text: 'What to look at first' }) : null,
+          list ? el('p', { text: 'In this order. Each links to a guide with its sources.' }) : null,
+          list,
           el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Start over',
             on: { click: function () { s = { i: 0, answers: {} }; save(); ask(); } } })
         ], null, function () { s.i = Q.length - 1; save(); ask(); });
         if (window.gtag && !s.reported) {
-          gtag('event', 'readiness_result', { steps: steps.length, answered: answered });
+          gtag('event', 'readiness_result', { steps: steps.length, answered: answered, score: ready });
           s.reported = true; save();
         }
       }
