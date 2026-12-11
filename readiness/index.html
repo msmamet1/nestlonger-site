@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=8e8237e970" />
+  <link rel="stylesheet" href="../assets/styles.css?v=7c1476bb1d" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -211,7 +211,7 @@
         </ul>
 
         <h2>What this checklist is, and is not</h2>
-        <p>It is a way to decide where to start. The score counts how many of the nine questions about gaps you have covered. The other three, about a unit on the property, a veteran, and help at home, add steps to your list but do not change the score. It does not rate how safe a home is, it does not check whether your parent qualifies for any program, and it is not medical advice. Your answers are not stored or sent anywhere; the page counts only the score and how many steps it showed.</p>
+        <p>It is a way to decide where to start. The score, out of 100, is the share of the nine questions about gaps you have covered. The other three, about a unit on the property, a veteran, and help at home, add steps to your list but do not change the score. It does not rate how safe a home is, it does not check whether your parent qualifies for any program, and it is not medical advice. Your answers are not stored or sent anywhere; the page counts only the score and how many steps it showed.</p>
         <p>When you are ready to talk to a professional about the work, <a href="../start/?src=readiness">tell us what your parent needs</a>.</p>
       </div>
     </div>
@@ -293,7 +293,7 @@
               s.answers[q.name] = o[0];
               if (s.i === 0 && window.gtag) gtag('event', 'readiness_start', {});
               s.i++; save();
-              s.i < Q.length ? ask() : result();
+              s.i < Q.length ? ask() : calculating();
             } }
           }));
         });
@@ -312,7 +312,29 @@
         [Math.ceil(TOTAL / 2), 'Getting there', 'Some of the basics are covered, and a few things are worth a look soon.', 'Let us take it from here.'],
         [0, 'Not ready yet', 'There are a few things to sort out, and that is what this check is for.', 'Let us take it from here.']
       ];
-      function result() {
+      var CALM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // A short working screen between the last answer and the score, so the score lands as a result.
+      function calculating() {
+        bar.style.width = '100%';
+        var items = ['The house', 'The money', 'The care'].map(function (t) {
+          return el('li', null, [el('span', { 'class': 'nl-rd-calc-mark', 'aria-hidden': 'true' }), 'Checking ' + t.toLowerCase()]);
+        });
+        show([
+          el('p', { 'class': 'nl-rd-count', text: 'One moment' }),
+          el('h2', { 'class': 'nl-rd-q', tabindex: '-1', text: 'Calculating your readiness score' }),
+          el('ul', { 'class': 'nl-rd-calc' }, items)
+        ]);
+        var step = CALM ? 150 : 550;
+        items.forEach(function (li, n) {
+          li.classList.add(n === 0 ? 'is-working' : 'is-waiting');
+          setTimeout(function () {
+            li.classList.remove('is-working'); li.classList.add('is-done');
+            if (items[n + 1]) { items[n + 1].classList.remove('is-waiting'); items[n + 1].classList.add('is-working'); }
+          }, step * (n + 1));
+        });
+        setTimeout(function () { result(!CALM); }, step * items.length + (CALM ? 100 : 350));
+      }
+      function result(animate) {
         bar.style.width = '100%';
         var steps = [], seen = {}, topic = '', answered = 0, ready = 0, secs = [], byName = {};
         Q.forEach(function (q) {
@@ -333,17 +355,18 @@
         });
         var band = BANDS.filter(function (b) { return ready >= b[0]; })[0];
         var pct = Math.round(100 * ready / TOTAL);
-        var ring = el('div', { 'class': 'nl-rd-ring', role: 'img', 'aria-label': 'Readiness score ' + ready + ' of ' + TOTAL,
-          style: '--nl-rd-pct: ' + pct + '%' }, [
-          el('span', { 'class': 'nl-rd-ring-n', text: String(ready) }),
-          el('span', { 'class': 'nl-rd-ring-of', text: 'of ' + TOTAL })
+        var ringN = el('span', { 'class': 'nl-rd-ring-n', text: String(animate ? 0 : pct) });
+        var ring = el('div', { 'class': 'nl-rd-ring', role: 'img', 'aria-label': 'Readiness score ' + pct + ' out of 100',
+          style: '--nl-rd-pct: ' + (animate ? 0 : pct) + '%' }, [
+          ringN,
+          el('span', { 'class': 'nl-rd-ring-of', text: 'out of 100' })
         ]);
         var meters = el('ul', { 'class': 'nl-rd-secs' });
         secs.forEach(function (sec) {
           if (!sec.total) return;
           meters.appendChild(el('li', null, [
             el('span', { 'class': 'nl-rd-sec-name', text: sec.name }),
-            el('span', { 'class': 'nl-rd-sec-bar', 'aria-hidden': 'true' }, [el('span', { style: 'width: ' + Math.round(100 * sec.ready / sec.total) + '%' })]),
+            el('span', { 'class': 'nl-rd-sec-bar', 'aria-hidden': 'true' }, [el('span', { 'data-w': Math.round(100 * sec.ready / sec.total) + '%', style: 'width: ' + (animate ? '0' : Math.round(100 * sec.ready / sec.total) + '%') })]),
             el('span', { 'class': 'nl-rd-sec-n', text: sec.ready + ' of ' + sec.total })
           ]));
         });
@@ -386,8 +409,23 @@
           el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Start over',
             on: { click: function () { s = { i: 0, answers: {} }; save(); ask(); } } })
         ], null, function () { s.i = Q.length - 1; save(); ask(); });
+        if (animate) {
+          // Count the score up, tick by tick, and fill the ring and the section bars with it.
+          var t0 = null, dur = 400 + pct * 14;
+          requestAnimationFrame(function () {
+            var fills = score.querySelectorAll('.nl-rd-sec-bar span');
+            for (var f = 0; f < fills.length; f++) fills[f].style.width = fills[f].getAttribute('data-w');
+          });
+          (function tick(now) {
+            if (t0 === null) t0 = now;
+            var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = Math.round(pct * e);
+            ringN.textContent = String(v);
+            ring.style.setProperty('--nl-rd-pct', (pct * e) + '%');
+            if (k < 1) requestAnimationFrame(tick); else score.classList.add('is-done');
+          })(performance.now());
+        }
         if (window.gtag && !s.reported) {
-          gtag('event', 'readiness_result', { steps: steps.length, answered: answered, score: ready });
+          gtag('event', 'readiness_result', { steps: steps.length, answered: answered, score: pct });
           s.reported = true; save();
         }
       }
