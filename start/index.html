@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://www.nestlonger.com/start/" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=ccf965a8d9" />
+  <link rel="stylesheet" href="../assets/styles.css?v=f473dad921" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -545,19 +545,19 @@
       // The kind of person the first step needs, named so the family knows who they
       // are asking for: [who, what they do, button words].
       var PROS = {
-        'care manager': ['a geriatric care manager', 'who plans care and helps you talk with doctors', 'a care manager'],
-        'home care agency': ['a home care agency', 'which sends aides to help at home', 'a home care agency'],
-        'contractor': ['a home modification contractor', 'who makes changes to the house', 'a contractor'],
-        'handyman': ['a handyman who does accessibility work', 'for smaller jobs like grab bars and railings', 'a handyman'],
-        'benefits specialist': ['a benefits specialist', 'who helps with programs, bills and benefit forms', 'a benefits specialist'],
-        'elder law attorney': ['an elder law attorney', 'for wills, proxies and trusts', 'an attorney']
+        'care manager': ['a geriatric care manager', 'who plans care and helps you talk with doctors', 'a care manager', 'care-manager'],
+        'home care agency': ['a home care agency', 'which sends aides to help at home', 'a home care agency', 'home-care'],
+        'contractor': ['a home modification contractor', 'who makes changes to the house', 'a contractor', 'contractor'],
+        'handyman': ['a handyman who does accessibility work', 'for smaller jobs like grab bars and railings', 'a handyman', 'handyman'],
+        'benefits specialist': ['a benefits specialist', 'who helps with programs, bills and benefit forms', 'a benefits specialist', 'benefits'],
+        'elder law attorney': ['an elder law attorney', 'for wills, proxies and trusts', 'an attorney', 'attorney']
       };
       var pro = s.brief && PROS[s.brief.professional];
       function choose(path) { s.path = path; gtagEv('flow_path', { path: path }); go('contact'); }
       var cta = el('div', { 'class': 'nl-plan-cta' }, [
         el('p', { 'class': 'nl-plan-cta-k', text: 'Your first step' }),
         el('h2', { 'class': 'nl-plan-cta-h', text: (s.answer && s.answer.steps && s.answer.steps[0] ? s.answer.steps[0].title : 'Your first step') }),
-        pro ? el('p', {}, ['Who can help: ', el('strong', { text: pro[0] }), ', ' + pro[1] + '. We can help you find one near you, free.'])
+        pro ? el('p', {}, ['Who can help: ', el('a', { href: '../who-helps/#' + pro[3], target: '_blank', rel: 'noopener' }, [el('strong', { text: pro[0] })]), ', ' + pro[1] + '. We can help you find one near you, free.'])
           : el('p', { text: 'Want help getting it done? We can help, free and with no obligation.' }),
         el('div', { 'class': 'nl-plan-cta-btns' }, [
           el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary', text: pro ? 'Help me find ' + pro[2] : 'Get help with step 1', on: { click: function () { choose('help'); } } }),
