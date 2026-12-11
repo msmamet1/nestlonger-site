@@ -2078,27 +2078,24 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-plan-cta-h { font-family: var(--nl-font-serif); font-size: var(--nl-type-h3); margin: 0 0 var(--nl-space-s); }
 .nl-plan-cta p { margin: 0 0 var(--nl-space-m); }
 .nl-plan-cta .nl-plan-cta-k { font-size: var(--nl-type-fine); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--nl-sage-dark); margin: 0 0 var(--nl-space-xs); }
-.nl-orbit { margin: var(--nl-space-l) auto var(--nl-space-xl); max-width: 520px; text-align: center; }
-.nl-orbit svg { width: 100%; height: auto; display: block; }
-.nl-orbit-ring { fill: none; stroke: var(--nl-border); stroke-width: 2; stroke-dasharray: 6 6; }
-.nl-orbit-spoke { stroke: var(--nl-sage); stroke-width: 2; opacity: 0.45; }
-.nl-orbit-center { fill: var(--nl-sage); }
-.nl-orbit-you { fill: var(--nl-cream); font-family: var(--nl-font-serif); font-size: 22px; text-anchor: middle; }
-.nl-orbit a { text-decoration: none; }
-.nl-orbit text { text-decoration: none; }
-.nl-orbit-node { fill: var(--nl-cream); stroke: var(--nl-sage); stroke-width: 2; }
-.nl-orbit a:hover .nl-orbit-node, .nl-orbit a:focus .nl-orbit-node { fill: var(--nl-sage-light); }
-.nl-orbit-name { fill: var(--nl-charcoal); font-family: var(--nl-font-sans); font-size: 17px; font-weight: 600; text-anchor: middle; }
-.nl-orbit-sub { fill: var(--nl-mid); font-family: var(--nl-font-sans); font-size: 14px; text-anchor: middle; }
+.nl-orbit { margin: var(--nl-space-l) auto var(--nl-space-xl); max-width: 560px; text-align: center; }
+.nl-orbit-art { position: relative; }
+.nl-orbit-art img { width: 100%; height: auto; display: block; border-radius: var(--nl-radius-m); }
+.nl-orbit-tag { position: absolute; transform: translate(-50%, -50%); background: var(--nl-cream); color: var(--nl-charcoal); border: 1.5px solid var(--nl-sage); border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 600; line-height: 1.3; white-space: nowrap; text-decoration: none; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.nl-post-body a.nl-orbit-tag, a.nl-orbit-tag { text-decoration: none; color: var(--nl-charcoal); }
+.nl-post-body a.nl-orbit-tag:hover, .nl-post-body a.nl-orbit-tag:focus, a.nl-orbit-tag:hover, a.nl-orbit-tag:focus { background: var(--nl-sage); color: var(--nl-cream); }
+.nl-orbit-tag--you { background: var(--nl-sage); color: var(--nl-cream); border-color: var(--nl-cream); }
+@media (max-width: 600px) { .nl-orbit-tag { font-size: 11px; padding: 2px 7px; } }
 .nl-orbit figcaption { font-size: var(--nl-type-small); color: var(--nl-text-secondary); margin-top: var(--nl-space-s); }
 .nl-flow { list-style: none; padding: 0; margin: var(--nl-space-m) 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--nl-space-s); counter-reset: none; }
 .nl-post-body .nl-flow li, .nl-flow li { position: relative; background: var(--nl-cream); border: 1px solid var(--nl-border); border-radius: var(--nl-radius-m); padding: var(--nl-space-s); margin: 0; font-size: var(--nl-type-small); line-height: 1.45; }
 .nl-flow li strong { display: block; color: var(--nl-charcoal); margin-bottom: 4px; }
 .nl-flow-n { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--nl-sage); color: var(--nl-cream); font-weight: 600; margin-bottom: 8px; }
 @media (max-width: 600px) { .nl-flow { grid-template-columns: 1fr 1fr; } }
-.nl-who-img { margin: var(--nl-space-s) 0 var(--nl-space-m); }
-.nl-who-img img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--nl-radius-m); display: block; }
+.nl-who-img { margin: 0 0 var(--nl-space-s); }
+.nl-who-img img { width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; border-radius: var(--nl-radius-m); display: block; }
 .nl-who-img--top img { object-position: center 40%; }
+@media (min-width: 700px) { .nl-who-img img { aspect-ratio: 3 / 2; } .nl-who-img { float: right; width: 42%; margin: 4px 0 var(--nl-space-s) var(--nl-space-m); } .nl-post-body:has(.nl-who-img) h2 { clear: both; } }
 .nl-plan-more { display: none; background: none; border: 0; padding: 0; margin: 0 0 var(--nl-space-m); color: var(--nl-sage-dark); font: inherit; font-size: var(--nl-type-small); font-weight: 600; text-decoration: underline; cursor: pointer; }
 .nl-plan-more[hidden] { display: none; }
 @media (max-width: 600px) {
