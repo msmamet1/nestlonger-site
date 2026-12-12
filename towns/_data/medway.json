@@ -1,0 +1,62 @@
+{
+  "slug": "medway",
+  "name": "Medway",
+  "region": "MetroWest",
+  "checked": "2026-12-11",
+  "summary": "Medway's ADU rules are in Section 8.2 of its Zoning Bylaw, which replaced the old accessory family dwelling unit section under Article 27 of the May 12, 2025 Annual Town Meeting and was amended again under Article 11 of the November 10, 2025 Town Meeting. One ADU, inside the house, in an addition or in a separate building, is allowed by right in the town's residential districts, within the state size cap.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. Section 8.2.B allows ADUs by right in single-family residential districts, and Table 1 lists them as allowed in the Agricultural Residential I, II and III, Village Residential and Village Commercial districts and in the Oak Grove Neighborhood district.",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "label": "Size cap",
+      "value": "The state cap, the smaller of 900 square feet or half the gross floor area of the main house.",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One per main house. It stays on the same lot as the main house and in common ownership with it.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed. Section 8.2.C.3 prohibits short-term rental of an ADU.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Parking",
+      "value": "One off-street space for the ADU, in a garage or driveway, on top of the main house's parking, except none where the lot is within half a mile of a transit or bus station.",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "label": "Where it sits",
+      "value": "Inside the main house, in an addition to it, or in a separate building on the same lot. It follows the town's dimensional rules for a dwelling, but a minimum lot size does not apply to the extent the state ADU regulation says so.",
+      "src": ["town-code", "state-adu"]
+    }
+  ],
+  "process": [
+    {
+      "text": "Apply to the Building Department for a building permit. No special permit is needed for an ADU that meets Section 8.2.",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "text": "If the house or the lot does not conform to zoning, the Zoning Board of Appeals must first find, by majority vote, that the change is not substantially more detrimental to the neighborhood than the existing nonconformity (Section 8.2.E, added November 10, 2025).",
+      "src": ["town-code"]
+    },
+    {
+      "text": "An accessory family dwelling unit approved by special permit under the old Section 8.2 that meets the new definition becomes an ADU automatically.",
+      "src": ["town-code"]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://medwayma.gov/zoning-bylaw-and-map-current/",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Medway, Zoning Bylaw and Map, includes amendments approved by Town Meeting on May 11, 2026, Section 8.2, Table 1 and the amendment history",
+      "url": "https://storage.googleapis.com/juniper-media-library/117/2026/08/ZONING%20BYLAW%205.11.2026%20FINAL%20(2).pdf"
+    }
+  ]
+}
