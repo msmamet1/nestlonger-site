@@ -1,0 +1,111 @@
+{
+  "slug": "hopkinton",
+  "name": "Hopkinton",
+  "region": "MetroWest",
+  "checked": "2026-12-12",
+  "summary": "Hopkinton's ADU rules are in Section 210-126 of its Zoning Bylaw, rewritten under Article 29 of the May 5, 2025 Annual Town Meeting, which passed 128 to 12. One ADU, attached to the house or in a separate building on the same lot, is allowed by right in the town's single-family residential districts, within the state size cap.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes, one per lot. Section 210-126 C allows ADUs by right in all single-family residential zoning districts, and Section 210-126 I says no special permit is needed for one ADU on a lot.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The state cap, the smaller of 900 square feet or half the gross floor area of the main house (Section 210-126 G). The old 800 square foot limit was removed in 2025.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One by right. A second ADU on the same lot needs a special permit from the Board of Appeals.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Section 210-126 does not address short-term rental. Ask the town before planning one.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "No more than one off-street space for the ADU, and none where the ADU is within 0.5 miles of a commuter rail station.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Where it sits",
+      "value": "Attached to the main house or in a separate building on the same lot. It must meet the size and setback rules of the single-family district it is in, and stairways to upper stories must be enclosed within the building's exterior walls.",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Get the Board of Health's determination on sewage, waste and drainage for the ADU first, and include it with the application.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "Apply for a building permit. No special permit is needed for one ADU that meets Section 210-126.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "text": "Before anyone moves in, get an occupancy permit from the Director of Municipal Inspections. Where an ADU is allowed by special permit, that permit lasts two years and is then renewed.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "These are the rules as voted in 2025. The May 2, 2026 Annual Town Meeting warrant has no article that changes them.",
+      "src": [
+        "town-code",
+        "warrant-2026"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "Parking near transit: the bylaw drops the parking space only within 0.5 miles of a commuter rail station. State law says a town cannot require any parking for an ADU within 0.5 miles of a commuter rail, subway, ferry or bus station. Ask the town how it applies the rule near a bus stop.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "text": "Entrance: the bylaw asks for separate ingress and egress to the outside of each unit. State law lets an ADU's separate entrance be either directly from outside or through a hall shared with the main house that meets the building code for safe egress. Ask the town which it will accept.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    }
+  ],
+  "town_page": "https://ecode360.com/HO1748/laws/LF2623851.pdf",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Hopkinton, 2025 Annual Town Meeting, Article 29, Amend Zoning Bylaw for Accessory Dwelling Units, Section 210-126, with the motion and vote of May 5, 2025 (passed 128 to 12), as filed on eCode360",
+      "url": "https://ecode360.com/HO1748/laws/LF2623851.pdf"
+    },
+    {
+      "id": "warrant-2026",
+      "name": "Town of Hopkinton, 2026 Annual Town Meeting Warrant Articles and Motions, May 2, 2026",
+      "url": "https://drive.google.com/file/d/1ZBWosa_KGCWcQV0g1WA100ZfyufRHShl/view"
+    }
+  ]
+}
