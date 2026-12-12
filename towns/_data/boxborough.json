@@ -1,0 +1,84 @@
+{
+  "slug": "boxborough",
+  "name": "Boxborough",
+  "region": "MetroWest",
+  "checked": "2026-12-12",
+  "summary": "Boxborough's ADU rules are in Section 4.2.2 of its Zoning Bylaw, rewritten under Article 47 of the May 12, 2025 Annual Town Meeting to follow the state ADU law and amended under Article 10 of the May 19, 2026 Annual Town Meeting, which the town lists as approved by the Attorney General on September 9, 2026. One ADU of up to 1,000 square feet, or half the main house if that is smaller, is allowed by right with a building permit.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. Section 4.2.2 allows one ADU by right, inside the house or in an accessory building, with a building permit and occupancy certificate from the Inspector of Buildings. By-right siting applies in the single-family residential districts as the state regulation defines them (Section 4.2.2(i)).",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of 1,000 square feet or half the gross floor area of the main house (Section 4.2.2(c) and the Section 9.2 definition). That is larger than the state cap of 900 square feet; the town raised it from 900 under Article 10 of the 2026 Annual Town Meeting. An addition built to create the ADU is held to the same limit (Section 4.2.2(d)).",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One (Section 4.2.2(b)), on a lot with one principal dwelling (Section 5.3(e)).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed. Section 4.2.2(h) prohibits using the ADU or the dwellings tied to it as a short-term rental as defined in G.L. c. 64G, section 1.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "No more than one added space, and only for an ADU more than half a mile from a commuter rail or bus station (Section 4.2.2(f)). No new curb cut: the lot keeps the driveway openings it already has (Section 4.2.2(g)).",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Where it sits",
+      "value": "Inside the building that holds the main house, or in a detached accessory building that meets the state's minimum setbacks for accessory dwellings (Section 4.2.2(a)). Accessory buildings cannot sit in the required front yard (Section 5.5).",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Apply to the Inspector of Buildings for a building permit. No special permit is needed for an ADU that meets Section 4.2.2.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "text": "Show that the water supply and the septic or sewer system can serve both the main house and the ADU (Section 4.2.2(e)).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "Before anyone moves in, get the occupancy certificate from the Inspector of Buildings (Section 4.2.2).",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://www.boxborough-ma.gov/312/Zoning-Bylaw",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Boxborough, Zoning Bylaw, amended through the Annual Town Meeting of May 19, 2026: Section 4.2.2 By Right Accessory Dwelling Unit, Sections 5.3(e) and 5.5, the Section 9.2 definition, and the table of amendments with Attorney General approval dates",
+      "url": "https://www.boxborough-ma.gov/DocumentCenter/View/1918/Boxborough-Zoning-Bylaw-2023"
+    }
+  ]
+}
