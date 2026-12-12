@@ -1,0 +1,71 @@
+{
+  "slug": "lincoln",
+  "name": "Lincoln",
+  "region": "MetroWest",
+  "checked": "2026-12-11",
+  "summary": "Lincoln's ADU rules are in Section 14.4 of its Zoning By-laws, added under Article 31 of the March 29, 2025 Annual Town Meeting, which voted for it unanimously. One protected-use ADU, attached or detached, gets a building permit in any district where a single-family home is allowed, within the state size cap. Lincoln also keeps a separate category, the accessory apartment, for units larger than that cap, under Section 14.3.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. Section 14.4.2 says a building permit shall be granted for one protected-use ADU, attached or detached, in any district where single-family homes are allowed, if it meets the section's requirements.",
+      "src": ["town-code", "town-report", "state-adu"]
+    },
+    {
+      "label": "Size cap",
+      "value": "The state cap, the smaller of 900 square feet or half the gross floor area of the main house. A larger unit, up to 1,200 square feet, is an accessory apartment under Section 14.3: allowed by building permit inside the house, by Board of Appeals special permit in a detached building, where the lot has at least 40,000 square feet, with the owner living on the lot.",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One protected-use ADU. No other ADU or accessory apartment may be on the same lot except by Board of Appeals special permit under Section 14.3.3.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Where the ADU or the main house is rented, the minimum rental term is seven days.",
+      "src": ["town-code"]
+    },
+    {
+      "label": "Parking",
+      "value": "One space on the lot, except none where the lot is within half a mile of a subway station, commuter rail station, ferry terminal or bus station.",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "label": "Detached ADU",
+      "value": "Allowed. Every detached ADU needs Planning Board site plan review under Section 17.7, must meet the bylaw's setback and height rules, and may not be legally separated or sold apart from the main house.",
+      "src": ["town-code"]
+    }
+  ],
+  "process": [
+    {
+      "text": "Apply to the Building Inspector for a building permit, with dimensioned floor plans of the ADU and a site plan to scale showing the ADU, its setbacks, its height and any parking.",
+      "src": ["town-code"]
+    },
+    {
+      "text": "For a detached ADU, or where the added floor area crosses the site plan review threshold in Section 4.6 or 6.0.2, file a recorded copy of the Planning Board's site plan approval with the building permit application.",
+      "src": ["town-code"]
+    },
+    {
+      "text": "The Board of Health must certify in writing that sewage, waste and drainage from the ADU are adequately handled.",
+      "src": ["town-code"]
+    },
+    {
+      "text": "If the lot or the house does not conform to zoning, the Zoning Board of Appeals must first find, by majority vote, that the ADU is not substantially more detrimental to the neighborhood than the existing nonconformity. This is a finding, not a special permit.",
+      "src": ["town-code"]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://lincolntown.org/252/Planning",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Lincoln, Zoning By-laws, Sections 14.3 and 14.4, latest amendment March 29, 2025, attested by the Town Clerk",
+      "url": "https://www.lincolntown.org/DocumentCenter/View/105110/Zoning-Bylaw-ATM-2025"
+    },
+    {
+      "id": "town-report",
+      "name": "Town of Lincoln, Report of the Officers and Committees for the Year 2025, Annual Town Meeting of March 29, 2025, Articles 31 and 32 (voted unanimously)",
+      "url": "https://lincolntown.org/DocumentCenter/View/105276"
+    }
+  ]
+}
