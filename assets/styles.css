@@ -2169,3 +2169,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* The email band now holds one link into the flow, on the band's own green. */
 .nl-email-cta > .nl-email-cta-inner > .nl-btn-primary { background: var(--nl-cream); color: var(--nl-sage-dark); border-color: var(--nl-cream); margin-top: var(--nl-space-m); }
 .nl-email-cta > .nl-email-cta-inner > .nl-btn-primary:hover { background: var(--nl-sage-light); border-color: var(--nl-sage-light); }
+
+/* ===== TOUCH FORM FIELDS =====
+   iOS Safari zooms the page in when a focused field's text is under 16px, and
+   leaves it zoomed and shifted sideways after the keyboard closes, so the page
+   looks off center. Every text field is 16px on phones and touch screens. */
+@media (max-width: 880px), (pointer: coarse) {
+  .nl-input, .nl-select, .nl-textarea,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]),
+  select, textarea { font-size: 1rem; }
+}
