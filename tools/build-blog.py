@@ -55,6 +55,7 @@ CATEGORIES = [
     "Stair lifts and ramps",
     "Paying for it",
     "In-home care",
+    "Home tech",
     "The paperwork",
     "Planning ahead",
 ]

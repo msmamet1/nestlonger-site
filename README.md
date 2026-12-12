@@ -163,7 +163,7 @@ The slug is the filename. Fields are required unless marked optional.
 | `description` | 140–158 characters. Becomes the meta description, `og:description`, `twitter:description`, and the BlogPosting `description`. |
 | `date` | `YYYY-MM-DD`. The published date, visible and in the schema. |
 | `updated` | `YYYY-MM-DD`, optional; defaults to `date`. Drives `dateModified` and the sitemap `<lastmod>`. |
-| `category` | Must be one of the `CATEGORIES` at the top of `tools/build-blog.py` (`Grab bars`, `ADUs`, `Paying for it`, `Planning ahead`). An unknown value fails the build. |
+| `category` | Must be one of the `CATEGORIES` at the top of `tools/build-blog.py` (`Grab bars`, `ADUs`, `Bathroom safety`, `Stair lifts and ramps`, `Paying for it`, `In-home care`, `Home tech`, `The paperwork`, `Planning ahead`). An unknown value fails the build. |
 | `image` | Optional. A filename under `assets/images/`, 1200×630 webp. Defaults to the site-wide OG image when absent. |
 | `image_alt` | Required **only** when `image` is set. The image's alt text. |
 | `sources` | Optional list of `{name, url, retrieved}`. Rendered as the Sources block and carried into the BlogPosting `citation`. |
