@@ -286,6 +286,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/towns/upton.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/towns/wellesley.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

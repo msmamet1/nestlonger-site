@@ -1,0 +1,81 @@
+{
+  "slug": "upton",
+  "name": "Upton",
+  "region": "MetroWest",
+  "checked": "2026-12-12",
+  "summary": "Upton's ADU rules are in Section 300-7.6 of its Zoning Bylaw, rewritten under Article 27 of the November 12, 2024 Special Town Meeting and published by the town in a copy revised for the Attorney General on June 27, 2025. One ADU within the state size cap is allowed by right in the town's residential districts; a larger ADU or a second one needs a special permit from the Zoning Board of Appeals.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. Section 300-7.6.B(1) allows by right, in the residential zoning districts, an ADU that meets the bylaw's definition in Section 300-10.1 and the state ADU law.",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "label": "Size cap",
+      "value": "The state cap, the smaller of 900 square feet or half the gross floor area of the main house. A larger ADU, up to half the gross living area of the main house, needs a Zoning Board of Appeals special permit and is possible only in the AR and SR-A to SR-D districts (Section 300-7.6.B(2) and D(2)).",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One by right. A second needs a Zoning Board of Appeals special permit, and no lot may have more than two (Section 300-7.6.D(3)).",
+      "src": ["town-code", "town-guide"]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed. Section 300-7.6 does not address it, but the town's ADU guide says short-term rentals are not an allowed use for any home or ADU in Upton.",
+      "src": ["town-guide"]
+    },
+    {
+      "label": "Parking",
+      "value": "Section 300-7.6 sets parking only for an ADU that needs a special permit: one off-street space for the ADU on top of two for the main house, and none within 0.5 miles of a commuter rail, subway, ferry or bus station. For a by-right ADU, ask the town; under state law a town can require at most one space, and none near transit.",
+      "src": ["town-code", "state-adu"]
+    },
+    {
+      "label": "Where it sits",
+      "value": "Inside the main house, attached to it or in a separate building on the same lot. Setbacks and height limits still apply. In the UCBD business district an ADU needs a Zoning Board of Appeals special permit (Section 300-7.6.B(3)).",
+      "src": ["town-code", "town-guide"]
+    }
+  ],
+  "process": [
+    {
+      "text": "For an ADU within the state size cap in a residential district, apply to Land Use and Inspectional Services for a building permit. No special permit is needed.",
+      "src": ["town-guide", "state-adu"]
+    },
+    {
+      "text": "If the ADU adds a bedroom, check with the Board of Health whether the septic system needs an upgrade under Title 5.",
+      "src": ["town-guide"]
+    },
+    {
+      "text": "A larger ADU, a second ADU or an ADU in the UCBD district needs a special permit from the Zoning Board of Appeals after a public hearing, recorded at the Registry of Deeds before it takes effect (Section 300-7.6.C).",
+      "src": ["town-code"]
+    },
+    {
+      "text": "An ADU approved by building permit, special permit or variance before the bylaw was adopted is treated as a protected ADU even where it does not meet today's size, height or setback rules, under the change to Section 300-7.6.G that the Planning Board recommended in April 2026 and the town lists as passed at the 2026 Annual Town Meeting.",
+      "src": ["town-2026", "town-meeting"]
+    }
+  ],
+  "conflicts": [],
+  "town_page": "https://uptonma.gov/842/Previous-Town-Meeting-Warrant-Articles",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Upton, Zoning Bylaw Section 300-7.6 Accessory Dwelling Units and the Section 300-10.1 definition, as approved under Article 27 of the November 12, 2024 Special Town Meeting, clean copy revised June 27, 2025",
+      "url": "https://uptonma.gov/DocumentCenter/View/6265/ADUs_AG-Draft-Revised_6-27-25_CLEAN"
+    },
+    {
+      "id": "town-guide",
+      "name": "Town of Upton, Land Use and Inspectional Services, Accessory Dwelling Unit for Single Family Homes, Guidelines and FAQs, updated October 2025",
+      "url": "https://uptonma.gov/DocumentCenter/View/6643/ADU-Guidelines-2025pdf"
+    },
+    {
+      "id": "town-2026",
+      "name": "Town of Upton Planning Board, recommendation on the amendment to Section 300-7.6, Subsection G, Grandfathering, April 14, 2026",
+      "url": "https://uptonma.gov/DocumentCenter/View/7544/PB-Recommendation--Sec-300-76-ADU-Grandfathering"
+    },
+    {
+      "id": "town-meeting",
+      "name": "Town of Upton Planning Board, Articles Submitted to Town Meeting",
+      "url": "https://uptonma.gov/842/Previous-Town-Meeting-Warrant-Articles"
+    }
+  ]
+}
