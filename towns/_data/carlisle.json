@@ -1,0 +1,110 @@
+{
+  "slug": "carlisle",
+  "name": "Carlisle",
+  "region": "MetroWest",
+  "checked": "2026-12-12",
+  "summary": "Carlisle's ADU rules are in Section 5.6 of its Zoning Bylaws, which replaced the old Accessory Apartments section under Article 26 of the May 18, 2025 Annual Town Meeting. The Attorney General approved it on September 6, 2025 but struck its parking requirement and its exclusion of manufactured homes. One ADU is allowed on a lot after Planning Board site plan review with a public hearing, up to the smaller of 900 square feet or half the main house.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes, on any lot in a district where a single-family home is allowed, with Planning Board site plan review that includes a legal notice, notice to abutters and a public hearing. The Attorney General's decision says that for a use allowed by right the board can set reasonable conditions but cannot deny it.",
+      "src": [
+        "town-code",
+        "town-ag",
+        "town-results",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of 900 square feet or half the gross floor area of the main house.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One protected ADU per lot.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Allowed in the ADU only if the owner lives in the main house. Otherwise the ADU cannot be a short-term rental.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Owner occupancy",
+      "value": "Not required in either the main house or the ADU, but the two must stay in common ownership.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Where it sits",
+      "value": "Attached or detached, inside the main house or in an accessory building. It follows the setbacks, lot coverage, open space, height and story limits of the main house, a single-family home or an accessory building in its district, whichever rule is the least strict. A modular unit can be used.",
+      "src": [
+        "town-code",
+        "town-ag"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "File a site plan review application with the Planning Department under the Planning Board's Rules and Regulations for Site Plan Review for Protected Use ADUs and Section 7.6. The board publishes a legal notice, notifies abutters and holds a public hearing.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "The ADU must meet the State Building Code, Title 5 septic rules, local Board of Health rules, the wetlands rules and any historic district rules. Entry can be directly from outside or through a hall shared with the main house.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "Any parking for the ADU uses the existing driveway; a separate driveway opening is not allowed. A new outside entrance should read as secondary to the main house.",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "Parking: Article 26 required one off-street space for every ADU. The Attorney General struck that sentence because state law bars any parking requirement within half a mile of a transit station. Section 5.6.6.4 still refers to \"the required parking space\". Ask the Planning Department whether any space is required for your lot.",
+      "src": [
+        "town-ag",
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "text": "Existing nonconforming lots or buildings: Section 5.6.5.6 asks the Planning Board for a Section 6 finding during site plan review. The Attorney General approved it but wrote that converting a nonconforming building to an ADU cannot trigger a review of neighborhood impact. Ask the Planning Department how it applies this section.",
+      "src": [
+        "town-code",
+        "town-ag"
+      ]
+    }
+  ],
+  "town_page": "https://carlislema.gov/687/Attorney-General-Bylaw-Approvals",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Carlisle, Zoning Bylaws, edition dated May 18, 2026, Section 5.6 Accessory Dwelling Units (town PDF)",
+      "url": "https://carlislema.gov/DocumentCenter/View/7955/Zoning_Bylaws_5-18-2025"
+    },
+    {
+      "id": "town-ag",
+      "name": "Office of the Attorney General, decision of September 6, 2025 on the Carlisle Annual Town Meeting of May 18, 2025, Article 26 (town-hosted copy)",
+      "url": "https://carlislema.gov/DocumentCenter/View/7957/AG-Approval-2025-ATM"
+    },
+    {
+      "id": "town-results",
+      "name": "Town of Carlisle, 2025 Annual Town Meeting, Summary of Meeting (Article 26 passed by declared majority vote)",
+      "url": "https://carlislema.gov/DocumentCenter/View/7346/2025-Annual-Town-Meeting---Summary-of-Meeting"
+    }
+  ]
+}
