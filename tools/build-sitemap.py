@@ -102,6 +102,10 @@ def entry(rel):
     for pattern, freq, prio, override in RULES:
         if re.match(pattern, rel):
             return (override or f"/{rel}"), freq, prio, lastmod
+    # A directory page with no rule of its own is listed at its canonical folder URL
+    # ("/who-helps/"), never as ".../index.html".
+    if rel.endswith("/index.html"):
+        return f"/{rel[:-len('index.html')]}", *DEFAULT, lastmod
     return f"/{rel}", *DEFAULT, lastmod
 
 
