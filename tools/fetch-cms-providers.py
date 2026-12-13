@@ -20,7 +20,11 @@ there are none, every 2020 Census ZIP Code Tabulation Area that covers at least
 relationship file. A ZCTA that only clips the town's edge is left out, so a
 neighbouring city's agencies are not listed as serving the town.
 
-Writes, per town, "home_health": {"read", "dataset_modified", "zips", "agencies"}.
+Hospices the same way, from Hospice - Zip Data (95rg-2usp) and Hospice -
+General Information (yc9t-dgbk): name, office city and phone only.
+
+Writes, per town, "home_health": {"read", "dataset_modified", "zips", "agencies"}
+and "hospice": {"read", "dataset_modified", "zips", "hospices"}.
 Names and cities are converted from the CMS capitals to title case; every
 other value is as CMS publishes it. Standard library only.
 """
@@ -39,6 +43,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "who-helps" / "_data"
 API = "https://data.cms.gov/provider-data/api/1"
 ZIPS, AGENCIES = "m5eg-upu5", "6jpm-sxkc"
+HOSPICE_ZIPS, HOSPICES = "95rg-2usp", "yc9t-dgbk"
 CENSUS = "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_cousub20_natl.txt"
 MIN_LAND_SHARE = 0.10
 UA = "nestlonger-site-build/1.0 (static site data fetch)"
@@ -139,6 +144,8 @@ def main():
     read = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
     mod = max(modified(ZIPS), modified(AGENCIES))
     ma = {r["cms_certification_number_ccn"]: r for r in query(AGENCIES, "state", "MA")}
+    hmod = max(modified(HOSPICE_ZIPS), modified(HOSPICES))
+    hma = {r["cms_certification_number_ccn"]: r for r in query(HOSPICES, "state", "MA")}
     for p in files:
         t = json.loads(p.read_text())
         zips = (t.get("home_health") or {}).get("zips") or census_zips(t["name"])
@@ -167,8 +174,25 @@ def main():
             })
         agencies.sort(key=lambda a: (a["name"].lower(), a["city"].lower()))
         t["home_health"] = {"read": read, "dataset_modified": mod, "zips": zips, "agencies": agencies}
+        hccns = set()
+        for z in zips:
+            hccns |= {r["cms_certification_number_ccn"] for r in query(HOSPICE_ZIPS, "zip_code", z)}
+        hospices = []
+        for c in sorted(hccns):
+            r = hma.get(c)
+            if r is None:
+                rows = query(HOSPICES, "cms_certification_number_ccn", c)
+                if not rows:
+                    print(f"  {t['slug']}: hospice CCN {c} serves {zips} but has no hospice row; left out")
+                    continue
+                r = hma[c] = rows[0]
+            hospices.append({"ccn": c, "name": title(r["facility_name"]), "city": title(r["citytown"]),
+                             "state": r["state"], "phone": phone(r["telephone_number"])})
+        hospices.sort(key=lambda a: (a["name"].lower(), a["city"].lower()))
+        t["hospice"] = {"read": read, "dataset_modified": hmod, "zips": zips, "hospices": hospices}
         p.write_text(json.dumps(t, indent=2, ensure_ascii=False) + "\n")
-        print(f"{t['slug']}: ZIP {', '.join(zips)}, {len(ccns)} CCNs, {len(agencies)} agencies written")
+        print(f"{t['slug']}: ZIP {', '.join(zips)}, {len(ccns)} home health CCNs, {len(agencies)} agencies; "
+              f"{len(hccns)} hospice CCNs, {len(hospices)} hospices written")
 
 
 if __name__ == "__main__":

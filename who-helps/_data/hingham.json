@@ -412,5 +412,98 @@
         "star_note": null
       }
     ]
+  },
+  "hospice": {
+    "read": "2026-12-12",
+    "dataset_modified": "2026-11-05",
+    "zips": [
+      "02043"
+    ],
+    "hospices": [
+      {
+        "ccn": "221578",
+        "name": "AccentCare Hospice & Palliative Care of Massachuse",
+        "city": "Norwood",
+        "state": "MA",
+        "phone": "(866) 670-9449"
+      },
+      {
+        "ccn": "221566",
+        "name": "Ascend Hospice",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 229-8390"
+      },
+      {
+        "ccn": "221610",
+        "name": "Autumn Hospice",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(781) 480-1445"
+      },
+      {
+        "ccn": "221544",
+        "name": "Beacon Hospice, an Amedisys Company",
+        "city": "Charlestown",
+        "state": "MA",
+        "phone": "(617) 242-4872"
+      },
+      {
+        "ccn": "221611",
+        "name": "Caring Hospice Services of Massachusetts LLC",
+        "city": "Norwood",
+        "state": "MA",
+        "phone": "(732) 901-6600"
+      },
+      {
+        "ccn": "221583",
+        "name": "CROI Health",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(781) 659-2342"
+      },
+      {
+        "ccn": "221591",
+        "name": "Gentiva",
+        "city": "Auburndale",
+        "state": "MA",
+        "phone": "(617) 332-0813"
+      },
+      {
+        "ccn": "221596",
+        "name": "Hebrew SeniorLife Hospice Care, Inc",
+        "city": "Dedham",
+        "state": "MA",
+        "phone": "(781) 234-9950"
+      },
+      {
+        "ccn": "221570",
+        "name": "Hospice Services of Massachusetts",
+        "city": "Lakeville",
+        "state": "MA",
+        "phone": "(508) 291-0049"
+      },
+      {
+        "ccn": "221514",
+        "name": "Old Colony Hospice, Inc",
+        "city": "W Bridgewater",
+        "state": "MA",
+        "phone": "(781) 341-4145"
+      },
+      {
+        "ccn": "221614",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077"
+      },
+      {
+        "ccn": "221619",
+        "name": "Sunset Hospice",
+        "city": "Middleboro",
+        "state": "MA",
+        "phone": "(774) 419-2029"
+      }
+    ]
   }
 }

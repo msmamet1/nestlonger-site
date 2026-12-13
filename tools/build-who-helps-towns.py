@@ -66,7 +66,14 @@ CMS_SOURCES = [
     {"id": "cms-hh-zip", "name": "Centers for Medicare & Medicaid Services, \"Home Health Care - Zip Codes\", Provider Data Catalog, data.cms.gov",
      "url": "https://data.cms.gov/provider-data/dataset/m5eg-upu5"},
 ]
+CMS_HOSPICE_SOURCES = [
+    {"id": "cms-hospice", "name": "Centers for Medicare & Medicaid Services, \"Hospice - General Information\", Provider Data Catalog, data.cms.gov",
+     "url": "https://data.cms.gov/provider-data/dataset/yc9t-dgbk"},
+    {"id": "cms-hospice-zip", "name": "Centers for Medicare & Medicaid Services, \"Hospice - Zip Data\", Provider Data Catalog, data.cms.gov",
+     "url": "https://data.cms.gov/provider-data/dataset/95rg-2usp"},
+]
 CARE_COMPARE = "https://www.medicare.gov/care-compare/?providerType=HomeHealth"
+CARE_COMPARE_HOSPICE = "https://www.medicare.gov/care-compare/?providerType=Hospice"
 STAR_NOTES = {
     "The number of patient episodes for this measure is too small to report.": "No rating: too few patients to report",
     "This measure currently does not have data or provider has been certified/recertified for less than 6 months.": "No rating yet: certified recently or no data",
@@ -158,11 +165,48 @@ def home_health(t, cite):
     return out
 
 
+def hospice(t, cite):
+    """The Medicare-certified hospices section, from CMS data: name, office and phone only."""
+    e = html.escape
+    hs = t.get("hospice")
+    if not hs or not hs["hospices"]:
+        return []
+    name, hp = t["name"], hs["hospices"]
+    n = len(hp)
+    zips = " and ".join(hs["zips"])
+    local = sum(a["city"].lower() == name.lower() for a in hp)
+    out = [f'        <h2 id="hospice">Medicare-certified hospices serving {e(name)}</h2>']
+    out.append(f'        <p>Hospice is comfort care for someone near the end of life, given at home or wherever your parent lives. '
+               f'Medicare\'s data lists {n} certified {"hospice" if n == 1 else "hospices"} as serving {e(name)}\'s ZIP code {zips}; '
+               f'{"none has" if not local else ("one has" if local == 1 else f"{local} have")} an office in {e(name)}.{cite(["cms-hospice-zip", "cms-hospice"])}</p>')
+    out.append(f'        <p>NestLonger has not checked or referred these hospices. Compare them on Medicare\'s '
+               f'<a href="{CARE_COMPARE_HOSPICE}">Care Compare</a>, and read '
+               f'<a href="../in-home-care.html#faq-what-is-the-difference-between-hospice-and-palliative-care">how hospice differs from palliative care</a> before you call.</p>')
+    rows = ['        <table>', '          <thead><tr><th scope="col">Hospice</th><th scope="col">Phone</th></tr></thead>', '          <tbody>']
+    for a in hp:
+        city = a["city"] + ("" if a.get("state", "MA") == "MA" else f", {a['state']}")
+        ph = f'<a href="tel:{tel(a["phone"])}" style="white-space:nowrap">{e(a["phone"])}</a>' if a["phone"] else "Not listed"
+        rows.append(f'            <tr><td><strong>{e(a["name"])}</strong><br><span class="nl-post-note">Office in {e(city)}.</span></td><td>{ph}</td></tr>')
+    rows += ['          </tbody>', '        </table>']
+    if n > FOLD_OVER:
+        out.append('        <details class="nl-steps-fold">')
+        out.append(f'          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the {n} hospices</span><span class="nl-steps-fold-hide">Hide the {n} hospices</span></summary>')
+        out += ["  " + r for r in rows]
+        out.append('        </details>')
+    else:
+        out += rows
+    out.append(f'        <p class="nl-post-meta">Source: <a href="{CMS_HOSPICE_SOURCES[1]["url"]}">CMS Hospice - Zip Data</a> and '
+               f'<a href="{CMS_HOSPICE_SOURCES[0]["url"]}">Hospice - General Information</a>, data.cms.gov, dataset updated {bt.human(hs["dataset_modified"])}, read {bt.human(hs["read"])}. '
+               f'Names are as CMS lists them, set in title case.</p>')
+    return out
+
+
 def page(t):
     e = html.escape
     slug, name = t["slug"], t["name"]
     src = f"who-helps/{slug}"
-    sources = t["sources"] + STATE_SOURCES + (CMS_SOURCES if t.get("home_health") else [])
+    sources = (t["sources"] + STATE_SOURCES + (CMS_SOURCES if t.get("home_health") else [])
+               + (CMS_HOSPICE_SOURCES if t.get("hospice") else []))
     order = [s["id"] for s in sources]
     for item in t["services"] + [t["coa"], t["asap"]]:
         missing = set(item["src"]) - set(order)
@@ -176,7 +220,7 @@ def page(t):
             f"phone, address and what each offers, from the town and the state.")
     if t.get("home_health"):
         desc = (f"{name}'s Council on Aging, the regional Aging Services Access Point and the "
-                f"Medicare-certified home health agencies serving the town, from the town, the state and CMS.")
+                f"Medicare-certified home health agencies and hospices serving the town, from the town, the state and CMS.")
     office = lambda o, kind: {"@type": "GovernmentOffice" if kind == "coa" else "Organization",
                               "name": o["name"], "telephone": o["phone"], "url": o["url"],
                               "address": {"@type": "PostalAddress", "streetAddress": o["address"].split(",")[0],
@@ -238,6 +282,7 @@ def page(t):
     out.append(f'        <p>{e(ASAP_ABOUT)}{cite(["state-asap"])}</p>')
 
     out += home_health(t, cite)
+    out += hospice(t, cite)
 
     out.append('        <h2>What to ask when you call</h2>\n        <ol>')
     for h, b in ASK:
@@ -245,7 +290,7 @@ def page(t):
     out.append('        </ol>')
 
     out.append('        <h2>About this page</h2>')
-    out.append(f'        <p>NestLonger has not checked or referred these offices{" or agencies" if t.get("home_health") else ""}. The details are as the state{", CMS" if t.get("home_health") else ""} and the town list them on the date above; call to confirm before you go. To correct or remove a listing, email <a href="mailto:hello@nestlonger.com">hello@nestlonger.com</a>.</p>')
+    out.append(f'        <p>NestLonger has not checked or referred these offices{", agencies or hospices" if t.get("hospice") else (" or agencies" if t.get("home_health") else "")}. The details are as the state{", CMS" if t.get("home_health") else ""} and the town list them on the date above; call to confirm before you go. To correct or remove a listing, email <a href="mailto:hello@nestlonger.com">hello@nestlonger.com</a>.</p>')
     more = []
     if town_adu_exists(slug):
         more.append(f'<a href="../towns/{slug}.html">accessory dwelling unit rules in {e(name)}</a>')

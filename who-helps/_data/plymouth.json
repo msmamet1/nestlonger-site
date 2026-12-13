@@ -512,5 +512,154 @@
         "star_note": null
       }
     ]
+  },
+  "hospice": {
+    "read": "2026-12-12",
+    "dataset_modified": "2026-11-05",
+    "zips": [
+      "02360"
+    ],
+    "hospices": [
+      {
+        "ccn": "221578",
+        "name": "AccentCare Hospice & Palliative Care of Massachuse",
+        "city": "Norwood",
+        "state": "MA",
+        "phone": "(866) 670-9449"
+      },
+      {
+        "ccn": "221610",
+        "name": "Autumn Hospice",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(781) 480-1445"
+      },
+      {
+        "ccn": "221544",
+        "name": "Beacon Hospice, an Amedisys Company",
+        "city": "Charlestown",
+        "state": "MA",
+        "phone": "(617) 242-4872"
+      },
+      {
+        "ccn": "221612",
+        "name": "Bristol Hospice LLC",
+        "city": "Fall River",
+        "state": "MA",
+        "phone": "(774) 379-7232"
+      },
+      {
+        "ccn": "221522",
+        "name": "Care Dimensions, Inc",
+        "city": "Danvers",
+        "state": "MA",
+        "phone": "(978) 822-3846"
+      },
+      {
+        "ccn": "221611",
+        "name": "Caring Hospice Services of Massachusetts LLC",
+        "city": "Norwood",
+        "state": "MA",
+        "phone": "(732) 901-6600"
+      },
+      {
+        "ccn": "221593",
+        "name": "Compassionate Care Hospice of Southeastern Massachusetts LLC",
+        "city": "Bridgewater",
+        "state": "MA",
+        "phone": "(508) 399-5900"
+      },
+      {
+        "ccn": "221609",
+        "name": "Continuum Care of Mass, LLC",
+        "city": "Fall River",
+        "state": "MA",
+        "phone": "(434) 977-9715"
+      },
+      {
+        "ccn": "221520",
+        "name": "Cranberry Hospice",
+        "city": "Plymouth",
+        "state": "MA",
+        "phone": "(508) 746-0215"
+      },
+      {
+        "ccn": "221583",
+        "name": "CROI Health",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(781) 659-2342"
+      },
+      {
+        "ccn": "221500",
+        "name": "Good Shepherd Community Care",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(617) 969-6130"
+      },
+      {
+        "ccn": "221606",
+        "name": "Harborside Hospice of Massachusetts, LLC",
+        "city": "Haverhill",
+        "state": "MA",
+        "phone": "(800) 331-1044"
+      },
+      {
+        "ccn": "221512",
+        "name": "Hopehealth Hospice & Palliative Care",
+        "city": "Attleboro",
+        "state": "MA",
+        "phone": "(508) 957-0200"
+      },
+      {
+        "ccn": "221536",
+        "name": "Hospice and Palliative Care",
+        "city": "Fairhaven",
+        "state": "MA",
+        "phone": "(508) 973-3200"
+      },
+      {
+        "ccn": "221570",
+        "name": "Hospice Services of Massachusetts",
+        "city": "Lakeville",
+        "state": "MA",
+        "phone": "(508) 291-0049"
+      },
+      {
+        "ccn": "221514",
+        "name": "Old Colony Hospice, Inc",
+        "city": "W Bridgewater",
+        "state": "MA",
+        "phone": "(781) 341-4145"
+      },
+      {
+        "ccn": "221619",
+        "name": "Sunset Hospice",
+        "city": "Middleboro",
+        "state": "MA",
+        "phone": "(774) 419-2029"
+      },
+      {
+        "ccn": "221622",
+        "name": "Tides Hospice, LLC",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(774) 218-4095"
+      },
+      {
+        "ccn": "221554",
+        "name": "Visiting Nurse Association of Cape Cod Hospice",
+        "city": "Hyannis",
+        "state": "MA",
+        "phone": "(508) 957-7710"
+      },
+      {
+        "ccn": "221604",
+        "name": "West River Hospice",
+        "city": "Needham",
+        "state": "MA",
+        "phone": "(781) 707-9524"
+      }
+    ]
   }
 }
