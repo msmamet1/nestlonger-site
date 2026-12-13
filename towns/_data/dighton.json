@@ -1,0 +1,110 @@
+{
+  "slug": "dighton",
+  "name": "Dighton",
+  "region": "Southeastern Massachusetts",
+  "checked": "2026-12-13",
+  "release": "staged",
+  "summary": "Dighton's ADU rules are in Section 2500 of its Zoning Bylaws, rewritten under Article 23 of the June 9, 2025 Annual Town Meeting to follow the state ADU law, and approved by the Attorney General on October 8, 2025. One protected-use ADU, up to 900 square feet or half the house, is allowed by right with a building permit in the Residential and Business districts. A larger ADU, or a second one, needs a special permit and site plan review from the Planning Board. Short-term rentals are not allowed.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. ADUs are allowed as a matter of right in the Residential and Business zoning districts and prohibited in all others (Section 2520 and the Use Regulation Schedule in Appendix A). The Zoning Enforcement Officer approves a building permit for a protected-use ADU that meets Section 2540.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "Protected-use ADU: no larger than 900 square feet or half the gross floor area of the main house, whichever is smaller, which matches the state cap (Section 2541 a). A larger \"Local ADU\" by special permit may be up to 35 percent of the house's gross floor area before conversion, not counting the staircase and entrance (Section 2551 b).", "note": "<!-- claim-ok: 35 percent is the Local ADU cap quoted from Dighton Zoning Bylaw Section 2551 b, cited as town-code -->",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One by right. A second ADU on a lot that already has a protected-use ADU needs a special permit and site plan review from the Planning Board, and counts as a Local ADU (Sections 2550 and 2560).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "Protected-use ADU: up to one added off-street space, and none within half a mile of a subway, commuter rail, ferry or bus station (Section 2542). Local ADU by special permit: at least one added off-street space (Section 2552).",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed. An ADU may not be used as a short-term rental as state law defines it, \"or otherwise rented for a period shorter than thirty-one (31) days\" (Section 2520). See the note below on the second half of that rule.",
+      "src": [
+        "town-code",
+        "ag-decision"
+      ]
+    },
+    {
+      "label": "Where it sits",
+      "value": "Inside the house, attached to it, or in a separate building on the same lot (definition of Accessory Dwelling Unit, Section VI, Definitions). It needs its own entrance that meets the building and fire codes for safe egress, and must meet Title 5 septic rules for a single-family home (Section 2531). It may go in or with a pre-existing nonconforming structure if it can meet the building code and state law (Section 2571).",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "For an ADU within the size cap, apply for a building permit. The Zoning Enforcement Officer approves it if Section 2540 is met, and waives any zoning rule found unreasonable under the state ADU regulations (Sections 2540 and 2585).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "For a larger ADU or a second ADU, apply to the Planning Board for a special permit and site plan review first (Sections 2550, 2560 and 2581).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "Check Title 5 septic capacity with the Board of Health before you plan bedrooms (Section 2531 b).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "Before anyone moves in, get a certificate of occupancy from the Building Inspector where one is required (Section 2584).",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "Rentals: the Attorney General approved the short-term rental ban but wrote that applying \"otherwise rented for a period shorter than thirty-one (31) days\" to anything other than a short-term rental under state law would conflict with state law, and suggested the town take it up with Town Counsel.",
+      "src": [
+        "ag-decision"
+      ]
+    },
+    {
+      "text": "Larger ADUs: the Attorney General wrote that a Local ADU over 900 square feet allowed by special permit could count as the one protected ADU, in which case the town cannot add rules state law forbids, and that seeking the larger size must be the owner's choice. An owner can still build a protected-use ADU by right instead.",
+      "src": [
+        "ag-decision",
+        "state-adu"
+      ]
+    }
+  ],
+  "town_page": "https://dighton-ma.gov/636/Zoning-Bylaws",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Dighton, Zoning Bylaws, Section 2500 Accessory Dwelling Units, Section VI Definitions and Appendix A Use Regulation Schedule (codified edition, PDF dated October 6, 2026)",
+      "url": "https://dighton-ma.gov/DocumentCenter/View/3073/Zoning-Bylaws-PDF"
+    },
+    {
+      "id": "ag-decision",
+      "name": "Office of the Attorney General, decision on the Dighton Annual Town Meeting of June 9, 2025, Case 11985, Article 23 approved October 8, 2025, with the Town Clerk's posting notice and the certified vote",
+      "url": "https://dighton-ma.gov/DocumentCenter/View/3850/AGO-Decision-ATM-692025"
+    }
+  ]
+}
