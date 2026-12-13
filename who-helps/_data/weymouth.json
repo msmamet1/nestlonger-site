@@ -1,0 +1,1182 @@
+{
+  "slug": "weymouth",
+  "name": "Weymouth",
+  "region": "South Shore",
+  "checked": "2026-12-13",
+  "release": "staged",
+  "summary": "Weymouth Elder Services is the town's Council on Aging, at the Whipple Senior Center on Green Street, with medical rides, outreach and a medical equipment loan, and Old Colony Elder Services in Brockton is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Weymouth Elder Services (Whipple Senior Center)",
+    "listed_as": "Weymouth Senior Center",
+    "address": "182 Green Street, North Weymouth, MA 02191",
+    "phone": "(781) 682-6140",
+    "url": "https://www.weymouth.ma.us/1560/Elder-Services",
+    "hours": "Monday to Friday 9:00 a.m. to 4:00 p.m., except holidays. Transportation line (781) 682-3824; outreach line (781) 682-3817",
+    "src": [
+      "state-coa",
+      "town"
+    ]
+  },
+  "services": [
+    {
+      "text": "The town's page says programs are open to all seniors 60 and older, with Weymouth residents registered first, and that transportation and outreach are offered only to Weymouth residents.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "Rides to local medical appointments in Weymouth and nearby towns are for Weymouth residents 60 and older, given as the schedule allows, with a $3 donation each way sought. Book them by calling (781) 682-3824 as soon as the appointment is made. Wheelchair transport is available, and shopping trips run Tuesdays and Thursdays.",
+      "src": [
+        "town-rides",
+        "town-services"
+      ]
+    },
+    {
+      "text": "For residents 60 and older who have no other way to get to appointments in and around Boston, Elder Services schedules a contracted medical ride, funded in part by an Older Americans Act grant; the page says it depends on funding.",
+      "src": [
+        "town-rides",
+        "town-services"
+      ]
+    },
+    {
+      "text": "Two vans take riders who can get in and out on their own between home and the senior center for classes, a SHINE appointment or an outreach meeting, for $1 each way, up to two trips a week, booked at (781) 682-3813.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "Outreach workers answer calls in confidence from residents over 60: a needs assessment, home visits, referrals, help filling out applications, and guidance on a move to assisted living or a nursing home. The center also lists SHINE health insurance counseling, legal and tax help, blood pressure clinics twice a month, foot care, hearing checks, smoke detector and house number installation, and a medical equipment loan.",
+      "src": [
+        "town-services"
+      ]
+    },
+    {
+      "text": "The town's services page says Meals on Wheels brings a main meal to homebound residents 60 and older who cannot prepare meals, with a suggested donation of $2.25 a meal, and gives (781) 848-3910 to sign up and (339) 499-6419 for the group meal site.",
+      "src": [
+        "town-services"
+      ]
+    }
+  ],
+  "asap": {
+    "name": "Old Colony Elder Services, Inc.",
+    "address": "144 Main St., Brockton, MA 02301",
+    "phone": "(508) 584-1561",
+    "url": "https://www.ocesma.org/",
+    "src": [
+      "state-asap"
+    ]
+  },
+  "sources": [
+    {
+      "id": "town",
+      "name": "Town of Weymouth, \"Elder Services\", weymouth.ma.us",
+      "url": "https://www.weymouth.ma.us/1560/Elder-Services"
+    },
+    {
+      "id": "town-rides",
+      "name": "Town of Weymouth, \"Transportation Services\", weymouth.ma.us",
+      "url": "https://www.weymouth.ma.us/1648/Transportation-Services"
+    },
+    {
+      "id": "town-services",
+      "name": "Town of Weymouth, \"Services\", weymouth.ma.us",
+      "url": "https://www.weymouth.ma.us/1649/Services"
+    }
+  ],
+  "home_health": {
+    "read": "2026-12-13",
+    "dataset_modified": "2026-09-21",
+    "zips": [
+      "02188",
+      "02189",
+      "02190",
+      "02191"
+    ],
+    "agencies": [
+      {
+        "ccn": "227496",
+        "name": "Able Home Care, LLC",
+        "city": "Peabody",
+        "state": "MA",
+        "phone": "(781) 581-1181",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "home health aides"
+        ],
+        "star": "2",
+        "star_note": null
+      },
+      {
+        "ccn": "227203",
+        "name": "AccentCare Home Health of Massachusetts",
+        "city": "Fall River",
+        "state": "MA",
+        "phone": "(781) 551-5600",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227519",
+        "name": "Alliance Home Care Visiting Nurse Agency",
+        "city": "Woburn",
+        "state": "MA",
+        "phone": "(781) 420-9344",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227211",
+        "name": "Amedisys Home Health Care",
+        "city": "Wakefield",
+        "state": "MA",
+        "phone": "(978) 685-2818",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227768",
+        "name": "Angel's Guardian LLC",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(857) 249-5701",
+        "services": [],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227447",
+        "name": "Aveanna Healthcare",
+        "city": "Brockton",
+        "state": "MA",
+        "phone": "(508) 586-9700",
+        "services": [
+          "nursing",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227407",
+        "name": "Aveanna Healthcare",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 421-6800",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227537",
+        "name": "BAYADA Home Health Care Inc",
+        "city": "Plymouth",
+        "state": "MA",
+        "phone": "(508) 830-0999",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227694",
+        "name": "Bethel Health System LLC",
+        "city": "Boston",
+        "state": "MA",
+        "phone": "(617) 888-5875",
+        "services": [
+          "nursing",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227595",
+        "name": "Blissful HomeCare, LLC",
+        "city": "North Andover",
+        "state": "MA",
+        "phone": "(978) 725-5505",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227577",
+        "name": "Boston Home Care, LLC",
+        "city": "Revere",
+        "state": "MA",
+        "phone": "(781) 558-0336",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227605",
+        "name": "Brigham Home Care Services Inc",
+        "city": "Holbrook",
+        "state": "MA",
+        "phone": "(978) 930-1493",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227712",
+        "name": "Brockton Home Health Care Agency",
+        "city": "Brockton",
+        "state": "MA",
+        "phone": "(774) 259-7787",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": "1",
+        "star_note": null
+      },
+      {
+        "ccn": "227006",
+        "name": "Brockton VNA",
+        "city": "Brockton",
+        "state": "MA",
+        "phone": "(508) 587-2121",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "home health aides"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227269",
+        "name": "Caretenders",
+        "city": "Needham Heights",
+        "state": "MA",
+        "phone": "(617) 332-5015",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227593",
+        "name": "Caring Bees Healthcare Inc",
+        "city": "Quincy",
+        "state": "MA",
+        "phone": "(617) 929-2102",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227592",
+        "name": "Caring Hearts HomeCare Inc",
+        "city": "Wilmington",
+        "state": "MA",
+        "phone": "(978) 658-5104",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "home health aides"
+        ],
+        "star": "5",
+        "star_note": null
+      },
+      {
+        "ccn": "227505",
+        "name": "Comfort Home Care, LLC",
+        "city": "Methuen",
+        "state": "MA",
+        "phone": "(978) 685-4700",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227764",
+        "name": "Concordia Home Care and Nursing Services LLC",
+        "city": "Easton",
+        "state": "MA",
+        "phone": "(774) 296-8072",
+        "services": [],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227241",
+        "name": "CROI Health",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(781) 659-2342",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227475",
+        "name": "Elara Caring",
+        "city": "Braintree",
+        "state": "MA",
+        "phone": "(617) 969-7517",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "5",
+        "star_note": null
+      },
+      {
+        "ccn": "227500",
+        "name": "Enhabit Home Health",
+        "city": "Wilmington",
+        "state": "MA",
+        "phone": "(205) 521-8011",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227743",
+        "name": "Fortcom Health Services",
+        "city": "Quincy",
+        "state": "MA",
+        "phone": "(617) 229-6161",
+        "services": [
+          "nursing",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227507",
+        "name": "Greater Boston Home Health Care, LLC",
+        "city": "Brockton",
+        "state": "MA",
+        "phone": "(617) 938-3860",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227516",
+        "name": "Guardian Healthcare",
+        "city": "Jamaica Plain",
+        "state": "MA",
+        "phone": "(617) 477-8290",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227675",
+        "name": "Holistic Home Care Services",
+        "city": "Dracut",
+        "state": "MA",
+        "phone": "(978) 995-2533",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227776",
+        "name": "Home Sweet Home Health Services LLC",
+        "city": "Hull",
+        "state": "MA",
+        "phone": "(718) 773-8337",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227545",
+        "name": "Ideal Health Care System Inc",
+        "city": "Peabody",
+        "state": "MA",
+        "phone": "(781) 477-9688",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "1.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227485",
+        "name": "Innovive Health",
+        "city": "Medford",
+        "state": "MA",
+        "phone": "(617) 623-3211",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227476",
+        "name": "International Health Solutions",
+        "city": "Springfield",
+        "state": "MA",
+        "phone": "(413) 734-5200",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2",
+        "star_note": null
+      },
+      {
+        "ccn": "227777",
+        "name": "Intrakey Nursing Service",
+        "city": "Chelmsford",
+        "state": "MA",
+        "phone": "(617) 937-9850",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227805",
+        "name": "Isa Health Solutions LLC",
+        "city": "Quincy",
+        "state": "MA",
+        "phone": "(781) 975-1767",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "This measure currently does not have data or provider has been certified/recertified for less than 6 months."
+      },
+      {
+        "ccn": "227623",
+        "name": "Love and Mercy Home Healthcare LLC",
+        "city": "Dedham",
+        "state": "MA",
+        "phone": "(781) 326-6200",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227618",
+        "name": "Lumen Christi Health Care Inc",
+        "city": "Quincy",
+        "state": "MA",
+        "phone": "(404) 844-2004",
+        "services": [
+          "nursing",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227796",
+        "name": "Mainspring Human Services LLC",
+        "city": "Abington",
+        "state": "MA",
+        "phone": "(339) 208-1303",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227207",
+        "name": "Mass General Brigham Home Care, Inc",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 290-4000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227762",
+        "name": "Maya Home Health Care LLC",
+        "city": "Randolph",
+        "state": "MA",
+        "phone": "(781) 753-4678",
+        "services": [],
+        "star": "1.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227769",
+        "name": "National Home Health Care",
+        "city": "Stoughton",
+        "state": "MA",
+        "phone": "(781) 589-4496",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227281",
+        "name": "New England Home Health Servic",
+        "city": "Woburn",
+        "state": "MA",
+        "phone": "(781) 674-9100",
+        "services": [
+          "nursing",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227546",
+        "name": "New England HomeCare Solutions Inc",
+        "city": "Dracut",
+        "state": "MA",
+        "phone": "(978) 455-4035",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227474",
+        "name": "Northeast Arc Inc",
+        "city": "Danvers",
+        "state": "MA",
+        "phone": "(978) 762-4878",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "medical social services"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227644",
+        "name": "Omega HomeCare Systems Inc",
+        "city": "Stoughton",
+        "state": "MA",
+        "phone": "(781) 408-9066",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227569",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227582",
+        "name": "Patient Care Solutions, LLC",
+        "city": "Danvers",
+        "state": "MA",
+        "phone": "(781) 595-0311",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "5",
+        "star_note": null
+      },
+      {
+        "ccn": "227547",
+        "name": "Peace and Harmony Home Care, LLC",
+        "city": "Sharon",
+        "state": "MA",
+        "phone": "(774) 215-5468",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227588",
+        "name": "Pivot Point HomeCare Services LLC",
+        "city": "Westborough",
+        "state": "MA",
+        "phone": "(508) 873-1358",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227672",
+        "name": "Presidential Home Health Care LLC",
+        "city": "Quincy",
+        "state": "MA",
+        "phone": "(617) 866-3881",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "home health aides"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227509",
+        "name": "Primary HomeCare Specialties",
+        "city": "Milton",
+        "state": "MA",
+        "phone": "(617) 696-0600",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227685",
+        "name": "Professional Medical HomeCare LLC",
+        "city": "Dorchester",
+        "state": "MA",
+        "phone": "(617) 284-4486",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227572",
+        "name": "Secure Home Health Care Inc",
+        "city": "Hyde Park",
+        "state": "MA",
+        "phone": "(617) 524-5005",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227747",
+        "name": "Solace Healthcare Solutions, LLC",
+        "city": "Boston",
+        "state": "MA",
+        "phone": "(781) 266-8960",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227082",
+        "name": "South Shore Visiting Nurse Association",
+        "city": "Rockland",
+        "state": "MA",
+        "phone": "(781) 624-7822",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227101",
+        "name": "Southcoast Visiting Nurse Association Inc",
+        "city": "Fairhaven",
+        "state": "MA",
+        "phone": "(508) 973-3420",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227525",
+        "name": "Standards Care Staffing, Inc",
+        "city": "Beverly",
+        "state": "MA",
+        "phone": "(978) 922-0088",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "home health aides"
+        ],
+        "star": "1",
+        "star_note": null
+      },
+      {
+        "ccn": "227789",
+        "name": "Star Care Works LLC",
+        "city": "Whitman",
+        "state": "MA",
+        "phone": "(781) 523-9878",
+        "services": [
+          "nursing",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227290",
+        "name": "Suburban Home Health Care, Inc",
+        "city": "Boston",
+        "state": "MA",
+        "phone": "(617) 264-7100",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227571",
+        "name": "T & N Reliable Nursing Care, LLC MA",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(774) 823-3523",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227555",
+        "name": "Visiting Rehab and Nursing Services",
+        "city": "Mansfield",
+        "state": "MA",
+        "phone": "(781) 281-2235",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2",
+        "star_note": null
+      },
+      {
+        "ccn": "227098",
+        "name": "VNA Care Network",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(800) 728-1862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227713",
+        "name": "Zem Health Systems LLC",
+        "city": "Brockton",
+        "state": "MA",
+        "phone": "(617) 501-0681",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      }
+    ]
+  },
+  "hospice": {
+    "read": "2026-12-13",
+    "dataset_modified": "2026-11-05",
+    "zips": [
+      "02188",
+      "02189",
+      "02190",
+      "02191"
+    ],
+    "hospices": [
+      {
+        "ccn": "221578",
+        "name": "AccentCare Hospice & Palliative Care of Massachuse",
+        "city": "Norwood",
+        "state": "MA",
+        "phone": "(866) 670-9449"
+      },
+      {
+        "ccn": "221566",
+        "name": "Ascend Hospice",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 229-8390"
+      },
+      {
+        "ccn": "221610",
+        "name": "Autumn Hospice",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(781) 480-1445"
+      },
+      {
+        "ccn": "221544",
+        "name": "Beacon Hospice, an Amedisys Company",
+        "city": "Charlestown",
+        "state": "MA",
+        "phone": "(617) 242-4872"
+      },
+      {
+        "ccn": "221608",
+        "name": "Brockton Visiting Nurse Association",
+        "city": "Brockton",
+        "state": "MA",
+        "phone": "(508) 587-2121"
+      },
+      {
+        "ccn": "221522",
+        "name": "Care Dimensions, Inc",
+        "city": "Danvers",
+        "state": "MA",
+        "phone": "(978) 822-3846"
+      },
+      {
+        "ccn": "221611",
+        "name": "Caring Hospice Services of Massachusetts LLC",
+        "city": "Norwood",
+        "state": "MA",
+        "phone": "(732) 901-6600"
+      },
+      {
+        "ccn": "221520",
+        "name": "Cranberry Hospice",
+        "city": "Plymouth",
+        "state": "MA",
+        "phone": "(508) 746-0215"
+      },
+      {
+        "ccn": "221583",
+        "name": "CROI Health",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(781) 659-2342"
+      },
+      {
+        "ccn": "221591",
+        "name": "Gentiva",
+        "city": "Auburndale",
+        "state": "MA",
+        "phone": "(617) 332-0813"
+      },
+      {
+        "ccn": "221512",
+        "name": "Hopehealth Hospice & Palliative Care",
+        "city": "Attleboro",
+        "state": "MA",
+        "phone": "(508) 957-0200"
+      },
+      {
+        "ccn": "221536",
+        "name": "Hospice and Palliative Care",
+        "city": "Fairhaven",
+        "state": "MA",
+        "phone": "(508) 973-3200"
+      },
+      {
+        "ccn": "221617",
+        "name": "Hospice and Palliative Care of Martha's Vineyard",
+        "city": "Vineyard Haven",
+        "state": "MA",
+        "phone": "(508) 693-0189"
+      },
+      {
+        "ccn": "221514",
+        "name": "Old Colony Hospice, Inc",
+        "city": "West Bridgewater",
+        "state": "MA",
+        "phone": "(781) 341-4145"
+      },
+      {
+        "ccn": "221614",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077"
+      },
+      {
+        "ccn": "221589",
+        "name": "Serenity Hospice & Palliative Care",
+        "city": "Southborough",
+        "state": "MA",
+        "phone": "(508) 266-6402"
+      },
+      {
+        "ccn": "221619",
+        "name": "Sunset Hospice",
+        "city": "Middleborough",
+        "state": "MA",
+        "phone": "(774) 419-2029"
+      },
+      {
+        "ccn": "221513",
+        "name": "VNA Care Hospice Inc",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 756-7176"
+      },
+      {
+        "ccn": "221604",
+        "name": "West River Hospice",
+        "city": "Needham",
+        "state": "MA",
+        "phone": "(781) 707-9524"
+      }
+    ]
+  }
+}
