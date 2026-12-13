@@ -18,6 +18,12 @@ source; a fact the town's source does not state is left out, never filled from
 memory or a third-party summary; no cost figure, no coverage claim, no bare
 scope quantifier, no named business or individual.
 
+Staged release: a data file with "release": "staged" still renders its page,
+live but with noindex and <meta name="nl-release" content="staged">, and the
+town is left out of /towns/, llms.txt, the ADU planner and the permit page's
+links, so the sitemap generator skips it. Removing the key releases it on the
+next build. Rules: the publishing pace in the operating repo.
+
 Standard library only.
 """
 
@@ -138,7 +144,23 @@ def css_href():
     return f"../assets/styles.css?v={m.group(1)}"
 
 
-def head(title, description, path, jsonld):
+STAGED_META = """  <meta name="robots" content="noindex" />
+  <meta name="nl-release" content="staged" />"""
+
+
+def is_staged(t):
+    """True when a town's data file holds back its release (publishing pace)."""
+    r = t.get("release")
+    if r not in (None, "staged"):
+        sys.exit(f"{t.get('slug')}: release must be \"staged\" or absent, not {r!r}")
+    return r == "staged"
+
+
+def released(towns):
+    return [t for t in towns if not is_staged(t)]
+
+
+def head(title, description, path, jsonld, staged=False):
     e = html.escape
     url = f"{SITE}/{path}"
     return f"""<!DOCTYPE html>
@@ -149,7 +171,7 @@ def head(title, description, path, jsonld):
   <!-- GENERATED FILE - do not edit by hand. Source: towns/_data/*.json. Rebuild: python3 tools/build-towns.py -->
   <title>{e(title)}, NestLonger</title>
   <meta name="description" content="{e(description, quote=True)}" />
-  <link rel="canonical" href="{url}" />
+  <link rel="canonical" href="{url}" />{chr(10) + STAGED_META if staged else ""}
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{url}" />
@@ -234,7 +256,7 @@ def town_page(t):
     jsonld = {"@context": "https://schema.org", "@graph": [page, breadcrumb(
         f"{SITE}/{path}#breadcrumb",
         [("Home", f"{SITE}/"), ("Town ADU rules", f"{SITE}/towns/"), (name, None)])]}
-    out = [head(title, t["summary"], path, jsonld), NAV.replace("@@SRC@@", src), ""]
+    out = [head(title, t["summary"], path, jsonld, staged=is_staged(t)), NAV.replace("@@SRC@@", src), ""]
     out.append('  <article class="nl-blog">\n    <div class="nl-blog-inner">')
     out.append(f'      <div class="nl-eyebrow"><a href="index.html">Town ADU rules</a> · {e(t.get("region", "South Shore"))}</div>')
     out.append(f'      <h1 class="nl-blog-h1">{e(title)}</h1>')
@@ -356,10 +378,14 @@ def main():
         path, body = town_page(t)
         (ROOT / path).write_text(body)
         print("wrote", path)
-    path, body = index_page(towns)
+    live = released(towns)
+    for t in towns:
+        if is_staged(t):
+            print("  staged (noindex, not listed):", t["slug"])
+    path, body = index_page(live)
     (ROOT / path).write_text(body)
     print("wrote", path)
-    update_llms(towns)
+    update_llms(live)
 
 
 if __name__ == "__main__":

@@ -146,7 +146,7 @@ SCRIPT = """  <script>
 
 
 def load_towns():
-    towns = [json.loads(p.read_text()) for p in sorted(bt.DATA.glob("*.json"))]
+    towns = bt.released([json.loads(p.read_text()) for p in sorted(bt.DATA.glob("*.json"))])
     order = ["plymouth", "hingham", "scituate", "marshfield", "duxbury", "milton", "cohasset",
              "hull", "norwell", "hanover", "pembroke", "kingston", "weymouth"]
     towns.sort(key=lambda t: order.index(t["slug"]) if t["slug"] in order else len(order))

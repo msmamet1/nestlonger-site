@@ -104,7 +104,7 @@ def page():
     e = html.escape
     order = [s["id"] for s in SOURCES]
     c = lambda ids: bt.cite(ids, order)
-    published = {p.stem for p in bt.DATA.glob("*.json")}
+    published = {t["slug"] for t in bt.released([json.loads(p.read_text()) for p in bt.DATA.glob("*.json")])}
     tot_apps = sum(t["apps"] for t in TOWNS)
     tot_appr = sum(t["appr"] for t in TOWNS)
     title = "ADU permits on the South Shore of Massachusetts, town by town"

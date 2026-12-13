@@ -216,6 +216,9 @@ def validate(meta, body, slug):
         if not entry.get("name") or not entry.get("url"):
             raise PostError(f"{slug}: every 'sources' item needs 'name' and 'url'")
 
+    if meta.get("release") not in (None, "staged"):
+        raise PostError(f"{slug}: 'release' must be 'staged' or absent")
+
     meta["_date"] = date
     meta["_updated"] = updated
     return meta
@@ -427,6 +430,9 @@ def render_post(post, template, published):
     robots = ""
     if post["future"]:
         robots = '  <meta name="robots" content="noindex, nofollow" />\n'
+    elif post["staged"]:
+        robots = ('  <meta name="robots" content="noindex" />\n'
+                  '  <meta name="nl-release" content="staged" />\n')
     tokens = {
         "@@ROBOTS@@": robots.rstrip("\n"),
         "@@TITLE@@": html.escape(post["title"], quote=True),
@@ -591,14 +597,17 @@ def main():
                 "og_image": og_image(meta),
                 "body_html": render_body(body),
                 "future": date > TODAY,
+                "staged": meta.get("release") == "staged",
             })
 
     current_slugs = {p["slug"] for p in posts}
     clean_stale(current_slugs)
 
-    # Published = not future-dated. Newest first, slug as a stable tie-break.
+    # Published = not future-dated and not staged (publishing pace: a staged
+    # post is live with noindex and kept out of the index, llms.txt and the
+    # sitemap until `release: staged` is removed). Newest first, slug tie-break.
     published = sorted(
-        (p for p in posts if not p["future"]),
+        (p for p in posts if not p["future"] and not p["staged"]),
         key=lambda p: (p["date"], p["slug"]),
         reverse=True,
     )
@@ -607,7 +616,8 @@ def main():
         html_out = render_post(post, template, published)
         out_path = ROOT / "blog" / f"{post['slug']}.html"
         out_path.write_text(html_out, encoding="utf-8")
-        state = "draft (noindex, future date)" if post["future"] else "published"
+        state = ("draft (noindex, future date)" if post["future"]
+                 else "staged (noindex, not listed)" if post["staged"] else "published")
         print(f"  wrote blog/{post['slug']}.html ({state})")
 
     update_index(published)
