@@ -1,0 +1,429 @@
+{
+  "slug": "scituate",
+  "name": "Scituate",
+  "region": "South Shore",
+  "checked": "2026-12-13",
+  "release": "staged",
+  "summary": "Scituate's Council on Aging runs the Senior Center on First Parish Road, with rides in town and to medical appointments as far as Boston, a lunch program and outreach help with benefit applications, and Old Colony Elder Services in Brockton is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Scituate Council on Aging (Scituate Senior Center)",
+    "listed_as": "Scituate Senior Center, at 27 Brook Street, (781) 545-8722",
+    "address": "333 First Parish Road, Scituate, MA 02066",
+    "phone": "(781) 545-8870",
+    "url": "https://www.scituatema.gov/1526/Council-on-Aging",
+    "hours": "Monday to Thursday 8:30 a.m. to 4:30 p.m., Friday 8:30 a.m. to 3:00 p.m.",
+    "src": [
+      "state-coa",
+      "town"
+    ]
+  },
+  "services": [
+    {
+      "text": "The town's page gives the Senior Center's mission as promoting the physical, intellectual and emotional wellness of Scituate's older adults, and says lunch and other programs need signing up in advance. Calling the main number, (781) 545-8870, plays a message that routes you to the right staff member, or press 0 for the front desk.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "The Council gives rides to Scituate adults 60 and older and to people who meet ADA requirements: general rides within Scituate as it is able, and rides to medical appointments in the area, out of town as far as Boston. Call the transportation coordinator at (781) 545-8872; rides within town need at least 2 days' notice and out-of-town medical rides at least 5. New riders first ask for and sign a brochure. There is a scheduled market trip to Shaw's on Wednesdays.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "GATRA GO On Demand Seacoast has replaced the SLOOP route: call 800-698-7676 or use the GATRA GO app to book a pickup at home along the former SLOOP route, Monday to Friday 7:30 a.m. to 5:30 p.m., Saturday 9 a.m. to 5 p.m. and Sunday noon to 5 p.m. The town lists rides at $2 each way, and the Senior Center will help with the app or the call.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "Outreach staff help residents 60 and older and disabled adults apply for financial, housing and benefit help, including SNAP, fuel assistance, public housing and medical insurance, and refer to South Shore Elder Services' Meals on Wheels and the Scituate Food Pantry, as the town's page names them.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "A SHINE volunteer counselor helps people turning 65 or older with Medicare and health insurance questions; local attorneys give complimentary appointments once a month; and the Town Nurse comes on the second Friday of each month for blood pressure checks and other questions, including B-12 shots for those eligible.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "Lunch at the Senior Center is by reservation, made at least 2 days ahead and no more than two weeks ahead, for yourself and one other person and up to two dates at a time; cancel a day ahead so someone on the wait list can come.",
+      "src": [
+        "town-lunch"
+      ]
+    }
+  ],
+  "asap": {
+    "name": "Old Colony Elder Services, Inc.",
+    "address": "144 Main St., Brockton, MA 02301",
+    "phone": "(508) 584-1561",
+    "url": "https://www.ocesma.org/",
+    "src": [
+      "state-asap"
+    ]
+  },
+  "sources": [
+    {
+      "id": "town",
+      "name": "Town of Scituate, \"Council on Aging\", scituatema.gov",
+      "url": "https://www.scituatema.gov/1526/Council-on-Aging"
+    },
+    {
+      "id": "town-lunch",
+      "name": "Town of Scituate, \"Senior Center Lunch Program\", scituatema.gov",
+      "url": "https://www.scituatema.gov/1606/Senior-Center-Lunch-Program"
+    }
+  ],
+  "home_health": {
+    "read": "2026-12-13",
+    "dataset_modified": "2026-09-21",
+    "zips": [
+      "02066"
+    ],
+    "agencies": [
+      {
+        "ccn": "227496",
+        "name": "Able Home Care, LLC",
+        "city": "Peabody",
+        "state": "MA",
+        "phone": "(781) 581-1181",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "home health aides"
+        ],
+        "star": "2",
+        "star_note": null
+      },
+      {
+        "ccn": "227203",
+        "name": "AccentCare Home Health of Massachusetts",
+        "city": "Fall River",
+        "state": "MA",
+        "phone": "(781) 551-5600",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227447",
+        "name": "Aveanna Healthcare",
+        "city": "Brockton",
+        "state": "MA",
+        "phone": "(508) 586-9700",
+        "services": [
+          "nursing",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227537",
+        "name": "BAYADA Home Health Care Inc",
+        "city": "Plymouth",
+        "state": "MA",
+        "phone": "(508) 830-0999",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227269",
+        "name": "Caretenders",
+        "city": "Needham Heights",
+        "state": "MA",
+        "phone": "(617) 332-5015",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227241",
+        "name": "CROI Health",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(781) 659-2342",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227475",
+        "name": "Elara Caring",
+        "city": "Braintree",
+        "state": "MA",
+        "phone": "(617) 969-7517",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "5",
+        "star_note": null
+      },
+      {
+        "ccn": "227776",
+        "name": "Home Sweet Home Health Services LLC",
+        "city": "Hull",
+        "state": "MA",
+        "phone": "(718) 773-8337",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227207",
+        "name": "Mass General Brigham Home Care, Inc",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 290-4000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227050",
+        "name": "Metrowest HomeCare and Hospice, an Amedisys Company",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 383-7000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227474",
+        "name": "Northeast Arc Inc",
+        "city": "Danvers",
+        "state": "MA",
+        "phone": "(978) 762-4878",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "medical social services"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227569",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227082",
+        "name": "South Shore Visiting Nurse Association",
+        "city": "Rockland",
+        "state": "MA",
+        "phone": "(781) 624-7822",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227098",
+        "name": "VNA Care Network",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(800) 728-1862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227713",
+        "name": "Zem Health Systems LLC",
+        "city": "Brockton",
+        "state": "MA",
+        "phone": "(617) 501-0681",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      }
+    ]
+  },
+  "hospice": {
+    "read": "2026-12-13",
+    "dataset_modified": "2026-11-05",
+    "zips": [
+      "02066"
+    ],
+    "hospices": [
+      {
+        "ccn": "221578",
+        "name": "AccentCare Hospice & Palliative Care of Massachuse",
+        "city": "Norwood",
+        "state": "MA",
+        "phone": "(866) 670-9449"
+      },
+      {
+        "ccn": "221566",
+        "name": "Ascend Hospice",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 229-8390"
+      },
+      {
+        "ccn": "221610",
+        "name": "Autumn Hospice",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(781) 480-1445"
+      },
+      {
+        "ccn": "221544",
+        "name": "Beacon Hospice, an Amedisys Company",
+        "city": "Charlestown",
+        "state": "MA",
+        "phone": "(617) 242-4872"
+      },
+      {
+        "ccn": "221522",
+        "name": "Care Dimensions, Inc",
+        "city": "Danvers",
+        "state": "MA",
+        "phone": "(978) 822-3846"
+      },
+      {
+        "ccn": "221611",
+        "name": "Caring Hospice Services of Massachusetts LLC",
+        "city": "Norwood",
+        "state": "MA",
+        "phone": "(732) 901-6600"
+      },
+      {
+        "ccn": "221520",
+        "name": "Cranberry Hospice",
+        "city": "Plymouth",
+        "state": "MA",
+        "phone": "(508) 746-0215"
+      },
+      {
+        "ccn": "221583",
+        "name": "CROI Health",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(781) 659-2342"
+      },
+      {
+        "ccn": "221596",
+        "name": "Hebrew SeniorLife Hospice Care, Inc",
+        "city": "Dedham",
+        "state": "MA",
+        "phone": "(781) 234-9950"
+      },
+      {
+        "ccn": "221512",
+        "name": "Hopehealth Hospice & Palliative Care",
+        "city": "Attleboro",
+        "state": "MA",
+        "phone": "(508) 957-0200"
+      },
+      {
+        "ccn": "221514",
+        "name": "Old Colony Hospice, Inc",
+        "city": "West Bridgewater",
+        "state": "MA",
+        "phone": "(781) 341-4145"
+      },
+      {
+        "ccn": "221619",
+        "name": "Sunset Hospice",
+        "city": "Middleborough",
+        "state": "MA",
+        "phone": "(774) 419-2029"
+      },
+      {
+        "ccn": "221622",
+        "name": "Tides Hospice, LLC",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(774) 218-4095"
+      }
+    ]
+  }
+}
