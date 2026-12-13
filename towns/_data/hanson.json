@@ -1,0 +1,104 @@
+{
+  "slug": "hanson",
+  "name": "Hanson",
+  "region": "South Shore",
+  "checked": "2026-12-13",
+  "release": "staged",
+  "summary": "Hanson added its ADU rules, Section VI.B.1h of the zoning bylaw, at the May 5, 2025 Annual Town Meeting (Article 22), and the Attorney General partly approved them on October 16, 2025. One ADU of up to 900 square feet, and no more than half the house, is allowed by right on a lot in a single-family district; every ADU goes through site plan review with the Zoning Board of Appeals, and a second ADU needs a special permit.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "One ADU on any lot in a single-family residential zoning district, inside the main house or in a detached building on the same lot (Section VI.B.1h (C)(1) and (2)). The Attorney General's summary says the bylaw allows ADUs in those districts and prohibits them in all other zoning districts.",
+      "src": [
+        "ag-2025"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "No larger than half the gross floor area of the main house or 900 square feet, whichever is smaller (Section VI.B.1h (B), definition of Accessory Dwelling Unit), and no greater than 900 square feet in any case (Section VI.B.1h (C)(4)). The same as the state cap.",
+      "src": [
+        "ag-2025",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One by right. Another ADU on the same lot needs a special permit from the Zoning Board of Appeals (Section VI.B.1h (C)(2)), and a secondary unit needs at least 40,000 square feet of land and has to meet every zoning setback (Section VI.B.1h (C)(14)).",
+      "src": [
+        "ag-2025"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "One dedicated space for the ADU, in a driveway or a garage, and none if the ADU is within 0.5 mile of a transit station as the state regulations define it (Section VI.B.1h (C)(5)).",
+      "src": [
+        "ag-2025",
+        "state-reg"
+      ]
+    },
+    {
+      "label": "Buildings that cannot be an ADU",
+      "value": "Sheds, greenhouses and chicken coops cannot be used for an ADU (Section VI.B.1h (C)(1)). A detached ADU has to meet the setbacks and height limit for homes in its district (Section VI.B.1h (C)(6) and (8), as the Attorney General left them).",
+      "src": [
+        "ag-2025"
+      ]
+    },
+    {
+      "label": "Septic, wells and rentals",
+      "value": "The Board of Health has to approve or confirm that the septic system and any well can serve the ADU (Section VI.B.1h (C)(9)). An ADU cannot be a short-term rental, a stay of 31 days or less under the state definition the bylaw uses (Section VI.B.1h (B) and (C)(15)).",
+      "src": [
+        "ag-2025"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Ask the Board of Health to approve or confirm the septic system and any well for the ADU (Section VI.B.1h (C)(9)).",
+      "src": [
+        "ag-2025"
+      ]
+    },
+    {
+      "text": "Apply to the Zoning Board of Appeals for site plan review, which every ADU needs, under the site plan section VII(G) of the bylaw. The board is to waive the parts of site plan review that do not fit an ADU and may add reasonable conditions (Section VI.B.1h (D)(1)).",
+      "src": [
+        "ag-2025"
+      ]
+    },
+    {
+      "text": "For a second ADU on the lot, apply to the Zoning Board of Appeals for a special permit (Section VI.B.1h (C)(2) and (14)).",
+      "src": [
+        "ag-2025"
+      ]
+    },
+    {
+      "text": "Then apply for a building permit; every ADU needs one and has to meet the state building and fire codes (Section VI.B.1h (C)(7)).",
+      "src": [
+        "ag-2025",
+        "state-faq"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "The Attorney General struck four parts of the vote as conflicting with the state law: the words \"one family\" and \"single-family\" in the purpose and design sections, so the rules apply to an ADU on a lot with any main house; the words \"single family\" in the setback and height rules for a detached ADU and the sentence sending an ADU that misses a setback to a variance; the special permit for an ADU attached to a pre-existing nonconforming house (Section VI.B.1h (C)(13)); and the ban on \"seasonal\" rentals, leaving only the short-term rental ban. The bylaw text posted with the decision is the vote as passed, so it still shows the struck words.",
+      "src": [
+        "ag-2025"
+      ]
+    },
+    {
+      "text": "Site plan review: the Attorney General approved it but wrote that for an ADU allowed by right the board can only set reasonable terms and cannot use review to deny the ADU, and that setbacks and height cannot be stricter than for the main house, a single-family home or an accessory building in the district, whichever rule is the least strict (760 CMR 71.03). Hanson's 2026 Town Meeting records could not be read from the town site, so a later change to Section VI.B.1h is not ruled out; confirm with the town.",
+      "src": [
+        "ag-2025",
+        "state-reg"
+      ]
+    }
+  ],
+  "town_page": "https://www.hanson-ma.gov/sites/g/files/vyhlif3231/f/uploads/ag_ltr_and_bylaw_with_edits.pdf",
+  "sources": [
+    {
+      "id": "ag-2025",
+      "name": "Office of the Attorney General, decision on the Hanson Annual Town Meeting of May 5, 2025, Case 11796, Article 22 (Accessory Dwelling Units) partly approved October 16, 2025, with the Planning Board's text of Section VI.B.1h as voted",
+      "url": "https://www.hanson-ma.gov/sites/g/files/vyhlif3231/f/uploads/ag_ltr_and_bylaw_with_edits.pdf"
+    }
+  ]
+}

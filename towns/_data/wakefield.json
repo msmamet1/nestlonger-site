@@ -1,0 +1,96 @@
+{
+  "slug": "wakefield",
+  "name": "Wakefield",
+  "region": "Greater Boston",
+  "checked": "2026-12-13",
+  "release": "staged",
+  "summary": "Wakefield's ADU rules are Section 8.1 of its recodified zoning bylaw, approved by the November 8, 2025 Special Town Meeting and posted as amended after the Attorney General's decision of April 2026; Section 8.1 carries over the rules voted at the May 5, 2025 Annual Town Meeting. One ADU of up to 900 square feet, and no more than half the house, is allowed by right, with no owner occupancy rule; the Zoning Board of Appeals can allow up to 1,200 square feet by special permit.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "One protected-use ADU per lot in a single-family residential zoning district, as an accessory use to the main house, with no special permit (Sections 8.1.3 (1) and 8.1.4 (1)). No additional ADU is allowed on the lot, by variance or special permit.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "No larger than 900 square feet or half the gross floor area of the main house, whichever is smaller. The Zoning Board of Appeals can allow up to 1,200 square feet by special permit (Section 8.1.4 (3)). Garage space under a detached ADU does not count unless it is dedicated to the ADU (Section 8.1.4 (9)).",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Owner occupancy and tenants",
+      "value": "None. The bylaw bars owner occupancy rules, bedroom limits, limits on the number of tenants and family-only tenancy for the ADU and the main house (Section 8.1.4 (2)).",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "One space on the lot, or none if any part of the lot is within 0.5 mile of a transit station (Section 8.1.5). An ADU that needs a parking space also needs site plan approval from the Zoning Board of Appeals (Section 8.1.3 (5)).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Setbacks and lot rules",
+      "value": "An attached ADU meets the main house's setbacks; a detached ADU meets the accessory building setbacks in Section 4.2.8. Building coverage, floor area ratio and minimum lot size do not apply to an ADU (Section 8.1.4 (6) and (7)). A detached ADU can be a modular unit on a foundation (Section 8.1.4 (10)).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Rentals and old accessory apartments",
+      "value": "Neither the ADU nor the main house can be a short-term rental, which the bylaw defines as a rental of 31 days or less (Section 8.1.4 (4) and Section 11). An accessory apartment approved earlier by special permit or variance now counts as the lot's protected-use ADU, free of that permit's conditions such as owner occupancy (Section 8.1.3 (3)).",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Apply to the Building Inspector for a building permit, with a site plan, floor plans and elevations showing every interior and exterior change (Section 8.1.3 (2)).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "If the ADU needs a parking space, apply to the Zoning Board of Appeals for site plan approval, which cannot set unreasonable conditions on an ADU allowed by right (Section 8.1.3 (5)).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "For an ADU larger than the cap, up to 1,200 square feet, or relief from setbacks, apply to the Zoning Board of Appeals for a special permit (Sections 8.1.3 (6) and 8.1.4 (3)). A lot in a floodplain district also follows Section 9.1 (Section 8.1.3 (4)).",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "The Attorney General approved Section 8.1 as carried over and pointed back to the comments in its August 25, 2025 decision on the 2025 ADU vote (Case 11836), including on dimensional rules: setbacks and other dimensional rules cannot be stricter for an ADU than for the main house, a single-family home or an accessory building in the district, whichever rule is the least strict (760 CMR 71.03). The town was told to consult Town Counsel when applying Section 8.1.",
+      "src": [
+        "ag-2026",
+        "state-reg"
+      ]
+    }
+  ],
+  "town_page": "https://www.wakefieldma.gov/807/Zoning-Recodification",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Wakefield, Zoning Bylaw, Section 8.1 Accessory Dwelling Units and Section 11 definitions, approved by Town Meeting November 8, 2025, amended in accordance with the Attorney General's decision April 28, 2026",
+      "url": "https://www.wakefieldma.gov/DocumentCenter/View/2639/Zoning-Recodification-Bylaw-Town-Meeting-November-2026-PDF"
+    },
+    {
+      "id": "ag-2026",
+      "name": "Office of the Attorney General, decision of April 24, 2026 partly approving Article 11 of the Wakefield Special Town Meeting of November 8, 2025 (zoning recodification), with the Town Clerk's notice of April 29, 2026",
+      "url": "https://www.wakefieldma.gov/DocumentCenter/View/2650/Zoning-Recodification-Bylaw-Letter-PDF"
+    }
+  ]
+}
