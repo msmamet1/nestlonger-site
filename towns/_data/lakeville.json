@@ -1,0 +1,73 @@
+{
+  "slug": "lakeville",
+  "name": "Lakeville",
+  "region": "Southeastern Massachusetts",
+  "checked": "2026-12-13",
+  "release": "staged",
+  "summary": "Lakeville rewrote its ADU rules at the November 12, 2024 Special Town Meeting, approved by the Attorney General on June 2, 2025, and tied its ADU definition to the state's protected-use ADU regulations at the June 9, 2025 Annual Town Meeting. One ADU, up to 900 square feet or half the house, follows the state law; building one needs Planning Board site plan review, and a second ADU on the lot needs a special permit from the Board of Appeals.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "One ADU follows the state law, which bars a special permit for a single ADU in a single-family district. Lakeville's definition in Section 270-2.1 copies the state definition and, since the June 9, 2025 Annual Town Meeting (Article 13), adds that an ADU \"is subject to the 760 CMR 71.00 Protected Use ADU's\", the state regulations.",
+      "src": ["ag-2025-09", "state-adu"]
+    },
+    {
+      "label": "Size cap",
+      "value": "No larger than 900 square feet or half the gross floor area of the main house, whichever is smaller, the same as the state cap (Section 270-2.1, as added under Article 16 of the November 12, 2024 Special Town Meeting).",
+      "src": ["ag-2024", "state-adu"]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One under the state law. Building more than one ADU on a single lot needs a special permit from the Board of Appeals (Section 270-7.4 B, added under Article 16).",
+      "src": ["ag-2024"]
+    },
+    {
+      "label": "Site plan review",
+      "value": "New construction of a single ADU needs site plan review from the Planning Board (Section 270-6.7 C(7), added under Article 16 and kept when Article 15 of the June 9, 2025 Annual Town Meeting rewrote that section). The bylaw does not say which parts of the site plan rules apply to an ADU; see the note below.",
+      "src": ["ag-2024", "ag-2025-09"]
+    },
+    {
+      "label": "Parking and owner occupancy",
+      "value": "The Attorney General's summary of the ADU articles names no parking or owner occupancy rule for ADUs. The state law sets the limits: no owner occupancy requirement, at most one added parking space, and none within 0.5 miles of a commuter rail, subway, ferry or bus station.",
+      "src": ["ag-2024", "state-adu"]
+    },
+    {
+      "label": "Garages and sheds",
+      "value": "Article 18 of the same 2024 meeting caps accessory buildings by lot size (from 300 square feet where the lot is smaller than 10,000 square feet up to 2,500 where it is at least 280,000) and needs a Board of Appeals special permit above that cap (Section 270-6.3 C). The Attorney General wrote that the town cannot apply that special permit or minimum lot size to a protected-use ADU.",
+      "src": ["ag-2024"]
+    }
+  ],
+  "process": [
+    {
+      "text": "Apply to the Planning Board for site plan review of a new ADU (Section 270-6.7). The Planning Board acts within 21 days of the close of the public hearing (Section 270-6.7 H(1)).",
+      "src": ["ag-2024"]
+    },
+    {
+      "text": "For a second ADU on the lot, apply to the Board of Appeals for a special permit (Section 270-7.4 B).",
+      "src": ["ag-2024"]
+    },
+    {
+      "text": "Then apply for a building permit; every ADU needs one and has to meet local codes.",
+      "src": ["state-faq"]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "Site plan review: the Attorney General approved the ADU articles but wrote that the off-site improvement payments in Section 270-6.7 (F)(12) would likely be an unreasonable regulation of a protected-use ADU, that the Planning Board's power to disapprove a site plan in Section 270-6.7 (H)(1) cannot be applied to one, and that any review must be clear and objective under 760 CMR 71.03. The town was told to consult Town Counsel; no later Town Meeting vote on ADUs was found in the 2025 and 2026 meeting records.",
+      "src": ["ag-2024", "state-reg"]
+    }
+  ],
+  "town_page": "https://www.lakevillema.org/413/Town-Code-General-Zoning-By-Laws-and-Zon",
+  "sources": [
+    {
+      "id": "ag-2024",
+      "name": "Office of the Attorney General, decision on the Lakeville Special Town Meeting of November 12, 2024, Case 11676, Articles 16 and 18 (ADUs and accessory buildings) approved June 2, 2025, with the Town Clerk's posting",
+      "url": "https://www.lakevillema.org/DocumentCenter/View/1017"
+    },
+    {
+      "id": "ag-2025-09",
+      "name": "Office of the Attorney General, decision on the Lakeville Annual Town Meeting of June 9, 2025, Case 11941, Articles 13 and 15 (Zoning) approved September 3, 2025, with the certified votes",
+      "url": "https://www.lakevillema.org/DocumentCenter/View/1016"
+    }
+  ]
+}
