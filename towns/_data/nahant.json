@@ -1,0 +1,69 @@
+{
+  "slug": "nahant",
+  "name": "Nahant",
+  "region": "Greater Boston",
+  "checked": "2026-12-13",
+  "release": "staged",
+  "summary": "Nahant added Section 15, \"Nahant Protected Use Accessory Dwelling Units\", at the May 17, 2025 Annual Town Meeting (Article 24). The Attorney General approved it on October 24, 2025 but struck seven parts, including the one-space parking rule, the 30-foot height cap for detached units and the ban on rentals shorter than three months. One ADU is allowed by right in every district except the Natural Resource district, and short-term rentals stay banned.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Article 24 changed the Table of Use Regulations (Section 4.13) to allow a protected-use ADU by right in every zoning district except the Natural Resource (NR) district. The Attorney General approved the NR prohibition because single-family homes are not allowed there either. The Building Inspector issues the building permit for the ADU (Section 15.04 (2)).",
+      "src": ["ag-2025"]
+    },
+    {
+      "label": "Which lots",
+      "value": "The town's text tied ADUs to single-family dwellings. The Attorney General struck every \"single-family\" reference in Section 15 and the requirement that the main house already exist, so an ADU is allowed on any lot with a principal dwelling where the state law protects it.",
+      "src": ["ag-2025", "state-reg"]
+    },
+    {
+      "label": "Size",
+      "value": "Section 15.04 (2)(a) sets the size limit and says an ADU, once added, \"shall not be enlarged\". The Attorney General struck the part that left garages, unfinished attics and basements, unenclosed porches and decks out of the floor area count. The decision does not state the town's number; the state cap of 900 square feet or half the main house, whichever is smaller, is the least a town can allow.",
+      "src": ["ag-2025", "state-adu"]
+    },
+    {
+      "label": "Renting it out",
+      "value": "The ban on using an ADU as a short-term rental stands (Section 15.04 (2)(d)). The rest of that subsection, which barred boarding, lodging and other commercial use and required leases of at least three months, was struck.",
+      "src": ["ag-2025"]
+    },
+    {
+      "label": "Selling it separately",
+      "value": "An ADU cannot be sold apart from the main house (Sections 15.04 (2)(c) and 15.05 (1)). The Attorney General approved this as a rule on use rather than ownership, and told the town to be ready to defend it if it is challenged.",
+      "src": ["ag-2025"]
+    },
+    {
+      "label": "Parking, height and setbacks",
+      "value": "All three of the town's limits were struck. The Attorney General struck the one-space parking rule, finding that Nahant has MBTA bus service and that the state bars any ADU parking requirement within 0.5 miles of a bus station; the town had argued it has bus stops but no station. The 30-foot cap on a detached ADU went because the R-1 district allows a one-family house up to 35 feet, and the state regulations give an ADU the same height a house may have in the district. The rule applying single-family setbacks to an ADU was struck on the same ground.",
+      "src": ["ag-2025", "state-adu"]
+    }
+  ],
+  "process": [
+    {
+      "text": "The property owners of record apply. The application must be signed by every holder of record title and include a copy of the deed (Section 15.03 (5)); the Attorney General approved this but told the town to apply it case by case and in line with the state regulations.",
+      "src": ["ag-2025"]
+    },
+    {
+      "text": "The Building Inspector issues the building permit authorizing the ADU (Section 15.04 (2)). Every ADU needs one and has to meet local codes.",
+      "src": ["ag-2025", "state-faq"]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "The town's posted zoning bylaw, updated March 11, 2026, lists Section 15 as revised at the May 17, 2025 meeting, but the full text of Section 15 could not be read for this page, so the numeric size limit is not stated here. Ask the Building Department for the current Section 15 before you draw plans. The Attorney General also told the town that every approved rule stays subject to a reasonableness review as applied to a particular ADU, and to consult Town Counsel and the state housing office.",
+      "src": ["town-zoning", "ag-2025"]
+    }
+  ],
+  "town_page": "https://nahant.org/wp-content/uploads/2023/01/ZONING-BYLAWS-2025_.pdf",
+  "sources": [
+    {
+      "id": "ag-2025",
+      "name": "Office of the Attorney General, decision on the Nahant Annual Town Meeting of May 17, 2025, Case 11926, Article 24 (Protected Use Accessory Dwelling Units) approved in part October 24, 2025, as posted by the town",
+      "url": "https://nahant.org/wp-content/uploads/2026/03/Nahant11926A__ADU-decision-003.pdf"
+    },
+    {
+      "id": "town-zoning",
+      "name": "Town of Nahant, Zoning Bylaws, updated March 11, 2026 (table of contents, Section 15, Rev. ATM 5-17-2025)",
+      "url": "https://nahant.org/wp-content/uploads/2023/01/ZONING-BYLAWS-2025_.pdf"
+    }
+  ]
+}
