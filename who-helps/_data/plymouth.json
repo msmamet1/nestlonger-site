@@ -12,24 +12,505 @@
     "phone": "(508) 830-4230",
     "url": "https://www.plymouth-ma.gov/245/Center-for-Active-Living",
     "hours": "Monday, Wednesday, Thursday and Friday 8:00 a.m. to 4:00 p.m.; Tuesday 8:00 a.m. to 7:00 p.m.",
-    "src": ["state-coa", "town"]
+    "src": [
+      "state-coa",
+      "town"
+    ]
   },
   "services": [
-    {"text": "The Center for Active Living, which the town calls CAL, is Plymouth's senior center and a division of the town's Health and Human Services Department.", "src": ["town"]},
-    {"text": "Its Social Outreach Workers help residents age 59 and a half and older find and apply for supportive services, including SNAP food assistance and fuel assistance.", "src": ["town"]},
-    {"text": "CAL provides Meals on Wheels, AARP tax preparation, and consultations on legal services and on health insurance through SHINE, the state's health insurance counseling program.", "src": ["town"]},
-    {"text": "Through its CAL Express program, CAL sponsors GATRA Dial-A-Ride trips: Plymouth residents age 60 and older who are CAL members ride free anywhere in Plymouth, including to medical appointments and grocery stores.", "src": ["town"]},
-    {"text": "Membership is free. The membership form is on the town's page; bring it to the front desk at 44 Nook Road to get a member card.", "src": ["town"]},
-    {"text": "The town's page also links its pages on fuel assistance, Medicare information, subsidized senior housing inquiries and transportation, and a monthly newsletter.", "src": ["town"]}
+    {
+      "text": "The Center for Active Living, which the town calls CAL, is Plymouth's senior center and a division of the town's Health and Human Services Department.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "Its Social Outreach Workers help residents age 59 and a half and older find and apply for supportive services, including SNAP food assistance and fuel assistance.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "CAL provides Meals on Wheels, AARP tax preparation, and consultations on legal services and on health insurance through SHINE, the state's health insurance counseling program.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "Through its CAL Express program, CAL sponsors GATRA Dial-A-Ride trips: Plymouth residents age 60 and older who are CAL members ride free anywhere in Plymouth, including to medical appointments and grocery stores.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "Membership is free. The membership form is on the town's page; bring it to the front desk at 44 Nook Road to get a member card.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "The town's page also links its pages on fuel assistance, Medicare information, subsidized senior housing inquiries and transportation, and a monthly newsletter.",
+      "src": [
+        "town"
+      ]
+    }
   ],
   "asap": {
     "name": "Old Colony Elder Services, Inc.",
     "address": "144 Main St., Brockton, MA 02301",
     "phone": "(508) 584-1561",
     "url": "https://www.ocesma.org/",
-    "src": ["state-asap"]
+    "src": [
+      "state-asap"
+    ]
   },
   "sources": [
-    {"id": "town", "name": "Town of Plymouth, \"Center for Active Living\", plymouth-ma.gov", "url": "https://www.plymouth-ma.gov/245/Center-for-Active-Living"}
-  ]
+    {
+      "id": "town",
+      "name": "Town of Plymouth, \"Center for Active Living\", plymouth-ma.gov",
+      "url": "https://www.plymouth-ma.gov/245/Center-for-Active-Living"
+    }
+  ],
+  "home_health": {
+    "read": "2026-12-12",
+    "dataset_modified": "2026-09-21",
+    "zips": [
+      "02360"
+    ],
+    "agencies": [
+      {
+        "ccn": "227496",
+        "name": "Able Home Care, LLC",
+        "city": "Peadoby",
+        "state": "MA",
+        "phone": "(781) 581-1181",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "home health aides"
+        ],
+        "star": "2",
+        "star_note": null
+      },
+      {
+        "ccn": "227211",
+        "name": "Amedisys Home Health Care",
+        "city": "Wakefield",
+        "state": "MA",
+        "phone": "(978) 685-2818",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227795",
+        "name": "Amore Home Health Care LLC",
+        "city": "Middleboro",
+        "state": "MA",
+        "phone": "(508) 947-2170",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227447",
+        "name": "Aveanna Healthcare",
+        "city": "Brockton",
+        "state": "MA",
+        "phone": "(508) 586-9700",
+        "services": [
+          "nursing",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227537",
+        "name": "BAYADA Home Health Care Inc",
+        "city": "Plymouth",
+        "state": "MA",
+        "phone": "(508) 830-0999",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227466",
+        "name": "BAYADA Home Health Care, Inc",
+        "city": "Hyannis",
+        "state": "MA",
+        "phone": "(508) 778-8800",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227534",
+        "name": "Blue Hills Therapeutics Inc",
+        "city": "Forestdale",
+        "state": "MA",
+        "phone": "(888) 619-7836",
+        "services": [
+          "nursing",
+          "physical therapy"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227605",
+        "name": "Brigham Home Care Services Inc",
+        "city": "Holbrook",
+        "state": "MA",
+        "phone": "(978) 930-1493",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227712",
+        "name": "Brockton Home Health Care Agency",
+        "city": "Brockton",
+        "state": "MA",
+        "phone": "(774) 259-7787",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": "1",
+        "star_note": null
+      },
+      {
+        "ccn": "227269",
+        "name": "Caretenders",
+        "city": "Needham Heights",
+        "state": "MA",
+        "phone": "(617) 332-5015",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227426",
+        "name": "CenterWell Home Health",
+        "city": "Sandwich",
+        "state": "MA",
+        "phone": "(508) 888-2932",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227241",
+        "name": "CROI Health",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(781) 659-2342",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227570",
+        "name": "Enhabit Home Health",
+        "city": "Lakeville",
+        "state": "MA",
+        "phone": "(774) 992-7068",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227776",
+        "name": "Home Sweet Home Health Services LLC",
+        "city": "Hull",
+        "state": "MA",
+        "phone": "(718) 773-8337",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227623",
+        "name": "Love and Mercy Home Healthcare LLC",
+        "city": "Dedham",
+        "state": "MA",
+        "phone": "(781) 326-6200",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227207",
+        "name": "Mass General Brigham Home Care, Inc",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 290-4000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227762",
+        "name": "Maya Home Health Care LLC",
+        "city": "Randolph",
+        "state": "MA",
+        "phone": "(781) 753-4678",
+        "services": [],
+        "star": "1.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227050",
+        "name": "Metrowest HomeCare and Hospice, an Amedisys Company",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 383-7000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227769",
+        "name": "National Home Health Care",
+        "city": "Stoughton",
+        "state": "MA",
+        "phone": "(781) 589-4496",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227569",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227520",
+        "name": "Relief Home Health Services, Inc",
+        "city": "Hyannis",
+        "state": "MA",
+        "phone": "(888) 817-5656",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "home health aides"
+        ],
+        "star": "1.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227082",
+        "name": "South Shore Visiting Nurse Association",
+        "city": "Rockland",
+        "state": "MA",
+        "phone": "(781) 624-7822",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227101",
+        "name": "Southcoast Visiting Nurse Association Inc",
+        "city": "Fairhaven",
+        "state": "MA",
+        "phone": "(508) 973-3420",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "307020",
+        "name": "Visiting Nurse Home Care & Hospice of Carroll County",
+        "city": "North Conway",
+        "state": "NH",
+        "phone": "(603) 356-7006",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227555",
+        "name": "Visiting Rehab and Nursing Services",
+        "city": "Mansfield",
+        "state": "MA",
+        "phone": "(781) 281-2235",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2",
+        "star_note": null
+      },
+      {
+        "ccn": "227067",
+        "name": "VNA of Cape Cod",
+        "city": "South Dennis",
+        "state": "MA",
+        "phone": "(508) 957-7400",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227456",
+        "name": "West River Home Health",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 707-9578",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      }
+    ]
+  }
 }

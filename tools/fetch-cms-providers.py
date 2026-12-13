@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Write the Medicare-certified home health agencies serving each who-helps town
+into its data file, from the CMS Provider Data Catalog.
+
+    python3 tools/fetch-cms-providers.py            # every who-helps/_data/*.json
+    python3 tools/fetch-cms-providers.py plymouth   # one town
+
+Run by hand at build time, not by CI; commit the data files it changes, then
+run tools/build-who-helps-towns.py (or tools/build-sitemap.py) to render.
+
+Sources (public, no key):
+- Home Health Care - Zip Codes (m5eg-upu5): which agency (CCN) serves which ZIP.
+- Home Health Care Agencies (6jpm-sxkc): name, office, phone, services offered
+  and the quality of patient care star rating, for each CCN.
+Both through https://data.cms.gov/provider-data/api/1/datastore/query/<id>/0.
+
+ZIP codes for a town: the "zips" already in its home_health block, or, when
+there are none, every 2020 Census ZIP Code Tabulation Area that covers at least
+10 percent of the town's land, from the Census 2020 ZCTA to county subdivision
+relationship file. A ZCTA that only clips the town's edge is left out, so a
+neighbouring city's agencies are not listed as serving the town.
+
+Writes, per town, "home_health": {"read", "dataset_modified", "zips", "agencies"}.
+Names and cities are converted from the CMS capitals to title case; every
+other value is as CMS publishes it. Standard library only.
+"""
+
+import json
+import re
+import sys
+import tempfile
+import urllib.parse
+import urllib.request
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "who-helps" / "_data"
+API = "https://data.cms.gov/provider-data/api/1"
+ZIPS, AGENCIES = "m5eg-upu5", "6jpm-sxkc"
+CENSUS = "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_cousub20_natl.txt"
+MIN_LAND_SHARE = 0.10
+UA = "nestlonger-site-build/1.0 (static site data fetch)"
+
+SERVICES = [
+    ("offers_nursing_care_services", "nursing"),
+    ("offers_physical_therapy_services", "physical therapy"),
+    ("offers_occupational_therapy_services", "occupational therapy"),
+    ("offers_speech_pathology_services", "speech therapy"),
+    ("offers_medical_social_services", "medical social services"),
+    ("offers_home_health_aide_services", "home health aides"),
+]
+KEEP_UPPER = {"VNA", "LLC", "ABP", "CROI", "MA", "HHA", "II", "III", "T", "N", "BAYADA", "USA"}
+SMALL = {"of", "and", "the", "an", "a", "at", "for", "in"}
+BRANDS = {"ACCENTCARE": "AccentCare", "CENTERWELL": "CenterWell", "SENIORLIFE": "SeniorLife",
+          "HOMECARE": "HomeCare"}
+
+
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read()
+
+
+def query(dataset, prop, value, fields=None):
+    rows, offset = [], 0
+    while True:
+        q = {"limit": 500, "offset": offset, "schema": "false", "keys": "true",
+             "conditions[0][property]": prop, "conditions[0][value]": value}
+        for i, f in enumerate(fields or []):
+            q[f"properties[{i}]"] = f
+        d = json.loads(get(f"{API}/datastore/query/{dataset}/0?{urllib.parse.urlencode(q)}"))
+        rows += d["results"]
+        offset += 500
+        if offset >= d["count"]:
+            return rows
+
+
+def modified(dataset):
+    return json.loads(get(f"{API}/metastore/schemas/dataset/items/{dataset}"))["modified"]
+
+
+def title(s):
+    s = re.sub(r"\s+,", ",", s.strip())
+    out = []
+    for i, w in enumerate(s.split()):
+        core = w.strip(",.")
+        tail = w[len(core):] if w.startswith(core) else ""
+        if core in BRANDS:
+            t = BRANDS[core]
+        elif core in KEEP_UPPER or core == "&":
+            t = core
+        elif "&" in core:
+            t = " & ".join(p.capitalize() for p in core.split("&"))
+        elif core == "INC":
+            t = "Inc"
+        elif i and core.lower() in SMALL:
+            t = core.lower()
+        else:
+            t = "-".join(p.capitalize() for p in core.split("-"))
+        out.append(t + tail)
+    return " ".join(out)
+
+
+def phone(d):
+    d = re.sub(r"\D", "", d)
+    return f"({d[:3]}) {d[3:6]}-{d[6:]}" if len(d) == 10 else ""
+
+
+_census = None
+
+
+def census_zips(town):
+    """ZCTAs covering at least MIN_LAND_SHARE of the Massachusetts town's land."""
+    global _census
+    if _census is None:
+        with tempfile.NamedTemporaryFile(suffix=".txt") as f:
+            f.write(get(CENSUS))
+            f.flush()
+            _census = Path(f.name).read_text(encoding="utf-8-sig").splitlines()
+    parts, total = {}, 0
+    for line in _census:
+        c = line.split("|")
+        names = (f"{town} town", f"{town} city", f"Town of {town} city")
+        if len(c) < 17 or not c[9].startswith("25") or c[10] not in names:
+            continue
+        total = int(c[11])
+        if c[1]:
+            parts[c[1]] = parts.get(c[1], 0) + int(c[16])
+    if not total:
+        sys.exit(f"{town}: no Census county subdivision found")
+    return sorted(z for z, a in parts.items() if a / total >= MIN_LAND_SHARE)
+
+
+def main():
+    only = set(sys.argv[1:])
+    files = [p for p in sorted(DATA.glob("*.json")) if not only or p.stem in only]
+    read = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    mod = max(modified(ZIPS), modified(AGENCIES))
+    ma = {r["cms_certification_number_ccn"]: r for r in query(AGENCIES, "state", "MA")}
+    for p in files:
+        t = json.loads(p.read_text())
+        zips = (t.get("home_health") or {}).get("zips") or census_zips(t["name"])
+        ccns = set()
+        for z in zips:
+            ccns |= {r["cms_certification_number_ccn"] for r in query(ZIPS, "zip_code", z)}
+        agencies = []
+        for c in sorted(ccns):
+            r = ma.get(c)
+            if r is None:
+                rows = query(AGENCIES, "cms_certification_number_ccn", c)
+                if not rows:
+                    print(f"  {t['slug']}: CCN {c} serves {zips} but has no agency row; left out")
+                    continue
+                r = ma[c] = rows[0]
+            star = r["quality_of_patient_care_star_rating"].strip()
+            agencies.append({
+                "ccn": c,
+                "name": title(r["provider_name"]),
+                "city": title(r["citytown"]),
+                "state": r["state"],
+                "phone": phone(r["telephone_number"]),
+                "services": [label for k, label in SERVICES if r.get(k) == "Yes"],
+                "star": star if star not in ("", "-") else None,
+                "star_note": None if star not in ("", "-") else r["footnote_for_quality_of_patient_care_star_rating"].strip(),
+            })
+        agencies.sort(key=lambda a: (a["name"].lower(), a["city"].lower()))
+        t["home_health"] = {"read": read, "dataset_modified": mod, "zips": zips, "agencies": agencies}
+        p.write_text(json.dumps(t, indent=2, ensure_ascii=False) + "\n")
+        print(f"{t['slug']}: ZIP {', '.join(zips)}, {len(ccns)} CCNs, {len(agencies)} agencies written")
+
+
+if __name__ == "__main__":
+    main()

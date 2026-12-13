@@ -60,6 +60,19 @@ STATE_SOURCES = [
 COA_ABOUT = ("The state describes Councils on Aging as municipal agencies that oversee local senior centers, "
              "each setting its own priorities from local needs and resources.")
 
+CMS_SOURCES = [
+    {"id": "cms-hh", "name": "Centers for Medicare & Medicaid Services, \"Home Health Care Agencies\", Provider Data Catalog, data.cms.gov",
+     "url": "https://data.cms.gov/provider-data/dataset/6jpm-sxkc"},
+    {"id": "cms-hh-zip", "name": "Centers for Medicare & Medicaid Services, \"Home Health Care - Zip Codes\", Provider Data Catalog, data.cms.gov",
+     "url": "https://data.cms.gov/provider-data/dataset/m5eg-upu5"},
+]
+CARE_COMPARE = "https://www.medicare.gov/care-compare/?providerType=HomeHealth"
+STAR_NOTES = {
+    "The number of patient episodes for this measure is too small to report.": "No rating: too few patients to report",
+    "This measure currently does not have data or provider has been certified/recertified for less than 6 months.": "No rating yet: certified recently or no data",
+}
+FOLD_OVER = 10
+
 ASAP_ABOUT = ("Services the state lists for every Aging Services Access Point include the home care program, "
               "home-delivered and group meals, Options Counseling on the services available nearby, "
               "and family caregiver support.")
@@ -94,11 +107,62 @@ def town_adu_exists(slug):
     return (ROOT / "towns" / "_data" / f"{slug}.json").exists()
 
 
+def services(a):
+    s = a["services"]
+    if not s:
+        return "Services not reported to CMS."
+    if len(s) == 6:
+        return "Offers all six service types CMS tracks."
+    return "Offers " + (", ".join(s[:-1]) + " and " + s[-1] if len(s) > 1 else s[0]) + "."
+
+
+def home_health(t, cite):
+    """The Medicare-certified home health agencies section, from CMS data."""
+    e = html.escape
+    hh = t.get("home_health")
+    if not hh or not hh["agencies"]:
+        return []
+    name, ag = t["name"], hh["agencies"]
+    n = len(ag)
+    zips = " and ".join(hh["zips"])
+    local = sum(a["city"].lower() == name.lower() for a in ag)
+    rated = sum(a["star"] is not None for a in ag)
+    read = bt.human(hh["read"])
+    ok = "<!-- claim-ok: CMS star rating quoted with source and date -->"
+    out = [f'        <h2 id="home-health">Medicare-certified home health agencies serving {e(name)}</h2>']
+    out.append(f'        <p>Home health is skilled nursing and therapy at home, ordered by a doctor, often after a hospital or rehab stay. '
+               f'Medicare\'s data lists {n} certified {"agency" if n == 1 else "agencies"} as serving {e(name)}\'s ZIP code {zips}; '
+               f'{"none has" if not local else ("one has" if local == 1 else f"{local} have")} an office in {e(name)}, and '
+               f'{rated} carry a CMS quality of patient care star rating, from 1 to 5.{cite(["cms-hh-zip", "cms-hh"])} {ok}</p>')
+    out.append(f'        <p>NestLonger has not checked or referred these agencies. Confirm an agency on Medicare\'s '
+               f'<a href="{CARE_COMPARE}">Care Compare</a>, ask your parent\'s doctor or discharge planner which agencies the order can go to, '
+               f'and use the <a href="../in-home-care.html#questions">Questions to ask an agency</a>.</p>')
+    rows = ['        <table>', '          <thead><tr><th scope="col">Agency and phone</th><th scope="col">CMS star rating</th></tr></thead>', '          <tbody>']
+    for a in ag:
+        city = a["city"] + ("" if a.get("state", "MA") == "MA" else f", {a['state']}")
+        ph = f'<a href="tel:{tel(a["phone"])}" style="white-space:nowrap">{e(a["phone"])}</a>' if a["phone"] else "Phone not listed"
+        star = f'{e(a["star"])} of 5 {ok}' if a["star"] else e(STAR_NOTES.get(a["star_note"] or "", "No rating published"))
+        rows.append(f'            <tr><td><strong>{e(a["name"])}</strong><br>{ph}<br><span class="nl-post-note">Office in {e(city)}. {e(services(a))}</span></td>'
+                    f'<td>{star}</td></tr>')
+    rows += ['          </tbody>', '        </table>']
+    if n > FOLD_OVER:
+        out.append('        <details class="nl-steps-fold">')
+        out.append(f'          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the {n} agencies</span><span class="nl-steps-fold-hide">Hide the {n} agencies</span></summary>')
+        out += ["  " + r for r in rows]
+        out.append('        </details>')
+    else:
+        out += rows
+    out.append(f'        <p class="nl-post-meta">Source: <a href="{CMS_SOURCES[1]["url"]}">CMS Home Health Care - Zip Codes</a> and '
+               f'<a href="{CMS_SOURCES[0]["url"]}">Home Health Care Agencies</a>, data.cms.gov, dataset updated {bt.human(hh["dataset_modified"])}, read {read}. '
+               f'Names are as CMS lists them, set in title case. {ok}</p>')
+    return out
+
+
 def page(t):
     e = html.escape
     slug, name = t["slug"], t["name"]
     src = f"who-helps/{slug}"
-    sources = t["sources"] + STATE_SOURCES
+    sources = t["sources"] + STATE_SOURCES + (CMS_SOURCES if t.get("home_health") else [])
     order = [s["id"] for s in sources]
     for item in t["services"] + [t["coa"], t["asap"]]:
         missing = set(item["src"]) - set(order)
@@ -110,6 +174,9 @@ def page(t):
     path = f"who-helps/{slug}.html"
     desc = (f"{name}'s Council on Aging and the regional Aging Services Access Point: "
             f"phone, address and what each offers, from the town and the state.")
+    if t.get("home_health"):
+        desc = (f"{name}'s Council on Aging, the regional Aging Services Access Point and the "
+                f"Medicare-certified home health agencies serving the town, from the town, the state and CMS.")
     office = lambda o, kind: {"@type": "GovernmentOffice" if kind == "coa" else "Organization",
                               "name": o["name"], "telephone": o["phone"], "url": o["url"],
                               "address": {"@type": "PostalAddress", "streetAddress": o["address"].split(",")[0],
@@ -170,13 +237,15 @@ def page(t):
     out.append(f'        <p class="nl-post-meta">Source: <a href="{e(STATE_SOURCES[1]["url"], quote=True)}">mass.gov, Find Your Regional Aging Services Access Point</a>, read {bt.human(t["checked"])}.</p>')
     out.append(f'        <p>{e(ASAP_ABOUT)}{cite(["state-asap"])}</p>')
 
+    out += home_health(t, cite)
+
     out.append('        <h2>What to ask when you call</h2>\n        <ol>')
     for h, b in ASK:
         out.append(f'          <li><strong>{e(h)}.</strong> {e(b)}</li>')
     out.append('        </ol>')
 
     out.append('        <h2>About this page</h2>')
-    out.append(f'        <p>NestLonger has not checked or referred these offices. The details are as the state and the town list them on the date above; call to confirm before you go. To correct or remove a listing, email <a href="mailto:hello@nestlonger.com">hello@nestlonger.com</a>.</p>')
+    out.append(f'        <p>NestLonger has not checked or referred these offices{" or agencies" if t.get("home_health") else ""}. The details are as the state{", CMS" if t.get("home_health") else ""} and the town list them on the date above; call to confirm before you go. To correct or remove a listing, email <a href="mailto:hello@nestlonger.com">hello@nestlonger.com</a>.</p>')
     more = []
     if town_adu_exists(slug):
         more.append(f'<a href="../towns/{slug}.html">accessory dwelling unit rules in {e(name)}</a>')

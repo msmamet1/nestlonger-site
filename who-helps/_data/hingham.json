@@ -12,24 +12,405 @@
     "phone": "(781) 741-1458",
     "url": "https://www.hingham-ma.gov/353/Elder-Services",
     "hours": "Monday, Wednesday and Thursday 7:30 a.m. to 5:00 p.m.; Tuesday 7:30 a.m. to 7:00 p.m.; closed Friday",
-    "src": ["state-coa", "town"]
+    "src": [
+      "state-coa",
+      "town"
+    ]
   },
   "services": [
-    {"text": "The Hingham Center for Active Living, which the town calls HCAL, serves Hingham residents 60 and older from a senior center next to Town Hall, with fitness, education, arts, support groups, wellness programs and day trips.", "src": ["town"]},
-    {"text": "HCAL's volunteer drivers take residents to local and nearby medical appointments Monday to Thursday, 8:00 a.m. to 2:00 p.m., and its shuttle van runs local errands such as shopping, the pharmacy and the library. Rides are booked by phone at least one week ahead, first come, first served, with no guarantee of a seat.", "src": ["town"]},
-    {"text": "The town's page describes the Medical Access Program: door-to-door, wheelchair-accessible rides to Boston and South Shore medical appointments, free of charge and funded under Title III-B of the Older Americans Act. HCAL's Outreach Coordinator checks who is eligible.", "src": ["town"]},
-    {"text": "From July 1, 2026, Old Colony Elder Services is the area provider of Meals on Wheels for Hingham residents in need, delivered five days a week; the town's page says to call Old Colony to ask. HCAL also serves a group lunch on Mondays and Wednesdays at noon and Tuesdays at 12:30.", "src": ["town"]},
-    {"text": "The town keeps an Exceptional Needs Registry so first responders called to a home know about a resident's particular circumstances, and its page lists the Plymouth County Sheriff's free Safety Assurance Program, which places a daily phone call to a participant at a time agreed in advance.", "src": ["town"]},
-    {"text": "The page also lists a property tax work-off program, help with SNAP, the state's common housing application and the senior circuit breaker tax credit, and a monthly newsletter, Central Times.", "src": ["town"]}
+    {
+      "text": "The Hingham Center for Active Living, which the town calls HCAL, serves Hingham residents 60 and older from a senior center next to Town Hall, with fitness, education, arts, support groups, wellness programs and day trips.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "HCAL's volunteer drivers take residents to local and nearby medical appointments Monday to Thursday, 8:00 a.m. to 2:00 p.m., and its shuttle van runs local errands such as shopping, the pharmacy and the library. Rides are booked by phone at least one week ahead, first come, first served, with no guarantee of a seat.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "The town's page describes the Medical Access Program: door-to-door, wheelchair-accessible rides to Boston and South Shore medical appointments, free of charge and funded under Title III-B of the Older Americans Act. HCAL's Outreach Coordinator checks who is eligible.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "From July 1, 2026, Old Colony Elder Services is the area provider of Meals on Wheels for Hingham residents in need, delivered five days a week; the town's page says to call Old Colony to ask. HCAL also serves a group lunch on Mondays and Wednesdays at noon and Tuesdays at 12:30.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "The town keeps an Exceptional Needs Registry so first responders called to a home know about a resident's particular circumstances, and its page lists the Plymouth County Sheriff's free Safety Assurance Program, which places a daily phone call to a participant at a time agreed in advance.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "The page also lists a property tax work-off program, help with SNAP, the state's common housing application and the senior circuit breaker tax credit, and a monthly newsletter, Central Times.",
+      "src": [
+        "town"
+      ]
+    }
   ],
   "asap": {
     "name": "Old Colony Elder Services, Inc.",
     "address": "144 Main St., Brockton, MA 02301",
     "phone": "(508) 584-1561",
     "url": "https://www.ocesma.org/",
-    "src": ["state-asap"]
+    "src": [
+      "state-asap"
+    ]
   },
   "sources": [
-    {"id": "town", "name": "Town of Hingham, \"Center for Active Living\" (Elder Services), hingham-ma.gov", "url": "https://www.hingham-ma.gov/353/Elder-Services"}
-  ]
+    {
+      "id": "town",
+      "name": "Town of Hingham, \"Center for Active Living\" (Elder Services), hingham-ma.gov",
+      "url": "https://www.hingham-ma.gov/353/Elder-Services"
+    }
+  ],
+  "home_health": {
+    "read": "2026-12-12",
+    "dataset_modified": "2026-09-21",
+    "zips": [
+      "02043"
+    ],
+    "agencies": [
+      {
+        "ccn": "227407",
+        "name": "Aveanna Healthcare",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 421-6800",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227537",
+        "name": "BAYADA Home Health Care Inc",
+        "city": "Plymouth",
+        "state": "MA",
+        "phone": "(508) 830-0999",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227694",
+        "name": "Bethel Health System LLC",
+        "city": "Boston",
+        "state": "MA",
+        "phone": "(617) 888-5875",
+        "services": [
+          "nursing",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227712",
+        "name": "Brockton Home Health Care Agency",
+        "city": "Brockton",
+        "state": "MA",
+        "phone": "(774) 259-7787",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": "1",
+        "star_note": null
+      },
+      {
+        "ccn": "227006",
+        "name": "Brockton VNA",
+        "city": "Brockton",
+        "state": "MA",
+        "phone": "(508) 587-2121",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "home health aides"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227269",
+        "name": "Caretenders",
+        "city": "Needham Heights",
+        "state": "MA",
+        "phone": "(617) 332-5015",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227241",
+        "name": "CROI Health",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(781) 659-2342",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227475",
+        "name": "Elara Caring",
+        "city": "Braintree",
+        "state": "MA",
+        "phone": "(617) 969-7517",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "5",
+        "star_note": null
+      },
+      {
+        "ccn": "227500",
+        "name": "Enhabit Home Health",
+        "city": "Wilmington",
+        "state": "MA",
+        "phone": "(205) 521-8011",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227776",
+        "name": "Home Sweet Home Health Services LLC",
+        "city": "Hull",
+        "state": "MA",
+        "phone": "(718) 773-8337",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227485",
+        "name": "Innovive Health",
+        "city": "Medford",
+        "state": "MA",
+        "phone": "(617) 623-3211",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227618",
+        "name": "Lumen Christi Health Care Inc",
+        "city": "Quincy",
+        "state": "MA",
+        "phone": "(404) 844-2004",
+        "services": [
+          "nursing",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227796",
+        "name": "Mainspring Human Services LLC",
+        "city": "Abington",
+        "state": "MA",
+        "phone": "(339) 208-1303",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227207",
+        "name": "Mass General Brigham Home Care, Inc",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 290-4000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227050",
+        "name": "Metrowest HomeCare and Hospice, an Amedisys Company",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 383-7000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227769",
+        "name": "National Home Health Care",
+        "city": "Stoughton",
+        "state": "MA",
+        "phone": "(781) 589-4496",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227569",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227588",
+        "name": "Pivot Point HomeCare Services LLC",
+        "city": "Westborough",
+        "state": "MA",
+        "phone": "(508) 873-1358",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227672",
+        "name": "Presidential Home Health Care LLC",
+        "city": "Quincy",
+        "state": "MA",
+        "phone": "(617) 866-3881",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "home health aides"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227082",
+        "name": "South Shore Visiting Nurse Association",
+        "city": "Rockland",
+        "state": "MA",
+        "phone": "(781) 624-7822",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227098",
+        "name": "VNA Care Network",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(800) 728-1862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      }
+    ]
+  }
 }
