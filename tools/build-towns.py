@@ -281,11 +281,34 @@ def breadcrumb(bid, trail):
     return {"@type": "BreadcrumbList", "@id": bid, "itemListElement": items}
 
 
+_PERMITS = None
+
+
+def permits():
+    """tools/build-permits.py, loaded once, so one CSV read feeds /adu-permits/ and every town page."""
+    global _PERMITS
+    if _PERMITS is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("build_permits", ROOT / "tools" / "build-permits.py")
+        _PERMITS = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_PERMITS)
+    return _PERMITS
+
+
+def permit_row(slug):
+    return next((r for r in permits().TOWNS if r["slug"] == slug), None)
+
+
 def town_page(t):
     e = html.escape
     slug, name = t["slug"], t["name"]
     src = f"towns/{slug}"
-    sources = t["sources"] + STATE_SOURCES
+    prow = permit_row(slug)
+    psources = []
+    if prow:
+        psources = [{"id": "adu-tracker", "name": permits().SOURCES[0]["name"], "url": permits().SOURCES[0]["url"], "read": permits().CHECKED},
+                    {"id": "adu-survey-csv", "name": permits().SOURCES[1]["name"], "url": permits().SOURCES[1]["url"], "read": permits().CHECKED}]
+    sources = t["sources"] + STATE_SOURCES + psources
     order = [s["id"] for s in sources]
     known = set(order)
     for item in t["facts"] + t["process"] + t["conflicts"]:
@@ -337,6 +360,9 @@ def town_page(t):
     for text, ids in STATE_RULES:
         out.append(f'          <li>{e(text)}{cite(ids, order)}</li>')
     out.append('        </ul>')
+    if prow:
+        out.append(f'        <h2>ADU permits in {e(name)}</h2>')
+        out.append(f'        <p>{html.escape(permits().town_sentence(prow), quote=False)}{cite(["adu-tracker", "adu-survey-csv"], order)} Read <time datetime="{permits().CHECKED}">{human(permits().CHECKED)}</time>. To compare towns, see <a href="../adu-permits/#{permits().region_id(permits().region_of(prow))}">ADU permits in Massachusetts towns</a>.</p>')
     out.append('        <h2>Before you design</h2>')
     out.append(f'        <p>This page is a summary, not a permit decision. Confirm your lot with the town before you pay for plans: start at <a href="{e(t["town_page"], quote=True)}">the {e(name)} ADU page</a>. For what an ADU involves and how families pay for one, see <a href="../adus.html">ADUs</a>, <a href="../blog/massachusetts-adu-rules-2026.html">Massachusetts ADU rules in 2026</a> and <a href="../blog/how-to-finance-an-adu-massachusetts-2026.html">how to finance an ADU in Massachusetts</a>. To see these rules next to the state planning and financing programs, use the <a href="../adu-planner/?town={e(t["slug"], quote=True)}">ADU planner</a>.</p>')
     wh = ROOT / "who-helps" / "_data" / f"{slug}.json"
@@ -345,7 +371,7 @@ def town_page(t):
     out.append('      </div>')
     out.append('      <div class="nl-post-sources">\n        <h2>Sources</h2>\n        <ol>')
     for n, s in enumerate(sources, 1):
-        out.append(f'          <li id="src-{n}"><a href="{e(s["url"], quote=True)}">{e(s["name"])}</a>. Retrieved {human(t["checked"])}.</li>')
+        out.append(f'          <li id="src-{n}"><a href="{e(s["url"], quote=True)}">{e(s["name"])}</a>. Retrieved {human(s.get("read", t["checked"]))}.</li>')
     out.append('        </ol>\n      </div>')
     out.append(f"""      <div class="nl-post-cta">
         <div class="nl-post-cta-h">Not sure where to start?</div>

@@ -34,7 +34,7 @@ spec.loader.exec_module(bt)
 SITE = bt.SITE
 PATH = "adu-permits/"
 SRC = "adu-permits"
-CHECKED = "2026-11-30"
+CHECKED = "2026-12-13"
 
 CSV_URL = "https://www.mass.gov/files/csv/2026-08/ADUSurvey2026Midyear_DownloadableComposite.csv"
 
@@ -147,6 +147,10 @@ def by_region():
     return [(r, groups[r]) for r in REGION_ORDER if r in groups]
 
 
+def region_id(region):
+    return "region-" + re.sub(r"[^a-z]+", "-", region.lower()).strip("-")
+
+
 def reported(t):
     return t["apps"] is not None
 
@@ -156,8 +160,10 @@ def town_sentence(t):
     if not reported(t):
         return (f"The state's ADU survey has no figures for {t['name']}: the town did not answer the surveys "
                 "covering January 2025 through June 2026.")
-    return (f"The state's ADU survey shows {t['name']} received {n(t['apps'])} applications and approved "
-            f"{n(t['appr'])} ADUs from January 2025 through June 2026, as the town reported them.")
+    apps = f"{n(t['apps'])} application" + ("" if t["apps"] == 1 else "s")
+    appr = f"{n(t['appr'])} ADU" + ("" if t["appr"] == 1 else "s")
+    return (f"The state's ADU survey shows {t['name']} received {apps} and approved "
+            f"{appr} from January 2025 through June 2026, as the town reported them.")
 
 
 def page():
@@ -204,7 +210,7 @@ def page():
     out.append('        </ul>')
     out.append(f'        <p>Below, applications for an ADU building permit and ADUs approved from January 2025 to June 2026, as each town reported them to the state{c(["csv"])}. Towns that did not answer a survey have no figures for that period, so a low number can mean a short reporting period rather than few projects. A town that answered neither survey shows as not reported, not as zero. Each town name links to its ADU rules. The last row of each table is our sum of that table\'s reporting towns, from the state\'s figures; the state does not publish a total for a region.</p>')
     for region, towns in groups:
-        out.append(f'        <h2>{e(region)}</h2>')
+        out.append(f'        <h2 id="{region_id(region)}">{e(region)}</h2>')
         out.append('        <table>\n          <thead><tr><th scope="col">Town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>\n          <tbody>')
         for t in towns:
             label = e(t["name"])
