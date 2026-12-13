@@ -1,0 +1,68 @@
+{
+  "slug": "woburn",
+  "name": "Woburn",
+  "region": "Greater Boston",
+  "checked": "2026-12-13",
+  "release": "staged",
+  "summary": "Woburn is a city, so its ADU rules are in its Zoning Ordinance: Section 35, Protected Use Accessory Dwelling Units, added May 27, 2025. An attached or detached ADU up to 900 square feet or half the house is allowed by right in the R-1 to R-4 and S-1 districts. Each ADU needs one off-street parking space unless it is within half a mile of a transit station, short-term rentals are not allowed, and a second ADU needs a special permit from the Board of Appeals.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. An attached or detached ADU that complies with Section 6.1 is allowed by right in the R-1, R-2, R-3, R-4 and S-1 districts (Section 35.3, item 1, and uses 1a and 1b in the Section 5.1 Table of Use Regulations). With a legally preexisting nonconforming house, an attached or detached ADU is allowed by right in every district (Section 35.3, item 2).",
+      "src": ["city-code", "state-adu"]
+    },
+    {
+      "label": "Size cap",
+      "value": "No larger than half the gross floor area of the main house or 900 square feet, whichever is smaller, the same as the state cap (Section 35.2, definition 1). Gross floor area leaves out crawl spaces, garage parking areas, attics and enclosed porches (Section 35.2, definition 7).",
+      "src": ["city-code", "state-adu"]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One by right. An ADU on a lot that already has a protected-use ADU needs a special permit from the Woburn Board of Appeals, and no lot may have more than two ADUs (Section 35.3, Special Permits for Multiple ADUs on the Same Lot).",
+      "src": ["city-code"]
+    },
+    {
+      "label": "Parking",
+      "value": "One added off-street space for each ADU, and none for an ADU within a half-mile radius of a transit station (Section 35.3, item 10). That matches the state limit.",
+      "src": ["city-code", "state-adu"]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed. No ADU may be offered as a short-term rental as state law defines it (Section 35.3, item 11).",
+      "src": ["city-code"]
+    },
+    {
+      "label": "Where it sits",
+      "value": "Attached to or inside the house, or detached. An attached ADU uses the house's setbacks; a detached ADU's setbacks can be no stricter than the house's or an accessory building's in that district, and it must stand at least 5 feet from the house (Section 35.3, items 3 to 6). The lot must still meet the building ground coverage limit, though a preexisting nonconforming house that already exceeds it may keep it (item 9). Separate water, sewer, gas or electric service cannot be required (item 8).",
+      "src": ["city-code"]
+    }
+  ],
+  "process": [
+    {
+      "text": "Check that the lot is in the R-1 to R-4 or S-1 district on the city zoning map, or that the house is legally preexisting nonconforming, and that the ADU meets Section 6.1 (Section 35.3, items 1 and 2).",
+      "src": ["city-code"]
+    },
+    {
+      "text": "Plan one off-street parking space unless the ADU is within half a mile of a transit station (Section 35.3, item 10).",
+      "src": ["city-code"]
+    },
+    {
+      "text": "Apply for a building permit; every ADU needs one and has to meet local codes. A second ADU on the lot goes to the Board of Appeals for a special permit first (Section 35.3).",
+      "src": ["state-faq", "city-code"]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "Section 35.3 cites 760 CMR 36.03 in two places where the state ADU regulations are 760 CMR 71.03; the rest of the section names 760 CMR 71. The newest Zoning Code edition the city posts is dated August 29, 2025, so a later amendment, if any, would not show here; check with the Building Department.",
+      "src": ["city-code", "state-reg"]
+    }
+  ],
+  "town_page": "https://woburnma.gov/government/city-clerk/ordinances/zoning-code/",
+  "sources": [
+    {
+      "id": "city-code",
+      "name": "City of Woburn, Zoning Ordinance, Section 35 Protected Use Accessory Dwelling Units (added May 27, 2025) and Section 5.1 Table of Use Regulations, complete edition as of August 29, 2025",
+      "url": "https://woburnma.gov/wp-content/uploads/2017/06/Woburn-Zoning-Code-Complete-as-of-8-29-2025.pdf"
+    }
+  ]
+}
