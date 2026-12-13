@@ -27,6 +27,14 @@ only; facts as the source states them, each with its source and read date; no
 ranking, no "recommended" or "best"; a line saying NestLonger has not checked
 or referred them; no individual's name or contact details; removal on request.
 
+Business listings: who-helps/_listings.json (written by
+tools/write-listings.py from the verified rows of the D1 `listings` table, the
+businesses that added themselves on /partner-apply.html, passed the state
+license check and confirmed by email) renders "Contractors and handymen who
+added themselves" on each town page a listing serves, alphabetical, each with
+the line that the business listed itself and NestLonger has not checked or
+referred it, and a removal link.
+
 Staged release: "release": "staged" in a data file renders the page with
 noindex and <meta name="nl-release" content="staged"> and leaves the town out
 of the /who-helps/ list and the town ADU page link, so the sitemap generator
@@ -46,6 +54,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "who-helps" / "_data"
 OUT = ROOT / "who-helps"
 INDEX = OUT / "index.html"
+LISTINGS = OUT / "_listings.json"
+TRADE_LABEL = {"contractor": "Contractor", "handyman": "Handyman", "other": "Other home work"}
 SITE = "https://www.nestlonger.com"
 LIST_START = "<!-- WHO-HELPS-TOWNS:START -->"
 LIST_END = "<!-- WHO-HELPS-TOWNS:END -->"
@@ -205,7 +215,51 @@ def hospice(t, cite):
     return out
 
 
-def page(t):
+def load_listings():
+    if not LISTINGS.exists():
+        return []
+    return json.loads(LISTINGS.read_text())["listings"]
+
+
+def listings(t, all_listings):
+    """Businesses that added themselves for this town: facts they gave plus the state record."""
+    e = html.escape
+    name = t["name"]
+    mine = [x for x in all_listings if t["slug"] in x["towns"]]
+    join = (f'        <p>Are you a contractor or handyman serving {e(name)}? '
+            f'<a href="../partner-apply.html">Add your business</a>. It takes a Massachusetts construction supervisor license and a confirmation email.</p>')
+    if not mine:
+        return [], join
+    ok = "<!-- claim-ok: license number and read date as the state record showed them -->"
+    out = [f'        <h2 id="listings">Contractors and handymen who added themselves</h2>']
+    out.append(f'        <p>These businesses listed themselves for {e(name)}. Each gave a Massachusetts construction supervisor license number, '
+               f'and the state\'s license record showed it as the status below on the date read. A license says nothing about price, quality or availability, '
+               f'so ask for references and a written quote, and read <a href="../grab-bars.html">what a grab bar job involves</a> before you call.</p>')
+    rows = ['        <table>', '          <thead><tr><th scope="col">Business and contact</th><th scope="col">State license record</th></tr></thead>', '          <tbody>']
+    for x in mine:
+        d = re.sub(r"\D", "", x["phone"])
+        d = d[1:] if len(d) == 11 and d[0] == "1" else d
+        ph = (f'<a href="tel:+1{d}" style="white-space:nowrap">{e(x["phone"])}</a>' if len(d) == 10 else e(x["phone"]))
+        web = f' · <a href="{e(x["site_url"], quote=True)}" rel="nofollow ugc">Website</a>' if x["site_url"] else ""
+        rows.append(f'            <tr><td><strong>{e(x["business"])}</strong><br>{e(TRADE_LABEL.get(x["trade"], "Other home work"))}<br>{ph}{web}'
+                    f'<br><span class="nl-post-note">Listed by the business. License status as the state record showed it on {bt.human(x["read"])}. '
+                    f'NestLonger has not checked or referred them. <a href="../api/partner/remove?id={x["id"]}" rel="nofollow">Remove this listing</a></span></td>'
+                    f'<td>{e(x["license_type"])}<br>{e(x["license_no"])}<br>{e(x["license_status"])} on {bt.human(x["read"])} {ok}</td></tr>')
+    rows += ['          </tbody>', '        </table>']
+    if len(mine) > FOLD_OVER:
+        out.append('        <details class="nl-steps-fold">')
+        out.append(f'          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the {len(mine)} businesses</span><span class="nl-steps-fold-hide">Hide the {len(mine)} businesses</span></summary>')
+        out += ["  " + r for r in rows]
+        out.append('        </details>')
+    else:
+        out += rows
+    out.append(f'        <p class="nl-post-meta">Names, trades, phones and websites are as each business typed them. License fields from the '
+               f'<a href="https://madpl.mylicense.com/Verification/">Massachusetts License Verification Site</a> on the date shown.</p>')
+    out.append(join)
+    return out, ""
+
+
+def page(t, all_listings=()):
     e = html.escape
     slug, name = t["slug"], t["name"]
     src = f"who-helps/{slug}"
@@ -287,6 +341,8 @@ def page(t):
 
     out += home_health(t, cite)
     out += hospice(t, cite)
+    listed, join = listings(t, all_listings)
+    out += listed
 
     out.append('        <h2>What to ask when you call</h2>\n        <ol>')
     for h, b in ASK:
@@ -300,6 +356,8 @@ def page(t):
         more.append(f'<a href="../towns/{slug}.html">accessory dwelling unit rules in {e(name)}</a>')
     more.append('<a href="index.html">the kinds of experts who help families</a>')
     more.append('<a href="../in-home-care.html">in-home care in Massachusetts</a>')
+    if join:
+        out.append(join)
     out.append(f'        <p>More for {e(name)} families: {", ".join(more[:-1])} and {more[-1]}.</p>')
     out.append('      </div>')
     out.append('      <div class="nl-post-sources">\n        <h2>Sources</h2>\n        <ol>')
@@ -336,8 +394,9 @@ def update_index(towns):
 
 def main():
     towns = [json.loads(p.read_text()) for p in sorted(DATA.glob("*.json"))]
+    all_listings = load_listings()
     for t in towns:
-        path, text = page(t)
+        path, text = page(t, all_listings)
         (ROOT / path).write_text(text)
     update_index(towns)
     print(f"who-helps: {len(towns)} town pages, {sum(not is_staged(t) for t in towns)} released")

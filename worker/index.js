@@ -10,6 +10,8 @@
  *   POST /api/lead       families        -> leads
  *   POST /api/partner    business self-listing -> listings (license check, email confirm)
  *   GET  /api/partner/confirm  the confirmation link -> listings.status = verified
+ *   GET/POST /api/partner/remove  removal: email a removal link to the listing's own address,
+ *                        then delete the row when that link is used
  *   POST /api/subscribe  newsletter      -> subscribers
  *   /api/start/*         the onboarding flow at /start/ (see the START section below)
  *
@@ -66,7 +68,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname.startsWith(START_PREFIX)) return handleStart(request, env, ctx, url);
-    if (url.pathname === '/api/partner' || url.pathname === '/api/partner/confirm') return handleListing(request, env, ctx, url);
+    if (url.pathname === '/api/partner' || url.pathname === '/api/partner/confirm' || url.pathname === '/api/partner/remove') return handleListing(request, env, ctx, url);
     const config = FORMS[url.pathname];
 
     if (!config) return new Response('Not found', { status: 404 });
@@ -1236,6 +1238,8 @@ async function ensureListings(env) {
     record_name TEXT, record_dba TEXT, record_type TEXT, record_status TEXT, record_expires TEXT,
     record_city TEXT, record_read_at TEXT, token_hash TEXT, confirmed_at TEXT,
     ip_hash TEXT, user_agent TEXT)`).run();
+  // Added 2026-12-13 for removal links; fails harmlessly once the column exists.
+  try { await env.DB.prepare('ALTER TABLE listings ADD COLUMN remove_hash TEXT').run(); } catch { /* column exists */ }
   listingsReady = true;
 }
 
@@ -1342,6 +1346,7 @@ function listingPage(title, message, status = 200, extra = '') {
 
 async function handleListing(request, env, ctx, url) {
   if (url.pathname === '/api/partner/confirm') return confirmListing(request, env, url);
+  if (url.pathname === '/api/partner/remove') return removeListing(request, env, url);
   if (request.method !== 'POST') {
     return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
   }
@@ -1436,4 +1441,70 @@ async function confirmListing(request, env, url) {
     await env.DB.prepare("UPDATE listings SET status = 'verified', confirmed_at = ? WHERE id = ?").bind(new Date().toISOString(), id).run();
   } else if (row.status !== 'verified') return bad;
   return listingPage('Your listing is confirmed', 'Your business appears on the NestLonger page of each town you picked after our next nightly update.');
+}
+
+// Removal. The town page links each listing to GET /api/partner/remove?id=N, which offers to
+// email a removal link to the address the listing was confirmed from. Only that link (id and
+// token) can delete the row, and it deletes only on a POST, so a mail scanner that opens the
+// link deletes nothing. The answer never says whether an id exists.
+function removeForm(fields, label) {
+  const inputs = Object.entries(fields).map(([k, val]) => `<input type="hidden" name="${k}" value="${escapeHtml(String(val))}">`).join('');
+  return `<form method="post" action="/api/partner/remove" style="margin-top:1.25rem">${inputs}<button type="submit" class="nl-btn nl-btn-primary">${escapeHtml(label)}</button></form>`;
+}
+
+async function removeListing(request, env, url) {
+  let id, token;
+  if (request.method === 'POST') {
+    let form;
+    try { form = await request.formData(); } catch { return problem('We could not read that request. Please try again.'); }
+    id = parseInt(String(form.get('id') || ''), 10);
+    token = String(form.get('t') || '');
+  } else if (request.method === 'GET') {
+    id = parseInt(url.searchParams.get('id') || '', 10);
+    token = url.searchParams.get('t') || '';
+  } else {
+    return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, POST' } });
+  }
+  const bad = listingPage('That link did not work', 'This removal link is not valid or was already used. To remove a listing, use the Remove this listing link on the town page, or email hello@nestlonger.com.', 400);
+  if (!id) return bad;
+  await ensureListings(env);
+
+  if (token) {
+    const row = await env.DB.prepare('SELECT business, remove_hash FROM listings WHERE id = ?').bind(id).first();
+    if (!row || !row.remove_hash || row.remove_hash !== await sha256(token)) return bad;
+    if (request.method === 'GET') {
+      return listingPage('Remove this listing?', `This removes ${row.business} from every NestLonger town page at our next nightly update.`, 200, removeForm({ id, t: token }, 'Remove my listing'));
+    }
+    await env.DB.prepare('DELETE FROM listings WHERE id = ?').bind(id).run();
+    return listingPage('Your listing is removed', 'We deleted it. It leaves the town pages at our next nightly update.');
+  }
+
+  if (request.method === 'GET') {
+    return listingPage('Remove a listing', 'We will email a removal link to the address the business confirmed its listing from. Only that link removes it.', 200, removeForm({ id }, 'Email the removal link'));
+  }
+  const sent = listingPage('Check the listing\'s email', 'If this listing is on NestLonger, we sent a removal link to the email address it was confirmed from. Nothing changes until that link is used.');
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+  const ipHash = await hashIp(ip, env.IP_SALT);
+  if (await isRateLimited(env, ipHash)) return problem('That is a lot of requests in a short time. Please try again later.');
+  await recordSubmission(env, ipHash, new Date().toISOString());
+  const row = await env.DB.prepare("SELECT business, email FROM listings WHERE id = ? AND status = 'verified'").bind(id).first();
+  if (!row) return sent;
+  if (await emailsSentToday(env) >= EMAIL_DAILY_SOFT_CAP) {
+    return listingPage('Try again tomorrow', 'We cannot send more emails today. Please try again tomorrow, or email hello@nestlonger.com.', 503);
+  }
+  const t = randomToken();
+  await env.DB.prepare('UPDATE listings SET remove_hash = ? WHERE id = ?').bind(await sha256(t), id).run();
+  const link = `${SITE}/api/partner/remove?id=${id}&t=${t}`;
+  try {
+    await sendEmail(env, {
+      to: row.email,
+      subject: 'Remove your NestLonger listing',
+      text: `Someone asked to remove ${row.business} from NestLonger.\n\nTo remove the listing, open this link and press Remove my listing:\n\n${link}\n\nIf you want to stay listed, ignore this email and nothing changes.\n\nNestLonger\n${SITE}/privacy.html`,
+      html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#2C2C2A;max-width:560px"><p>Someone asked to remove ${escapeHtml(row.business)} from NestLonger.</p><p><a href="${link}" style="color:#3C5535;font-weight:600">Remove my listing</a></p><p>If you want to stay listed, ignore this email and nothing changes.</p><p style="color:#6B6860;font-size:13px">NestLonger. <a href="${SITE}/privacy.html" style="color:#6B6860">Privacy</a></p></div>`,
+    });
+  } catch (err) {
+    console.error('removal email failed', String(err));
+    return listingPage('Not sent', 'The removal email did not send. Please try again in a few minutes, or email hello@nestlonger.com.', 502);
+  }
+  return sent;
 }
