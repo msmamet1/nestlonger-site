@@ -8,7 +8,8 @@
  *
  * Routes:
  *   POST /api/lead       families        -> leads
- *   POST /api/partner    contractors     -> partners
+ *   POST /api/partner    business self-listing -> listings (license check, email confirm)
+ *   GET  /api/partner/confirm  the confirmation link -> listings.status = verified
  *   POST /api/subscribe  newsletter      -> subscribers
  *   /api/start/*         the onboarding flow at /start/ (see the START section below)
  *
@@ -46,13 +47,6 @@ const FORMS = {
     label: 'New family lead',
     type: 'lead',
   },
-  '/api/partner': {
-    table: 'partners',
-    required: ['business', 'contact', 'email'],
-    fields: ['business', 'contact', 'email', 'phone', 'trade', 'coverage', 'license', 'aging_experience'],
-    label: 'New partner application',
-    type: 'partner',
-  },
   '/api/subscribe': {
     table: 'subscribers',
     required: ['email'],
@@ -72,6 +66,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname.startsWith(START_PREFIX)) return handleStart(request, env, ctx, url);
+    if (url.pathname === '/api/partner' || url.pathname === '/api/partner/confirm') return handleListing(request, env, ctx, url);
     const config = FORMS[url.pathname];
 
     if (!config) return new Response('Not found', { status: 404 });
@@ -1205,4 +1200,240 @@ async function startReset(request, env, body) {
     env.DB.prepare('DELETE FROM sessions WHERE email = ?').bind(row.email),
   ]);
   return json({ ok: true }, 200, { 'Set-Cookie': await newSession(env, row.email) });
+}
+
+// ---------- provider self-listing (POST /api/partner, GET /api/partner/confirm) ----------
+// A business adds itself with a Massachusetts Construction Supervisor License number.
+// The Worker reads that number in the state's License Verification Site, stores what the
+// record shows and when, and emails a confirmation link only when the record is active
+// and its name matches the business or the person submitting. A row is `verified` only
+// after that link is clicked; nothing else is ever published. No person reviews anything.
+// Home Improvement Contractor numbers are not checked yet (the state's HIC search is a
+// script-rendered app); the form says so.
+
+const LISTING_TOWNS = {
+  acton: 'Acton', belmont: 'Belmont', duxbury: 'Duxbury', hanover: 'Hanover', hingham: 'Hingham',
+  hull: 'Hull', kingston: 'Kingston', milton: 'Milton', norwell: 'Norwell', pembroke: 'Pembroke',
+  plymouth: 'Plymouth', scituate: 'Scituate', weymouth: 'Weymouth',
+};
+const LISTING_TRADES = { contractor: 'Contractor', handyman: 'Handyman', other: 'Other home work' };
+const CSL_BASE = 'https://madpl.mylicense.com/Verification/';
+const CSL_UA = { 'User-Agent': 'nestlonger-forms/1.0 (license check)' };
+const LISTING_CHECKS = {
+  not_found: 'We could not find that license or registration number in the state record. Check the number on your license card (it looks like CS-012345) and try again.',
+  inactive: 'The state record for that number does not show an active license. Once the state shows it as active, add your business again.',
+  name_mismatch: 'The name on that state record does not match the business name or your name as you typed them. Type your name as it appears on the license, or your business name as the record shows it under Doing Business As.',
+  lookup_failed: 'We could not reach the state license record just now, so nothing was checked or saved for publishing. Please try again in a few minutes.',
+};
+
+let listingsReady = false;
+async function ensureListings(env) {
+  if (listingsReady) return;
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS listings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL, status TEXT NOT NULL,
+    check_result TEXT, business TEXT NOT NULL, contact TEXT NOT NULL, trade TEXT, towns TEXT,
+    phone TEXT, email TEXT NOT NULL, site_url TEXT, license_no TEXT,
+    record_name TEXT, record_dba TEXT, record_type TEXT, record_status TEXT, record_expires TEXT,
+    record_city TEXT, record_read_at TEXT, token_hash TEXT, confirmed_at TEXT,
+    ip_hash TEXT, user_agent TEXT)`).run();
+  listingsReady = true;
+}
+
+function normLicense(s) {
+  const t = String(s || '').toUpperCase().replace(/\s+/g, '');
+  let m = t.match(/^(\d{1,6})$/);
+  if (m) return 'CS-' + m[1].padStart(6, '0');
+  m = t.match(/^([A-Z]{2,5})-?(\d{1,7})$/);
+  if (m) return `${m[1]}-${m[1] === 'CS' ? m[2].padStart(6, '0') : m[2]}`;
+  return null;
+}
+
+function decodeEntities(s) {
+  return String(s).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
+}
+
+function nameWords(s) {
+  return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9 ]+/g, ' ')
+    .split(/\s+/).filter(Boolean);
+}
+
+// Equal after case and punctuation are dropped, or the same words once single-letter
+// initials are set aside ("David Abreu" matches the record's "DAVID A ABREU").
+function namesMatch(a, b) {
+  const x = nameWords(a), y = nameWords(b);
+  if (!x.length || !y.length) return false;
+  if (x.join(' ') === y.join(' ')) return true;
+  const xs = x.filter((w) => w.length > 1).sort().join(' ');
+  const ys = y.filter((w) => w.length > 1).sort().join(' ');
+  return xs.length > 0 && xs === ys;
+}
+
+function cookiesFrom(res, jar) {
+  const list = typeof res.headers.getSetCookie === 'function' ? res.headers.getSetCookie() : [res.headers.get('Set-Cookie') || ''];
+  for (const c of list) {
+    const m = c && c.match(/^([^=;\s]+)=([^;]*)/);
+    if (m) jar[m[1]] = m[2];
+  }
+  return Object.entries(jar).map(([k, v]) => `${k}=${v}`).join('; ');
+}
+
+// Returns null when the number has no record, else the record's fields.
+async function cslLookup(licenseNo) {
+  const jar = {};
+  const r1 = await fetch(CSL_BASE + 'Search.aspx', { headers: CSL_UA });
+  let cookie = cookiesFrom(r1, jar);
+  const page = await r1.text();
+  const hidden = (n) => {
+    const m = page.match(new RegExp(`name="${n}"[^>]*value="([^"]*)"`)) || page.match(new RegExp(`id="${n}" value="([^"]*)"`));
+    return m ? decodeEntities(m[1]) : '';
+  };
+  const form = new URLSearchParams();
+  for (const k of ['__VIEWSTATE', '__VIEWSTATEGENERATOR', '__EVENTVALIDATION']) form.set(k, hidden(k));
+  for (const f of ['first_name', 'last_name', 'license_type_name', 'license_no', 'license_status_name', 'addr_city',
+    'addr_state', 'addr_county', 'addr_zipcode', 'profession_name', 'doing_business_as']) form.set(`t_web_lookup__${f}`, '');
+  form.set('t_web_lookup__license_no', licenseNo);
+  form.set('sch_button', 'Search');
+  const r2 = await fetch(CSL_BASE + 'Search.aspx', {
+    method: 'POST', redirect: 'manual', body: form.toString(),
+    headers: { ...CSL_UA, 'Content-Type': 'application/x-www-form-urlencoded', Cookie: cookie },
+  });
+  cookie = cookiesFrom(r2, jar);
+  let results;
+  if (r2.status >= 300 && r2.status < 400) {
+    const loc = new URL(r2.headers.get('Location') || 'SearchResults.aspx', CSL_BASE).toString();
+    const r3 = await fetch(loc, { headers: { ...CSL_UA, Cookie: cookie } });
+    cookie = cookiesFrom(r3, jar);
+    results = await r3.text();
+  } else if (r2.ok) {
+    results = await r2.text();
+  } else {
+    throw new Error(`csl search ${r2.status}`);
+  }
+  if (!/Search Results/i.test(results)) throw new Error('csl search page not recognised');
+  const links = [...results.matchAll(/href="(Details\.aspx\?result=[^"]+)"/g)].map((m) => decodeEntities(m[1]));
+  if (!links.length) return null;
+  const r4 = await fetch(CSL_BASE + links[0], { headers: { ...CSL_UA, Cookie: cookie } });
+  const d = await r4.text();
+  const field = (id) => {
+    const m = d.match(new RegExp(`<span id="_ctl\\d+__ctl\\d+_${id}"[^>]*>([\\s\\S]*?)</span>`));
+    return m ? decodeEntities(m[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim() : '';
+  };
+  const rec = {
+    name: field('full_name'), dba: field('dba'), license_no: field('license_no'), type: field('license_type'),
+    status: field('lic_status'), expires: field('expiration_date'), city: field('addr_city'),
+  };
+  if (!rec.license_no || rec.license_no.toUpperCase() !== licenseNo) return null;
+  return rec;
+}
+
+function listingPage(title, message, status = 200, extra = '') {
+  const body = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>${escapeHtml(title)} - NestLonger</title>
+<link rel="stylesheet" href="/assets/styles.css"></head><body>
+<section class="nl-form-page"><div class="nl-form-inner nl-thanks">
+<h1 class="nl-form-h1">${escapeHtml(title)}</h1>
+<p class="nl-form-lede">${escapeHtml(message)}</p>${extra}
+<div class="nl-404-actions"><a href="/partner-apply.html" class="nl-btn nl-btn-primary">Back to the form</a></div>
+</div></section></body></html>`;
+  return new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
+async function handleListing(request, env, ctx, url) {
+  if (url.pathname === '/api/partner/confirm') return confirmListing(request, env, url);
+  if (request.method !== 'POST') {
+    return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
+  }
+  let form;
+  try { form = await request.formData(); } catch { return problem('We could not read that submission. Please try again.'); }
+  // Honeypot: the same 303 the other forms give, so a bot cannot tell it was rejected.
+  if ((form.get('website') || '').trim() !== '') return redirectToThanks('partner');
+
+  const get = (k, n = 200) => String(form.get(k) || '').trim().slice(0, n);
+  const v = {
+    business: get('business'), contact: get('contact'), email: get('email').toLowerCase(), phone: get('phone', 40),
+    trade: get('trade', 20), site_url: get('site_url', 300), license: get('license', 40),
+  };
+  const towns = [...new Set(form.getAll('towns').map(String))].filter((t) => LISTING_TOWNS[t]);
+  const missing = [];
+  if (!v.business) missing.push('business name');
+  if (!v.contact) missing.push('your name');
+  if (!v.email) missing.push('business email');
+  if (!v.phone) missing.push('business phone');
+  if (!LISTING_TRADES[v.trade]) missing.push('the work you do');
+  if (!v.license) missing.push('license or registration number');
+  if (!towns.length) missing.push('at least one town you serve');
+  if (missing.length) return problem(`Please fill in: ${missing.join(', ')}.`);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return problem('That email address does not look right.');
+  if (v.site_url && !/^https?:\/\/[^\s<>"]+\.[^\s<>"]+$/i.test(v.site_url)) {
+    if (/^[^\s<>"/]+\.[^\s<>"]+$/.test(v.site_url)) v.site_url = 'https://' + v.site_url;
+    else return problem('That website address does not look right. Leave it empty if you have none.');
+  }
+  const licenseNo = normLicense(v.license);
+
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+  const ipHash = await hashIp(ip, env.IP_SALT);
+  if (await isRateLimited(env, ipHash)) return problem('That is a lot of submissions in a short time. Please try again later.');
+  const now = new Date().toISOString();
+  await recordSubmission(env, ipHash, now);
+
+  let rec = null, check;
+  if (!licenseNo) check = 'not_found';
+  else {
+    try {
+      rec = await cslLookup(licenseNo);
+      if (!rec) check = 'not_found';
+      else if (rec.status.toLowerCase() !== 'active') check = 'inactive';
+      else if (![rec.name, rec.dba].some((n) => n && (namesMatch(n, v.business) || namesMatch(n, v.contact)))) check = 'name_mismatch';
+      else check = 'ok';
+    } catch (err) {
+      console.error('csl lookup failed', String(err));
+      check = 'lookup_failed';
+    }
+  }
+
+  const token = check === 'ok' ? randomToken() : null;
+  await ensureListings(env);
+  const res = await env.DB.prepare(`INSERT INTO listings (created_at, status, check_result, business, contact, trade, towns,
+    phone, email, site_url, license_no, record_name, record_dba, record_type, record_status, record_expires, record_city,
+    record_read_at, token_hash, ip_hash, user_agent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .bind(now, check === 'ok' ? 'pending' : 'failed', check, v.business, v.contact, v.trade, towns.join(','),
+      v.phone, v.email, v.site_url || null, licenseNo || v.license, rec ? rec.name : null, rec ? rec.dba || null : null,
+      rec ? rec.type : null, rec ? rec.status : null, rec ? rec.expires : null, rec ? rec.city : null,
+      rec ? now : null, token ? await sha256(token) : null, ipHash, (request.headers.get('User-Agent') || '').slice(0, 300)).run();
+
+  if (check !== 'ok') return listingPage('Not listed yet', LISTING_CHECKS[check], 400);
+
+  const id = res.meta && res.meta.last_row_id;
+  const link = `${SITE}/api/partner/confirm?id=${id}&t=${token}`;
+  if (await emailsSentToday(env) >= EMAIL_DAILY_SOFT_CAP) {
+    return listingPage('Try again tomorrow', 'Your license checked out, but we cannot send more confirmation emails today. Please add your business again tomorrow.', 503);
+  }
+  try {
+    await sendEmail(env, {
+      to: v.email,
+      subject: 'Confirm your NestLonger listing',
+      text: `You (or someone using this email) asked to list ${v.business} on NestLonger for ${towns.map((t) => LISTING_TOWNS[t]).join(', ')}.\n\nThe state record for ${licenseNo} shows ${rec.name}, ${rec.type}, ${rec.status}, read ${now.slice(0, 10)}.\n\nTo confirm the listing, open this link:\n\n${link}\n\nIf it was not you, ignore this email and nothing is published.\n\nNestLonger\n${SITE}/privacy.html`,
+      html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#2C2C2A;max-width:560px"><p>You (or someone using this email) asked to list ${escapeHtml(v.business)} on NestLonger for ${escapeHtml(towns.map((t) => LISTING_TOWNS[t]).join(', '))}.</p><p>The state record for ${escapeHtml(licenseNo)} shows ${escapeHtml(rec.name)}, ${escapeHtml(rec.type)}, ${escapeHtml(rec.status)}, read ${now.slice(0, 10)}.</p><p><a href="${link}" style="color:#3C5535;font-weight:600">Confirm my listing</a></p><p>If it was not you, ignore this email and nothing is published.</p><p style="color:#6B6860;font-size:13px">NestLonger. <a href="${SITE}/privacy.html" style="color:#6B6860">Privacy</a></p></div>`,
+    });
+  } catch (err) {
+    console.error('listing email failed', String(err));
+    return listingPage('Not listed yet', 'Your license checked out, but the confirmation email did not send. Please try again in a few minutes.', 502);
+  }
+  return listingPage('Check your email', `Your license checked out in the state record. We sent a confirmation link to ${v.email}. Your listing appears once you click it.`);
+}
+
+async function confirmListing(request, env, url) {
+  const id = parseInt(url.searchParams.get('id') || '', 10);
+  const token = url.searchParams.get('t') || '';
+  const bad = listingPage('That link did not work', 'This confirmation link is not valid. Add your business again to get a new one.', 400);
+  if (!id || !token) return bad;
+  await ensureListings(env);
+  const row = await env.DB.prepare('SELECT status, token_hash FROM listings WHERE id = ?').bind(id).first();
+  if (!row || !row.token_hash || row.token_hash !== await sha256(token)) return bad;
+  if (row.status === 'pending') {
+    await env.DB.prepare("UPDATE listings SET status = 'verified', confirmed_at = ? WHERE id = ?").bind(new Date().toISOString(), id).run();
+  } else if (row.status !== 'verified') return bad;
+  return listingPage('Your listing is confirmed', 'Your business appears on the NestLonger page of each town you picked after our next nightly update.');
 }

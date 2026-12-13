@@ -171,3 +171,17 @@ CREATE TABLE IF NOT EXISTS email_sends (
   day    TEXT PRIMARY KEY,   -- YYYY-MM-DD
   count  INTEGER NOT NULL DEFAULT 0
 );
+
+-- Business self-listings (POST /api/partner). The Worker also creates this table on
+-- first use. status: pending (license checked, waiting for the emailed link),
+-- verified (link clicked; published by the nightly build), failed (a check failed;
+-- never published). record_* are the state license record's fields as read at
+-- record_read_at. token_hash is the SHA-256 of the confirmation link token.
+CREATE TABLE IF NOT EXISTS listings (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL, status TEXT NOT NULL,
+  check_result TEXT, business TEXT NOT NULL, contact TEXT NOT NULL, trade TEXT, towns TEXT,
+  phone TEXT, email TEXT NOT NULL, site_url TEXT, license_no TEXT,
+  record_name TEXT, record_dba TEXT, record_type TEXT, record_status TEXT, record_expires TEXT,
+  record_city TEXT, record_read_at TEXT, token_hash TEXT, confirmed_at TEXT,
+  ip_hash TEXT, user_agent TEXT
+);

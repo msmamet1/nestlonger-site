@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Apply to join the NestLonger partner network</title>
-  <meta name="description" content="Contractors who do aging-in-place work: apply to NestLonger’s partner program." />
+  <title>Add your business to NestLonger</title>
+  <meta name="description" content="Massachusetts contractors and handymen: add your business to the NestLonger town pages with your state license number." />
   <meta name="robots" content="noindex" />
   <link rel="canonical" href="https://www.nestlonger.com/partner-apply.html" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.nestlonger.com/partner-apply.html" />
-  <meta property="og:title" content="Apply to join the NestLonger partner network" />
-  <meta property="og:description" content="Contractors who do aging-in-place work: apply to NestLonger’s partner program." />
+  <meta property="og:title" content="Add your business to NestLonger" />
+  <meta property="og:description" content="Massachusetts contractors and handymen: add your business to the NestLonger town pages with your state license number." />
   <meta property="og:image" content="https://www.nestlonger.com/assets/images/hero-family-1440.webp" />
   <meta property="og:site_name" content="NestLonger" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Apply to join the NestLonger partner network" />
-  <meta name="twitter:description" content="Contractors who do aging-in-place work: apply to NestLonger’s partner program." />
+  <meta name="twitter:title" content="Add your business to NestLonger" />
+  <meta name="twitter:description" content="Massachusetts contractors and handymen: add your business to the NestLonger town pages with your state license number." />
   <meta name="twitter:image" content="https://www.nestlonger.com/assets/images/hero-family-1440.webp" />
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preload" href="assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/styles.css?v=059a334cde" />
+  <link rel="stylesheet" href="assets/styles.css?v=e8e9014d06" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -41,8 +41,8 @@
         "@type": "ContactPage",
         "@id": "https://www.nestlonger.com/partner-apply.html#webpage",
         "url": "https://www.nestlonger.com/partner-apply.html",
-        "name": "Apply to join the NestLonger partner network",
-        "description": "Contractors who do aging-in-place work can apply to NestLonger’s partner program.",
+        "name": "Add your business to NestLonger",
+        "description": "Massachusetts contractors and handymen can add their business to the NestLonger town pages with a state license number.",
         "isPartOf": { "@id": "https://www.nestlonger.com/#website" },
         "about": { "@id": "https://www.nestlonger.com/#organization" },
         "inLanguage": "en-US"
@@ -83,12 +83,11 @@
 
   <section class="nl-form-page">
     <div class="nl-form-inner">
-      <div class="nl-eyebrow">Partner application</div>
-      <h1 class="nl-form-h1">Get ahead of it, <em>with us.</em></h1>
+      <div class="nl-eyebrow">For contractors and handymen</div>
+      <h1 class="nl-form-h1">Add your business to NestLonger</h1>
       <p class="nl-form-lede">
-        Tell us about your business. We read every application and answer by email.
+        Families use our town pages to find someone for grab bars, ramps and other work at a parent's house. Two automatic checks, no call: we look up your license number in the state record, then you click a link we email you.
       </p>
-
       <div class="nl-form-card">
         <form action="/api/partner" method="POST">
           <!-- Honeypot. Real people never see this; bots fill it and get rejected. -->
@@ -96,60 +95,65 @@
             <label for="nl-website2">Company website</label>
             <input type="text" name="website" id="nl-website2" tabindex="-1" autocomplete="off" />
           </div>
-
           <div class="nl-field-row">
             <div class="nl-field">
               <label class="nl-label" for="business">Business name</label>
               <input class="nl-input" type="text" name="business" id="business" required autocomplete="organization" placeholder="Doe Home Services" />
             </div>
             <div class="nl-field">
-              <label class="nl-label" for="contact">Your name</label>
+              <label class="nl-label" for="contact">Your name, as on the license</label>
               <input class="nl-input" type="text" name="contact" id="contact" required autocomplete="name" placeholder="Jane Doe" />
             </div>
           </div>
-
-          <div class="nl-field-row">
-            <div class="nl-field">
-              <label class="nl-label" for="email">Email</label>
-              <input class="nl-input" type="email" name="email" id="email" required autocomplete="email" placeholder="jane@doehome.com" />
-            </div>
-            <div class="nl-field">
-              <label class="nl-label" for="phone">Phone</label>
-              <input class="nl-input" type="tel" name="phone" id="phone" required autocomplete="tel" placeholder="(617) 555-0142" />
-            </div>
+          <div class="nl-field">
+            <label class="nl-label" for="license">License or registration number</label>
+            <input class="nl-input" type="text" name="license" id="license" required autocomplete="off" placeholder="CS-012345" />
+            <div class="nl-field-help">Your Massachusetts Construction Supervisor License. Home Improvement Contractor registrations cannot be checked automatically yet.</div>
           </div>
-
           <div class="nl-field">
             <label class="nl-label" for="trade">What work do you do?</label>
             <select class="nl-select" name="trade" id="trade" required>
               <option value="">Select one</option>
-              <option value="grab-bars">Grab bars and bathroom safety</option>
-              <option value="adu">ADU design or construction</option>
-              <option value="general-contractor">General contracting / remodeling</option>
-              <option value="ot-assessment">OT or home safety assessment</option>
-              <option value="other">Something else</option>
+              <option value="contractor">Contractor</option>
+              <option value="handyman">Handyman</option>
+              <option value="other">Other home work</option>
             </select>
           </div>
-
-          <div class="nl-field">
-            <label class="nl-label" for="coverage">Coverage area</label>
-            <input class="nl-input" type="text" name="coverage" id="coverage" required placeholder="Towns, counties, or ZIP codes you serve" />
+          <fieldset class="nl-field nl-town-picks">
+            <legend class="nl-label">Towns you serve</legend>
+            <div class="nl-town-picks-grid">
+                <label><input type="checkbox" name="towns" value="acton" /> <span>Acton</span></label>
+                <label><input type="checkbox" name="towns" value="belmont" /> <span>Belmont</span></label>
+                <label><input type="checkbox" name="towns" value="duxbury" /> <span>Duxbury</span></label>
+                <label><input type="checkbox" name="towns" value="hanover" /> <span>Hanover</span></label>
+                <label><input type="checkbox" name="towns" value="hingham" /> <span>Hingham</span></label>
+                <label><input type="checkbox" name="towns" value="hull" /> <span>Hull</span></label>
+                <label><input type="checkbox" name="towns" value="kingston" /> <span>Kingston</span></label>
+                <label><input type="checkbox" name="towns" value="milton" /> <span>Milton</span></label>
+                <label><input type="checkbox" name="towns" value="norwell" /> <span>Norwell</span></label>
+                <label><input type="checkbox" name="towns" value="pembroke" /> <span>Pembroke</span></label>
+                <label><input type="checkbox" name="towns" value="plymouth" /> <span>Plymouth</span></label>
+                <label><input type="checkbox" name="towns" value="scituate" /> <span>Scituate</span></label>
+                <label><input type="checkbox" name="towns" value="weymouth" /> <span>Weymouth</span></label>
+            </div>
+          </fieldset>
+          <div class="nl-field-row">
+            <div class="nl-field">
+              <label class="nl-label" for="phone">Business phone</label>
+              <input class="nl-input" type="tel" name="phone" id="phone" required autocomplete="tel" placeholder="(617) 555-0142" />
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="email">Business email</label>
+              <input class="nl-input" type="email" name="email" id="email" required autocomplete="email" placeholder="jane@doehome.com" />
+            </div>
           </div>
-
           <div class="nl-field">
-            <label class="nl-label" for="license">License and insurance</label>
-            <input class="nl-input" type="text" name="license" id="license" required placeholder="License number and state" />
+            <label class="nl-label" for="site_url">Website <span class="nl-label-opt">(optional)</span></label>
+            <input class="nl-input" type="url" name="site_url" id="site_url" autocomplete="url" placeholder="https://doehome.com" />
           </div>
-
-          <div class="nl-field">
-            <label class="nl-label" for="aging_experience">Experience with aging-in-place work <span class="nl-label-opt">(optional)</span></label>
-            <textarea class="nl-textarea" name="aging_experience" id="aging_experience" placeholder="CAPS certification, past accessibility projects, OT relationships, anything relevant."></textarea>
-          </div>
-
-          <button type="submit" class="nl-btn nl-btn-primary nl-btn-block">Apply to join</button>
-
+          <button type="submit" class="nl-btn nl-btn-primary nl-btn-block">Check my license</button>
           <div class="nl-form-fine">
-            We read every application. See our <a href="privacy.html">privacy policy</a>.
+            Your listing shows your business name, trade, phone, website and the license details the state record shows, marked as listed by the business. Remove it any time. See our <a href="privacy.html">privacy policy</a>.
           </div>
         </form>
       </div>

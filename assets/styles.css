@@ -1129,6 +1129,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-field-help {
   font-size: var(--nl-type-fine); color: var(--nl-mid); margin-top: 5px; line-height: 1.5;
 }
+/* Town checkboxes on the add-your-business form */
+.nl-town-picks { border: 0; padding: 0; margin-left: 0; margin-right: 0; min-width: 0; }
+.nl-town-picks legend { padding: 0; }
+.nl-town-picks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 16px; }
+.nl-town-picks-grid label { display: flex; gap: 8px; align-items: center; min-height: 36px;
+  font-family: var(--nl-font-sans); font-size: var(--nl-type-small); color: var(--nl-charcoal); cursor: pointer; }
+.nl-town-picks-grid input { flex: none; width: 18px; height: 18px; accent-color: var(--nl-sage); }
+@media (max-width: 560px) { .nl-town-picks-grid { grid-template-columns: repeat(2, 1fr); } }
 
 /* Honeypot: hidden from people, visible to bots that fill every field. */
 .nl-hp {
