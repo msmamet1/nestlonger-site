@@ -1,0 +1,211 @@
+{
+  "slug": "stannah-siena-600",
+  "maker": "Stannah Stairlifts",
+  "brand": "Stannah",
+  "model": "Stannah Siena",
+  "model_number": "600",
+  "type": "Straight",
+  "read": "2026-12-13",
+  "summary": "Model 600 is Stannah's Siena chair on a straight staircase; the curved version is model 260. The US user guide gives Stannah Stairlifts Inc an address in Franklin, Massachusetts. The 600 runs on batteries kept charged by a charger at the top or bottom of the stairs, and a panel on the side of the chair shows a number code for its status.",
+  "sources": {
+    "page": {
+      "name": "Stannah, \"The Siena Stairlift\"",
+      "url": "https://www.stannah.com/en-us/stairlifts/stannah-siena"
+    },
+    "manual": {
+      "name": "Stannah, \"Using your stairlift, Model: 600 Siena\", US user guide, issue 2, September 2013 (PDF)",
+      "url": "https://us.stannah-stairlifts.com/hubfs/Stairlift%20User%20Manuals/US%20Siena%20600.pdf"
+    },
+    "manuals": {
+      "name": "Stannah, \"Stairlift User Manuals\"",
+      "url": "https://www.stannah.com/en-us/resources/stairlift-user-manuals"
+    },
+    "support": {
+      "name": "Stannah, \"Customer support\"",
+      "url": "https://www.stannah.com/en-us/customer-support"
+    }
+  },
+  "capacity": {
+    "value": "350 lbs",
+    "sub": "weight limit on straight stairs",
+    "src": "manual",
+    "page": "16"
+  },
+  "specs": [
+    {
+      "label": "Maker",
+      "value": "Stannah Stairlifts; US address 20 Liberty Way, Franklin, Massachusetts",
+      "src": "manual",
+      "page": "20"
+    },
+    {
+      "label": "Model",
+      "value": "Siena stairlift",
+      "src": "page"
+    },
+    {
+      "label": "Model number",
+      "value": "600 (straight stairs)",
+      "src": "manuals"
+    },
+    {
+      "label": "Staircase",
+      "value": "Straight, indoor; the Siena chair also fits curved rails as model 260",
+      "src": "manuals"
+    },
+    {
+      "label": "Weight limit",
+      "value": "350 lbs on straight stairs",
+      "src": "manual",
+      "page": "16"
+    },
+    {
+      "label": "Seat to floor height",
+      "value": "21.5 to 26.5 inches, adjustable on straight stairs",
+      "src": "page"
+    },
+    {
+      "label": "Chair width inside the armrests",
+      "value": "20.5 inches",
+      "src": "page"
+    },
+    {
+      "label": "Depth from the wall",
+      "value": "25.9 inches; 14.5 inches folded",
+      "src": "page"
+    },
+    {
+      "label": "Minimum staircase width",
+      "value": "28 to 30 inches",
+      "src": "page"
+    },
+    {
+      "label": "Rail to wall",
+      "value": "6 inches",
+      "src": "page"
+    },
+    {
+      "label": "Power",
+      "value": "Batteries kept charged by a charger at the top or bottom of the staircase; the plug should normally be left in",
+      "src": "manual",
+      "page": "5"
+    },
+    {
+      "label": "Features listed",
+      "value": "Powered footrest, backup battery for power outages, retractable seat belt, longer armrests",
+      "src": "page"
+    },
+    {
+      "label": "Controls",
+      "value": "Arm control with a delayed start; two battery remotes (three AA batteries each) to call the lift",
+      "src": "manual",
+      "page": "7, 12 and 15"
+    },
+    {
+      "label": "Safety features listed",
+      "value": "Safety edges that stop the lift on contact, power key, seat belt (retractable lap belt shown), swivel locked to the top of the stairs",
+      "src": "manual",
+      "page": "5 and 13"
+    },
+    {
+      "label": "Options listed",
+      "value": "Manual, powered or two-way powered swivel seat, immobilizer seat belt, retractable rail",
+      "src": "manual",
+      "page": "6"
+    },
+    {
+      "label": "Servicing",
+      "value": "Every 12 months by a Stannah trained technician in a private home",
+      "src": "manual",
+      "page": "2"
+    },
+    {
+      "label": "Warranty",
+      "value": null
+    }
+  ],
+  "notes": [
+    {
+      "text": "The manual Stannah links for the US model 600 Siena is issue 2 of September 2013. Stannah's product page gives the Siena's capacity as 350 lbs on straight stairs, the same as the manual.",
+      "src": "page"
+    }
+  ],
+  "manual": {
+    "label": "Model 600 Siena user guide (PDF, 20 pages)",
+    "src": "manual"
+  },
+  "support": {
+    "label": "Stannah customer support",
+    "src": "support",
+    "phone": "(888) 272-6760",
+    "phone_note": "Stannah's US number, as its Siena page lists it"
+  },
+  "codes_intro": "A panel on the side of the chair shows a number. Stannah's guide lists the codes on page 19 and the first checks to try on page 17; these are ten lines from them, in the guide's words.",
+  "codes": [
+    {
+      "code": "-/1",
+      "q": "What does -/1 mean on a Stannah Siena 600?",
+      "a": "A dash or 1 means a charging or battery fault. Stannah says to check that the wall switch is on and that there has not been a power cut, and to call your Stannah supplier if the problem persists.",
+      "page": "19"
+    },
+    {
+      "code": "2",
+      "q": "What does code 2 mean on a Stannah stair lift?",
+      "a": "2 means no faults found, normal operation mode. If the stair lift still does not work, Stannah says to call your Stannah supplier.",
+      "page": "19"
+    },
+    {
+      "code": "3",
+      "q": "What does code 3 mean on a Stannah Siena 600?",
+      "a": "3 means an obstruction has been detected around the footrest or carriage. Check whether anything is touching the safety edges; the lift is still on and can be moved in the opposite direction so you can remove the obstruction, then carry on.",
+      "page": "19"
+    },
+    {
+      "code": "4",
+      "q": "What does code 4 mean on a Stannah Siena 600?",
+      "a": "4 means the power key is not in correctly or the on/off switch is in the off position. Check that the key is fully pushed in and the switch is on.",
+      "page": "8 and 19"
+    },
+    {
+      "code": "5",
+      "q": "What does code 5 mean on a Stannah Siena 600?",
+      "a": "5 means the downside arm is not lowered. Make sure the armrest on the downhill side is fully lowered.",
+      "page": "19"
+    },
+    {
+      "code": "6",
+      "q": "What does code 6 mean on a Stannah Siena 600?",
+      "a": "6 means the immobilizer seat belt, an option, is not on correctly. Make sure it is clicked into place; the lift will not start until it is.",
+      "page": "11 and 19"
+    },
+    {
+      "code": "7",
+      "q": "What does code 7 mean on a Stannah Siena 600?",
+      "a": "7 means the seat is not in its traveling position. Swivel the seat back until it is.",
+      "page": "19"
+    },
+    {
+      "code": "9/F",
+      "q": "What does 9 or F mean on a Stannah stair lift?",
+      "a": "9 or F means a service engineer is required. Call your Stannah supplier.",
+      "page": "19"
+    },
+    {
+      "code": "Power light",
+      "q": "What does the light on the Stannah Siena's on/off switch mean?",
+      "a": "Off means the master power switch on the back of the chair base is off. Pulsing means the power key is not in correctly or the on/off switch is off. On means the stair lift is ready to move.",
+      "page": "17"
+    },
+    {
+      "code": "Beeping at the bottom",
+      "q": "Why does my Stannah Siena 600 beep when left at the bottom of the stairs?",
+      "a": "On a lift with the optional retractable rail, the lift beeps if you leave it at the bottom of the stairs, to warn that it may be blocking a doorway and is not on charge. Use the up arrow on the remote until the rail is fully raised.",
+      "page": "10"
+    }
+  ],
+  "stuck": {
+    "text": "If the lift stops part way up the stairs, Stannah's guide says the batteries should still hold enough power to get it downstairs: remove and re-insert the power key, then hold the arm control or a remote in the down direction; repeat until you reach the bottom. If that does not work, alert someone at home to call your Stannah supplier. As a last resort, swivel the chair toward the top of the stairs, undo the belt and get off upstairs.",
+    "src": "manual",
+    "page": "17"
+  }
+}

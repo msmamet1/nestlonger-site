@@ -1,0 +1,197 @@
+{
+  "slug": "harmar-sl300-pinnacle",
+  "maker": "Harmar Mobility",
+  "brand": "Harmar",
+  "model": "Harmar Pinnacle",
+  "model_number": "SL300",
+  "type": "Straight",
+  "read": "2026-12-13",
+  "summary": "The SL300 is the smallest of Harmar's three Pinnacle stair lifts for straight indoor staircases, rated for 300 lbs; the SL600 and SL600HD carry more. Harmar drives it with a nylon gear rack and worm gear that need no grease, sells and services it through dealers, and states up to 60 trips on its batteries in a power outage. It has no code display: it tells you what is wrong by a number of beeps.",
+  "sources": {
+    "page": {
+      "name": "Harmar, \"SL300 Pinnacle Stairlifts\", specifications",
+      "url": "https://www.harmar.com/products/sl300/"
+    },
+    "manual": {
+      "name": "Harmar, \"SL300 Pinnacle Stairlift Owner's Manual\", 05SEP2025, 610-00058 K (PDF, linked under Downloadable Materials on the SL300 page)",
+      "url": "https://www.harmar.com/products/sl300/"
+    },
+    "range": {
+      "name": "Harmar, \"Straight Stairlifts\"",
+      "url": "https://www.harmar.com/products/home-access/straight-stairlifts/"
+    }
+  },
+  "capacity": {
+    "value": "300 lbs",
+    "sub": "weight capacity",
+    "src": "page"
+  },
+  "specs": [
+    {
+      "label": "Maker",
+      "value": "Harmar Mobility, Sarasota, Florida",
+      "src": "page"
+    },
+    {
+      "label": "Model",
+      "value": "Pinnacle SL300 straight stairlift",
+      "src": "page"
+    },
+    {
+      "label": "Staircase",
+      "value": "Straight, indoor; Harmar's manual says SL300s installed outdoors are not covered and not approved for outdoor use",
+      "src": "manual",
+      "page": "18"
+    },
+    {
+      "label": "Weight capacity",
+      "value": "300 lbs",
+      "src": "page"
+    },
+    {
+      "label": "Seat",
+      "value": "16.5 inches wide by 15 inches deep; back 9 inches wide by 15 5/16 inches high",
+      "src": "page"
+    },
+    {
+      "label": "Footrest",
+      "value": "12 5/8 inches wide by 14 11/16 inches deep",
+      "src": "page"
+    },
+    {
+      "label": "Folded width",
+      "value": "11 inches from the wall; 13 5/8 inches with a folding rail",
+      "src": "page"
+    },
+    {
+      "label": "Track length",
+      "value": "15 feet 6 inches standard, up to 36 feet",
+      "src": "page"
+    },
+    {
+      "label": "Incline",
+      "value": "27 to 52 degrees; Harmar notes inclines above 45 degrees may need local approval",
+      "src": "page"
+    },
+    {
+      "label": "Speed",
+      "value": "20 feet per minute",
+      "src": "page"
+    },
+    {
+      "label": "Drive",
+      "value": "Nylon polymer gear rack and helical worm gear, no grease or lubrication",
+      "src": "page"
+    },
+    {
+      "label": "Power outage",
+      "value": "Up to 60 trips on batteries",
+      "src": "page"
+    },
+    {
+      "label": "Safety features listed",
+      "value": "Seat belt, overspeed brake, audible alert system, 85 degree manual seat swivel with interlock, footrest obstruction sensor",
+      "src": "page"
+    },
+    {
+      "label": "Options listed",
+      "value": "Retractable seat belt, automatic folding rail, chassis obstruction sensor, key lock, extra rail and brackets, manual lowering tool",
+      "src": "page"
+    },
+    {
+      "label": "Certifications listed",
+      "value": "ETL listed; ASME A17.5-2019/CSA B44.1:19; ASME A18.1-2020; rated residential; US FDA registration Class II, classification number 890.5150, product code PCD",
+      "src": "page"
+    },
+    {
+      "label": "Warranty",
+      "value": "Parts 2 years; gear rack 10 years; battery 1 year, from the date of retail purchase; labor not covered",
+      "src": "manual",
+      "page": "18"
+    }
+  ],
+  "notes": [
+    {
+      "text": "Harmar points owners of older Harmar stair lift models to its contact page for support.",
+      "src": "page"
+    }
+  ],
+  "manual": {
+    "label": "SL300 owner's manual (PDF, 24 pages), under Downloadable Materials on Harmar's SL300 page",
+    "src": "manual"
+  },
+  "support": {
+    "label": "Harmar's SL300 page and dealer finder",
+    "src": "page",
+    "phone": "(888) 766-4558",
+    "phone_note": "Harmar's customer service line, weekdays 8 am to 7 pm Eastern, as its site lists it"
+  },
+  "codes_intro": "The SL300 has no display. Harmar's manual says to diagnose a stopped lift by listening to its beeps, and lists the beep counts on pages 16 and 17; these are ten lines from them, in the manual's words.",
+  "codes": [
+    {
+      "code": "Beeps for 30 seconds",
+      "q": "Why does my Harmar stair lift beep for 30 seconds every 5 minutes?",
+      "a": "An intermittent beep for 30 seconds means the lift has been stopped off the charge station. It repeats every 5 minutes until the lift is returned to a charge strip station at either end of the rail; Harmar recommends moving it there right away.",
+      "page": "16"
+    },
+    {
+      "code": "Beeping on the charger",
+      "q": "Why does my Harmar SL300 beep while parked at the charge station?",
+      "a": "If the lift is parked at the charge station and beeping intermittently, the power supply may not be connected to AC power. If the charger light flashes orange, check the lift is close to the charging stations and the charger is plugged in securely, and move the lift to either end of the rail.",
+      "page": "10 and 16"
+    },
+    {
+      "code": "No charger light",
+      "q": "There is no light on my Harmar charger. What does that mean?",
+      "a": "If no light shows on the charger, Harmar says there may be a problem with the AC power adapter and to contact your dealer.",
+      "page": "16"
+    },
+    {
+      "code": "Single beep",
+      "q": "What does a single beep mean on a Harmar SL300?",
+      "a": "A single beep means the lift has touched an obstruction. Clear the obstruction before going on.",
+      "page": "10"
+    },
+    {
+      "code": "Single long beep",
+      "q": "What does a single long beep mean on a Harmar Pinnacle?",
+      "a": "A single long beep is a minor fault that resets once it is cleared: the seat swiveled out of position, a safety edge (SL300FR only), the footrest, a current overload, or a low battery voltage.",
+      "page": "17"
+    },
+    {
+      "code": "1 beep",
+      "q": "What does 1 beep mean on a Harmar SL300 that will not run?",
+      "a": "Among the major faults, 1 beep means runaway. If a beep code cannot be cleared and the lift is not working, Harmar says to contact your local dealer.",
+      "page": "16"
+    },
+    {
+      "code": "2 beeps",
+      "q": "What do 2 beeps mean on a Harmar SL300?",
+      "a": "2 beeps means no power.",
+      "page": "16"
+    },
+    {
+      "code": "3 to 6 beeps",
+      "q": "What do 3, 4, 5 or 6 beeps mean on a Harmar SL300?",
+      "a": "Each is a pair of conflicting switches, where your model has them: 3 beeps footrest up and footrest down, 4 obstruction up and obstruction down, 5 footrest down and obstruction up, 6 footrest up and obstruction down.",
+      "page": "16"
+    },
+    {
+      "code": "7 and 8 beeps",
+      "q": "What do 7 or 8 beeps mean on a Harmar SL300?",
+      "a": "7 beeps means the stop up and stop down switches are both detected; 8 beeps means neither is detected. Both are major faults to report to your dealer if they do not clear.",
+      "page": "16"
+    },
+    {
+      "code": "Seat alarm",
+      "q": "Why does the alarm sound when I sit on my Harmar SL300?",
+      "a": "If the seat is not completely locked in the travel position, the seat swivel interlock alarm sounds. Make sure the swivel levers are fully engaged, by shifting in the seat or pressing the levers again until the latch engages.",
+      "page": "15"
+    }
+  ],
+  "stuck": {
+    "text": "If the lift fails and the rider cannot get off on the stairs, Harmar's manual describes a manual override: follow the instructions on the bottom safety flap, turn the lift's on/off switch off, fit a 1/4 inch or 7 mm socket (depending on the model) through the hole in the lower safety flap onto the motor shaft, and turn it to lower or raise the lift to a landing.",
+    "src": "manual",
+    "page": "17"
+  }
+}

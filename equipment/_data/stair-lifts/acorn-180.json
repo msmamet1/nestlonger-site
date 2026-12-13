@@ -1,0 +1,197 @@
+{
+  "slug": "acorn-180",
+  "maker": "Acorn Stairlifts",
+  "brand": "Acorn",
+  "model": "Acorn 180",
+  "model_number": "180",
+  "type": "Curved",
+  "read": "2026-12-13",
+  "summary": "The Acorn 180 is Acorn's stair lift for curved staircases, the ones with turns or landings. Acorn builds its rail from modular sections rather than one rail bent to order, fits it to the stairs rather than the wall, and runs the lift on a 24 volt battery that charges at charge points on the rail. A small display under the seat shows a code for what the lift is doing or what stopped it.",
+  "sources": {
+    "page": {
+      "name": "Acorn Stairlifts, \"The Acorn 180 Curved Stairlift\", technical details",
+      "url": "https://www.acornstairlifts.com/stairlift/stairlift-curved-staircase"
+    },
+    "manual": {
+      "name": "Acorn Stairlifts, \"Acorn 180 Curved Stairlift User Manual\" (PDF)",
+      "url": "https://www.acornstairlifts.com/assets/180/22-078_AC_TC_180%20user%20manual_0225_ENG.pdf"
+    },
+    "service": {
+      "name": "Acorn Stairlifts, \"Stairlift Repairs & Servicing\"",
+      "url": "https://www.acornstairlifts.com/stairlift/stairlift-servicing"
+    }
+  },
+  "capacity": {
+    "value": "265 lbs",
+    "sub": "120 kg, maximum capacity",
+    "src": "page"
+  },
+  "specs": [
+    {
+      "label": "Maker",
+      "value": "Acorn Stairlifts",
+      "src": "page"
+    },
+    {
+      "label": "Model",
+      "value": "Acorn 180 curved stairlift",
+      "src": "page"
+    },
+    {
+      "label": "Staircase",
+      "value": "Curved staircases, indoor",
+      "src": "page"
+    },
+    {
+      "label": "Maximum capacity",
+      "value": "265 lbs (120 kg) on the product page; 264 lbs (120 kg) in the user manual",
+      "src": "page"
+    },
+    {
+      "label": "Overall width",
+      "value": "24.5 inches",
+      "src": "page"
+    },
+    {
+      "label": "Depth from the wall",
+      "value": "22.25 inches; 13.25 inches folded",
+      "src": "page"
+    },
+    {
+      "label": "Seat",
+      "value": "16 inches deep; seat height 17.25 inches",
+      "src": "page"
+    },
+    {
+      "label": "Footrest width",
+      "value": "14.75 inches",
+      "src": "page"
+    },
+    {
+      "label": "Overall height",
+      "value": "38.25 inches",
+      "src": "page"
+    },
+    {
+      "label": "Rail",
+      "value": "Modular extruded aluminium rail, rack and pinion drive; an automatic powered hinge option for an opening at the foot of the stairs",
+      "src": "page"
+    },
+    {
+      "label": "Power",
+      "value": "24 V DC battery; mains supply 100 to 240 V AC, 50 to 60 Hz",
+      "src": "page"
+    },
+    {
+      "label": "Speed",
+      "value": "4.8 inches per second (120 mm/s)",
+      "src": "page"
+    },
+    {
+      "label": "Safety features listed",
+      "value": "Folding footrest, seat belt, diagnostic display, backup battery, remote control",
+      "src": "page"
+    },
+    {
+      "label": "Standards listed",
+      "value": "ASME A18.1 and A17.5, BS EN 81-40:2008, ISO 9386-2",
+      "src": "page"
+    },
+    {
+      "label": "Servicing",
+      "value": "Acorn recommends a service every 12 months by your stair lift supplier",
+      "src": "manual",
+      "page": "20"
+    },
+    {
+      "label": "Warranty",
+      "value": "Motor and gearbox covered for as long as the original purchaser owns the lift, if it is serviced every year by an Acorn engineer; other parts not stated on that page",
+      "src": "service"
+    }
+  ],
+  "notes": [
+    {
+      "text": "The manual states the limit as one person weighing no more than 120 kg (264 lbs); the product page rounds the same 120 kg to 265 lbs.",
+      "src": "manual",
+      "page": "7"
+    }
+  ],
+  "manual": {
+    "label": "Acorn 180 user manual (PDF, 27 pages, several languages)",
+    "src": "manual"
+  },
+  "support": {
+    "label": "Acorn repairs and servicing",
+    "src": "service",
+    "phone": "(888) 563-0410",
+    "phone_note": "Acorn's toll-free customer service line, as its servicing page lists it"
+  },
+  "codes_intro": "The display under the seat shows a letter and a number. A codes are normal running, C codes are charging, E codes mean a safety edge or switch has stopped the lift, and F codes are faults. Acorn's 180 manual lists them on page 16; these are ten of them, in the manual's words.",
+  "codes": [
+    {
+      "code": "A1",
+      "q": "What does A1 mean on an Acorn 180 stair lift?",
+      "a": "A1 means the stair lift is ready to use but the batteries are not being charged. Acorn says to check that the mains electricity supply is switched on and that the stair lift is parked on its charge points.",
+      "page": "16"
+    },
+    {
+      "code": "No display",
+      "q": "What does a blank display mean on an Acorn 180?",
+      "a": "A blank display means the stair lift is switched off or in sleep mode. The lift goes to sleep after beeping for about 60 seconds when it is not parked on a charge point or the power fails; use the paddle control or the remote to wake it, then park it on a charge point.",
+      "page": "16 and 20"
+    },
+    {
+      "code": "Beeping",
+      "q": "Why does my Acorn 180 beep every 20 seconds?",
+      "a": "If the stair lift is not parked on a charge point, or the power has failed, it beeps continuously for about 60 seconds and then enters sleep mode, beeping every 20 seconds. Wake it with the paddle control or remote and park it on a charge point.",
+      "page": "20"
+    },
+    {
+      "code": "A9",
+      "q": "What does A9 mean on an Acorn 180 stair lift?",
+      "a": "A9 means the lift is waiting for the hinge to operate, on a lift with the hinged rail at the foot of the stairs.",
+      "page": "16"
+    },
+    {
+      "code": "C1 and C4",
+      "q": "What do C1 and C4 mean on an Acorn 180?",
+      "a": "C1 means the batteries are charging. C4 means the batteries are fully charged.",
+      "page": "16"
+    },
+    {
+      "code": "E1 to E5",
+      "q": "What do E1, E2, E3, E4 and E5 mean on an Acorn 180?",
+      "a": "Each is a safety edge that has been activated: E1 the down side of the footrest, E2 the up side of the footrest, E3 the underside of the foot plate, E4 the down side of the carriage and E5 the up side of the carriage. Acorn says to check for obstructions.",
+      "page": "16"
+    },
+    {
+      "code": "E6",
+      "q": "What does E6 mean on an Acorn 180 stair lift?",
+      "a": "E6 means the seat is swiveled away from its operating position. Turn it back to the riding position.",
+      "page": "16"
+    },
+    {
+      "code": "E7",
+      "q": "What does E7 mean on an Acorn 180 stair lift?",
+      "a": "E7 is battery low. Bring the lift down to the nearest charging station; it will not travel up until the batteries are charged enough and the code clears.",
+      "page": "16"
+    },
+    {
+      "code": "F5",
+      "q": "What does F5 mean on an Acorn 180, and why is it alarming?",
+      "a": "F5 is battery flat, with an audible alarm. Acorn says to press the arm switch control or the remote control once to stop the alarm, then bring the unit down to the nearest charging station.",
+      "page": "16"
+    },
+    {
+      "code": "F7",
+      "q": "What does F7 mean on an Acorn 180 stair lift?",
+      "a": "If F7 is displayed, Acorn says not to use the hand winder in the down direction, as this could damage the stair lift, and to contact your stair lift supplier immediately.",
+      "page": "16"
+    }
+  ],
+  "stuck": {
+    "text": "If the lift will still not run, Acorn's manual says to contact your authorized dealer for assistance. In an emergency the lift can be hand wound to clear an obstruction: switch it off, remove the round cover on top of the carriage marked Emergency Handwind, fit the hand winder onto the spindle and follow the label inside the cover. Do not hand wind it in the down direction while F7 shows.",
+    "src": "manual",
+    "page": "17"
+  }
+}

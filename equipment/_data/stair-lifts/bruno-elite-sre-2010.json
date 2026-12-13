@@ -1,0 +1,208 @@
+{
+  "slug": "bruno-elite-sre-2010",
+  "maker": "Bruno Independent Living Aids",
+  "brand": "Bruno",
+  "model": "Bruno Elite",
+  "model_number": "SRE-2010",
+  "type": "Straight",
+  "read": "2026-12-13",
+  "summary": "The Bruno Elite SRE-2010 is Bruno's higher-capacity stair lift for straight indoor staircases, rated for 400 lbs against the Elan's 300. Bruno says it is handcrafted in the USA, and sells and services it through authorized dealers. It runs on two 12 volt batteries that charge wherever it is parked on the rail, and a display under the seat shows a two-character code for what the lift is doing or what stopped it.",
+  "sources": {
+    "page": {
+      "name": "Bruno, \"Elite Straight Indoor Stairlift\"",
+      "url": "https://www.bruno.com/stairlifts/elite-straight-indoor-stairlift"
+    },
+    "manual": {
+      "name": "Bruno, \"Elite Indoor Stairlift Owner's Manual\", SRE-2010, dated 02-27-2026 (PDF)",
+      "url": "https://www.brunopartner.com/Uploads/Public/Documents/TechnicalService/2010-O%20SRE-2010%20Owners%20Manual%2002-27-2026.pdf"
+    },
+    "manuals": {
+      "name": "Bruno, \"Owner's Manuals\" search",
+      "url": "https://www.bruno.com/owners-manuals"
+    }
+  },
+  "capacity": {
+    "value": "400 lbs",
+    "sub": "181 kg, weight capacity",
+    "src": "manual",
+    "page": "3"
+  },
+  "specs": [
+    {
+      "label": "Maker",
+      "value": "Bruno Independent Living Aids, Oconomowoc, Wisconsin",
+      "src": "manual",
+      "page": "14"
+    },
+    {
+      "label": "Model",
+      "value": "Elite straight indoor stairlift",
+      "src": "page"
+    },
+    {
+      "label": "Model number",
+      "value": "SRE-2010",
+      "src": "manual",
+      "page": "1"
+    },
+    {
+      "label": "Staircase",
+      "value": "Straight, indoor",
+      "src": "page"
+    },
+    {
+      "label": "Weight capacity",
+      "value": "400 lbs (181 kg)",
+      "src": "manual",
+      "page": "3"
+    },
+    {
+      "label": "Maximum incline",
+      "value": "45 degrees; specials to 50 degrees",
+      "src": "manual",
+      "page": "3"
+    },
+    {
+      "label": "Controls",
+      "value": "Constant pressure: armrest control and two infrared remotes",
+      "src": "manual",
+      "page": "3 and 5"
+    },
+    {
+      "label": "Seat swivel",
+      "value": "0, 60 and 90 degrees at the top; 45 degrees at the bottom as an option",
+      "src": "manual",
+      "page": "3"
+    },
+    {
+      "label": "Power",
+      "value": "Two 12 V batteries that charge when the lift is parked anywhere on the rail",
+      "src": "manual",
+      "page": "10"
+    },
+    {
+      "label": "Charger",
+      "value": "24 V DC battery charger powered by a 120 V wall outlet",
+      "src": "manual",
+      "page": "3"
+    },
+    {
+      "label": "Remotes",
+      "value": "Two AA alkaline batteries each, changed every year",
+      "src": "manual",
+      "page": "12"
+    },
+    {
+      "label": "Safety features listed",
+      "value": "Obstruction sensors in the footrest, slower travel down than up, positioning belt, ON/OFF switch with a built-in circuit breaker",
+      "src": "manual",
+      "page": "4 and 12"
+    },
+    {
+      "label": "Options listed",
+      "value": "Power footrest, power swivel, folding rail, larger seat, larger footrest",
+      "src": "page"
+    },
+    {
+      "label": "Standards listed",
+      "value": "EN 81-40, ASME A18.1, ASME A17.5/CSA B44.1, NFPA 70, CSA C22.1",
+      "src": "manual",
+      "page": "3"
+    },
+    {
+      "label": "Warranty",
+      "value": "Limited lifetime on the motor, gearbox, drivetrain and static rail while the original purchaser owns the lift; 2 years on other parts; dealer labor for the first 30 days",
+      "src": "manual",
+      "page": "14"
+    },
+    {
+      "label": "Seat width, folded width, stair length",
+      "value": null
+    }
+  ],
+  "notes": [
+    {
+      "text": "Bruno says its stair lifts must be installed and maintained by an authorized Bruno dealer or the warranty is void, and that the serial and model number on the lift are what a dealer needs to file a warranty claim or order parts.",
+      "src": "manual",
+      "page": "2"
+    }
+  ],
+  "manual": {
+    "label": "Elite owner's manual, SRE-2010 (PDF, 14 pages)",
+    "src": "manual"
+  },
+  "support": {
+    "label": "Bruno's owner's manual search and dealer finder",
+    "src": "manuals",
+    "phone": "1-800-882-8183",
+    "phone_note": "Bruno's toll-free number for warranty questions, as the manual lists it; Bruno sends service through its authorized dealers"
+  },
+  "codes_intro": "The Elite shows a two-character code on a display under the seat, and the charger has its own lights. Bruno's manual lists the codes on page 10 and the troubleshooting steps on page 13; these are ten lines from them, in the manual's words.",
+  "codes": [
+    {
+      "code": "A2",
+      "q": "What does A2 mean on a Bruno Elite stair lift?",
+      "a": "A2 means the seat is in the UP position (the seat fold switch is closed). Lower the seat to ride.",
+      "page": "10"
+    },
+    {
+      "code": "A3",
+      "q": "What does A3 mean on a Bruno Elite stair lift?",
+      "a": "A3 means the seat is out of the riding position. The lift will not run until the seat is locked at a right angle to the rail: raise the swivel lever, turn the seat back and let it lock.",
+      "page": "5 and 10"
+    },
+    {
+      "code": "A7",
+      "q": "What does A7 mean on a Bruno Elite stair lift?",
+      "a": "A7 means the seat or footrest is jammed (an actuator has stalled). For a power footrest, Bruno says to clear the jam and move the seat up or down until the footrest moves again, and to contact your Bruno dealer if normal operation does not return.",
+      "page": "6 and 10"
+    },
+    {
+      "code": "C4",
+      "q": "What does C4 mean on a Bruno Elite stair lift?",
+      "a": "C4 means the lift is parked and the charger is not detected. Bruno says the charger should stay plugged into a live outlet, and that its power light should always be on.",
+      "page": "10 and 12"
+    },
+    {
+      "code": "C5 and C6",
+      "q": "What do C5 and C6 mean on a Bruno Elite?",
+      "a": "C6 is battery voltage low. C5 is battery voltage critical: charge immediately. Bruno warns that letting the batteries fully discharge will significantly shorten their life.",
+      "page": "10"
+    },
+    {
+      "code": "L codes",
+      "q": "What do the L codes mean on a Bruno Elite?",
+      "a": "L1 is the seat safety switch open, L2 the up limit switch open, L3 the down limit switch open, L6 mid-rail park active and L8 the soft stop switch.",
+      "page": "10"
+    },
+    {
+      "code": "Beeps at the top",
+      "q": "Why does my Bruno Elite beep at the top of the stairs?",
+      "a": "Bruno ships its stair lifts in multi-user mode, which makes the lift beep at the top landing when the seat is turned, to warn a second user. Rotate the seat until it clicks and locks in the riding position and the beeping stops; a Bruno dealer can switch the lift to single user mode.",
+      "page": "13"
+    },
+    {
+      "code": "Runs slowly",
+      "q": "Why is my Bruno Elite running slowly?",
+      "a": "If the batteries are low, the stair lift will move slowly or stop, and partly charged batteries will take it down the rail but not up. If it keeps running slowly or stopping, Bruno says to contact a Bruno dealer to replace the batteries.",
+      "page": "13"
+    },
+    {
+      "code": "Will not run",
+      "q": "What should I check when my Bruno Elite will not run?",
+      "a": "Check the charger lights (green means fully charged, yellow charging, red means the charger has power but the lift is not receiving it), check the on/off switch on the side of the seat and flip it off and on to reset, look at the display under the seat while pressing an arm switch, and make sure the charger is in a working outlet that is not on a light switch. Clear anything on the stairs that could trip the footrest sensors.",
+      "page": "13"
+    },
+    {
+      "code": "Armrest switch",
+      "q": "The armrest switch on my Bruno Elite fell off. Is it broken?",
+      "a": "Bruno designs the armrest switch paddle to come off under excess force. Line up the opening in the switch with the pin in the armrest and press firmly and evenly until it snaps into place.",
+      "page": "13"
+    }
+  ],
+  "stuck": {
+    "text": "In a power outage the Elite runs on its batteries for some time, depending on the battery condition, the length of the stairs and the rider's weight. Only in an outage of more than an hour does Bruno say to turn off the circuit breaker switch on the carriage and unplug the charger to save the batteries. Bruno advises a rider who cannot walk to carry a phone when riding alone.",
+    "src": "manual",
+    "page": "4"
+  }
+}
