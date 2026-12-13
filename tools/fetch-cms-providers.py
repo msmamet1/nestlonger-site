@@ -127,7 +127,7 @@ def census_zips(town):
     parts, total = {}, 0
     for line in _census:
         c = line.split("|")
-        names = (f"{town} town", f"{town} city", f"Town of {town} city")
+        names = (f"{town} town", f"{town} city", f"Town of {town} city", f"{town} Town city")
         if len(c) < 17 or not c[9].startswith("25") or c[10] not in names:
             continue
         total = int(c[11])
