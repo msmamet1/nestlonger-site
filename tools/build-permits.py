@@ -35,11 +35,13 @@ SITE = bt.SITE
 PATH = "adu-permits/"
 SRC = "adu-permits"
 CHECKED = "2026-12-13"
+# The tracker page's "Last updated" date as last read; tools/check-adu-tracker.py compares it monthly.
+TRACKER_UPDATED = "2026-08-12"
 
 CSV_URL = "https://www.mass.gov/files/csv/2026-08/ADUSurvey2026Midyear_DownloadableComposite.csv"
 
 SOURCES = [
-    {"id": "tracker", "name": "Executive Office of Housing and Livable Communities, \"Accessory Dwelling Unit Tracker\", mass.gov, last updated August 12, 2026",
+    {"id": "tracker", "name": "Executive Office of Housing and Livable Communities, \"Accessory Dwelling Unit Tracker\", mass.gov, last updated " + bt.human(TRACKER_UPDATED),
      "url": "https://www.mass.gov/info-details/accessory-dwelling-unit-tracker"},
     {"id": "csv", "name": "Executive Office of Housing and Livable Communities, ADU survey results by municipality, 2026 mid-year composite (CSV), mass.gov",
      "url": CSV_URL},
@@ -66,22 +68,21 @@ STATE = [
 # certificates of occupancy, all January 2025 to June 2026 as reported; then
 # applications and approvals for 2025 (a25, p25) and January to June 2026
 # (a26, p26), None where the town did not report that period.
+# TOWNS:START (rewritten by tools/check-adu-tracker.py when the state publishes a new CSV)
 TOWNS = [
-    {"name": "Plymouth",   "slug": "plymouth",   "apps": 61, "appr": 49, "det": 29, "att": 20, "coo": 9,  "y25": "full", "y26": "half", "a25": 42, "p25": 34, "a26": 19, "p26": 15},
-    {"name": "Milton",     "slug": "milton",     "apps": 25, "appr": 24, "det": 1,  "att": 23, "coo": 0,  "y25": "half", "y26": "none", "a25": 25, "p25": 24, "a26": None, "p26": None},
-    {"name": "Marshfield", "slug": "marshfield", "apps": 24, "appr": 11, "det": 8,  "att": 3,  "coo": 0,  "y25": "full", "y26": "none", "a25": 24, "p25": 11, "a26": None, "p26": None},
-    {"name": "Hanover",    "slug": "hanover",    "apps": 19, "appr": 17, "det": 14, "att": 3,  "coo": 12, "y25": "full", "y26": "half", "a25": 10, "p25": 8, "a26": 9, "p26": 9},
-    {"name": "Scituate",   "slug": "scituate",   "apps": 17, "appr": 16, "det": 7,  "att": 9,  "coo": 1,  "y25": "full", "y26": "half", "a25": 9, "p25": 9, "a26": 8, "p26": 7},
-    {"name": "Kingston",   "slug": "kingston",   "apps": 12, "appr": 7,  "det": 5,  "att": 2,  "coo": 8,  "y25": "full", "y26": "half", "a25": 6, "p25": 5, "a26": 6, "p26": 2},
-    {"name": "Pembroke",   "slug": "pembroke",   "apps": 11, "appr": 7,  "det": 6,  "att": 1,  "coo": 0,  "y25": "full", "y26": "half", "a25": 4, "p25": 4, "a26": 7, "p26": 3},
-    {"name": "Duxbury",    "slug": "duxbury",    "apps": 9,  "appr": 8,  "det": 7,  "att": 1,  "coo": 5,  "y25": "half", "y26": "half", "a25": 3, "p25": 2, "a26": 6, "p26": 6},
-    {"name": "Hull",       "slug": "hull",       "apps": 4,  "appr": 2,  "det": 0,  "att": 2,  "coo": 2,  "y25": "half", "y26": "none", "a25": 4, "p25": 2, "a26": None, "p26": None},
-    {"name": "Norwell",    "slug": "norwell",    "apps": 3,  "appr": 3,  "det": 2,  "att": 1,  "coo": 0,  "y25": "half", "y26": "none", "a25": 3, "p25": 3, "a26": None, "p26": None},
-    {"name": "Hingham",    "slug": "hingham",    "apps": 2,  "appr": 2,  "det": 2,  "att": 0,  "coo": 0,  "y25": "full", "y26": "none", "a25": 2, "p25": 2, "a26": None, "p26": None},
-    {"name": "Weymouth",   "slug": "weymouth",   "apps": 1,  "appr": 2,  "det": 1,  "att": 1,  "coo": 0,  "y25": "half", "y26": "none", "a25": 1, "p25": 2, "a26": None, "p26": None},
-    {"name": "Cohasset",   "slug": "cohasset",   "apps": 0,  "appr": 0,  "det": 0,  "att": 0,  "coo": 0,  "y25": "half", "y26": "none", "a25": 0, "p25": 0, "a26": None, "p26": None},
-    # Added 2026-12-13 (row 188): every other town with a page under /towns/, from the same CSV.
-    # A town that answered neither survey (Concord) has None in every column and shows as not reported.
+    {"name": "Plymouth", "slug": "plymouth", "apps": 61, "appr": 49, "det": 29, "att": 20, "coo": 9, "y25": "full", "y26": "half", "a25": 42, "p25": 34, "a26": 19, "p26": 15},
+    {"name": "Milton", "slug": "milton", "apps": 25, "appr": 24, "det": 1, "att": 23, "coo": 0, "y25": "half", "y26": "none", "a25": 25, "p25": 24, "a26": None, "p26": None},
+    {"name": "Marshfield", "slug": "marshfield", "apps": 24, "appr": 11, "det": 8, "att": 3, "coo": 0, "y25": "full", "y26": "none", "a25": 24, "p25": 11, "a26": None, "p26": None},
+    {"name": "Hanover", "slug": "hanover", "apps": 19, "appr": 17, "det": 14, "att": 3, "coo": 12, "y25": "full", "y26": "half", "a25": 10, "p25": 8, "a26": 9, "p26": 9},
+    {"name": "Scituate", "slug": "scituate", "apps": 17, "appr": 16, "det": 7, "att": 9, "coo": 1, "y25": "full", "y26": "half", "a25": 9, "p25": 9, "a26": 8, "p26": 7},
+    {"name": "Kingston", "slug": "kingston", "apps": 12, "appr": 7, "det": 5, "att": 2, "coo": 8, "y25": "full", "y26": "half", "a25": 6, "p25": 5, "a26": 6, "p26": 2},
+    {"name": "Pembroke", "slug": "pembroke", "apps": 11, "appr": 7, "det": 6, "att": 1, "coo": 0, "y25": "full", "y26": "half", "a25": 4, "p25": 4, "a26": 7, "p26": 3},
+    {"name": "Duxbury", "slug": "duxbury", "apps": 9, "appr": 8, "det": 7, "att": 1, "coo": 5, "y25": "half", "y26": "half", "a25": 3, "p25": 2, "a26": 6, "p26": 6},
+    {"name": "Hull", "slug": "hull", "apps": 4, "appr": 2, "det": 0, "att": 2, "coo": 2, "y25": "half", "y26": "none", "a25": 4, "p25": 2, "a26": None, "p26": None},
+    {"name": "Norwell", "slug": "norwell", "apps": 3, "appr": 3, "det": 2, "att": 1, "coo": 0, "y25": "half", "y26": "none", "a25": 3, "p25": 3, "a26": None, "p26": None},
+    {"name": "Hingham", "slug": "hingham", "apps": 2, "appr": 2, "det": 2, "att": 0, "coo": 0, "y25": "full", "y26": "none", "a25": 2, "p25": 2, "a26": None, "p26": None},
+    {"name": "Weymouth", "slug": "weymouth", "apps": 1, "appr": 2, "det": 1, "att": 1, "coo": 0, "y25": "half", "y26": "none", "a25": 1, "p25": 2, "a26": None, "p26": None},
+    {"name": "Cohasset", "slug": "cohasset", "apps": 0, "appr": 0, "det": 0, "att": 0, "coo": 0, "y25": "half", "y26": "none", "a25": 0, "p25": 0, "a26": None, "p26": None},
     {"name": "Acton", "slug": "acton", "apps": 4, "appr": 4, "det": 2, "att": 2, "coo": 1, "y25": "none", "y26": "half", "a25": None, "p25": None, "a26": 4, "p26": 4},
     {"name": "Bedford", "slug": "bedford", "apps": 4, "appr": 4, "det": 3, "att": 1, "coo": 0, "y25": "full", "y26": "none", "a25": 4, "p25": 4, "a26": None, "p26": None},
     {"name": "Bellingham", "slug": "bellingham", "apps": 20, "appr": 16, "det": 8, "att": 8, "coo": 6, "y25": "full", "y26": "half", "a25": 11, "p25": 7, "a26": 9, "p26": 9},
@@ -105,6 +106,7 @@ TOWNS = [
     {"name": "Winthrop", "slug": "winthrop", "apps": 2, "appr": 2, "det": 1, "att": 1, "coo": 2, "y25": "full", "y26": "none", "a25": 2, "p25": 2, "a26": None, "p26": None},
     {"name": "Woburn", "slug": "woburn", "apps": 10, "appr": 10, "det": 3, "att": 7, "coo": 3, "y25": "full", "y26": "half", "a25": 6, "p25": 6, "a26": 4, "p26": 4},
 ]
+# TOWNS:END
 
 PERIOD_25 = {"full": "2025, full year", "half": "2025, January to June only", "none": "2025"}
 PERIOD_26 = {"half": "January to June 2026", "none": "January to June 2026"}
