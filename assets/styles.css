@@ -1268,6 +1268,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .nl-blog-item-body { font-size: var(--nl-type-body); color: var(--nl-mid); line-height: 1.6; }
 
+/* /towns/: towns grouped by region in a compact grid, so the hub stays short
+   as towns are added (name and checked date; each town page has the detail). */
+.nl-town-jump { margin-bottom: 40px; }
+.nl-town-region { margin-bottom: 40px; padding-top: 24px; border-top: 1px solid var(--nl-border); }
+.nl-town-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px;
+  background: none; border: none; }
+.nl-town-list .nl-blog-item { padding: 14px 0; border-bottom: 1px solid var(--nl-border); }
+.nl-town-list .nl-blog-item-h { margin-bottom: 4px; }
+.nl-town-list .nl-blog-item-meta { margin-bottom: 0; }
+@media (max-width: 880px) {
+  .nl-town-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+}
+
 /* Article */
 .nl-post-meta {
   font-size: var(--nl-type-fine); color: var(--nl-mid);
@@ -1330,6 +1343,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
    the heading and top rule match the Sources and Related blocks below it. */
 .nl-post-faq { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--nl-border); }
 .nl-post-faq > h2,
+.nl-town-region > h2,
 .nl-post-related > h2 {
   font-family: var(--nl-font-sans); font-size: var(--nl-type-fine); font-weight: 500;
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--nl-sage);

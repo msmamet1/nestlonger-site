@@ -126,7 +126,7 @@ def n(x):
     return "not reported" if x is None else f"{x:,}"
 
 
-REGION_ORDER = ["South Shore", "Southeastern Massachusetts", "Greater Boston", "MetroWest"]
+REGION_ORDER = bt.REGION_ORDER
 
 
 def town_data():

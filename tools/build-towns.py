@@ -260,6 +260,24 @@ def head(title, description, path, jsonld, staged=False):
 """
 
 
+REGION_ORDER = ["South Shore", "Southeastern Massachusetts", "Greater Boston", "MetroWest"]
+
+
+def region_id(region):
+    return "region-" + re.sub(r"[^a-z]+", "-", region.lower()).strip("-")
+
+
+def by_region(towns):
+    """[(region, towns)] in REGION_ORDER, each town in the build order."""
+    groups = {}
+    for t in towns:
+        groups.setdefault(t.get("region", "South Shore"), []).append(t)
+    unknown = set(groups) - set(REGION_ORDER)
+    if unknown:
+        sys.exit(f"build-towns: add region(s) {sorted(unknown)} to REGION_ORDER")
+    return [(r, groups[r]) for r in REGION_ORDER if r in groups]
+
+
 def human(d):
     y, m, dd = (int(x) for x in d.split("-"))
     return date(y, m, dd).strftime("%B %-d, %Y")
@@ -416,14 +434,19 @@ def index_page(towns):
     out.append('           width="960" height="720"')
     out.append('           alt="A grey shingled house with dark shutters, a front porch and blue hydrangeas, under tall trees in Chatham, Massachusetts."')
     out.append('           loading="lazy" decoding="async" />')
-    out.append('      <div class="nl-blog-list">')
-    for t in towns:
-        out.append(f"""        <a class="nl-blog-item" href="{t['slug']}.html">
-          <div class="nl-blog-item-meta">{e(t.get('region', 'South Shore'))} · Checked <time datetime="{t['checked']}">{human(t['checked'])}</time></div>
-          <h2 class="nl-blog-item-h">{e(t['name'])}</h2>
-          <p class="nl-blog-item-body">{e(t['summary'])}</p>
-        </a>""")
-    out.append('      </div>')
+    out.append('      <p class="nl-blog-lede nl-town-jump">Jump to a region: ' + " · ".join(
+        f'<a href="#{region_id(r)}">{e(r)}</a>' for r, _ in by_region(towns)) + '</p>')
+    for region, group in by_region(towns):
+        out.append(f'      <section class="nl-town-region" id="{region_id(region)}">')
+        out.append(f'        <h2>{e(region)}</h2>')
+        out.append('        <div class="nl-blog-list nl-town-list">')
+        for t in group:
+            out.append(f"""          <a class="nl-blog-item" href="{t['slug']}.html">
+            <h3 class="nl-blog-item-h">{e(t['name'])}</h3>
+            <div class="nl-blog-item-meta">Checked <time datetime="{t['checked']}">{human(t['checked'])}</time></div>
+          </a>""")
+        out.append('        </div>')
+        out.append('      </section>')
     out.append(faq_html)
     out.append('    </div>\n  </section>\n')
     out += [EMAIL.replace("@@SRC@@", "towns"), "", FOOTER, "", NAV_SCRIPT, "</body>", "</html>", ""]
