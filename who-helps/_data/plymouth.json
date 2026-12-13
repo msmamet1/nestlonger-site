@@ -1,0 +1,35 @@
+{
+  "slug": "plymouth",
+  "name": "Plymouth",
+  "region": "South Shore",
+  "checked": "2026-12-12",
+  "release": "staged",
+  "summary": "Plymouth's Council on Aging runs the Center for Active Living on Nook Road, and Old Colony Elder Services in Brockton is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Plymouth Center for Active Living",
+    "listed_as": "Plymouth Senior Center",
+    "address": "44 Nook Road, Plymouth, MA 02360",
+    "phone": "(508) 830-4230",
+    "url": "https://www.plymouth-ma.gov/245/Center-for-Active-Living",
+    "hours": "Monday, Wednesday, Thursday and Friday 8:00 a.m. to 4:00 p.m.; Tuesday 8:00 a.m. to 7:00 p.m.",
+    "src": ["state-coa", "town"]
+  },
+  "services": [
+    {"text": "The Center for Active Living, which the town calls CAL, is Plymouth's senior center and a division of the town's Health and Human Services Department.", "src": ["town"]},
+    {"text": "Its Social Outreach Workers help residents age 59 and a half and older find and apply for supportive services, including SNAP food assistance and fuel assistance.", "src": ["town"]},
+    {"text": "CAL provides Meals on Wheels, AARP tax preparation, and consultations on legal services and on health insurance through SHINE, the state's health insurance counseling program.", "src": ["town"]},
+    {"text": "Through its CAL Express program, CAL sponsors GATRA Dial-A-Ride trips: Plymouth residents age 60 and older who are CAL members ride free anywhere in Plymouth, including to medical appointments and grocery stores.", "src": ["town"]},
+    {"text": "Membership is free. The membership form is on the town's page; bring it to the front desk at 44 Nook Road to get a member card.", "src": ["town"]},
+    {"text": "The town's page also links its pages on fuel assistance, Medicare information, subsidized senior housing inquiries and transportation, and a monthly newsletter.", "src": ["town"]}
+  ],
+  "asap": {
+    "name": "Old Colony Elder Services, Inc.",
+    "address": "144 Main St., Brockton, MA 02301",
+    "phone": "(508) 584-1561",
+    "url": "https://www.ocesma.org/",
+    "src": ["state-asap"]
+  },
+  "sources": [
+    {"id": "town", "name": "Town of Plymouth, \"Center for Active Living\", plymouth-ma.gov", "url": "https://www.plymouth-ma.gov/245/Center-for-Active-Living"}
+  ]
+}

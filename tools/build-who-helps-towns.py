@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Render the "who helps in <town>" pages from their data files.
+
+    python3 tools/build-who-helps-towns.py
+
+Each town is one file, who-helps/_data/<slug>.json: the town's Council on
+Aging (or the senior center it runs) and the regional Aging Services Access
+Point, as the state and the town list them on the date in "checked", plus what
+the town's own page says the office does. This script renders
+who-helps/<slug>.html for every data file and rewrites the town list on
+/who-helps/ between its markers. Edit the JSON, never the generated HTML.
+
+Where the facts come from:
+- Council on Aging name, address, phone and web page: the state's Councils on
+  Aging map service behind mass.gov "Find Your Local Council on Aging"
+  (STATE_SOURCES "state-coa"), checked against the town's own page.
+- Aging Services Access Point: mass.gov "Find Your Regional Aging Services
+  Access Point (ASAP)", which lists each ASAP and the towns it serves.
+- Services: the town's own page, one numbered source per line.
+
+Rules (CLAUDE.md, and the directory terms decided 2026-12-12): public offices
+only; facts as the source states them, each with its source and read date; no
+ranking, no "recommended" or "best"; a line saying NestLonger has not checked
+or referred them; no individual's name or contact details; removal on request.
+
+Staged release: "release": "staged" in a data file renders the page with
+noindex and <meta name="nl-release" content="staged"> and leaves the town out
+of the /who-helps/ list and the town ADU page link, so the sitemap generator
+skips it. Removing the key releases it on the next build.
+
+Uses the shared page shell from tools/build-towns.py. Standard library only.
+"""
+
+import html
+import importlib.util
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "who-helps" / "_data"
+OUT = ROOT / "who-helps"
+INDEX = OUT / "index.html"
+SITE = "https://www.nestlonger.com"
+LIST_START = "<!-- WHO-HELPS-TOWNS:START -->"
+LIST_END = "<!-- WHO-HELPS-TOWNS:END -->"
+
+_spec = importlib.util.spec_from_file_location("build_towns", ROOT / "tools" / "build-towns.py")
+bt = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(bt)
+
+STATE_SOURCES = [
+    {"id": "state-coa", "name": "Executive Office of Aging & Independence, \"Find Your Local Council on Aging\", mass.gov, and the Councils on Aging map data it displays",
+     "url": "https://www.mass.gov/info-details/find-your-local-council-on-aging"},
+    {"id": "state-asap", "name": "Executive Office of Aging & Independence, \"Find Your Regional Aging Services Access Point (ASAP)\", mass.gov",
+     "url": "https://www.mass.gov/info-details/find-your-regional-aging-services-access-point-asap"},
+]
+
+COA_ABOUT = ("The state describes Councils on Aging as municipal agencies that oversee local senior centers, "
+             "and says each one sets its own priorities from local needs and resources. Services it names include "
+             "outreach, transportation, home-delivered and group meals, health screenings, health insurance counseling, "
+             "and fitness and social programs.")
+
+ASAP_ABOUT = [
+    "The home care program, to help older adults stay in their own homes.",
+    "Senior nutrition: home-delivered and group meals.",
+    "Options Counseling: short-term advice on the services available nearby.",
+    "The family caregiver support program.",
+    "Information and resources: a free line that helps older adults and their families find services, including help at home.",
+]
+
+ASK = [
+    ("Say where your parent lives and what changed",
+     "A fall, a hospital stay, missed meals or a stop to driving. The office can only point you to what fits once it knows."),
+    ("Ask the Council on Aging about local help",
+     "Rides, meals, outreach visits and health insurance counseling are run town by town, so ask what this town offers and how to sign up."),
+    ("Ask the ASAP about help at home",
+     "Its home care program and Options Counseling are where to start when your parent needs help with daily tasks at home."),
+    ("Write down what happens next",
+     "Who you spoke with, what they will send or schedule, and when to call back."),
+]
+
+
+def is_staged(t):
+    r = t.get("release")
+    if r not in (None, "staged"):
+        sys.exit(f"{t.get('slug')}: release must be \"staged\" or absent, not {r!r}")
+    return r == "staged"
+
+
+def tel(phone):
+    d = re.sub(r"\D", "", phone)
+    if len(d) != 10:
+        sys.exit(f"bad phone {phone!r}")
+    return f"+1{d}"
+
+
+def town_adu_exists(slug):
+    return (ROOT / "towns" / "_data" / f"{slug}.json").exists()
+
+
+def page(t):
+    e = html.escape
+    slug, name = t["slug"], t["name"]
+    src = f"who-helps/{slug}"
+    sources = t["sources"] + STATE_SOURCES
+    order = [s["id"] for s in sources]
+    for item in t["services"] + [t["coa"], t["asap"]]:
+        missing = set(item["src"]) - set(order)
+        if missing:
+            sys.exit(f"{slug}: unknown source id(s) {missing}")
+    cite = lambda ids: bt.cite(ids, order)
+    coa, asap = t["coa"], t["asap"]
+    title = f"Who helps older adults in {name}, MA"
+    path = f"who-helps/{slug}.html"
+    desc = (f"{name}'s Council on Aging and the regional Aging Services Access Point: "
+            f"phone, address and what each offers, from the town and the state.")
+    office = lambda o, kind: {"@type": "GovernmentOffice" if kind == "coa" else "Organization",
+                              "name": o["name"], "telephone": o["phone"], "url": o["url"],
+                              "address": {"@type": "PostalAddress", "streetAddress": o["address"].split(",")[0],
+                                          "addressLocality": o["address"].split(",")[1].strip(),
+                                          "addressRegion": "MA", "postalCode": o["address"].split()[-1]}}
+    webpage = {
+        "@type": "WebPage", "@id": f"{SITE}/{path}#webpage", "url": f"{SITE}/{path}",
+        "name": title, "description": desc, "dateModified": t["checked"],
+        "isPartOf": {"@id": f"{SITE}/#website"}, "publisher": {"@id": f"{SITE}/#organization"},
+        "about": {"@type": "City", "name": name, "containedInPlace": {"@type": "State", "name": "Massachusetts"}},
+        "mentions": [office(coa, "coa"), office(asap, "asap")],
+        "citation": [s["url"] for s in sources],
+        "breadcrumb": {"@id": f"{SITE}/{path}#breadcrumb"}, "inLanguage": "en-US",
+    }
+    jsonld = {"@context": "https://schema.org", "@graph": [webpage, bt.breadcrumb(
+        f"{SITE}/{path}#breadcrumb",
+        [("Home", f"{SITE}/"), ("Who helps", f"{SITE}/who-helps/"), (name, None)])]}
+    head = bt.head(title, desc, path, jsonld, staged=is_staged(t)).replace(
+        "Source: towns/_data/*.json. Rebuild: python3 tools/build-towns.py",
+        "Source: who-helps/_data/*.json. Rebuild: python3 tools/build-who-helps-towns.py")
+    out = [head, bt.NAV.replace("@@SRC@@", src), ""]
+    out.append('  <main id="main">')
+    out.append('  <article class="nl-blog">\n    <div class="nl-blog-inner">')
+    out.append(f'      <div class="nl-eyebrow"><a href="index.html">Who helps</a> · {e(t.get("region", "South Shore"))}</div>')
+    out.append(f'      <h1 class="nl-blog-h1">{e(title)}</h1>')
+    out.append(f'      <div class="nl-post-meta">Checked against the state and town sources <time datetime="{t["checked"]}">{bt.human(t["checked"])}</time></div>')
+    out.append('      <div class="nl-post-body">')
+    out.append(f'        <p>{e(t["summary"])}</p>')
+    out.append('        <div class="nl-inshort">')
+    out.append(f'          <p><strong>Call first:</strong> the {e(coa["name"])}, <a href="tel:{tel(coa["phone"])}">{e(coa["phone"])}</a>, for what the town runs. Then {e(asap["name"])}, <a href="tel:{tel(asap["phone"])}">{e(asap["phone"])}</a>, for help at home.</p>')
+    out.append('        </div>')
+
+    out.append(f'        <h2>{e(name)} Council on Aging</h2>')
+    out.append('        <table>\n          <tbody>')
+    out.append(f'            <tr><th scope="row">Office</th><td>{e(coa["name"])} (the state lists it as {e(coa["listed_as"])}){cite(coa["src"])}</td></tr>')
+    out.append(f'            <tr><th scope="row">Address</th><td>{e(coa["address"])}</td></tr>')
+    out.append(f'            <tr><th scope="row">Phone</th><td><a href="tel:{tel(coa["phone"])}">{e(coa["phone"])}</a></td></tr>')
+    out.append(f'            <tr><th scope="row">Hours</th><td>{e(coa["hours"])}{cite(["town"])}</td></tr>')
+    out.append(f'            <tr><th scope="row">Web</th><td><a href="{e(coa["url"], quote=True)}">The town\'s page</a></td></tr>')
+    out.append('          </tbody>\n        </table>')
+    out.append(f'        <h3>What {e(name)} says it offers</h3>\n        <ul>')
+    for s in t["services"]:
+        out.append(f'          <li>{e(s["text"])}{cite(s["src"])}</li>')
+    out.append('        </ul>')
+    out.append(f'        <p>{e(COA_ABOUT)}{cite(["state-coa"])}</p>')
+
+    out.append('        <h2>The regional Aging Services Access Point</h2>')
+    out.append(f'        <p>An Aging Services Access Point is an agency under contract with the state\'s Executive Office of Aging &amp; Independence for adults 60 and older and their caregivers. For {e(name)} it is {e(asap["name"].rstrip("."))}.{cite(asap["src"])}</p>')
+    out.append('        <table>\n          <tbody>')
+    out.append(f'            <tr><th scope="row">Agency</th><td>{e(asap["name"])}</td></tr>')
+    out.append(f'            <tr><th scope="row">Address</th><td>{e(asap["address"])}</td></tr>')
+    out.append(f'            <tr><th scope="row">Phone</th><td><a href="tel:{tel(asap["phone"])}">{e(asap["phone"])}</a></td></tr>')
+    out.append(f'            <tr><th scope="row">Web</th><td><a href="{e(asap["url"], quote=True)}">{e(asap["url"].split("//")[1].strip("/"))}</a></td></tr>')
+    out.append('          </tbody>\n        </table>')
+    out.append(f'        <p>Services the state lists for every Aging Services Access Point:{cite(["state-asap"])}</p>\n        <ul>')
+    for a in ASAP_ABOUT:
+        out.append(f'          <li>{e(a)}</li>')
+    out.append('        </ul>')
+
+    out.append('        <h2>What to ask when you call</h2>\n        <ol>')
+    for h, b in ASK:
+        out.append(f'          <li><strong>{e(h)}.</strong> {e(b)}</li>')
+    out.append('        </ol>')
+
+    out.append('        <h2>About this page</h2>')
+    out.append(f'        <p>NestLonger has not checked or referred these offices. The details are as the state and the town list them on the date above; call to confirm before you go. To correct or remove a listing, email <a href="mailto:hello@nestlonger.com">hello@nestlonger.com</a>.</p>')
+    more = []
+    if town_adu_exists(slug):
+        more.append(f'<a href="../towns/{slug}.html">accessory dwelling unit rules in {e(name)}</a>')
+    more.append('<a href="index.html">the kinds of experts who help families</a>')
+    more.append('<a href="../in-home-care.html">in-home care in Massachusetts</a>')
+    out.append(f'        <p>More for {e(name)} families: {", ".join(more[:-1])} and {more[-1]}.</p>')
+    out.append('      </div>')
+    out.append('      <div class="nl-post-sources">\n        <h2>Sources</h2>\n        <ol>')
+    for n, s in enumerate(sources, 1):
+        out.append(f'          <li id="src-{n}"><a href="{e(s["url"], quote=True)}">{e(s["name"])}</a>. Retrieved {bt.human(t["checked"])}.</li>')
+    out.append('        </ol>\n      </div>')
+    out.append(f"""      <div class="nl-post-cta">
+        <div class="nl-post-cta-h">Not sure where to start?</div>
+        <p>Tell us what your parent needs. We read every request and follow up by email. Free to families.</p>
+        <a href="../start/?src={src}" class="nl-btn nl-btn-primary">Get a free plan</a>
+      </div>""")
+    out.append('    </div>\n  </article>\n  </main>\n')
+    out += [bt.EMAIL.replace("@@SRC@@", src), "", bt.FOOTER, "", bt.NAV_SCRIPT, "</body>", "</html>", ""]
+    return path, "\n".join(out)
+
+
+def update_index(towns):
+    """Rewrite the town list on /who-helps/ between its markers; released towns only."""
+    t = INDEX.read_text()
+    if LIST_START not in t:
+        return
+    rel = [x for x in towns if not is_staged(x)]
+    if rel:
+        items = "\n".join(f'          <li><a href="{x["slug"]}.html">Who helps in {html.escape(x["name"])}</a></li>' for x in rel)
+        block = (f'{LIST_START}\n        <h2 id="towns">Who helps in your town</h2>\n'
+                 f'        <p>The Council on Aging and the regional Aging Services Access Point for each town, from the state and the town.</p>\n'
+                 f'        <ul>\n{items}\n        </ul>\n        {LIST_END}')
+    else:
+        block = f"{LIST_START}\n        {LIST_END}"
+    new = re.sub(re.escape(LIST_START) + r".*?" + re.escape(LIST_END), lambda m: block, t, flags=re.S)
+    if new != t:
+        INDEX.write_text(new)
+
+
+def main():
+    towns = [json.loads(p.read_text()) for p in sorted(DATA.glob("*.json"))]
+    for t in towns:
+        path, text = page(t)
+        (ROOT / path).write_text(text)
+    update_index(towns)
+    print(f"who-helps: {len(towns)} town pages, {sum(not is_staged(t) for t in towns)} released")
+
+
+if __name__ == "__main__":
+    main()

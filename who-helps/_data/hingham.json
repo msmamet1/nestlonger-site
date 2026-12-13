@@ -1,0 +1,35 @@
+{
+  "slug": "hingham",
+  "name": "Hingham",
+  "region": "South Shore",
+  "checked": "2026-12-12",
+  "release": "staged",
+  "summary": "Hingham's Council on Aging and Department of Elder Services run the Hingham Center for Active Living on Central Street, and Old Colony Elder Services in Brockton is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Hingham Center for Active Living",
+    "listed_as": "Hingham Dept of Elder Services",
+    "address": "224 Central Street, Hingham, MA 02043",
+    "phone": "(781) 741-1458",
+    "url": "https://www.hingham-ma.gov/353/Elder-Services",
+    "hours": "Monday, Wednesday and Thursday 7:30 a.m. to 5:00 p.m.; Tuesday 7:30 a.m. to 7:00 p.m.; closed Friday",
+    "src": ["state-coa", "town"]
+  },
+  "services": [
+    {"text": "The Hingham Center for Active Living, which the town calls HCAL, serves Hingham residents 60 and older from a senior center next to Town Hall, with fitness, education, arts, support groups, wellness programs and day trips.", "src": ["town"]},
+    {"text": "HCAL's volunteer drivers take residents to local and nearby medical appointments Monday to Thursday, 8:00 a.m. to 2:00 p.m., and its shuttle van runs local errands such as shopping, the pharmacy and the library. Rides are booked by phone at least one week ahead, first come, first served, with no guarantee of a seat.", "src": ["town"]},
+    {"text": "The town's page describes the Medical Access Program: door-to-door, wheelchair-accessible rides to Boston and South Shore medical appointments, free of charge and funded under Title III-B of the Older Americans Act. HCAL's Outreach Coordinator checks who is eligible.", "src": ["town"]},
+    {"text": "From July 1, 2026, Old Colony Elder Services is the area provider of Meals on Wheels for Hingham residents in need, delivered five days a week; the town's page says to call Old Colony to ask. HCAL also serves a group lunch on Mondays and Wednesdays at noon and Tuesdays at 12:30.", "src": ["town"]},
+    {"text": "The town keeps an Exceptional Needs Registry so first responders called to a home know about a resident's particular circumstances, and its page lists the Plymouth County Sheriff's free Safety Assurance Program, which places a daily phone call to a participant at a time agreed in advance.", "src": ["town"]},
+    {"text": "The page also lists a property tax work-off program, help with SNAP, the state's common housing application and the senior circuit breaker tax credit, and a monthly newsletter, Central Times.", "src": ["town"]}
+  ],
+  "asap": {
+    "name": "Old Colony Elder Services, Inc.",
+    "address": "144 Main St., Brockton, MA 02301",
+    "phone": "(508) 584-1561",
+    "url": "https://www.ocesma.org/",
+    "src": ["state-asap"]
+  },
+  "sources": [
+    {"id": "town", "name": "Town of Hingham, \"Center for Active Living\" (Elder Services), hingham-ma.gov", "url": "https://www.hingham-ma.gov/353/Elder-Services"}
+  ]
+}
