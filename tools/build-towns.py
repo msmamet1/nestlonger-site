@@ -353,7 +353,10 @@ def town_page(t):
     jsonld = {"@context": "https://schema.org", "@graph": [page, breadcrumb(
         f"{SITE}/{path}#breadcrumb",
         [("Home", f"{SITE}/"), ("Town ADU rules", f"{SITE}/towns/"), (name, None)])]}
-    out = [head(title, t["summary"], path, jsonld, staged=is_staged(t)), NAV.replace("@@SRC@@", src), ""]
+    # The head title names "ADU" as well: Search Console shows "<town> adu" searches landing on
+    # the /towns/ hub, whose title has the word, rather than on the town page. H1 unchanged.
+    head_title = f"Accessory dwelling units (ADU) in {name}, MA"
+    out = [head(head_title, t["summary"], path, jsonld, staged=is_staged(t)), NAV.replace("@@SRC@@", src), ""]
     out.append('  <article class="nl-blog">\n    <div class="nl-blog-inner">')
     out.append(f'      <div class="nl-eyebrow"><a href="index.html">Town ADU rules</a> · {e(t.get("region", "South Shore"))}</div>')
     out.append(f'      <h1 class="nl-blog-h1">{e(title)}</h1>')
