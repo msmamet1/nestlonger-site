@@ -1,0 +1,36 @@
+{
+  "slug": "milton",
+  "name": "Milton",
+  "region": "South Shore",
+  "checked": "2026-12-12",
+  "release": "staged",
+  "summary": "Milton's Council on Aging runs the town's center for older adults on Walnut Street, and Old Colony Elder Services in Brockton is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Milton Council on Aging",
+    "listed_as": "Milton Senior Center",
+    "address": "10 Walnut Street, Milton, MA 02186",
+    "phone": "(617) 898-4893",
+    "other_phones": [{"label": "Transportation", "phone": "(617) 898-4899"}],
+    "url": "https://www.miltonma.gov/594/Council-on-Aging",
+    "hours": "Monday to Thursday 8:00 a.m. to 5:00 p.m.; Friday 8:00 a.m. to 1:30 p.m.",
+    "src": ["state-coa", "town"]
+  },
+  "services": [
+    {"text": "The Milton Council on Aging is a town department with a board appointed by the Select Board, set up in 1980 to respond to the needs of Milton's older adults.", "src": ["town"]},
+    {"text": "It provides programs and services for residents 60 and over, and helps family members with information and referrals on elder issues, so an adult child can call on a parent's behalf.", "src": ["town"]},
+    {"text": "Transportation has its own phone line, listed above, and the town's page links a transportation services guide.", "src": ["town"]},
+    {"text": "The town's page lists outreach, financial and legal services, SHINE health insurance counseling, housing resources and a senior tax work-off program.", "src": ["town"]},
+    {"text": "It also links the Milton Police Silver Alert Program and names a police Elder Affairs Officer among the Council's contacts.", "src": ["town"]},
+    {"text": "Interest groups at the center include coffee hours, cards, knitting, sketching, tech support and watercolor; health and wellness classes include chair yoga, strength training, tai chi and walking.", "src": ["town"]}
+  ],
+  "asap": {
+    "name": "Old Colony Elder Services, Inc.",
+    "address": "144 Main St., Brockton, MA 02301",
+    "phone": "(508) 584-1561",
+    "url": "https://www.ocesma.org/",
+    "src": ["state-asap"]
+  },
+  "sources": [
+    {"id": "town", "name": "Town of Milton, \"Council on Aging\", miltonma.gov", "url": "https://www.miltonma.gov/594/Council-on-Aging"}
+  ]
+}

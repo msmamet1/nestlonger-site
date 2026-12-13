@@ -58,17 +58,11 @@ STATE_SOURCES = [
 ]
 
 COA_ABOUT = ("The state describes Councils on Aging as municipal agencies that oversee local senior centers, "
-             "and says each one sets its own priorities from local needs and resources. Services it names include "
-             "outreach, transportation, home-delivered and group meals, health screenings, health insurance counseling, "
-             "and fitness and social programs.")
+             "each setting its own priorities from local needs and resources.")
 
-ASAP_ABOUT = [
-    "The home care program, to help older adults stay in their own homes.",
-    "Senior nutrition: home-delivered and group meals.",
-    "Options Counseling: short-term advice on the services available nearby.",
-    "The family caregiver support program.",
-    "Information and resources: a free line that helps older adults and their families find services, including help at home.",
-]
+ASAP_ABOUT = ("Services the state lists for every Aging Services Access Point include the home care program, "
+              "home-delivered and group meals, Options Counseling on the services available nearby, "
+              "and family caregiver support.")
 
 ASK = [
     ("Say where your parent lives and what changed",
@@ -153,6 +147,8 @@ def page(t):
     out.append(f'            <tr><th scope="row">Office</th><td>{e(coa["name"])} (the state lists it as {e(coa["listed_as"])}){cite(coa["src"])}</td></tr>')
     out.append(f'            <tr><th scope="row">Address</th><td>{e(coa["address"])}</td></tr>')
     out.append(f'            <tr><th scope="row">Phone</th><td><a href="tel:{tel(coa["phone"])}">{e(coa["phone"])}</a></td></tr>')
+    for o in coa.get("other_phones", []):
+        out.append(f'            <tr><th scope="row">{e(o["label"])}</th><td><a href="tel:{tel(o["phone"])}">{e(o["phone"])}</a></td></tr>')
     out.append(f'            <tr><th scope="row">Hours</th><td>{e(coa["hours"])}{cite(["town"])}</td></tr>')
     out.append(f'            <tr><th scope="row">Web</th><td><a href="{e(coa["url"], quote=True)}">The town\'s page</a></td></tr>')
     out.append('          </tbody>\n        </table>')
@@ -172,10 +168,7 @@ def page(t):
     out.append(f'            <tr><th scope="row">Web</th><td><a href="{e(asap["url"], quote=True)}">{e(asap["url"].split("//")[1].strip("/"))}</a></td></tr>')
     out.append('          </tbody>\n        </table>')
     out.append(f'        <p class="nl-post-meta">Source: <a href="{e(STATE_SOURCES[1]["url"], quote=True)}">mass.gov, Find Your Regional Aging Services Access Point</a>, read {bt.human(t["checked"])}.</p>')
-    out.append(f'        <p>Services the state lists for every Aging Services Access Point:{cite(["state-asap"])}</p>\n        <ul>')
-    for a in ASAP_ABOUT:
-        out.append(f'          <li>{e(a)}</li>')
-    out.append('        </ul>')
+    out.append(f'        <p>{e(ASAP_ABOUT)}{cite(["state-asap"])}</p>')
 
     out.append('        <h2>What to ask when you call</h2>\n        <ol>')
     for h, b in ASK:
