@@ -48,6 +48,30 @@
         "town-outreach",
         "town-health"
       ]
+    },
+    {
+      "text": "The Council on Aging is the town's agent for the fuel assistance program that South Shore Community Action Council runs, for the season from November 1, 2026 to April 30, 2027. First-time applicants go through an intake appointment, started online through the Community Action Council's portal; residents who would rather apply in person can call the Council at (781) 659-7878. The town's page says the same application also covers the heating system repair and replacement program.",
+      "src": [
+        "town-fuel"
+      ]
+    },
+    {
+      "text": "Through the town's Senior Work Program, residents 60 and older can work up to 100 hours for a reduction in their real estate taxes; the town's page gives its season as March to early November, and applications are at the Human Resources office in Town Hall. Council staff will help with the forms for the Assessor's exemptions.",
+      "src": [
+        "town-tax"
+      ]
+    },
+    {
+      "text": "When someone calls for help, the town's page says the Council can make the referral itself and follow up to make sure the help arrived. It can also help with a health care proxy form or refer you to a local attorney, and a notary public is available at the senior center by appointment.",
+      "src": [
+        "town-ir"
+      ]
+    },
+    {
+      "text": "Council volunteers deliver a noontime meal to homebound Norwell residents, run an on-demand program for shopping and other local errands, and pick up prescriptions.",
+      "src": [
+        "town-vol"
+      ]
     }
   ],
   "asap": {
@@ -79,6 +103,26 @@
       "id": "town-health",
       "name": "Town of Norwell, \"Health Clinics & Insurance Counseling\", townofnorwell.net",
       "url": "https://townofnorwell.net/departments/council_on_aging/health_clinics_insurance_counseling.php"
+    },
+    {
+      "id": "town-fuel",
+      "name": "Town of Norwell, \"Fuel Assistance\" (Council on Aging), townofnorwell.net",
+      "url": "https://townofnorwell.net/departments/council_on_aging/fuel_assistance.php"
+    },
+    {
+      "id": "town-tax",
+      "name": "Town of Norwell, \"Tax Information\" (Council on Aging), townofnorwell.net",
+      "url": "https://townofnorwell.net/departments/council_on_aging/tax_information.php"
+    },
+    {
+      "id": "town-ir",
+      "name": "Town of Norwell, \"Information & Referral\" (Council on Aging), townofnorwell.net",
+      "url": "https://townofnorwell.net/departments/council_on_aging/information_referral.php"
+    },
+    {
+      "id": "town-vol",
+      "name": "Town of Norwell, \"Volunteer Services\" (Council on Aging), townofnorwell.net",
+      "url": "https://townofnorwell.net/departments/council_on_aging/volunteer_services.php"
     }
   ],
   "home_health": {

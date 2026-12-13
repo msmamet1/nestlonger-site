@@ -2,7 +2,7 @@
   "slug": "milton",
   "name": "Milton",
   "region": "South Shore",
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "release": "staged",
   "summary": "Milton's Council on Aging runs the town's center for older adults on Walnut Street, and Old Colony Elder Services in Brockton is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
   "coa": {
@@ -59,6 +59,30 @@
       "src": [
         "town"
       ]
+    },
+    {
+      "text": "The Outreach Team connects Milton's older adults and their families with community and in-home service options and helps them find their way through the aging services network, in confidence. The town's page is plain that the Council does not itself provide direct care, in-home services, or medical or mental health referrals; for those it points to the person's primary care provider.",
+      "src": [
+        "town-outreach"
+      ]
+    },
+    {
+      "text": "For Meals on Wheels, the Council's page says to call South Shore Elder Services at (781) 848-3910.",
+      "src": [
+        "town-outreach"
+      ]
+    },
+    {
+      "text": "Free, private SHINE counseling on Medicare and other health insurance is held by appointment on Tuesday mornings with volunteer counselors certified by the state; book through the Council's main number.",
+      "src": [
+        "town-shine"
+      ]
+    },
+    {
+      "text": "Milton residents 60 and older can book a free one-time consultation with a volunteer elder law attorney and a free one-time consultation with a volunteer financial advisor, and get the application for the town's Senior Tax Work-off Program and information on fuel and nutrition assistance.",
+      "src": [
+        "town-legal"
+      ]
     }
   ],
   "asap": {
@@ -75,6 +99,21 @@
       "id": "town",
       "name": "Town of Milton, \"Council on Aging\", miltonma.gov",
       "url": "https://www.miltonma.gov/594/Council-on-Aging"
+    },
+    {
+      "id": "town-outreach",
+      "name": "Town of Milton, \"Outreach\" (Council on Aging), miltonma.gov",
+      "url": "https://www.miltonma.gov/604/Outreach"
+    },
+    {
+      "id": "town-shine",
+      "name": "Town of Milton, \"SHINE Services\" (Council on Aging), miltonma.gov",
+      "url": "https://www.miltonma.gov/605/SHINE-Services"
+    },
+    {
+      "id": "town-legal",
+      "name": "Town of Milton, \"Financial & Legal\" (Council on Aging), miltonma.gov",
+      "url": "https://www.miltonma.gov/603/Financial-Legal"
     }
   ],
   "home_health": {

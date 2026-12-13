@@ -2,7 +2,7 @@
   "slug": "hingham",
   "name": "Hingham",
   "region": "South Shore",
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "release": "staged",
   "summary": "Hingham's Council on Aging and Department of Elder Services run the Hingham Center for Active Living on Central Street, and Old Colony Elder Services in Brockton is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
   "coa": {
@@ -53,6 +53,30 @@
       "src": [
         "town"
       ]
+    },
+    {
+      "text": "Joining HCAL is free, though some programs charge a registration fee. There is no age limit and non-residents may join, but Hingham residents 60 and older register first; call (781) 741-1458 for a membership application.",
+      "src": [
+        "town-faq"
+      ]
+    },
+    {
+      "text": "The town's FAQ says medical rides are door to door and free, to appointments in Hingham and the towns that border it. Requests go through HCAL's Transportation Coordinator, the rider must be a registered member, and a rider may first need to meet with Outreach or the Center Director.",
+      "src": [
+        "town-faq"
+      ]
+    },
+    {
+      "text": "HCAL runs two shuttle vans, driven by volunteers, to the grocery store, post office, library, hair salons, banks and a friend's house in town, by reservation and as drivers and vans allow. Rides are free to members, paid for by the town budget and a MassDOT Community Transit grant.",
+      "src": [
+        "town-faq"
+      ]
+    },
+    {
+      "text": "In the Property Tax Work-Off Program, homeowners 60 and older who live in the home work in a town department (offices, the library, schools, the fire department, public works or HCAL) for a reduction in their property tax bill, up to 125 hours a calendar year. A representative may be able to work for an owner who physically cannot, and hours worked are due by October 1. The town's page notes the IRS counts the reduction as income.",
+      "src": [
+        "town-tax"
+      ]
     }
   ],
   "asap": {
@@ -69,6 +93,16 @@
       "id": "town",
       "name": "Town of Hingham, \"Center for Active Living\" (Elder Services), hingham-ma.gov",
       "url": "https://www.hingham-ma.gov/353/Elder-Services"
+    },
+    {
+      "id": "town-faq",
+      "name": "Town of Hingham, \"FAQs\" (Center for Active Living), hingham-ma.gov",
+      "url": "https://www.hingham-ma.gov/1069/FAQs"
+    },
+    {
+      "id": "town-tax",
+      "name": "Town of Hingham, \"Property Tax Work-Off Program\", hingham-ma.gov",
+      "url": "https://www.hingham-ma.gov/747/Property-Tax-Work-Off-Program"
     }
   ],
   "home_health": {

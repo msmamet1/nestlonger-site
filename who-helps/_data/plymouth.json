@@ -2,7 +2,7 @@
   "slug": "plymouth",
   "name": "Plymouth",
   "region": "South Shore",
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "release": "staged",
   "summary": "Plymouth's Council on Aging runs the Center for Active Living on Nook Road, and Old Colony Elder Services in Brockton is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
   "coa": {
@@ -53,6 +53,42 @@
       "src": [
         "town"
       ]
+    },
+    {
+      "text": "For medical appointments, CAL runs local medical rides through its volunteer program; call the main number to ask. GATRA's Dial-A-Ride, a curb-to-curb service for residents 60 and over or people with a disability who cannot use public transportation, is booked by Plymouth residents at (978) 795-4404, the same number the town gives for CAL Express.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "Meals on Wheels is delivered year-round, Monday to Friday, under the authorization of Old Colony Elder Services, and the town's page says a social worker must evaluate each request; the number it gives is 1-800-242-0246. The CAL Cafe inside the center is open to the public Tuesday, Thursday and Friday, with breakfast from 8:30 to 10:30 a.m. and lunch from 11:00 a.m. to 12:30 p.m.",
+      "src": [
+        "town-food"
+      ]
+    },
+    {
+      "text": "Winter fuel assistance comes from South Shore Community Action Council, and CAL staff help residents fill out the application by appointment at (508) 830-4230. The town's page lists what to bring: a driver's license for every adult in the home, proof of residency, income records for every adult and the household's utility and fuel bills.",
+      "src": [
+        "town-fuel"
+      ]
+    },
+    {
+      "text": "CAL's social work staff work by phone, office visit and home visit. The town's page lists help for long-distance family caregivers, caregiver and bereavement support groups, long-term care planning (in-home options, assisted living and nursing homes), help applying for MassHealth, SNAP and fuel assistance, and referrals for personal emergency response systems and housing.",
+      "src": [
+        "town-social"
+      ]
+    },
+    {
+      "text": "Elder law attorneys and a financial planner give free consultations at CAL once a month, by appointment. SHINE health insurance counseling is also by appointment only.",
+      "src": [
+        "town-social"
+      ]
+    },
+    {
+      "text": "Clinics at CAL, by appointment, include foot care and a hearing aid service on the second Tuesday of the month (screenings, cleanings and a video ear exam). AARP Tax-Aide volunteers prepare income tax returns from February to April 15.",
+      "src": [
+        "town-health"
+      ]
     }
   ],
   "asap": {
@@ -69,6 +105,31 @@
       "id": "town",
       "name": "Town of Plymouth, \"Center for Active Living\", plymouth-ma.gov",
       "url": "https://www.plymouth-ma.gov/245/Center-for-Active-Living"
+    },
+    {
+      "id": "town-rides",
+      "name": "Town of Plymouth, \"Transportation\" (Center for Active Living), plymouth-ma.gov",
+      "url": "https://www.plymouth-ma.gov/1101/Transportation"
+    },
+    {
+      "id": "town-food",
+      "name": "Town of Plymouth, \"Food & Meal Programs\" (Center for Active Living), plymouth-ma.gov",
+      "url": "https://www.plymouth-ma.gov/1100/Food-Meal-Programs"
+    },
+    {
+      "id": "town-fuel",
+      "name": "Town of Plymouth, \"Fuel Assistance\" (Center for Active Living), plymouth-ma.gov",
+      "url": "https://www.plymouth-ma.gov/248/Fuel-Assistance"
+    },
+    {
+      "id": "town-social",
+      "name": "Town of Plymouth, \"Social Services\" (Center for Active Living), plymouth-ma.gov",
+      "url": "https://www.plymouth-ma.gov/1097/Social-Services"
+    },
+    {
+      "id": "town-health",
+      "name": "Town of Plymouth, \"Health & Wellness Services\" (Center for Active Living), plymouth-ma.gov",
+      "url": "https://www.plymouth-ma.gov/1098/Health-Wellness-Services"
     }
   ],
   "home_health": {
