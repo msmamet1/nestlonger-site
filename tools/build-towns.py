@@ -59,6 +59,62 @@ STATE_RULES = [
     ("The state proposed revisions to 760 CMR 71.00 in 2026; the public comment period closed October 9. These pages are rechecked when revisions take effect.", ["state-adu", "state-reg"]),
 ]
 
+S40A_1A = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section1A"
+S40A_3 = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section3"
+STATE_FAQ = "https://www.mass.gov/info-details/accessory-dwelling-unit-adu-faqs"
+
+# The state-law questions on /towns/. Answers are HTML with inline source links;
+# the FAQPage JSON-LD gets the same text with the tags stripped. @@TOWN@@ is the
+# first listed town's page. Sources read 2026-12-13.
+HUB_FAQ = [
+    ("How big can an ADU be in Massachusetts?",
+     'Under the state Zoning Act, an ADU can be no larger than half the gross floor area of the main house or 900 square feet, '
+     f'whichever is smaller (<a href="{S40A_1A}">M.G.L. c.40A, section 1A</a>). A town cannot set its own cap below 900 square feet, '
+     f'but it can allow a larger ADU (<a href="{STATE_FAQ}">the state ADU FAQ</a>). Each town\'s page in the list above states that town\'s own size rule.'),
+    ("Do you need a special permit for an ADU in Massachusetts?",
+     'Not for one ADU in a single-family zoning district. Since February 2, 2025, no town bylaw may require a special permit or other '
+     'discretionary zoning approval for a single ADU, or for renting it, in a single-family district '
+     f'(<a href="{S40A_3}">M.G.L. c.40A, section 3</a>; <a href="{STATE_FAQ}">the state ADU FAQ</a>). A town can still apply reasonable rules, '
+     'such as site plan review, setbacks, bulk and height, and Title 5 septic, and can restrict short-term rentals. A second ADU on the same lot '
+     'needs a special permit, and every ADU needs a building permit. Each town\'s page in the list above, such as @@TOWN@@, states its own rules.'),
+    ("Does the owner have to live on the property, and how much parking can a town require?",
+     'No owner has to live there: a town cannot require the owner to live in either the ADU or the main house. A town can require at most one '
+     'added parking space for an ADU, and none for an ADU within 0.5 miles of a commuter rail station, subway station, ferry terminal or bus station '
+     f'(<a href="{S40A_3}">M.G.L. c.40A, section 3</a>). Each town\'s page in the list above states its own parking and use rules.'),
+]
+
+
+def hub_faq(towns):
+    """(visible HTML block, FAQPage JSON-LD node) for the state-law questions."""
+    first = towns[0]
+    link = f'<a href="{first["slug"]}.html">{html.escape(first["name"])}</a>'
+    items, entities = [], []
+    for q, a in HUB_FAQ:
+        a = a.replace("@@TOWN@@", link)
+        fid = "faq-" + re.sub(r"[^a-z0-9]+", "-", q.lower()).strip("-")[:60].rstrip("-")
+        items.append(f"""          <details class="nl-faq-item" id="{fid}">
+            <summary><h3 class="nl-faq-q">{html.escape(q)}</h3></summary>
+            <p class="nl-faq-a">{a}</p>
+          </details>""")
+        plain = re.sub(r"<[^>]+>", "", a)
+        entities.append({"@type": "Question", "name": q,
+                         "acceptedAnswer": {"@type": "Answer", "text": html.unescape(plain)}})
+    block = "\n".join([
+        '      <section class="nl-post-faq" id="state-law">',
+        '        <h2>What the state law sets</h2>',
+        '        <div class="nl-faq-list">',
+        *items,
+        '        </div>',
+        '        <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));'
+        'if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}'
+        'o();window.addEventListener("hashchange",o);})();</script>',
+        '      </section>',
+    ])
+    node = {"@type": "FAQPage", "@id": f"{SITE}/towns/#faq", "url": f"{SITE}/towns/",
+            "isPartOf": {"@id": f"{SITE}/towns/#webpage"}, "mainEntity": entities}
+    return block, node
+
+
 NAV = """  <header class="nl-nav">
     <div class="nl-nav-inner">
       <a href="../index.html" class="nl-wordmark" aria-label="NestLonger">Nest<span>Longer</span></a>
@@ -318,8 +374,9 @@ def index_page(towns):
         "breadcrumb": {"@id": f"{SITE}/towns/#breadcrumb"},
         "inLanguage": "en-US",
     }
+    faq_html, faq_node = hub_faq(towns)
     jsonld = {"@context": "https://schema.org", "@graph": [page, breadcrumb(
-        f"{SITE}/towns/#breadcrumb", [("Home", f"{SITE}/"), ("Town ADU rules", None)])]}
+        f"{SITE}/towns/#breadcrumb", [("Home", f"{SITE}/"), ("Town ADU rules", None)]), faq_node]}
     out = [head(title, desc, "towns/", jsonld), NAV.replace("@@SRC@@", "towns"), ""]
     out.append('  <section class="nl-blog">\n    <div class="nl-blog-inner">')
     out.append('      <div class="nl-eyebrow">Town ADU rules</div>')
@@ -340,7 +397,9 @@ def index_page(towns):
           <h2 class="nl-blog-item-h">{e(t['name'])}</h2>
           <p class="nl-blog-item-body">{e(t['summary'])}</p>
         </a>""")
-    out.append('      </div>\n    </div>\n  </section>\n')
+    out.append('      </div>')
+    out.append(faq_html)
+    out.append('    </div>\n  </section>\n')
     out += [EMAIL.replace("@@SRC@@", "towns"), "", FOOTER, "", NAV_SCRIPT, "</body>", "</html>", ""]
     return path, "\n".join(out)
 
