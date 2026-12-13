@@ -23,6 +23,12 @@ neighbouring city's agencies are not listed as serving the town.
 Hospices the same way, from Hospice - Zip Data (95rg-2usp) and Hospice -
 General Information (yc9t-dgbk): name, office city and phone only.
 
+Office towns from the ZIP code CMS lists: CMS spells some office towns its own
+way (one MA agency's city reads "Peadoby"). Each agency's and hospice's office
+town is the CMS spelling when it is a city or town name in the state's
+Councils on Aging map data (the source the who-helps pages already cite); otherwise the
+town that data gives for the office's ZIP code; otherwise the CMS spelling.
+
 Writes, per town, "home_health": {"read", "dataset_modified", "zips", "agencies"}
 and "hospice": {"read", "dataset_modified", "zips", "hospices"}.
 Names and cities are converted from the CMS capitals to title case; every
@@ -46,6 +52,8 @@ ZIPS, AGENCIES = "m5eg-upu5", "6jpm-sxkc"
 HOSPICE_ZIPS, HOSPICES = "95rg-2usp", "yc9t-dgbk"
 CENSUS = "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_cousub20_natl.txt"
 MIN_LAND_SHARE = 0.10
+COA = ("https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/Councils_on_Aging/"
+       "MapServer/0/query?where=1%3D1&outFields=CITY,ZIP,REGION_SERVED&returnGeometry=false&f=json")
 UA = "nestlonger-site-build/1.0 (static site data fetch)"
 
 SERVICES = [
@@ -116,6 +124,25 @@ def phone(d):
 _census = None
 
 
+def zip_towns():
+    """ZIP code to town name, from the state's Councils on Aging map data; ZIPs
+    that the data gives more than one town for are left out."""
+    seen, names = {}, set()
+    for f in json.loads(get(COA))["features"]:
+        a = f["attributes"]
+        z, c = str(a.get("ZIP") or "").strip()[:5].zfill(5), (a.get("CITY") or "").strip()
+        names |= {title(n.strip().upper()) for n in (c, a.get("REGION_SERVED") or "") if n.strip()}
+        if z.strip("0") and c:
+            seen.setdefault(z, set()).add(title(c.upper()))
+    return {z: next(iter(c)) for z, c in seen.items() if len(c) == 1}, names
+
+
+def office_town(r, towns):
+    zips, names = towns
+    cms = title(r["citytown"])
+    return cms if cms in names else zips.get(str(r.get("zip_code") or "")[:5]) or cms
+
+
 def census_zips(town):
     """ZCTAs covering at least MIN_LAND_SHARE of the Massachusetts town's land."""
     global _census
@@ -146,6 +173,7 @@ def main():
     ma = {r["cms_certification_number_ccn"]: r for r in query(AGENCIES, "state", "MA")}
     hmod = max(modified(HOSPICE_ZIPS), modified(HOSPICES))
     hma = {r["cms_certification_number_ccn"]: r for r in query(HOSPICES, "state", "MA")}
+    towns = zip_towns()
     for p in files:
         t = json.loads(p.read_text())
         zips = (t.get("home_health") or {}).get("zips") or census_zips(t["name"])
@@ -165,7 +193,7 @@ def main():
             agencies.append({
                 "ccn": c,
                 "name": title(r["provider_name"]),
-                "city": title(r["citytown"]),
+                "city": office_town(r, towns),
                 "state": r["state"],
                 "phone": phone(r["telephone_number"]),
                 "services": [label for k, label in SERVICES if r.get(k) == "Yes"],
@@ -186,7 +214,7 @@ def main():
                     print(f"  {t['slug']}: hospice CCN {c} serves {zips} but has no hospice row; left out")
                     continue
                 r = hma[c] = rows[0]
-            hospices.append({"ccn": c, "name": title(r["facility_name"]), "city": title(r["citytown"]),
+            hospices.append({"ccn": c, "name": title(r["facility_name"]), "city": office_town(r, towns),
                              "state": r["state"], "phone": phone(r["telephone_number"])})
         hospices.sort(key=lambda a: (a["name"].lower(), a["city"].lower()))
         t["hospice"] = {"read": read, "dataset_modified": hmod, "zips": zips, "hospices": hospices}

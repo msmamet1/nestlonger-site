@@ -17,6 +17,10 @@ Where the facts come from:
 - Aging Services Access Point: mass.gov "Find Your Regional Aging Services
   Access Point (ASAP)", which lists each ASAP and the towns it serves.
 - Services: the town's own page, one numbered source per line.
+- Office towns of CMS agencies and hospices: from the office ZIP code CMS
+  lists, spelled as the state's Councils on Aging data spells the town, with
+  the CMS spelling kept when that data has no single match
+  (tools/fetch-cms-providers.py, "Office towns from the ZIP code CMS lists").
 
 Rules (CLAUDE.md, and the directory terms decided 2026-12-12): public offices
 only; facts as the source states them, each with its source and read date; no
@@ -161,7 +165,7 @@ def home_health(t, cite):
         out += rows
     out.append(f'        <p class="nl-post-meta">Source: <a href="{CMS_SOURCES[1]["url"]}">CMS Home Health Care - Zip Codes</a> and '
                f'<a href="{CMS_SOURCES[0]["url"]}">Home Health Care Agencies</a>, data.cms.gov, dataset updated {bt.human(hh["dataset_modified"])}, read {read}. '
-               f'Names are as CMS lists them, set in title case. {ok}</p>')
+               f'Names are as CMS lists them, set in title case. Office towns from the ZIP code CMS lists, spelled as the state\'s Councils on Aging data spells the town. {ok}</p>')
     return out
 
 
@@ -197,7 +201,7 @@ def hospice(t, cite):
         out += rows
     out.append(f'        <p class="nl-post-meta">Source: <a href="{CMS_HOSPICE_SOURCES[1]["url"]}">CMS Hospice - Zip Data</a> and '
                f'<a href="{CMS_HOSPICE_SOURCES[0]["url"]}">Hospice - General Information</a>, data.cms.gov, dataset updated {bt.human(hs["dataset_modified"])}, read {bt.human(hs["read"])}. '
-               f'Names are as CMS lists them, set in title case.</p>')
+               f'Names are as CMS lists them, set in title case. Office towns from the ZIP code CMS lists, spelled as the state\'s Councils on Aging data spells the town.</p>')
     return out
 
 
