@@ -156,6 +156,7 @@ def page(t):
     out.append(f'            <tr><th scope="row">Hours</th><td>{e(coa["hours"])}{cite(["town"])}</td></tr>')
     out.append(f'            <tr><th scope="row">Web</th><td><a href="{e(coa["url"], quote=True)}">The town\'s page</a></td></tr>')
     out.append('          </tbody>\n        </table>')
+    out.append(f'        <p class="nl-post-meta">Source: <a href="{e(STATE_SOURCES[0]["url"], quote=True)}">mass.gov, Find Your Local Council on Aging</a> and <a href="{e(coa["url"], quote=True)}">the town\'s page</a>, read {bt.human(t["checked"])}.</p>')
     out.append(f'        <h3>What {e(name)} says it offers</h3>\n        <ul>')
     for s in t["services"]:
         out.append(f'          <li>{e(s["text"])}{cite(s["src"])}</li>')
@@ -170,6 +171,7 @@ def page(t):
     out.append(f'            <tr><th scope="row">Phone</th><td><a href="tel:{tel(asap["phone"])}">{e(asap["phone"])}</a></td></tr>')
     out.append(f'            <tr><th scope="row">Web</th><td><a href="{e(asap["url"], quote=True)}">{e(asap["url"].split("//")[1].strip("/"))}</a></td></tr>')
     out.append('          </tbody>\n        </table>')
+    out.append(f'        <p class="nl-post-meta">Source: <a href="{e(STATE_SOURCES[1]["url"], quote=True)}">mass.gov, Find Your Regional Aging Services Access Point</a>, read {bt.human(t["checked"])}.</p>')
     out.append(f'        <p>Services the state lists for every Aging Services Access Point:{cite(["state-asap"])}</p>\n        <ul>')
     for a in ASAP_ABOUT:
         out.append(f'          <li>{e(a)}</li>')

@@ -283,6 +283,9 @@ def town_page(t):
     out.append('        </ul>')
     out.append('        <h2>Before you design</h2>')
     out.append(f'        <p>This page is a summary, not a permit decision. Confirm your lot with the town before you pay for plans: start at <a href="{e(t["town_page"], quote=True)}">the {e(name)} ADU page</a>. For what an ADU involves and how families pay for one, see <a href="../adus.html">ADUs</a>, <a href="../blog/massachusetts-adu-rules-2026.html">Massachusetts ADU rules in 2026</a> and <a href="../blog/how-to-finance-an-adu-massachusetts-2026.html">how to finance an ADU in Massachusetts</a>. To see these rules next to the state planning and financing programs, use the <a href="../adu-planner/?town={e(t["slug"], quote=True)}">ADU planner</a>.</p>')
+    wh = ROOT / "who-helps" / "_data" / f"{slug}.json"
+    if wh.exists() and json.loads(wh.read_text()).get("release") != "staged":
+        out.append(f'        <p><a href="../who-helps/{slug}.html">Who helps in {e(name)}</a>: the town\'s Council on Aging and the regional Aging Services Access Point, with phone numbers and what each offers.</p>')
     out.append('      </div>')
     out.append('      <div class="nl-post-sources">\n        <h2>Sources</h2>\n        <ol>')
     for n, s in enumerate(sources, 1):
