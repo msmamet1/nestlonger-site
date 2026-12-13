@@ -1,0 +1,106 @@
+{
+  "slug": "harvard",
+  "name": "Harvard",
+  "region": "MetroWest",
+  "checked": "2026-12-13",
+  "release": "staged",
+  "summary": "Harvard's ADU rules are in Section 125-18.1 of its Protective Bylaw, amended under Article 38 of the May 3, 2025 Annual Town Meeting to follow the state ADU law (passed 146 to 21). One ADU is allowed by right with a building permit if it is no larger than 900 square feet or half the house, or is built to the town's age-appropriate design criteria; a larger one, up to 1,500 square feet, needs a special permit. Owner occupancy is no longer required.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes, up to the state size cap. Section 125-18.1 A(1) allows one ADU on a premises by right if it is no larger in gross floor area than half the principal dwelling or 900 square feet, whichever is smaller, or by right if it is designed and built to the age-appropriate design criteria of Section 125-57E. Otherwise it needs a special permit from the Zoning Board of Appeals.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "By right without age-appropriate design: the smaller of 900 square feet or half the principal dwelling, which matches the state cap. With a special permit or age-appropriate design: up to 1,500 square feet, not counting stairs to a second-floor ADU or unfinished garage space, and never more than half the habitable floor area of the main house (Section 125-18.1 A(2)).",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One (Section 125-18.1 A(1)).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Owner occupancy",
+      "value": "Not required. Article 38 deleted the old rule that the owner keep living on the property as their principal residence.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "All turnaround and parking areas must be on the lot (Section 125-18.1 A(3)(f)); the section sets no number of spaces. Under state law a town cannot require more than one space, or any within half a mile of a commuter rail, subway, ferry or bus station.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not addressed in Section 125-18.1. Ask the Building Commissioner whether another town rule applies.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Where it sits",
+      "value": "In a section of the house or in an accessory building on the same lot (Section 125-18.1, Intent). The outside of the property must still look like a single-family home, and the ADU needs its own kitchen, sleeping, toilet and bathing facilities and a separate entrance, from outside or through a hall shared with the house that meets the state building code for safe egress (Section 125-18.1 A(3)).",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "For an ADU of 900 square feet or less (and no more than half the house), or one built to the age-appropriate design criteria of Section 125-57E, apply to the Building Commissioner for a building permit with building plans and elevations, and an engineered site plan if the ADU adds building area on the lot (Section 125-18.1 B and C(2)).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "For a larger ADU without age-appropriate design, apply to the Zoning Board of Appeals for a special permit first; the application packet goes to other town boards for comment (Section 125-18.1 C(1)).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "Get Board of Health approval, including Title 5 septic review for any added bedrooms (Section 125-18.1 A(4) and C(2)).",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "Attorney General review: the Attorney General's decision on Article 38 of the 2025 Annual Town Meeting was not found, so this page states the text as Town Meeting voted it. If the Attorney General struck any part, the town's current bylaw will differ. Ask the Building Commissioner for the current Section 125-18.1 before you plan.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "The bylaw's opening paragraph still says an ADU is set up by special permit \"unless otherwise specified below\"; the by-right routes in Section 125-18.1 A(1) are what the state law protects.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    }
+  ],
+  "town_page": "https://ecode360.com/HA1931",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Harvard, 2025 Annual Town Meeting, Article 38, Amend the Protective Bylaw 125-18.1 Accessory Dwelling Units, with the motion and vote of May 3, 2025 (passed 146 to 21), certified by the Town Clerk, as filed on eCode360",
+      "url": "https://ecode360.com/HA1931/laws/LF2646060.pdf"
+    }
+  ]
+}
