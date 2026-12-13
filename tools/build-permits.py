@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Render the South Shore ADU permit data page.
+"""Render the Massachusetts town ADU permit data page.
 
     python3 tools/build-permits.py
 
-/adu-permits/ publishes the state's own ADU permit figures for the South Shore
-towns, town by town, with the statewide totals beside them. Every figure is the
+/adu-permits/ publishes the state's own ADU permit figures for every town with
+a page under /towns/ (and Marshfield), grouped by region, town by town, with the statewide totals beside them. Every figure is the
 Executive Office of Housing and Livable Communities' (HLC), from its ADU tracker
 and the composite CSV it publishes there, read on the date in CHECKED. The town
 rows below are copied from that CSV, not estimated; the one figure this page
@@ -80,6 +80,30 @@ TOWNS = [
     {"name": "Hingham",    "slug": "hingham",    "apps": 2,  "appr": 2,  "det": 2,  "att": 0,  "coo": 0,  "y25": "full", "y26": "none", "a25": 2, "p25": 2, "a26": None, "p26": None},
     {"name": "Weymouth",   "slug": "weymouth",   "apps": 1,  "appr": 2,  "det": 1,  "att": 1,  "coo": 0,  "y25": "half", "y26": "none", "a25": 1, "p25": 2, "a26": None, "p26": None},
     {"name": "Cohasset",   "slug": "cohasset",   "apps": 0,  "appr": 0,  "det": 0,  "att": 0,  "coo": 0,  "y25": "half", "y26": "none", "a25": 0, "p25": 0, "a26": None, "p26": None},
+    # Added 2026-12-13 (row 188): every other town with a page under /towns/, from the same CSV.
+    # A town that answered neither survey (Concord) has None in every column and shows as not reported.
+    {"name": "Acton", "slug": "acton", "apps": 4, "appr": 4, "det": 2, "att": 2, "coo": 1, "y25": "none", "y26": "half", "a25": None, "p25": None, "a26": 4, "p26": 4},
+    {"name": "Bedford", "slug": "bedford", "apps": 4, "appr": 4, "det": 3, "att": 1, "coo": 0, "y25": "full", "y26": "none", "a25": 4, "p25": 4, "a26": None, "p26": None},
+    {"name": "Bellingham", "slug": "bellingham", "apps": 20, "appr": 16, "det": 8, "att": 8, "coo": 6, "y25": "full", "y26": "half", "a25": 11, "p25": 7, "a26": 9, "p26": 9},
+    {"name": "Belmont", "slug": "belmont", "apps": 3, "appr": 3, "det": 0, "att": 3, "coo": 3, "y25": "full", "y26": "none", "a25": 3, "p25": 3, "a26": None, "p26": None},
+    {"name": "Boxborough", "slug": "boxborough", "apps": 1, "appr": 0, "det": 0, "att": 0, "coo": 0, "y25": "full", "y26": "half", "a25": 0, "p25": 0, "a26": 1, "p26": 0},
+    {"name": "Carlisle", "slug": "carlisle", "apps": 4, "appr": 3, "det": 2, "att": 1, "coo": 0, "y25": "full", "y26": "half", "a25": 4, "p25": 3, "a26": 0, "p26": 0},
+    {"name": "Concord", "slug": "concord", "apps": None, "appr": None, "det": None, "att": None, "coo": None, "y25": "none", "y26": "none", "a25": None, "p25": None, "a26": None, "p26": None},
+    {"name": "Dighton", "slug": "dighton", "apps": 2, "appr": 2, "det": 0, "att": 2, "coo": 0, "y25": "full", "y26": "half", "a25": 1, "p25": 1, "a26": 1, "p26": 1},
+    {"name": "Dover", "slug": "dover", "apps": 4, "appr": 5, "det": 5, "att": 0, "coo": 1, "y25": "full", "y26": "half", "a25": 3, "p25": 3, "a26": 1, "p26": 2},
+    {"name": "Harvard", "slug": "harvard", "apps": 2, "appr": 1, "det": 1, "att": 0, "coo": 0, "y25": "half", "y26": "none", "a25": 2, "p25": 1, "a26": None, "p26": None},
+    {"name": "Hopkinton", "slug": "hopkinton", "apps": 6, "appr": 5, "det": 4, "att": 1, "coo": 1, "y25": "full", "y26": "half", "a25": 3, "p25": 2, "a26": 3, "p26": 3},
+    {"name": "Lakeville", "slug": "lakeville", "apps": 5, "appr": 3, "det": 3, "att": 0, "coo": 0, "y25": "full", "y26": "half", "a25": 2, "p25": 2, "a26": 3, "p26": 1},
+    {"name": "Lincoln", "slug": "lincoln", "apps": 2, "appr": 2, "det": 2, "att": 0, "coo": 0, "y25": "none", "y26": "half", "a25": None, "p25": None, "a26": 2, "p26": 2},
+    {"name": "Maynard", "slug": "maynard", "apps": 5, "appr": 5, "det": 5, "att": 0, "coo": 1, "y25": "full", "y26": "half", "a25": 1, "p25": 1, "a26": 4, "p26": 4},
+    {"name": "Medway", "slug": "medway", "apps": 8, "appr": 7, "det": 2, "att": 5, "coo": 1, "y25": "full", "y26": "half", "a25": 5, "p25": 4, "a26": 3, "p26": 3},
+    {"name": "Natick", "slug": "natick", "apps": 11, "appr": 8, "det": 2, "att": 6, "coo": 1, "y25": "full", "y26": "half", "a25": 5, "p25": 4, "a26": 6, "p26": 4},
+    {"name": "Sherborn", "slug": "sherborn", "apps": 0, "appr": 1, "det": 0, "att": 1, "coo": 0, "y25": "full", "y26": "half", "a25": 0, "p25": 1, "a26": 0, "p26": 0},
+    {"name": "Sudbury", "slug": "sudbury", "apps": 3, "appr": 3, "det": 2, "att": 1, "coo": 2, "y25": "full", "y26": "half", "a25": 3, "p25": 3, "a26": 0, "p26": 0},
+    {"name": "Upton", "slug": "upton", "apps": 9, "appr": 8, "det": 5, "att": 3, "coo": 0, "y25": "full", "y26": "half", "a25": 5, "p25": 4, "a26": 4, "p26": 4},
+    {"name": "Wellesley", "slug": "wellesley", "apps": 8, "appr": 8, "det": 4, "att": 4, "coo": 0, "y25": "full", "y26": "half", "a25": 4, "p25": 4, "a26": 4, "p26": 4},
+    {"name": "Winthrop", "slug": "winthrop", "apps": 2, "appr": 2, "det": 1, "att": 1, "coo": 2, "y25": "full", "y26": "none", "a25": 2, "p25": 2, "a26": None, "p26": None},
+    {"name": "Woburn", "slug": "woburn", "apps": 10, "appr": 10, "det": 3, "att": 7, "coo": 3, "y25": "full", "y26": "half", "a25": 6, "p25": 6, "a26": 4, "p26": 4},
 ]
 
 PERIOD_25 = {"full": "2025, full year", "half": "2025, January to June only", "none": "2025"}
@@ -97,7 +121,43 @@ def periods(t):
 
 
 def n(x):
-    return f"{x:,}"
+    return "not reported" if x is None else f"{x:,}"
+
+
+REGION_ORDER = ["South Shore", "Southeastern Massachusetts", "Greater Boston", "MetroWest"]
+
+
+def town_data():
+    return {d["slug"]: d for d in (json.loads(p.read_text()) for p in bt.DATA.glob("*.json"))}
+
+
+def region_of(t, data=None):
+    data = town_data() if data is None else data
+    return data.get(t["slug"], {}).get("region", "South Shore")
+
+
+def by_region():
+    data = town_data()
+    groups = {}
+    for t in TOWNS:
+        groups.setdefault(region_of(t, data), []).append(t)
+    unknown = set(groups) - set(REGION_ORDER)
+    if unknown:
+        raise SystemExit(f"build-permits: add region(s) {sorted(unknown)} to REGION_ORDER")
+    return [(r, groups[r]) for r in REGION_ORDER if r in groups]
+
+
+def reported(t):
+    return t["apps"] is not None
+
+
+def town_sentence(t):
+    """One sentence for the town's own page, from the same row the table shows."""
+    if not reported(t):
+        return (f"The state's ADU survey has no figures for {t['name']}: the town did not answer the surveys "
+                "covering January 2025 through June 2026.")
+    return (f"The state's ADU survey shows {t['name']} received {n(t['apps'])} applications and approved "
+            f"{n(t['appr'])} ADUs from January 2025 through June 2026, as the town reported them.")
 
 
 def page():
@@ -105,10 +165,9 @@ def page():
     order = [s["id"] for s in SOURCES]
     c = lambda ids: bt.cite(ids, order)
     published = {t["slug"] for t in bt.released([json.loads(p.read_text()) for p in bt.DATA.glob("*.json")])}
-    tot_apps = sum(t["apps"] for t in TOWNS)
-    tot_appr = sum(t["appr"] for t in TOWNS)
-    title = "ADU permits on the South Shore of Massachusetts, town by town"
-    desc = (f"State figures for ADU applications and approvals in {len(TOWNS)} South Shore towns, January 2025 to June 2026, "
+    groups = by_region()
+    title = "ADU permits in Massachusetts towns, town by town"
+    desc = (f"State figures for ADU applications and approvals in {len(TOWNS)} Massachusetts towns, January 2025 to June 2026, "
             "from the Massachusetts Executive Office of Housing and Livable Communities ADU survey, with the statewide totals and every source linked.")
     jsonld = {
         "@context": "https://schema.org",
@@ -117,8 +176,8 @@ def page():
              "description": desc, "isPartOf": {"@id": f"{SITE}/#website"}, "publisher": {"@id": f"{SITE}/#organization"},
              "dateModified": CHECKED, "citation": [s["url"] for s in SOURCES], "inLanguage": "en-US"},
             {"@type": "Dataset", "@id": f"{SITE}/{PATH}#dataset",
-             "name": "ADU applications and approvals by South Shore town, Massachusetts, January 2025 to June 2026",
-             "description": "ADU building permit applications, approvals (detached and attached) and certificates of occupancy for South Shore towns, as reported by municipal building officials to the Massachusetts Executive Office of Housing and Livable Communities in its ADU surveys of July 2025, January 2026 and July 2026.",
+             "name": "ADU applications and approvals by Massachusetts town, January 2025 to June 2026",
+             "description": "ADU building permit applications, approvals (detached and attached) and certificates of occupancy for Massachusetts towns on the South Shore, in Southeastern Massachusetts, Greater Boston and MetroWest, as reported by municipal building officials to the Massachusetts Executive Office of Housing and Livable Communities in its ADU surveys of July 2025, January 2026 and July 2026.",
              "url": f"{SITE}/{PATH}", "isBasedOn": CSV_URL,
              "creator": {"@type": "Organization", "name": "Massachusetts Executive Office of Housing and Livable Communities",
                          "url": "https://www.mass.gov/orgs/executive-office-of-housing-and-livable-communities"},
@@ -137,31 +196,41 @@ def page():
     out.append('  <article class="nl-blog">\n    <div class="nl-blog-inner">')
     out.append('      <div class="nl-eyebrow"><a href="../towns/">Town ADU rules</a> · Permit data</div>')
     out.append(f'      <h1 class="nl-blog-h1">{e(title)}</h1>')
-    out.append(f'      <p class="nl-blog-lede">How many homeowners in each South Shore town have applied to build an accessory dwelling unit since the state law changed, and how many were approved. Every figure is the state\'s, from the ADU survey of local building officials{c(["tracker", "csv"])}. Checked <time datetime="{CHECKED}">{bt.human(CHECKED)}</time>.</p>')
+    out.append(f'      <p class="nl-blog-lede">How many homeowners in each Massachusetts town with an ADU page here have applied to build an accessory dwelling unit since the state law changed, and how many were approved. Every figure is the state\'s, from the ADU survey of local building officials{c(["tracker", "csv"])}. Checked <time datetime="{CHECKED}">{bt.human(CHECKED)}</time>.</p>')
     out.append('      <div class="nl-post-body">')
     out.append('        <h2>Statewide</h2>\n        <ul>')
     for text, ids in STATE:
         out.append(f'          <li>{e(text)}{c(ids)}</li>')
     out.append('        </ul>')
-    out.append('        <h2>South Shore towns, January 2025 to June 2026</h2>')
-    out.append(f'        <p>Applications for an ADU building permit and ADUs approved, as each town reported them to the state{c(["csv"])}. Towns that did not answer a survey have no figures for that period, so a low number can mean a short reporting period rather than few projects. The reporting period is under each town below.</p>')
-    out.append('        <table>\n          <thead><tr><th scope="col">Town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>\n          <tbody>')
-    for t in TOWNS:
-        out.append(f'            <tr><th scope="row"><a href="#{t["slug"]}">{e(t["name"])}</a></th><td>{n(t["apps"])}</td><td>{n(t["appr"])}</td></tr>')
-    out.append(f'            <tr><th scope="row">The {len(TOWNS)} towns together</th><td>{n(tot_apps)}</td><td>{n(tot_appr)}</td></tr>')
-    out.append('          </tbody>\n        </table>')
-    out.append(f'        <p>The last row is our sum of the {len(TOWNS)} town rows above, from the state\'s figures{c(["csv"])}; the state does not publish a South Shore total.</p>')
-    out.append('        <h2>Town by town</h2>')
-    for t in TOWNS:
-        out.append(f'        <h3 id="{t["slug"]}">{e(t["name"])}</h3>')
-        detail = (f'{n(t["apps"])} applications and {n(t["appr"])} ADUs approved: {n(t["det"])} detached and {n(t["att"])} attached. '
-                  f'{n(t["coo"])} with a certificate of occupancy. {periods(t)}')
-        if t["appr"] > t["apps"] or t["coo"] > t["appr"]:
-            detail += " The figures do not add up as a sequence; they are shown as the town reported them."
-        line = f'        <p>{e(detail)}{c(["csv"])}'
-        if t["slug"] in published:
-            line += f' What {e(t["name"])} allows: <a href="../towns/{t["slug"]}.html">accessory dwelling units in {e(t["name"])}</a>.'
-        out.append(line + '</p>')
+    out.append(f'        <p>Below, applications for an ADU building permit and ADUs approved from January 2025 to June 2026, as each town reported them to the state{c(["csv"])}. Towns that did not answer a survey have no figures for that period, so a low number can mean a short reporting period rather than few projects. A town that answered neither survey shows as not reported, not as zero. Each town name links to its ADU rules. The last row of each table is our sum of that table\'s reporting towns, from the state\'s figures; the state does not publish a total for a region.</p>')
+    for region, towns in groups:
+        out.append(f'        <h2>{e(region)}</h2>')
+        out.append('        <table>\n          <thead><tr><th scope="col">Town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>\n          <tbody>')
+        for t in towns:
+            label = e(t["name"])
+            if t["slug"] in published:
+                label = f'<a href="../towns/{t["slug"]}.html">{label}</a>'
+            out.append(f'            <tr><th scope="row">{label}</th><td>{n(t["apps"])}</td><td>{n(t["appr"])}</td></tr>')
+        counted = [t for t in towns if reported(t)]
+        if len(counted) > 1:
+            out.append(f'            <tr><th scope="row">The {len(counted)} reporting towns together</th><td>{n(sum(t["apps"] for t in counted))}</td><td>{n(sum(t["appr"] for t in counted))}</td></tr>')
+        out.append('          </tbody>\n        </table>')
+    out.append('        <h2>Reporting periods, town by town</h2>')
+    out.append('        <p>Detached and attached approvals, certificates of occupancy, and which survey periods each town answered.</p>')
+    for region, towns in groups:
+        out.append('        <details class="nl-steps-fold">')
+        out.append(f'          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show {e(region)}, {len(towns)} towns</span><span class="nl-steps-fold-hide">Hide {e(region)}</span></summary>')
+        for t in towns:
+            out.append(f'          <h3 id="{t["slug"]}">{e(t["name"])}</h3>')
+            if not reported(t):
+                detail = "Not reported: the town did not answer the 2025 or 2026 survey."
+            else:
+                detail = (f'{n(t["apps"])} applications and {n(t["appr"])} ADUs approved: {n(t["det"])} detached and {n(t["att"])} attached. '
+                          f'{n(t["coo"])} with a certificate of occupancy. {periods(t)}')
+                if t["appr"] > t["apps"] or t["coo"] > t["appr"]:
+                    detail += " The figures do not add up as a sequence; they are shown as the town reported them."
+            out.append(f'          <p>{e(detail)}{c(["csv"])}</p>')
+        out.append('        </details>')
     out.append('        <h2>How to read these figures</h2>\n        <ul>')
     out.append(f'          <li>The state surveyed municipal building officials in July 2025, January 2026 and July 2026. The 2026 figures are from 265 responses to the July 2026 survey; 293 municipalities responded to one or both 2025 surveys{c(["tracker"])}.</li>')
     out.append(f'          <li>Building officials are required to record the number, type, location, cost and size of ADUs applied for and approved, and to share it with the state on request, under 760 CMR 71.04{c(["tracker"])}.</li>')
@@ -189,7 +258,7 @@ def update_llms():
     p = ROOT / "llms.txt"
     t = p.read_text()
     block = "\n".join([LLMS_START, "",
-                       f"- [ADU permits on the South Shore of Massachusetts, town by town]({SITE}/{PATH}): ADU applications and approvals for {len(TOWNS)} South Shore towns, January 2025 to June 2026, from the state's ADU survey of building officials, with the statewide totals and every figure sourced to mass.gov.",
+                       f"- [ADU permits in Massachusetts towns, town by town]({SITE}/{PATH}): ADU applications and approvals for {len(TOWNS)} Massachusetts towns on the South Shore, in Southeastern Massachusetts, Greater Boston and MetroWest, January 2025 to June 2026, from the state's ADU survey of building officials, with the statewide totals and every figure sourced to mass.gov.",
                        "", LLMS_END])
     if LLMS_START in t:
         t = re.sub(re.escape(LLMS_START) + r".*?" + re.escape(LLMS_END), lambda m: block, t, flags=re.S)
