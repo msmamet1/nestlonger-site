@@ -584,7 +584,42 @@ function modelProfile(p) {
 
 // ---------- /answer ----------
 
+// The fixed answer carries a check code and hit text from the branch that gave up on
+// the model. They go to D1 (answer_fallbacks) and never to the browser.
 async function startAnswer(request, env, ctx, body) {
+  const out = await startAnswerInner(request, env, ctx, body);
+  if (out && out.source === 'fixed') {
+    const { check, check_hit, ...shown } = out;
+    const done = logFallback(env, cleanProfile(body.profile).topic, check || 'unknown', check_hit || '');
+    if (ctx && ctx.waitUntil) ctx.waitUntil(done); else await done;
+    return shown;
+  }
+  return out;
+}
+
+// No profile id and no family words: the topic, the check code and the Worker's own
+// error text, cut to 200 characters with anything shaped like an email or phone removed.
+let fallbacksReady = false;
+async function logFallback(env, topic, code, hit) {
+  try {
+    if (!fallbacksReady) {
+      await env.DB.prepare(`CREATE TABLE IF NOT EXISTS answer_fallbacks (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, topic TEXT NOT NULL, check_code TEXT NOT NULL,
+        hit TEXT, created_at TEXT NOT NULL)`).run();
+      fallbacksReady = true;
+    }
+    const clean = String(hit)
+      .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[email]')
+      .replace(/\+?\d[\d\s().-]{7,}\d/g, '[phone]')
+      .slice(0, 200);
+    await env.DB.prepare('INSERT INTO answer_fallbacks (topic, check_code, hit, created_at) VALUES (?, ?, ?, ?)')
+      .bind(String(topic || 'unknown').slice(0, 20), String(code).slice(0, 20), clean, new Date().toISOString()).run();
+  } catch (err) {
+    console.error('answer fallback log failed', String(err));
+  }
+}
+
+async function startAnswerInner(request, env, ctx, body) {
   const p = cleanProfile(body.profile);
   const fixed = fixedAnswer(p);
   if (!(await modelAllowed(request, env))) return { ...fixed, check: 'not_allowed' };
@@ -657,7 +692,7 @@ async function startAnswer(request, env, ctx, body) {
       source: 'model',
     };
   }
-  return fixed;
+  return { ...fixed, check: 'loop' };
 }
 
 function rateOut(r) { return { range: r.range, unit: r.unit, source: r.source, url: r.url }; }

@@ -185,3 +185,17 @@ CREATE TABLE IF NOT EXISTS listings (
   record_city TEXT, record_read_at TEXT, token_hash TEXT, confirmed_at TEXT,
   ip_hash TEXT, user_agent TEXT
 );
+
+-- Plan answers that fell back to the fixed answer (added 2026-12-13). The Worker also
+-- creates this table on first use. No profile id and no family words: the topic, the
+-- branch that gave up (check_code: not_allowed, no_pages, model, steps, rules, checker,
+-- loop) and the Worker's own error text, cut to 200 characters with email and phone
+-- shapes removed. Read by the site build into the records repo.
+-- Rollback: DROP TABLE answer_fallbacks;
+CREATE TABLE IF NOT EXISTS answer_fallbacks (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  topic       TEXT NOT NULL,
+  check_code  TEXT NOT NULL,
+  hit         TEXT,
+  created_at  TEXT NOT NULL
+);
