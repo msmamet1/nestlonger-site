@@ -553,19 +553,44 @@
         'elder law attorney': ['an elder law attorney', 'for wills, proxies and trusts', 'an attorney', 'attorney']
       };
       var pro = s.brief && PROS[s.brief.professional];
+      var btns, local = localLine(pro);
       function choose(path) { s.path = path; gtagEv('flow_path', { path: path }); go('contact'); }
       var cta = el('div', { 'class': 'nl-plan-cta' }, [
         el('p', { 'class': 'nl-plan-cta-k', text: 'Your first step' }),
         el('h2', { 'class': 'nl-plan-cta-h', text: (s.answer && s.answer.steps && s.answer.steps[0] ? s.answer.steps[0].title : 'Your first step') }),
         pro ? el('p', {}, ['Who can help: ', el('a', { href: '../who-helps/#' + pro[3], target: '_blank', rel: 'noopener' }, [el('strong', { text: pro[0] })]), ', ' + pro[1] + '. We can help you find one near you, free.'])
           : el('p', { text: 'Want help getting it done? We can help, free and with no obligation.' }),
-        el('div', { 'class': 'nl-plan-cta-btns' }, [
+        local,
+        btns = el('div', { 'class': 'nl-plan-cta-btns' }, [
           el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary', text: pro ? 'Help me find ' + pro[2] : 'Get help with step 1', on: { click: function () { choose('help'); } } }),
           el('button', { type: 'button', 'class': 'nl-btn nl-btn-ghost', text: 'Email me the plan', on: { click: function () { choose('plan'); } } })
         ])
       ]);
+      // The ZIP list may still be loading when a saved answer is shown again.
+      if (!whoZips && zipsReady) zipsReady.then(function () {
+        var l = localLine(pro);
+        if (l && btns.parentNode === cta) cta.insertBefore(l, btns);
+      });
       screen('Here is where to start', [a, cta,
         el('h2', { 'class': 'nl-plan-steps-h', text: 'The whole plan, step by step' }), list]);
+    }
+
+    // ---------- town pages by ZIP ----------
+    // Read once at load for the plan screen; a failure leaves the plan as before.
+    var whoZips = null;
+    var zipsReady = window.fetch ? fetch('../who-helps/zips.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { whoZips = j; })
+      .catch(function () {}) : null;
+    // A ZIP that has a "who helps in <town>" page gets a link to it: the town's
+    // Council on Aging and the Medicare-certified agencies that serve it.
+    function localLine(pro) {
+      var town = whoZips && whoZips[(s.zip || '').slice(0, 5)];
+      if (!town) return null;
+      return el('p', { 'class': 'nl-plan-cta-local' }, ['Near you: ',
+        el('a', { href: '../who-helps/' + town[0] + '.html' + (pro && pro[3] === 'home-care' ? '#home-health' : ''), target: '_blank', rel: 'noopener' },
+          [el('strong', { text: 'who helps in ' + town[1] })]),
+        ', the town\'s Council on Aging and the Medicare-certified home health agencies and hospices that serve it.']);
     }
 
     // ---------- location guess ----------

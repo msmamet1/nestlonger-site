@@ -40,6 +40,10 @@ noindex and <meta name="nl-release" content="staged"> and leaves the town out
 of the /who-helps/ list and the town ADU page link, so the sitemap generator
 skips it. Removing the key releases it on the next build.
 
+ZIP lookup for the plan screen: who-helps/zips.json maps each ZIP code in a
+town's home_health "zips" to [slug, town name], staged towns included, so the
+/start/ plan can link a visitor whose ZIP is listed to that town's page.
+
 Uses the shared page shell from tools/build-towns.py. Standard library only.
 """
 
@@ -57,6 +61,7 @@ INDEX = OUT / "index.html"
 LISTINGS = OUT / "_listings.json"
 TRADE_LABEL = {"contractor": "Contractor", "handyman": "Handyman", "other": "Other home work"}
 SITE = "https://www.nestlonger.com"
+ZIPS = OUT / "zips.json"
 LIST_START = "<!-- WHO-HELPS-TOWNS:START -->"
 LIST_END = "<!-- WHO-HELPS-TOWNS:END -->"
 
@@ -392,6 +397,19 @@ def update_index(towns):
         INDEX.write_text(new)
 
 
+def write_zips(towns):
+    """ZIP code to [slug, town name] for the /start/ plan screen."""
+    zips = {}
+    for t in towns:
+        for z in (t.get("home_health") or {}).get("zips") or []:
+            if z in zips:
+                sys.exit(f"{t['slug']}: ZIP {z} is already listed for {zips[z][0]}")
+            zips[z] = [t["slug"], t["name"]]
+    text = json.dumps(dict(sorted(zips.items())), separators=(",", ":")) + "\n"
+    if not ZIPS.exists() or ZIPS.read_text() != text:
+        ZIPS.write_text(text)
+
+
 def main():
     towns = [json.loads(p.read_text()) for p in sorted(DATA.glob("*.json"))]
     all_listings = load_listings()
@@ -399,6 +417,7 @@ def main():
         path, text = page(t, all_listings)
         (ROOT / path).write_text(text)
     update_index(towns)
+    write_zips(towns)
     print(f"who-helps: {len(towns)} town pages, {sum(not is_staged(t) for t in towns)} released")
 
 
