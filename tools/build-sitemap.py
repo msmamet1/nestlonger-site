@@ -12,9 +12,11 @@ stay out without needing to be special-cased. Blog post source lives in
 blog/_posts/*.md (skipped via SKIP_DIRS) and is rendered to blog/<slug>.html by
 tools/build-blog.py before this script runs.
 
-Before discovering pages, this script also runs tools/build-towns.py and
-tools/build-planner.py, so the town pages, /towns/ and /adu-planner/ are rendered
-from towns/_data/*.json on every CI push. It also runs tools/build-permits.py,
+Before discovering pages, this script also runs tools/build-towns.py,
+tools/build-who-helps-towns.py and tools/build-planner.py, so the town pages,
+/towns/, the who-helps town pages (from who-helps/_data/*.json, after the town
+pages because they add a link to them) and /adu-planner/ are rendered on every
+CI push. It also runs tools/build-permits.py,
 which renders /adu-permits/ from the figures in that script, and last
 tools/sync-shared-links.py, which keeps the product links in the nav and footer
 the same on every page. A town piece is then the data file
@@ -109,7 +111,7 @@ def entry(rel):
     return f"/{rel}", *DEFAULT, lastmod
 
 
-GENERATORS = ["build-towns.py", "build-planner.py", "build-permits.py", "sync-shared-links.py", "build-start-pages.py"]
+GENERATORS = ["build-towns.py", "build-who-helps-towns.py", "build-planner.py", "build-permits.py", "sync-shared-links.py", "build-start-pages.py"]
 
 
 def run_generators():
