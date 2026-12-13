@@ -1,0 +1,55 @@
+{
+  "slug": "acorn-130",
+  "maker": "Acorn Stairlifts",
+  "brand": "Acorn",
+  "model": "Acorn 130",
+  "model_number": "130",
+  "type": "Straight",
+  "read": "2026-12-13",
+  "summary": "The Acorn 130 is Acorn's stair lift for straight staircases. Acorn describes it as the descendant of its first straight stair lift, the Acorn Superglide, and fits it to the stairs rather than the wall. It runs on a 24 volt battery that charges at charge points on the rail, and it shows a code on a small display when something stops it.",
+  "sources": {
+    "page": {"name": "Acorn Stairlifts, \"Acorn 130 Straight Stairlift\", technical details", "url": "https://www.acornstairlifts.com/stairlift/stairlift-straight-staircase"},
+    "manual": {"name": "Acorn Stairlifts, \"Acorn 130 Straight Stairlift User Manual\" (PDF)", "url": "https://www.acornstairlifts.com/assets/130/22-078_AC_TC_130%20user%20manual_0225_ENG.pdf"},
+    "quick": {"name": "Acorn Stairlifts, \"Quick User Guide 130 Straight\" (PDF, F509.0.1)", "url": "https://www.acornstairlifts.com/F509.0.1-Quick-User-Guide.pdf"},
+    "faq": {"name": "Acorn Stairlifts, \"Stairlift FAQs\"", "url": "https://www.acornstairlifts.com/about/acorn-stairlifts-faq"},
+    "service": {"name": "Acorn Stairlifts, \"Stairlift Repairs & Servicing\"", "url": "https://www.acornstairlifts.com/stairlift/stairlift-servicing"}
+  },
+  "capacity": {"value": "280 lbs", "sub": "127 kg, maximum capacity", "src": "page"},
+  "specs": [
+    {"label": "Maker", "value": "Acorn Stairlifts", "src": "page"},
+    {"label": "Model", "value": "Acorn 130 straight stairlift", "src": "page"},
+    {"label": "Staircase", "value": "Straight staircases; Acorn points homes with turns or landings to a curved stair lift", "src": "page"},
+    {"label": "Maximum capacity", "value": "280 lbs (127 kg)", "src": "page"},
+    {"label": "Stair width needed", "value": "26 inches", "src": "faq"},
+    {"label": "Overall width", "value": "23.25 inches", "src": "page"},
+    {"label": "Depth from the wall", "value": "22.5 inches; 12.25 inches folded", "src": "page"},
+    {"label": "Seat", "value": "16 inches deep; seat height 17.25 inches", "src": "page"},
+    {"label": "Rail", "value": "Extruded aluminium track, rack and pinion drive; a hinged rail option for the foot of the stairs", "src": "page"},
+    {"label": "Power", "value": "24 V DC battery; charger runs on 100 to 240 V AC, 50 to 60 Hz", "src": "page"},
+    {"label": "Speed", "value": "4.8 inches per second (120 mm/s)", "src": "page"},
+    {"label": "Safety features listed", "value": "Folding footrest, seat belt, diagnostic display, backup battery, remote control", "src": "page"},
+    {"label": "Seat swivel", "value": "Locks at 45 and 90 degrees at the top of the stairs", "src": "quick", "page": "1"},
+    {"label": "Standards listed", "value": "ASME A18.1 and A17.5, BS EN 81-40:2008, ISO 9386-2", "src": "page"},
+    {"label": "Warranty", "value": "Motor and gearbox covered for as long as the original purchaser owns the lift, if it is serviced every year by an Acorn engineer; other parts not stated on that page", "src": "service"}
+  ],
+  "notes": [
+    {"text": "Acorn's quick user guide (F509.0.1) gives a different limit: 300 lbs, and 350 lbs on the HD model. If you are near either figure, ask Acorn which applies to your lift before anyone heavier rides it.", "src": "quick", "page": "1"}
+  ],
+  "manual": {"label": "Acorn 130 user manual (PDF, 36 pages)", "src": "manual"},
+  "quick_guide": {"label": "Quick user guide (PDF, 2 pages)", "src": "quick"},
+  "support": {"label": "Acorn repairs and servicing", "src": "service", "phone": "(888) 563-0410", "phone_note": "Acorn's toll-free customer service line, as its servicing page lists it"},
+  "codes_intro": "The display on the carriage shows a letter and a number. Codes starting with C are about charging, A about normal running, E about something the lift has detected, H about the hardware and F about faults where the lift will not run. Acorn's user manual lists them on pages 24 to 27; these are ten of them, in the manual's words.",
+  "codes": [
+    {"code": "A1", "q": "Why is my Acorn stair lift beeping, and what does A1 mean?", "a": "A1 means no charge: the lift has been parked off a charge point and is receiving no charge, and it will beep. Acorn says to drive the stair lift to a charge point and check that the mains supply has not been turned off.", "page": "24"},
+    {"code": "No display", "q": "What does a blank display mean on an Acorn 130?", "a": "No display means the lift is either receiving no power or is in sleep mode. Acorn says to check that the battery isolation switch is on, and to press the directional paddle to wake the lift from sleep.", "page": "24"},
+    {"code": "C9", "q": "What does C9 mean on an Acorn stair lift?", "a": "C9 is a battery fault: the charger is connected but not charging, because the battery is not found or is faulty. Acorn says to contact your authorized Acorn dealer.", "page": "24"},
+    {"code": "E1", "q": "What does E1 mean on an Acorn stair lift?", "a": "E1 means the footrest DOWN safety edge or underplate has been activated, and the lift will not run. Acorn says to check that safety edge for an obstruction.", "page": "25"},
+    {"code": "E4", "q": "What does E4 mean on an Acorn stair lift?", "a": "E4 means the carriage DOWN safety edge has been activated. Acorn says to check the carriage DOWN safety edge for an obstruction.", "page": "25"},
+    {"code": "E6", "q": "What does E6 mean on an Acorn stair lift?", "a": "E6 means the seat is not in the riding position. Acorn says to turn the seat back to the riding position.", "page": "25"},
+    {"code": "E7", "q": "What does E7 mean on an Acorn stair lift?", "a": "E7 is battery low. Acorn says to drive the lift down to the nearest charge point; it will not travel up until the batteries are charged enough and the code clears.", "page": "26"},
+    {"code": "E9", "q": "What does E9 mean on an Acorn stair lift?", "a": "E9 means the key switch is in the OFF position. Acorn says to check that the key is in and turned to ON.", "page": "26"},
+    {"code": "F1", "q": "What does F1 mean on an Acorn stair lift?", "a": "F1 is a relay fault, and the lift will not run. Acorn says to reset the stair lift by turning the power off for 30 seconds, and to contact your authorized Acorn dealer if that does not clear it.", "page": "26"},
+    {"code": "F2", "q": "What does F2 mean on an Acorn stair lift?", "a": "F2 is a brake fault. Acorn says to reset the lift (power off for 30 seconds), then drive it to a charge point and leave it to charge for one hour, and to contact your authorized Acorn dealer if that does not clear it.", "page": "26"}
+  ],
+  "stuck": {"text": "If the lift stops with someone on it, Acorn's quick guide says to stay calm with both armrests down, release the control and press it again in the DOWN direction, and to alert someone before trying to get off. To get off, swivel the seat so it locks facing away from the stairs.", "src": "quick", "page": "1"}
+}

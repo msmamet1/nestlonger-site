@@ -1,0 +1,9 @@
+{
+  "slug": "stair-lifts",
+  "name": "Stair lifts",
+  "singular": "stair lift",
+  "release": "staged",
+  "read": "2026-12-13",
+  "summary": "A spec sheet for each stair lift model, taken from the maker's own product page and owner's manual: what the maker rates it for, where its manual is, and what the maker says its codes and beeps mean.",
+  "hosts": ["acornstairlifts.com", "bruno.com", "brunopartner.com", "stannah-stairlifts.com", "stannah.com", "harmar.com"]
+}

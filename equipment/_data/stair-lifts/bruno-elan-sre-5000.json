@@ -1,0 +1,55 @@
+{
+  "slug": "bruno-elan-sre-5000",
+  "maker": "Bruno Independent Living Aids",
+  "brand": "Bruno",
+  "model": "Bruno Elan",
+  "model_number": "SRE-5000",
+  "type": "Straight",
+  "read": "2026-12-13",
+  "summary": "The Elan is Bruno's straight indoor stair lift, built in the USA; the current owner's manual gives its model number as SRE-5000. It runs on batteries that charge wherever the carriage is parked on the rail, and it has no code display: the charger's light and the lift's beeps tell you what is wrong.",
+  "sources": {
+    "page": {"name": "Bruno, \"Elan Straight Indoor Stairlift\"", "url": "https://www.bruno.com/stairlifts/elan-straight-indoor-stairlift"},
+    "manual": {"name": "Bruno, \"Elan Owner's Manual\", SRE-5000, dated 08-06-2026 (PDF)", "url": "https://www.brunopartner.com/Uploads/Public/Documents/TechnicalService/5000-O-SRE-5000-Operator-Manaul-08-06-2026.pdf"},
+    "manuals": {"name": "Bruno, \"Owner's Manuals\" search", "url": "https://www.bruno.com/owners-manuals"},
+    "old": {"name": "Bruno, \"SRE-3050 Operator Manual\", dated 9/19/2025 (PDF)", "url": "https://www.brunopartner.com/Uploads/Public/Documents/TechnicalService/3050-O%20SRE-3050-Operator-Manual%2009-19-2025.pdf"},
+    "dealers": {"name": "Bruno, \"Find Dealer\"", "url": "https://www.bruno.com/dealers"}
+  },
+  "capacity": {"value": "300 lbs", "sub": "136 kg, weight capacity", "src": "manual", "page": "3"},
+  "specs": [
+    {"label": "Maker", "value": "Bruno Independent Living Aids, Oconomowoc, Wisconsin", "src": "page"},
+    {"label": "Model", "value": "Elan straight indoor stairlift", "src": "page"},
+    {"label": "Model number", "value": "SRE-5000", "src": "manual", "page": "3"},
+    {"label": "Staircase", "value": "Straight, indoor", "src": "page"},
+    {"label": "Weight capacity", "value": "300 lbs (136 kg)", "src": "manual", "page": "3"},
+    {"label": "Maximum incline", "value": "45 degrees; specials to 52 degrees", "src": "manual", "page": "3"},
+    {"label": "Controls", "value": "Constant pressure: armrest paddle and two remotes", "src": "manual", "page": "3"},
+    {"label": "Seat swivel", "value": "0, 67 and 90 degrees, at the top landing only", "src": "manual", "page": "3"},
+    {"label": "Power", "value": "Batteries that charge whenever the carriage is parked anywhere on the rail", "src": "manual", "page": "11"},
+    {"label": "Charger", "value": "100 to 240 V AC, 1.0 A input; 24 V DC, 1 A output", "src": "manual", "page": "3"},
+    {"label": "Remotes", "value": "Infrared; two AA alkaline batteries each, changed every year", "src": "manual", "page": "12"},
+    {"label": "Features listed", "value": "90 degree turning seat, wireless remotes, single-button operation, obstruction safety sensors", "src": "page"},
+    {"label": "Options listed", "value": "Folding rail, power swivel, power footrest", "src": "page"},
+    {"label": "Warranty", "value": "Limited lifetime on the motor, gearbox, drivetrain and static rail while the original purchaser owns the lift; 2 years on other parts; dealer labor for the first 30 days", "src": "manual", "page": "14"},
+    {"label": "Seat width, folded width, stair length", "value": null}
+  ],
+  "notes": [
+    {"text": "Bruno's manual says the Elan is not recommended for someone whose full weight goes onto one armrest during a scoot-pivot transfer from a wheelchair, or whose knees buckle when sitting down; for them it names the SRE-2010 Elite.", "src": "manual", "page": "3"},
+    {"text": "Older Elan lifts carry the model number SRE-3050. Bruno publishes a separate operator manual for it; check the model number on your lift before you follow either manual.", "src": "old"}
+  ],
+  "manual": {"label": "Elan owner's manual, SRE-5000 (PDF, 14 pages)", "src": "manual"},
+  "quick_guide": {"label": "SRE-3050 operator manual, for older Elans (PDF)", "src": "old"},
+  "support": {"label": "Bruno's owner's manual search and dealer finder", "src": "manuals", "phone": "1-800-882-8183", "phone_note": "Bruno's toll-free number for warranty questions, as the manual lists it; Bruno sends service through its authorized dealers"},
+  "codes_intro": "The Elan has no code display. Bruno's manual explains its beeps and the light on the battery charger; these are the troubleshooting lines from pages 5 to 13, in the manual's words.",
+  "codes": [
+    {"code": "Beeps at the top", "q": "Why does my Bruno Elan beep at the top of the stairs?", "a": "Bruno ships its stair lifts in multi-user mode, which makes the lift beep at the top landing when the seat is turned, to warn a second user. Rotate the seat until it clicks and locks in the riding position and the beeping stops; a Bruno dealer can switch the lift to single user mode.", "page": "13"},
+    {"code": "Continuous beep", "q": "Why does my Bruno Elan beep continuously when the rail moves?", "a": "On a lift with the folding rail option, you will hear a continuous beep whenever the folding rail is in motion, to alert people nearby.", "page": "9"},
+    {"code": "Runs slowly", "q": "Why is my Bruno stair lift slow, or why will it go down but not up?", "a": "Low batteries make the lift move slowly or stop. Partially charged batteries let it go down the rail but not up. Check the charger light: it should be yellow while charging. If the lift keeps running slowly or stops, Bruno says to call a dealer to replace the batteries.", "page": "13"},
+    {"code": "Won't run", "q": "What should I check first when a Bruno Elan will not move?", "a": "The circuit breaker with the on/off switch on the back of the carriage. Bruno calls it the first troubleshooting step and says to reset it if necessary; a jammed rail or a rider over the weight capacity can trip it.", "page": "5"},
+    {"code": "Red light", "q": "What does a red light on the Bruno charger mean?", "a": "A steady red light means AC power is on. If the lift will not run, it means the charger is getting electricity but the lift is not, for example because it is not resting on the charge strips, the strips are dirty or a wire is loose. Bruno suggests cleaning the charge strips with isopropyl alcohol wipes.", "page": "11 and 13"},
+    {"code": "Flashing red", "q": "What does a flashing red light on the Bruno charger mean?", "a": "A continuously flashing red light means defective batteries in the unit. Contact your authorized Bruno dealer for service.", "page": "11"},
+    {"code": "Flashing green", "q": "What does a flashing green light on the Bruno charger mean?", "a": "A continuously flashing green light means reverse polarity in the unit. Contact your authorized Bruno dealer for service.", "page": "11"},
+    {"code": "No light", "q": "What does no light on the Bruno charger mean?", "a": "No light means no AC power or a charger failure. Bruno's list: check that the on/off switch on the seat is on, that the charger is plugged in, that the outlet works with a lamp, that a house breaker has not tripped, and that the outlet is not one controlled by a light switch.", "page": "11 and 13"},
+    {"code": "Yellow light", "q": "What does a yellow light on the Bruno charger mean?", "a": "Yellow means the batteries are charging and the status is OK.", "page": "11"}
+  ],
+  "stuck": {"text": "Bruno says to keep the charger plugged into a live outlet at all times, and to have the lift examined, cleaned and lubricated by an authorized Bruno dealer at least once a year. In a power outage the lift runs on its batteries for some time, depending on the battery, the length of the stairs and the rider's weight.", "src": "manual", "page": "4 and 12"}
+}
