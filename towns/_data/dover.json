@@ -1,0 +1,103 @@
+{
+  "slug": "dover",
+  "name": "Dover",
+  "region": "MetroWest",
+  "checked": "2026-12-13",
+  "release": "staged",
+  "summary": "Dover's ADU rules are in Section 185-43 of its Zoning Bylaw, amended under Article 21 of the May 5, 2025 Annual Town Meeting to follow the state ADU law (passed 184 to 20). One ADU, attached to the house or in a separate accessory building, is approved through Planning Board site plan review, within the state size cap, and owner occupancy is no longer required.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes, with Planning Board site plan review. Section 185-43 B lets the owner of a single-family home in the R, R-1, R-2, B, M, M-P or R-M district request site plan review for an attached ADU or a detached one, and says the Planning Board shall approve the site plan, with reasonable conditions as G.L. c. 40A, section 3 allows, when the ADU meets the site plan criteria of Section 185-36 and the standards of 185-43 C.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of 900 square feet or half the floor area of the main house, not counting a garage, unfinished attic, basement or shed attached to it (Section 185-43 C(1)). That matches the state cap.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One. The Planning Board may grant a special permit for more than one ADU on the same lot (Section 185-43 C(5)).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed. Section 185-43 C(6) prohibits using an ADU as a short-term rental as Section 185-5 defines it.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "Adequate off-street parking for the ADU, as limited by G.L. c. 40A, section 3 (Section 185-43 C(4)). Under state law that means no more than one space, and none within half a mile of a commuter rail, subway, ferry or bus station.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Where it sits",
+      "value": "Attached to or inside the house, or in a separate structure accessory to it; Section 185-43 B(3) speaks of constructing or using a portion of an existing separate accessory structure as a detached ADU. Attached and detached ADUs use the same driveway opening and curb cut as the house (Section 185-43 C(3)).",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Apply to the Planning Board for site plan review under Section 185-36 and the Planning Board's Rules and Regulations (Section 185-43 B(3) and B(4)).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "For any renovation or new construction tied to the ADU, get every approval the Board of Health requires (Section 185-43 C(2)).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "With the site plan approved, apply for the building permit, and keep the ADU on the house's existing driveway opening (Section 185-43 C(3)).",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "Which kind of site plan review: the May 4, 2026 Annual Town Meeting changed the Schedule of Use Regulations so attached and detached ADUs need \"partial site plan review\" (Article 19, Motion 3, passed), but the rewrite of Section 185-36 that would have set out partial and full review failed to reach the two-thirds vote (Motion 4). Ask the Planning Board which review it applies to an ADU before you file.",
+      "src": [
+        "town-2026"
+      ]
+    },
+    {
+      "text": "Attorney General review: the Attorney General's decisions on Article 21 of 2025 and Article 19 of 2026 were not found, so this page states the text as Town Meeting voted it. If the Attorney General struck any part, the town's current bylaw will differ. Ask the Planning Board for the current Section 185-43 before you plan.",
+      "src": [
+        "town-code",
+        "town-2026"
+      ]
+    }
+  ],
+  "town_page": "https://doverma.gov/459/Bylaws-Regulations",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Dover, 2025 Annual Town Meeting, Article 21, Amend Zoning Bylaw, Modification to Accessory Dwelling Units, with the motion and vote of May 5, 2025 (passed 184 to 20) and Section 185-43 as attached, certified by the Town Clerk May 6, 2025, as filed on eCode360",
+      "url": "https://ecode360.com/DO1709/laws/LF2386788.pdf"
+    },
+    {
+      "id": "town-2026",
+      "name": "Town of Dover, 2026 Annual Town Meeting, Article 19, Site Plan Review Process, with the motions and votes of May 4, 2026 and the amended Sections 185-5, 185-9 and 185-10 as attached, certified by the Town Clerk May 6, 2026, as filed on eCode360",
+      "url": "https://ecode360.com/DO1709/laws/LF2742974.pdf"
+    }
+  ]
+}
