@@ -55,7 +55,7 @@ STATE_RULES = [
     ("A town cannot require that the owner live on the property, or that the ADU's occupant be family.", ["state-adu"]),
     ("A town cannot require more than one parking space for an ADU, or any space for an ADU within 0.5 miles of a commuter rail, subway, ferry or bus station.", ["state-adu"]),
     ("A town can set reasonable rules on site plan review, Title 5 septic, setbacks, bulk and height, and can restrict or prohibit short-term rentals.", ["state-adu", "state-faq"]),
-    ("Every ADU still needs a building permit and has to meet local codes.", ["state-faq"]),
+    ("Every ADU needs a building permit and has to meet local codes.", ["state-faq"]),
     ("The state proposed revisions to 760 CMR 71.00 in 2026; the public comment period closed October 9. These pages are rechecked when revisions take effect.", ["state-adu", "state-reg"]),
 ]
 
@@ -308,6 +308,23 @@ TOWN_FAQ = [
     ("Parking", "Does an ADU in {name} need a parking space?", ("parking",)),
     ("Short-term rental", "Can an ADU in {name} be a short-term rental?", ("short-term", "rental", "rented")),
 ]
+# The builder question (spec town-page-builder-faq) closes every town section that renders.
+# It states only what the state's HIC page and the state ADU FAQ say, the same on every town.
+HIC_SOURCE = {"id": "state-hic", "name": "Office of Consumer Affairs and Business Regulation, \"HIC Homeowner Resources\", mass.gov",
+              "url": "https://www.mass.gov/info-details/hic-homeowner-resources", "read": "2026-12-14"}
+BUILDER_Q = "How do I check an ADU builder in {name}?"
+BUILDER_A = [
+    ("Every ADU needs a building permit and has to meet local codes.", ["state-faq"]),
+    ("A Construction Supervisor License means the holder passed an exam on the state building code and is generally required for work on a building's structural elements. A Home Improvement Contractor registration is required for work on an existing, owner-occupied home with one to four units; the state says new construction is not covered by that law, so ask the builder which records apply to your project. Have the registered contractor pull the building permit: if you apply for it yourself, you may not be eligible for the state's Guaranty Fund.", ["state-hic"]),
+]
+BUILDER_TAIL = ("Our contractor check page shows how to look up both.", "NestLonger does not list or recommend builders.")
+
+
+def has_faq(t):
+    by_label = {f["label"] for f in t["facts"]}
+    return sum(1 for label, _, _ in TOWN_FAQ if label in by_label) >= 2
+
+
 DIFFERS = "See where the town's published text and state law differ, above, and ask the town how it applies this."
 
 
@@ -337,6 +354,15 @@ def town_faq(t, order, path):
                          "acceptedAnswer": {"@type": "Answer", "text": value + note}})
     if len(items) < 2:
         return "", None
+    q = BUILDER_Q.format(name=t["name"])
+    fid = "faq-" + re.sub(r"[^a-z0-9]+", "-", q.lower()).strip("-")[:60].rstrip("-")
+    body = " ".join(f"{e(text)}{cite(ids, order)}" for text, ids in BUILDER_A)
+    items.append(f"""          <details class="nl-faq-item" id="{fid}">
+            <summary><h3 class="nl-faq-q">{e(q)}</h3></summary>
+            <p class="nl-faq-a">{body} <a href="../contractors/">Our contractor check page</a> shows how to look up both. {e(BUILDER_TAIL[1])}</p>
+          </details>""")
+    entities.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer",
+                     "text": " ".join([text for text, _ in BUILDER_A] + list(BUILDER_TAIL))}})
     block = "\n".join([
         '      <section class="nl-post-faq" id="questions">',
         f'        <h2>Questions about ADUs in {e(t["name"])}</h2>',
@@ -380,7 +406,7 @@ def town_page(t, towns=()):
     if prow:
         psources = [{"id": "adu-tracker", "name": permits().SOURCES[0]["name"], "url": permits().SOURCES[0]["url"], "read": permits().CHECKED},
                     {"id": "adu-survey-csv", "name": permits().SOURCES[1]["name"], "url": permits().SOURCES[1]["url"], "read": permits().CHECKED}]
-    sources = t["sources"] + STATE_SOURCES + psources
+    sources = t["sources"] + STATE_SOURCES + ([HIC_SOURCE] if has_faq(t) else []) + psources
     order = [s["id"] for s in sources]
     known = set(order)
     for item in t["facts"] + t["process"] + t["conflicts"]:
