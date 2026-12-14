@@ -1,0 +1,100 @@
+{
+  "slug": "shrewsbury",
+  "name": "Shrewsbury",
+  "region": "Central Massachusetts",
+  "checked": "2026-12-14",
+  "release": "staged",
+  "summary": "Shrewsbury's Town Meeting voted on May 19, 2025 to allow accessory dwelling units by right in all residential zoning districts. One ADU per lot is allowed, up to the smaller of 900 square feet or half the main house, and at least 300 square feet; more than one needs a Planning Board special permit. One parking space is required unless the lot is within half a mile of a transit station.",
+  "meta": "Shrewsbury, MA ADU rules, Zoning Bylaw as amended May 19, 2025: one ADU by right, 300 to 900 sq ft, one parking space.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Since the May 19, 2025 Town Meeting vote, an ADU is allowed by right in every district that allows a single-family home by right, including Rural AA, A and B, Residence A, B-1 and B-2, Multi-Family 1 and 2, Apartment, Limited Business, Town Center and Neighborhood Business.",
+      "src": [
+        "town-presentation",
+        "town-adu"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The ADU's gross floor area cannot exceed the smaller of 900 square feet or half the gross floor area of the main house, the state cap, and cannot be under 300 square feet.",
+      "src": [
+        "town-presentation",
+        "town-adu"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "Not more than one ADU on a lot. More than one is allowed only with a special permit from the Planning Board.",
+      "src": [
+        "town-adu"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "One parking space is required for the ADU, unless it is within half a mile of a transit station. Only one driveway or curb cut may serve the ADU, except for half circular or horseshoe driveways.",
+      "src": [
+        "town-adu",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Where it sits",
+      "value": "The ADU can be inside, attached to or detached from the main house. A detached ADU can only go in the side or rear yard, and setbacks follow the rules for a one-family home.",
+      "src": [
+        "town-adu",
+        "town-presentation"
+      ]
+    },
+    {
+      "label": "Owner occupancy",
+      "value": "Owner occupancy is not required in the ADU or the main house, and no family tie is required. That is the difference from Shrewsbury's older in-law apartment, which is limited to up to three people related to the owner.",
+      "src": [
+        "town-presentation",
+        "town-adu"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Get a building permit and an occupancy permit from the Building Commissioner; no ADU can be built or lived in without both.",
+      "src": [
+        "town-adu"
+      ]
+    },
+    {
+      "text": "Ask Water and Sewer about connections early: an ADU sharing a wall with the house can share its water and sewer connection, while a detached ADU needs separate connections with their own fees.",
+      "src": [
+        "town-presentation"
+      ]
+    },
+    {
+      "text": "Keep the lot whole: a lot with a detached ADU cannot be divided to separate the two units unless both new lots meet every area, frontage, width and yard rule of the district.",
+      "src": [
+        "town-adu"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "This page reads the bylaw language Shrewsbury quotes on its ADU page and the town's March 24, 2026 ADU presentation. The Attorney General's decision on the May 19, 2025 vote was not found, so check with the Planning Department whether any part of it was disapproved.",
+      "src": [
+        "town-adu",
+        "town-presentation"
+      ]
+    }
+  ],
+  "town_page": "https://shrewsburyma.gov/1456/Accessory-Dwelling-Units-ADU",
+  "sources": [
+    {
+      "id": "town-adu",
+      "name": "Town of Shrewsbury, Planning and Economic Development, \"Accessory Dwelling Units (ADU)\", quoting the Zoning Bylaw",
+      "url": "https://shrewsburyma.gov/1456/Accessory-Dwelling-Units-ADU"
+    },
+    {
+      "id": "town-presentation",
+      "name": "Town of Shrewsbury, \"Accessory Dwelling Unit - ADU\" presentation, March 24, 2026 (revised)",
+      "url": "https://shrewsburyma.gov/DocumentCenter/View/21023/Revised-ADU-presentation-2026"
+    }
+  ]
+}
