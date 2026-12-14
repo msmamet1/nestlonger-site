@@ -55,6 +55,12 @@
       "src": [
         "town-services"
       ]
+    },
+    {
+      "text": "Elder Services refers residents to a handyman for home repairs such as securing railings, installing accessible door handles, minor electrical work and fixing steps, at the handyman's own rate, and books free 30-minute legal consultations on the first Friday of the month and free hearing screenings and minor hearing aid repairs on the third Thursday, all at 781-682-6140.",
+      "src": [
+        "town-experts"
+      ]
     }
   ],
   "asap": {
@@ -81,6 +87,11 @@
       "id": "town-services",
       "name": "Town of Weymouth, \"Services\", weymouth.ma.us",
       "url": "https://www.weymouth.ma.us/1649/Services"
+    },
+    {
+      "id": "town-experts",
+      "name": "Town of Weymouth, \"Ask the Experts\" (Elder Services), weymouth.ma.us",
+      "url": "https://www.weymouth.ma.us/1653/Ask-the-Experts"
     }
   ],
   "home_health": {

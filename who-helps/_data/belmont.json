@@ -2,7 +2,7 @@
   "slug": "belmont",
   "name": "Belmont",
   "region": "Greater Boston",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "release": "staged",
   "summary": "Belmont's Council on Aging runs the Beech Street Center, and Springwell in Waltham is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
   "coa": {
@@ -47,6 +47,42 @@
         "state-coa",
         "town"
       ]
+    },
+    {
+      "text": "The BelderBus takes Belmont residents over 60, and adults with disabilities, to medical appointments in Belmont and some nearby towns, to the Beech Street Center and on set supermarket trips, Monday to Friday 8:30 a.m. to 3:00 p.m. Rides are booked at least one business day ahead, on the hour or half hour, and medical rides come first.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "The Council's social worker helps, by appointment, with applications for SNAP, fuel assistance, MassHealth, CHAMP senior housing and the food pantry, and with MBTA reduced fare Senior CharlieCards; one-to-one counseling is offered in the office or at home.",
+      "src": [
+        "town-social"
+      ]
+    },
+    {
+      "text": "On request, a Belmont Fire Department captain makes in-home fire safety visits to check alarms, with the Council's social worker along; the Council also runs a bereavement group and a Parkinson's caregiver support group.",
+      "src": [
+        "town-social"
+      ]
+    },
+    {
+      "text": "The Council's medical equipment loan program lends donated equipment for short or long-term use to anyone who needs it, when in stock; call (617) 993-2989.",
+      "src": [
+        "town-social"
+      ]
+    },
+    {
+      "text": "Lunch at the Beech Street Center is arranged with Springwell, a hot or cold meal at noon, with a suggested donation of $2.50; reservations close at 11:00 a.m. two business days ahead. Home-delivered meals are arranged directly with Springwell at 617-926-4100.",
+      "src": [
+        "town-lunch"
+      ]
+    },
+    {
+      "text": "SHINE counselors, certified by the state, review Medicare coverage and give written plan comparisons free of charge; appointments are made at (617) 993-2970.",
+      "src": [
+        "town-shine"
+      ]
     }
   ],
   "asap": {
@@ -68,6 +104,26 @@
       "id": "town-svc",
       "name": "Town of Belmont, \"Council on Aging (COA) Services\", belmont-ma.gov",
       "url": "https://belmont-ma.gov/1582/Council-on-Aging-COA-Services"
+    },
+    {
+      "id": "town-rides",
+      "name": "Town of Belmont, \"Transportation\", Beech Street Center, beechstreetcenter.org",
+      "url": "https://www.beechstreetcenter.org/2144/Transportation"
+    },
+    {
+      "id": "town-social",
+      "name": "Town of Belmont, \"Social Work\", Beech Street Center, beechstreetcenter.org",
+      "url": "https://www.beechstreetcenter.org/2123/Social-Work"
+    },
+    {
+      "id": "town-lunch",
+      "name": "Town of Belmont, \"Lunches\", Beech Street Center, beechstreetcenter.org",
+      "url": "https://www.beechstreetcenter.org/2093/Lunches"
+    },
+    {
+      "id": "town-shine",
+      "name": "Town of Belmont, \"SHINE Medicare Counseling\", Beech Street Center, beechstreetcenter.org",
+      "url": "https://www.beechstreetcenter.org/2122/SHINE-Medicare-Counseling"
     }
   ],
   "home_health": {

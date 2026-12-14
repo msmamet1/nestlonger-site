@@ -83,6 +83,18 @@
       "src": [
         "town-legal"
       ]
+    },
+    {
+      "text": "Through the Silver Alert Program, run by the Milton Police Department with the Council on Aging, a family caring for someone with dementia or Alzheimer's who may wander can register them ahead of time, with a form and a current photo, in a confidential police database used to find them faster if they go missing; forms are at the police station or the Council on Aging at 10 Walnut Street.",
+      "src": [
+        "town-silver"
+      ]
+    },
+    {
+      "text": "The Friends of the Milton Council on Aging, a nonprofit, raise money for what the Council offers, including its vehicles, fitness and wellness programs and day trips.",
+      "src": [
+        "town-friends"
+      ]
     }
   ],
   "asap": {
@@ -114,6 +126,16 @@
       "id": "town-legal",
       "name": "Town of Milton, \"Financial & Legal\" (Council on Aging), miltonma.gov",
       "url": "https://www.miltonma.gov/603/Financial-Legal"
+    },
+    {
+      "id": "town-silver",
+      "name": "Town of Milton, \"Milton Police Silver Alert Program\" (PDF, Council on Aging), miltonma.gov",
+      "url": "https://www.miltonma.gov/DocumentCenter/View/1797/Milton-Police-Silver-Alert-Program-PDF"
+    },
+    {
+      "id": "town-friends",
+      "name": "Town of Milton, \"Friends of the MCOA\", miltonma.gov",
+      "url": "https://www.miltonma.gov/598/Friends-of-the-MCOA"
     }
   ],
   "home_health": {

@@ -55,6 +55,13 @@
         "town-services",
         "town-health"
       ]
+    },
+    {
+      "text": "The Council runs support groups at the center for grief (Wednesday mornings), hearing loss, people with impaired vision and Parkinson's, plus a dementia support and music cafe program; the outreach coordinator at 781-294-8220 takes RSVPs and also helps residents protect themselves from scams.",
+      "src": [
+        "town-groups",
+        "town-scams"
+      ]
     }
   ],
   "asap": {
@@ -101,6 +108,16 @@
       "id": "town-health",
       "name": "Town of Pembroke, \"Health Screening\", pembroke-ma.gov",
       "url": "https://www.pembroke-ma.gov/1944/Health-Screening"
+    },
+    {
+      "id": "town-groups",
+      "name": "Town of Pembroke, \"Support Groups\" (Senior Services), pembroke-ma.gov",
+      "url": "https://www.pembroke-ma.gov/1938/Support-Groups"
+    },
+    {
+      "id": "town-scams",
+      "name": "Town of Pembroke, \"Help for Scams\" (Senior Services), pembroke-ma.gov",
+      "url": "https://www.pembroke-ma.gov/1943/Help-for-Scams"
     }
   ],
   "home_health": {

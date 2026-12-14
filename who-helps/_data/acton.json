@@ -2,7 +2,7 @@
   "slug": "acton",
   "name": "Acton",
   "region": "MetroWest",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "release": "staged",
   "summary": "Acton's Council on Aging runs the Acton Senior Center on Sudbury Road, and Minuteman Senior Services in Burlington is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
   "coa": {
@@ -47,6 +47,36 @@
       "src": [
         "town"
       ]
+    },
+    {
+      "text": "The van takes residents to medical, shopping, social and other trips within Acton, Concord, Maynard, Littleton, Westford and Boxborough, Monday to Friday 8:15 a.m. to 4:00 p.m.; rides are booked up to two weeks ahead at (978) 844-6809 and the page says they are currently free.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "For Boston hospitals, the page lists MART van service from the Littleton train station to Emerson Hospital, the Bedford and West Roxbury VA hospitals and Boston hospitals, and the American Cancer Society's volunteer Road to Recovery rides for cancer patients.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "Minuteman Senior Services runs the lunch site in the Senior Center dining room, Monday to Thursday at noon, with a suggested donation of about $3; lunch is booked at least 24 hours ahead at 781-221-7098, and a hot breakfast is served on the third Friday of the month, with a break in summer.",
+      "src": [
+        "town-meals"
+      ]
+    },
+    {
+      "text": "A registered nurse from the Acton Public Health Nursing Service runs a free wellness and blood pressure clinic at the center on the first and third Tuesday morning, with dates confirmed in the center's newsletter and no appointment needed, and the Nursing Service (978-929-6650) lends medical equipment and holds a podiatry clinic.",
+      "src": [
+        "town-clinics"
+      ]
+    },
+    {
+      "text": "An elder law attorney gives free consultations at the center every other month, SHINE counselors help with Medicare and other health insurance, and Handy Helper volunteers do small repairs and household jobs such as replacing light bulbs and gluing chair legs.",
+      "src": [
+        "town-offered"
+      ]
     }
   ],
   "asap": {
@@ -68,6 +98,26 @@
       "id": "town-svc",
       "name": "Town of Acton, \"Services\", Acton Senior Center, actoncoa.com",
       "url": "https://actoncoa.com/130/Services"
+    },
+    {
+      "id": "town-rides",
+      "name": "Town of Acton, \"Transportation\", Acton Senior Center, actoncoa.com",
+      "url": "https://actoncoa.com/138/Transportation"
+    },
+    {
+      "id": "town-meals",
+      "name": "Town of Acton, \"Meals\", Acton Senior Center, actoncoa.com",
+      "url": "https://actoncoa.com/133/Meals"
+    },
+    {
+      "id": "town-clinics",
+      "name": "Town of Acton, \"Clinics\", Acton Senior Center, actoncoa.com",
+      "url": "https://actoncoa.com/135/Clinics"
+    },
+    {
+      "id": "town-offered",
+      "name": "Town of Acton, \"Services Offered\", Acton Senior Center, actoncoa.com",
+      "url": "https://actoncoa.com/166/Services-Offered"
     }
   ],
   "home_health": {

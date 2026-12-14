@@ -1,0 +1,658 @@
+{
+  "slug": "hopkinton",
+  "name": "Hopkinton",
+  "region": "MetroWest",
+  "checked": "2026-12-14",
+  "release": "staged",
+  "summary": "Hopkinton Senior Services runs the town's senior center on Mayhew Street, and Springwell in Waltham is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Hopkinton Senior Services (Council on Aging)",
+    "listed_as": "Hopkinton Senior Center",
+    "address": "28 Mayhew Street, Hopkinton, MA 01748",
+    "phone": "(508) 497-9730",
+    "url": "https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/index.php",
+    "hours": "Monday to Thursday 8:30 a.m. to 4:00 p.m.; Friday 8:30 a.m. to 2:00 p.m.",
+    "src": [
+      "state-coa",
+      "town"
+    ]
+  },
+  "services": [
+    {
+      "text": "The town's page says Hopkinton Senior Services works to enrich the lives of residents 60 and older with activities and services that support independence, healthy living and staying in their homes for as long as they choose. Lunch is served at the center, and reservations are required by phone.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "The senior center bus and van runs Monday to Friday to center programs and set shopping trips; riders call the main line at least 24 hours ahead, the suggested donation is $1 round trip within Hopkinton and $3 outside it, and riders who need help must bring an escort.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "A volunteer driver program takes residents 60 and older to medical appointments in the MetroWest area on weekdays, curb to curb and free. Riders must be able to get into a private car on their own, and trips are booked through the Outreach Department, subject to driver availability.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "Outreach coordinators give confidential help with heating, utility and tax relief, SNAP, the food pantry and Meals on Wheels, housing options, home care and long-term care choices, caregiver support, MassHealth applications and elder law referrals, and refer residents to Springwell for light housekeeping, meal preparation, shopping and laundry.",
+      "src": [
+        "town-outreach"
+      ]
+    },
+    {
+      "text": "The senior center is the town's intake site for fuel assistance, for applicants of any age.",
+      "src": [
+        "town-outreach"
+      ]
+    },
+    {
+      "text": "The center lends shower chairs, shower benches, wheelchairs, transport chairs, walkers and rollators; wheelchairs and transport chairs take a $25 refundable deposit, and the page asks you to call ahead to check what is available.",
+      "src": [
+        "town-outreach"
+      ]
+    },
+    {
+      "text": "Volunteer SHINE counselors, trained and certified by the state, review Medicare coverage, prepare written benefit comparisons and help with claims, appeals and plan enrollment, by phone or in person; appointments are made through the center.",
+      "src": [
+        "town-shine"
+      ]
+    },
+    {
+      "text": "The town's FAQ says the center is not staffed to supervise one person, so a parent who needs help should come with an aide or family member, and the outreach coordinators can advise on home care or adult day programs and help assess a parent's needs. AARP tax volunteers help low and moderate income households in February and March by appointment.",
+      "src": [
+        "town-faq"
+      ]
+    }
+  ],
+  "asap": {
+    "name": "Springwell, Inc.",
+    "address": "307 Waverley Oaks Rd, Suite 205, Waltham, MA 02452",
+    "phone": "(617) 926-4100",
+    "url": "https://www.springwell.com/",
+    "src": [
+      "state-asap"
+    ]
+  },
+  "sources": [
+    {
+      "id": "town",
+      "name": "Town of Hopkinton, \"Senior Services (COA / Senior Center)\", hopkintonma.gov",
+      "url": "https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/index.php"
+    },
+    {
+      "id": "town-rides",
+      "name": "Town of Hopkinton, \"Transportation\" (Senior Services), hopkintonma.gov",
+      "url": "https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/transportation.php"
+    },
+    {
+      "id": "town-outreach",
+      "name": "Town of Hopkinton, \"Outreach and Social Services\" (Senior Services), hopkintonma.gov",
+      "url": "https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/outreach_and_social_services.php"
+    },
+    {
+      "id": "town-shine",
+      "name": "Town of Hopkinton, \"SHINE\" (Senior Services), hopkintonma.gov",
+      "url": "https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/shine.php"
+    },
+    {
+      "id": "town-faq",
+      "name": "Town of Hopkinton, \"FAQs\" (Senior Services), hopkintonma.gov",
+      "url": "https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/faqs.php"
+    }
+  ],
+  "home_health": {
+    "read": "2026-12-14",
+    "dataset_modified": "2026-09-21",
+    "zips": [
+      "01748"
+    ],
+    "agencies": [
+      {
+        "ccn": "227447",
+        "name": "Aveanna Healthcare",
+        "city": "Brockton",
+        "state": "MA",
+        "phone": "(508) 586-9700",
+        "services": [
+          "nursing",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227407",
+        "name": "Aveanna Healthcare",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 421-6800",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227780",
+        "name": "Aveanna Home Health",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 213-1236",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227551",
+        "name": "BAYADA Home Health Care, Inc",
+        "city": "Canton",
+        "state": "MA",
+        "phone": "(617) 969-2600",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227552",
+        "name": "BAYADA Home Health Care, Inc",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 853-4100",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227003",
+        "name": "Care Central VNA & Hospice Inc",
+        "city": "Gardner",
+        "state": "MA",
+        "phone": "(978) 632-1230",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227269",
+        "name": "Caretenders",
+        "city": "Needham Heights",
+        "state": "MA",
+        "phone": "(617) 332-5015",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227479",
+        "name": "CenterWell Home Health",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 481-4930",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227602",
+        "name": "Complete VNA",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 244-1530",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227475",
+        "name": "Elara Caring",
+        "city": "Braintree",
+        "state": "MA",
+        "phone": "(617) 969-7517",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "5",
+        "star_note": null
+      },
+      {
+        "ccn": "227579",
+        "name": "Highly Visioned, LLC",
+        "city": "Stoneham",
+        "state": "MA",
+        "phone": "(978) 457-4273",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227485",
+        "name": "Innovive Health",
+        "city": "Medford",
+        "state": "MA",
+        "phone": "(617) 623-3211",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227792",
+        "name": "Kimba Compassionate Healthcare & VNA Services LLC",
+        "city": "Milford",
+        "state": "MA",
+        "phone": "(508) 593-5414",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227727",
+        "name": "Mary Ann More Home Health Agency",
+        "city": "Framingham",
+        "state": "MA",
+        "phone": "(508) 788-6050",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227207",
+        "name": "Mass General Brigham Home Care, Inc",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 290-4000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227050",
+        "name": "Metrowest HomeCare and Hospice, an Amedisys Company",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 383-7000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227139",
+        "name": "Natick Walpole Visiting Nurse Association",
+        "city": "Walpole",
+        "state": "MA",
+        "phone": "(508) 668-1066",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227569",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227588",
+        "name": "Pivot Point HomeCare Services LLC",
+        "city": "Westborough",
+        "state": "MA",
+        "phone": "(508) 873-1358",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227666",
+        "name": "Preferred Transitions Home Health Care Inc",
+        "city": "Milford",
+        "state": "MA",
+        "phone": "(978) 352-6640",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227745",
+        "name": "Steady Steps Home Health & Rehab LLC",
+        "city": "Hopkinton",
+        "state": "MA",
+        "phone": "(857) 272-0302",
+        "services": [
+          "nursing",
+          "physical therapy"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227290",
+        "name": "Suburban Home Health Care, Inc",
+        "city": "Boston",
+        "state": "MA",
+        "phone": "(617) 264-7100",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227752",
+        "name": "Top Aid Healthcare",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(646) 379-2482",
+        "services": [],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227063",
+        "name": "VNA and Hospice of Greater Milford",
+        "city": "Milford",
+        "state": "MA",
+        "phone": "(508) 473-0862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227098",
+        "name": "VNA Care Network",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(800) 728-1862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227456",
+        "name": "West River Home Health",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 707-9578",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      }
+    ]
+  },
+  "hospice": {
+    "read": "2026-12-14",
+    "dataset_modified": "2026-11-05",
+    "zips": [
+      "01748"
+    ],
+    "hospices": [
+      {
+        "ccn": "221566",
+        "name": "Ascend Hospice",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 229-8390"
+      },
+      {
+        "ccn": "221610",
+        "name": "Autumn Hospice",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(781) 480-1445"
+      },
+      {
+        "ccn": "221580",
+        "name": "Beacon Hospice, an Amedisys Company",
+        "city": "Leominster",
+        "state": "MA",
+        "phone": "(978) 466-7890"
+      },
+      {
+        "ccn": "221586",
+        "name": "Brookhaven Hospice",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 820-4800"
+      },
+      {
+        "ccn": "221582",
+        "name": "Compassionate Care Hospice",
+        "city": "Woburn",
+        "state": "MA",
+        "phone": "(781) 935-5550"
+      },
+      {
+        "ccn": "221607",
+        "name": "Faith and Family Hospice",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(774) 405-3326"
+      },
+      {
+        "ccn": "221591",
+        "name": "Gentiva",
+        "city": "Auburndale",
+        "state": "MA",
+        "phone": "(617) 332-0813"
+      },
+      {
+        "ccn": "221500",
+        "name": "Good Shepherd Community Care",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(617) 969-6130"
+      },
+      {
+        "ccn": "221606",
+        "name": "Harborside Hospice of Massachusetts, LLC",
+        "city": "Haverhill",
+        "state": "MA",
+        "phone": "(800) 331-1044"
+      },
+      {
+        "ccn": "221504",
+        "name": "Metrowest HomeCare and Hospice, an Amedisys Compan",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 383-7000"
+      },
+      {
+        "ccn": "221563",
+        "name": "New England Hospice II, LLC",
+        "city": "Hingham",
+        "state": "MA",
+        "phone": "(781) 749-2900"
+      },
+      {
+        "ccn": "221514",
+        "name": "Old Colony Hospice, Inc",
+        "city": "West Bridgewater",
+        "state": "MA",
+        "phone": "(781) 341-4145"
+      },
+      {
+        "ccn": "221623",
+        "name": "Preferred Peaceful Transitions Home Health Care Inc",
+        "city": "Milford",
+        "state": "MA",
+        "phone": "(506) 473-0404"
+      },
+      {
+        "ccn": "221554",
+        "name": "Visiting Nurse Association of Cape Cod Hospice",
+        "city": "Hyannis",
+        "state": "MA",
+        "phone": "(508) 957-7710"
+      },
+      {
+        "ccn": "221590",
+        "name": "VNA & Hospice of Greater Milford",
+        "city": "Milford",
+        "state": "MA",
+        "phone": "(508) 473-0862"
+      },
+      {
+        "ccn": "221513",
+        "name": "VNA Care Hospice Inc",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 756-7176"
+      },
+      {
+        "ccn": "221604",
+        "name": "West River Hospice",
+        "city": "Needham",
+        "state": "MA",
+        "phone": "(781) 707-9524"
+      }
+    ]
+  }
+}
