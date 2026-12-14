@@ -317,7 +317,7 @@ def permit_row(slug):
     return next((r for r in permits().TOWNS if r["slug"] == slug), None)
 
 
-def town_page(t):
+def town_page(t, towns=()):
     e = html.escape
     slug, name = t["slug"], t["name"]
     src = f"towns/{slug}"
@@ -389,6 +389,14 @@ def town_page(t):
     wh = ROOT / "who-helps" / "_data" / f"{slug}.json"
     if wh.exists() and json.loads(wh.read_text()).get("release") != "staged":
         out.append(f'        <p><a href="../who-helps/{slug}.html">Who helps in {e(name)}</a>: the town\'s Council on Aging and the regional Aging Services Access Point, with phone numbers and what each offers.</p>')
+    # Sibling links: Search Console shows "<town> adu" searches landing on the /towns/ hub rather
+    # than the town page, so each town page links the other released towns of its region.
+    region = t.get("region", "South Shore")
+    sibs = sorted((o for o in towns if o.get("region", "South Shore") == region
+                   and o["slug"] != slug and not is_staged(o)), key=lambda o: o["name"])
+    if sibs:
+        links = ", ".join(f'<a href="{o["slug"]}.html">{e(o["name"])}</a>' for o in sibs)
+        out.append(f'        <p>ADU rules in other {e(region)} towns: {links}. All towns are on <a href="index.html#{region_id(region)}">ADU rules by town</a>.</p>')
     out.append('      </div>')
     out.append('      <div class="nl-post-sources">\n        <h2>Sources</h2>\n        <ol>')
     for n, s in enumerate(sources, 1):
@@ -489,7 +497,7 @@ def main():
              "hull", "norwell", "hanover", "pembroke", "kingston", "weymouth"]
     towns.sort(key=lambda t: order.index(t["slug"]) if t["slug"] in order else len(order))
     for t in towns:
-        path, body = town_page(t)
+        path, body = town_page(t, towns)
         (ROOT / path).write_text(body)
         print("wrote", path)
     live = released(towns)
