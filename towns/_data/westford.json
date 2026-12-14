@@ -1,0 +1,92 @@
+{
+  "slug": "westford",
+  "name": "Westford",
+  "region": "MetroWest",
+  "checked": "2026-12-14",
+  "release": "staged",
+  "summary": "Westford rewrote its ADU rules at the October 27, 2025 Special Town Meeting (Article 4) to follow the 2025 state ADU law. Its Zoning Bylaw as amended through that meeting allows a Protected Use ADU by right in the RA, RB, B, IA, IB and IC districts, and a larger Local ADU of up to 1,250 square feet by special permit from the Board of Appeals. Neither kind needs site plan review.",
+  "meta": "Westford, MA ADU rules, Zoning Bylaw Section 3.3: one ADU by right up to the state cap, a Local ADU to 1,250 sq ft by special permit.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "The bylaw's Table of Accessory Use Regulations allows a Protected Use ADU by right in the RA, RB, B, IA, IB and IC districts, and not in the BL, CH, IH or ID districts. ADUs of either kind are exempt from site plan review.",
+      "src": [
+        "bylaw-2025"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "A Protected Use ADU follows the state cap, the smaller of 900 square feet or half the gross floor area of the main house. A Local ADU can be larger than 900 square feet but not over 1,250 square feet, and not larger than the main house's floor area or footprint; the Board of Appeals may allow more where it is needed for accessibility features for a person with a disability.",
+      "src": [
+        "bylaw-2025",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "Only one ADU on a lot can be the protected, by-right ADU, and not more than one Local ADU may be established on a lot. Either can be in the main house or in a detached building.",
+      "src": [
+        "bylaw-2025"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "Not more than one off-street space may be required for a Protected Use ADU, and none within 0.5 miles of a transit station. A Local ADU needs room for at least one space with access to the driveway.",
+      "src": [
+        "bylaw-2025",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Owner occupancy",
+      "value": "Only the larger Local ADU carries an owner rule: the applicant certifies by affidavit that the owner lives in one of the two units at least six months of every year. State law bars that rule for a Protected Use ADU.",
+      "src": [
+        "bylaw-2025",
+        "state-adu"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "For a Protected Use ADU, apply for a building permit. It must meet Title 5 septic rules as they apply to a single-family home.",
+      "src": [
+        "bylaw-2025",
+        "state-faq"
+      ]
+    },
+    {
+      "text": "For a Local ADU, apply to the Board of Appeals for a special permit with a certified plot plan by a Professional Land Surveyor showing the house, the ADU, easements, the septic system and parking, plus floor plans and elevation sketches. The town strongly advises a Board of Health review first.",
+      "src": [
+        "bylaw-2025"
+      ]
+    },
+    {
+      "text": "For a Local ADU, a new owner files an affidavit with the Board of Appeals within 90 days of buying the property, or the special permit ends.",
+      "src": [
+        "bylaw-2025"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "This page reads the Zoning Bylaw as the town published it, amended through the October 27, 2025 Special Town Meeting. No Attorney General decision on Article 4 was found, so check with Land Use Management whether any part of it was disapproved.",
+      "src": [
+        "bylaw-2025",
+        "town-adu"
+      ]
+    }
+  ],
+  "town_page": "https://westfordma.gov/1858/Accessory-Dwelling-Units---ADUs",
+  "sources": [
+    {
+      "id": "bylaw-2025",
+      "name": "Town of Westford, Zoning Bylaw amended through the October 27, 2025 Special Town Meeting, Section 3.3 Local Accessory Dwelling Units, Appendix B and definitions",
+      "url": "https://westfordma.gov/DocumentCenter/View/18102/2025-Zoning-Bylaw-Amended-through-STM-10-27-25"
+    },
+    {
+      "id": "town-adu",
+      "name": "Town of Westford, Land Use Management, \"Accessory Dwelling Units - ADUs\"",
+      "url": "https://westfordma.gov/1858/Accessory-Dwelling-Units---ADUs"
+    }
+  ]
+}
