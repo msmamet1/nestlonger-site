@@ -81,6 +81,14 @@ HUB_FAQ = [
      'No owner has to live there: a town cannot require the owner to live in either the ADU or the main house. A town can require at most one '
      'added parking space for an ADU, and none for an ADU within 0.5 miles of a commuter rail station, subway station, ferry terminal or bus station '
      f'(<a href="{S40A_3}">M.G.L. c.40A, section 3</a>). Each town\'s page in the list above states its own parking and use rules.'),
+    # Septic answer from the state ADU FAQ, read 2026-12-14 (page updated October 14, 2026).
+    ("Can a town require a new septic system for an ADU?",
+     'A town must apply the state\'s Title 5 septic rules when it permits an ADU, and the state ADU FAQ says '
+     f'<a href="{STATE_FAQ}">“a homeowner may be required to upgrade their septic system to comply with both Title 5 and local regulations”</a>. '
+     'A local rule that goes beyond Title 5, such as added septic capacity, a separate system or an entirely new one, must pass the '
+     'reasonableness test in 760 CMR 71.03(3)(a): the town has to show it serves a legitimate municipal interest and does not impose '
+     'excessive costs without significantly advancing that interest. Ask the town\'s board of health what your lot\'s system needs before '
+     'pricing the unit. Each town\'s page in the list above links its own bylaw.'),
 ]
 
 
