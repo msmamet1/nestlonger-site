@@ -260,7 +260,7 @@ def head(title, description, path, jsonld, staged=False):
 """
 
 
-REGION_ORDER = ["South Shore", "Southeastern Massachusetts", "Greater Boston", "MetroWest"]
+REGION_ORDER = ["South Shore", "Southeastern Massachusetts", "Greater Boston", "MetroWest", "Central Massachusetts"]
 
 
 def region_id(region):
