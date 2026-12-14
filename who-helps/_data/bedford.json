@@ -1,0 +1,648 @@
+{
+  "slug": "bedford",
+  "name": "Bedford",
+  "region": "MetroWest",
+  "checked": "2026-12-14",
+  "release": "staged",
+  "summary": "Bedford's Council on Aging works from the Town Center Building at 12 Mudge Way, and Minuteman Senior Services in Burlington is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Bedford Council on Aging",
+    "listed_as": "Bedford Senior Center",
+    "address": "12 Mudge Way, Bedford, MA 01730",
+    "phone": "(781) 275-6825",
+    "url": "https://www.bedfordma.gov/518/Council-on-Aging",
+    "hours": "Monday to Thursday 8:00 a.m. to 4:00 p.m.; Friday 8:00 a.m. to 1:30 p.m.; Saturday 10:00 a.m. to 3:00 p.m.",
+    "src": [
+      "state-coa",
+      "town"
+    ]
+  },
+  "services": [
+    {
+      "text": "The Council on Aging's social work team takes calls Monday to Friday at 781-275-6825, or meets in person by appointment, to look at an older resident's situation and give information, referrals and coordination of services; it serves families and caregivers as well.",
+      "src": [
+        "town-social"
+      ]
+    },
+    {
+      "text": "The social work team can come to the home for a walkthrough that looks for things to change to lower the risk of falls, and the Council on Aging gives out a free File of Life magnet that holds medications, allergies and emergency contacts for first responders.",
+      "src": [
+        "town-safety"
+      ]
+    },
+    {
+      "text": "Bedford Local Transit (BLT) is a door-to-door, wheelchair-accessible town van within Bedford, with same-day rides booked between 7:30 and 8:30 a.m., in-town medical rides on three days' notice, and a weekly Market Basket trip to Billerica; seniors pay $1.00 each way in town. Call 781-275-2255.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "Minuteman Senior Services delivers Meals on Wheels lunches to homebound seniors who meet its guidelines (781-272-7177), the Bedford Food Bank delivers to homebound residents on Thursday afternoons with no application, and the Council on Aging is a SNAP outreach partner that helps with applications and recertifications.",
+      "src": [
+        "town-food"
+      ]
+    },
+    {
+      "text": "SHINE counselors advise on Medicare, Medicare Advantage, Part D, Medigap and MassHealth by appointment at the Council on Aging; call 781-275-6825.",
+      "src": [
+        "town-insurance"
+      ]
+    },
+    {
+      "text": "The Council on Aging and the Board of Health lend donated medical equipment; call the Council on Aging or the Board of Health at 781-275-6507 to check what is in stock. The Fix It Shop repairs small appliances and rewires lamps on Tuesday and Wednesday mornings for the cost of parts and a small labor charge.",
+      "src": [
+        "town-services"
+      ]
+    },
+    {
+      "text": "As a Salvation Army outreach volunteer, the Council on Aging can arrange emergency help with utilities, food and clothing, and the Assessors' Office at 781-275-0046 handles personal exemptions and tax abatements.",
+      "src": [
+        "town-money"
+      ]
+    }
+  ],
+  "asap": {
+    "name": "Minuteman Senior Services",
+    "address": "One Burlington Woods, Suite 101, Burlington, MA 01803",
+    "phone": "(781) 272-7177",
+    "url": "https://www.minutemansenior.org/",
+    "src": [
+      "state-asap"
+    ]
+  },
+  "sources": [
+    {
+      "id": "town",
+      "name": "Town of Bedford, \"Council on Aging\", bedfordma.gov",
+      "url": "https://www.bedfordma.gov/518/Council-on-Aging"
+    },
+    {
+      "id": "town-social",
+      "name": "Town of Bedford, \"Social Services\", bedfordma.gov",
+      "url": "https://www.bedfordma.gov/540/Social-Services"
+    },
+    {
+      "id": "town-safety",
+      "name": "Town of Bedford, \"Home Safety\", bedfordma.gov",
+      "url": "https://www.bedfordma.gov/558/Home-Safety"
+    },
+    {
+      "id": "town-rides",
+      "name": "Town of Bedford, \"Bedford Local Transit (BLT)\", bedfordma.gov",
+      "url": "https://www.bedfordma.gov/521/Bedford-Local-Transit-BLT"
+    },
+    {
+      "id": "town-food",
+      "name": "Town of Bedford, \"Food\", bedfordma.gov",
+      "url": "https://www.bedfordma.gov/548/Food"
+    },
+    {
+      "id": "town-insurance",
+      "name": "Town of Bedford, \"Health Insurance\", bedfordma.gov",
+      "url": "https://www.bedfordma.gov/549/Health-Insurance"
+    },
+    {
+      "id": "town-services",
+      "name": "Town of Bedford, \"COA Services\", bedfordma.gov",
+      "url": "https://www.bedfordma.gov/527/COA-Services"
+    },
+    {
+      "id": "town-money",
+      "name": "Town of Bedford, \"Financial Assistance\", bedfordma.gov",
+      "url": "https://www.bedfordma.gov/547/Financial-Assistance"
+    }
+  ],
+  "home_health": {
+    "read": "2026-12-14",
+    "dataset_modified": "2026-09-21",
+    "zips": [
+      "01730"
+    ],
+    "agencies": [
+      {
+        "ccn": "227203",
+        "name": "AccentCare Home Health of Massachusetts",
+        "city": "Fall River",
+        "state": "MA",
+        "phone": "(781) 551-5600",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227263",
+        "name": "All Care Vna-Greater Lynn Inc",
+        "city": "Lynn",
+        "state": "MA",
+        "phone": "(781) 598-2454",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227519",
+        "name": "Alliance Home Care Visiting Nurse Agency",
+        "city": "Woburn",
+        "state": "MA",
+        "phone": "(781) 420-9344",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227538",
+        "name": "Alternative Home Health Care, LLC",
+        "city": "Methuen",
+        "state": "MA",
+        "phone": "(978) 657-7444",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227211",
+        "name": "Amedisys Home Health Care",
+        "city": "Wakefield",
+        "state": "MA",
+        "phone": "(978) 685-2818",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227407",
+        "name": "Aveanna Healthcare",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 421-6800",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227576",
+        "name": "BAYADA Home Health Care, Inc",
+        "city": "Wilmington",
+        "state": "MA",
+        "phone": "(781) 272-2526",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227495",
+        "name": "Beth Israel Lahey Health at Home",
+        "city": "Beverly",
+        "state": "MA",
+        "phone": "(781) 756-2488",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227269",
+        "name": "Caretenders",
+        "city": "Needham Heights",
+        "state": "MA",
+        "phone": "(617) 332-5015",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227505",
+        "name": "Comfort Home Care, LLC",
+        "city": "Methuen",
+        "state": "MA",
+        "phone": "(978) 685-4700",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227778",
+        "name": "Cross Cultural Carelink LLC",
+        "city": "Chelmsford",
+        "state": "MA",
+        "phone": "(978) 252-4927",
+        "services": [
+          "nursing",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227648",
+        "name": "Crossway HomeCare LLC",
+        "city": "North Andover",
+        "state": "MA",
+        "phone": "(978) 390-0958",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "1",
+        "star_note": null
+      },
+      {
+        "ccn": "227686",
+        "name": "Edge Life Healthcare Inc",
+        "city": "Woburn",
+        "state": "MA",
+        "phone": "(857) 524-5122",
+        "services": [
+          "nursing",
+          "physical therapy"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227475",
+        "name": "Elara Caring",
+        "city": "Braintree",
+        "state": "MA",
+        "phone": "(617) 969-7517",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "5",
+        "star_note": null
+      },
+      {
+        "ccn": "227072",
+        "name": "Emerson Hospital Home Care Program",
+        "city": "Concord",
+        "state": "MA",
+        "phone": "(978) 287-8300",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227500",
+        "name": "Enhabit Home Health",
+        "city": "Wilmington",
+        "state": "MA",
+        "phone": "(205) 521-8011",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227647",
+        "name": "Health Star Home Care LLC",
+        "city": "Bedford",
+        "state": "MA",
+        "phone": "(781) 569-5364",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227545",
+        "name": "Ideal Health Care System Inc",
+        "city": "Peabody",
+        "state": "MA",
+        "phone": "(781) 477-9688",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "1.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227714",
+        "name": "Interim Healthcare of Lexington MA",
+        "city": "Lexington",
+        "state": "MA",
+        "phone": "(781) 667-3220",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2",
+        "star_note": null
+      },
+      {
+        "ccn": "227207",
+        "name": "Mass General Brigham Home Care, Inc",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 290-4000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227569",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227582",
+        "name": "Patient Care Solutions, LLC",
+        "city": "Danvers",
+        "state": "MA",
+        "phone": "(781) 595-0311",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "5",
+        "star_note": null
+      },
+      {
+        "ccn": "227053",
+        "name": "Visiting Nurse and Community Care",
+        "city": "Arlington",
+        "state": "MA",
+        "phone": "(781) 396-2633",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227098",
+        "name": "VNA Care Network",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(800) 728-1862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227456",
+        "name": "West River Home Health",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 707-9578",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      }
+    ]
+  },
+  "hospice": {
+    "read": "2026-12-14",
+    "dataset_modified": "2026-11-05",
+    "zips": [
+      "01730"
+    ],
+    "hospices": [
+      {
+        "ccn": "221562",
+        "name": "All Care Hospice Inc",
+        "city": "Lynn",
+        "state": "MA",
+        "phone": "(781) 586-1608"
+      },
+      {
+        "ccn": "221566",
+        "name": "Ascend Hospice",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 229-8390"
+      },
+      {
+        "ccn": "221544",
+        "name": "Beacon Hospice, an Amedisys Company",
+        "city": "Charlestown",
+        "state": "MA",
+        "phone": "(617) 242-4872"
+      },
+      {
+        "ccn": "221541",
+        "name": "Beth Israel Lahey Health at Home",
+        "city": "Danvers",
+        "state": "MA",
+        "phone": "(781) 756-2488"
+      },
+      {
+        "ccn": "221616",
+        "name": "Brighton Hospice Massachusetts, LLC",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(801) 996-3217"
+      },
+      {
+        "ccn": "221586",
+        "name": "Brookhaven Hospice",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 820-4800"
+      },
+      {
+        "ccn": "221522",
+        "name": "Care Dimensions, Inc",
+        "city": "Danvers",
+        "state": "MA",
+        "phone": "(978) 822-3846"
+      },
+      {
+        "ccn": "221582",
+        "name": "Compassionate Care Hospice",
+        "city": "Woburn",
+        "state": "MA",
+        "phone": "(781) 935-5550"
+      },
+      {
+        "ccn": "221555",
+        "name": "Compassus - Southern Massachusetts",
+        "city": "North Andover",
+        "state": "MA",
+        "phone": "(978) 777-8222"
+      },
+      {
+        "ccn": "221621",
+        "name": "Hands and Hearts Hospice Corporation",
+        "city": "Wellesley Hills",
+        "state": "MA",
+        "phone": "(617) 675-1900"
+      },
+      {
+        "ccn": "221563",
+        "name": "New England Hospice II, LLC",
+        "city": "Hingham",
+        "state": "MA",
+        "phone": "(781) 749-2900"
+      },
+      {
+        "ccn": "221508",
+        "name": "Tufts Medicine Care at Home",
+        "city": "Lowell",
+        "state": "MA",
+        "phone": "(978) 552-4600"
+      },
+      {
+        "ccn": "221588",
+        "name": "Visiting Nurse & Community Care",
+        "city": "Arlington",
+        "state": "MA",
+        "phone": "(781) 643-6090"
+      },
+      {
+        "ccn": "221513",
+        "name": "VNA Care Hospice Inc",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 756-7176"
+      },
+      {
+        "ccn": "221604",
+        "name": "West River Hospice",
+        "city": "Needham",
+        "state": "MA",
+        "phone": "(781) 707-9524"
+      }
+    ]
+  }
+}
