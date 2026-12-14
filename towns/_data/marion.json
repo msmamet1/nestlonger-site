@@ -1,0 +1,104 @@
+{
+  "slug": "marion",
+  "name": "Marion",
+  "region": "Southeastern Massachusetts",
+  "checked": "2026-12-14",
+  "release": "staged",
+  "summary": "Marion adopted Section 230-8.14, Protected Use Accessory Dwelling Units, under Article 33 of the May 12, 2025 Annual Town Meeting, passed by a two-thirds vote as printed in the warrant. The same meeting deleted the old accessory apartment section, 230-8.6. One ADU per lot is allowed as of right in the residence and business districts, up to half the main house or 1,200 square feet, whichever is smaller, with a building permit. Short-term rental of a new ADU is not allowed.",
+  "meta": "Marion, MA ADU rules, Zoning Section 230-8.14: one ADU as of right, up to half the house or 1,200 square feet, no short-term rental.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Section 230-8.14 allows a Protected Use ADU as of right in Residence A to E, General Business, Marine Business, Limited Business and Limited Industrial. The building permit application has to say the project includes a Protected Use ADU. The old special permit route for accessory apartments, Section 230-8.6, was deleted at the same meeting.",
+      "src": [
+        "warrant-2025",
+        "minutes-2025"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The smaller of half the gross floor area of the main house or 1,200 square feet, larger than the 900 square feet state law protects. Gross floor area counts basements and lofts of code ceiling height and leaves out crawl spaces, garage parking areas, attics and enclosed porches.",
+      "src": [
+        "warrant-2025",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "Not more than one Protected Use ADU on a lot. It can be attached to the house, in an existing accessory building, or in a new detached building, and it cannot be owned separately from the house.",
+      "src": [
+        "warrant-2025"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "One more off-street space, unless the Zoning Board of Appeals waives it by special permit on a finding that enough off-street or on-street parking exists. No extra space is required within 0.5 miles of a commuter rail station, subway station, ferry terminal or bus station.",
+      "src": [
+        "warrant-2025",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "A Protected Use ADU cannot be a short-term rental; any lease has to run longer than 31 days. Accessory apartments approved by special permit under the old Section 230-8.6 before February 1, 2025 may still be rented short term.",
+      "src": [
+        "warrant-2025"
+      ]
+    },
+    {
+      "label": "Water, sewer and septic",
+      "value": "An ADU in a sewer service area that can connect must connect to the town sewer, and one in a water service area must connect to public water; the Department of Public Works reviews the building permit for both. Off sewer, Title 5 septic rules apply as for a single-family house.",
+      "src": [
+        "warrant-2025"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Apply to the Building Commissioner for a building permit, stating that the project includes a Protected Use ADU. Section 230-8.14 applies to building permits issued after February 1, 2025.",
+      "src": [
+        "warrant-2025"
+      ]
+    },
+    {
+      "text": "Expect Department of Public Works review of sewer capacity and water service as part of the permit, and Title 5 septic review if the house is not on sewer.",
+      "src": [
+        "warrant-2025"
+      ]
+    },
+    {
+      "text": "If the lot is in a floodplain or aquifer protection overlay and the main house would need a special permit there, the section says the ADU needs one too.",
+      "src": [
+        "warrant-2025"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "No Attorney General decision on Article 33 was found on the town's site, so any part the Attorney General may have struck is not known. This page states the section as voted; confirm the floodplain and aquifer special permit, the parking waiver and the utility rules with the Building Commissioner.",
+      "src": [
+        "warrant-2025",
+        "minutes-2025"
+      ]
+    },
+    {
+      "text": "The voted text says accessory apartments approved under the old Section 230-8.6 before \"Month 1, 202X\" are deemed to meet the new section, a date left unfilled; the short-term rental paragraph uses February 1, 2025. Ask the Building Commissioner which date is applied to an existing accessory apartment.",
+      "src": [
+        "warrant-2025"
+      ]
+    }
+  ],
+  "town_page": "https://www.marionma.gov/170/General-Administration",
+  "sources": [
+    {
+      "id": "warrant-2025",
+      "name": "Town of Marion, Annual Town Meeting Warrant for May 12, 2025, Article 33 (Section 230-8.14 Protected Use Accessory Dwelling Units), Article 34 (deleting Section 230-8.6) and Article 35 (gross floor area definition)",
+      "url": "https://www.marionma.gov/DocumentCenter/View/2339/Annual-Town-Meeting-Warrant-for-May-12-2025-PDF"
+    },
+    {
+      "id": "minutes-2025",
+      "name": "Town of Marion, Annual Town Meeting Minutes, May 12, 2025, signed by the Town Clerk: Articles 33, 34 and 35 carried by two-thirds majority",
+      "url": "https://www.marionma.gov/DocumentCenter/View/2748/ATM-Minutes-51225"
+    }
+  ]
+}
