@@ -1,0 +1,97 @@
+{
+  "slug": "southborough",
+  "name": "Southborough",
+  "region": "MetroWest",
+  "checked": "2026-12-14",
+  "release": "staged",
+  "summary": "Southborough widened its ADU rules at the April 11, 2026 Annual Town Meeting (Article 29): one ADU per lot is allowed by right up to 1,200 square feet, as long as it is no larger than the main house, and the old special permit route for larger units is gone. The Attorney General approved the article on August 28, 2026, effective April 11, 2026. An October 2025 change had already removed a ban on mobile home ADUs.",
+  "meta": "Southborough, MA ADU rules, Zoning Bylaw Section 174-8.2: one ADU by right up to 1,200 sq ft, no larger than the main house.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Article 29 allows an ADU by right in the Residence A district, and the Attorney General has noted that districts allowing all Residence A uses allow it by right too. Article 29 removed the special permit section for ADUs entirely.",
+      "src": [
+        "warrant-2026",
+        "ag-2026",
+        "ag-2025"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "Up to 1,200 square feet of gross floor area, provided the ADU is no larger than the main house. That is more than the state minimum of 900 square feet or half the main house.",
+      "src": [
+        "warrant-2026",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "Only one ADU may be established on a lot.",
+      "src": [
+        "warrant-2026"
+      ]
+    },
+    {
+      "label": "Historic buildings",
+      "value": "In an adaptive reuse of a historic building, an ADU goes through site plan review, only one ADU is allowed on the lot, and exterior changes are kept to the minimum the Historical Commission recommends. Article 29 removed the size cap that used to apply there.",
+      "src": [
+        "warrant-2026"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Ask the Building and Zoning office for the bylaw text as voted on April 11, 2026; this page reads Article 29 as printed in the warrant, which Town Meeting passed and the Attorney General approved.",
+      "src": [
+        "warrant-2026",
+        "ag-2026",
+        "town-building"
+      ]
+    },
+    {
+      "text": "Apply for a building permit. Septic, setback, frontage and parking rules that apply to the house still apply to the ADU.",
+      "src": [
+        "state-faq",
+        "town-building"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "Mobile homes: Southborough's October 27, 2025 Special Town Meeting (Article 9) defined an ADU to exclude a mobile home. The Attorney General disapproved and deleted that text on February 15, 2026 (Case 12107), because it conflicts with state law.",
+      "src": [
+        "ag-2025"
+      ]
+    },
+    {
+      "text": "The Attorney General's August 28, 2026 approval of Article 29 (Case 12320) carries no comments on it, so this page relies on the warrant text for what it says. Ask the Town Clerk for the certified vote if a detail matters to your plan.",
+      "src": [
+        "ag-2026",
+        "warrant-2026"
+      ]
+    }
+  ],
+  "town_page": "https://www.southboroughma.gov/Directory.aspx?did=21",
+  "sources": [
+    {
+      "id": "ag-2026",
+      "name": "Town Clerk notice and Office of the Attorney General decision on the Southborough Annual Town Meeting of April 11, 2026, Case 12320, Articles 17, 29 to 32 (Zoning) approved August 28, 2026",
+      "url": "https://www.southboroughma.gov/DocumentCenter/View/6297/Notice-of-AG-approval-of-by-law-changes-and-AG-decision-as-posted-82826"
+    },
+    {
+      "id": "warrant-2026",
+      "name": "Town of Southborough, 2026 Annual Town Meeting warrant, Article 29 (Accessory Dwelling Units), as published by MySouthborough",
+      "url": "https://www.mysouthborough.com/wp-content/uploads/2026/04/Article-29-ATM-2026.pdf"
+    },
+    {
+      "id": "ag-2025",
+      "name": "Office of the Attorney General, decision on the Southborough Special Town Meeting of October 27, 2025, Case 12107, Article 9 partially approved February 15, 2026, with the Town Clerk's notice, as published by MySouthborough",
+      "url": "https://www.mysouthborough.com/wp-content/uploads/2026/02/AG-PARTIAL-Approval-Article-9-2.17.2026-and-Notice-of-Posting.pdf"
+    },
+    {
+      "id": "town-building",
+      "name": "Town of Southborough, Building and Zoning",
+      "url": "https://www.southboroughma.gov/Directory.aspx?did=21"
+    }
+  ]
+}

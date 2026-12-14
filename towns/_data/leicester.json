@@ -1,0 +1,111 @@
+{
+  "slug": "leicester",
+  "name": "Leicester",
+  "region": "Central Massachusetts",
+  "checked": "2026-12-14",
+  "release": "staged",
+  "summary": "Leicester added Section 5.19 for Accessory Dwelling Units at its November 9, 2024 Special Town Meeting (Article 9). The Attorney General approved it on May 27, 2025 but struck a two-bedroom limit, a one-space parking rule and the words limiting ADUs to single-family houses. ADUs are allowed by right in its residential, business and industrial districts outside the Highway Business Industrial districts, and a larger Accessory Housing Unit of up to 1,300 square feet is allowed too.",
+  "meta": "Leicester, MA ADU rules, Zoning Bylaw Section 5.19: one ADU by right, a larger unit up to 1,300 sq ft allowed, no short-term rental.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Article 9 allows an ADU by right in the Suburban-Agricultural, Residential 1 and 2, Business, Central Business, Industrial and Business-Industrial-A districts, and in the BR-1, RIB and Greenville Village districts. It is not allowed in the Highway Business Industrial 1 and 2 districts, where single-family homes are not allowed either.",
+      "src": [
+        "ag-2025"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "A protected ADU follows the state cap, the smaller of 900 square feet or half the main house. Leicester also allows an Accessory Housing Unit larger than 900 and up to 1,300 square feet, which the Attorney General treated as a more permissive local option rather than the protected ADU.",
+      "src": [
+        "ag-2025",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One ADU per lot. The Attorney General deleted the words that tied it to a single-family house, so the limit reads per lot.",
+      "src": [
+        "ag-2025"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "The Attorney General deleted the bylaw's rule of one parking space per ADU because it applied even near a transit station. What remains asks that off-street parking be available with adequate access; state law allows at most one space, and none within 0.5 miles of a station.",
+      "src": [
+        "ag-2025",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Section 5.19 bars using an ADU as a bed and breakfast or a short-term rental, and the Attorney General approved that ban. Renting it longer term, or a parent living in it, is not limited by this rule.",
+      "src": [
+        "ag-2025",
+        "state-faq"
+      ]
+    },
+    {
+      "label": "Ownership",
+      "value": "The ADU cannot be sold separately from the main house. The Attorney General approved this because it rests on ownership, not on who lives there; the town cannot require that the owner live on the property.",
+      "src": [
+        "ag-2025",
+        "state-adu"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Apply to the Building Commissioner for a building permit under Section 5.19. The lot must have room for an adequate and safe water supply and sewage disposal.",
+      "src": [
+        "ag-2025"
+      ]
+    },
+    {
+      "text": "Post address numbers on the ADU that emergency crews can see, as Section 5.19 requires.",
+      "src": [
+        "ag-2025"
+      ]
+    },
+    {
+      "text": "Check with the Building Department for any later change to Section 5.19: the 2024 text as the Attorney General left it is the latest found for this page.",
+      "src": [
+        "ag-2025",
+        "town-building"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "The Attorney General disapproved and deleted four parts of Article 9 on May 27, 2025 (Case 11623): the words limiting ADUs to single-family houses, the two-bedroom limit, the word \"all\" in the rule that the lot meet all dimensional regulations, and the one-space-per-ADU parking rule.",
+      "src": [
+        "ag-2025"
+      ]
+    },
+    {
+      "text": "Mobile homes: Section 5.19 prohibits a mobile home as an ADU. The Attorney General approved it because a mobile home is not the same as the modular unit state law protects, but noted a court could see it differently on a full record.",
+      "src": [
+        "ag-2025"
+      ]
+    },
+    {
+      "text": "Leicester voted Article 9 before the state's ADU regulations were final, and the Attorney General asked the town to apply the remaining text consistent with them, with Town Counsel's help.",
+      "src": [
+        "ag-2025"
+      ]
+    }
+  ],
+  "town_page": "https://www.leicesterma.org/Directory.aspx?did=53",
+  "sources": [
+    {
+      "id": "ag-2025",
+      "name": "Office of the Attorney General, decision on the Leicester Special Town Meeting of November 9, 2024, Case 11623, Article 9 (Zoning) partially approved May 27, 2025, as posted by the Town",
+      "url": "https://www.leicesterma.org/DocumentCenter/View/3522/Attorney-General-Decision--Article-9-ADU-Bylaw-5-27-2025"
+    },
+    {
+      "id": "town-building",
+      "name": "Town of Leicester, Building / Code Enforcement",
+      "url": "https://www.leicesterma.org/Directory.aspx?did=53"
+    }
+  ]
+}

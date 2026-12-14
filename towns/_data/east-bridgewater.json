@@ -1,0 +1,104 @@
+{
+  "slug": "east-bridgewater",
+  "name": "East Bridgewater",
+  "region": "Southeastern Massachusetts",
+  "checked": "2026-12-14",
+  "release": "staged",
+  "summary": "East Bridgewater replaced its ADU rules at the May 11, 2026 Annual Town Meeting (Article 17), adopting Section 6.D(7) for Protected Use Accessory Dwelling Units in every residential district. The Attorney General approved the article on September 8, 2026 except its parking sentence, which required a space for every ADU, including those near a bus or train station. One ADU per lot is allowed by right with a building permit.",
+  "meta": "East Bridgewater, MA ADU rules, Zoning Bylaw Section 6.D(7): one ADU by right in residential districts, building permit, parking rule struck.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Section 6.D(7) allows a Protected Use ADU by right in every residential zoning district. The Building Commissioner approves it through a building permit, and it is exempt from the special finding the bylaw otherwise needs for changes to a nonconforming house.",
+      "src": [
+        "ag-2026",
+        "bulletin"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "The bylaw's definition caps a Protected Use ADU at the smaller of 900 square feet or half the gross floor area of the main house, the same cap as state law. Garages, attics, crawl spaces and enclosed porches do not count toward floor area.",
+      "src": [
+        "bulletin",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "Only one ADU on a lot can be the protected, by-right ADU. It can be inside the house, attached to it, or detached.",
+      "src": [
+        "bulletin"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "The Attorney General struck the bylaw's sentence requiring one more off-street space for every ADU, because state law bars any parking requirement for an ADU within 0.5 miles of a transit station, and the town is served by the Brockton Area Transit Authority. The section as approved sets no ADU parking space; state law allows at most one, and none near a station.",
+      "src": [
+        "ag-2026",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "The bylaw defines a short-term rental as a stay of 120 days or less but does not itself ban one. The Attorney General warned that the town cannot use that definition to limit renting an ADU beyond what state law allows, which covers stays of 31 days or less.",
+      "src": [
+        "ag-2026",
+        "state-faq"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Apply to the Building Commissioner for a building permit. The application must include a plan by a Registered Land Surveyor showing the lot lines with metes and bounds and the footprints of the existing buildings and the proposed ADU.",
+      "src": [
+        "bulletin"
+      ]
+    },
+    {
+      "text": "Show a separate entrance that meets the building and fire codes for safe egress, and Title 5 septic compliance if the house is not on sewer.",
+      "src": [
+        "bulletin"
+      ]
+    },
+    {
+      "text": "Get a certificate of occupancy before anyone moves in, where one is required.",
+      "src": [
+        "bulletin"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "Parking: the bylaw as voted required one additional off-street space for every ADU. The Attorney General disapproved and deleted that sentence on September 8, 2026 (Case 12379). A town may require one space for an ADU farther than 0.5 miles from a transit station, but would need a new vote to do so.",
+      "src": [
+        "ag-2026"
+      ]
+    },
+    {
+      "text": "Rentals: the Attorney General approved the 120-day short-term rental definition but wrote that applying it to rentals other than short-term rentals under state law would conflict with state law, and suggested the town review it with Town Counsel.",
+      "src": [
+        "ag-2026"
+      ]
+    },
+    {
+      "text": "The bylaw's dimensional rule caps an ADU at 900 square feet or the gross floor area of the main house, while its definition uses half the main house. The definition matches state law; ask the Building Commissioner which figure is applied.",
+      "src": [
+        "bulletin",
+        "state-adu"
+      ]
+    }
+  ],
+  "town_page": "https://www.eastbridgewaterma.gov/Directory.aspx?did=23",
+  "sources": [
+    {
+      "id": "ag-2026",
+      "name": "Office of the Attorney General, decision on the East Bridgewater Annual Town Meeting of May 11, 2026, Case 12379, Article 17 (Zoning) partially approved September 8, 2026, as posted by the Town",
+      "url": "https://www.eastbridgewaterma.gov/DocumentCenter/View/5323/Attorney-General-Decision--May-11-2026-Annual-Town-Meeting-Bylaw-Amendments"
+    },
+    {
+      "id": "bulletin",
+      "name": "Town of East Bridgewater, Official Bulletin, Article 17, Section 6.D(7) Protected Use Accessory Dwelling Units, posted September 18, 2026 (same document)",
+      "url": "https://www.eastbridgewaterma.gov/DocumentCenter/View/5323/Attorney-General-Decision--May-11-2026-Annual-Town-Meeting-Bylaw-Amendments"
+    }
+  ]
+}
