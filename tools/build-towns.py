@@ -299,6 +299,60 @@ def breadcrumb(bid, trail):
     return {"@type": "BreadcrumbList", "@id": bid, "itemListElement": items}
 
 
+# Town questions (spec town-page-faq): each answer is the town's own fact row, worded as the
+# question a family searches ("<town> adu"), with the same citations. A conflict on the same
+# topic adds one pointer sentence, so the answer never reads as settled where it is not.
+TOWN_FAQ = [
+    ("Allowed by right", "Can you build an ADU in {name}, MA?", ("special permit", "by right", "allowed")),
+    ("Size cap", "How big can an ADU be in {name}?", ("size", "square feet", "floor area")),
+    ("Parking", "Does an ADU in {name} need a parking space?", ("parking",)),
+    ("Short-term rental", "Can an ADU in {name} be a short-term rental?", ("short-term", "rental", "rented")),
+]
+DIFFERS = "See where the town's published text and state law differ, above, and ask the town how it applies this."
+
+
+def town_faq(t, order, path):
+    """(visible HTML block, FAQPage JSON-LD node or None) from the town's fact rows."""
+    e = html.escape
+    by_label = {f["label"]: f for f in t["facts"]}
+    items, entities = [], []
+    for label, q, keys in TOWN_FAQ:
+        f = by_label.get(label)
+        if not f:
+            continue
+        q = q.format(name=t["name"])
+        value, note = f["value"], ""
+        if any(any(k in c["text"].lower() for k in keys) for c in t["conflicts"]):
+            # The table row's own "see below" points past the table; in the answer the
+            # pointer sentence does that job, so the row's version is dropped.
+            value = re.sub(r";\s*see below\.$", ".", value)
+            value = re.sub(r"\s*See (?:the )?(?:note|conflict)[^.]*below[^.]*\.", "", value)
+            note = " " + DIFFERS
+        fid = "faq-" + re.sub(r"[^a-z0-9]+", "-", q.lower().replace("'", "")).strip("-")[:60].rstrip("-")
+        items.append(f"""          <details class="nl-faq-item" id="{fid}">
+            <summary><h3 class="nl-faq-q">{e(q)}</h3></summary>
+            <p class="nl-faq-a">{e(value)}{cite(f["src"], order)}{e(note)}</p>
+          </details>""")
+        entities.append({"@type": "Question", "name": q,
+                         "acceptedAnswer": {"@type": "Answer", "text": value + note}})
+    if len(items) < 2:
+        return "", None
+    block = "\n".join([
+        '      <section class="nl-post-faq" id="questions">',
+        f'        <h2>Questions about ADUs in {e(t["name"])}</h2>',
+        '        <div class="nl-faq-list">',
+        *items,
+        '        </div>',
+        '        <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));'
+        'if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}'
+        'o();window.addEventListener("hashchange",o);})();</script>',
+        '      </section>',
+    ])
+    node = {"@type": "FAQPage", "@id": f"{SITE}/{path}#faq", "url": f"{SITE}/{path}",
+            "isPartOf": {"@id": f"{SITE}/{path}#webpage"}, "mainEntity": entities}
+    return block, node
+
+
 _PERMITS = None
 
 
@@ -353,6 +407,9 @@ def town_page(t, towns=()):
     jsonld = {"@context": "https://schema.org", "@graph": [page, breadcrumb(
         f"{SITE}/{path}#breadcrumb",
         [("Home", f"{SITE}/"), ("Town ADU rules", f"{SITE}/towns/"), (name, None)])]}
+    faq_html, faq_node = town_faq(t, order, path)
+    if faq_node:
+        jsonld["@graph"].append(faq_node)
     # The head title names "ADU" as well: Search Console shows "<town> adu" searches landing on
     # the /towns/ hub, whose title has the word, rather than on the town page. H1 unchanged.
     head_title = f"Accessory dwelling units (ADU) in {name}, MA"
@@ -403,6 +460,8 @@ def town_page(t, towns=()):
         links = ", ".join(f'<a href="{o["slug"]}.html">{e(o["name"])}</a>' for o in sibs)
         out.append(f'        <p>ADU rules in other {e(region)} towns: {links}. All towns are on <a href="index.html#{region_id(region)}">ADU rules by town</a>.</p>')
     out.append('      </div>')
+    if faq_html:
+        out.append(faq_html)
     out.append('      <div class="nl-post-sources">\n        <h2>Sources</h2>\n        <ol>')
     for n, s in enumerate(sources, 1):
         out.append(f'          <li id="src-{n}"><a href="{e(s["url"], quote=True)}">{e(s["name"])}</a>. Retrieved {human(s.get("read", t["checked"]))}.</li>')
