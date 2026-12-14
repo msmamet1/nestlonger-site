@@ -543,7 +543,7 @@ def index_page(towns):
         out.append('        <div class="nl-blog-list nl-town-list">')
         for t in group:
             out.append(f"""          <a class="nl-blog-item" href="{t['slug']}.html">
-            <h3 class="nl-blog-item-h">{e(t['name'])}</h3>
+            <h3 class="nl-blog-item-h">{e(t['name'])} ADU rules</h3>
             <div class="nl-blog-item-meta">Checked <time datetime="{t['checked']}">{human(t['checked'])}</time></div>
           </a>""")
         out.append('        </div>')
