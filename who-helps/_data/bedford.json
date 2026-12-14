@@ -70,6 +70,15 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Bedford (01730)",
+    "address": "12 Mudge Way, Bedford, MA 01730",
+    "phone": "(781) 953-3160",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

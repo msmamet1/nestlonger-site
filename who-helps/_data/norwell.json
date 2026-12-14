@@ -83,6 +83,15 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Norwell (02061)",
+    "address": "93 Longwater Circle, Norwell, MA 02061",
+    "phone": "(781) 659-8004",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

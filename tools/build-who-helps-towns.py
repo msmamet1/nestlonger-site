@@ -74,7 +74,11 @@ STATE_SOURCES = [
      "url": "https://www.mass.gov/info-details/find-your-local-council-on-aging"},
     {"id": "state-asap", "name": "Executive Office of Aging & Independence, \"Find Your Regional Aging Services Access Point (ASAP)\", mass.gov",
      "url": "https://www.mass.gov/info-details/find-your-regional-aging-services-access-point-asap"},
+    {"id": "state-vso", "name": "Executive Office of Veterans Services, \"Find Your Local Veterans Service Officer (VSO)\" and its statewide listing, mass.gov",
+     "url": "https://www.mass.gov/info-details/find-your-local-veterans-service-officer-vso"},
 ]
+VSO_ROLE_URL = "https://www.mass.gov/info-details/local-veterans-service-officers"
+VSO_ABOUT = "It takes applications for state veterans' benefits."
 
 COA_ABOUT = ("The state describes Councils on Aging as municipal agencies that oversee local senior centers, "
              "each setting its own priorities from local needs and resources.")
@@ -127,6 +131,30 @@ def tel(phone):
     if len(d) != 10:
         sys.exit(f"bad phone {phone!r}")
     return f"+1{d}"
+
+
+def vso_section(t, cite):
+    """The town's Veterans' Service Officer office from the state VSO listing: office contact only, no officer name or email."""
+    v = t.get("vso")
+    if not v:
+        return []
+    e = html.escape
+    name = t["name"]
+    out = [f"        <h2>{e(name)}'s Veterans' Service Officer</h2>"]
+    out.append('        <table>\n          <tbody>')
+    if v.get("district_office_in"):
+        where = f"{name} is served by the district office in {v['district_office_in']}"
+    else:
+        where = f"{name} Veterans' Service Officer" + (f", {v['building']}" if v.get("building") and not v["building"].startswith("at ") else "")
+        if v.get("building", "").startswith("at "):
+            where += f", {v['building']}"
+    out.append(f'            <tr><th scope="row">Office</th><td>{e(where)}{cite(v["src"])}</td></tr>')
+    out.append(f'            <tr><th scope="row">Address</th><td>{e(v["address"])}</td></tr>')
+    ext = f" ext. {e(v['ext'])}" if v.get("ext") else ""
+    out.append(f'            <tr><th scope="row">Phone</th><td><a href="tel:{tel(v["phone"])}">{e(v["phone"])}</a>{ext}</td></tr>')
+    out.append('          </tbody>\n        </table>')
+    out.append(f'        <p class="nl-post-meta">{e(VSO_ABOUT)}{cite(v["src"])} Source: <a href="{STATE_SOURCES[2]["url"]}">mass.gov VSO finder</a>, read {bt.human(v["read"])}.</p>')
+    return out
 
 
 def town_adu_exists(slug):
@@ -271,7 +299,7 @@ def page(t, all_listings=()):
     sources = (t["sources"] + STATE_SOURCES + (CMS_SOURCES if t.get("home_health") else [])
                + (CMS_HOSPICE_SOURCES if t.get("hospice") else []))
     order = [s["id"] for s in sources]
-    for item in t["services"] + [t["coa"], t["asap"]]:
+    for item in t["services"] + [t["coa"], t["asap"]] + ([t["vso"]] if t.get("vso") else []):
         missing = set(item["src"]) - set(order)
         if missing:
             sys.exit(f"{slug}: unknown source id(s) {missing}")
@@ -289,12 +317,20 @@ def page(t, all_listings=()):
                               "address": {"@type": "PostalAddress", "streetAddress": o["address"].split(",")[0],
                                           "addressLocality": o["address"].split(",")[1].strip(),
                                           "addressRegion": "MA", "postalCode": o["address"].split()[-1]}}
+    def vso_office(t):
+        v = t["vso"]
+        parts = [x.strip() for x in v["address"].split(",")]
+        return {"@type": "GovernmentOffice", "name": f"{name} Veterans' Service Officer",
+                "telephone": v["phone"] + (f" ext. {v['ext']}" if v.get("ext") else ""),
+                "url": STATE_SOURCES[2]["url"],
+                "address": {"@type": "PostalAddress", "streetAddress": ", ".join(parts[:-2]),
+                            "addressLocality": parts[-2], "addressRegion": "MA", "postalCode": v["address"].split()[-1]}}
     webpage = {
         "@type": "WebPage", "@id": f"{SITE}/{path}#webpage", "url": f"{SITE}/{path}",
         "name": title, "description": desc, "dateModified": t["checked"],
         "isPartOf": {"@id": f"{SITE}/#website"}, "publisher": {"@id": f"{SITE}/#organization"},
         "about": {"@type": "City", "name": name, "containedInPlace": {"@type": "State", "name": "Massachusetts"}},
-        "mentions": [office(coa, "coa"), office(asap, "asap")],
+        "mentions": [office(coa, "coa"), office(asap, "asap")] + ([vso_office(t)] if t.get("vso") else []),
         "citation": [s["url"] for s in sources],
         "breadcrumb": {"@id": f"{SITE}/{path}#breadcrumb"}, "inLanguage": "en-US",
     }
@@ -344,6 +380,7 @@ def page(t, all_listings=()):
     out.append(f'        <p class="nl-post-meta">Source: <a href="{e(STATE_SOURCES[1]["url"], quote=True)}">mass.gov, Find Your Regional Aging Services Access Point</a>, read {bt.human(t["checked"])}.</p>')
     out.append(f'        <p>{e(ASAP_ABOUT)}{cite(["state-asap"])}</p>')
 
+    out += vso_section(t, cite)
     out += home_health(t, cite)
     out += hospice(t, cite)
     listed, join = listings(t, all_listings)

@@ -73,6 +73,15 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Pembroke (02359)",
+    "address": "100 Center Street, Pembroke, MA 02359",
+    "phone": "(781) 709-1415",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

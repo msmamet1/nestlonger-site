@@ -71,6 +71,16 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Medway (01746)",
+    "address": "1750 Washington Street, Holliston, MA 01746",
+    "phone": "(508) 429-0629",
+    "district_office_in": "Holliston",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

@@ -64,6 +64,17 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Hanover (02339)",
+    "address": "655 Center Street, Hanover, MA 02339",
+    "phone": "(781) 924-1913",
+    "ext": "1107",
+    "building": "Senior Center",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

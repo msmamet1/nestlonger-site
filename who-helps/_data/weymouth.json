@@ -79,6 +79,16 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Weymouth (02191)",
+    "address": "182 Green Street, Weymouth, MA 02191",
+    "phone": "(781) 682-3801",
+    "building": "John F. McCulloch Building",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

@@ -78,6 +78,15 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Concord (01742)",
+    "address": "55 Church Street, Concord, MA 01742",
+    "phone": "(978) 318-3038",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

@@ -70,6 +70,16 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Kingston (02364)",
+    "address": "26 Evergreen Street, Kingston, MA 02364",
+    "phone": "(781) 585-0515",
+    "building": "Town Hall",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

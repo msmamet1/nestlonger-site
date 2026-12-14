@@ -64,6 +64,15 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Winthrop (02152)",
+    "address": "45 Pauline Street, lower level, Winthrop, MA 02152",
+    "phone": "(617) 846-3065",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

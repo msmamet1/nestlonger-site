@@ -88,6 +88,16 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Hingham (02043)",
+    "address": "210 Central Street, Hingham, MA 02043",
+    "phone": "(781) 741-1440",
+    "building": "Town Hall",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

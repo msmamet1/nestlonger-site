@@ -71,6 +71,16 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Natick (01760)",
+    "address": "117 East Central Street, Natick, MA 01760",
+    "phone": "(508) 647-6540",
+    "ext": "1900",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

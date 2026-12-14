@@ -100,6 +100,17 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Plymouth (02360)",
+    "address": "26 Court Street, Plymouth, MA 02360",
+    "phone": "(508) 747-1620",
+    "ext": "10172",
+    "building": "Town Hall",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

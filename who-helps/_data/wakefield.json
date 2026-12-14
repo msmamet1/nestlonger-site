@@ -76,6 +76,16 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Wakefield (02176)",
+    "address": "30 Converse Street, Wakefield, MA 01880",
+    "phone": "(781) 246-6377",
+    "building": "Senior Center",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

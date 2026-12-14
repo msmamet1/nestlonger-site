@@ -88,6 +88,15 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Acton (01720)",
+    "address": "30 Sudbury Road Rear, Acton, MA 01720",
+    "phone": "(978) 263-1116",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

@@ -82,6 +82,15 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Wellesley (02482)",
+    "address": "525 Washington Street, Wellesley, MA 02482",
+    "phone": "(781) 850-5504",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

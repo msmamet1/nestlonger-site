@@ -64,6 +64,15 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Scituate (02066)",
+    "address": "600 Chief Justice Cushing Highway, Scituate, MA 02066",
+    "phone": "(781) 545-8715",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

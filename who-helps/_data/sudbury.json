@@ -83,6 +83,15 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Sudbury (01776)",
+    "address": "322 Concord Road, Sudbury, MA 01776",
+    "phone": "(508) 485-6492",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

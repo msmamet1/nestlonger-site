@@ -94,6 +94,15 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Belmont (02478)",
+    "address": "10 Moore Street, Belmont, MA 02478",
+    "phone": "(617) 993-2725",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

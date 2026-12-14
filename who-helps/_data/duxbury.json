@@ -70,6 +70,16 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Duxbury (02332)",
+    "address": "10 Mayflower Street, Duxbury, MA 02332",
+    "phone": "(781) 934-5774",
+    "ext": "5740",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

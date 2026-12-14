@@ -64,6 +64,16 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Hull (02045)",
+    "address": "253 Atlantic Avenue, Hull, MA 02045",
+    "phone": "(781) 925-0305",
+    "building": "Municipal Building",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",

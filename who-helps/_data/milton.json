@@ -106,6 +106,16 @@
       "state-asap"
     ]
   },
+  "vso": {
+    "office_serving": "Milton (02186)",
+    "address": "10 Walnut Street, Milton, MA 02186",
+    "phone": "(617) 251-7767",
+    "building": "at the Milton Council on Aging",
+    "read": "2026-12-14",
+    "src": [
+      "state-vso"
+    ]
+  },
   "sources": [
     {
       "id": "town",
