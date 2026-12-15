@@ -37,6 +37,13 @@
       ]
     },
     {
+      "text": "For residents 60 and over with no other way to get there who can get in and out of a car on their own, the Council on Aging's Wheels of Life program gives a limited number of taxi rides funded by Carleton-Willard Village (781-275-6825). For family caregivers, the Council on Aging runs a monthly virtual Memory Cafe with Bedford's Right at Home, where caregivers and the people they care for meet and socialize; call or email the Council on Aging to join.",
+      "src": [
+        "town-rides-other",
+        "town-caregivers"
+      ]
+    },
+    {
       "text": "Minuteman Senior Services delivers Meals on Wheels lunches to homebound seniors who meet its guidelines (781-272-7177), the Bedford Food Bank delivers to homebound residents on Thursday afternoons with no application, and the Council on Aging is a SNAP outreach partner that helps with applications and recertifications.",
       "src": [
         "town-food"
@@ -119,6 +126,16 @@
       "id": "town-money",
       "name": "Town of Bedford, \"Financial Assistance\", bedfordma.gov",
       "url": "https://www.bedfordma.gov/547/Financial-Assistance"
+    },
+    {
+      "id": "town-rides-other",
+      "name": "Town of Bedford, \"Other Transportation Resources\", bedfordma.gov",
+      "url": "https://www.bedfordma.gov/538/Other-Transportation-Resources"
+    },
+    {
+      "id": "town-caregivers",
+      "name": "Town of Bedford, \"Caregivers\", bedfordma.gov",
+      "url": "https://www.bedfordma.gov/542/Caregivers"
     }
   ],
   "home_health": {
