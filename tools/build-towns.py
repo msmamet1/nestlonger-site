@@ -62,11 +62,19 @@ STATE_RULES = [
 S40A_1A = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section1A"
 S40A_3 = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section3"
 STATE_FAQ = "https://www.mass.gov/info-details/accessory-dwelling-unit-adu-faqs"
+BOSTON_ADU = "https://www.boston.gov/departments/housing/accessory-dwelling-units-adus-boston"
 
 # The state-law questions on /towns/. Answers are HTML with inline source links;
 # the FAQPage JSON-LD gets the same text with the tags stripped. @@TOWN@@ is the
 # first listed town's page. Sources read 2026-12-13.
 HUB_FAQ = [
+    # Scope and HOA answers from the state ADU FAQ, read 2026-12-15 (page updated October 14, 2026).
+    ("Does the Massachusetts ADU law apply in every city and town?",
+     'Every one except Boston. The state law that allows one ADU by right in a single-family zoning district took effect on '
+     f'February 2, 2025, and it applies to <a href="{STATE_FAQ}">350 cities and towns, all but the City of Boston</a>, because Boston is not '
+     'subject to the Zoning Act, M.G.L. c.40A, that the law changed. Boston sets its own ADU rules, on the '
+     f'<a href="{BOSTON_ADU}">City of Boston ADU page</a>. Since that date, a local bylaw that conflicts with the state law cannot be '
+     'enforced against a protected ADU. Each town\'s page in the list above, such as @@TOWN@@, states its own rules.'),
     ("How big can an ADU be in Massachusetts?",
      'Under the state Zoning Act, an ADU can be no larger than half the gross floor area of the main house or 900 square feet, '
      f'whichever is smaller (<a href="{S40A_1A}">M.G.L. c.40A, section 1A</a>). A town cannot set its own cap below 900 square feet, '
@@ -89,6 +97,11 @@ HUB_FAQ = [
      'reasonableness test in 760 CMR 71.03(3)(a): the town has to show it serves a legitimate municipal interest and does not impose '
      'excessive costs without significantly advancing that interest. Ask the town\'s board of health what your lot\'s system needs before '
      'pricing the unit. Each town\'s page in the list above links its own bylaw.'),
+    ("Can a homeowners association stop you from building an ADU in Massachusetts?",
+     'It can. The state ADU law does not address homeowners associations, and the state ADU FAQ says '
+     f'<a href="{STATE_FAQ}">“An HOA may allow or restrict development of an ADU so long as it follows all rules and regulations established within its rules.”</a> '
+     'Read the association\'s own rules before you design the unit, and ask your city or town\'s building department what the permit needs. '
+     'The state FAQ calls the question location, property and fact specific, so a lawyer or other qualified adviser can say what the rules allow on your lot.'),
 ]
 
 
