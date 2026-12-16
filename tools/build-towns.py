@@ -525,8 +525,8 @@ def town_page(t, towns=()):
 
 def index_page(towns):
     e = html.escape
-    title = "ADU rules by town in Massachusetts"
-    desc = "What each Massachusetts town allows for an accessory dwelling unit, read from the town's own bylaw and the state rules, with sources and the date each page was checked."
+    title = "Massachusetts ADU law and rules by town"
+    desc = "What the Massachusetts ADU law allows in every city and town except Boston, and what each town's own bylaw adds, read from the law and the bylaw, with sources and the date each page was checked."
     path = "towns/index.html"
     page = {
         "@type": "CollectionPage",
@@ -585,7 +585,7 @@ def update_llms(towns):
     p = ROOT / "llms.txt"
     t = p.read_text()
     lines = [LLMS_START, ""]
-    lines.append(f"- [ADU rules by town in Massachusetts]({SITE}/towns/): Each Massachusetts town's ADU rules from its own bylaw, next to the state rules, with sources and the date checked.")
+    lines.append(f"- [Massachusetts ADU law and rules by town]({SITE}/towns/): What the state ADU law allows in every Massachusetts city and town except Boston, and each town's own ADU rules from its bylaw, with sources and the date checked.")
     for tw in towns:
         lines.append(f"- [Accessory dwelling units in {tw['name']}, MA]({SITE}/towns/{tw['slug']}.html): {tw['summary']}")
     lines += ["", LLMS_END]
