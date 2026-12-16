@@ -118,7 +118,7 @@ def periods(t):
     def part(period, a, p):
         if a is None:
             return f"{period}: not reported"
-        return f"{period}: {a:,} applications, {p:,} approved"
+        return f"{period}: {a:,} application{'' if a == 1 else 's'}, {p:,} approved"
     y25 = part(PERIOD_25[t["y25"]], t["a25"], t["p25"])
     y26 = part(PERIOD_26[t["y26"]], t["a26"], t["p26"])
     return f"{y25}. {y26}."
@@ -235,11 +235,13 @@ def page():
             if not reported(t):
                 detail = "Not reported: the town did not answer the 2025 or 2026 survey."
             else:
-                detail = (f'{n(t["apps"])} applications and {n(t["appr"])} ADUs approved: {n(t["det"])} detached and {n(t["att"])} attached. '
+                detail = (f'{n(t["apps"])} application{"" if t["apps"] == 1 else "s"} and {n(t["appr"])} ADU{"" if t["appr"] == 1 else "s"} approved: {n(t["det"])} detached and {n(t["att"])} attached. '
                           f'{n(t["coo"])} with a certificate of occupancy. {periods(t)}')
                 if t["appr"] > t["apps"] or t["coo"] > t["appr"]:
                     detail += " The figures do not add up as a sequence; they are shown as the town reported them."
-            out.append(f'          <p>{e(detail)}{c(["csv"])}</p>')
+            rules = (f' <a href="../towns/{t["slug"]}.html">{e(t["name"])} ADU rules and bylaw</a>.'
+                     if t["slug"] in published else "")
+            out.append(f'          <p>{e(detail)}{c(["csv"])}{rules}</p>')
         out.append('        </details>')
     out.append('        <h2>How to read these figures</h2>\n        <ul>')
     out.append(f'          <li>The state surveyed municipal building officials in July 2025, January 2026 and July 2026. The 2026 figures are from 265 responses to the July 2026 survey; 293 municipalities responded to one or both 2025 surveys{c(["tracker"])}.</li>')
