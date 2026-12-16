@@ -107,6 +107,14 @@ TOWNS = [
     {"name": "Wellesley", "slug": "wellesley", "apps": 8, "appr": 8, "det": 4, "att": 4, "coo": 0, "y25": "full", "y26": "half", "a25": 4, "p25": 4, "a26": 4, "p26": 4},
     {"name": "Winthrop", "slug": "winthrop", "apps": 2, "appr": 2, "det": 1, "att": 1, "coo": 2, "y25": "full", "y26": "none", "a25": 2, "p25": 2, "a26": None, "p26": None},
     {"name": "Woburn", "slug": "woburn", "apps": 10, "appr": 10, "det": 3, "att": 7, "coo": 3, "y25": "full", "y26": "half", "a25": 6, "p25": 6, "a26": 4, "p26": 4},
+    {"name": "East Bridgewater", "slug": "east-bridgewater", "apps": 10, "appr": 9, "det": 5, "att": 4, "coo": 2, "y25": "full", "y26": "half", "a25": 8, "p25": 8, "a26": 2, "p26": 1},
+    {"name": "Grafton", "slug": "grafton", "apps": 2, "appr": 2, "det": 2, "att": 0, "coo": 2, "y25": "full", "y26": "none", "a25": 2, "p25": 2, "a26": None, "p26": None},
+    {"name": "Leicester", "slug": "leicester", "apps": 4, "appr": 3, "det": 2, "att": 1, "coo": 1, "y25": "full", "y26": "half", "a25": 2, "p25": 2, "a26": 2, "p26": 1},
+    {"name": "Marion", "slug": "marion", "apps": 2, "appr": 2, "det": 0, "att": 2, "coo": 3, "y25": "half", "y26": "half", "a25": 1, "p25": 1, "a26": 1, "p26": 1},
+    {"name": "Nahant", "slug": "nahant", "apps": None, "appr": None, "det": None, "att": None, "coo": None, "y25": "none", "y26": "none", "a25": None, "p25": None, "a26": None, "p26": None},
+    {"name": "Shrewsbury", "slug": "shrewsbury", "apps": 24, "appr": 12, "det": 3, "att": 9, "coo": 1, "y25": "full", "y26": "half", "a25": 16, "p25": 9, "a26": 8, "p26": 3},
+    {"name": "Southborough", "slug": "southborough", "apps": 2, "appr": 0, "det": 0, "att": 0, "coo": 0, "y25": "half", "y26": "none", "a25": 2, "p25": 0, "a26": None, "p26": None},
+    {"name": "Westford", "slug": "westford", "apps": 11, "appr": 11, "det": 5, "att": 6, "coo": 0, "y25": "none", "y26": "half", "a25": None, "p25": None, "a26": 11, "p26": 11},
 ]
 # TOWNS:END
 
@@ -187,7 +195,7 @@ def page():
              "dateModified": CHECKED, "citation": [s["url"] for s in SOURCES], "inLanguage": "en-US"},
             {"@type": "Dataset", "@id": f"{SITE}/{PATH}#dataset",
              "name": "ADU applications and approvals by Massachusetts town, January 2025 to June 2026",
-             "description": "ADU building permit applications, approvals (detached and attached) and certificates of occupancy for Massachusetts towns on the South Shore, in Southeastern Massachusetts, Greater Boston and MetroWest, as reported by municipal building officials to the Massachusetts Executive Office of Housing and Livable Communities in its ADU surveys of July 2025, January 2026 and July 2026.",
+             "description": "ADU building permit applications, approvals (detached and attached) and certificates of occupancy for Massachusetts towns on the South Shore, in Southeastern Massachusetts, Greater Boston, MetroWest and Central Massachusetts, as reported by municipal building officials to the Massachusetts Executive Office of Housing and Livable Communities in its ADU surveys of July 2025, January 2026 and July 2026.",
              "url": f"{SITE}/{PATH}", "isBasedOn": CSV_URL,
              "creator": {"@type": "Organization", "name": "Massachusetts Executive Office of Housing and Livable Communities",
                          "url": "https://www.mass.gov/orgs/executive-office-of-housing-and-livable-communities"},
@@ -270,7 +278,7 @@ def update_llms():
     p = ROOT / "llms.txt"
     t = p.read_text()
     block = "\n".join([LLMS_START, "",
-                       f"- [ADU permits in Massachusetts towns, town by town]({SITE}/{PATH}): ADU applications and approvals for {len(TOWNS)} Massachusetts towns on the South Shore, in Southeastern Massachusetts, Greater Boston and MetroWest, January 2025 to June 2026, from the state's ADU survey of building officials, with the statewide totals and every figure sourced to mass.gov.",
+                       f"- [ADU permits in Massachusetts towns, town by town]({SITE}/{PATH}): ADU applications and approvals for {len(TOWNS)} Massachusetts towns on the South Shore, in Southeastern Massachusetts, Greater Boston, MetroWest and Central Massachusetts, January 2025 to June 2026, from the state's ADU survey of building officials, with the statewide totals and every figure sourced to mass.gov.",
                        "", LLMS_END])
     if LLMS_START in t:
         t = re.sub(re.escape(LLMS_START) + r".*?" + re.escape(LLMS_END), lambda m: block, t, flags=re.S)
