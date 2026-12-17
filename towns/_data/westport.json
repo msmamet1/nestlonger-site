@@ -1,0 +1,100 @@
+{
+  "slug": "westport",
+  "name": "Westport",
+  "region": "Southeastern Massachusetts",
+  "checked": "2026-12-17",
+  "release": "staged",
+  "summary": "Westport's ADU rules are in Section 9.5 of its Zoning By-Laws, revised at the 2025 and 2026 Annual Town Meetings (Article 28 both years) to follow the state ADU law. One ADU, up to 900 square feet or half the house, is allowed by right in the Residential/Agricultural, Business and Village Commercial districts. One parking space is required only outside half a mile of a transit station, and short-term rentals are not allowed.",
+  "meta": "Westport, MA ADU rules, Zoning By-Laws Section 9.5 as amended May 5, 2026: one ADU by right up to 900 square feet or half the house, no short-term rental.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. One accessory dwelling unit is allowed by right when the criteria of Section 9.5.2 are met, and the Table of Use Regulations (Section 5.1) lists ADUs as allowed in the Residential/Agricultural, Business and Village Commercial districts.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "No more than 900 square feet or half the gross floor area of the main house, whichever is smaller, with gross floor area as 760 CMR 71.02 defines it (Section 9.5.2). This matches the state cap.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One. Section 9.5.2 d allows no more than one accessory dwelling unit on a lot.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "One space, and only if every part of the lot is outside a half-mile radius of a transit station as 760 CMR 71.02 defines it (parking schedule in Section 8.3, applied by Section 9.5.2 e).",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Short-term rental",
+      "value": "Not allowed. Use of an ADU as a short-term rental as defined in G.L. c. 64G is prohibited (Section 9.5.2 g).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Where it sits",
+      "value": "On the same lot as the main house, meeting the district's height and setback rules (Section 9.5.2 b). If an outside staircase is needed to reach the ADU's main entrance, it must be enclosed where possible and not change the look of the main house, and an attached ADU should keep the main house's outward appearance where possible (Section 9.5.2 a and c). The ADU needs its own entrance that meets the state building code for safe egress (definition in Section 3).",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Check the design against Section 9.5.2: one ADU on the lot, within the size cap, inside the district's height and setbacks, with parking under Section 8.3 if the lot is outside half a mile of a transit station.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "Apply for a building permit. Every ADU needs one and has to meet local codes.",
+      "src": [
+        "state-faq"
+      ]
+    },
+    {
+      "text": "If a parent with a disability or limited mobility needs a rule relaxed, the Zoning Board of Appeals may grant reasonable and necessary accommodations for an ADU (Section 9.5.2 f).",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "Attorney General review: Section 9.5 was amended at the 2025 Annual Town Meeting and again under Article 28 of the May 5, 2026 Annual Town Meeting. The Attorney General's decisions on those votes were not found, so this page states Section 9.5 as the town posts it, amended May 5, 2026. If the Attorney General struck any part of the 2026 vote, the town's current bylaw will differ. Ask the Building Department for the current Section 9.5 before you plan.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "Design rules: the staircase and exterior appearance rules in Section 9.5.2 a and c apply \"to the extent possible\". State law lets a town set only reasonable rules for an ADU allowed by right, and they cannot be used to stop one.",
+      "src": [
+        "town-code",
+        "state-adu",
+        "state-reg"
+      ]
+    }
+  ],
+  "town_page": "https://www.westport-ma.com/departments/planning/bylaws_rules_regs.php",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Westport, Zoning By-Laws amended May 5, 2026, Section 9.5 Accessory Dwelling Unit (2015 ATM Article 42, 2025 ATM Article 28, 2026 ATM Article 28), Section 3 Definitions, Section 5.1 Table of Use Regulations and Section 8.3 Parking Regulations (PDF posted by the Planning Department)",
+      "url": "https://cms2.revize.com/revize/westportma/Documents/Departments/Planning/Bylaws,%20Rules%20%20Regs/Zoning%20By-Laws%205.5.26%20ATM%20Approved.pdf"
+    }
+  ]
+}

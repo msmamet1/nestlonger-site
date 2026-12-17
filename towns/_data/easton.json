@@ -1,0 +1,112 @@
+{
+  "slug": "easton",
+  "name": "Easton",
+  "region": "Southeastern Massachusetts",
+  "checked": "2026-12-17",
+  "release": "staged",
+  "summary": "Easton's ADU rules are in Section 235-44 of its Zoning Bylaw, rewritten under Article 10 of the November 18, 2024 Special Town Meeting to follow the state ADU law. One ADU, up to 900 square feet or half the house's living area, is allowed by right with a building permit from the Building Commissioner in every district where a single-family home is allowed. A larger ADU, or a second one, needs a special permit.",
+  "meta": "Easton, MA ADU rules, Zoning Bylaw Section 235-44: one ADU by right with a building permit, up to 900 square feet or half the house's living area.",
+  "facts": [
+    {
+      "label": "Allowed by right",
+      "value": "Yes. The Building Commissioner may issue a building permit for an ADU within, attached to or detached from an existing or new house when the conditions of Section 235-44 C are met, and ADUs are permitted in all zoning districts where single-family homes are allowed (Section 235-44 C(4)). Only one ADU is allowed as a matter of right on any property (Section 235-44 D(4)).",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Size cap",
+      "value": "No larger than half the gross habitable living area of the main house or 900 square feet, whichever is smaller, which matches the state cap (Section 235-44 D(1)). A special permit may allow a larger ADU, up to half the main house, where the board finds it keeps the look of a one-family home and of the neighborhood.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "ADUs per lot",
+      "value": "One by right. Any additional ADU needs a special permit from the Planning Board (Section 235-44 D(4)).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "Section 235-44 sets no parking rule of its own. State law lets a town require at most one space for an ADU, and none within half a mile of a commuter rail, subway, ferry or bus station.",
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "Where it sits",
+      "value": "Inside the house, attached to it, or in a separate building on the same lot. An ADU over an existing attached or detached garage is allowed by right (Section 235-44 D(5)). It has to meet the setback, height and lot coverage rules in Appendix B of the Zoning Bylaw (Section 235-44 D(2)), and an ADU at a pre-existing nonconforming house falls under Section 235-23 (Section 235-44 D(6)).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "label": "Entrance and house number",
+      "value": "The ADU must be a complete, separate unit with its own kitchen and bath. A front-facing entrance must look subordinate to the main entrance, and house numbering the Fire Department accepts must show emergency crews that there is a second unit on the lot (Section 235-44 C(1) and C(3)).",
+      "src": [
+        "town-code"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "text": "Before the building permit is issued, submit a floor plan showing the proposed interior and exterior changes to the building (Section 235-44 F).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "For an ADU within the size cap, the Building Commissioner issues the building permit once the conditions of Section 235-44 C and D are met.",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "For an ADU over the size cap, or a second ADU on the lot, apply for a special permit first (Section 235-44 D(1) and D(4)).",
+      "src": [
+        "town-code"
+      ]
+    },
+    {
+      "text": "If the property is on a septic system, check Title 5 capacity with the Board of Health before you plan bedrooms; the town's explanation of Article 10 says the ADU changes do not affect Title 5 septic or setback requirements.",
+      "src": [
+        "town-article"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "text": "Attorney General review: the town's Planning and Zoning Board page posts the Article 10 text as approved by the Attorney General, but the Attorney General's decision letter, its date and case number were not found, so this page states Section 235-44 as the town code prints it. Ask the Building Department for the current text before you plan.",
+      "src": [
+        "town-article",
+        "town-code"
+      ]
+    },
+    {
+      "text": "Larger ADUs: Section 235-44 lets a special permit allow an ADU over 900 square feet. State law lets a town allow a larger ADU, but the one ADU it protects by right is the one within the state cap, so an owner can always build that size with a building permit alone.",
+      "src": [
+        "town-code",
+        "state-adu",
+        "state-faq"
+      ]
+    }
+  ],
+  "town_page": "https://www.easton.ma.us/boards_and_committees/planning_and_zoning_board/index.php",
+  "sources": [
+    {
+      "id": "town-code",
+      "name": "Town of Easton, Code, Chapter 235 Zoning, Section 235-44 Accessory dwelling unit (ADU), amended 5-21-2018 ATM Art. 30, 5-16-2022 ATM Art. 31 and 11-18-2024 STM Art. 10 (eCode360)",
+      "url": "https://ecode360.com/32314894"
+    },
+    {
+      "id": "town-article",
+      "name": "Town of Easton, Special Town Meeting of November 18, 2024, Article 10, Zoning Amendment Sections 235-44 and 235-60 Accessory Dwelling Units, with the town's explanation, posted by the Planning and Zoning Board as AG approved",
+      "url": "https://eastontownma.documents-on-demand.com/Document/4a16f9c2-306e-f011-a461-000c29a59557/Article%2010%20ADU%20AG%20approved.pdf"
+    }
+  ]
+}
