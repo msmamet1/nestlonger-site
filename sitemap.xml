@@ -327,6 +327,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/towns/woburn.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/about.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -338,6 +343,16 @@
   </url>
   <url>
     <loc>https://www.nestlonger.com/who-helps/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/who-helps/hingham.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/who-helps/plymouth.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
