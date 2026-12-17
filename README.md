@@ -100,7 +100,8 @@ site's own domain, which writes to a D1 database owned by the account.
 Browser ──POST /api/lead──▶ Worker "nestlonger-forms"
                               ├─▶ honeypot + validation + rate limit
                               ├─▶ INSERT into D1 "nestlonger-leads"
-                              ├─▶ Slack webhook (if SLACK_WEBHOOK_URL is set)
+                              ├─▶ Slack webhook (only if SLACK_WEBHOOK_URL is set and SLACK_NOTIFY is "on";
+                              │     off since 2026-12-17)
                               ├─▶ wake the decisions routine (leads only, if
                               │     CC_ROUTINE_TOKEN_DECISIONS is set)
                               └─▶ 303 ──▶ /thanks.html
