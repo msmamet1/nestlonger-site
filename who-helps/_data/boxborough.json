@@ -1,0 +1,392 @@
+{
+  "slug": "boxborough",
+  "name": "Boxborough",
+  "region": "MetroWest",
+  "checked": "2026-12-17",
+  "release": "staged",
+  "summary": "Boxborough's Council on Aging is a town department in Town Hall on Middle Road, and Minuteman Senior Services in Burlington is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Boxborough Council on Aging (Human Services, Town Hall)",
+    "listed_as": "Boxborough Senior Center",
+    "address": "29 Middle Road, Boxborough, MA 01719",
+    "phone": "(978) 264-1717",
+    "url": "https://www.boxborough-ma.gov/286/Council-on-Aging",
+    "hours": "Human Services Director in the office Monday to Thursday 9:00 a.m. to 5:00 p.m.",
+    "src": [
+      "state-coa",
+      "town"
+    ]
+  },
+  "services": [
+    {
+      "text": "The Council on Aging offers residents 60 and older, and families with a parent living in Boxborough, referral information, monthly lunches, exercise classes, a Medicare SHINE counselor, referrals for fuel assistance and the Senior Tax Work-Off Program.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "The Council on Aging van, run with the Montachusett Regional Transit Authority, goes door to door on Tuesdays, Wednesdays and Thursdays from 9:30 a.m. to 3:30 p.m. for residents 60 and older and adults 18 and older with a disability, to Boxborough, Acton, Harvard, Littleton and Stow, and to Concord for medical appointments. Book at least two business days ahead on the van line, 978-264-1730.",
+      "src": [
+        "town-van",
+        "town-rides"
+      ]
+    },
+    {
+      "text": "Go Boxborough! books rides to medical appointments outside the van's area, days or hours, Monday to Friday from 8:30 a.m. to 3:30 p.m., including to Boston and Worcester, with a wheelchair van partner for riders who need one; book at least 48 hours ahead.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "For heating bills, the Low-Income Home Energy Assistance Program run by the Southern Middlesex Opportunity Council (SMOC) helps with heating costs from November 1 to April 30; call Community Services at 978-264-1735 for an appointment to apply online.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "Individual SHINE health insurance counseling appointments are made through the Acton Senior Center, 978-929-6652, and the Nashoba Associated Boards of Health holds a Well Adult Clinic for blood pressure checks at the Community Center after the monthly lunch.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "The town's Veterans' Service Officer keeps office hours at Town Hall on Tuesdays; call 978-929-6614 for an appointment.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "The Council on Aging also posts a home safety sheet for older adults and a list of local discounts for seniors, and during its change of director it points residents to the Acton (978-929-6652), Harvard (978-456-4120) and Littleton (978-540-2470) Council on Aging newsletters.",
+      "src": [
+        "town",
+        "town-news"
+      ]
+    }
+  ],
+  "asap": {
+    "name": "Minuteman Senior Services",
+    "address": "One Burlington Woods, Suite 101, Burlington, MA 01803",
+    "phone": "(781) 272-7177",
+    "url": "https://www.minutemansenior.org/",
+    "src": [
+      "state-asap"
+    ]
+  },
+  "vso": {
+    "office_serving": "Boxborough (01719)",
+    "building": "Town Hall",
+    "address": "29 Middle Road, Boxborough, MA 01719",
+    "phone": "(978) 263-1116",
+    "read": "2026-12-17",
+    "src": [
+      "state-vso"
+    ]
+  },
+  "sources": [
+    {
+      "id": "town",
+      "name": "Town of Boxborough, \"Council on Aging\", boxborough-ma.gov",
+      "url": "https://www.boxborough-ma.gov/286/Council-on-Aging"
+    },
+    {
+      "id": "town-van",
+      "name": "Boxborough Council on Aging, \"COA Van Guidelines\", boxborough-ma.gov",
+      "url": "https://www.boxborough-ma.gov/DocumentCenter/View/4237/COA-Transportation-Guidelines"
+    },
+    {
+      "id": "town-rides",
+      "name": "Boxborough Council on Aging, \"Transportation Services\", boxborough-ma.gov",
+      "url": "https://www.boxborough-ma.gov/DocumentCenter/View/6938/Boxborough-COA-Transportation-Services-PDF"
+    },
+    {
+      "id": "town-news",
+      "name": "Boxborough Council on Aging, \"The Boxborough Buzz\" newsletter, November-December 2026, boxborough-ma.gov",
+      "url": "https://www.boxborough-ma.gov/DocumentCenter/View/7253"
+    }
+  ],
+  "home_health": {
+    "read": "2026-12-17",
+    "dataset_modified": "2026-09-21",
+    "zips": [
+      "01719"
+    ],
+    "agencies": [
+      {
+        "ccn": "227552",
+        "name": "BAYADA Home Health Care, Inc",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 853-4100",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227269",
+        "name": "Caretenders",
+        "city": "Needham Heights",
+        "state": "MA",
+        "phone": "(617) 332-5015",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227505",
+        "name": "Comfort Home Care, LLC",
+        "city": "Methuen",
+        "state": "MA",
+        "phone": "(978) 685-4700",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227602",
+        "name": "Complete VNA",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 244-1530",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227475",
+        "name": "Elara Caring",
+        "city": "Braintree",
+        "state": "MA",
+        "phone": "(617) 969-7517",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "5",
+        "star_note": null
+      },
+      {
+        "ccn": "227072",
+        "name": "Emerson Hospital Home Care Program",
+        "city": "Concord",
+        "state": "MA",
+        "phone": "(978) 287-8300",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227714",
+        "name": "Interim Healthcare of Lexington MA",
+        "city": "Lexington",
+        "state": "MA",
+        "phone": "(781) 667-3220",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2",
+        "star_note": null
+      },
+      {
+        "ccn": "227777",
+        "name": "Intrakey Nursing Service",
+        "city": "Chelmsford",
+        "state": "MA",
+        "phone": "(617) 937-9850",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227569",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227588",
+        "name": "Pivot Point HomeCare Services LLC",
+        "city": "Westborough",
+        "state": "MA",
+        "phone": "(508) 873-1358",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227666",
+        "name": "Preferred Transitions Home Health Care Inc",
+        "city": "Milford",
+        "state": "MA",
+        "phone": "(978) 352-6640",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227098",
+        "name": "VNA Care Network",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(800) 728-1862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227456",
+        "name": "West River Home Health",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 707-9578",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      }
+    ]
+  },
+  "hospice": {
+    "read": "2026-12-17",
+    "dataset_modified": "2026-11-05",
+    "zips": [
+      "01719"
+    ],
+    "hospices": [
+      {
+        "ccn": "221566",
+        "name": "Ascend Hospice",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 229-8390"
+      },
+      {
+        "ccn": "221522",
+        "name": "Care Dimensions, Inc",
+        "city": "Danvers",
+        "state": "MA",
+        "phone": "(978) 822-3846"
+      },
+      {
+        "ccn": "221607",
+        "name": "Faith and Family Hospice",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(774) 405-3326"
+      },
+      {
+        "ccn": "221500",
+        "name": "Good Shepherd Community Care",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(617) 969-6130"
+      },
+      {
+        "ccn": "221589",
+        "name": "Serenity Hospice & Palliative Care",
+        "city": "Southborough",
+        "state": "MA",
+        "phone": "(508) 266-6402"
+      },
+      {
+        "ccn": "221513",
+        "name": "VNA Care Hospice Inc",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 756-7176"
+      },
+      {
+        "ccn": "221604",
+        "name": "West River Hospice",
+        "city": "Needham",
+        "state": "MA",
+        "phone": "(781) 707-9524"
+      }
+    ]
+  }
+}

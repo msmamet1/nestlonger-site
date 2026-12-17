@@ -1,0 +1,387 @@
+{
+  "slug": "carlisle",
+  "name": "Carlisle",
+  "region": "MetroWest",
+  "checked": "2026-12-17",
+  "release": "staged",
+  "summary": "Carlisle's Council on Aging and Human Services works from Town Hall on Westford Street, and Minuteman Senior Services in Burlington is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Carlisle Council on Aging and Human Services",
+    "listed_as": "Carlisle Senior Center",
+    "address": "66 Westford Street, Carlisle, MA 01741",
+    "phone": "(978) 371-2895",
+    "url": "https://www.carlislecoahs.org/",
+    "hours": "Monday to Thursday 8:30 a.m. to 4:30 p.m.; Friday 9:00 a.m. to 12:00 p.m.",
+    "src": [
+      "state-coa",
+      "town"
+    ]
+  },
+  "services": [
+    {
+      "text": "The Social Services Manager gives information and referrals on housing (assisted living, independent living, long-term care), food insecurity, fuel assistance, a financial crisis and aging in place; call 978-759-7621.",
+      "src": [
+        "town-social"
+      ]
+    },
+    {
+      "text": "The transportation program gives rides Monday to Friday, 9:00 a.m. to 3:00 p.m., to medical appointments, Council on Aging events, grocery shopping and errands for Carlisle seniors and residents of any age with a disability; rides need advance notice, and rides within Carlisle are free. Call 978-371-6690.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "A weekly van trip to Market Basket in Westford leaves on Fridays at 9 a.m.; call the transportation line by noon on Wednesday to get a seat. A Lyft discount is offered for residents 50 and older, or 18 and older with a disability, who have a Lyft account.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "The medical equipment loan program lends walkers, raised toilet seats, shower chairs, wheelchairs and other home medical equipment free to Carlisle residents, first come, first served; call 978-371-2895.",
+      "src": [
+        "town-equip"
+      ]
+    },
+    {
+      "text": "SHINE counselors explain how the parts of Medicare work, review a parent's current plan and options, and help those with limited resources enroll in programs; call 978-254-3825 for an appointment.",
+      "src": [
+        "town-shine"
+      ]
+    },
+    {
+      "text": "Breakfasts, monthly lunches, intergenerational meals and ice cream socials are offered at no cost to Carlisle residents 60 and older, with registration.",
+      "src": [
+        "town-meals"
+      ]
+    },
+    {
+      "text": "The Senior Tax Worker program lets Carlisle property owners 60 or older work for a town department in exchange for a property tax reduction, and the Veterans' Service Officer keeps office hours at Town Hall on Tuesdays from 9 a.m. to 12 p.m. and by appointment (781-698-4848). To report suspected abuse, neglect or exploitation of someone 60 or older, call the Elder Abuse Hotline at 800-922-2275.",
+      "src": [
+        "town-tax",
+        "town-vets",
+        "town-social"
+      ]
+    }
+  ],
+  "asap": {
+    "name": "Minuteman Senior Services",
+    "address": "One Burlington Woods, Suite 101, Burlington, MA 01803",
+    "phone": "(781) 272-7177",
+    "url": "https://www.minutemansenior.org/",
+    "src": [
+      "state-asap"
+    ]
+  },
+  "vso": {
+    "office_serving": "Carlisle (01741)",
+    "address": "66 Westford Street, Carlisle, MA 01741",
+    "phone": "(781) 698-4848",
+    "read": "2026-12-17",
+    "src": [
+      "state-vso",
+      "town-vets"
+    ]
+  },
+  "sources": [
+    {
+      "id": "town",
+      "name": "Carlisle Council on Aging and Human Services, carlislecoahs.org",
+      "url": "https://www.carlislecoahs.org/"
+    },
+    {
+      "id": "town-social",
+      "name": "Carlisle Council on Aging and Human Services, \"Social Services\", carlislecoahs.org",
+      "url": "https://www.carlislecoahs.org/social-services"
+    },
+    {
+      "id": "town-rides",
+      "name": "Carlisle Council on Aging and Human Services, \"Transportation\", carlislecoahs.org",
+      "url": "https://www.carlislecoahs.org/transportation"
+    },
+    {
+      "id": "town-equip",
+      "name": "Carlisle Council on Aging and Human Services, \"Medical Equipment Loan Program\", carlislecoahs.org",
+      "url": "https://www.carlislecoahs.org/medical-equipment-loan-program"
+    },
+    {
+      "id": "town-shine",
+      "name": "Carlisle Council on Aging and Human Services, \"SHINE Counseling\", carlislecoahs.org",
+      "url": "https://www.carlislecoahs.org/shine-counseling"
+    },
+    {
+      "id": "town-meals",
+      "name": "Carlisle Council on Aging and Human Services, \"Meals/ Socials\", carlislecoahs.org",
+      "url": "https://www.carlislecoahs.org/meals--socials"
+    },
+    {
+      "id": "town-tax",
+      "name": "Carlisle Council on Aging and Human Services, \"Tax Programs\", carlislecoahs.org",
+      "url": "https://www.carlislecoahs.org/senior-tax-worker"
+    },
+    {
+      "id": "town-vets",
+      "name": "Carlisle Council on Aging and Human Services, \"Veterans Services\", carlislecoahs.org",
+      "url": "https://www.carlislecoahs.org/veterans-services"
+    }
+  ],
+  "home_health": {
+    "read": "2026-12-17",
+    "dataset_modified": "2026-09-21",
+    "zips": [
+      "01741"
+    ],
+    "agencies": [
+      {
+        "ccn": "227057",
+        "name": "Acton Public Health Nursing Se",
+        "city": "Acton",
+        "state": "MA",
+        "phone": "(978) 929-6650",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227211",
+        "name": "Amedisys Home Health Care",
+        "city": "Wakefield",
+        "state": "MA",
+        "phone": "(978) 685-2818",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227552",
+        "name": "BAYADA Home Health Care, Inc",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 853-4100",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227576",
+        "name": "BAYADA Home Health Care, Inc",
+        "city": "Wilmington",
+        "state": "MA",
+        "phone": "(781) 272-2526",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227269",
+        "name": "Caretenders",
+        "city": "Needham Heights",
+        "state": "MA",
+        "phone": "(617) 332-5015",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227597",
+        "name": "Convenient HomeCare Services, Inc",
+        "city": "Sudbury",
+        "state": "MA",
+        "phone": "(781) 642-0880",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227072",
+        "name": "Emerson Hospital Home Care Program",
+        "city": "Concord",
+        "state": "MA",
+        "phone": "(978) 287-8300",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227714",
+        "name": "Interim Healthcare of Lexington MA",
+        "city": "Lexington",
+        "state": "MA",
+        "phone": "(781) 667-3220",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2",
+        "star_note": null
+      },
+      {
+        "ccn": "227777",
+        "name": "Intrakey Nursing Service",
+        "city": "Chelmsford",
+        "state": "MA",
+        "phone": "(617) 937-9850",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227569",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227098",
+        "name": "VNA Care Network",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(800) 728-1862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227456",
+        "name": "West River Home Health",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 707-9578",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      }
+    ]
+  },
+  "hospice": {
+    "read": "2026-12-17",
+    "dataset_modified": "2026-11-05",
+    "zips": [
+      "01741"
+    ],
+    "hospices": [
+      {
+        "ccn": "221562",
+        "name": "All Care Hospice Inc",
+        "city": "Lynn",
+        "state": "MA",
+        "phone": "(781) 586-1608"
+      },
+      {
+        "ccn": "221566",
+        "name": "Ascend Hospice",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 229-8390"
+      },
+      {
+        "ccn": "221544",
+        "name": "Beacon Hospice, an Amedisys Company",
+        "city": "Charlestown",
+        "state": "MA",
+        "phone": "(617) 242-4872"
+      },
+      {
+        "ccn": "221522",
+        "name": "Care Dimensions, Inc",
+        "city": "Danvers",
+        "state": "MA",
+        "phone": "(978) 822-3846"
+      },
+      {
+        "ccn": "221504",
+        "name": "Metrowest HomeCare and Hospice, an Amedisys Compan",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 383-7000"
+      },
+      {
+        "ccn": "221513",
+        "name": "VNA Care Hospice Inc",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 756-7176"
+      }
+    ]
+  }
+}

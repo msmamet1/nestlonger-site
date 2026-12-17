@@ -1,0 +1,404 @@
+{
+  "slug": "lincoln",
+  "name": "Lincoln",
+  "region": "MetroWest",
+  "checked": "2026-12-17",
+  "release": "staged",
+  "summary": "Lincoln's Council on Aging & Human Services works from Bemis Hall on Bedford Road, and Minuteman Senior Services in Burlington is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Lincoln Council on Aging & Human Services (Bemis Hall)",
+    "listed_as": "Lincoln Senior Center",
+    "address": "15 Bedford Road, Lincoln, MA 01773",
+    "phone": "(781) 259-8811",
+    "url": "https://www.lincolntown.org/132/Council-on-Aging-Human-Services",
+    "hours": "Monday to Friday 8:30 a.m. to 4:30 p.m.",
+    "src": [
+      "state-coa",
+      "town"
+    ]
+  },
+  "services": [
+    {
+      "text": "The Council on Aging & Human Services gives one-to-one help to residents 60 and over and their caregivers to stay safely at home: information and referral, care management, transportation, medical equipment loan, friendly visiting and Meals on Wheels. Free home safety evaluations come through a grant from the Ogden Codman Trust.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "Rides go to Lincoln residents 60 and older for local stops, including medical appointments and grocery shopping, and riders found ineligible for the MBTA's RIDE get priority. To ask for a ride, or for help applying for the RIDE, call the transportation coordinator at 781-259-8811.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "The medical equipment loan program lends items such as canes, walkers, rollators, wheelchairs, shower benches and seats, commodes, bed rails, grab bars and automated pill dispensers.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "Trained volunteers offer health benefits counseling and tax preparation, and the town's social workers help residents of all ages with benefits, information and referral, and family issues.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "The Public Health Nurse, who works with the Council on Aging & Human Services and the Board of Health, runs wellness clinics at Lincoln Woods and Bemis Hall and makes home visits for nursing evaluations; podiatry clinics are held at Bemis Hall twice a month by appointment.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "A household that cannot afford food, medication, health insurance or other essential costs can call the Council on Aging & Human Services at 781-259-8811 or the Society of St. Vincent de Paul at St. Julia Parish at 781-899-2611; the two work together on the Emergency Assistance Fund, the St. Vincent de Paul food pantry and help with bills, in confidence.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "The Senior Tax Work-Off Program, for homeowners 60 or over who live in Lincoln, and the Veterans Tax Work-Off Program place residents in town jobs in exchange for an abatement of part of their property tax; the Council on Aging & Human Services coordinates both (781-259-8811).",
+      "src": [
+        "town-tax"
+      ]
+    }
+  ],
+  "asap": {
+    "name": "Minuteman Senior Services",
+    "address": "One Burlington Woods, Suite 101, Burlington, MA 01803",
+    "phone": "(781) 272-7177",
+    "url": "https://www.minutemansenior.org/",
+    "src": [
+      "state-asap"
+    ]
+  },
+  "vso": {
+    "office_serving": "Lincoln (01773)",
+    "building": "Bemis Hall",
+    "address": "15 Bedford Road, Lincoln, MA 01773",
+    "phone": "(781) 259-8811",
+    "read": "2026-12-17",
+    "src": [
+      "state-vso"
+    ]
+  },
+  "sources": [
+    {
+      "id": "town",
+      "name": "Town of Lincoln, \"Council on Aging & Human Services\", lincolntown.org",
+      "url": "https://www.lincolntown.org/132/Council-on-Aging-Human-Services"
+    },
+    {
+      "id": "town-tax",
+      "name": "Town of Lincoln, \"Senior and Veterans Tax Work-Off Programs\", lincolntown.org",
+      "url": "https://www.lincolntown.org/385/Senior-and-Veterans-Tax-Work-Off-Program"
+    }
+  ],
+  "home_health": {
+    "read": "2026-12-17",
+    "dataset_modified": "2026-09-21",
+    "zips": [
+      "01773"
+    ],
+    "agencies": [
+      {
+        "ccn": "227203",
+        "name": "AccentCare Home Health of Massachusetts",
+        "city": "Fall River",
+        "state": "MA",
+        "phone": "(781) 551-5600",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227551",
+        "name": "BAYADA Home Health Care, Inc",
+        "city": "Canton",
+        "state": "MA",
+        "phone": "(617) 969-2600",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227576",
+        "name": "BAYADA Home Health Care, Inc",
+        "city": "Wilmington",
+        "state": "MA",
+        "phone": "(781) 272-2526",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227495",
+        "name": "Beth Israel Lahey Health at Home",
+        "city": "Beverly",
+        "state": "MA",
+        "phone": "(781) 756-2488",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227814",
+        "name": "Boost Home Healthcare - North Shore",
+        "city": "Woburn",
+        "state": "MA",
+        "phone": "(617) 759-0582",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "This measure currently does not have data or provider has been certified/recertified for less than 6 months."
+      },
+      {
+        "ccn": "227269",
+        "name": "Caretenders",
+        "city": "Needham Heights",
+        "state": "MA",
+        "phone": "(617) 332-5015",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227505",
+        "name": "Comfort Home Care, LLC",
+        "city": "Methuen",
+        "state": "MA",
+        "phone": "(978) 685-4700",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227475",
+        "name": "Elara Caring",
+        "city": "Braintree",
+        "state": "MA",
+        "phone": "(617) 969-7517",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "5",
+        "star_note": null
+      },
+      {
+        "ccn": "227072",
+        "name": "Emerson Hospital Home Care Program",
+        "city": "Concord",
+        "state": "MA",
+        "phone": "(978) 287-8300",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227714",
+        "name": "Interim Healthcare of Lexington MA",
+        "city": "Lexington",
+        "state": "MA",
+        "phone": "(781) 667-3220",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2",
+        "star_note": null
+      },
+      {
+        "ccn": "227207",
+        "name": "Mass General Brigham Home Care, Inc",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 290-4000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227569",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227098",
+        "name": "VNA Care Network",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(800) 728-1862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227456",
+        "name": "West River Home Health",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 707-9578",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      }
+    ]
+  },
+  "hospice": {
+    "read": "2026-12-17",
+    "dataset_modified": "2026-11-05",
+    "zips": [
+      "01773"
+    ],
+    "hospices": [
+      {
+        "ccn": "221566",
+        "name": "Ascend Hospice",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 229-8390"
+      },
+      {
+        "ccn": "221544",
+        "name": "Beacon Hospice, an Amedisys Company",
+        "city": "Charlestown",
+        "state": "MA",
+        "phone": "(617) 242-4872"
+      },
+      {
+        "ccn": "221522",
+        "name": "Care Dimensions, Inc",
+        "city": "Danvers",
+        "state": "MA",
+        "phone": "(978) 822-3846"
+      },
+      {
+        "ccn": "221582",
+        "name": "Compassionate Care Hospice",
+        "city": "Woburn",
+        "state": "MA",
+        "phone": "(781) 935-5550"
+      },
+      {
+        "ccn": "221500",
+        "name": "Good Shepherd Community Care",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(617) 969-6130"
+      },
+      {
+        "ccn": "221614",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077"
+      },
+      {
+        "ccn": "221513",
+        "name": "VNA Care Hospice Inc",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 756-7176"
+      },
+      {
+        "ccn": "221604",
+        "name": "West River Hospice",
+        "city": "Needham",
+        "state": "MA",
+        "phone": "(781) 707-9524"
+      }
+    ]
+  }
+}
