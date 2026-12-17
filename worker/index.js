@@ -18,7 +18,11 @@
  * Bindings:  DB (D1: nestlonger-leads)
  *            ANTHROPIC_API_KEY (secret): the onboarding flow's model calls. Without it
  *            the flow runs on its fixed questions and fixed answers.
- * Secrets:   SLACK_WEBHOOK_URL (optional), IP_SALT (optional),
+ * Secrets:   SLACK_WEBHOOK_URL (optional), SLACK_NOTIFY (optional): Slack posts go out
+ *            only when SLACK_NOTIFY is "on" and the webhook is set. Off since 2026-12-17
+ *            (Matthew: regression QA test leads flooded the channel). To turn back on,
+ *            add the Worker secret SLACK_NOTIFY = on; no deploy needed.
+ *            IP_SALT (optional),
  *            CC_ROUTINE_TOKEN_DECISIONS (optional): the API token of the NestLonger
  *            decisions routine. When set, every stored family lead fires that routine,
  *            which acknowledges the lead and alerts Matthew. The fire carries no text and no lead
@@ -233,7 +237,7 @@ async function fireDecisionsRoutine(env) {
 }
 
 async function notifySlack(env, label, values, createdAt) {
-  if (!env.SLACK_WEBHOOK_URL) return false;
+  if (!env.SLACK_WEBHOOK_URL || env.SLACK_NOTIFY !== 'on') return false;
   const lines = Object.entries(values)
     .filter(([, v]) => v)
     .map(([k, v]) => `*${k}:* ${v}`)
