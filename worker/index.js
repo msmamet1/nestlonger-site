@@ -14,6 +14,7 @@
  *                        then delete the row when that link is used
  *   POST /api/subscribe  newsletter      -> subscribers
  *   /api/start/*         the onboarding flow at /start/ (see the START section below)
+ *   every other path     pages, passed through; GA4 turned off for cloud networks (handlePage)
  *
  * Bindings:  DB (D1: nestlonger-leads)
  *            ANTHROPIC_API_KEY (secret): the onboarding flow's model calls. Without it
@@ -68,9 +69,41 @@ const DECISIONS_ROUTINE_ID = 'trig_01N61GzCEMprD2U19sur1vVP';
 const decisionsRoutineFire = (env) =>
   `https://api.anthropic.com/v1/claude_code/routines/${env.CC_ROUTINE_ID_DECISIONS || DECISIONS_ROUTINE_ID}/fire`;
 
+// Page requests (every path outside /api/) also reach this Worker, on a route that fails
+// open. Visits from cloud data-center networks are crawlers, not families, so their pages
+// get a one-line script that turns GA4 off before the tag loads. Everyone else gets the
+// page untouched. Pages already turn GA4 off for automated and non-browser user agents.
+const CLOUD_ASNS = new Set([
+  15169, 396982, 19527, // Google, Google Cloud
+  16509, 14618,         // Amazon AWS
+  8075, 8068,           // Microsoft Azure
+  14061,                // DigitalOcean
+  63949,                // Akamai Linode
+  16276,                // OVH
+  24940,                // Hetzner
+  31898,                // Oracle Cloud
+  45102, 37963,         // Alibaba Cloud
+  132203, 45090,        // Tencent Cloud
+]);
+const GA_OFF = "<script>window['ga-disable-G-D2CB1LRG5P'] = true;</script>";
+
+async function handlePage(request) {
+  const response = await fetch(request);
+  const asn = request.cf && request.cf.asn;
+  const type = response.headers.get('content-type') || '';
+  if (!CLOUD_ASNS.has(asn) || !type.includes('text/html')) return response;
+  return new HTMLRewriter()
+    .on('head', { element(el) { el.prepend(GA_OFF, { html: true }); } })
+    .transform(response);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (!url.pathname.startsWith('/api/')) {
+      ctx.passThroughOnException();
+      return handlePage(request);
+    }
     if (url.pathname.startsWith(START_PREFIX)) return handleStart(request, env, ctx, url);
     if (url.pathname === '/api/partner' || url.pathname === '/api/partner/confirm' || url.pathname === '/api/partner/remove') return handleListing(request, env, ctx, url);
     const config = FORMS[url.pathname];
