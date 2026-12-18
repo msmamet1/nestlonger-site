@@ -16,7 +16,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    if (navigator.webdriver) window['ga-disable-G-D2CB1LRG5P'] = true;
+    if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse/i.test(navigator.userAgent) || !/AppleWebKit|Firefox/.test(navigator.userAgent)) window['ga-disable-G-D2CB1LRG5P'] = true;
     // A ZIP passed in from a product page is kept for the flow and taken out of
     // the address before GA4 records the page, so no ZIP is sent to GA4.
     window.nlEntryZip = '';
