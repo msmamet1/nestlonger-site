@@ -25,7 +25,8 @@
  *            add the Worker secret SLACK_NOTIFY = on; no deploy needed.
  *            IP_SALT (optional),
  *            CC_ROUTINE_TOKEN_DECISIONS (optional): the API token of the NestLonger
- *            decisions routine. When set, every stored family lead fires that routine,
+ *            decisions routine. When set, every stored family lead fires that routine
+ *            (except the regression QA test lead, test@nestlonger.com),
  *            which acknowledges the lead and alerts Matthew. The fire carries no text and no lead
  *            data: the routine reads the lead from D1.
  *            CC_ROUTINE_ID_DECISIONS (optional): the trigger id that token belongs to.
@@ -179,7 +180,7 @@ export default {
 
     // A stored family lead wakes the decisions routine. Fire and forget: the family's
     // redirect never waits on it, and the nightly ops sweep is the backstop if it fails.
-    if (stored && config.table === 'leads' && env.CC_ROUTINE_TOKEN_DECISIONS) {
+    if (stored && config.table === 'leads' && env.CC_ROUTINE_TOKEN_DECISIONS && !isTestLead(values.email)) {
       const wake = fireDecisionsRoutine(env);
       if (ctx && ctx.waitUntil) ctx.waitUntil(wake);
     }
@@ -248,6 +249,13 @@ async function recordSubmission(env, ipHash, createdAt) {
   } catch (err) {
     console.error('rate_limit write failed', String(err));
   }
+}
+
+// The nightly regression QA lead (test@nestlonger.com) is stored like any other but
+// wakes nobody: the decisions routine woke daily for it and found nothing to do
+// (Matthew, 2026-12-21). The nightly ops sweep logs it as a test.
+function isTestLead(email) {
+  return String(email || '').trim().toLowerCase() === 'test@nestlonger.com';
 }
 
 async function fireDecisionsRoutine(env) {
@@ -975,7 +983,7 @@ async function startSubmit(request, env, ctx) {
       }), ...priceFields(answer)),
     ]);
     await notifySlack(env, 'New family lead (onboarding flow)', { source, need: p.topic, who: p.who, zip: p.zip }, now);
-    if (env.CC_ROUTINE_TOKEN_DECISIONS) {
+    if (env.CC_ROUTINE_TOKEN_DECISIONS && !isTestLead(email)) {
       const wake = fireDecisionsRoutine(env);
       if (ctx && ctx.waitUntil) ctx.waitUntil(wake);
     }
