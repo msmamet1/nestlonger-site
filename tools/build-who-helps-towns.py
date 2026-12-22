@@ -22,6 +22,12 @@ Where the facts come from:
   the CMS spelling kept when that data has no single match
   (tools/fetch-cms-providers.py, "Office towns from the ZIP code CMS lists").
 
+- Adult day health programs and assisted living residences: the Department of
+  Public Health's and the Executive Office of Aging & Independence's own lists
+  (tools/fetch-state-care-lists.py). Residences follow the COO's terms of
+  2026-12-22: last among the listings, only where the town has one, and never
+  in a title or meta description.
+
 Rules (CLAUDE.md, and the directory terms decided 2026-12-12): public offices
 only; facts as the source states them, each with its source and read date; no
 ranking, no "recommended" or "best"; a line saying NestLonger has not checked
@@ -95,6 +101,16 @@ CMS_HOSPICE_SOURCES = [
     {"id": "cms-hospice-zip", "name": "Centers for Medicare & Medicaid Services, \"Hospice - Zip Data\", Provider Data Catalog, data.cms.gov",
      "url": "https://data.cms.gov/provider-data/dataset/95rg-2usp"},
 ]
+ADULT_DAY_SOURCES = [
+    {"id": "dph-list", "name": "Department of Public Health, list of licensed or certified health care facilities, mass.gov",
+     "url": "https://www.mass.gov/info-details/find-information-about-licensed-or-certified-health-care-facilities"},
+]
+ASSISTED_LIVING_SOURCES = [
+    {"id": "alr-list", "name": "Executive Office of Aging & Independence, \"Certified Assisted Living Residences (ALR) in Massachusetts\", mass.gov",
+     "url": "https://www.mass.gov/doc/list-of-certified-assisted-living-residences-as-of-december-2026/download"},
+]
+# Area codes a Massachusetts number can carry, and the toll-free ones; the page says so when a listed number has another.
+LOCAL_CODES = {"339", "351", "413", "508", "617", "774", "781", "857", "978", "800", "833", "844", "855", "866", "877", "888"}
 CARE_COMPARE = "https://www.medicare.gov/care-compare/?providerType=HomeHealth"
 CARE_COMPARE_HOSPICE = "https://www.medicare.gov/care-compare/?providerType=Hospice"
 STAR_NOTES = {
@@ -248,6 +264,73 @@ def hospice(t, cite):
     return out
 
 
+WORDS = {2: "Two", 3: "Three", 4: "Four", 5: "Five"}
+
+
+def phone_link(number):
+    return f'<a href="tel:{tel(number)}" style="white-space:nowrap">{html.escape(number)}</a>' if number else "Phone not listed"
+
+
+def adult_day(t, cite):
+    """State-licensed adult day health programs: every one in town, then the nearest others."""
+    e = html.escape
+    ad = t.get("adult_day")
+    if not ad:
+        return []
+    name, programs = t["name"], ad["programs"]
+    local = sum(not p["miles"] for p in programs)
+    ok = "<!-- claim-ok: licensed capacity and distance from the state list, dated and linked -->"
+    others = [p for p in programs if p["miles"]]
+    if local:
+        lead = f'{"One program is" if local == 1 else f"{WORDS.get(local, local)} programs are"} licensed in {name}'
+        lead += f'; the next closest is in {others[0]["town"]}, {others[0]["miles"]} miles away.' if others else "."
+    else:
+        lead = f'No program is licensed in {name} itself. The closest is in {others[0]["town"]}, {others[0]["miles"]} miles away.'
+    out = [f'        <h2 id="adult-day">Adult day health programs near {e(name)}</h2>']
+    out.append(f'        <p>Nursing care and company for the hours nobody can be home. '
+               f'<a href="../in-home-care.html#faq-what-is-adult-day-health-in-massachusetts">How adult day health works</a>. {e(lead)}{cite(["dph-list"])} {ok}</p>')
+    rows = ['        <table>', '          <thead><tr><th scope="col">Program and phone</th><th scope="col">Licensed for</th><th scope="col">Miles away</th></tr></thead>', '          <tbody>']
+    for p in programs:
+        away = p["miles"] or "In town"
+        rows.append(f'            <tr><td><strong>{e(p["name"])}</strong><br>{phone_link(p["phone"])}<br><span class="nl-post-note">{e(p["town"])}</span></td>'
+                    f'<td>{p["capacity"]}</td><td>{away} {ok}</td></tr>')
+    out += rows + ['          </tbody>', '        </table>']
+    odd = any(p["phone"] and p["phone"][1:4] not in LOCAL_CODES for p in programs)
+    out.append(f'        <p class="nl-post-meta">Source: <a href="{ADULT_DAY_SOURCES[0]["url"]}">the Department of Public Health\'s facility list</a>, '
+               f'dated {bt.human(ad["list_date"])}, read {bt.human(ad["read"])}. Licensed for is a maximum, not open places. '
+               f'Miles run straight from the center of ZIP code {ad["zip"]}.'
+               + (" Out-of-state phone numbers are as listed." if odd else "") + f' {ok}</p>')
+    return out
+
+
+def assisted_living(t, cite):
+    """State-certified assisted living residences in the town, alphabetical; nothing where there is none."""
+    e = html.escape
+    al = t.get("assisted_living")
+    if not al:
+        return []
+    name, homes = t["name"], al["residences"]
+    n = len(homes)
+    ok = "<!-- claim-ok: unit counts from the state list, dated and linked -->"
+    out = [f'        <h2 id="assisted-living">Certified assisted living in {e(name)}</h2>']
+    out.append(f'        <p>If you are weighing a move against staying home, start with '
+               f'<a href="../in-home-care.html#faq-what-is-the-difference-between-assisted-living-and-home-care">how assisted living differs from home care</a> and '
+               f'<a href="index.html#faq-how-do-you-choose-assisted-living-or-memory-care">what to ask a residence</a>. '
+               f'The state certifies {"one residence" if n == 1 else f"{str(WORDS.get(n, n)).lower()} residences"} in {e(name)}.{cite(["alr-list"])} {ok}</p>')
+    out += ['        <table>', '          <thead><tr><th scope="col">Residence and phone</th><th scope="col">Units</th></tr></thead>', '          <tbody>']
+    for h in homes:
+        special = ("none for special care" if not h["special_care"] else
+                   "all for special care" if h["special_care"] == h["units"] else f'{h["special_care"]} of them for special care')
+        out.append(f'            <tr><td><strong>{e(h["name"])}</strong><br>{phone_link(h["phone"])}</td>'
+                   f'<td>{h["units"]}, {special} {ok}</td></tr>')
+    out += ['          </tbody>', '        </table>']
+    out.append(f'        <p class="nl-post-meta">Source: <a href="{ASSISTED_LIVING_SOURCES[0]["url"]}">the state\'s list of certified residences</a>, '
+               f'as of {bt.human(al["list_date"])}, read {bt.human(al["read"])}. Special care is the state\'s term for '
+               f'<a href="../in-home-care.html#faq-what-is-memory-care-in-a-massachusetts-assisted-living">memory care</a>. '
+               f'NestLonger has not checked or referred them and takes no fee.</p>')
+    return out
+
+
 def load_listings():
     if not LISTINGS.exists():
         return []
@@ -297,7 +380,9 @@ def page(t, all_listings=()):
     slug, name = t["slug"], t["name"]
     src = f"who-helps/{slug}"
     sources = (t["sources"] + STATE_SOURCES + (CMS_SOURCES if t.get("home_health") else [])
-               + (CMS_HOSPICE_SOURCES if t.get("hospice") else []))
+               + (CMS_HOSPICE_SOURCES if t.get("hospice") else [])
+               + ([s | {"read": t["adult_day"]["read"]} for s in ADULT_DAY_SOURCES] if t.get("adult_day") else [])
+               + ([s | {"read": t["assisted_living"]["read"]} for s in ASSISTED_LIVING_SOURCES] if t.get("assisted_living") else []))
     order = [s["id"] for s in sources]
     for item in t["services"] + [t["coa"], t["asap"]] + ([t["vso"]] if t.get("vso") else []):
         missing = set(item["src"]) - set(order)
@@ -327,7 +412,7 @@ def page(t, all_listings=()):
                             "addressLocality": parts[-2], "addressRegion": "MA", "postalCode": v["address"].split()[-1]}}
     webpage = {
         "@type": "WebPage", "@id": f"{SITE}/{path}#webpage", "url": f"{SITE}/{path}",
-        "name": title, "description": desc, "dateModified": t["checked"],
+        "name": title, "description": desc, "dateModified": max([t["checked"]] + [t[k]["read"] for k in ("adult_day", "assisted_living") if t.get(k)]),
         "isPartOf": {"@id": f"{SITE}/#website"}, "publisher": {"@id": f"{SITE}/#organization"},
         "about": {"@type": "City", "name": name, "containedInPlace": {"@type": "State", "name": "Massachusetts"}},
         "mentions": [office(coa, "coa"), office(asap, "asap")] + ([vso_office(t)] if t.get("vso") else []),
@@ -383,8 +468,10 @@ def page(t, all_listings=()):
     out += vso_section(t, cite)
     out += home_health(t, cite)
     out += hospice(t, cite)
+    out += adult_day(t, cite)
     listed, join = listings(t, all_listings)
     out += listed
+    out += assisted_living(t, cite)
 
     out.append('        <h2>What to ask when you call</h2>\n        <ol>')
     for h, b in ASK:
@@ -392,7 +479,10 @@ def page(t, all_listings=()):
     out.append('        </ol>')
 
     out.append('        <h2>About this page</h2>')
-    out.append(f'        <p>NestLonger has not checked or referred these offices{", agencies or hospices" if t.get("hospice") else (" or agencies" if t.get("home_health") else "")}. The details are as the state{", CMS" if t.get("home_health") else ""} and the town list them on the date above; call to confirm before you go. To correct or remove a listing, email <a href="mailto:hello@nestlonger.com">hello@nestlonger.com</a>.</p>')
+    kinds = [k for k, key in [("agencies", "home_health"), ("hospices", "hospice"), ("adult day programs", "adult_day"),
+                              ("residences", "assisted_living")] if t.get(key)]
+    others = (", " + ", ".join(kinds[:-1]) if len(kinds) > 1 else "") + (f" or {kinds[-1]}" if kinds else "")
+    out.append(f'        <p>NestLonger has not checked or referred these offices{e(others)}. The details are as the state{", CMS" if t.get("home_health") else ""} and the town list them on the date above; call to confirm before you go. To correct or remove a listing, email <a href="mailto:hello@nestlonger.com">hello@nestlonger.com</a>.</p>')
     more = []
     if town_adu_exists(slug):
         more.append(f'<a href="../towns/{slug}.html">accessory dwelling unit rules in {e(name)}</a>')
@@ -404,7 +494,7 @@ def page(t, all_listings=()):
     out.append('      </div>')
     out.append('      <div class="nl-post-sources">\n        <h2>Sources</h2>\n        <ol>')
     for n, s in enumerate(sources, 1):
-        out.append(f'          <li id="src-{n}"><a href="{e(s["url"], quote=True)}">{e(s["name"])}</a>. Retrieved {bt.human(t["checked"])}.</li>')
+        out.append(f'          <li id="src-{n}"><a href="{e(s["url"], quote=True)}">{e(s["name"])}</a>. Retrieved {bt.human(s.get("read", t["checked"]))}.</li>')
     out.append('        </ol>\n      </div>')
     out.append(f"""      <div class="nl-post-cta">
         <div class="nl-post-cta-h">Not sure where to start?</div>

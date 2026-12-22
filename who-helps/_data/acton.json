@@ -668,5 +668,64 @@
         "phone": "(781) 707-9524"
       }
     ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "01720",
+    "programs": [
+      {
+        "id": "DVR9",
+        "name": "Cooperative Elder Services Inc",
+        "town": "Acton",
+        "phone": "(978) 318-0055",
+        "capacity": 48,
+        "miles": 0
+      },
+      {
+        "id": "D7UB",
+        "name": "Harvard Joyful Adult Health LLC",
+        "town": "Acton",
+        "phone": "(781) 999-2642",
+        "capacity": 96,
+        "miles": 0
+      },
+      {
+        "id": "D4PK",
+        "name": "Anew Health LLC",
+        "town": "Concord",
+        "phone": "(781) 333-0037",
+        "capacity": 216,
+        "miles": 4.0
+      },
+      {
+        "id": "D4EN",
+        "name": "Rising Sun Adult Day Healthcare",
+        "town": "Sudbury",
+        "phone": "(323) 854-0678",
+        "capacity": 102,
+        "miles": 7.0
+      },
+      {
+        "id": "D0OT",
+        "name": "Warm Home Adult Day Health Center LLC",
+        "town": "Sudbury",
+        "phone": "(626) 632-3343",
+        "capacity": 60,
+        "miles": 7.0
+      }
+    ]
+  },
+  "assisted_living": {
+    "read": "2026-12-22",
+    "list_date": "2026-12-17",
+    "residences": [
+      {
+        "name": "Benchmark Senior Living at Robbins Brook",
+        "phone": "(978) 264-4666",
+        "units": 79,
+        "special_care": 15
+      }
+    ]
   }
 }

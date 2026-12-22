@@ -315,5 +315,52 @@
         "phone": "(617) 969-6130"
       }
     ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "01770",
+    "programs": [
+      {
+        "id": "D8L7",
+        "name": "Zdorovie ADH Center",
+        "town": "Natick",
+        "phone": "(508) 650-0144",
+        "capacity": 84,
+        "miles": 3.9
+      },
+      {
+        "id": "D3R4",
+        "name": "Dia Feliz ADHC",
+        "town": "Framingham",
+        "phone": "(508) 270-1080",
+        "capacity": 118,
+        "miles": 4.8
+      },
+      {
+        "id": "D8PP",
+        "name": "Rainbow ADHC of Framingham, LLC",
+        "town": "Framingham",
+        "phone": "(301) 370-4714",
+        "capacity": 106,
+        "miles": 7.0
+      },
+      {
+        "id": "DGWH",
+        "name": "Liberty Adult Day Health",
+        "town": "Hopkinton",
+        "phone": "(508) 497-2300",
+        "capacity": 84,
+        "miles": 8.6
+      },
+      {
+        "id": "D4X6",
+        "name": "Rainbow ADHC of Needham Riverside, LLC",
+        "town": "Needham",
+        "phone": "(301) 370-4714",
+        "capacity": 132,
+        "miles": 8.6
+      }
+    ]
   }
 }

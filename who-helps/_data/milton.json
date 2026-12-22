@@ -981,5 +981,64 @@
         "phone": "(508) 756-7176"
       }
     ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "02186",
+    "programs": [
+      {
+        "id": "DG4W",
+        "name": "Forever Young Adult Day Health Center LLC",
+        "town": "Boston",
+        "phone": "(617) 792-9548",
+        "capacity": 71,
+        "miles": 2.5
+      },
+      {
+        "id": "DD76",
+        "name": "Fuente De Vida Adult Day Care Services LLC",
+        "town": "Boston",
+        "phone": "(617) 333-0050",
+        "capacity": 200,
+        "miles": 2.5
+      },
+      {
+        "id": "DO6M",
+        "name": "Margaret M Shea RN ADH",
+        "town": "Boston",
+        "phone": "(617) 298-7970",
+        "capacity": 42,
+        "miles": 2.5
+      },
+      {
+        "id": "DY7V",
+        "name": "Blue Hill Adult Day Health Center",
+        "town": "Boston",
+        "phone": "(617) 704-9444",
+        "capacity": 212,
+        "miles": 3.1
+      },
+      {
+        "id": "DAUK",
+        "name": "Greater Boston Adult Day Health Center",
+        "town": "Boston",
+        "phone": "(617) 514-6340",
+        "capacity": 125,
+        "miles": 3.1
+      }
+    ]
+  },
+  "assisted_living": {
+    "read": "2026-12-22",
+    "list_date": "2026-12-17",
+    "residences": [
+      {
+        "name": "Winter Valley Residences",
+        "phone": "(617) 698-3005",
+        "units": 16,
+        "special_care": 0
+      }
+    ]
   }
 }

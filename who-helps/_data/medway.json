@@ -60,6 +60,12 @@
       "src": [
         "town-tax"
       ]
+    },
+    {
+      "text": "The Oakland Cafe inside the center serves home-cooked lunches Tuesday and Thursday from 11:30 a.m. to 12:45 p.m., with sign-up by phone or in person, and a made-to-order breakfast Wednesday from 8:00 to 9:15 a.m., walk-ins welcome. Adults of any age can use the center.",
+      "src": [
+        "town"
+      ]
     }
   ],
   "asap": {
@@ -585,6 +591,65 @@
         "city": "Milford",
         "state": "MA",
         "phone": "(508) 473-0862"
+      }
+    ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "02053",
+    "programs": [
+      {
+        "id": "D037",
+        "name": "Blaire House of Milford Adult Day Health",
+        "town": "Milford",
+        "phone": "(508) 482-7222",
+        "capacity": 81,
+        "miles": 4.7
+      },
+      {
+        "id": "DGWH",
+        "name": "Liberty Adult Day Health",
+        "town": "Hopkinton",
+        "phone": "(508) 497-2300",
+        "capacity": 84,
+        "miles": 7.3
+      },
+      {
+        "id": "D3R4",
+        "name": "Dia Feliz ADHC",
+        "town": "Framingham",
+        "phone": "(508) 270-1080",
+        "capacity": 118,
+        "miles": 8.7
+      },
+      {
+        "id": "D8L7",
+        "name": "Zdorovie ADH Center",
+        "town": "Natick",
+        "phone": "(508) 650-0144",
+        "capacity": 84,
+        "miles": 9.8
+      },
+      {
+        "id": "D8PP",
+        "name": "Rainbow ADHC of Framingham, LLC",
+        "town": "Framingham",
+        "phone": "(301) 370-4714",
+        "capacity": 106,
+        "miles": 11.3
+      }
+    ]
+  },
+  "assisted_living": {
+    "read": "2026-12-22",
+    "list_date": "2026-12-17",
+    "residences": [
+      {
+        "name": "Whitney Place at Medway",
+        "phone": "(508) 614-8605",
+        "units": 100,
+        "special_care": 40
       }
     ]
   }

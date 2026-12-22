@@ -416,5 +416,64 @@
         "phone": "(774) 419-2029"
       }
     ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "02061",
+    "programs": [
+      {
+        "id": "DC72",
+        "name": "Enriched Adult Day Care Inc",
+        "town": "Hanover",
+        "phone": "(774) 444-6389",
+        "capacity": 35,
+        "miles": 3.5
+      },
+      {
+        "id": "DZRY",
+        "name": "Active Day of Hingham",
+        "town": "Weymouth",
+        "phone": "(781) 749-1310",
+        "capacity": 101,
+        "miles": 6.5
+      },
+      {
+        "id": "D3P2",
+        "name": "Carepro Adult Day Health",
+        "town": "Weymouth",
+        "phone": "(781) 340-7811",
+        "capacity": 36,
+        "miles": 6.8
+      },
+      {
+        "id": "DKFV",
+        "name": "Mai-Ly Adult Day Health",
+        "town": "Weymouth",
+        "phone": "(781) 399-8044",
+        "capacity": 72,
+        "miles": 8.6
+      },
+      {
+        "id": "DKJX",
+        "name": "A Joyful Adult Health Care Center",
+        "town": "Braintree",
+        "phone": "(781) 999-2642",
+        "capacity": 120,
+        "miles": 9.8
+      }
+    ]
+  },
+  "assisted_living": {
+    "read": "2026-12-22",
+    "list_date": "2026-12-17",
+    "residences": [
+      {
+        "name": "The Cordwainer",
+        "phone": "(781) 871-5550",
+        "units": 54,
+        "special_care": 54
+      }
+    ]
   }
 }

@@ -563,5 +563,52 @@
         "phone": "(774) 419-2029"
       }
     ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "02347",
+    "programs": [
+      {
+        "id": "DWRI",
+        "name": "Countryside Adult Day Health Program",
+        "town": "Raynham",
+        "phone": "(508) 822-6603",
+        "capacity": 35,
+        "miles": 8.7
+      },
+      {
+        "id": "DDQK",
+        "name": "Active Day of New Bedford",
+        "town": "New Bedford",
+        "phone": "(508) 998-8100",
+        "capacity": 95,
+        "miles": 9.1
+      },
+      {
+        "id": "DLJG",
+        "name": "Active Day of New Bedford - Capeway",
+        "town": "New Bedford",
+        "phone": "(508) 985-9076",
+        "capacity": 122,
+        "miles": 9.1
+      },
+      {
+        "id": "D7ML",
+        "name": "Active Day of Taunton",
+        "town": "Taunton",
+        "phone": "(508) 880-3000",
+        "capacity": 70,
+        "miles": 9.8
+      },
+      {
+        "id": "DYC3",
+        "name": "Happy Health Center",
+        "town": "Taunton",
+        "phone": "(508) 258-7500",
+        "capacity": 130,
+        "miles": 9.8
+      }
+    ]
   }
 }

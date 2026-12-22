@@ -477,5 +477,52 @@
         "phone": "(781) 341-4145"
       }
     ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "02715",
+    "programs": [
+      {
+        "id": "D2QD",
+        "name": "Bridgeview Adult Day Health",
+        "town": "Fall River",
+        "phone": "(508) 673-1290",
+        "capacity": 72,
+        "miles": 6.0
+      },
+      {
+        "id": "D7ML",
+        "name": "Active Day of Taunton",
+        "town": "Taunton",
+        "phone": "(508) 880-3000",
+        "capacity": 70,
+        "miles": 7.4
+      },
+      {
+        "id": "DYC3",
+        "name": "Happy Health Center",
+        "town": "Taunton",
+        "phone": "(508) 258-7500",
+        "capacity": 130,
+        "miles": 7.4
+      },
+      {
+        "id": "D3RL",
+        "name": "Wise Adult Day Health Services",
+        "town": "Taunton",
+        "phone": "(508) 880-0202",
+        "capacity": 48,
+        "miles": 7.4
+      },
+      {
+        "id": "D9C8",
+        "name": "Cornerstone Adult Day Health Program",
+        "town": "Fall River",
+        "phone": "(508) 324-4208",
+        "capacity": 48,
+        "miles": 7.9
+      }
+    ]
   }
 }

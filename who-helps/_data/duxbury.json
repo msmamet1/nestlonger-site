@@ -472,5 +472,70 @@
         "phone": "(508) 473-0862"
       }
     ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "02332",
+    "programs": [
+      {
+        "id": "DC72",
+        "name": "Enriched Adult Day Care Inc",
+        "town": "Hanover",
+        "phone": "(774) 444-6389",
+        "capacity": 35,
+        "miles": 9.4
+      },
+      {
+        "id": "D7MG",
+        "name": "Active Day of Plymouth",
+        "town": "Plymouth",
+        "phone": "(508) 747-3332",
+        "capacity": 45,
+        "miles": 11.9
+      },
+      {
+        "id": "D3P2",
+        "name": "Carepro Adult Day Health",
+        "town": "Weymouth",
+        "phone": "(781) 340-7811",
+        "capacity": 36,
+        "miles": 15.2
+      },
+      {
+        "id": "DQV6",
+        "name": "South Shore Haitian Adult Day Health / Paradi Ayisye",
+        "town": "Brockton",
+        "phone": "(508) 232-3611",
+        "capacity": 150,
+        "miles": 15.3
+      },
+      {
+        "id": "DZRY",
+        "name": "Active Day of Hingham",
+        "town": "Weymouth",
+        "phone": "(781) 749-1310",
+        "capacity": 101,
+        "miles": 16.3
+      }
+    ]
+  },
+  "assisted_living": {
+    "read": "2026-12-22",
+    "list_date": "2026-12-17",
+    "residences": [
+      {
+        "name": "Allerton House at The Village at Duxbury",
+        "phone": "(781) 585-2334",
+        "units": 34,
+        "special_care": 0
+      },
+      {
+        "name": "Duxbury House at The Village Memory Care Residence",
+        "phone": "(914) 339-2100",
+        "units": 24,
+        "special_care": 24
+      }
+    ]
   }
 }

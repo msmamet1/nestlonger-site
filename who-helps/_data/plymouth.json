@@ -732,5 +732,82 @@
         "phone": "(781) 707-9524"
       }
     ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "02360",
+    "programs": [
+      {
+        "id": "D7MG",
+        "name": "Active Day of Plymouth",
+        "town": "Plymouth",
+        "phone": "(508) 747-3332",
+        "capacity": 45,
+        "miles": 0
+      },
+      {
+        "id": "DHXJ",
+        "name": "Gateway Adult Center",
+        "town": "Wareham",
+        "phone": "(508) 291-3232",
+        "capacity": 34,
+        "miles": 9.7
+      },
+      {
+        "id": "DK8V",
+        "name": "Seaview Adult Day Health",
+        "town": "Mashpee",
+        "phone": "(774) 361-6623",
+        "capacity": 47,
+        "miles": 19.6
+      },
+      {
+        "id": "DC72",
+        "name": "Enriched Adult Day Care Inc",
+        "town": "Hanover",
+        "phone": "(774) 444-6389",
+        "capacity": 35,
+        "miles": 20.3
+      },
+      {
+        "id": "DDQK",
+        "name": "Active Day of New Bedford",
+        "town": "New Bedford",
+        "phone": "(508) 998-8100",
+        "capacity": 95,
+        "miles": 20.4
+      }
+    ]
+  },
+  "assisted_living": {
+    "read": "2026-12-22",
+    "list_date": "2026-12-17",
+    "residences": [
+      {
+        "name": "Benchmark Senior Living at Plymouth Crossings",
+        "phone": "(508) 503-1457",
+        "units": 57,
+        "special_care": 16
+      },
+      {
+        "name": "Laurelwood at The Pinehills",
+        "phone": "(508) 927-6346",
+        "units": 80,
+        "special_care": 29
+      },
+      {
+        "name": "Stafford Hill",
+        "phone": "(508) 830-9990",
+        "units": 86,
+        "special_care": 25
+      },
+      {
+        "name": "Sunrise of Plymouth Beach",
+        "phone": "(508) 746-9733",
+        "units": 87,
+        "special_care": 29
+      }
+    ]
   }
 }

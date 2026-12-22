@@ -408,5 +408,52 @@
         "phone": "(781) 341-4145"
       }
     ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "02045",
+    "programs": [
+      {
+        "id": "DKFV",
+        "name": "Mai-Ly Adult Day Health",
+        "town": "Weymouth",
+        "phone": "(781) 399-8044",
+        "capacity": 72,
+        "miles": 4.4
+      },
+      {
+        "id": "DZRY",
+        "name": "Active Day of Hingham",
+        "town": "Weymouth",
+        "phone": "(781) 749-1310",
+        "capacity": 101,
+        "miles": 5.7
+      },
+      {
+        "id": "DA7X",
+        "name": "Clarity of Mind Adult Day Program",
+        "town": "Quincy",
+        "phone": "(781) 526-7440",
+        "capacity": 33,
+        "miles": 7.6
+      },
+      {
+        "id": "DD4U",
+        "name": "Rainbow ADHC of Germantown, LLC",
+        "town": "Quincy",
+        "phone": "(301) 370-4714",
+        "capacity": 72,
+        "miles": 7.6
+      },
+      {
+        "id": "DE1F",
+        "name": "Rainbow Adult Day Health Care Center of Quincy LLC",
+        "town": "Quincy",
+        "phone": "(301) 370-4714",
+        "capacity": 195,
+        "miles": 7.6
+      }
+    ]
   }
 }

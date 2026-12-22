@@ -670,5 +670,64 @@
         "phone": "(781) 707-9524"
       }
     ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "01730",
+    "programs": [
+      {
+        "id": "DS88",
+        "name": "Rainbow Adult Day Healthcare Center of Waltham",
+        "town": "Bedford",
+        "phone": "(781) 790-1503",
+        "capacity": 120,
+        "miles": 0
+      },
+      {
+        "id": "DII5",
+        "name": "Cooperative Elder Services Inc",
+        "town": "Burlington",
+        "phone": "(781) 270-0339",
+        "capacity": 38,
+        "miles": 4.1
+      },
+      {
+        "id": "DBKC",
+        "name": "Gracious Home Adult Day Health Care Center",
+        "town": "Burlington",
+        "phone": "(781) 698-5627",
+        "capacity": 108,
+        "miles": 4.1
+      },
+      {
+        "id": "D6BY",
+        "name": "Happy Life Adult Day Health",
+        "town": "Burlington",
+        "phone": "(781) 757-2223",
+        "capacity": 165,
+        "miles": 4.1
+      },
+      {
+        "id": "D4PK",
+        "name": "Anew Health LLC",
+        "town": "Concord",
+        "phone": "(781) 333-0037",
+        "capacity": 216,
+        "miles": 4.9
+      }
+    ]
+  },
+  "assisted_living": {
+    "read": "2026-12-22",
+    "list_date": "2026-12-17",
+    "residences": [
+      {
+        "name": "The Residence at Bedford",
+        "phone": "(781) 226-2002",
+        "units": 92,
+        "special_care": 26
+      }
+    ]
   }
 }

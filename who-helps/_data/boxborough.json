@@ -388,5 +388,52 @@
         "phone": "(781) 707-9524"
       }
     ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "01719",
+    "programs": [
+      {
+        "id": "DVR9",
+        "name": "Cooperative Elder Services Inc",
+        "town": "Acton",
+        "phone": "(978) 318-0055",
+        "capacity": 48,
+        "miles": 4.2
+      },
+      {
+        "id": "D7UB",
+        "name": "Harvard Joyful Adult Health LLC",
+        "town": "Acton",
+        "phone": "(781) 999-2642",
+        "capacity": 96,
+        "miles": 4.2
+      },
+      {
+        "id": "D4ZK",
+        "name": "Millennium Home Adult Day Healthcare",
+        "town": "Westford",
+        "phone": "(978) 213-4900",
+        "capacity": 120,
+        "miles": 8.0
+      },
+      {
+        "id": "D4PK",
+        "name": "Anew Health LLC",
+        "town": "Concord",
+        "phone": "(781) 333-0037",
+        "capacity": 216,
+        "miles": 8.1
+      },
+      {
+        "id": "D4EN",
+        "name": "Rising Sun Adult Day Healthcare",
+        "town": "Sudbury",
+        "phone": "(323) 854-0678",
+        "capacity": 102,
+        "miles": 8.7
+      }
+    ]
   }
 }

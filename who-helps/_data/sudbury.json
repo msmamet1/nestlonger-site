@@ -713,5 +713,70 @@
         "phone": "(781) 707-9524"
       }
     ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "01776",
+    "programs": [
+      {
+        "id": "D4EN",
+        "name": "Rising Sun Adult Day Healthcare",
+        "town": "Sudbury",
+        "phone": "(323) 854-0678",
+        "capacity": 102,
+        "miles": 0
+      },
+      {
+        "id": "D0OT",
+        "name": "Warm Home Adult Day Health Center LLC",
+        "town": "Sudbury",
+        "phone": "(626) 632-3343",
+        "capacity": 60,
+        "miles": 0
+      },
+      {
+        "id": "D8PP",
+        "name": "Rainbow ADHC of Framingham, LLC",
+        "town": "Framingham",
+        "phone": "(301) 370-4714",
+        "capacity": 106,
+        "miles": 4.5
+      },
+      {
+        "id": "D4PK",
+        "name": "Anew Health LLC",
+        "town": "Concord",
+        "phone": "(781) 333-0037",
+        "capacity": 216,
+        "miles": 6.2
+      },
+      {
+        "id": "DZE4",
+        "name": "Agingwell Adult Day Health Center",
+        "town": "Marlborough",
+        "phone": "(508) 485-7700",
+        "capacity": 192,
+        "miles": 6.8
+      }
+    ]
+  },
+  "assisted_living": {
+    "read": "2026-12-22",
+    "list_date": "2026-12-17",
+    "residences": [
+      {
+        "name": "Bridges by EPOCH at Sudbury",
+        "phone": "(978) 261-7007",
+        "units": 48,
+        "special_care": 48
+      },
+      {
+        "name": "Orchard Hill",
+        "phone": "(978) 218-3004",
+        "units": 45,
+        "special_care": 0
+      }
+    ]
   }
 }

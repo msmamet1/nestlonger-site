@@ -651,5 +651,52 @@
         "phone": "(508) 756-7176"
       }
     ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "02478",
+    "programs": [
+      {
+        "id": "DALP",
+        "name": "2nd Home Adult Day Health Care",
+        "town": "Watertown",
+        "phone": "(617) 924-1212",
+        "capacity": 119,
+        "miles": 1.8
+      },
+      {
+        "id": "DGDQ",
+        "name": "Arevik Adult Day Health Care",
+        "town": "Watertown",
+        "phone": "(617) 924-5900",
+        "capacity": 98,
+        "miles": 1.8
+      },
+      {
+        "id": "D4WG",
+        "name": "Cooperative Elder Services, Inc",
+        "town": "Arlington",
+        "phone": "(781) 641-1018",
+        "capacity": 59,
+        "miles": 2.2
+      },
+      {
+        "id": "DPES",
+        "name": "Zdorovie Community Center",
+        "town": "Newton",
+        "phone": "(617) 916-0878",
+        "capacity": 65,
+        "miles": 2.9
+      },
+      {
+        "id": "DEE6",
+        "name": "Zdorovie Elder Care",
+        "town": "Newton",
+        "phone": "(781) 449-9855",
+        "capacity": 84,
+        "miles": 2.9
+      }
+    ]
   }
 }

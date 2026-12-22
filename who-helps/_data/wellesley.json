@@ -711,5 +711,64 @@
         "phone": "(781) 707-9524"
       }
     ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "02482",
+    "programs": [
+      {
+        "id": "D8L7",
+        "name": "Zdorovie ADH Center",
+        "town": "Natick",
+        "phone": "(508) 650-0144",
+        "capacity": 84,
+        "miles": 2.7
+      },
+      {
+        "id": "D4X6",
+        "name": "Rainbow ADHC of Needham Riverside, LLC",
+        "town": "Needham",
+        "phone": "(301) 370-4714",
+        "capacity": 132,
+        "miles": 3.4
+      },
+      {
+        "id": "DOO9",
+        "name": "Zdorovie ADH Needham",
+        "town": "Needham",
+        "phone": "(781) 449-7855",
+        "capacity": 84,
+        "miles": 3.4
+      },
+      {
+        "id": "DYS3",
+        "name": "Newton Gardens at Serenity Care",
+        "town": "Newton",
+        "phone": "(413) 627-9772",
+        "capacity": 60,
+        "miles": 4.2
+      },
+      {
+        "id": "DH1V",
+        "name": "Delightful ADHC",
+        "town": "Newton",
+        "phone": "(781) 354-1973",
+        "capacity": 106,
+        "miles": 4.4
+      }
+    ]
+  },
+  "assisted_living": {
+    "read": "2026-12-22",
+    "list_date": "2026-12-17",
+    "residences": [
+      {
+        "name": "Waterstone at Wellesley",
+        "phone": "(781) 235-1614",
+        "units": 52,
+        "special_care": 0
+      }
+    ]
   }
 }

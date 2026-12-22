@@ -379,5 +379,52 @@
         "phone": "(781) 707-9524"
       }
     ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "01451",
+    "programs": [
+      {
+        "id": "DVR9",
+        "name": "Cooperative Elder Services Inc",
+        "town": "Acton",
+        "phone": "(978) 318-0055",
+        "capacity": 48,
+        "miles": 6.7
+      },
+      {
+        "id": "D7UB",
+        "name": "Harvard Joyful Adult Health LLC",
+        "town": "Acton",
+        "phone": "(781) 999-2642",
+        "capacity": 96,
+        "miles": 6.7
+      },
+      {
+        "id": "D4ZK",
+        "name": "Millennium Home Adult Day Healthcare",
+        "town": "Westford",
+        "phone": "(978) 213-4900",
+        "capacity": 120,
+        "miles": 8.7
+      },
+      {
+        "id": "DGSM",
+        "name": "Abba Adult Day Health LLC",
+        "town": "Leominster",
+        "phone": "(508) 996-7098",
+        "capacity": 88,
+        "miles": 10.0
+      },
+      {
+        "id": "DTTC",
+        "name": "Hillview Adult Day Health Center",
+        "town": "Leominster",
+        "phone": "(978) 537-1661",
+        "capacity": 60,
+        "miles": 10.0
+      }
+    ]
   }
 }

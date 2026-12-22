@@ -695,5 +695,64 @@
         "phone": "(781) 643-6090"
       }
     ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "01880",
+    "programs": [
+      {
+        "id": "DCJP",
+        "name": "The Community Family - Dutton Center",
+        "town": "Wakefield",
+        "phone": "(781) 246-2820",
+        "capacity": 48,
+        "miles": 0
+      },
+      {
+        "id": "DA23",
+        "name": "A Joyful Adult Health Care Center LLC",
+        "town": "Woburn",
+        "phone": "(781) 999-2642",
+        "capacity": 126,
+        "miles": 4.7
+      },
+      {
+        "id": "D6CR",
+        "name": "Evergreen Adult Day Health Center",
+        "town": "Woburn",
+        "phone": "(339) 645-0674",
+        "capacity": 110,
+        "miles": 4.7
+      },
+      {
+        "id": "DMED",
+        "name": "North Shore Haitian Adult Day Health / La Source",
+        "town": "Malden",
+        "phone": "(781) 605-1943",
+        "capacity": 125,
+        "miles": 5.2
+      },
+      {
+        "id": "DKC4",
+        "name": "Rainbow Adult Day Center, Inc",
+        "town": "Peabody",
+        "phone": "(978) 531-2499",
+        "capacity": 90,
+        "miles": 5.2
+      }
+    ]
+  },
+  "assisted_living": {
+    "read": "2026-12-22",
+    "list_date": "2026-12-17",
+    "residences": [
+      {
+        "name": "Brightview Wakefield",
+        "phone": "(781) 486-4422",
+        "units": 69,
+        "special_care": 27
+      }
+    ]
   }
 }
