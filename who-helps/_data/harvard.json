@@ -1,0 +1,383 @@
+{
+  "slug": "harvard",
+  "name": "Harvard",
+  "region": "MetroWest",
+  "checked": "2026-12-21",
+  "release": "staged",
+  "summary": "Harvard's Council on Aging runs the senior center on Lancaster County Road, and Minuteman Senior Services in Burlington is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Harvard Council on Aging",
+    "listed_as": "Harvard Senior Center",
+    "address": "16 Lancaster County Road, Harvard, MA 01451",
+    "phone": "(978) 456-4120",
+    "url": "https://www.harvard-ma.gov/313/Council-on-Aging",
+    "hours": "Monday to Friday 9:00 a.m. to 3:00 p.m.",
+    "src": [
+      "state-coa",
+      "town"
+    ]
+  },
+  "services": [
+    {
+      "text": "A licensed social worker and two outreach coordinators help Harvard residents and their families with health and aging questions, make home visits on a regular basis and refer them to other services; call 978-456-4120.",
+      "src": [
+        "town-outreach"
+      ]
+    },
+    {
+      "text": "The MART and Council on Aging vans carry older residents and people with a permanent or temporary disability. Medical appointments come first, and groceries, haircuts and other errands may be possible; the fee depends on the distance.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "Harvard Help, a volunteer group, drives when the vans are not available; the Council on Aging schedules it. Its drivers and the van drivers cannot come into a doctor's office, so a parent having sedation or eye dilation needs someone to escort them home.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "Meals on Wheels reaches homebound residents over 60 on Tuesdays and Thursdays around noon, with a suggested donation of $2 a meal. Arrange it with the Council on Aging or with Minuteman Senior Services at 888-222-6171.",
+      "src": [
+        "town-meals"
+      ]
+    },
+    {
+      "text": "The town nurse holds drop-in hours on the third Thursday of the month, 11:30 a.m. to 12:30 p.m., for blood pressure checks, diet information, medication review and help finding community resources.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "The Harvard Energy Assistance Team, a local fund for low-income residents, pays the gas, oil or electric company directly. It takes applications from November 1, 2026 through March 31, 2027.",
+      "src": [
+        "town-heat"
+      ]
+    },
+    {
+      "text": "Homeowners over 60 can work for the town to earn up to $1,500 off a property tax bill, and must reapply every year. A separate Elderly and Disabled Taxation Aid Fund, paid for by donations, helps with property taxes; its committee includes the Council on Aging director.",
+      "src": [
+        "town-tax",
+        "town-aid"
+      ]
+    }
+  ],
+  "asap": {
+    "name": "Minuteman Senior Services",
+    "address": "One Burlington Woods, Suite 101, Burlington, MA 01803",
+    "phone": "(781) 272-7177",
+    "url": "https://www.minutemansenior.org/",
+    "src": [
+      "state-asap"
+    ]
+  },
+  "vso": {
+    "office_serving": "Harvard (01451)",
+    "address": "16 Lancaster County Road, Harvard, MA 01451",
+    "phone": "(978) 456-4120",
+    "ext": "107",
+    "read": "2026-12-21",
+    "src": [
+      "town-vets",
+      "state-vso"
+    ]
+  },
+  "sources": [
+    {
+      "id": "town",
+      "name": "Town of Harvard, Council on Aging, harvard-ma.gov",
+      "url": "https://www.harvard-ma.gov/313/Council-on-Aging"
+    },
+    {
+      "id": "town-outreach",
+      "name": "Town of Harvard, \"Outreach Services\", harvard-ma.gov",
+      "url": "https://www.harvard-ma.gov/326/Outreach-Services"
+    },
+    {
+      "id": "town-rides",
+      "name": "Town of Harvard, \"Transportation\", harvard-ma.gov",
+      "url": "https://www.harvard-ma.gov/324/Transportation"
+    },
+    {
+      "id": "town-meals",
+      "name": "Town of Harvard, \"Meals on Wheels\", harvard-ma.gov",
+      "url": "https://www.harvard-ma.gov/330/Meals-on-Wheels"
+    },
+    {
+      "id": "town-heat",
+      "name": "Town of Harvard, \"Harvard Energy Assistance Team\" guidelines, 2026-2027, harvard-ma.gov",
+      "url": "https://www.harvard-ma.gov/DocumentCenter/View/295/Fuel---Local-HEAT-Program-PDF"
+    },
+    {
+      "id": "town-tax",
+      "name": "Town of Harvard, \"Senior Tax Work-Off Program\", harvard-ma.gov",
+      "url": "https://www.harvard-ma.gov/325/Senior-Tax-Work-Off-Program"
+    },
+    {
+      "id": "town-aid",
+      "name": "Town of Harvard, \"Elderly & Disabled Taxation Aid Committee\", harvard-ma.gov",
+      "url": "https://www.harvard-ma.gov/184/Elderly-Disabled-Taxation-Aid-Committee"
+    },
+    {
+      "id": "town-vets",
+      "name": "Town of Harvard, Staff Directory, \"Veterans' Services Agent\", harvard-ma.gov",
+      "url": "https://www.harvard-ma.gov/directory.aspx?did=61"
+    }
+  ],
+  "home_health": {
+    "read": "2026-12-21",
+    "dataset_modified": "2026-09-21",
+    "zips": [
+      "01451"
+    ],
+    "agencies": [
+      {
+        "ccn": "227552",
+        "name": "BAYADA Home Health Care, Inc",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 853-4100",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227003",
+        "name": "Care Central VNA & Hospice Inc",
+        "city": "Gardner",
+        "state": "MA",
+        "phone": "(978) 632-1230",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227269",
+        "name": "Caretenders",
+        "city": "Needham Heights",
+        "state": "MA",
+        "phone": "(617) 332-5015",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227475",
+        "name": "Elara Caring",
+        "city": "Braintree",
+        "state": "MA",
+        "phone": "(617) 969-7517",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "5",
+        "star_note": null
+      },
+      {
+        "ccn": "227072",
+        "name": "Emerson Hospital Home Care Program",
+        "city": "Concord",
+        "state": "MA",
+        "phone": "(978) 287-8300",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227611",
+        "name": "Encompass Health Home Health",
+        "city": "Ludlow",
+        "state": "MA",
+        "phone": "(413) 610-2324",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227009",
+        "name": "Health Alliance Home Health and Hospice",
+        "city": "Leominster",
+        "state": "MA",
+        "phone": "(978) 708-6513",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227569",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227666",
+        "name": "Preferred Transitions Home Health Care Inc",
+        "city": "Milford",
+        "state": "MA",
+        "phone": "(978) 352-6640",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227098",
+        "name": "VNA Care Network",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(800) 728-1862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227456",
+        "name": "West River Home Health",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 707-9578",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      }
+    ]
+  },
+  "hospice": {
+    "read": "2026-12-21",
+    "dataset_modified": "2026-11-05",
+    "zips": [
+      "01451"
+    ],
+    "hospices": [
+      {
+        "ccn": "221566",
+        "name": "Ascend Hospice",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 229-8390"
+      },
+      {
+        "ccn": "221580",
+        "name": "Beacon Hospice, an Amedisys Company",
+        "city": "Leominster",
+        "state": "MA",
+        "phone": "(978) 466-7890"
+      },
+      {
+        "ccn": "221586",
+        "name": "Brookhaven Hospice",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 820-4800"
+      },
+      {
+        "ccn": "221522",
+        "name": "Care Dimensions, Inc",
+        "city": "Danvers",
+        "state": "MA",
+        "phone": "(978) 822-3846"
+      },
+      {
+        "ccn": "221582",
+        "name": "Compassionate Care Hospice",
+        "city": "Woburn",
+        "state": "MA",
+        "phone": "(781) 935-5550"
+      },
+      {
+        "ccn": "221560",
+        "name": "Compassus - Greater Western Massachusetts",
+        "city": "Auburn",
+        "state": "MA",
+        "phone": "(508) 845-2379"
+      },
+      {
+        "ccn": "221513",
+        "name": "VNA Care Hospice Inc",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 756-7176"
+      },
+      {
+        "ccn": "221604",
+        "name": "West River Hospice",
+        "city": "Needham",
+        "state": "MA",
+        "phone": "(781) 707-9524"
+      }
+    ]
+  }
+}

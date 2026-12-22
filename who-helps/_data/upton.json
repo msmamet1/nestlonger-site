@@ -1,0 +1,407 @@
+{
+  "slug": "upton",
+  "name": "Upton",
+  "region": "MetroWest",
+  "checked": "2026-12-21",
+  "release": "staged",
+  "summary": "Upton's Elder & Social Services department, advised by the Council on Aging, works from the Upton Community Center on Milford Street, and Tri-Valley in Dudley is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Upton Elder & Social Services (Council on Aging)",
+    "listed_as": "Upton Senior Center, at 2 Farm Street",
+    "address": "9 Milford Street, Upton, MA 01568",
+    "phone": "(508) 529-4558",
+    "url": "https://www.uptonma.gov/392/Council-on-Aging",
+    "hours": "Monday to Friday 9:00 a.m. to 4:00 p.m., weather and staff permitting",
+    "src": [
+      "state-coa",
+      "town",
+      "town-dir"
+    ]
+  },
+  "services": [
+    {
+      "text": "Rides for Upton residents 60 and older or with a disability run Monday to Friday, 9:30 a.m. to 3:00 p.m., booked at least 48 hours ahead at 508-529-4558. The fare each way is $1 in Upton, $2 to nearby towns such as Milford, Grafton and Westborough, and $3 to Worcester and Franklin.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "The vans have wheelchair lifts and the service is curb to curb. Someone who cannot walk without help, uses a manual wheelchair or has a cognitive impairment must bring a companion.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "The Social Services Coordinator makes home visits and sees people at the office, and helps with fuel assistance, SNAP and MassHealth applications.",
+      "src": [
+        "town-social",
+        "town-fuel"
+      ]
+    },
+    {
+      "text": "A certified SHINE counselor is on staff Monday through Friday for Medicare questions; call 508-529-4558. The regional SHINE office is at 508-422-9931.",
+      "src": [
+        "town-shine"
+      ]
+    },
+    {
+      "text": "The Upton Community Center Food Pantry is open Mondays 9:30 to 11:30 a.m., Wednesdays 12 to 3 p.m. and Fridays 10 a.m. to 1 p.m.; residents may use it once a week.",
+      "src": [
+        "town-food"
+      ]
+    },
+    {
+      "text": "The center lists podiatry clinics every other month by appointment, a monthly blood pressure clinic, yearly flu shot clinics and income tax help through the AARP tax program.",
+      "src": [
+        "town-social"
+      ]
+    },
+    {
+      "text": "The Senior and Veterans' Property Tax Work-Off Abatement lets a homeowner 60 or older, or a veteran of any age, work for the town toward the real estate tax bill; the Council on Aging handles the paperwork.",
+      "src": [
+        "town-tax"
+      ]
+    }
+  ],
+  "asap": {
+    "name": "Tri-Valley, Inc.",
+    "address": "10 Mill Street, Dudley, MA 01571",
+    "phone": "(508) 949-6640",
+    "url": "https://www.trivalleyinc.org/",
+    "src": [
+      "state-asap"
+    ]
+  },
+  "vso": {
+    "office_serving": "Upton (01568)",
+    "address": "1 Main Street, Room G03, Upton, MA 01568",
+    "phone": "(508) 529-6723",
+    "building": "Town Hall",
+    "read": "2026-12-21",
+    "src": [
+      "state-vso",
+      "town-vets"
+    ]
+  },
+  "sources": [
+    {
+      "id": "town",
+      "name": "Town of Upton, \"Elder & Social Services (Council on Aging)\", uptonma.gov",
+      "url": "https://www.uptonma.gov/392/Council-on-Aging"
+    },
+    {
+      "id": "town-dir",
+      "name": "Town of Upton, Staff Directory, \"Council on Aging\", uptonma.gov",
+      "url": "https://www.uptonma.gov/directory.aspx?did=45"
+    },
+    {
+      "id": "town-rides",
+      "name": "Town of Upton, \"Upton Community Center Transportation Rules and Information\", uptonma.gov",
+      "url": "https://www.uptonma.gov/478"
+    },
+    {
+      "id": "town-social",
+      "name": "Town of Upton, \"Social Services\", uptonma.gov",
+      "url": "https://www.uptonma.gov/477/Social-Services"
+    },
+    {
+      "id": "town-fuel",
+      "name": "Town of Upton, \"Fuel Assistance, SNAP, & other services\", uptonma.gov",
+      "url": "https://www.uptonma.gov/461/Fuel-Assistance-SNAP-other-services"
+    },
+    {
+      "id": "town-shine",
+      "name": "Town of Upton, \"Serving the Health Insurance Needs of Everyone (SHINE)\", uptonma.gov",
+      "url": "https://www.uptonma.gov/474"
+    },
+    {
+      "id": "town-food",
+      "name": "Town of Upton, \"Upton Community Center Food Pantry\", uptonma.gov",
+      "url": "https://www.uptonma.gov/459/Upton-Community-Center-Food-Pantry"
+    },
+    {
+      "id": "town-tax",
+      "name": "Town of Upton, \"Senior & Veterans' Property Tax Work-Off Abatement\", uptonma.gov",
+      "url": "https://www.uptonma.gov/378"
+    },
+    {
+      "id": "town-vets",
+      "name": "Town of Upton, \"Veterans Services / Veterans Graves\", uptonma.gov",
+      "url": "https://www.uptonma.gov/278/Veterans-Services-Veterans-Graves"
+    }
+  ],
+  "home_health": {
+    "read": "2026-12-21",
+    "dataset_modified": "2026-09-21",
+    "zips": [
+      "01568"
+    ],
+    "agencies": [
+      {
+        "ccn": "227407",
+        "name": "Aveanna Healthcare",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 421-6800",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227552",
+        "name": "BAYADA Home Health Care, Inc",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 853-4100",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227003",
+        "name": "Care Central VNA & Hospice Inc",
+        "city": "Gardner",
+        "state": "MA",
+        "phone": "(978) 632-1230",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227269",
+        "name": "Caretenders",
+        "city": "Needham Heights",
+        "state": "MA",
+        "phone": "(617) 332-5015",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227479",
+        "name": "CenterWell Home Health",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 481-4930",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227602",
+        "name": "Complete VNA",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 244-1530",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227475",
+        "name": "Elara Caring",
+        "city": "Braintree",
+        "state": "MA",
+        "phone": "(617) 969-7517",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "5",
+        "star_note": null
+      },
+      {
+        "ccn": "227050",
+        "name": "Metrowest HomeCare and Hospice, an Amedisys Company",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 383-7000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227139",
+        "name": "Natick Walpole Visiting Nurse Association",
+        "city": "Walpole",
+        "state": "MA",
+        "phone": "(508) 668-1066",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227569",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227666",
+        "name": "Preferred Transitions Home Health Care Inc",
+        "city": "Milford",
+        "state": "MA",
+        "phone": "(978) 352-6640",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227063",
+        "name": "VNA and Hospice of Greater Milford",
+        "city": "Milford",
+        "state": "MA",
+        "phone": "(508) 473-0862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227098",
+        "name": "VNA Care Network",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(800) 728-1862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      }
+    ]
+  },
+  "hospice": {
+    "read": "2026-12-21",
+    "dataset_modified": "2026-11-05",
+    "zips": [
+      "01568"
+    ],
+    "hospices": [
+      {
+        "ccn": "221576",
+        "name": "Hospice Services of Western & Central Mass",
+        "city": "Feeding Hills",
+        "state": "MA",
+        "phone": "(413) 786-4004"
+      },
+      {
+        "ccn": "221504",
+        "name": "Metrowest HomeCare and Hospice, an Amedisys Compan",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 383-7000"
+      },
+      {
+        "ccn": "221563",
+        "name": "New England Hospice II, LLC",
+        "city": "Hingham",
+        "state": "MA",
+        "phone": "(781) 749-2900"
+      },
+      {
+        "ccn": "221577",
+        "name": "Trinity Hospice, LLC",
+        "city": "Falmouth",
+        "state": "MA",
+        "phone": "(781) 690-6113"
+      },
+      {
+        "ccn": "221590",
+        "name": "VNA & Hospice of Greater Milford",
+        "city": "Milford",
+        "state": "MA",
+        "phone": "(508) 473-0862"
+      },
+      {
+        "ccn": "221513",
+        "name": "VNA Care Hospice Inc",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 756-7176"
+      }
+    ]
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "slug": "sherborn",
+  "name": "Sherborn",
+  "region": "MetroWest",
+  "checked": "2026-12-21",
+  "release": "staged",
+  "summary": "Sherborn's Council on Aging works from Town Hall on Washington Street, and Springwell in Waltham is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Sherborn Council on Aging",
+    "listed_as": "Sherborn Senior Center",
+    "address": "19 Washington Street, Sherborn, MA 01770",
+    "phone": "(508) 651-7858",
+    "url": "https://www.sherbornma.org/302/Council-on-Aging",
+    "hours": "Monday to Thursday 9:00 a.m. to 4:00 p.m.; Friday 9:00 a.m. to 12:00 p.m.",
+    "src": [
+      "state-coa",
+      "town"
+    ]
+  },
+  "services": [
+    {
+      "text": "The Council on Aging lends medical equipment and connects older adults and their families with meal delivery, home care, caregiving, downsizing and other resources; call 508-651-7858.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "Two ride options run through the office: JFK Transportation, a taxi program the town subsidizes, with ride coupons sold at the Council on Aging, and Dial-A-Ride, a shared ride serving MetroWest communities. Dial-A-Ride is currently free because of grant funding; call for an application.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "Residents can ask to be on the Storm Emergency Check-In List. During storm power outages, Sherborn Fire and Rescue may check on the people on it.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "The outreach coordinator can talk through help with shoveling a walking path or having smoke and carbon monoxide detectors checked.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "Trained SHINE volunteers give free, confidential Medicare counseling all year; call the office for an appointment. A blood pressure clinic runs on the fourth Thursday of each month, 2:00 to 3:00 p.m., at the Public Health Department in Town Hall.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "Dementia-friendly programs are free: a Lunch & Learn at Town Hall, and a monthly expressive arts therapy group in Holliston for adults with cognitive decline and their care partners.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "Thursday Cafes serve a $5 lunch at Town Hall at noon, with a reservation. The town's Tax Aid Fund, paid for by residents' donations, takes applications for the spring 2027 tax bill until noon on March 1, 2027.",
+      "src": [
+        "town-news",
+        "town-aid"
+      ]
+    }
+  ],
+  "asap": {
+    "name": "Springwell, Inc.",
+    "address": "307 Waverley Oaks Rd, Suite 205, Waltham, MA 02452",
+    "phone": "(617) 926-4100",
+    "url": "https://www.springwell.com/",
+    "src": [
+      "state-asap"
+    ]
+  },
+  "vso": {
+    "office_serving": "Sherborn (01770)",
+    "address": "19 Washington Street, Sherborn, MA 01770",
+    "phone": "(508) 641-1176",
+    "read": "2026-12-21",
+    "src": [
+      "town-vets",
+      "state-vso"
+    ]
+  },
+  "sources": [
+    {
+      "id": "town",
+      "name": "Town of Sherborn, Council on Aging, sherbornma.org",
+      "url": "https://www.sherbornma.org/302/Council-on-Aging"
+    },
+    {
+      "id": "town-news",
+      "name": "Sherborn Council on Aging, \"Sherborn LINK\" newsletter, January/February 2027",
+      "url": "https://container.parishesonline.com/bulletins/06/5398/20270101N.pdf"
+    },
+    {
+      "id": "town-aid",
+      "name": "Town of Sherborn, \"Tax Aid Information\", sherbornma.org",
+      "url": "https://www.sherbornma.org/748/Tax-Aid-Information"
+    },
+    {
+      "id": "town-vets",
+      "name": "Town of Sherborn, \"Veterans' Services\", sherbornma.org",
+      "url": "https://www.sherbornma.org/298/Veterans-Services"
+    }
+  ],
+  "home_health": {
+    "read": "2026-12-21",
+    "dataset_modified": "2026-09-21",
+    "zips": [
+      "01770"
+    ],
+    "agencies": [
+      {
+        "ccn": "227552",
+        "name": "BAYADA Home Health Care, Inc",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 853-4100",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227269",
+        "name": "Caretenders",
+        "city": "Needham Heights",
+        "state": "MA",
+        "phone": "(617) 332-5015",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227500",
+        "name": "Enhabit Home Health",
+        "city": "Wilmington",
+        "state": "MA",
+        "phone": "(205) 521-8011",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227792",
+        "name": "Kimba Compassionate Healthcare & VNA Services LLC",
+        "city": "Milford",
+        "state": "MA",
+        "phone": "(508) 593-5414",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227207",
+        "name": "Mass General Brigham Home Care, Inc",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 290-4000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227050",
+        "name": "Metrowest HomeCare and Hospice, an Amedisys Company",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 383-7000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227139",
+        "name": "Natick Walpole Visiting Nurse Association",
+        "city": "Walpole",
+        "state": "MA",
+        "phone": "(508) 668-1066",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227569",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227666",
+        "name": "Preferred Transitions Home Health Care Inc",
+        "city": "Milford",
+        "state": "MA",
+        "phone": "(978) 352-6640",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227063",
+        "name": "VNA and Hospice of Greater Milford",
+        "city": "Milford",
+        "state": "MA",
+        "phone": "(508) 473-0862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227098",
+        "name": "VNA Care Network",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(800) 728-1862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      }
+    ]
+  },
+  "hospice": {
+    "read": "2026-12-21",
+    "dataset_modified": "2026-11-05",
+    "zips": [
+      "01770"
+    ],
+    "hospices": [
+      {
+        "ccn": "221607",
+        "name": "Faith and Family Hospice",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(774) 405-3326"
+      },
+      {
+        "ccn": "221500",
+        "name": "Good Shepherd Community Care",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(617) 969-6130"
+      }
+    ]
+  }
+}

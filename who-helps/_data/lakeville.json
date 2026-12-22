@@ -1,0 +1,567 @@
+{
+  "slug": "lakeville",
+  "name": "Lakeville",
+  "region": "Southeastern Massachusetts",
+  "checked": "2026-12-21",
+  "release": "staged",
+  "summary": "Lakeville's Council on Aging is the Lakeville Center for Active Living on Dear Crossing, and Old Colony Elder Services in Brockton is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Lakeville Center for Active Living (Council on Aging)",
+    "listed_as": "Lakeville Senior Center",
+    "address": "1 Dear Crossing, Lakeville, MA 02347",
+    "phone": "(508) 947-7224",
+    "url": "https://www.lakevillema.org/185/Council-on-Aging",
+    "hours": "Monday to Thursday 8:00 a.m. to 4:00 p.m.; Friday 8:00 a.m. to 2:00 p.m.",
+    "src": [
+      "state-coa",
+      "town"
+    ]
+  },
+  "services": [
+    {
+      "text": "An outreach counselor and social worker is available by appointment on Tuesdays and Wednesdays, 9 a.m. to 3 p.m., for referrals and for applications for fuel assistance, the food bank, SNAP, caregiver services and housing; call 508-947-7224 and press 4.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "The center's GATRA van runs Monday through Friday, about 9 a.m. to 2 p.m., between Lakeville and Middleborough for residents 60 and older or with a disability GATRA has approved. Book 24 hours ahead; a ride is $1.75 one way, or $15 for a 10-ride pass.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "For a medical ride out of town, call at least a week ahead and ask about the center's volunteers.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "The van also goes grocery shopping on Tuesdays and Thursdays, and on Wednesdays makes shopping trips to plazas that include Walmart in Raynham and Target in Taunton.",
+      "src": [
+        "town",
+        "town-news"
+      ]
+    },
+    {
+      "text": "A Caregiver Support Group, led by the center's social worker, meets monthly on dates the group sets, and a grief and loss support group also meets at the center; call 508-947-7224 for dates.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "A foot care nurse visits every other month by appointment, for $50 paid to the nurse, and makes home visits for $100. A nurse also holds blood pressure hours at the center.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "As of December 2026 the center has no SHINE counselor of its own and refers Medicare questions to 1-800-633-4227, and its weekly community lunch is suspended. For Meals on Wheels, call Old Colony Elder Services at 508-584-1561.",
+      "src": [
+        "town-news",
+        "town"
+      ]
+    },
+    {
+      "text": "In cold weather the center opens as a warming center when a resident asks for one, at 508-947-4121; Lakeville firefighters and center staff open the building together. In an emergency, call 911.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "A Police Department elder affairs liaison meets residents over coffee at the center, starting in January 2027.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "The van can also take a parent to and from the adult day program at the Middleborough Council on Aging.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "text": "The Friday morning cafe, 9 a.m. to noon, needs no sign-up and is open to people from other towns. The town's Veterans Service Officer keeps walk-in hours in the same building Monday to Thursday, 9 a.m. to 3 p.m., and Friday, 9 a.m. to noon.",
+      "src": [
+        "town-news",
+        "town-vets"
+      ]
+    }
+  ],
+  "asap": {
+    "name": "Old Colony Elder Services, Inc.",
+    "address": "144 Main St., Brockton, MA 02301",
+    "phone": "(508) 584-1561",
+    "url": "https://www.ocesma.org/",
+    "src": [
+      "state-asap"
+    ]
+  },
+  "vso": {
+    "office_serving": "Lakeville (02347)",
+    "address": "1 Dear Crossing, Lakeville, MA 02347",
+    "phone": "(508) 946-8824",
+    "read": "2026-12-21",
+    "src": [
+      "state-vso",
+      "town-vets"
+    ]
+  },
+  "sources": [
+    {
+      "id": "town",
+      "name": "Town of Lakeville, \"Lakeville Center for Active Living\", lakevillema.org",
+      "url": "https://www.lakevillema.org/185/Council-on-Aging"
+    },
+    {
+      "id": "town-news",
+      "name": "Lakeville Center for Active Living newsletter, December 2026, lakevillema.org",
+      "url": "https://www.lakevillema.org/DocumentCenter/View/12945/Lakeville-CAL-Newsletter-DEC-2026"
+    },
+    {
+      "id": "town-vets",
+      "name": "Town of Lakeville, \"Veteran's Services\", lakevillema.org",
+      "url": "https://www.lakevillema.org/174/Veterans-Services"
+    }
+  ],
+  "home_health": {
+    "read": "2026-12-21",
+    "dataset_modified": "2026-09-21",
+    "zips": [
+      "02347"
+    ],
+    "agencies": [
+      {
+        "ccn": "227203",
+        "name": "AccentCare Home Health of Massachusetts",
+        "city": "Fall River",
+        "state": "MA",
+        "phone": "(781) 551-5600",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227211",
+        "name": "Amedisys Home Health Care",
+        "city": "Wakefield",
+        "state": "MA",
+        "phone": "(978) 685-2818",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227407",
+        "name": "Aveanna Healthcare",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(508) 421-6800",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227537",
+        "name": "BAYADA Home Health Care Inc",
+        "city": "Plymouth",
+        "state": "MA",
+        "phone": "(508) 830-0999",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227605",
+        "name": "Brigham Home Care Services Inc",
+        "city": "Holbrook",
+        "state": "MA",
+        "phone": "(978) 930-1493",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227006",
+        "name": "Brockton VNA",
+        "city": "Brockton",
+        "state": "MA",
+        "phone": "(508) 587-2121",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "home health aides"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227269",
+        "name": "Caretenders",
+        "city": "Needham Heights",
+        "state": "MA",
+        "phone": "(617) 332-5015",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227260",
+        "name": "CenterWell Home Health",
+        "city": "Fall River",
+        "state": "MA",
+        "phone": "(508) 672-0675",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227027",
+        "name": "Community Nurse, Inc",
+        "city": "Fairhaven",
+        "state": "MA",
+        "phone": "(508) 992-6278",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227751",
+        "name": "Elmwood Home Care, Inc",
+        "city": "Taunton",
+        "state": "MA",
+        "phone": "(508) 576-6060",
+        "services": [],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227570",
+        "name": "Enhabit Home Health",
+        "city": "Lakeville",
+        "state": "MA",
+        "phone": "(774) 992-7068",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227500",
+        "name": "Enhabit Home Health",
+        "city": "Wilmington",
+        "state": "MA",
+        "phone": "(205) 521-8011",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227504",
+        "name": "Guardian Home Health Care, LLC",
+        "city": "West Bridgewater",
+        "state": "MA",
+        "phone": "(508) 588-5811",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "home health aides"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227485",
+        "name": "Innovive Health",
+        "city": "Medford",
+        "state": "MA",
+        "phone": "(617) 623-3211",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227215",
+        "name": "Nightingale Visiting Nurses",
+        "city": "Taunton",
+        "state": "MA",
+        "phone": "(508) 967-0761",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "home health aides"
+        ],
+        "star": "2",
+        "star_note": null
+      },
+      {
+        "ccn": "227569",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227547",
+        "name": "Peace and Harmony Home Care, LLC",
+        "city": "Sharon",
+        "state": "MA",
+        "phone": "(774) 215-5468",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227588",
+        "name": "Pivot Point HomeCare Services LLC",
+        "city": "Westborough",
+        "state": "MA",
+        "phone": "(508) 873-1358",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227101",
+        "name": "Southcoast Visiting Nurse Association Inc",
+        "city": "Fairhaven",
+        "state": "MA",
+        "phone": "(508) 973-3420",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227525",
+        "name": "Standards Care Staffing, Inc",
+        "city": "Beverly",
+        "state": "MA",
+        "phone": "(978) 922-0088",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "home health aides"
+        ],
+        "star": "1",
+        "star_note": null
+      },
+      {
+        "ccn": "227555",
+        "name": "Visiting Rehab and Nursing Services",
+        "city": "Mansfield",
+        "state": "MA",
+        "phone": "(781) 281-2235",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2",
+        "star_note": null
+      }
+    ]
+  },
+  "hospice": {
+    "read": "2026-12-21",
+    "dataset_modified": "2026-11-05",
+    "zips": [
+      "02347"
+    ],
+    "hospices": [
+      {
+        "ccn": "221518",
+        "name": "AccentCare Hospice of Massachusetts",
+        "city": "Fall River",
+        "state": "MA",
+        "phone": "(508) 235-5312"
+      },
+      {
+        "ccn": "221544",
+        "name": "Beacon Hospice, an Amedisys Company",
+        "city": "Charlestown",
+        "state": "MA",
+        "phone": "(617) 242-4872"
+      },
+      {
+        "ccn": "221612",
+        "name": "Bristol Hospice LLC",
+        "city": "Fall River",
+        "state": "MA",
+        "phone": "(774) 379-7232"
+      },
+      {
+        "ccn": "221542",
+        "name": "Community Nurse, Inc.",
+        "city": "Fairhaven",
+        "state": "MA",
+        "phone": "(508) 992-6278"
+      },
+      {
+        "ccn": "221593",
+        "name": "Compassionate Care Hospice of Southeastern Massachusetts LLC",
+        "city": "Bridgewater",
+        "state": "MA",
+        "phone": "(508) 399-5900"
+      },
+      {
+        "ccn": "221600",
+        "name": "Constellation Hospice",
+        "city": "Newburyport",
+        "state": "MA",
+        "phone": "(978) 904-3059"
+      },
+      {
+        "ccn": "221520",
+        "name": "Cranberry Hospice",
+        "city": "Plymouth",
+        "state": "MA",
+        "phone": "(508) 746-0215"
+      },
+      {
+        "ccn": "411500",
+        "name": "Hopehealth Hospice & Palliative Care",
+        "city": "Providence",
+        "state": "RI",
+        "phone": "(401) 415-4200"
+      },
+      {
+        "ccn": "221536",
+        "name": "Hospice and Palliative Care",
+        "city": "Fairhaven",
+        "state": "MA",
+        "phone": "(508) 973-3200"
+      },
+      {
+        "ccn": "221570",
+        "name": "Hospice Services of Massachusetts",
+        "city": "Lakeville",
+        "state": "MA",
+        "phone": "(508) 291-0049"
+      },
+      {
+        "ccn": "221514",
+        "name": "Old Colony Hospice, Inc",
+        "city": "West Bridgewater",
+        "state": "MA",
+        "phone": "(781) 341-4145"
+      },
+      {
+        "ccn": "221619",
+        "name": "Sunset Hospice",
+        "city": "Middleborough",
+        "state": "MA",
+        "phone": "(774) 419-2029"
+      }
+    ]
+  }
+}
