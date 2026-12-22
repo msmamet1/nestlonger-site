@@ -2,7 +2,7 @@
   "slug": "lincoln",
   "name": "Lincoln",
   "region": "MetroWest",
-  "checked": "2026-12-11",
+  "checked": "2026-12-21",
   "summary": "Lincoln's ADU rules are in Section 14.4 of its Zoning By-laws, added under Article 31 of the March 29, 2025 Annual Town Meeting, which voted for it unanimously. One protected-use ADU, attached or detached, gets a building permit in any district where a single-family home is allowed, within the state size cap. Lincoln also keeps a separate category, the accessory apartment, for units larger than that cap, under Section 14.3.",
   "meta": "Lincoln, MA ADU rules, Zoning By-laws Section 14.4: one attached or detached ADU by building permit, within the state size cap.",
   "facts": [
@@ -60,8 +60,8 @@
   "sources": [
     {
       "id": "town-code",
-      "name": "Town of Lincoln, Zoning By-laws, Sections 14.3 and 14.4, latest amendment March 29, 2025, attested by the Town Clerk",
-      "url": "https://www.lincolntown.org/DocumentCenter/View/105110/Zoning-Bylaw-ATM-2025"
+      "name": "Town of Lincoln, Zoning By-laws, Sections 14.3 and 14.4, latest amendment March 28, 2026, attested by the Town Clerk",
+      "url": "https://www.lincolntown.org/DocumentCenter/View/112318/Zoning-Bylaw-2026-Final"
     },
     {
       "id": "town-report",

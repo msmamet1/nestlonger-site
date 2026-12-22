@@ -217,6 +217,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/towns/dighton.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/towns/dover.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -228,6 +233,11 @@
   </url>
   <url>
     <loc>https://www.nestlonger.com/towns/hanover.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/towns/harvard.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -352,12 +362,32 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/who-helps/acton.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/who-helps/belmont.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/who-helps/hingham.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/who-helps/kingston.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/who-helps/milton.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/who-helps/norwell.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
