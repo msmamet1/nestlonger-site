@@ -549,7 +549,7 @@ def index_page(towns):
     out.append(f'      <h1 class="nl-blog-h1">{e(title)}</h1>')
     out.append('      <p class="nl-blog-lede">Each page states one town\'s ADU rules from its own bylaw, next to the rules the state sets for every town, with every rule sourced. Towns are added as their sources are checked, the South Shore first, then Greater Boston.</p>')
     out.append('      <p class="nl-blog-lede">To see a town\'s rules next to the state planning and financing programs, use the <a href="../adu-planner/">ADU planner</a>.</p>')
-    out.append('      <p class="nl-blog-lede">For how many ADUs each town has approved, see <a href="../adu-permits/">ADU permits in Massachusetts towns, town by town</a>.</p>')
+    out.append('      <p class="nl-blog-lede">For how many ADUs each town has approved, see <a href="../adu-permits/">ADU permits in Massachusetts, by city and town</a>.</p>')
     out.append('      <img class="nl-split-img nl-blog-photo" src="../assets/images/chatham-house-960.webp"')
     out.append('           srcset="../assets/images/chatham-house-480.webp 480w, ../assets/images/chatham-house-960.webp 960w, ../assets/images/chatham-house.webp 1440w"')
     out.append('           sizes="(max-width: 880px) calc(100vw - 48px), 720px"')

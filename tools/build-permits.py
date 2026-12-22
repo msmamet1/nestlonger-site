@@ -3,15 +3,18 @@
 
     python3 tools/build-permits.py
 
-/adu-permits/ publishes the state's own ADU permit figures for every town with
-a page under /towns/ (and Marshfield), grouped by region, town by town, with the statewide totals beside them. Every figure is the
+/adu-permits/ publishes the state's own ADU permit figures for all 351 cities
+and towns, in a lookup and one folded table, and in more detail for every town
+with a page under /towns/ (and Marshfield), grouped by region. Every figure is the
 Executive Office of Housing and Livable Communities' (HLC), from its ADU tracker
-and the composite CSV it publishes there, read on the date in CHECKED. The town
-rows below are copied from that CSV, not estimated; the one figure this page
-computes is the sum of those rows, and the page says so where it shows it.
+and the composite CSV it publishes there, read on the date in CHECKED. The
+rows in adu-permits/_data/places.json are copied from that CSV, not estimated;
+this page computes only the regional sums and the order of the highest list,
+and says so where it shows them.
 
-To update: download the CSV linked from the tracker, replace the TOWNS rows and
-the STATE figures, set CHECKED and the dataset fields, and rebuild. Edit this
+To update: run tools/check-adu-tracker.py --apply, then re-read the STATE
+figures and the dataset fields by hand, and rebuild. A new town page is added to
+TOWN_SLUGS. Edit this
 file, never the generated HTML.
 
 Rules that bind every figure here (CLAUDE.md): a numbered source on every
@@ -61,62 +64,36 @@ STATE = [
     ("In the first half of 2025, the first survey, Plymouth had the most ADU applications of any community outside Boston, at 32, and Milton the second most, at 25.", ["pr-2025"]),
 ]
 
-# Copied from the CSV. "y25": "full" (end-of-year report), "half" (mid-year
-# report only, so January to June 2025), or "none" (no response).
-# "y26": "half" (January to June 2026 reported) or "none".
-# Columns: applications, approved, approved detached, approved attached,
-# certificates of occupancy, all January 2025 to June 2026 as reported; then
-# applications and approvals for 2025 (a25, p25) and January to June 2026
-# (a26, p26), None where the town did not report that period.
-# TOWNS:START (rewritten by tools/check-adu-tracker.py when the state publishes a new CSV)
-TOWNS = [
-    {"name": "Plymouth", "slug": "plymouth", "apps": 61, "appr": 49, "det": 29, "att": 20, "coo": 9, "y25": "full", "y26": "half", "a25": 42, "p25": 34, "a26": 19, "p26": 15},
-    {"name": "Milton", "slug": "milton", "apps": 25, "appr": 24, "det": 1, "att": 23, "coo": 0, "y25": "half", "y26": "none", "a25": 25, "p25": 24, "a26": None, "p26": None},
-    {"name": "Marshfield", "slug": "marshfield", "apps": 24, "appr": 11, "det": 8, "att": 3, "coo": 0, "y25": "full", "y26": "none", "a25": 24, "p25": 11, "a26": None, "p26": None},
-    {"name": "Hanover", "slug": "hanover", "apps": 19, "appr": 17, "det": 14, "att": 3, "coo": 12, "y25": "full", "y26": "half", "a25": 10, "p25": 8, "a26": 9, "p26": 9},
-    {"name": "Scituate", "slug": "scituate", "apps": 17, "appr": 16, "det": 7, "att": 9, "coo": 1, "y25": "full", "y26": "half", "a25": 9, "p25": 9, "a26": 8, "p26": 7},
-    {"name": "Kingston", "slug": "kingston", "apps": 12, "appr": 7, "det": 5, "att": 2, "coo": 8, "y25": "full", "y26": "half", "a25": 6, "p25": 5, "a26": 6, "p26": 2},
-    {"name": "Pembroke", "slug": "pembroke", "apps": 11, "appr": 7, "det": 6, "att": 1, "coo": 0, "y25": "full", "y26": "half", "a25": 4, "p25": 4, "a26": 7, "p26": 3},
-    {"name": "Duxbury", "slug": "duxbury", "apps": 9, "appr": 8, "det": 7, "att": 1, "coo": 5, "y25": "half", "y26": "half", "a25": 3, "p25": 2, "a26": 6, "p26": 6},
-    {"name": "Hull", "slug": "hull", "apps": 4, "appr": 2, "det": 0, "att": 2, "coo": 2, "y25": "half", "y26": "none", "a25": 4, "p25": 2, "a26": None, "p26": None},
-    {"name": "Norwell", "slug": "norwell", "apps": 3, "appr": 3, "det": 2, "att": 1, "coo": 0, "y25": "half", "y26": "none", "a25": 3, "p25": 3, "a26": None, "p26": None},
-    {"name": "Hanson", "slug": "hanson", "apps": 3, "appr": 2, "det": 1, "att": 1, "coo": 0, "y25": "half", "y26": "none", "a25": 3, "p25": 2, "a26": None, "p26": None},
-    {"name": "Hingham", "slug": "hingham", "apps": 2, "appr": 2, "det": 2, "att": 0, "coo": 0, "y25": "full", "y26": "none", "a25": 2, "p25": 2, "a26": None, "p26": None},
-    {"name": "Weymouth", "slug": "weymouth", "apps": 1, "appr": 2, "det": 1, "att": 1, "coo": 0, "y25": "half", "y26": "none", "a25": 1, "p25": 2, "a26": None, "p26": None},
-    {"name": "Cohasset", "slug": "cohasset", "apps": 0, "appr": 0, "det": 0, "att": 0, "coo": 0, "y25": "half", "y26": "none", "a25": 0, "p25": 0, "a26": None, "p26": None},
-    {"name": "Acton", "slug": "acton", "apps": 4, "appr": 4, "det": 2, "att": 2, "coo": 1, "y25": "none", "y26": "half", "a25": None, "p25": None, "a26": 4, "p26": 4},
-    {"name": "Bedford", "slug": "bedford", "apps": 4, "appr": 4, "det": 3, "att": 1, "coo": 0, "y25": "full", "y26": "none", "a25": 4, "p25": 4, "a26": None, "p26": None},
-    {"name": "Bellingham", "slug": "bellingham", "apps": 20, "appr": 16, "det": 8, "att": 8, "coo": 6, "y25": "full", "y26": "half", "a25": 11, "p25": 7, "a26": 9, "p26": 9},
-    {"name": "Belmont", "slug": "belmont", "apps": 3, "appr": 3, "det": 0, "att": 3, "coo": 3, "y25": "full", "y26": "none", "a25": 3, "p25": 3, "a26": None, "p26": None},
-    {"name": "Boxborough", "slug": "boxborough", "apps": 1, "appr": 0, "det": 0, "att": 0, "coo": 0, "y25": "full", "y26": "half", "a25": 0, "p25": 0, "a26": 1, "p26": 0},
-    {"name": "Carlisle", "slug": "carlisle", "apps": 4, "appr": 3, "det": 2, "att": 1, "coo": 0, "y25": "full", "y26": "half", "a25": 4, "p25": 3, "a26": 0, "p26": 0},
-    {"name": "Concord", "slug": "concord", "apps": None, "appr": None, "det": None, "att": None, "coo": None, "y25": "none", "y26": "none", "a25": None, "p25": None, "a26": None, "p26": None},
-    {"name": "Dighton", "slug": "dighton", "apps": 2, "appr": 2, "det": 0, "att": 2, "coo": 0, "y25": "full", "y26": "half", "a25": 1, "p25": 1, "a26": 1, "p26": 1},
-    {"name": "Dover", "slug": "dover", "apps": 4, "appr": 5, "det": 5, "att": 0, "coo": 1, "y25": "full", "y26": "half", "a25": 3, "p25": 3, "a26": 1, "p26": 2},
-    {"name": "Harvard", "slug": "harvard", "apps": 2, "appr": 1, "det": 1, "att": 0, "coo": 0, "y25": "half", "y26": "none", "a25": 2, "p25": 1, "a26": None, "p26": None},
-    {"name": "Hopkinton", "slug": "hopkinton", "apps": 6, "appr": 5, "det": 4, "att": 1, "coo": 1, "y25": "full", "y26": "half", "a25": 3, "p25": 2, "a26": 3, "p26": 3},
-    {"name": "Lakeville", "slug": "lakeville", "apps": 5, "appr": 3, "det": 3, "att": 0, "coo": 0, "y25": "full", "y26": "half", "a25": 2, "p25": 2, "a26": 3, "p26": 1},
-    {"name": "Lincoln", "slug": "lincoln", "apps": 2, "appr": 2, "det": 2, "att": 0, "coo": 0, "y25": "none", "y26": "half", "a25": None, "p25": None, "a26": 2, "p26": 2},
-    {"name": "Maynard", "slug": "maynard", "apps": 5, "appr": 5, "det": 5, "att": 0, "coo": 1, "y25": "full", "y26": "half", "a25": 1, "p25": 1, "a26": 4, "p26": 4},
-    {"name": "Medway", "slug": "medway", "apps": 8, "appr": 7, "det": 2, "att": 5, "coo": 1, "y25": "full", "y26": "half", "a25": 5, "p25": 4, "a26": 3, "p26": 3},
-    {"name": "Natick", "slug": "natick", "apps": 11, "appr": 8, "det": 2, "att": 6, "coo": 1, "y25": "full", "y26": "half", "a25": 5, "p25": 4, "a26": 6, "p26": 4},
-    {"name": "Sherborn", "slug": "sherborn", "apps": 0, "appr": 1, "det": 0, "att": 1, "coo": 0, "y25": "full", "y26": "half", "a25": 0, "p25": 1, "a26": 0, "p26": 0},
-    {"name": "Sudbury", "slug": "sudbury", "apps": 3, "appr": 3, "det": 2, "att": 1, "coo": 2, "y25": "full", "y26": "half", "a25": 3, "p25": 3, "a26": 0, "p26": 0},
-    {"name": "Upton", "slug": "upton", "apps": 9, "appr": 8, "det": 5, "att": 3, "coo": 0, "y25": "full", "y26": "half", "a25": 5, "p25": 4, "a26": 4, "p26": 4},
-    {"name": "Wakefield", "slug": "wakefield", "apps": 17, "appr": 16, "det": 6, "att": 10, "coo": 5, "y25": "full", "y26": "half", "a25": 6, "p25": 6, "a26": 11, "p26": 10},
-    {"name": "Wellesley", "slug": "wellesley", "apps": 8, "appr": 8, "det": 4, "att": 4, "coo": 0, "y25": "full", "y26": "half", "a25": 4, "p25": 4, "a26": 4, "p26": 4},
-    {"name": "Winthrop", "slug": "winthrop", "apps": 2, "appr": 2, "det": 1, "att": 1, "coo": 2, "y25": "full", "y26": "none", "a25": 2, "p25": 2, "a26": None, "p26": None},
-    {"name": "Woburn", "slug": "woburn", "apps": 10, "appr": 10, "det": 3, "att": 7, "coo": 3, "y25": "full", "y26": "half", "a25": 6, "p25": 6, "a26": 4, "p26": 4},
-    {"name": "East Bridgewater", "slug": "east-bridgewater", "apps": 10, "appr": 9, "det": 5, "att": 4, "coo": 2, "y25": "full", "y26": "half", "a25": 8, "p25": 8, "a26": 2, "p26": 1},
-    {"name": "Grafton", "slug": "grafton", "apps": 2, "appr": 2, "det": 2, "att": 0, "coo": 2, "y25": "full", "y26": "none", "a25": 2, "p25": 2, "a26": None, "p26": None},
-    {"name": "Leicester", "slug": "leicester", "apps": 4, "appr": 3, "det": 2, "att": 1, "coo": 1, "y25": "full", "y26": "half", "a25": 2, "p25": 2, "a26": 2, "p26": 1},
-    {"name": "Marion", "slug": "marion", "apps": 2, "appr": 2, "det": 0, "att": 2, "coo": 3, "y25": "half", "y26": "half", "a25": 1, "p25": 1, "a26": 1, "p26": 1},
-    {"name": "Nahant", "slug": "nahant", "apps": None, "appr": None, "det": None, "att": None, "coo": None, "y25": "none", "y26": "none", "a25": None, "p25": None, "a26": None, "p26": None},
-    {"name": "Shrewsbury", "slug": "shrewsbury", "apps": 24, "appr": 12, "det": 3, "att": 9, "coo": 1, "y25": "full", "y26": "half", "a25": 16, "p25": 9, "a26": 8, "p26": 3},
-    {"name": "Southborough", "slug": "southborough", "apps": 2, "appr": 0, "det": 0, "att": 0, "coo": 0, "y25": "half", "y26": "none", "a25": 2, "p25": 0, "a26": None, "p26": None},
-    {"name": "Westford", "slug": "westford", "apps": 11, "appr": 11, "det": 5, "att": 6, "coo": 0, "y25": "none", "y26": "half", "a25": None, "p25": None, "a26": 11, "p26": 11},
+# Every city and town in the state's CSV, written by tools/check-adu-tracker.py,
+# never by hand. "y25": "full" (end-of-year report), "half" (mid-year report
+# only, so January to June 2025), or "none" (no response). "y26": "half"
+# (January to June 2026 reported) or "none". Figures: applications, approved,
+# approved detached, approved attached, certificates of occupancy, all January
+# 2025 to June 2026 as reported; then applications and approvals for 2025 (a25,
+# p25) and January to June 2026 (a26, p26), null where not reported.
+_DATA = json.loads((ROOT / "adu-permits" / "_data" / "places.json").read_text())
+PLACES = _DATA["places"]
+# When this page's figures were last read from the CSV; CHECKED is the date the town pages show.
+READ = _DATA["read"]
+TOP = 10
+
+# The towns with a page under /towns/ (and Marshfield), in table order.
+TOWN_SLUGS = [
+    ("Plymouth", "plymouth"), ("Milton", "milton"), ("Marshfield", "marshfield"), ("Hanover", "hanover"),
+    ("Scituate", "scituate"), ("Kingston", "kingston"), ("Pembroke", "pembroke"), ("Duxbury", "duxbury"),
+    ("Hull", "hull"), ("Norwell", "norwell"), ("Hanson", "hanson"), ("Hingham", "hingham"),
+    ("Weymouth", "weymouth"), ("Cohasset", "cohasset"), ("Acton", "acton"), ("Bedford", "bedford"),
+    ("Bellingham", "bellingham"), ("Belmont", "belmont"), ("Boxborough", "boxborough"),
+    ("Carlisle", "carlisle"), ("Concord", "concord"), ("Dighton", "dighton"), ("Dover", "dover"),
+    ("Harvard", "harvard"), ("Hopkinton", "hopkinton"), ("Lakeville", "lakeville"), ("Lincoln", "lincoln"),
+    ("Maynard", "maynard"), ("Medway", "medway"), ("Natick", "natick"), ("Sherborn", "sherborn"),
+    ("Sudbury", "sudbury"), ("Upton", "upton"), ("Wakefield", "wakefield"), ("Wellesley", "wellesley"),
+    ("Winthrop", "winthrop"), ("Woburn", "woburn"), ("East Bridgewater", "east-bridgewater"),
+    ("Grafton", "grafton"), ("Leicester", "leicester"), ("Marion", "marion"), ("Nahant", "nahant"),
+    ("Shrewsbury", "shrewsbury"), ("Southborough", "southborough"), ("Westford", "westford"),
 ]
-# TOWNS:END
+_BY_NAME = {p["name"]: p for p in PLACES}
+TOWNS = [{"name": name, "slug": slug} | _BY_NAME[name] for name, slug in TOWN_SLUGS]
 
 PERIOD_25 = {"full": "2025, full year", "half": "2025, January to June only", "none": "2025"}
 PERIOD_26 = {"half": "January to June 2026", "none": "January to June 2026"}
@@ -159,6 +136,112 @@ def by_region():
     return [(r, groups[r]) for r in REGION_ORDER if r in groups]
 
 
+def span(p):
+    """The months a place's figures cover."""
+    return {("full", "half"): "January 2025 to June 2026", ("half", "half"): "January to June of 2025 and 2026",
+            ("full", "none"): "January to December 2025 only", ("half", "none"): "January to June 2025 only",
+            ("none", "half"): "January to June 2026 only", ("none", "none"): "Did not answer the state's surveys"}[p["y25"], p["y26"]]
+
+
+def highest():
+    """The TOP places by ADUs approved, plus any tied with the last of them."""
+    ranked = sorted((p for p in PLACES if reported(p)), key=lambda p: (-p["appr"], p["name"]))
+    return [p for p in ranked if p["appr"] >= ranked[TOP - 1]["appr"]]
+
+
+def every_town(published, c):
+    """The lookup, the folded table of all places it reads from, and the highest list."""
+    e = html.escape
+    slug = {t["name"]: t["slug"] for t in TOWNS}
+    label = lambda p: (f'<a href="../towns/{slug[p["name"]]}.html">{e(p["name"])}</a>' if slug.get(p["name"]) in published else e(p["name"]))
+    out = ['        <h2 id="find">Find your city or town</h2>',
+           f'        <p>All {len(PLACES)} Massachusetts cities and towns, as each reported to the state{c(["csv"])}.</p>',
+           '        <form class="nl-quickcheck" id="nl-permit-form" action="./" method="get" hidden>',
+           '          <label for="nl-permit-place">City or town</label>',
+           '          <input class="nl-input" type="text" id="nl-permit-place" name="place" list="nl-permit-places" autocomplete="off" placeholder="For example, Lowell">',
+           '          <datalist id="nl-permit-places"></datalist>',
+           '          <button type="submit" class="nl-btn nl-btn-primary">Show the figures</button>',
+           '          <div id="nl-permit-result" class="nl-qc-result" aria-live="polite" hidden></div>',
+           '        </form>',
+           '        <details class="nl-steps-fold">',
+           f'          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">All {len(PLACES)} cities and towns</span><span class="nl-steps-fold-hide">Hide the {len(PLACES)} cities and towns</span></summary>',
+           '          <table id="nl-permit-table">',
+           '            <thead><tr><th scope="col">City or town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>',
+           '            <tbody>']
+    for p in sorted(PLACES, key=lambda p: p["name"]):
+        out.append(f'              <tr><th scope="row">{label(p)}<br><span class="nl-post-note">{e(span(p), quote=False)}</span></th><td>{n(p["apps"])}</td><td>{n(p["appr"])}</td></tr>')
+    out += ['            </tbody>', '          </table>', '        </details>']
+    top = highest()
+    ties = len([p for p in top if p["appr"] == top[-1]["appr"]])
+    tied = f' {("", "", "Two", "Three", "Four", "Five", "Six")[ties] if ties < 7 else ties} places tie at {top[-1]["appr"]}, so {len(top)} are shown.' if len(top) > TOP else ""
+    out.append('        <h2 id="highest">Highest by ADUs approved</h2>')
+    out.append(f'        <p>Our sort of the state\'s figures, highest first, January 2025 to June 2026{c(["csv"])}.{tied} The table above gives the months each one reported. A bigger place has more houses to add one to.</p>')
+    out.append('        <table>\n          <thead><tr><th scope="col">City or town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>\n          <tbody>')
+    for p in top:
+        out.append(f'            <tr><th scope="row">{label(p)}</th><td>{n(p["apps"])}</td><td>{n(p["appr"])}</td></tr>')
+    out.append('          </tbody>\n        </table>')
+    return out
+
+
+# Reads the folded table, so the page carries each figure once. Without it the form stays hidden and the fold is the way in.
+LOOKUP_SCRIPT = """  <script>
+    (function () {
+      var form = document.getElementById('nl-permit-form');
+      var input = document.getElementById('nl-permit-place');
+      var list = document.getElementById('nl-permit-places');
+      var out = document.getElementById('nl-permit-result');
+      var table = document.getElementById('nl-permit-table');
+      if (!form || !input || !list || !out || !table) return;
+      var places = {};
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+        var link = row.cells[0].querySelector('a');
+        var name = (link || row.cells[0].firstChild).textContent.trim();
+        places[name.toLowerCase()] = {
+          name: name, href: link && link.getAttribute('href'),
+          span: row.cells[0].querySelector('.nl-post-note').textContent,
+          apps: row.cells[1].textContent, appr: row.cells[2].textContent
+        };
+        var option = document.createElement('option');
+        option.value = name;
+        list.appendChild(option);
+      });
+      form.classList.add('is-js');
+      form.hidden = false;
+      function line(text) {
+        var p = document.createElement('p');
+        p.textContent = text;
+        out.appendChild(p);
+        return p;
+      }
+      function show(place) {
+        out.textContent = '';
+        if (!place) {
+          line('No Massachusetts city or town has that name. Pick one from the list as you type.');
+        } else if (place.apps === 'not reported') {
+          line(place.name + ' did not answer the state\u2019s surveys, so there is no figure for it. That is not a zero.');
+        } else {
+          line(place.name + ': ' + place.apps + (place.apps === '1' ? ' application, ' : ' applications, ') + place.appr + ' approved, ' + place.span + '.');
+        }
+        if (place && place.href) {
+          var a = document.createElement('a');
+          a.href = place.href;
+          a.textContent = place.name + ' ADU rules and bylaw';
+          line('').appendChild(a);
+        }
+        out.hidden = false;
+        out.classList.add('is-match');
+      }
+      function typed() { return places[input.value.trim().toLowerCase()]; }
+      input.addEventListener('input', function () { if (typed()) show(typed()); });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        show(typed());
+        if (window.gtag && typed()) gtag('event', 'permit_lookup', {place: typed().name});
+      });
+    })();
+  </script>"""
+
+
 def region_id(region):
     return "region-" + re.sub(r"[^a-z]+", "-", region.lower()).strip("-")
 
@@ -184,27 +267,27 @@ def page():
     c = lambda ids: bt.cite(ids, order)
     published = {t["slug"] for t in bt.released([json.loads(p.read_text()) for p in bt.DATA.glob("*.json")])}
     groups = by_region()
-    title = "ADU permits in Massachusetts towns, town by town"
-    desc = (f"State figures for ADU applications and approvals in {len(TOWNS)} Massachusetts towns, January 2025 to June 2026, "
-            "from the Massachusetts Executive Office of Housing and Livable Communities ADU survey, with the statewide totals and every source linked.")
+    title = "ADU permits in Massachusetts, by city and town"
+    desc = (f"State figures for ADU applications and approvals in all {len(PLACES)} Massachusetts cities and towns, January 2025 to June 2026, "
+            "from the state's ADU survey, with the statewide totals and every source linked.")
     jsonld = {
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "WebPage", "@id": f"{SITE}/{PATH}#webpage", "url": f"{SITE}/{PATH}", "name": title,
              "description": desc, "isPartOf": {"@id": f"{SITE}/#website"}, "publisher": {"@id": f"{SITE}/#organization"},
-             "dateModified": CHECKED, "citation": [s["url"] for s in SOURCES], "inLanguage": "en-US"},
+             "dateModified": READ, "citation": [s["url"] for s in SOURCES], "inLanguage": "en-US"},
             {"@type": "Dataset", "@id": f"{SITE}/{PATH}#dataset",
-             "name": "ADU applications and approvals by Massachusetts town, January 2025 to June 2026",
-             "description": "ADU building permit applications, approvals (detached and attached) and certificates of occupancy for Massachusetts towns on the South Shore, in Southeastern Massachusetts, Greater Boston, MetroWest and Central Massachusetts, as reported by municipal building officials to the Massachusetts Executive Office of Housing and Livable Communities in its ADU surveys of July 2025, January 2026 and July 2026.",
+             "name": "ADU applications and approvals by Massachusetts city and town, January 2025 to June 2026",
+             "description": "ADU building permit applications, approvals (detached and attached) and certificates of occupancy for the 351 cities and towns of Massachusetts, as reported by municipal building officials to the Massachusetts Executive Office of Housing and Livable Communities in its ADU surveys of July 2025, January 2026 and July 2026.",
              "url": f"{SITE}/{PATH}", "isBasedOn": CSV_URL,
              "creator": {"@type": "Organization", "name": "Massachusetts Executive Office of Housing and Livable Communities",
                          "url": "https://www.mass.gov/orgs/executive-office-of-housing-and-livable-communities"},
              "publisher": {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "NestLonger", "url": f"{SITE}/"},
              "license": {"@type": "CreativeWork", "name": "Mass.gov Terms of Use", "url": "https://www.mass.gov/massgov-terms-of-use"},
              "temporalCoverage": "2025-01-01/2026-06-30",
-             "spatialCoverage": [{"@type": "Place", "name": f'{t["name"]}, Massachusetts'} for t in TOWNS],
+             "spatialCoverage": {"@type": "Place", "name": "Massachusetts"},
              "variableMeasured": ["ADU applications", "ADUs approved", "Detached ADUs approved", "Attached ADUs approved", "Certificates of occupancy"],
-             "dateModified": CHECKED, "inLanguage": "en-US"},
+             "dateModified": READ, "inLanguage": "en-US"},
         ],
     }
     head = bt.head(title, desc, PATH, jsonld).replace(
@@ -214,13 +297,14 @@ def page():
     out.append('  <article class="nl-blog">\n    <div class="nl-blog-inner">')
     out.append('      <div class="nl-eyebrow"><a href="../towns/">Town ADU rules</a> · Permit data</div>')
     out.append(f'      <h1 class="nl-blog-h1">{e(title)}</h1>')
-    out.append(f'      <p class="nl-blog-lede">How many homeowners in each Massachusetts town with an ADU page here have applied to build an accessory dwelling unit since the state law changed, and how many were approved. Every figure is the state\'s, from the ADU survey of local building officials{c(["tracker", "csv"])}. Checked <time datetime="{CHECKED}">{bt.human(CHECKED)}</time>.</p>')
+    out.append(f'      <p class="nl-blog-lede">How many ADUs has your city or town approved? Applications and approvals for accessory dwelling units since the state law changed. Every figure is the state\'s, from the ADU survey of local building officials{c(["tracker", "csv"])}. Checked <time datetime="{READ}">{bt.human(READ)}</time>.</p>')
     out.append('      <div class="nl-post-body">')
     out.append('        <h2>Statewide</h2>\n        <ul>')
     for text, ids in STATE:
         out.append(f'          <li>{e(text)}{c(ids)}</li>')
     out.append('        </ul>')
-    out.append(f'        <p>Below, applications for an ADU building permit and ADUs approved from January 2025 to June 2026, as each town reported them to the state{c(["csv"])}. Towns that did not answer a survey have no figures for that period, so a low number can mean a short reporting period rather than few projects. A town that answered neither survey shows as not reported, not as zero. Each town name links to its ADU rules. The last row of each table is our sum of that table\'s reporting towns, from the state\'s figures; the state does not publish a total for a region.</p>')
+    out += every_town(published, c)
+    out.append(f'        <p>Below, by region, the towns with an ADU page here: applications for an ADU building permit and ADUs approved from January 2025 to June 2026, as each town reported them to the state{c(["csv"])}. Towns that did not answer a survey have no figures for that period, so a low number can mean a short reporting period rather than few projects. A town that answered neither survey shows as not reported, not as zero. Each town name links to its ADU rules. The last row of each table is our sum of that table\'s reporting towns, from the state\'s figures; the state does not publish a total for a region.</p>')
     for region, towns in groups:
         out.append(f'        <h2 id="{region_id(region)}">{e(region)}</h2>')
         out.append('        <table>\n          <thead><tr><th scope="col">Town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>\n          <tbody>')
@@ -266,7 +350,7 @@ def page():
         out.append(f'          <li id="src-{i}"><a href="{e(s["url"], quote=True)}">{e(s["name"])}</a>.</li>')
     out.append('        </ol>\n      </div>')
     out.append('    </div>\n  </article>\n')
-    out += [bt.EMAIL.replace("@@SRC@@", SRC), "", bt.FOOTER, "", bt.NAV_SCRIPT, "</body>", "</html>", ""]
+    out += [bt.EMAIL.replace("@@SRC@@", SRC), "", bt.FOOTER, "", bt.NAV_SCRIPT, LOOKUP_SCRIPT, "</body>", "</html>", ""]
     return "\n".join(out)
 
 
@@ -278,7 +362,7 @@ def update_llms():
     p = ROOT / "llms.txt"
     t = p.read_text()
     block = "\n".join([LLMS_START, "",
-                       f"- [ADU permits in Massachusetts towns, town by town]({SITE}/{PATH}): ADU applications and approvals for {len(TOWNS)} Massachusetts towns on the South Shore, in Southeastern Massachusetts, Greater Boston, MetroWest and Central Massachusetts, January 2025 to June 2026, from the state's ADU survey of building officials, with the statewide totals and every figure sourced to mass.gov.",
+                       f"- [ADU permits in Massachusetts, by city and town]({SITE}/{PATH}): ADU applications and approvals for all {len(PLACES)} Massachusetts cities and towns, January 2025 to June 2026, from the state's ADU survey of building officials, with the statewide totals and every figure sourced to mass.gov.",
                        "", LLMS_END])
     if LLMS_START in t:
         t = re.sub(re.escape(LLMS_START) + r".*?" + re.escape(LLMS_END), lambda m: block, t, flags=re.S)
