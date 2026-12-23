@@ -105,7 +105,7 @@ def entry(rel):
     lastmod = lastmod_for(rel)
     for pattern, freq, prio, override in RULES:
         if re.match(pattern, rel):
-            return (override or f"/{rel}"), freq, prio, lastmod
+            return (override or f"/{rel.removesuffix('index.html')}"), freq, prio, lastmod
     # A directory page with no rule of its own is listed at its canonical folder URL
     # ("/who-helps/"), never as ".../index.html".
     if rel.endswith("/index.html"):
