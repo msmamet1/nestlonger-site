@@ -189,7 +189,8 @@ CREATE TABLE IF NOT EXISTS listings (
 -- Plan answers that fell back to the fixed answer (added 2026-12-13). The Worker also
 -- creates this table on first use. No profile id and no family words: the topic, the
 -- branch that gave up (check_code: not_allowed, no_pages, model, steps, rules, checker,
--- loop) and the Worker's own error text, cut to 200 characters with email and phone
+-- loop, or step_dropped when the plan was shown without the step that broke a rule)
+-- and the Worker's own error text, cut to 200 characters with email and phone
 -- shapes removed. Read by the site build into the records repo.
 -- Rollback: DROP TABLE answer_fallbacks;
 CREATE TABLE IF NOT EXISTS answer_fallbacks (

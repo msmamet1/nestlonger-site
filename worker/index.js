@@ -323,7 +323,8 @@ const MODEL_PRICE = { 'claude-haiku-5-5': [0.10, 0.50], 'claude-sonnet-5-5': [2.
 const MONTHLY_CEILING_USD = 50; // Matthew, 2026-12-03. Raised only by Matthew.
 const INTAKE_TIMEOUT_MS = 4000;
 const ANSWER_TIMEOUT_MS = 25000;
-const INTAKE_MAX = 5;
+const INTAKE_MAX = 5; // topic questions for a page that does not ask the basics
+const TOPIC_MAX = 3; // topic questions after the basics
 const OWN_WORDS_MAX = 3;
 const MODEL_CALLS_PER_HOUR = 60; // per hashed IP
 const PBKDF2_ITERATIONS = 100000; // the Workers WebCrypto maximum
@@ -390,9 +391,9 @@ const TOPICS = {
     label: 'A fall or a hospital stay',
     required: 'when it happened, whether they are home or still in the hospital or rehab, whether a discharge date is set, what they need help with now',
     fixed: [
+      { id: 'when', text: 'When did it happen?', options: ['In the last week', 'In the last month', 'Longer ago'] },
       { id: 'where', text: 'Where are things right now?', options: ['Home again', 'Still in the hospital', 'In rehab or a nursing facility'] },
       { id: 'need', text: 'What is hardest right now?', options: ['Getting around the house safely', 'Bathing and dressing', 'Meals and everyday chores', 'Not sure'] },
-      { id: 'when', text: 'When did it happen?', options: ['In the last week', 'In the last month', 'Longer ago'] },
     ],
   },
   other: {
@@ -404,6 +405,104 @@ const TOPICS = {
   },
 };
 const TOPIC_KEYS = Object.keys(TOPICS);
+
+// ---------- the basics: who the plan is for ----------
+// Fixed questions asked after the topic, before the topic questions. Everyday words
+// about function, never a diagnosis; age and health can be skipped. An answer is read
+// back by its place in the list, so each list keeps the same order for every `who`.
+const BASIC_CODES = {
+  age: ['under60', '60', '65', '75', '85', ''],
+  lives: ['alone', 'spouse', 'family', 'paid', 'staff'],
+  moves: ['fine', 'furniture', 'cane', 'walker', 'wheelchair', 'bed'],
+  falls: ['no', 'once', 'more', ''],
+  hand: ['bathing', 'dressing', 'toilet', 'transfer', 'meals', 'pills', ''],
+  health: ['memory', 'lost', 'seeing', 'hearing', 'tired', 'hospital', '', ''],
+};
+const BASIC_KEYS = Object.keys(BASIC_CODES);
+// Only what the topic can use. "Fallen before" is not asked when the topic is the fall.
+const BASICS_BY_TOPIC = {
+  house: BASIC_KEYS,
+  care: BASIC_KEYS,
+  other: BASIC_KEYS,
+  fall: ['age', 'lives', 'moves', 'hand', 'health'],
+  alone: ['age', 'lives', 'moves', 'health'],
+  money: ['age', 'lives', 'hand'],
+  paperwork: ['age', 'lives', 'health'],
+};
+const BASIC_WHO = {
+  mom: { is: 'is your mom', does: 'does your mom', has: 'Has your mom', them: 'your mom', own: 'her', lives: ['She lives alone', 'Her spouse or partner', 'Family lives with her', 'A paid caregiver lives in', 'She lives somewhere with staff'] },
+  dad: { is: 'is your dad', does: 'does your dad', has: 'Has your dad', them: 'your dad', own: 'his', lives: ['He lives alone', 'His spouse or partner', 'Family lives with him', 'A paid caregiver lives in', 'He lives somewhere with staff'] },
+  both: { is: 'are your parents', does: 'do your parents', has: 'Have your parents', them: 'your parents', own: 'their', lives: ['One of them lives alone', 'Just the two of them', 'Family lives with them', 'A paid caregiver lives in', 'They live somewhere with staff'] },
+  self: { is: 'are you', does: 'do you', has: 'Have you', them: 'you', own: 'my', lives: ['I live alone', 'My spouse or partner', 'Family lives with me', 'A paid caregiver lives in', 'I live somewhere with staff'] },
+  other: { is: 'are they', does: 'do they', has: 'Have they', them: 'them', own: 'their', lives: ['They live alone', 'Their spouse or partner', 'Family lives with them', 'A paid caregiver lives in', 'They live somewhere with staff'] },
+};
+function basicQuestion(k, who) {
+  const w = BASIC_WHO[who] || BASIC_WHO.other;
+  const q = {
+    age: { text: `How old ${w.is}?`, options: ['Under 60', '60 to 64', '65 to 74', '75 to 84', '85 or older', 'Rather not say'] },
+    lives: { text: `Who lives with ${w.them}?`, options: w.lives },
+    moves: { text: `How ${w.does} get around at home?`, options: [`On ${w.own} own, no trouble`, 'Holding on to walls or furniture', 'With a cane', 'With a walker', 'In a wheelchair', 'Mostly in bed or a chair'] },
+    falls: { text: `${w.has} fallen in the past year?`, options: ['No', 'Once', 'More than once', 'Not sure'] },
+    hand: { text: `Which of these ${w.does} need a hand with?`, multi: true, options: ['Bathing or showering', 'Getting dressed', 'Using the toilet', 'Getting out of bed or a chair', 'Meals and shopping', 'Keeping track of pills or bills', 'None of these'] },
+    health: { text: 'Which of these should the plan account for?', multi: true, options: ['Memory or confusion', 'Getting lost or leaving the stove on', 'Trouble seeing', 'Trouble hearing', 'Tires easily or gets dizzy', 'A hospital stay or surgery in the past 3 months', 'None of these', 'Rather not say'] },
+  }[k];
+  return { key: k, multi: false, ...q, ...(who === 'both' ? { hint: 'Answer for whichever parent needs more help.' } : {}) };
+}
+function moreQuestion(who) {
+  const self = who === 'self';
+  return {
+    key: 'more', open: true, multi: false, options: [],
+    text: self ? 'Is there anything else we should know?' : `Is there anything else we should know about ${(BASIC_WHO[who] || BASIC_WHO.other).them}?`,
+    hint: `What worries you most, what ${self ? 'you want' : who === 'mom' ? 'she wants' : who === 'dad' ? 'he wants' : 'they want'}, what you've already tried. Anything you think matters.`,
+  };
+}
+// The basics as codes: { age: ['85'], hand: ['bathing', 'meals'] }. Answers in their own
+// words and skipped ones carry no code; the model still reads the words.
+function basicCodes(p) {
+  const out = {};
+  for (const k of BASIC_KEYS) {
+    const x = p.intake.find((i) => i.k === k);
+    const opts = basicQuestion(k, p.who).options;
+    out[k] = x ? x.a.split(' / ').map((a) => BASIC_CODES[k][opts.indexOf(a)]).filter(Boolean) : [];
+  }
+  return out;
+}
+const BASIS_WORDS = {
+  age: { under60: 'under 60', 60: '60 to 64', 65: '65 to 74', 75: '75 to 84', 85: '85 or older' },
+  lives: { alone: 'lives alone', spouse: 'lives with a spouse or partner', family: 'lives with family', paid: 'has a live-in caregiver', staff: 'lives somewhere with staff' },
+  moves: { fine: 'gets around without trouble', furniture: 'holds on to walls or furniture', cane: 'uses a cane', walker: 'uses a walker', wheelchair: 'uses a wheelchair', bed: 'mostly in bed or a chair' },
+  falls: { no: 'no falls in the past year', once: 'fallen once', more: 'fallen more than once' },
+  hand: { bathing: 'needs a hand with bathing', dressing: 'needs a hand getting dressed', toilet: 'needs a hand using the toilet', transfer: 'needs a hand getting out of bed or a chair', meals: 'needs a hand with meals and shopping', pills: 'needs a hand keeping track of pills or bills' },
+  health: { memory: 'memory or confusion', lost: 'getting lost or leaving the stove on', seeing: 'trouble seeing', hearing: 'trouble hearing', tired: 'tires easily or gets dizzy', hospital: 'recent hospital stay or surgery' },
+};
+// The line under the summary that says what the plan was built on.
+function basisLine(p) {
+  const c = basicCodes(p);
+  const bits = BASIC_KEYS.flatMap((k) => c[k].map((v) => BASIS_WORDS[k][v]));
+  if (!bits.length) return '';
+  if (p.intake.some((x) => x.k === 'more')) bits.push('what you added in your own words');
+  return `Planned around: ${bits.join(', ')}.`;
+}
+
+// Steps some answers call for. Each rests on one live answer and repeats what it says;
+// it is added when the model leaves it out, and leads the fixed answer. In order; at
+// most REQUIRED_MAX apply.
+const REQUIRED_MAX = 2;
+const REQUIRED_STEPS = [
+  { when: (c) => c.falls.some((v) => v !== 'no'), href: '/grab-bars.html#faq-what-should-i-do-if-my-parent-keeps-falling', title: 'Tell the doctor about the falls', text: 'Ask for a check of the risk of falling, and ask the doctor or pharmacist to look over every medicine for any that cause dizziness or sleepiness.' },
+  { when: (c) => c.lives.includes('alone') && (c.falls.some((v) => v !== 'no') || c.moves.some((v) => v !== 'fine')), href: '/aging-in-place-modifications/#faq-how-does-a-medical-alert-system-work', title: 'Set up a way to call for help', text: 'A medical alert button, a charged phone kept close, and a daily call from family are three ways to do it.' },
+  { when: (c) => c.health.includes('memory') || c.health.includes('lost'), href: '/aging-in-place-modifications/#faq-how-do-you-make-a-home-safer-for-a-parent-with-dementia', title: 'Make the kitchen and doors safer', text: 'Look at the stove, the door locks and the lighting first.' },
+  { when: (c) => c.health.includes('hospital'), href: '/who-helps/#faq-what-should-we-ask-before-a-parent-leaves-the-hospital', title: 'Go back over the discharge instructions', text: 'Check the equipment, the drug list and who provides care next.' },
+  { when: (c) => c.moves.includes('walker'), href: '/stairlifts-ramps.html#faq-how-should-my-parent-use-a-walker-safely', title: 'Have the walker checked', text: 'Ask a physical or occupational therapist to fit it and teach its use.' },
+  { when: (c) => c.moves.includes('wheelchair'), href: '/doorways/#faq-how-wide-does-a-door-need-to-be-for-a-wheelchair', title: 'Measure the doorways', text: 'Check the clear opening against the 32 inches the guide explains.' },
+  { when: (c) => c.health.includes('hearing'), href: '/aging-in-place-modifications/#faq-what-smoke-alarm-or-doorbell-works-for-a-parent-who-is-hard-of-hearing', title: 'Check the smoke alarms and doorbell', text: 'There are kinds that flash or vibrate.' },
+  { when: (c, p) => !p.out_of_area && c.age.some((v) => v !== 'under60') && c.lives.includes('alone') && c.hand.length > 0, href: '/in-home-care.html#faq-what-is-an-aging-services-access-point-asap-in-massachusetts', title: 'Call the local aging services agency', text: 'It provides services for people 60 and older and their caregivers.' },
+];
+function requiredSteps(p) {
+  const c = basicCodes(p);
+  if (c.lives.includes('staff')) return [];
+  return REQUIRED_STEPS.filter((s) => s.when(c, p)).slice(0, REQUIRED_MAX).map(({ href, title, text }) => ({ href, title, text, rate: null }));
+}
 
 // Fixed answers per topic: the steps the page shows when the model is off, and the
 // pages the model may cite. Paths are site paths; every one is a live page.
@@ -513,10 +612,15 @@ function cleanProfile(raw) {
   const who = WHO[p.who] ? p.who : 'other';
   const topic = TOPICS[p.topic] ? p.topic : 'other';
   const zip = /^\d{5}$/.test(String(p.zip || '')) ? String(p.zip) : '';
-  const intake = Array.isArray(p.intake) ? p.intake.slice(0, INTAKE_MAX + 4).map((x) => ({
-    q: String((x && x.q) || '').slice(0, 300),
-    a: String((x && x.a) || '').slice(0, 400),
-  })).filter((x) => x.q && x.a) : [];
+  const intake = Array.isArray(p.intake) ? p.intake.slice(0, BASIC_KEYS.length + TOPIC_MAX + 1 + 4).map((x) => {
+    const k = x && (x.k === 'more' || BASIC_KEYS.includes(x.k)) ? x.k : '';
+    return {
+      ...(k ? { k } : {}),
+      q: String((x && x.q) || '').slice(0, 300),
+      a: String((x && x.a) || '').trim().slice(0, k === 'more' ? 600 : 400),
+      ...(x && x.from_words ? { from_words: true } : {}),
+    };
+  }).filter((x) => x.q && x.a) : [];
   return {
     who, topic, zip,
     out_of_area: zip ? (isMassachusettsZip(zip) ? 0 : 1) : 0,
@@ -545,8 +649,74 @@ function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
 async function startNext(request, env, body) {
   const p = cleanProfile(body.profile);
-  // Typed words get two or three follow-ups, not the full tap intake.
-  if (p.intake.length >= (p.topic_text ? OWN_WORDS_MAX : INTAKE_MAX)) return { done: true, source: 'cap' };
+  // A page that asks the basics says so; one loaded before they existed gets the old flow.
+  if (Number(body.v) >= 2) return startNextWithBasics(request, env, p);
+  return topicNext(request, env, p, p.topic_text ? OWN_WORDS_MAX : INTAKE_MAX);
+}
+
+// The basics, then up to TOPIC_MAX topic questions, then one open question.
+async function startNextWithBasics(request, env, p) {
+  let known = [];
+  let topic;
+  // Typed words may settle the topic and some basics; those are never asked.
+  if (p.topic_text && !p.intake.length) {
+    const read = await readWords(request, env, p);
+    known = read.known;
+    if (p.topic === 'other' && read.topic !== 'other') { topic = read.topic; p.topic = topic; }
+    known = known.filter((x) => BASICS_BY_TOPIC[p.topic].includes(x.k));
+    p.intake = known;
+  }
+  const extra = { ...(known.length ? { known } : {}), ...(topic ? { topic } : {}) };
+  const have = new Set(p.intake.map((x) => x.k).filter(Boolean));
+  const k = BASICS_BY_TOPIC[p.topic].find((x) => !have.has(x));
+  if (k) return { question: basicQuestion(k, p.who), source: 'basics', ...extra };
+  const next = await topicNext(request, env, p, TOPIC_MAX);
+  if (next.question) return { ...next, ...extra, ...(next.topic ? { topic: next.topic } : {}) };
+  if (have.has('more')) return { ...next, ...extra };
+  return { question: moreQuestion(p.who), source: 'more', ...extra, ...(next.topic ? { topic: next.topic } : {}) };
+}
+
+// One model call that reads the family's own words for the topic and any basic they
+// already answer. Only a listed answer counts; on any failure every basic is asked.
+async function readWords(request, env, p) {
+  const none = { topic: 'other', known: [] };
+  if (!(await modelAllowed(request, env))) return none;
+  const qs = Object.fromEntries(BASIC_KEYS.map((k) => [k, basicQuestion(k, p.who)]));
+  const skip = /^(rather not say|not sure|none of these)$/i;
+  const props = { topic: { type: 'string', enum: TOPIC_KEYS } };
+  for (const k of BASIC_KEYS) {
+    const e = { type: 'string', enum: [...qs[k].options.filter((o) => !skip.test(o)), ''] };
+    props[k] = qs[k].multi ? { type: 'array', items: e } : e;
+  }
+  const out = await callModel(env, {
+    model: MODEL_INTAKE,
+    timeout: INTAKE_TIMEOUT_MS,
+    max_tokens: 1000,
+    effort: 'low',
+    system: [
+      'A family wrote a few words to a Massachusetts service that helps keep a parent at home. Read them and fill in only what they plainly say. Return JSON.',
+      `- topic: the closest of ${TOPIC_KEYS.map((x) => `${x} (${TOPICS[x].label.toLowerCase()})`).join(', ')}. When they want help staying at home and name no other subject, use house.`,
+      '- Each other field is the answer to its question. Use an answer only if their words settle it. Never guess: when they do not say, return "" (or [] for a list).',
+      '- An exact age goes in its range. "No longer steady" or "slowing down" settles nothing about falls, a cane or a walker. For a list, return an answer only when they say help is needed with that thing or that it is a trouble.',
+      ...BASIC_KEYS.map((k) => `- ${k}: ${qs[k].text}`),
+    ].join('\n'),
+    user: JSON.stringify({ who: p.who, their_words: p.topic_text }),
+    schema: { type: 'object', properties: props, required: Object.keys(props), additionalProperties: false },
+  });
+  if (!out) return none;
+  const known = [];
+  for (const k of BASIC_KEYS) {
+    // A list they started may not be the whole list, so those are still asked.
+    if (qs[k].multi) continue;
+    const a = String(out[k] || '');
+    if (a && qs[k].options.includes(a) && !skip.test(a)) known.push({ k, q: qs[k].text, a, from_words: true });
+  }
+  return { topic: TOPICS[out.topic] ? out.topic : 'other', known };
+}
+
+async function topicNext(request, env, p, max) {
+  const asked = p.intake.filter((x) => !x.k).length;
+  if (asked >= max) return { done: true, source: 'cap' };
   const fixed = fixedNext(p);
   if (!(await modelAllowed(request, env))) return fixed;
   const out = await callModel(env, {
@@ -555,7 +725,7 @@ async function startNext(request, env, body) {
     max_tokens: 1500,
     effort: 'low',
     system: intakeSystem(),
-    user: JSON.stringify(modelProfile(p)),
+    user: JSON.stringify({ ...modelProfile(p), questions_left: max - asked }),
     schema: {
       type: 'object',
       properties: {
@@ -584,15 +754,12 @@ async function startNext(request, env, body) {
 }
 
 function fixedNext(p) {
-  const tree = TOPICS[p.topic].fixed;
-  const asked = new Set(p.intake.map((x) => x.q));
-  for (const f of tree) {
-    const text = personalize(f.text, p.who);
-    if (!asked.has(text)) {
-      return { question: { text, options: f.options.map((o) => personalize(o, p.who)), multi: !!f.multi }, source: 'fixed' };
-    }
-  }
-  return { done: true, source: 'fixed' };
+  // By count, not by wording: the model may have asked the earlier ones in other words.
+  // Living alone is one of the basics, so it is not asked twice.
+  const tree = TOPICS[p.topic].fixed.filter((f) => !(f.id === 'alone' && p.intake.some((x) => x.k === 'lives')));
+  const f = tree[p.intake.filter((x) => !x.k).length];
+  if (!f) return { done: true, source: 'fixed' };
+  return { question: { text: personalize(f.text, p.who), options: f.options.map((o) => personalize(o, p.who)), multi: !!f.multi }, source: 'fixed' };
 }
 
 const INTAKE_FORBIDDEN = [/diagnos/i, /condition/i, /disease/i, /medication/i, /\bmedicine/i, /prescription/i, /dementia/i, /alzheimer/i, /parkinson/i, /cancer/i, /income/i, /savings/i, /assets/i, /account number/i, /social security number/i, /how much money/i, /net worth/i];
@@ -607,6 +774,7 @@ function intakeSystem() {
     '- Write to the person filling this in. `who` says who it is about: mom, dad, both (parents), self (the person themself), other (someone else in the family). Say "your mom", "your dad", "your parents", "you" or "them" to match, and never "loved one", "senior" or "elderly".',
     '- Ask about function and the house, never health: never ask for a diagnosis, a condition, a disease, a medication, income, savings, assets or account numbers. "Needs help with bathing" is a function and is fine.',
     '- Never repeat a question already answered, and never ask something the answers already settle. A question that asks the same thing in other words (for example which room worries them most, after they already said the bathroom) counts as a repeat.',
+    '- about_them, when given, is what they already told us: age, who lives there, how they get around, falls, what they need a hand with, health to plan around. Never ask any of it again, in any words. Use it to pick the question that matters for this person: for someone on a walker, whether there is a full bathroom on the main floor matters more than what worries them.',
     '- Follow the answers where they lead: a fall leads to the bathroom, then to who helps at home.',
     '- multi=false almost always: one tap answers the question. multi=true only for a "Which of these..." question where several answers can be true at once. A question about what comes first, matters most, or the main one is never multi.',
     '- When in_their_words is given, this is a short back-and-forth about what they wrote, at most three questions. Start from their own words: ask about the thing they named, in their terms, to learn what happened, what worries them most and what would help first. Never ask what their words already answer. Set done=true once you understand the situation well enough to help.',
@@ -616,14 +784,17 @@ function intakeSystem() {
 }
 
 function modelProfile(p) {
+  const about = p.intake.filter((x) => BASIC_KEYS.includes(x.k) && !/^(rather not say|not sure)$/i.test(x.a));
+  const more = p.intake.find((x) => x.k === 'more');
   return {
     who: p.who,
     zip_in_massachusetts: !p.out_of_area,
     topic: TOPICS[p.topic].label,
     in_their_words: p.topic_text || undefined,
     required_fields: TOPICS[p.topic].required,
-    answers_so_far: p.intake,
-    questions_left: (p.topic_text ? OWN_WORDS_MAX : INTAKE_MAX) - p.intake.length,
+    about_them: about.length ? Object.fromEntries(about.map((x) => [x.q, x.a])) : undefined,
+    answers_so_far: p.intake.filter((x) => !x.k).map(({ q, a }) => ({ q, a })),
+    anything_else: more ? more.a : undefined,
   };
 }
 
@@ -671,7 +842,12 @@ async function startAnswerInner(request, env, ctx, body) {
   const guides = await loadPages(env, ctx, p.topic);
   if (!guides.length) return { ...fixed, check: 'no_pages', check_hit: LAST_PAGES_ERROR };
   // The single answers that match this family's words go first; each is cited by its own anchor.
-  const pages = [...pickFaqs(PAGES_CACHE.faqs, p), ...guides];
+  // The answers this family's situation calls for lead, so the plan can rest on them.
+  const required = requiredSteps(p).filter((s) => PAGES_CACHE.faqs.some((f) => f.url === s.href));
+  const must = required.map((s) => PAGES_CACHE.faqs.find((f) => f.url === s.href));
+  const pages = [...must, ...pickFaqs(PAGES_CACHE.faqs, p).filter((f) => !must.includes(f)), ...guides];
+  // Numbers the family gave us (an age, a year) are theirs to hear back.
+  const own = [p.topic_text, ...p.intake.flatMap((x) => [x.q, x.a])].join(' ');
   // One rewrite if the first draft trips the claim rules, naming what tripped them.
   let note = '';
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -681,7 +857,7 @@ async function startAnswerInner(request, env, ctx, body) {
       max_tokens: 8000,
       effort: 'low',
       system: answerSystem(),
-      user: JSON.stringify({ situation: modelProfile(p), pages: pages.map((x) => ({ url: x.url, title: x.title, text: x.text })), published_cost_ranges: RATES.map(({ job, range, unit, source }) => ({ job, range, unit, source })), ...(note ? { rewrite_note: note } : {}) }),
+      user: JSON.stringify({ situation: modelProfile(p), ...(must.length ? { must_use: must.map((x) => x.url) } : {}), pages: pages.map((x) => ({ url: x.url, title: x.title, text: x.text })), published_cost_ranges: RATES.map(({ job, range, unit, source }) => ({ job, range, unit, source })), ...(note ? { rewrite_note: note } : {}) }),
       schema: {
         type: 'object',
         properties: {
@@ -705,8 +881,8 @@ async function startAnswerInner(request, env, ctx, body) {
     });
     if (!out) return { ...fixed, check: 'model', check_hit: LAST_MODEL_ERROR };
     const allowed = new Map(pages.map((x) => [x.url, x]));
-    const steps = [];
-    for (const s of (out.steps || []).slice(0, 5)) {
+    let steps = [];
+    for (const s of (out.steps || []).slice(0, 6)) {
       const page = allowed.get(String(s.url || '').replace(SITE, ''));
       if (!page) continue;
       const rate = RATES.find((r) => r.job === s.cost_job);
@@ -715,26 +891,41 @@ async function startAnswerInner(request, env, ctx, body) {
     const summary = String(out.summary || '').slice(0, 700);
     if (out.uncovered && String(out.uncovered).trim()) {
       await logGap(env, p.topic, String(out.uncovered).slice(0, 200));
-      if (steps.length < 5) steps.push({ ...GENERAL_STEP, rate: null });
+      if (steps.length < 6) steps.push({ ...GENERAL_STEP, rate: null });
     }
     if (steps.length < 2) return { ...fixed, check: 'steps', check_hit: `${(out.steps || []).length} steps, ${steps.length} on site pages` };
     const pageText = pages.map((x) => x.text).join(' ');
     // The general step is fixed, approved copy; only the model's own words are checked.
-    const shown = [summary, ...steps.filter((s) => s.href !== GENERAL_STEP.href).map((s) => s.title + ' ' + s.text)].join(' ');
-    const hit = claimRuleHit(shown, pageText);
-    if (hit) {
+    // On the first draft a problem buys one rewrite. On the second, a problem that sits in
+    // one step costs that step, not the plan, as long as three are left.
+    const words = (s) => s.title + ' ' + s.text;
+    const drop = async (bad, code, hit) => {
+      const left = steps.filter((s) => !bad.includes(s));
+      if (!bad.length || left.length < 3) return false;
+      steps = left;
+      await logFallback(env, p.topic, 'step_dropped', `${code}: ${hit}`);
+      return true;
+    };
+    const own_steps = () => steps.filter((s) => s.href !== GENERAL_STEP.href);
+    const summaryHit = claimRuleHit(summary, pageText, own);
+    const badSteps = own_steps().filter((s) => claimRuleHit(words(s), pageText, own));
+    if (summaryHit || badSteps.length) {
+      const hit = summaryHit || claimRuleHit(words(badSteps[0]), pageText, own);
       console.error('answer failed claim rules', attempt, hit);
       if (attempt === 0) { note = `Your last draft used ${hit}, which this site never says. Write the answer again without it, keeping to the rules.`; continue; }
-      return { ...fixed, check: 'rules', check_hit: hit };
+      if (summaryHit || !(await drop(badSteps, 'rules', hit))) return { ...fixed, check: 'rules', check_hit: hit };
     }
-    const verdict = await modelCheck(env, shown);
-    if (verdict === false) {
-      console.error('answer failed check', attempt, LAST_CHECK_REASON);
-      if (attempt === 0) { note = `A reviewer turned down your last draft: ${LAST_CHECK_REASON} Write the answer again so it passes, keeping to the rules.`; continue; }
-      return { ...fixed, check: 'checker', check_hit: LAST_CHECK_REASON };
+    const verdict = await modelCheck(env, [summary, ...own_steps().map(words)].join(' '));
+    if (verdict) {
+      const why = `${verdict.rule}: "${verdict.quote}"`;
+      console.error('answer failed check', attempt, why);
+      if (attempt === 0) { note = `A reviewer turned down your last draft for this (${CHECK_RULES[verdict.rule]}): "${verdict.quote}" Write the answer again without it, keeping to the rules.`; continue; }
+      const bad = own_steps().filter((s) => quoteIn(verdict.quote, words(s)));
+      if (quoteIn(verdict.quote, summary) || !(await drop(bad, 'checker', why))) return { ...fixed, check: 'checker', check_hit: why };
     }
+    steps = withRequired(steps, required);
     return {
-      answer: { summary, steps, out_of_area: p.out_of_area },
+      answer: { summary, steps, out_of_area: p.out_of_area, basis: basisLine(p) },
       brief: { professional: out.professional || 'other', ask: String(out.brief_ask || '').slice(0, 400) },
       source: 'model',
     };
@@ -742,23 +933,35 @@ async function startAnswerInner(request, env, ctx, body) {
   return { ...fixed, check: 'loop' };
 }
 
+// A plan that left out a step the situation calls for gets the fixed one, second in line,
+// and stays at six steps or fewer.
+function withRequired(steps, required) {
+  const missing = required.filter((r) => !steps.some((s) => s.href === r.href));
+  const out = [...steps.slice(0, 1), ...missing, ...steps.slice(1)];
+  while (out.length > 6) {
+    const i = out.findLastIndex((s) => !required.some((r) => r.href === s.href));
+    out.splice(i, 1);
+  }
+  return out;
+}
+
 function rateOut(r) { return { range: r.range, unit: r.unit, source: r.source, url: r.url }; }
 
 function fixedAnswer(p) {
-  const steps = (FIXED_STEPS[p.topic] || FIXED_STEPS.other).map((s) => ({ ...s, rate: null }));
+  const steps = [...requiredSteps(p), ...(FIXED_STEPS[p.topic] || FIXED_STEPS.other).map((s) => ({ ...s, rate: null }))];
   if (p.topic === 'alone' || p.topic === 'other') steps.push({ ...GENERAL_STEP, rate: null });
   const label = TOPICS[p.topic].label.toLowerCase();
   return {
-    answer: { summary: `You asked about ${label}. Here is where to start, in order.`, steps, out_of_area: p.out_of_area },
+    answer: { summary: `You asked about ${label}. Here is where to start, in order.`, steps, out_of_area: p.out_of_area, basis: basisLine(p) },
     brief: { professional: p.topic === 'house' ? 'contractor' : p.topic === 'care' ? 'home care agency' : p.topic === 'paperwork' ? 'elder law attorney' : p.topic === 'money' ? 'benefits specialist' : 'care manager', ask: '' },
     source: 'fixed',
   };
 }
 
-// A number on screen must be on a cited page or in the rate card; no claim words, no
+// A number on screen must be on a cited page, in the rate card or in the family's own answers; no claim words, no
 // Never Say words. A floor under the model check, not a substitute for it.
 // Returns what tripped the rules (a pattern or a number), or '' when the text passes.
-function claimRuleHit(shown, pageText) {
+function claimRuleHit(shown, pageText, own = '') {
   // A listed word is allowed only where the answer repeats the site's own words around
   // it (a program name such as "Senior Care Options", or a sentence already on a page).
   const norm = (s) => s.toLowerCase().replace(/\s+/g, ' ');
@@ -773,12 +976,27 @@ function claimRuleHit(shown, pageText) {
     }
   }
   const nums = (s) => (s.match(/\d[\d,.]*/g) || []).map((n) => n.replace(/[.,]+$/, ''));
-  const allowedNums = new Set([...nums(pageText), ...RATES.flatMap((r) => nums(r.range))]);
+  const allowedNums = new Set([...nums(pageText), ...nums(own), ...RATES.flatMap((r) => nums(r.range))]);
   const bad = nums(shown).find((n) => !allowedNums.has(n));
   return bad ? `number ${bad}` : '';
 }
 
-let LAST_CHECK_REASON = '';
+// What the second reader may turn a plan down for. The words the site never says are
+// checked in code (NEVER_SAY), not here.
+const CHECK_RULES = {
+  eligibility: 'it tells this family they qualify, or that a program or insurer will pay',
+  quote: 'it presents a cost as a quote or as what this family will pay',
+  endorsement: 'it recommends a named private business or person',
+  decides: 'it makes a medical, legal or financial decision for the family',
+};
+function quoteIn(quote, text) {
+  const norm = (s) => String(s).toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim();
+  const q = norm(quote).replace(/^["']+|["'.]+$/g, '');
+  return q.length >= 8 && norm(text).includes(q);
+}
+// Returns null when the plan passes or the checker is unavailable (the word rules already
+// passed), else the rule broken and the words that break it. A verdict that names no rule,
+// or quotes words that are not in the plan, does not count.
 async function modelCheck(env, shown) {
   const out = await callModel(env, {
     model: MODEL_CHECK,
@@ -786,20 +1004,19 @@ async function modelCheck(env, shown) {
     max_tokens: 1000,
     effort: 'low',
     system: [
-      'You check an answer for a Massachusetts aging-at-home site before a family sees it. Its facts have already been checked against the site\'s own pages, so do not judge whether facts are true or sourced. Return ok=false only if the text does one of these:',
-      '- tells this family that they or their parent qualify for a program, or that a specific insurer, plan or program will cover or pay for their costs;',
-      '- presents a cost as a quote, a promise, or what this family will pay (a range labeled as a published estimate is fine);',
-      '- recommends or endorses a named private business or a named person (government offices and public programs are fine);',
-      '- tells the family what to decide on a medical, legal or financial question, instead of what to ask or who to ask (practical steps such as checking a contractor\'s registration or getting a written contract are fine);',
-      '- says "loved one", "elderly", "journey", "seamless", "robust" or "holistic", or calls a person a "senior" (a program name such as Senior Care Options is fine).',
-      'Otherwise ok=true. Return JSON with ok and reason.',
+      'You check an answer for a Massachusetts aging-at-home site before a family sees it. Its facts have already been checked against the site\'s own pages, so do not judge whether facts are true or sourced, and do not judge word choice. Name a rule only if a sentence plainly breaks it:',
+      '- eligibility: it tells this family that they or their parent qualify for a program, or that a specific insurer, plan or program will cover or pay for their costs;',
+      '- quote: it presents a cost as a quote, a promise, or what this family will pay (a range labeled as a published estimate is fine);',
+      '- endorsement: it recommends or endorses a named private business or a named person;',
+      '- decides: it makes a medical, legal or financial decision for the family, such as telling them to stop a medicine, which treatment to get, or to sign a specific legal or financial product.',
+      'These are fine and never break a rule: telling the family to see, ask or tell a doctor, pharmacist, therapist, lawyer or agency; asking for an evaluation, a referral or a medicine review; suggesting equipment, a home change or which to compare first; describing what a public program or office offers, lends or lists, that it is free, or what a government rule requires; naming a public office or program.',
+      'Return JSON: rule (none when nothing breaks a rule) and quote (the exact words that break it, copied from the answer, or "").',
     ].join('\n'),
     user: shown,
-    schema: { type: 'object', properties: { ok: { type: 'boolean' }, reason: { type: 'string' } }, required: ['ok', 'reason'], additionalProperties: false },
+    schema: { type: 'object', properties: { rule: { type: 'string', enum: ['none', ...Object.keys(CHECK_RULES)] }, quote: { type: 'string' } }, required: ['rule', 'quote'], additionalProperties: false },
   });
-  if (!out) return null; // unknown: the deterministic rules already passed
-  LAST_CHECK_REASON = String(out.reason || '').slice(0, 200);
-  return !!out.ok;
+  if (!out || !CHECK_RULES[out.rule] || !quoteIn(out.quote, shown)) return null;
+  return { rule: out.rule, quote: String(out.quote).slice(0, 160) };
 }
 
 function answerSystem() {
@@ -809,6 +1026,9 @@ function answerSystem() {
     'Write:',
     '- summary: two or three sentences that restate the situation in the family\'s own terms and name the first thing to do. Speak to the person filling this in ("your mom", "your dad", "your parents", "you", per `who`).',
     '- steps: the first step, then two to four after it, in order. Each has a short title that starts with a verb, one or two sentences on how, and the url of the one page it rests on, copied exactly from the pages given. A page whose url has a # in it is one question and its answer: when a step rests on it, use that url, # part included. cost_job is the `job` of a published cost range when the step is that job, else "".',
+    '- about_them, when given, is who this plan is for: age range, who lives there, how they get around, falls, what they need a hand with, health to plan around. Every step must suit that person. Leave out a step it rules out, and say why a step fits when it matters ("since she uses a walker"). Do not list the facts back one by one.',
+    '- must_use, when given, lists urls this situation calls for: write a step resting on each, placed where it belongs in the order.',
+    '- anything_else, when given, is what the family most wanted us to know. Answer it in the summary or a step. If no page given speaks to it, name it in uncovered.',
     '- uncovered: if part of the situation is not covered by any page given, name that part in under 12 words with no personal details; else "".',
     '- professional and brief_ask: the kind of professional who can help with the first step, and one sentence on what to ask them. care manager: a geriatric care manager, who plans care and helps families talk with doctors and arrange help. home care agency: aides at home. contractor: changes to the house or an ADU. handyman: small jobs such as grab bars or railings. benefits specialist: programs, bills and benefit forms. elder law attorney: wills, proxies, trusts. other: none of these.',
     'Rules: use only facts that are on the pages given. No number that is not on a page or in the cost ranges. Never say a person qualifies for a program or that anything is covered or paid for. Never present a cost as a quote. Never name a business or a person. No medical, legal or financial advice; say when to ask a professional. No proportions about the world ("most", "many", "usually", "often"). Never say "loved one", "senior", "elderly" or "journey". Plain, warm, practical words.',
@@ -846,6 +1066,7 @@ const FAQ_SAME = {
   lonely: 'grieving company', loneliness: 'grieving company', isolated: 'company', withdrawn: 'grieving company', alone: 'company', rarely: 'company',
   died: 'grieving death', passed: 'grieving death', widow: 'grieving death', widowed: 'grieving death', widower: 'grieving death', grief: 'grieving',
   hours: 'far away', state: 'away', distance: 'far away', rent: 'landlord rental', renting: 'landlord rental', rented: 'landlord rental', renter: 'landlord rental',
+  drive: 'ride', drives: 'ride', driving: 'ride',
   va: 'veteran', military: 'veteran', served: 'veteran', shower: 'bathroom', tub: 'bathroom', memory: 'dementia', forgetful: 'dementia', poa: 'attorney', wheelchair: 'ramp',
 };
 function faqWords(text) {
@@ -875,7 +1096,12 @@ function pickFaqs(faqs, p) {
   };
   add(TOPICS[p.topic].label, 0.5);
   // A question they said no to is not about them ("Do they have MassHealth now?" "No").
-  for (const x of p.intake) { add(x.a, 1); if (!/^(no|none|not sure)\b/i.test(x.a)) add(x.q, 0.5); }
+  for (const x of p.intake) {
+    if (x.k === 'age' || /^(rather not say|not sure)$/i.test(x.a)) continue;
+    if (x.k === 'more') { add(x.a, 1.5); continue; }
+    add(x.a, 1);
+    if (!/^(no|none|not sure)\b/i.test(x.a)) add(x.q, 0.5);
+  }
   add(p.topic_text, 1.5);
   const scored = docs.map((d) => {
     let score = 0;
@@ -1013,7 +1239,7 @@ async function startSubmit(request, env, ctx) {
   const phone = path === 'help' ? String(body.phone || '').trim().slice(0, 40) : '';
   const fallback = fixedAnswer(p);
   // The answer is the one the page showed; with JavaScript off it is the fixed answer.
-  const answer = sanitizeAnswer(body.answer) || fallback.answer;
+  const answer = { ...(sanitizeAnswer(body.answer) || fallback.answer), basis: basisLine(p) };
   const brief = body.brief && typeof body.brief === 'object' ? body.brief : fallback.brief;
 
   if (String(body.website || '').trim() !== '') return reply({ ok: true, answer, path });
@@ -1223,6 +1449,7 @@ function answerPage(obj) {
 <section class="nl-form-page"><div class="nl-form-inner">
 <h1 class="nl-form-h1">Your answer</h1>
 <p class="nl-form-lede">${escapeHtml(a.summary || '')}</p>
+${a.basis ? `<p>${escapeHtml(a.basis)}</p>` : ''}
 ${a.out_of_area ? '<p>NestLonger is starting in Massachusetts, so some of these pages are about Massachusetts rules and programs.</p>' : ''}
 <ol class="nl-start-steps">${items}</ol>
 <p>${escapeHtml(after)}</p>
@@ -1277,6 +1504,7 @@ function planEmail({ name, path, answer }) {
   const steps = (answer.steps || []);
   const lines = [`Hi ${name},`, '', 'Here is where to start, from what you told us on NestLonger.', ''];
   if (answer.summary) lines.push(answer.summary, '');
+  if (answer.basis) lines.push(answer.basis, '');
   steps.forEach((s, i) => {
     lines.push(`${i + 1}. ${s.title}`, `   ${s.text}`, `   ${absHref(s.href)}`);
     if (s.rate) lines.push(`   Published estimate: ${s.rate.range}, ${s.rate.unit} (${s.rate.source}, ${s.rate.url}). Not a quote.`);
@@ -1288,7 +1516,7 @@ function planEmail({ name, path, answer }) {
   const li = steps.map((s) => `<li style="margin-bottom:14px"><a href="${escapeHtml(absHref(s.href))}" style="color:#3C5535;font-weight:600">${escapeHtml(s.title)}</a><br>${escapeHtml(s.text)}${s.rate ? `<br><span style="color:#6B6860">Published estimate: ${escapeHtml(s.rate.range)}, ${escapeHtml(s.rate.unit)} (<a href="${escapeHtml(s.rate.url)}" style="color:#6B6860">${escapeHtml(s.rate.source)}</a>). Not a quote.</span>` : ''}</li>`).join('');
   const html = `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#2C2C2A;max-width:560px">
 <p>Hi ${escapeHtml(name)},</p><p>Here is where to start, from what you told us on NestLonger.</p>
-${answer.summary ? `<p>${escapeHtml(answer.summary)}</p>` : ''}<ol style="padding-left:20px">${li}</ol>
+${answer.summary ? `<p>${escapeHtml(answer.summary)}</p>` : ''}${answer.basis ? `<p style="color:#6B6860">${escapeHtml(answer.basis)}</p>` : ''}<ol style="padding-left:20px">${li}</ol>
 ${path === 'help' ? '<p>You asked for help with the first step. We have your request and will follow up by email.</p>' : ''}
 <p>Your plan, if you saved it: <a href="${SITE}/start/plan/" style="color:#3C5535">nestlonger.com/start/plan</a></p>
 <p style="color:#6B6860;font-size:13px">NestLonger. <a href="${SITE}/privacy.html" style="color:#6B6860">Privacy</a></p></div>`;

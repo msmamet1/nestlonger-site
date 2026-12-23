@@ -168,6 +168,7 @@
         el('h1', { 'class': 'nl-form-h1', text: 'Your plan' + (me.name ? ', ' + me.name : '') }),
         el('p', { 'class': 'nl-start-note', text: 'Your question: ' + (me.topic_label || '') }),
         a.summary ? el('p', { 'class': 'nl-start-summary', text: a.summary }) : null,
+        a.basis ? el('p', { 'class': 'nl-start-note', text: a.basis }) : null,
         list,
         el('p', {}, [el('a', { 'class': 'nl-btn nl-btn-primary', href: '../', text: 'Start a new question' })]),
         el('div', { 'class': 'nl-start-acct' }, [out, del])
