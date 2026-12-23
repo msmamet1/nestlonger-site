@@ -423,6 +423,8 @@
               if (!r.ok) { err.textContent = r.error || 'Something went wrong. Please try again.'; return; }
               s.name = n; s.email = e; s.claim = r.claim || ''; persist();
               gtagEv('flow_complete', { path: s.path });
+              // A request for help is a lead: the same key event thanks.html sends for the old form.
+              if (s.path === 'help') gtagEv('generate_lead', { form_type: 'start', src: s.src || 'direct' });
               go('save');
             })
             .catch(function () { btn.disabled = false; err.textContent = 'Something went wrong. Please try again.'; });

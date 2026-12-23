@@ -84,7 +84,8 @@ fires on a post, from `tools/blog-post.tmpl.html`, when a link to a product page
 clicked; `product` is the page name (`towns` for every town page). `product_cta_click`
 (`product`, `post_slug`, `none` when the visitor did not arrive from a post) fires on
 each product page when a Get matched link is clicked. `generate_lead` and `sign_up` (`form_type`) fire on
-`thanks.html` from the `type` the Worker puts on its redirect. None carries anything a
+`thanks.html` from the `type` the Worker puts on its redirect. `/start/` also sends `generate_lead`
+(`form_type` `start`, `src`) when a visitor who asked for help submits their contact details. None carries anything a
 visitor typed.
 
 Spam is handled by a `website` honeypot field, hidden via `.nl-hp`, plus per-IP rate
