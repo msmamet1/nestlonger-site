@@ -13,6 +13,7 @@
  *   GET/POST /api/partner/remove  removal: email a removal link to the listing's own address,
  *                        then delete the row when that link is used
  *   POST /api/subscribe  newsletter      -> subscribers
+ *   POST /api/search     a site search -> searches (words, found or not, result opened, day)
  *   /api/start/*         the onboarding flow at /start/ (see the START section below)
  *   every other path     pages, passed through; GA4 turned off for cloud networks (handlePage)
  *
@@ -107,6 +108,7 @@ export default {
     }
     if (url.pathname.startsWith(START_PREFIX)) return handleStart(request, env, ctx, url);
     if (url.pathname === '/api/partner' || url.pathname === '/api/partner/confirm' || url.pathname === '/api/partner/remove') return handleListing(request, env, ctx, url);
+    if (url.pathname === '/api/search') return handleSearch(request, env);
     const config = FORMS[url.pathname];
 
     if (!config) return new Response('Not found', { status: 404 });
@@ -192,6 +194,47 @@ export default {
     return redirectToThanks(config.type);
   },
 };
+
+// A search on /search/, saved to improve the site (Matthew, 2026-12-23): the words, whether
+// anything was found, the result opened and the day. Nothing about who searched: no IP hash,
+// no user agent, no time of day, nothing tying two searches together. The privacy page says
+// the same. Anything shaped like an email, a link or a long number is dropped first.
+// Body: {"words": "...", "found": "yes|close|none", "opened": "/page.html#anchor" or ""}.
+const SEARCH_ROWS_PER_DAY = 2000; // stops a script filling the table; no visitor is identified to do it
+
+function searchWords(text) {
+  return String(text || '').toLowerCase()
+    .replace(/\S*@\S*/g, ' ')
+    .replace(/(https?:\/\/|www\.)\S*/g, ' ')
+    .replace(/\d[\d\s().-]{4,}\d/g, ' ')
+    .replace(/[^\p{L}\p{N}' -]/gu, ' ')
+    .replace(/\s+/g, ' ').trim().slice(0, 80).trim();
+}
+
+async function handleSearch(request, env) {
+  if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
+  const done = new Response(null, { status: 204 });
+  if (request.headers.get('Origin') !== SITE || CLOUD_ASNS.has(request.cf && request.cf.asn)) return done;
+  try {
+    const sent = JSON.parse((await request.text()).slice(0, 1000));
+    const words = searchWords(sent.words);
+    const found = ['yes', 'close', 'none'].includes(sent.found) ? sent.found : null;
+    const opened = /^\/[\w\/.#-]{0,250}$/.test(sent.opened || '') ? sent.opened : '';
+    if (words.length < 2 || !found) return done;
+    const day = new Date().toISOString().slice(0, 10);
+    await env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS searches (day TEXT NOT NULL, words TEXT NOT NULL, found TEXT NOT NULL, opened TEXT NOT NULL DEFAULT '', times INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (day, words, found, opened))"
+    ).run();
+    await env.DB.prepare(
+      `INSERT INTO searches (day, words, found, opened) SELECT ?1, ?2, ?3, ?4
+       WHERE (SELECT COUNT(*) FROM searches WHERE day = ?1) < ${SEARCH_ROWS_PER_DAY}
+       ON CONFLICT (day, words, found, opened) DO UPDATE SET times = times + 1`
+    ).bind(day, words, found, opened).run();
+  } catch (err) {
+    console.error('search not stored', String(err));
+  }
+  return done;
+}
 
 function redirectToThanks(type) {
   // 303 so the browser follows with GET rather than re-POSTing. The type rides
