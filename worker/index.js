@@ -663,7 +663,8 @@ async function startNextWithBasics(request, env, p) {
     const read = await readWords(request, env, p);
     known = read.known;
     if (p.topic === 'other' && read.topic !== 'other') { topic = read.topic; p.topic = topic; }
-    known = known.filter((x) => BASICS_BY_TOPIC[p.topic].includes(x.k));
+    // Falls they mention are kept even under the fall topic, which does not ask about them.
+    known = known.filter((x) => x.k === 'falls' || BASICS_BY_TOPIC[p.topic].includes(x.k));
     p.intake = known;
   }
   const extra = { ...(known.length ? { known } : {}), ...(topic ? { topic } : {}) };
