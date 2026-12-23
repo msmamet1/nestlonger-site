@@ -209,7 +209,7 @@ The document may be durable, but the sale also needs one that can be [acknowledg
   <li><label><input type="checkbox"> <span>It says whether you may sell real estate and handle state and federal taxes.</span></label></li>
   <li><label><input type="checkbox"> <span>It names who your parent would want as conservator or guardian, which <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-503">section 5-503</a> allows.</span></label></li>
   <li><label><input type="checkbox"> <span>It is acknowledged before a notary on the day it is signed.</span></label></li>
-  <li><label><input type="checkbox"> <span>A health care proxy is signed too, with two adult witnesses.</span></label></li>
+  <li><label><input type="checkbox"> <span>A <a href="../paperwork.html#health-care-proxy-form">health care proxy form</a> is signed too, with two adult witnesses.</span></label></li>
   <li><label><input type="checkbox"> <span>You know where the original is kept.</span></label></li>
 </ul>
 <p class="nl-checklist-count" data-for="poa-list" aria-live="polite"></p>
