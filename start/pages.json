@@ -450,7 +450,7 @@
   },
   {
    "url": "/in-home-care.html#faq-what-does-a-council-on-aging-do-in-massachusetts",
-   "title": "What is a adult community center, and what does a Council on Aging provide in Massachusetts?",
+   "title": "What is an adult community center, and what does a Council on Aging provide in Massachusetts?",
    "topics": [
     "care",
     "fall",
@@ -706,7 +706,7 @@
     "fall",
     "alone"
    ],
-   "text": "The RIDE is the MBTA’s paratransit program for people with a disability that prevents them from using regular public transit, per the MBTA’s How to Apply for The RIDE page, read December 13, 2026. There are three steps. Send an application online, or call the Mobility Center at 617-337-2727 for a paper one. Meet Mobility Center staff at an eligibility appointment; the Mobility Center is at 1000 Massachusetts Ave in Boston, and for people who live in The RIDE’s service area the MBTA arranges free transportation to and from it. Then the Mobility Center decides, within 21 days of a complete application: unconditional, conditional (some trips, on conditions it explains) or ineligible. The decision notice explains how to appeal."
+   "text": "The RIDE serves 58 cities and towns in Greater Boston, and parts of Abington, Avon, Billerica, Brockton, Stoughton and Wellesley, per the state’s list, read December 23, 2026; for other towns, see who gives rides. It is for people whose disability prevents using regular transit, per the MBTA’s How to Apply for The RIDE page, read December 13, 2026. Send an application online, or call the Mobility Center at 617-337-2727 for a paper one. Then meet its staff at 1000 Massachusetts Ave in Boston; the MBTA arranges free transportation there for people in the service area. It decides within 21 days of a complete application: unconditional, conditional (some trips) or ineligible. The decision notice explains how to appeal."
   },
   {
    "url": "/paperwork.html#faq-what-is-a-durable-power-of-attorney-in-massachusetts",
@@ -1289,6 +1289,15 @@
     "fall"
    ],
    "text": "The Home Modification Loan Program, run by MassAbility, gives eligible borrowers a zero-interest deferred-payment loan, according to its mass.gov page. The page lists ramps, stair-lifts and platform lifts among the modifications it can include. Whether a family qualifies is decided by the program, not by NestLonger."
+  },
+  {
+   "url": "/stairlifts-ramps.html#faq-can-we-borrow-or-rent-a-wheelchair-ramp-or-an-accessible-van",
+   "title": "Can we borrow or rent a wheelchair ramp or an accessible van in Massachusetts?",
+   "topics": [
+    "house",
+    "fall"
+   ],
+   "text": "For equipment, start with the state’s inventory page. REquipment gives Massachusetts residents gently used equipment at no cost and takes in portable ramps; the state’s device loan program lends for up to four weeks. Before a ramp that stays, check size and permits. For a van you will buy or convert, the federal highway safety agency’s page says to check that the dealer is registered with it, and to ask if they will look at the vehicle first. Massachusetts exempts from sales tax a vehicle bought by and for a person with permanent loss of use of two limbs (Form MVU-33). Private companies also rent ramps and vans; NestLonger does not list or check them. Pages read December 23, 2026."
   },
   {
    "url": "/stairlifts-ramps.html#faq-will-the-vas-hisa-benefit-pay-for-a-stair-lift",
@@ -2025,6 +2034,16 @@
    "text": "Hiring a caregiver yourself makes your family the employer. The IRS’s Publication 926 lists health aides, caretakers and private nurses among household workers, and says “If an agency provides the worker and controls what work is done and how it is done, the worker isn’t your employee.” For 2026, it says Social Security and Medicare taxes apply to the wages of a household worker paid $3,000 or more in cash wages in the year. Massachusetts counts caring for adults in their homes as domestic work, and the Attorney General’s office says domestic workers have the same rights as other workers to minimum wage, overtime and other wage and hour protections. Its page lists what an employer owes: The Attorney General’s notice of rights, given to the worker. For 16 or more hours a week, a written agreement signed before work begins. The office has a sample. Payroll records and paystubs."
   },
   {
+   "url": "/who-helps/#faq-what-are-the-rules-for-a-live-in-caregiver-in-massachusetts",
+   "title": "What are the rules for a live-in caregiver in Massachusetts?",
+   "topics": [
+    "care",
+    "alone",
+    "fall"
+   ],
+   "text": "A person your family hires directly is a domestic worker, with other workers’ wage and overtime rights. The Attorney General’s page and state law add: Rest: at 40 hours a week or more, 24 hours off in a row weekly and 48 monthly. Nights: on duty 24 hours or more, sleep is paid time unless a written agreement beforehand leaves out up to 8 hours. Room: no charge if you require them to live in. If they choose to, up to $35 a week for their own room, agreed in writing. Ending it without cause: written notice, plus 30 days of housing or two weeks’ average pay. MassHealth personal care attendants are outside this law. For taxes, see hiring privately."
+  },
+  {
    "url": "/who-helps/#faq-what-is-companion-care",
    "title": "What is companion care, and how is it different from a homemaker or personal care?",
    "topics": [
@@ -2043,6 +2062,16 @@
     "fall"
    ],
    "text": "In Massachusetts, meals delivered to an older adult’s home come through the state’s Senior Nutrition Program, which also serves group meals at adult community centers and Councils on Aging. Its program page says home-delivered meals are for adults age 60 and over who are frail, isolated or homebound, that “People do not need to be homebound to qualify,” and that spouses and caregivers may also receive meals. It says “There is no income limit to participate in the program.” Each delivery serves as a daily safety check, and meals can be made for cardiac, renal or other diets, or soft or pureed. To ask, call MassOptions at 1-800-243-4636. NestLonger has not checked these programs."
+  },
+  {
+   "url": "/who-helps/#faq-how-does-a-parent-who-no-longer-drives-get-a-ride-in-massachusetts",
+   "title": "How does a parent who no longer drives get a ride in Massachusetts?",
+   "topics": [
+    "care",
+    "alone",
+    "fall"
+   ],
+   "text": "It depends on the town. The MBTA’s RIDE serves 58 cities and towns in Greater Boston and parts of six more; elsewhere, look for one of 15 regional transit authorities. The state’s list, updated August 2, 2024, shows which serves each town. Ask for paratransit: a shared ride, booked ahead, that riders usually have to apply for first. The state also says to check with the Council on Aging, and points to Ride Match, its searchable directory of public and private rides. Our town pages give the number to call under “Rides.” For The RIDE, see how to sign up."
   },
   {
    "url": "/who-helps/#faq-who-has-to-clear-the-snow-at-a-parents-home-in-massachusetts",
