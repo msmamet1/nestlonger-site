@@ -105,5 +105,16 @@
       "name": "Town of Kingston, Zoning Bylaw through the 2025 Annual Town Meeting: Section 2.2 (protected and unprotected ADU definitions), Section 7.8 Residential Accessory Dwelling Units, and Section 10.1 Permits",
       "url": "https://www.kingstonma.gov/DocumentCenter/View/670/"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building, Inspections and Zoning",
+    "address": "Town House, 26 Evergreen Street",
+    "phone": "781-585-0505",
+    "hours": "Monday to Thursday 8:00 am to 2:00 pm; closed Friday",
+    "inspector_hours": "Monday 8:00 to 10:00 am",
+    "permit_name": "the town's building permit application (PDF)",
+    "permit_url": "https://www.kingstonma.gov/DocumentCenter/View/375/Building-Permit-Application-PDF",
+    "src": "https://www.kingstonma.gov/182/Building-Inspections-Zoning",
+    "checked": "2026-12-23"
+  }
 }

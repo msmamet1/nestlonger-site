@@ -108,5 +108,16 @@
       "name": "Town of Hopkinton, 2026 Annual Town Meeting Warrant Articles and Motions, May 2, 2026",
       "url": "https://drive.google.com/file/d/1ZBWosa_KGCWcQV0g1WA100ZfyufRHShl/view"
     }
-  ]
+  ],
+  "office": {
+    "name": "Inspectional Services",
+    "address": "Town Hall, 18 Main Street",
+    "phone": "508-497-9700",
+    "inspector_hours": "Tuesday 4:00 to 7:00 pm; Friday 9:00 am to noon",
+    "permit_name": "OpenGov",
+    "permit_url": "https://hopkintonma.portal.opengov.com/",
+    "src": "https://www.hopkintonma.gov/departments/land_use/inspectional_services.php",
+    "checked": "2026-12-23",
+    "phone_note": "the Town Hall main number"
+  }
 }

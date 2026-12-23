@@ -86,5 +86,15 @@
       "name": "Town of Weymouth, Code of Ordinances, Chapter 120 Zoning, Article XXIX Accessory Dwelling Unit, Sections 120-135 to 120-138, as codified on eCode360 with legislation through February 17, 2026",
       "url": "https://ecode360.com/46630019"
     }
-  ]
+  ],
+  "office": {
+    "name": "Department of Municipal Licenses and Inspections",
+    "address": "Town Hall, first floor, 75 Middle Street",
+    "phone": "781-340-5004",
+    "hours": "Monday to Friday 7:30 am to 3:30 pm",
+    "inspector_hours": "Monday to Friday 7:30 to 9:00 am",
+    "filing": "In person, to the building inspector during those morning hours, for new buildings and renovations.",
+    "src": "https://www.weymouth.ma.us/m/directory/department?did=66",
+    "checked": "2026-12-23"
+  }
 }

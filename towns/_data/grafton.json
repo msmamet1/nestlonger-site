@@ -98,5 +98,15 @@
       "name": "Town of Grafton, Planning Department",
       "url": "https://www.grafton-ma.gov/228/Planning-Department"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "30 Providence Road",
+    "phone": "508-839-5335 ext. 1420",
+    "hours": "Monday, Wednesday and Thursday 8:30 am to 4:30 pm; Tuesday to 7:00 pm; Friday to 1:00 pm",
+    "permit_name": "OpenGov",
+    "permit_url": "https://graftonma.portal.opengov.com/categories/1071",
+    "src": "https://www.grafton-ma.gov/158/Building-Department",
+    "checked": "2026-12-23"
+  }
 }

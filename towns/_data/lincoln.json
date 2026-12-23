@@ -99,5 +99,16 @@
       "name": "Town of Lincoln, Report of the Officers and Committees for the Year 2025, Annual Town Meeting of March 29, 2025, Articles 31 and 32 (voted unanimously)",
       "url": "https://lincolntown.org/DocumentCenter/View/105276"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "16 Lincoln Road",
+    "phone": "781-259-2613",
+    "hours": "Monday to Friday 8:30 am to 4:00 pm",
+    "inspector_hours": "Monday to Friday 8:30 to 10:00 am; the town recommends an appointment",
+    "permit_name": "PermitEyes",
+    "permit_url": "https://permiteyes.us/lincoln/loginuser.php",
+    "src": "https://lincolntown.org/242/Building-Engineering",
+    "checked": "2026-12-23"
+  }
 }

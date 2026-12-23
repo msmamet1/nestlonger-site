@@ -96,5 +96,15 @@
       "name": "Town of Shrewsbury, \"Accessory Dwelling Unit - ADU\" presentation, March 24, 2026 (revised)",
       "url": "https://shrewsburyma.gov/DocumentCenter/View/21023/Revised-ADU-presentation-2026"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Inspector",
+    "address": "100 Maple Avenue",
+    "phone": "508-841-8512",
+    "inspector_hours": "By appointment, Monday to Thursday 8:00 to 9:00 am and 3:00 to 4:30 pm; Friday 8:00 to 9:00 am",
+    "permit_name": "OpenGov",
+    "permit_url": "https://shrewsburyma.viewpointcloud.com/",
+    "src": "https://shrewsburyma.gov/187/Building-Inspector",
+    "checked": "2026-12-23"
+  }
 }

@@ -64,5 +64,15 @@
       "name": "Town of Sherborn, Summary Index, April 29, 2025 Annual Town Meeting (Article 19, Amend Zoning Bylaws: ADU Regulations, passed 143 to 5)",
       "url": "https://sherbornma.org/DocumentCenter/View/3364/SUMMARY-INDEX-April-29-2025-ATM"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "Town Hall, 19 Washington Street",
+    "phone": "774-270-5643",
+    "permit_name": "SimpliCITY",
+    "permit_url": "https://www.mapsonline.net/simplicity/building_permits.php?client=sherbornma&use_react=yes",
+    "filing": "Paper can be dropped at the Select Board's office, Monday to Thursday 8:00 am to 3:00 pm and Friday to noon.",
+    "src": "https://www.sherbornma.org/166/Building-Department",
+    "checked": "2026-12-23"
+  }
 }

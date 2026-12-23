@@ -99,5 +99,15 @@
       "name": "Town of Milton, Town Clerk's certified copy of Article 38 of the Special Town Meeting of May 6, 2025, and the vote passed under it (Zoning Bylaw Section 275-3.23 Accessory Dwelling Units)",
       "url": "https://ecode360.com/MI3881/laws/LF2475513.pdf"
     }
-  ]
+  ],
+  "office": {
+    "name": "Inspectional Services",
+    "address": "525 Canton Avenue",
+    "phone": "617-898-4925",
+    "hours": "Monday to Friday 8:00 am to 5:00 pm",
+    "permit_name": "PermitEyes",
+    "permit_url": "https://permiteyes.us/milton/loginuser.php",
+    "src": "https://www.miltonma.gov/m/directory/department?did=16",
+    "checked": "2026-12-23"
+  }
 }

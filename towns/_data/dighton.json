@@ -113,5 +113,15 @@
       "name": "Office of the Attorney General, decision on the Dighton Annual Town Meeting of June 9, 2025, Case 11985, Article 23 approved October 8, 2025, with the Town Clerk's posting notice and the certified vote",
       "url": "https://dighton-ma.gov/DocumentCenter/View/3850/AGO-Decision-ATM-692025"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building and Inspections",
+    "address": "Old Town Hall, lower level, 1111 Somerset Avenue",
+    "phone": "774-872-0943",
+    "hours": "Monday, Tuesday and Thursday 7:30 am to 4:30 pm; Wednesday to 5:30 pm; closed Friday",
+    "permit_name": "PermitLink",
+    "permit_url": "https://permitlinkonline.com/csp/dighton/DocumentLink.PublicLogin.cls",
+    "src": "https://dighton-ma.gov/238/Building-and-Inspections",
+    "checked": "2026-12-23"
+  }
 }

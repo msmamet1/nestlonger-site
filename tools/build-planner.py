@@ -202,7 +202,7 @@ def page(towns):
     out.append('      <div class="nl-post-body">')
     out.append('        <div id="nl-planner-result" aria-live="polite" hidden></div>')
     out.append('        <h2>What state law sets for every town</h2>\n        <ul>')
-    for text, ids in bt.STATE_RULES:
+    for text, ids, *_ in bt.STATE_RULES:
         out.append(f'          <li>{e(text)}{bt.cite(ids, order)}</li>')
     out.append('        </ul>')
     out.append('        <h2>State help with planning and paying</h2>')

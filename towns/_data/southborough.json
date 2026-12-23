@@ -100,5 +100,15 @@
       "name": "Town of Southborough, Building and Zoning",
       "url": "https://www.southboroughma.gov/Directory.aspx?did=21"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "9 Cordaville Road, lower level",
+    "phone": "508-485-0717",
+    "hours": "Monday to Thursday 7:00 am to 4:00 pm; Friday to 11:00 am",
+    "permit_name": "OpenGov",
+    "permit_url": "https://southboroughma.portal.opengov.com/categories/1071",
+    "src": "https://www.southboroughma.gov/853/BUILDING",
+    "checked": "2026-12-23"
+  }
 }

@@ -93,5 +93,15 @@
       "name": "Town of Bellingham, 2025 Annual Town Meeting, Article 26, Amend Zoning Bylaw Chapter 240 Article XII, Section 240-74 Accessory Dwelling Units, with the motion and vote of May 28, 2025 (passed 116 to 23), certified by the Town Clerk June 10, 2025, as filed on eCode360",
       "url": "https://ecode360.com/BE3069/laws/LF2686745.pdf"
     }
-  ]
+  ],
+  "office": {
+    "name": "Inspectional Services",
+    "address": "10 Mechanic Street",
+    "phone": "508-966-5821",
+    "hours": "Monday to Thursday 7:00 am to 4:30 pm; Friday to 1:00 pm",
+    "permit_name": "PermitEyes",
+    "permit_url": "https://permiteyes.us/bellingham/loginuser.php",
+    "src": "https://www.bellinghamma.org/250/Inspectional-Services",
+    "checked": "2026-12-23"
+  }
 }

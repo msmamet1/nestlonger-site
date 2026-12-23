@@ -99,5 +99,16 @@
       "name": "Town of Dover, 2026 Annual Town Meeting, Article 19, Site Plan Review Process, with the motions and votes of May 4, 2026 and the amended Sections 185-5, 185-9 and 185-10 as attached, certified by the Town Clerk May 6, 2026, as filed on eCode360",
       "url": "https://ecode360.com/DO1709/laws/LF2742974.pdf"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "Town House, 5 Springdale Avenue",
+    "phone": "508-785-0032 ext. 225",
+    "hours": "Monday, Wednesday and Thursday 8:30 am to 5:00 pm; Tuesday to 7:00 pm; closed Friday",
+    "inspector_hours": "By appointment",
+    "permit_name": "OpenGov",
+    "permit_url": "https://doverma.portal.opengov.com/",
+    "src": "https://doverma.gov/178/Building-Department",
+    "checked": "2026-12-23"
+  }
 }

@@ -96,5 +96,15 @@
       "name": "Town of Westport, Zoning By-Laws amended May 5, 2026, Section 9.5 Accessory Dwelling Unit (2015 ATM Article 42, 2025 ATM Article 28, 2026 ATM Article 28), Section 3 Definitions, Section 5.1 Table of Use Regulations and Section 8.3 Parking Regulations (PDF posted by the Planning Department)",
       "url": "https://cms2.revize.com/revize/westportma/Documents/Departments/Planning/Bylaws,%20Rules%20%20Regs/Zoning%20By-Laws%205.5.26%20ATM%20Approved.pdf"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "Town Hall Annex, 856 Main Road",
+    "phone": "508-636-1035",
+    "hours": "Monday to Friday 8:30 am to 4:00 pm; the town asks you to call ahead",
+    "permit_name": "PermitEyes",
+    "permit_url": "https://permiteyes.us/westport/loginuser.php",
+    "src": "https://www.westport-ma.com/departments/building/index.php",
+    "checked": "2026-12-23"
+  }
 }

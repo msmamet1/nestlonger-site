@@ -126,5 +126,15 @@
       "name": "Office of the Attorney General, Municipal Law Unit, decision on Hull Annual Town Meeting of May 5, 2025, Case 11904, Article 28, October 17, 2025",
       "url": "https://www.town.hull.ma.us/DocumentCenter/View/2203/MLU-Decision-10-17-2025-11904--HULL-ADUS"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "Town Hall, 253 Atlantic Avenue",
+    "phone": "781-925-1330",
+    "hours": "Monday to Thursday 7:45 am to 5:00 pm; closed Friday",
+    "inspector_hours": "Monday to Thursday 8:00 to 10:00 am and 2:00 to 3:00 pm",
+    "filing": "On paper: by regular mail, in the drop box or in person. The town asks you not to email it.",
+    "src": "https://www.town.hull.ma.us/183/Building-Department",
+    "checked": "2026-12-23"
+  }
 }

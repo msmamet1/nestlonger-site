@@ -124,5 +124,15 @@
       "name": "Town of Hanover, Special and Annual Town Meeting Warrants with motions and commentary, May 2025, Article 13, Amend Zoning Bylaws - Accessory Dwelling Unit",
       "url": "https://www.hanover-ma.gov/sites/g/files/vyhlif12081/f/uploads/special_and_annual_town_meeting_warrants_with_motions_and_commentary_4-18-25.pdf"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building and Inspectional Services",
+    "address": "Town Hall, 550 Hanover Street",
+    "phone": "781-826-5000 ext. 1078",
+    "hours": "Monday, Tuesday and Thursday 8:00 am to 4:00 pm; Wednesday to 8:00 pm; Friday to noon",
+    "permit_name": "OpenGov",
+    "permit_url": "https://hanoverma.viewpointcloud.com/",
+    "src": "https://www.hanover-ma.gov/building-and-inspectional-services",
+    "checked": "2026-12-23"
+  }
 }

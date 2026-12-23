@@ -115,5 +115,14 @@
       "name": "Town of Easton, Special Town Meeting of November 18, 2024, Article 10, Zoning Amendment Sections 235-44 and 235-60 Accessory Dwelling Units, with the town's explanation, posted by the Planning and Zoning Board as AG approved",
       "url": "https://eastontownma.documents-on-demand.com/Document/4a16f9c2-306e-f011-a461-000c29a59557/Article%2010%20ADU%20AG%20approved.pdf"
     }
-  ]
+  ],
+  "office": {
+    "name": "Inspectional Services",
+    "address": "136 Elm Street, North Easton",
+    "phone": "508-230-0581",
+    "permit_name": "PermitEyes",
+    "permit_url": "https://permiteyes.us/easton/loginuser.php",
+    "src": "https://www.easton.ma.us/departments/building_inspector/index.php",
+    "checked": "2026-12-23"
+  }
 }

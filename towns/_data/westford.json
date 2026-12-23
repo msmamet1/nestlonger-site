@@ -95,5 +95,15 @@
       "name": "Town of Westford, Land Use Management, \"Accessory Dwelling Units - ADUs\"",
       "url": "https://westfordma.gov/1858/Accessory-Dwelling-Units---ADUs"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "55 Main Street",
+    "phone": "978-692-5527",
+    "hours": "Monday, Wednesday and Thursday 8:00 am to 4:00 pm; Tuesday to 6:30 pm; Friday to 1:00 pm",
+    "permit_name": "the town's online permit site",
+    "permit_url": "https://permits.westfordma.gov",
+    "src": "https://westfordma.gov/168/Building-Department",
+    "checked": "2026-12-23"
+  }
 }

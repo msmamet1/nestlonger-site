@@ -85,5 +85,15 @@
       "name": "Town of Bedford, Zoning Bylaw, Section 8.4 and Table 4.3-1, as approved by Town Meeting March 25, 2025 (post 2025 ATM recodified edition)",
       "url": "https://www.bedfordma.gov/DocumentCenter/View/5904/Bedford-Zoning-Bylaw-post-2025-ATM---recodified-and-with-tables-as-appendices-PDF"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "10 Mudge Way",
+    "phone": "781-275-7446",
+    "hours": "Monday 8:00 am to 7:00 pm; Tuesday to Thursday 8:00 am to 4:00 pm; closed Friday",
+    "permit_name": "PermitEyes",
+    "permit_url": "https://permiteyes.us/bedford/loginuser.php",
+    "src": "https://bedfordma.gov/162/Building-Department",
+    "checked": "2026-12-23"
+  }
 }

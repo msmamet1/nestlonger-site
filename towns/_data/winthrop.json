@@ -74,5 +74,15 @@
       "name": "Town of Winthrop, Zoning Ordinances, Section 17.49.051 Accessory Dwelling Units, adopted by the Town Council September 25, 2025",
       "url": "https://www.winthropma.gov/DocumentCenter/View/2554/ORDINANCEADU1749051"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department and Inspectional Services",
+    "address": "100 Kennedy Drive",
+    "phone": "617-846-4344",
+    "hours": "Monday, Wednesday and Thursday 7:30 am to 4:15 pm; Tuesday to 6:00 pm",
+    "permit_name": "OpenGov",
+    "permit_url": "https://winthropma.portal.opengov.com/",
+    "src": "https://www.winthropma.gov/m/directory/department?did=8",
+    "checked": "2026-12-23"
+  }
 }

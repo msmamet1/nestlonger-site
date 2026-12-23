@@ -114,5 +114,12 @@
       "name": "Town of Leicester, Building / Code Enforcement",
       "url": "https://www.leicesterma.org/Directory.aspx?did=53"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building and Code Enforcement",
+    "address": "3 Washburn Square",
+    "phone": "508-892-7003",
+    "src": "https://www.leicesterma.org/195/Building-Code-Enforcement",
+    "checked": "2026-12-23"
+  }
 }

@@ -73,5 +73,15 @@
       "name": "Town of Natick, Zoning Bylaws, Section III-M Accessory Dwelling Unit, edition of June 2026 including amendments through the 2025 Fall Annual Town Meeting",
       "url": "https://natickma.gov/DocumentCenter/View/20906/November-2025-Zoning-Bylaws"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "Town Hall, second floor, 13 East Central Street",
+    "phone": "508-647-6450",
+    "hours": "Monday to Wednesday 8:00 am to 4:30 pm; Thursday to 6:00 pm; Friday to 12:30 pm",
+    "permit_name": "OpenGov",
+    "permit_url": "https://natickma.portal.opengov.com/",
+    "src": "https://natickma.gov/156/Building-Department",
+    "checked": "2026-12-23"
+  }
 }

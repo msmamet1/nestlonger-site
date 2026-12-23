@@ -88,5 +88,16 @@
       "name": "Town of Boxborough, Zoning Bylaw, amended through the Annual Town Meeting of May 19, 2026: Section 4.2.2 By Right Accessory Dwelling Unit, Sections 5.3(e) and 5.5, the Section 9.2 definition, and the table of amendments with Attorney General approval dates",
       "url": "https://www.boxborough-ma.gov/DocumentCenter/View/1918/Boxborough-Zoning-Bylaw-2023"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "29 Middle Road",
+    "phone": "978-264-1726",
+    "hours": "Monday to Thursday 8:00 am to 4:00 pm",
+    "inspector_hours": "Monday and Tuesday 7:00 am to 2:00 pm; Thursday 7:00 am to noon",
+    "permit_name": "PermitPro",
+    "permit_url": "https://boxborough.patriotpermitpro.com/",
+    "src": "https://www.boxborough-ma.gov/159/Building",
+    "checked": "2026-12-23"
+  }
 }

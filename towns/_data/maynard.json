@@ -91,5 +91,15 @@
       "name": "Town of Maynard, Town Meeting Results, May 19, 2025 (Article 29 passed, 95 to 22)",
       "url": "https://www.townofmaynard-ma.gov/DocumentCenter/View/3832/Town-Meeting-Results"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building and Inspections Division",
+    "address": "195 Main Street",
+    "phone": "978-897-1302",
+    "hours": "Monday, Wednesday and Thursday 8:00 am to 4:00 pm; Tuesday to 7:00 pm; Friday to noon",
+    "permit_name": "GovWell",
+    "permit_url": "https://app.govwell.com/maynard",
+    "src": "https://townofmaynard-ma.gov/186/Building-Inspections-Division",
+    "checked": "2026-12-23"
+  }
 }

@@ -85,5 +85,15 @@
       "name": "Town of Concord, Zoning Bylaw, Section 4.2.2.2, amended through the April 2026 Annual Town Meeting",
       "url": "https://www.concordma.gov/DocumentCenter/View/1394"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building and Inspections",
+    "address": "141 Keyes Road, second floor",
+    "phone": "978-318-3280",
+    "hours": "Monday to Thursday 8:00 am to 4:00 pm; Friday to noon",
+    "permit_name": "the town's building permit page",
+    "permit_url": "https://www.concordma.gov/589/Building-Permit-Information",
+    "src": "https://www.concordma.gov/574/Building-Inspections",
+    "checked": "2026-12-23"
+  }
 }

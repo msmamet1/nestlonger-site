@@ -91,5 +91,12 @@
       "name": "Town of Duxbury, Zoning Bylaws, amended through the June 2025 Special Town Meeting, Section 410.6 Protected Use Accessory Dwelling Units",
       "url": "https://www.town.duxbury.ma.us/sites/g/files/vyhlif10506/f/uploads/zoning_bylaws_-_amended_through_2025_0.pdf"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "Town Hall, second floor, 878 Tremont Street",
+    "phone": "781-934-1100 ext. 6002",
+    "src": "https://www.town.duxbury.ma.us/building-department",
+    "checked": "2026-12-23"
+  }
 }

@@ -332,6 +332,42 @@ def cite(ids, order):
     return "".join(f'<sup><a href="#src-{n}">[{n}]</a></sup>' for n in nums)
 
 
+def office_block(t):
+    """"Who to call in <Town>": the building office from the town's own page, in the "office" object.
+
+    name, address, phone, src and checked are always there; hours, inspector_hours, permit_name,
+    permit_url, filing and phone_note only where the town publishes them, and a missing one
+    prints nothing. Offices only: no staff names and no direct lines to a person.
+    """
+    o = t.get("office")
+    if not o:
+        return []
+    e = html.escape
+    main, _, ext = o["phone"].partition(" ext. ")
+    digits = re.sub(r"\D", "", main)
+    if len(digits) != 10:
+        sys.exit(f'{t["slug"]}: bad office phone {o["phone"]!r}')
+    phone = f'<a href="tel:+1{digits}{"," + ext if ext else ""}" style="white-space:nowrap">{e(main)}</a>'
+    phone += (f" ext. {e(ext)}" if ext else "") + (f', {e(o["phone_note"])}' if o.get("phone_note") else "")
+    filing = []
+    if o.get("permit_url"):
+        # A named system is an online one; a "the town's ..." name describes the page itself.
+        name = o["permit_name"]
+        link = f'<a href="{e(o["permit_url"], quote=True)}">'
+        filing.append(f"See {link}{e(name)}</a>." if name.startswith("the ") else f"Online, through {link}{e(name)}</a>.")
+    if o.get("filing"):
+        filing.append(e(o["filing"]))
+    rows = [("Office", f'{e(o["name"])}<br>{e(o["address"])}'), ("Phone", phone),
+            ("Open", e(o.get("hours", ""))), ("Inspector takes questions", e(o.get("inspector_hours", ""))),
+            ("Where to file", " ".join(filing))]
+    out = [f'        <h2 id="who-to-call">Who to call in {e(t["name"])}</h2>', "        <table>\n          <tbody>"]
+    out += [f'            <tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rows if v]
+    out.append("          </tbody>\n        </table>")
+    out.append(f'        <p class="nl-post-meta">Source: <a href="{e(o["src"], quote=True)}">{e(t["name"])}, {e(o["name"])}</a>, '
+               f'read <time datetime="{o["checked"]}">{human(o["checked"])}</time>. {"Hours change, so call" if o.get("hours") or o.get("inspector_hours") else "Call"} before you go.</p>')
+    return out
+
+
 def breadcrumb(bid, trail):
     """BreadcrumbList for the visible trail; the last item is the page itself and carries no URL."""
     items = []
@@ -504,6 +540,7 @@ def town_page(t, towns=()):
     for p in t["process"]:
         out.append(f'          <li>{e(p["text"])}{cite(p["src"], order)}</li>')
     out.append('        </ol>')
+    out += office_block(t)
     if t["conflicts"]:
         out.append(f"        <h2>Where {e(name)}'s published text and state law differ</h2>\n        <ul>")
         for c in t["conflicts"]:

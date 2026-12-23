@@ -100,5 +100,13 @@
       "name": "Town of East Bridgewater, Official Bulletin, Article 17, Section 6.D(7) Protected Use Accessory Dwelling Units, posted September 18, 2026 (same document)",
       "url": "https://www.eastbridgewaterma.gov/DocumentCenter/View/5323/Attorney-General-Decision--May-11-2026-Annual-Town-Meeting-Bylaw-Amendments"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "175 Central Street",
+    "phone": "508-378-1607",
+    "hours": "Monday 8:30 am to 7:00 pm; Tuesday to Thursday 8:30 am to 4:30 pm; Friday 8:30 am to noon",
+    "src": "https://www.eastbridgewaterma.gov/1707/Building-Department",
+    "checked": "2026-12-23"
+  }
 }

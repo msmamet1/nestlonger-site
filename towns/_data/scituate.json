@@ -114,5 +114,16 @@
       "name": "Town of Scituate, Article 16, Zoning Bylaw Amendment - Accessory Dwelling Units, as printed in the Advisory Committee report for the April 2025 Special and Annual Town Meetings (text before the vote)",
       "url": "https://www.scituatema.gov/DocumentCenter/View/1088/2025-Spring-Special-and-Annual-Town-Meeting-Advisory-Booklet-April-14-2025"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building and Inspections Department",
+    "address": "600 Chief Justice Cushing Highway",
+    "phone": "781-545-8716",
+    "hours": "Monday, Wednesday and Thursday 8:30 am to 4:45 pm; Tuesday to 7:30 pm; Friday to 11:45 am",
+    "permit_name": "PermitEyes",
+    "permit_url": "https://permiteyes.us/scituate/loginuser.php",
+    "filing": "The town takes permit applications online only.",
+    "src": "https://www.scituatema.gov/1232/BuildingInspections-Department",
+    "checked": "2026-12-23"
+  }
 }

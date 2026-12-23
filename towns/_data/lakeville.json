@@ -69,5 +69,15 @@
       "name": "Office of the Attorney General, decision on the Lakeville Annual Town Meeting of June 9, 2025, Case 11941, Articles 13 and 15 (Zoning) approved September 3, 2025, with the certified votes",
       "url": "https://www.lakevillema.org/DocumentCenter/View/1016"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "241 Main Street",
+    "phone": "508-946-8804",
+    "hours": "Monday to Thursday 8:00 am to 4:30 pm; Friday to noon",
+    "permit_name": "OpenGov",
+    "permit_url": "https://lakevillema.viewpointcloud.com/login",
+    "src": "https://www.lakevillema.org/186/Building",
+    "checked": "2026-12-23"
+  }
 }

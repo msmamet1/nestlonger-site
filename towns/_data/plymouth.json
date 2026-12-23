@@ -101,5 +101,17 @@
       "name": "Town of Plymouth, \"Accessory Dwelling Unit (ADU) Information\", quoting Zoning Bylaw §201-3",
       "url": "https://plymouth-ma.gov/1342/Accessory-Dwelling-Unit-ADU-Information"
     }
-  ]
+  ],
+  "office": {
+    "name": "Inspectional Services",
+    "address": "26 Court Street",
+    "phone": "508-322-3431",
+    "hours": "Monday, Wednesday and Thursday 7:30 am to 4:00 pm; Tuesday to 6:30 pm; Friday to noon",
+    "inspector_hours": "Monday to Friday 7:30 to 9:30 am",
+    "permit_name": "OpenGov",
+    "permit_url": "https://plymouthma.viewpointcloud.com/",
+    "filing": "The same office takes both the zoning application that comes first and the building permit.",
+    "src": "https://plymouth-ma.gov/349/Inspectional-Services",
+    "checked": "2026-12-23"
+  }
 }

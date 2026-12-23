@@ -107,5 +107,15 @@
       "name": "Town of Marion, Annual Town Meeting Minutes, May 12, 2025, signed by the Town Clerk: Articles 33, 34 and 35 carried by two-thirds majority",
       "url": "https://www.marionma.gov/DocumentCenter/View/2748/ATM-Minutes-51225"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "2 Spring Street",
+    "phone": "508-748-3516",
+    "hours": "Monday to Thursday 8:00 am to 4:30 pm; Friday to 3:30 pm",
+    "permit_name": "PermitEyes",
+    "permit_url": "https://permiteyes.us/marion/loginuser.php",
+    "src": "https://www.marionma.gov/171/Building-Department",
+    "checked": "2026-12-23"
+  }
 }

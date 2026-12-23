@@ -59,5 +59,15 @@
       "name": "Town of Medway, Zoning Bylaw and Map, includes amendments approved by Town Meeting on May 11, 2026, Section 8.2, Table 1 and the amendment history",
       "url": "https://storage.googleapis.com/juniper-media-library/117/2026/08/ZONING%20BYLAW%205.11.2026%20FINAL%20(2).pdf"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "155 Village Street",
+    "phone": "508-533-3253",
+    "hours": "Monday 8:00 am to 5:30 pm; Tuesday to Thursday to 4:30 pm; Friday to noon",
+    "permit_name": "Citizenserve",
+    "permit_url": "https://www6.citizenserve.com/Portal/PortalController?Action=showHomePage&ctzPagePrefix=Portal_&installationID=278&original_iid=0&original_contactID=0",
+    "src": "https://medwayma.gov/departments/building-department",
+    "checked": "2026-12-23"
+  }
 }

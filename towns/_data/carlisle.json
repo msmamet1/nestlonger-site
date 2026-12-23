@@ -107,5 +107,16 @@
       "name": "Town of Carlisle, 2025 Annual Town Meeting, Summary of Meeting (Article 26 passed by declared majority vote)",
       "url": "https://carlislema.gov/DocumentCenter/View/7346/2025-Annual-Town-Meeting---Summary-of-Meeting"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "66 Westford Street",
+    "phone": "978-369-6689",
+    "hours": "Monday to Thursday 8:30 am to 4:30 pm; Friday 9:00 am to noon",
+    "inspector_hours": "By appointment",
+    "permit_name": "PermitPro",
+    "permit_url": "https://carlisle.patriotpermitpro.com/",
+    "src": "https://www.carlislema.gov/179/Building-Department",
+    "checked": "2026-12-23"
+  }
 }

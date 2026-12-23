@@ -69,5 +69,15 @@
       "name": "Town of Wellesley, Zoning Bylaw, Section 5.13 Accessory Dwelling Units, as amended through the 2025 Annual Town Meeting, pages 187 to 189",
       "url": "https://wellesleyma.gov/DocumentCenter/View/49369/Wellesley-ADU-Zoning-Bylaw"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "888 Worcester Street, Suite 160",
+    "phone": "781-431-1019",
+    "hours": "Monday to Friday 8:00 am to 4:00 pm; summer Fridays to noon",
+    "permit_name": "OpenGov",
+    "permit_url": "https://wellesleyma.viewpointcloud.com/categories/1071",
+    "src": "https://wellesleyma.gov/161/Building",
+    "checked": "2026-12-23"
+  }
 }

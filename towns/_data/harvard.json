@@ -109,5 +109,16 @@
       "name": "Town of Harvard, 2025 Annual Town Meeting, Article 38, Amend the Protective Bylaw 125-18.1 Accessory Dwelling Units, with the motion and vote of May 3, 2025 (passed 146 to 21), certified by the Town Clerk, as filed on eCode360",
       "url": "https://ecode360.com/HA1931/laws/LF2646060.pdf"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "Hildreth House, 15 Elm Street",
+    "phone": "978-456-4100 ext. 425",
+    "hours": "Monday to Thursday 8:00 am to 4:30 pm",
+    "permit_name": "OpenGov",
+    "permit_url": "https://harvardma.portal.opengov.com/",
+    "filing": "The town takes no applications by mail.",
+    "src": "https://www.harvard-ma.gov/350/Building-Department",
+    "checked": "2026-12-23"
+  }
 }

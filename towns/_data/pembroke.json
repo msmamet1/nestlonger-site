@@ -85,5 +85,15 @@
       "name": "Town of Pembroke, Zoning Bylaws, February 2026 edition, Section II Definitions (Accessory Dwelling Unit), Section IV.1.A.5 and Section V.7 Site Plan Approval",
       "url": "https://www.pembroke-ma.gov/DocumentCenter/View/7796/Zoning-Bylaws"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building and Inspectional Services",
+    "address": "Town Hall, Room 3, 100 Center Street",
+    "phone": "781-293-3864",
+    "permit_name": "SimpliCITY",
+    "permit_url": "https://www.mapsonline.net/pembrokema/permit_public_portal.php",
+    "filing": "Send the supporting documents and a workers' compensation affidavit with the application. Once the permit is issued, call the office to schedule each inspection; it books the next day or the earliest open time.",
+    "src": "https://www.pembroke-ma.gov/1754/Building-Inspectional-Services",
+    "checked": "2026-12-23"
+  }
 }

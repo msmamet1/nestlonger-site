@@ -73,5 +73,15 @@
       "name": "Town of Acton, Zoning Bylaw, Section 3.8.1.6 Accessory Dwelling Units, revised through the May 2026 Town Meeting",
       "url": "https://actonma.gov/DocumentCenter/View/659"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "472 Main Street",
+    "phone": "978-929-6633",
+    "hours": "Monday, Wednesday and Thursday 7:00 am to 4:00 pm; Tuesday to 6:00 pm; Friday to noon",
+    "permit_name": "OpenGov",
+    "permit_url": "https://actonma.portal.opengov.com/",
+    "src": "https://actonma.gov/114/Building",
+    "checked": "2026-12-23"
+  }
 }

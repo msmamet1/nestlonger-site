@@ -68,5 +68,16 @@
       "name": "Office of the Attorney General, decision on Sudbury Annual Town Meeting of May 5, 2025, Case 11774, Article 28, partial approval, October 14, 2025",
       "url": "https://cdn.sudbury.ma.us/wp-content/uploads/sites/270/2025/10/2025-Oct-Bylaw-Approval-Attorney-General.pdf"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "Department of Public Works Building, 275 Old Lancaster Road",
+    "phone": "978-440-5461",
+    "hours": "Monday to Friday 8:00 am to 3:00 pm",
+    "inspector_hours": "9:00 to 11:00 am",
+    "permit_name": "OpenGov",
+    "permit_url": "https://sudburyma.viewpointcloud.com/categories/1080",
+    "src": "https://sudbury.ma.us/building",
+    "checked": "2026-12-23"
+  }
 }

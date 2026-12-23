@@ -112,5 +112,15 @@
       "name": "Town of Upton Planning Board, Articles Submitted to Town Meeting",
       "url": "https://uptonma.gov/842/Previous-Town-Meeting-Warrant-Articles"
     }
-  ]
+  ],
+  "office": {
+    "name": "Code Enforcement",
+    "address": "Room 201, 1 Main Street",
+    "phone": "508-529-2633",
+    "hours": "Monday, Wednesday and Thursday 8:00 am to 4:00 pm; Tuesday to 6:00 pm; Friday to noon",
+    "permit_name": "PermitPro",
+    "permit_url": "https://upton.patriotpermitpro.com/",
+    "src": "https://uptonma.gov/180/Code-Enforcement-Inspection-Services",
+    "checked": "2026-12-23"
+  }
 }

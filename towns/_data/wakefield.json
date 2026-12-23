@@ -99,5 +99,16 @@
       "name": "Office of the Attorney General, decision of April 24, 2026 partly approving Article 11 of the Wakefield Special Town Meeting of November 8, 2025 (zoning recodification), with the Town Clerk's notice of April 29, 2026",
       "url": "https://www.wakefieldma.gov/DocumentCenter/View/2650/Zoning-Recodification-Bylaw-Letter-PDF"
     }
-  ]
+  ],
+  "office": {
+    "name": "Inspectional Services",
+    "address": "1 Lafayette Street",
+    "phone": "781-246-6388",
+    "hours": "Monday to Thursday 8:00 am to 4:30 pm; Friday to 12:30 pm",
+    "permit_name": "the town's printed forms",
+    "permit_url": "https://www.wakefieldma.gov/377/Forms-Applications",
+    "filing": "In person: Monday to Thursday 8:00 to 9:30 am or 1:00 to 2:00 pm; Friday 8:00 to 9:30 am. Online filing covers doors, insulation, roofing, siding and windows only.",
+    "src": "https://www.wakefieldma.gov/273/Inspectional-Services-Zoning",
+    "checked": "2026-12-23"
+  }
 }

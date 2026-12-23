@@ -64,5 +64,14 @@
       "name": "City of Woburn, Zoning Ordinance, Section 35 Protected Use Accessory Dwelling Units (added May 27, 2025) and Section 5.1 Table of Use Regulations, complete edition as of August 29, 2025",
       "url": "https://woburnma.gov/wp-content/uploads/2017/06/Woburn-Zoning-Code-Complete-as-of-8-29-2025.pdf"
     }
-  ]
+  ],
+  "office": {
+    "name": "Inspectional Services",
+    "address": "City Hall Annex, 6 Common Street",
+    "phone": "781-897-5840",
+    "hours": "Monday to Wednesday 8:00 am to 4:30 pm; Thursday to 7:00 pm; Friday 7:00 am to 1:00 pm",
+    "filing": "Application forms are at the office and on the city's website.",
+    "src": "https://woburnma.gov/government/inspectional-services/",
+    "checked": "2026-12-23"
+  }
 }

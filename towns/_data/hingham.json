@@ -84,5 +84,15 @@
       "name": "Town of Hingham, Section V-K Accessory Dwelling Units, Planning Board recommendation to the 2025 Annual Town Meeting",
       "url": "https://www.hingham-ma.gov/DocumentCenter/View/23854"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "Town Hall, 210 Central Street",
+    "phone": "781-741-1420",
+    "hours": "Monday, Wednesday and Thursday until 5:00 pm; Tuesday until 7:00 pm; closed Friday",
+    "permit_name": "PermitEyes",
+    "permit_url": "https://permiteyes.us/hingham/loginuser.php",
+    "src": "https://hingham-ma.gov/m/directory/department?did=16",
+    "checked": "2026-12-23"
+  }
 }

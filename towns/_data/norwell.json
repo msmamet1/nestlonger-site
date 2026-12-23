@@ -93,5 +93,15 @@
       "name": "Town of Norwell, Code, Chapter 201 Zoning, Section 201-8.1 E, Protected accessory dwelling units, and E.1, as codified on eCode360 with legislation through May 4, 2026",
       "url": "https://ecode360.com/32060630"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "Town Hall, 93 Longwater Circle",
+    "phone": "781-659-8018",
+    "hours": "Monday and Tuesday 8:00 am to 4:15 pm; Wednesday to 7:30 pm; Thursday to 4:00 pm; Friday to noon",
+    "permit_name": "PermitEyes",
+    "permit_url": "https://permiteyes.us/norwell/LoginUser.php",
+    "src": "https://townofnorwell.net/departments/building/index.php",
+    "checked": "2026-12-23"
+  }
 }
