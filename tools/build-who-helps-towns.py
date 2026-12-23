@@ -713,7 +713,13 @@ def page(t, all_listings=()):
     if town_adu_exists(slug):
         more.append(f'<a href="../towns/{slug}.html">accessory dwelling unit rules in {e(name)}</a>')
     more.append('<a href="index.html">the kinds of experts who help families</a>')
-    more.append('<a href="../in-home-care.html">in-home care in Massachusetts</a>')
+    # The /guides/ hub takes the place of the in-home care link once it is live. A swap, not
+    # one more link: shared words lower each town page's unique share, and several sit at the floor.
+    guides = ROOT / "guides/index.html"
+    if guides.exists() and 'name="nl-release" content="staged"' not in guides.read_text(encoding="utf-8"):
+        more.append('<a href="../guides/">guides to care, money and paperwork</a>')
+    else:
+        more.append('<a href="../in-home-care.html">in-home care in Massachusetts</a>')
     if join:
         out.append(join)
     out.append(f'        <p>More for {e(name)} families: {", ".join(more[:-1])} and {more[-1]}.</p>')
