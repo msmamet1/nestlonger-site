@@ -243,6 +243,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/towns/hanson.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/towns/harvard.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -333,6 +338,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/towns/wakefield.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/towns/wellesley.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -383,6 +393,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/who-helps/hull.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/who-helps/kingston.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -398,7 +413,17 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/who-helps/pembroke.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/who-helps/plymouth.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/who-helps/weymouth.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
