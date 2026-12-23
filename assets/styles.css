@@ -2192,6 +2192,64 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-email-cta > .nl-email-cta-inner > .nl-btn-primary { background: var(--nl-cream); color: var(--nl-sage-dark); border-color: var(--nl-cream); margin-top: var(--nl-space-m); }
 .nl-email-cta > .nl-email-cta-inner > .nl-btn-primary:hover { background: var(--nl-sage-light); border-color: var(--nl-sage-light); }
 
+/* ===== SEARCH =====
+   The nav's search link (tools/sync-shared-links.py) and the results page at
+   /search/. The bar icon gives way to the first line of the menu on phones,
+   where the wordmark, the CTA and the menu button already fill the bar. */
+.nl-nav-links > a.nl-nav-search:not(.nl-btn) { display: inline-flex; padding: 9px; margin: 0 -9px; }
+.nl-nav-links > a.nl-nav-search:not(.nl-btn).is-active { color: var(--nl-sage); }
+.nl-nav-links > a.nl-nav-search:not(.nl-btn).is-active::after { display: none; }
+.nl-nav-mobile-panel .nl-nav-search-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 4px; border-bottom: 1px solid var(--nl-border);
+  border-radius: var(--nl-radius-s) var(--nl-radius-s) 0 0;
+}
+@media (max-width: 880px) {
+  .nl-nav-links > a.nl-nav-search:not(.nl-btn) { display: none; }
+}
+/* Between the menu breakpoint and the full measure the links wrapped to two lines. */
+@media (min-width: 881px) and (max-width: 1060px) {
+  .nl-nav-links { gap: 13px; }
+  .nl-nav-links > a { white-space: nowrap; }
+  .nl-nav-links > a:not(.nl-btn) { font-size: 0.875rem; }
+  .nl-nav-links .nl-btn-sm { padding: 10px 14px; }
+}
+.nl-search { padding: 56px var(--nl-page-pad) 88px; }
+.nl-search-inner { max-width: 720px; margin: 0 auto; }
+.nl-search-row { display: flex; gap: 12px; }
+.nl-search .nl-label { margin-top: 24px; }
+.nl-search-row .nl-input { flex: 1 1 auto; min-width: 0; font-size: 1rem; padding: 14px 16px; }
+.nl-search-row .nl-btn { flex: none; }
+.nl-search-note { margin-top: 10px; font-size: var(--nl-type-small); line-height: 1.5; color: var(--nl-mid); }
+.nl-search-try { margin-top: 32px; }
+.nl-search-try-h { font-size: var(--nl-type-small); font-weight: 500; color: var(--nl-charcoal); }
+.nl-search-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.nl-search-chips a {
+  padding: 10px 14px; font-size: var(--nl-type-small); color: var(--nl-charcoal);
+  background: var(--nl-cream); border: 1px solid var(--nl-border); border-radius: var(--nl-radius-btn);
+}
+.nl-search-chips a:hover { border-color: var(--nl-sage); color: var(--nl-sage); }
+.nl-search-status { margin-top: 32px; font-size: var(--nl-type-small); line-height: 1.6; color: var(--nl-mid); }
+.nl-search-status:empty { display: none; }
+.nl-search-hits { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--nl-border); }
+.nl-search-hits:empty { display: none; }
+.nl-search-hits li { border-bottom: 1px solid var(--nl-border); }
+.nl-search-hits a { display: block; padding: 20px 0; }
+.nl-search-from { display: block; font-size: var(--nl-type-fine); line-height: 1.4; color: var(--nl-mid); }
+.nl-search-title {
+  display: block; margin-top: 4px;
+  font-family: var(--nl-font-serif); font-size: var(--nl-type-h4); line-height: 1.35;
+  color: var(--nl-charcoal); overflow-wrap: anywhere;
+}
+.nl-search-hits a:hover .nl-search-title { color: var(--nl-sage); text-decoration: underline; text-underline-offset: 4px; }
+.nl-search-sum { display: block; margin-top: 6px; font-size: var(--nl-type-small); line-height: 1.6; color: var(--nl-mid); }
+.nl-search-hits mark { background: var(--nl-sage-light); color: inherit; border-radius: 2px; }
+.nl-search-more { margin-top: 24px; }
+.nl-search-end { margin-top: 40px; padding: 24px; background: var(--nl-cream); border: 1px solid var(--nl-border); border-radius: var(--nl-radius-l); }
+.nl-search-end p { font-size: var(--nl-type-body); line-height: 1.6; color: var(--nl-mid); margin-bottom: 16px; }
+@media (max-width: 880px) { .nl-search { padding: 40px var(--nl-page-pad-mobile) 64px; } }
+.nl-search [hidden] { display: none; }
+
 /* ===== TOUCH FORM FIELDS =====
    iOS Safari zooms the page in when a focused field's text is under 16px, and
    leaves it zoomed and shifted sideways after the keyboard closes, so the page

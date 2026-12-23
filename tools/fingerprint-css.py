@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CSS = ROOT / "assets" / "styles.css"
 
 # Matches href="<anything>assets/styles.css<optional ?v=...>"
-LINK = re.compile(r'(href=")((?:\.\./|/)?assets/styles\.css)(\?v=[0-9a-f]+)?(")')
+LINK = re.compile(r'(href=")((?:(?:\.\./)+|/)?assets/styles\.css)(\?v=[0-9a-f]+)?(")')
 
 
 def main():

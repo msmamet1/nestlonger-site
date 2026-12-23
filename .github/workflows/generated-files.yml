@@ -1,6 +1,6 @@
 # Regenerates the files that must match the repo but have to be run by hand:
 # the rendered blog posts, index list and llms.txt from blog/_posts/*.md
-# (tools/build-blog.py), sitemap.xml (tools/build-sitemap.py), and the ?v= CSS
+# (tools/build-blog.py), sitemap.xml and search/index.json (tools/build-sitemap.py), and the ?v= CSS
 # fingerprint stamped into every page (tools/fingerprint-css.py). If any script
 # changed a tracked file, this commits the result back to main and pushes.
 #
@@ -65,21 +65,21 @@ jobs:
       - name: Detect drift
         id: drift
         run: |
-          if [ -z "$(git status --porcelain -- sitemap.xml llms.txt '*.html')" ]; then
+          if [ -z "$(git status --porcelain -- sitemap.xml llms.txt search/index.json '*.html')" ]; then
             echo "No drift. Blog output, sitemap.xml, llms.txt and the CSS fingerprint already match the repo."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "Drift detected in:"
-            git status --porcelain -- sitemap.xml llms.txt '*.html'
+            git status --porcelain -- sitemap.xml llms.txt search/index.json '*.html'
             {
               echo "changed=true"
               echo "paths<<PATHS_EOF"
-              git status --porcelain -- sitemap.xml llms.txt '*.html' | awk '{print $NF}'
+              git status --porcelain -- sitemap.xml llms.txt search/index.json '*.html' | awk '{print $NF}'
               echo "PATHS_EOF"
             } >> "$GITHUB_OUTPUT"
           fi
 
-      # Stage sitemap.xml, llms.txt and *.html explicitly rather than `git add -A`,
+      # Stage sitemap.xml, llms.txt, the search index and *.html explicitly rather than `git add -A`,
       # so an unrelated stray file in the working tree can never ride along. A
       # deleted post (its source .md removed) is staged too: `git add <pathspec>`
       # records removals of tracked files that match.
@@ -90,7 +90,7 @@ jobs:
         run: |
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- sitemap.xml llms.txt '*.html'
+          git add -- sitemap.xml llms.txt search/index.json '*.html'
           git commit -m 'chore: regenerate sitemap and CSS fingerprint' -m "$PATHS"
 
           # One rebase, one retry, then fail. Never force push.

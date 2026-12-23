@@ -19,7 +19,8 @@ pages because they add a link to them) and /adu-planner/ are rendered on every
 CI push. It also runs tools/build-permits.py,
 which renders /adu-permits/ from the figures in that script, and last
 tools/sync-shared-links.py, which keeps the product links in the nav and footer
-the same on every page. A town piece is then the data file
+the same on every page, then tools/build-search.py, which writes the site search
+index from the finished pages. A town piece is then the data file
 alone. A failure in either generator is reported and does not stop the sitemap,
 so a bad town file can never block a blog post from publishing.
 """
@@ -111,7 +112,7 @@ def entry(rel):
     return f"/{rel}", *DEFAULT, lastmod
 
 
-GENERATORS = ["build-towns.py", "build-who-helps-towns.py", "build-equipment.py", "build-planner.py", "build-permits.py", "sync-shared-links.py", "build-start-pages.py"]
+GENERATORS = ["build-towns.py", "build-who-helps-towns.py", "build-equipment.py", "build-planner.py", "build-permits.py", "sync-shared-links.py", "build-start-pages.py", "build-search.py"]
 
 
 def run_generators():
