@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=7d86e1e1c2" />
+  <link rel="stylesheet" href="../assets/styles.css?v=5fe751180b" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -153,7 +153,7 @@
         </form>
 
         <h2>What this checklist is, and is not</h2>
-        <p>It is a way to decide where to start in the bathroom. It does not rate how safe a bathroom is, it does not check whether your parent qualifies for any program, and it is not medical advice. An occupational therapist can look at the bathroom with your parent in it. Your answers are not stored or sent anywhere; the page counts only how many steps it showed.</p>
+        <p>It is a way to decide where to start in the bathroom. It does not rate how safe a bathroom is, it does not check whether your parent qualifies for any program, and it is not medical advice. An occupational therapist can look at the bathroom with your parent in it. Your answers stay in this tab unless you press Get a free plan, which takes them along so you don’t answer twice. The page counts only how many steps it showed.</p>
         <p>When you are ready to talk to a professional about the work, <a href="../start/?src=bathroom-check">tell us what your parent needs</a>.</p>
       </div>
     </div>
@@ -319,6 +319,23 @@
       }
       ask();
     })();
+  </script>
+
+  <script>
+    // Get a free plan takes these answers along, in this tab only, so the plan does not
+    // ask for them again. The start page says so, and can leave them out.
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href*="start/?src=bathroom-check"]');
+      if (!a) return;
+      var got = [];
+      [].forEach.call(document.querySelectorAll('#nl-rd-form fieldset'), function (fs) {
+        var i = fs.querySelector('input:checked');
+        if (i) got.push({ q: fs.querySelector('legend').textContent.replace(/^\d+\.\s*/, '').trim(), a: i.parentNode.textContent.trim() });
+      });
+      try {
+        if (got.length) sessionStorage.setItem('nl_tool_v1', JSON.stringify({ from: 'bathroom-check', answers: got }));
+      } catch (e) {}
+    });
   </script>
 
   <section class="nl-email-cta">

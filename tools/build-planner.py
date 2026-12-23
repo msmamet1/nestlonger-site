@@ -128,6 +128,18 @@ SCRIPT = """  <script>
         out.hidden = false;
         if (window.gtag) gtag('event', 'planner_result', {town: t.slug, who: w.id});
       }
+      // Get a free plan takes these answers along, in this tab only, so the plan does not
+      // ask for them again. The start page says so, and can leave them out.
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href*="start/?src=planner"]');
+        if (!a || out.hidden) return;
+        try {
+          sessionStorage.setItem('nl_tool_v1', JSON.stringify({ from: 'planner', answers: [
+            { q: 'Which town would the ADU be in?', a: form.town.options[form.town.selectedIndex].text },
+            { q: 'Who is the ADU for?', a: form.who.options[form.who.selectedIndex].text }
+          ] }));
+        } catch (e) {}
+      });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var town = form.town.value, w = form.who.value;

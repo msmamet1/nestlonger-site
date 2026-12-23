@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=7d86e1e1c2" />
+  <link rel="stylesheet" href="../assets/styles.css?v=5fe751180b" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -40,7 +40,7 @@
        (piece 3): the DLS clause 41A page and the Senior Circuit Breaker page on mass.gov,
        and MGL c.59 sections 5 and 5K on malegislature.gov, read 2026-12-01; ages only. The check never says a parent qualifies or that a program
        pays; it says which published rules the answers line up with and what the program
-       decides. Answers are not stored or sent. -->
+       decides. Answers stay in the tab unless the family starts a free plan. -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -272,7 +272,7 @@
         </div>
 
         <h2>What this check is, and is not</h2>
-        <p>It is a way to decide which programs to ask about first. It does not decide whether your parent qualifies for any program, it does not say that a program will pay for anything, and it is not legal or medical advice. Your answers are not stored or sent anywhere. For each program as a card, see <a href="../paying-for-it.html">paying for it</a>.</p>
+        <p>It is a way to decide which programs to ask about first. It does not decide whether your parent qualifies for any program, it does not say that a program will pay for anything, and it is not legal or medical advice. Your answers stay in this tab unless you press Get a free plan, which takes them along so you don’t answer twice. For each program as a card, see <a href="../paying-for-it.html">paying for it</a>.</p>
         <p>When you are ready to talk to a professional about changes at home, <a href="../start/?src=benefits-check">tell us what your parent needs</a>.</p>
       </div>
     </div>
@@ -470,6 +470,23 @@
       }
       ask();
     })();
+  </script>
+
+  <script>
+    // Get a free plan takes these answers along, in this tab only, so the plan does not
+    // ask for them again. The start page says so, and can leave them out.
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href*="start/?src=benefits-check"]');
+      if (!a) return;
+      var got = [];
+      [].forEach.call(document.querySelectorAll('#nl-bn-form fieldset'), function (fs) {
+        var i = fs.querySelector('input:checked');
+        if (i) got.push({ q: fs.querySelector('legend').textContent.replace(/^\d+\.\s*/, '').trim(), a: i.parentNode.textContent.trim() });
+      });
+      try {
+        if (got.length) sessionStorage.setItem('nl_tool_v1', JSON.stringify({ from: 'benefits-check', answers: got }));
+      } catch (e) {}
+    });
   </script>
 
   <section class="nl-email-cta">

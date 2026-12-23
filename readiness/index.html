@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=7d86e1e1c2" />
+  <link rel="stylesheet" href="../assets/styles.css?v=5fe751180b" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -213,7 +213,7 @@
         </ul>
 
         <h2>What this checklist is, and is not</h2>
-        <p>It is a way to decide where to start. The score, out of 100, is the share of the nine questions about gaps you have covered. The other three, about a unit on the property, a veteran, and help at home, add steps to your list but do not change the score. It does not rate how safe a home is, it does not check whether your parent qualifies for any program, and it is not medical advice. Your answers are not stored or sent anywhere; the page counts only the score and how many steps it showed.</p>
+        <p>It is a way to decide where to start. The score, out of 100, is the share of the nine questions about gaps you have covered. The other three, about a unit on the property, a veteran, and help at home, add steps to your list but do not change the score. It does not rate how safe a home is, it does not check whether your parent qualifies for any program, and it is not medical advice. Your answers stay in this tab unless you press Get a free plan, which takes them along so you don’t answer twice. The page counts only the score and how many steps it showed.</p>
         <p>When you are ready to talk to a professional about the work, <a href="../start/?src=readiness">tell us what your parent needs</a>.</p>
       </div>
     </div>
@@ -222,7 +222,7 @@
   <script>
     // One question per screen, the same pattern as the free plan flow at /start/.
     // The questions, links and rules are read from the no-JS form below, which this hides.
-    // Answers stay in this tab (sessionStorage) and are not sent anywhere.
+    // Answers stay in this tab (sessionStorage) unless the family starts a free plan.
     (function () {
       var form = document.getElementById('nl-rd-form');
       var app = document.getElementById('nl-rd-app');
@@ -253,6 +253,18 @@
       try { s = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { s = null; }
       if (!s || !s.answers) s = { i: 0, answers: {} };
       function save() { try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+      // Get a free plan takes these answers along, in this tab only, so the plan does not
+      // ask for them again. The start page says so, and can leave them out.
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href*="start/?src=readiness"]');
+        if (!a) return;
+        var got = Q.filter(function (q) { return s.answers[q.name]; }).map(function (q) {
+          return { q: q.text, a: q.opts.filter(function (o) { return o[0] === s.answers[q.name]; })[0][1] };
+        });
+        try {
+          if (got.length) sessionStorage.setItem('nl_tool_v1', JSON.stringify({ from: 'readiness', answers: got }));
+        } catch (e) {}
+      });
       function el(tag, attrs, kids) {
         var n = document.createElement(tag);
         for (var k in (attrs || {})) {
