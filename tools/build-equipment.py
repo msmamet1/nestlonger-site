@@ -22,7 +22,7 @@ Rules (CLAUDE.md, the equipment theme decided 2026-12-12):
 Staged release: "release": "staged" in a category or model file renders the page
 with noindex and <meta name="nl-release" content="staged">. A released hub lists
 released models only; a staged hub lists every model, since nothing links to it
-from an indexed page. /equipment/ is staged while every category is.
+from an indexed page. /equipment/ is staged until two categories are released.
 
 Uses the shared page shell from tools/build-towns.py, with paths one or two
 levels deeper; tools/sync-shared-links.py rewrites the nav and footer after.
@@ -235,7 +235,8 @@ def category_page(cat, models):
     out.append('        <div class="nl-inshort">')
     out.append('          <p><strong>Already have a lift?</strong> Find the model on the label on the carriage or in the paperwork from the install, then open its sheet below for the manual and the codes.</p>')
     out.append('        </div>')
-    out.append('        <h2 id="compare">The models, side by side</h2>')
+    heading = "The models, side by side" if len(shown) > 1 else "The model read so far"
+    out.append(f'        <h2 id="compare">{heading}</h2>')
     out.append('        <div class="nl-post-figure-scroll">\n        <table>')
     out.append('          <thead><tr><th scope="col">Model</th><th scope="col">Staircase</th><th scope="col">Rated capacity</th><th scope="col">Manual</th></tr></thead>\n          <tbody>')
     for m in shown:
@@ -274,7 +275,8 @@ def category_page(cat, models):
 def index_page(cats):
     path = "equipment/index.html"
     url = f"{SITE}/equipment/"
-    staged = all(is_staged(c) for c, _ in cats)
+    # One category is too thin a page to index, so this one waits for a second.
+    staged = sum(not is_staged(c) for c, _ in cats) < 2
     shown = cats if staged else [(c, ms) for c, ms in cats if not is_staged(c)]
     title = "Home equipment spec sheets"
     desc = "Spec sheets for home accessibility equipment, one per model, from the makers' own product pages and manuals."
