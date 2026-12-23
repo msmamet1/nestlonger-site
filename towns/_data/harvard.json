@@ -60,6 +60,13 @@
       ]
     }
   ],
+  "bigger": {
+    "max": "Up to 1,500 square feet, and never more than half the main house",
+    "how": "By right with age-appropriate design, or special permit",
+    "src": [
+      "town-code"
+    ]
+  },
   "process": [
     {
       "text": "For an ADU of 900 square feet or less (and no more than half the house), or one built to the age-appropriate design criteria of Section 125-57E, apply to the Building Commissioner for a building permit with building plans and elevations, and an engineered site plan if the ADU adds building area on the lot (Section 125-18.1 B and C(2)).",

@@ -54,6 +54,13 @@
       ]
     }
   ],
+  "bigger": {
+    "max": "An accessory housing unit of more than 900 and up to 1,300 square feet",
+    "how": "By right in seven districts",
+    "src": [
+      "ag-2025"
+    ]
+  },
   "process": [
     {
       "text": "Apply to the Building Commissioner for a building permit under Section 5.19. The lot must have room for an adequate and safe water supply and sewage disposal.",

@@ -68,6 +68,13 @@
       ]
     }
   ],
+  "bigger": {
+    "max": "Up to 40 percent of the floor area of the main house", "note": "<!-- claim-ok: 40 percent is the cap on the Town of Scituate ADU FAQ, cited as town-faq -->",
+    "how": "Special permit",
+    "src": [
+      "town-faq"
+    ]
+  },
   "process": [
     {
       "text": "The town recommends a review with the Planning Office before you file.",

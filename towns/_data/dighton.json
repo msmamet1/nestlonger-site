@@ -53,6 +53,13 @@
       ]
     }
   ],
+  "bigger": {
+    "max": "A Local ADU, up to 35 percent of the house's floor area", "note": "<!-- claim-ok: 35 percent is the Local ADU cap in Dighton Zoning Bylaw Section 2551 b, cited as town-code -->",
+    "how": "Special permit",
+    "src": [
+      "town-code"
+    ]
+  },
   "process": [
     {
       "text": "For an ADU within the size cap, apply for a building permit. The Zoning Enforcement Officer approves it if Section 2540 is met, and waives any zoning rule found unreasonable under the state ADU regulations (Sections 2540 and 2585).",

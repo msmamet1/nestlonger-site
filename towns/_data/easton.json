@@ -53,6 +53,13 @@
       ]
     }
   ],
+  "bigger": {
+    "max": "Up to half the main house",
+    "how": "Special permit",
+    "src": [
+      "town-code"
+    ]
+  },
   "process": [
     {
       "text": "Before the building permit is issued, submit a floor plan showing the proposed interior and exterior changes to the building (Section 235-44 F).",

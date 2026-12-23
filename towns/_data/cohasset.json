@@ -15,7 +15,7 @@
     },
     {
       "label": "Size cap",
-      "value": "The smaller of 900 square feet or half the main house. A larger ADU (an ADU-L) needs a Zoning Board of Appeals special permit, and the owner lives on the property.",
+      "value": "The smaller of 900 square feet or half the main house. A larger ADU (an ADU-L), over 900 and up to 1,250 square feet, needs a Zoning Board of Appeals special permit, and the owner lives on the property.",
       "src": [
         "town-def",
         "town-code"
@@ -51,6 +51,14 @@
       ]
     }
   ],
+  "bigger": {
+    "max": "Up to 1,250 square feet (a large ADU, or ADU-L), with the owner living on the property",
+    "how": "Special permit",
+    "src": [
+      "town-def",
+      "town-code"
+    ]
+  },
   "process": [
     {
       "text": "Section 300-4.3 B(1) does not say how to apply for a by-right ADU. Ask the town's Building Department which permits it requires, and confirm Board of Health sign-off on water and sewage.",

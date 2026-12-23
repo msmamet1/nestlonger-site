@@ -46,6 +46,13 @@
       ]
     }
   ],
+  "bigger": {
+    "max": "A Local ADU up to 1,250 square feet, more where a person with a disability needs it",
+    "how": "Special permit",
+    "src": [
+      "bylaw-2025"
+    ]
+  },
   "process": [
     {
       "text": "For a Protected Use ADU, apply for a building permit. It must meet Title 5 septic rules as they apply to a single-family home.",

@@ -64,6 +64,13 @@
       ]
     }
   ],
+  "bigger": {
+    "max": "Up to 30 percent of the floor area of the house and ADU together", "note": "<!-- claim-ok: 30 percent is the cap in the Kingston Zoning Bylaw, cited as town-bylaw -->",
+    "how": "Special permit",
+    "src": [
+      "town-bylaw"
+    ]
+  },
   "process": [
     {
       "text": "A protected ADU: apply to the Zoning Enforcement Officer for a Zoning Permit, on the town's form, with enough information to show the ADU meets the bylaw. The officer issues the permit within 14 days of the application if it complies, or tells you in writing what does not.",

@@ -53,6 +53,13 @@
       ]
     }
   ],
+  "bigger": {
+    "max": "1,200 square feet or half the main house, whichever is smaller",
+    "how": "By right",
+    "src": [
+      "warrant-2025"
+    ]
+  },
   "process": [
     {
       "text": "Apply to the Building Commissioner for a building permit, stating that the project includes a Protected Use ADU. Section 230-8.14 applies to building permits issued after February 1, 2025.",

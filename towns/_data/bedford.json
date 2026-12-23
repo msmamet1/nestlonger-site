@@ -9,46 +9,72 @@
     {
       "label": "Allowed by right",
       "value": "Yes. The bylaw's use table allows an internal or detached ADU in every residential district (R, A, B, C and D) without a special permit.",
-      "src": ["town-code", "state-adu"]
+      "src": [
+        "town-code",
+        "state-adu"
+      ]
     },
     {
       "label": "Size cap",
       "value": "The smaller of 900 square feet or half the main house's floor area, or as defined in 760 CMR 71.02 if that is more permissive. An extra 100 square feet may be allowed for an ADU built to the bylaw's universal design standard (a low entrance threshold, a bedroom on the entry level, backing for grab bars, 32-inch doorways) or its enhanced energy efficiency standard.",
-      "src": ["town-code"]
+      "src": [
+        "town-code"
+      ]
     },
     {
       "label": "ADUs per lot",
       "value": "One. The lot may not be divided, and the units may not be made into condominiums.",
-      "src": ["town-code"]
+      "src": [
+        "town-code"
+      ]
     },
     {
       "label": "Short-term rental",
       "value": "Only if the Zoning Board of Appeals grants a special permit. No boarders or lodgers in either unit.",
-      "src": ["town-code"]
+      "src": [
+        "town-code"
+      ]
     },
     {
       "label": "Parking",
       "value": "One off-street space for the ADU, except none if any part of the lot is within half a mile of a stop for a bus run by a transit authority. Spaces must have direct access to the street, and more than two outdoor spaces need screening.",
-      "src": ["town-code"]
+      "src": [
+        "town-code"
+      ]
     },
     {
       "label": "Detached ADU",
       "value": "Allowed. It must sit farther from the front lot line than the back wall of the main house, at least 10 feet from it, and it needs site plan approval from the Planning Board, with notice to abutters.",
-      "src": ["town-code"]
+      "src": [
+        "town-code"
+      ]
     }
   ],
+  "bigger": {
+    "max": "100 square feet more for universal design (low threshold, entry-level bedroom, backing for grab bars, 32-inch doorways) or the bylaw's energy standard",
+    "how": "The bylaw says it may be permitted",
+    "src": [
+      "town-code"
+    ]
+  },
   "process": [
     {
       "text": "For an ADU inside or attached to the house, no site plan review is required; apply for a building permit.",
-      "src": ["town-code"]
+      "src": [
+        "town-code"
+      ]
     },
     {
       "text": "For a detached ADU, apply to the Planning Board for site plan approval with a certified list of abutters within 300 feet and plans showing the ADU against nearby buildings and the lie of the land.",
-      "src": ["town-code"]
+      "src": [
+        "town-code"
+      ]
     },
     {
       "text": "Height and setbacks are those of the main house or of an accessory building in the district, whichever are less strict. An ADU on a nonconforming lot follows Section 6 of the bylaw as modified by 760 CMR 71.",
-      "src": ["town-code"]
+      "src": [
+        "town-code"
+      ]
     }
   ],
   "conflicts": [],

@@ -48,6 +48,10 @@ STATE_SOURCES = [
      "url": "https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units"},
 ]
 
+DRAFT_ID = "faq-what-would-the-proposed-2026-changes-do"
+DRAFT_REDLINE = "https://www.mass.gov/doc/informational-draft-adu-regulations-redlines/download"
+
+# (text, source ids[, trailing HTML link])
 STATE_RULES = [
     ("Since February 2, 2025, one ADU is allowed by right in every zoning district where a single-family home is allowed by right. A town cannot require a special permit or other discretionary zoning approval for it.", ["state-adu", "state-faq"]),
     ("The state size cap is the smaller of 900 square feet or half the gross floor area of the main house. A town can allow a larger ADU, not a smaller one.", ["state-adu", "state-faq"]),
@@ -56,7 +60,8 @@ STATE_RULES = [
     ("A town cannot require more than one parking space for an ADU, or any space for an ADU within 0.5 miles of a commuter rail, subway, ferry or bus station.", ["state-adu"]),
     ("A town can set reasonable rules on site plan review, Title 5 septic, setbacks, bulk and height, and can restrict or prohibit short-term rentals.", ["state-adu", "state-faq"]),
     ("Every ADU needs a building permit and has to meet local codes.", ["state-faq"]),
-    ("The state proposed revisions to 760 CMR 71.00 in 2026; the public comment period closed October 9. These pages are rechecked when revisions take effect.", ["state-adu", "state-reg"]),
+    ("The state proposed revisions to 760 CMR 71.00 in 2026; the public comment period closed October 9. These pages are rechecked when revisions take effect.", ["state-adu", "state-reg"],
+     f'<a href="index.html#{DRAFT_ID}">What the proposed changes would do</a>.'),
 ]
 
 S40A_1A = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section1A"
@@ -78,7 +83,22 @@ HUB_FAQ = [
     ("How big can an ADU be in Massachusetts?",
      'Under the state Zoning Act, an ADU can be no larger than half the gross floor area of the main house or 900 square feet, '
      f'whichever is smaller (<a href="{S40A_1A}">M.G.L. c.40A, section 1A</a>). A town cannot set its own cap below 900 square feet, '
-     f'but it can allow a larger ADU (<a href="{STATE_FAQ}">the state ADU FAQ</a>). Each town\'s page in the list above states that town\'s own size rule.'),
+     f'but it can allow a larger ADU (<a href="{STATE_FAQ}">the state ADU FAQ</a>). The table above lists the <a href="#bigger-adus">towns that allow a bigger ADU</a>, and each town\'s page states that town\'s own size rule.'),
+    # Draft regulation, read 2026-12-23: the state ADU page and the tracked changes in the redline (.docx).
+    # When the final rules are filed, this answer and the last STATE_RULES line both change.
+    ("What would the proposed 2026 changes to the Massachusetts ADU rules do?",
+     '<p class="nl-faq-a nl-faq-lead">Nothing yet: they are proposed, not in effect. On December 23, 2026, '
+     f'<a href="{STATE_SOURCES[0]["url"]}">the state\'s ADU page</a> still said it “is proposing revisions”; comments closed October 9, 2026. '
+     f'<a href="{DRAFT_REDLINE}">The state\'s draft</a> would:</p>\n'
+     '            <ul class="nl-faq-a nl-faq-steps">\n'
+     '              <li>stop a town from requiring a separate or shared septic system for the ADU, or wastewater rules stricter than the state\'s;</li>\n'
+     '              <li>put a minimum lot area for the ADU on the list of prohibited rules;</li>\n'
+     '              <li>leave common areas, enclosed outside stairs and areas used mainly as a way out off the ADU\'s floor area;</li>\n'
+     '              <li>name sheds, garages and gazebos as buildings whose setback and height rules an ADU can be compared with;</li>\n'
+     '              <li>say that requiring rentals of more than 32 days in a row is not a short-term rental rule.</li>\n'
+     '            </ul>\n'
+     '            <p class="nl-faq-a">Until new rules are filed, the rules on each town\'s page stand. Ask the building department which version applies on the day you file.</p>',
+     DRAFT_ID),
     ("Do you need a special permit for an ADU in Massachusetts?",
      'Not for one ADU in a single-family zoning district. Since February 2, 2025, no town bylaw may require a special permit or other '
      'discretionary zoning approval for a single ADU, or for renting it, in a single-family district '
@@ -110,14 +130,17 @@ def hub_faq(towns):
     first = towns[0]
     link = f'<a href="{first["slug"]}.html">{html.escape(first["name"])}</a>'
     items, entities = [], []
-    for q, a in HUB_FAQ:
+    for q, a, *own_id in HUB_FAQ:
         a = a.replace("@@TOWN@@", link)
         fid = "faq-" + re.sub(r"[^a-z0-9]+", "-", q.lower()).strip("-")[:60].rstrip("-")
+        fid = own_id[0] if own_id else fid
+        # An answer that needs a list brings its own blocks; a plain one is a single paragraph.
+        body = a if a.startswith("<p") else f'<p class="nl-faq-a">{a}</p>'
         items.append(f"""          <details class="nl-faq-item" id="{fid}">
             <summary><h3 class="nl-faq-q">{html.escape(q)}</h3></summary>
-            <p class="nl-faq-a">{a}</p>
+            {body}
           </details>""")
-        plain = re.sub(r"<[^>]+>", "", a)
+        plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", a)).strip()
         entities.append({"@type": "Question", "name": q,
                          "acceptedAnswer": {"@type": "Answer", "text": html.unescape(plain)}})
     block = "\n".join([
@@ -487,8 +510,8 @@ def town_page(t, towns=()):
             out.append(f'          <li>{e(c["text"])}{cite(c["src"], order)}</li>')
         out.append('        </ul>')
     out.append('        <h2>What state law sets for every town</h2>\n        <ul>')
-    for text, ids in STATE_RULES:
-        out.append(f'          <li>{e(text)}{cite(ids, order)}</li>')
+    for text, ids, *link in STATE_RULES:
+        out.append(f'          <li>{e(text)}{cite(ids, order)}{" " + link[0] if link else ""}</li>')
     out.append('        </ul>')
     if prow:
         out.append(f'        <h2>ADU permits in {e(name)}</h2>')
@@ -521,6 +544,29 @@ def town_page(t, towns=()):
     out.append('    </div>\n  </article>\n')
     out += [EMAIL.replace("@@SRC@@", src), "", FOOTER, "", NAV_SCRIPT, "</body>", "</html>", ""]
     return path, "\n".join(out)
+
+
+def bigger_table(towns):
+    """Released towns whose bylaw allows an ADU past the state cap, from the hand-written "bigger" field.
+
+    Each row restates the town's own "Size cap" fact; the town page carries the source and read date.
+    """
+    e = html.escape
+    rows = sorted((t for t in towns if t.get("bigger")), key=lambda t: t["name"])
+    for t in rows:
+        missing = set(t["bigger"]["src"]) - {s["id"] for s in t["sources"]}
+        if missing:
+            sys.exit(f"{t['slug']}: bigger cites unknown source id(s) {missing}")
+    if not rows:
+        return []
+    out = ['      <section class="nl-post-body" id="bigger-adus">',
+           '        <h2>Towns that allow a bigger ADU than state law</h2>',
+           f'        <p>State law protects an ADU of up to 900 square feet or half the main house, whichever is smaller (<a href="{S40A_1A}">M.G.L. c.40A, section 1A</a>). Of the {len(towns)} towns with a page here, {len(rows)} allow a larger one. This is our reading of those bylaws, not a statewide list: a town that is not in it may still allow more. Each town\'s page has the bylaw and the date we read it.</p>',
+           '        <table>\n          <thead><tr><th scope="col">Town</th><th scope="col" style="width:50%">Size allowed</th><th scope="col">How</th></tr></thead>\n          <tbody>']
+    for t in rows:
+        out.append(f'            <tr><th scope="row"><a href="{t["slug"]}.html">{e(t["name"])}</a></th><td>{e(t["bigger"]["max"])}</td><td>{e(t["bigger"]["how"])}</td></tr>')
+    out += ['          </tbody>\n        </table>', '      </section>']
+    return out
 
 
 def index_page(towns):
@@ -558,6 +604,7 @@ def index_page(towns):
     out.append('           loading="lazy" decoding="async" />')
     out.append('      <p class="nl-blog-lede nl-town-jump">Jump to a region: ' + " · ".join(
         f'<a href="#{region_id(r)}">{e(r)}</a>' for r, _ in by_region(towns)) + '</p>')
+    out.append(f'      <p class="nl-blog-lede">Need more than 900 square feet? See <a href="#bigger-adus">the towns that allow a bigger ADU</a>.</p>')
     for region, group in by_region(towns):
         out.append(f'      <section class="nl-town-region" id="{region_id(region)}">')
         out.append(f'        <h2>{e(region)}</h2>')
@@ -569,6 +616,7 @@ def index_page(towns):
           </a>""")
         out.append('        </div>')
         out.append('      </section>')
+    out += bigger_table(towns)
     out.append(faq_html)
     out.append('    </div>\n  </section>\n')
     out += [EMAIL.replace("@@SRC@@", "towns"), "", FOOTER, "", NAV_SCRIPT, "</body>", "</html>", ""]

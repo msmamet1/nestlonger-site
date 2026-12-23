@@ -143,6 +143,11 @@ def span(p):
             ("none", "half"): "January to June 2026 only", ("none", "none"): "Did not answer the state's surveys"}[p["y25"], p["y26"]]
 
 
+def split_note(p):
+    """The approvals split, after the months in the full list; the lookup reads both from there."""
+    return f'; {p["det"]:,} detached, {p["att"]:,} attached or inside the house' if p["appr"] else ""
+
+
 def highest():
     """The TOP places by ADUs approved, plus any tied with the last of them."""
     ranked = sorted((p for p in PLACES if reported(p)), key=lambda p: (-p["appr"], p["name"]))
@@ -169,7 +174,7 @@ def every_town(published, c):
            '            <thead><tr><th scope="col">City or town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>',
            '            <tbody>']
     for p in sorted(PLACES, key=lambda p: p["name"]):
-        out.append(f'              <tr><th scope="row">{label(p)}<br><span class="nl-post-note">{e(span(p), quote=False)}</span></th><td>{n(p["apps"])}</td><td>{n(p["appr"])}</td></tr>')
+        out.append(f'              <tr><th scope="row">{label(p)}<br><span class="nl-post-note">{e(span(p), quote=False)}{split_note(p)}</span></th><td>{n(p["apps"])}</td><td>{n(p["appr"])}</td></tr>')
     out += ['            </tbody>', '          </table>', '        </details>']
     top = highest()
     ties = len([p for p in top if p["appr"] == top[-1]["appr"]])
@@ -180,6 +185,7 @@ def every_town(published, c):
     for p in top:
         out.append(f'            <tr><th scope="row">{label(p)}</th><td>{n(p["apps"])}</td><td>{n(p["appr"])}</td></tr>')
     out.append('          </tbody>\n        </table>')
+    out += split_section(label, c)
     return out
 
 
@@ -198,7 +204,8 @@ LOOKUP_SCRIPT = """  <script>
         var name = (link || row.cells[0].firstChild).textContent.trim();
         places[name.toLowerCase()] = {
           name: name, href: link && link.getAttribute('href'),
-          span: row.cells[0].querySelector('.nl-post-note').textContent,
+          span: row.cells[0].querySelector('.nl-post-note').textContent.split('; ')[0],
+          split: row.cells[0].querySelector('.nl-post-note').textContent.split('; ')[1],
           apps: row.cells[1].textContent, appr: row.cells[2].textContent
         };
         var option = document.createElement('option');
@@ -220,7 +227,7 @@ LOOKUP_SCRIPT = """  <script>
         } else if (place.apps === 'not reported') {
           line(place.name + ' did not answer the state\u2019s surveys, so there is no figure for it. That is not a zero.');
         } else {
-          line(place.name + ': ' + place.apps + (place.apps === '1' ? ' application, ' : ' applications, ') + place.appr + ' approved, ' + place.span + '.');
+          line(place.name + ': ' + place.apps + (place.apps === '1' ? ' application, ' : ' applications, ') + place.appr + ' approved, ' + place.span + '.' + (place.split ? ' Of those approved: ' + place.split + '.' : ''));
         }
         if (place && place.href) {
           var a = document.createElement('a');
@@ -258,7 +265,51 @@ def town_sentence(t):
     apps = f"{n(t['apps'])} application" + ("" if t["apps"] == 1 else "s")
     appr = f"{n(t['appr'])} ADU" + ("" if t["appr"] == 1 else "s")
     return (f"The state's ADU survey shows {t['name']} received {apps} and approved "
-            f"{appr} from January 2025 through June 2026, as the town reported them.")
+            f"{appr} from January 2025 through June 2026, as the town reported them.{split_sentence(t)}")
+
+
+def split_sentence(t):
+    """The approvals split the state's way: detached, and attached or interior."""
+    if not t["appr"]:
+        return ""
+    det, att = t["det"], t["att"]
+    if t["appr"] == 1:
+        return " The one approved was " + ("detached." if det else "attached or inside the house.")
+    if not att:
+        return f" All {det} were detached."
+    if not det:
+        return f" All {att} were attached or inside the house."
+    return f" Of the {t['appr']} approved, {det} {was(det)} detached and {att} {was(att)} attached or inside the house."
+
+
+def was(x):
+    return "was" if x == 1 else "were"
+
+
+SPLIT_MIN = 10
+SPLIT_TOP = 5
+
+
+def split_section(label, c):
+    """Statewide split, then the places with SPLIT_MIN or more approvals that lean furthest each way."""
+    done = [p for p in PLACES if reported(p) and p["appr"]]
+    for p in done:
+        if p["det"] + p["att"] != p["appr"]:
+            raise SystemExit(f"build-permits: {p['name']} detached plus attached is not the approved total")
+    det, att = sum(p["det"] for p in done), sum(p["att"] for p in done)
+    pool = [p for p in done if p["appr"] >= SPLIT_MIN]
+    share = lambda p: p["det"] / p["appr"]
+    lists = [("Highest share detached", sorted(pool, key=lambda p: (-share(p), -p["appr"], p["name"]))[:SPLIT_TOP]),
+             ("Highest share attached or inside the house", sorted(pool, key=lambda p: (share(p), -p["appr"], p["name"]))[:SPLIT_TOP])]
+    out = ['        <h2 id="split">Backyard or attached</h2>',
+           f'        <p>Of the {det + att:,} ADUs approved statewide from January 2025 to June 2026, {det:,} were detached and {att:,} were attached or inside the house, our sum of the state\'s town figures{c(["csv"])}. The {len(pool)} places with {SPLIT_MIN} or more approvals range from one end to the other. These are the {SPLIT_TOP} at each end, by share; where shares tie, the place with more approvals comes first.</p>']
+    for title, rows in lists:
+        out.append(f'        <h3>{title}</h3>')
+        out.append('        <table>\n          <thead><tr><th scope="col">City or town</th><th scope="col">Detached</th><th scope="col">Attached or inside</th></tr></thead>\n          <tbody>')
+        for p in rows:
+            out.append(f'            <tr><th scope="row">{label(p)}</th><td>{n(p["det"])}</td><td>{n(p["att"])}</td></tr>')
+        out.append('          </tbody>\n        </table>')
+    return out
 
 
 def page():
@@ -327,7 +378,7 @@ def page():
             if not reported(t):
                 detail = "Not reported: the town did not answer the 2025 or 2026 survey."
             else:
-                detail = (f'{n(t["apps"])} application{"" if t["apps"] == 1 else "s"} and {n(t["appr"])} ADU{"" if t["appr"] == 1 else "s"} approved: {n(t["det"])} detached and {n(t["att"])} attached. '
+                detail = (f'{n(t["apps"])} application{"" if t["apps"] == 1 else "s"} and {n(t["appr"])} ADU{"" if t["appr"] == 1 else "s"} approved: {n(t["det"])} detached and {n(t["att"])} attached or inside the house. '
                           f'{n(t["coo"])} with a certificate of occupancy. {periods(t)}')
                 if t["appr"] > t["apps"] or t["coo"] > t["appr"]:
                     detail += " The figures do not add up as a sequence; they are shown as the town reported them."
