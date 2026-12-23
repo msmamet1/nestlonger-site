@@ -48,6 +48,15 @@ DROP = [
 ]
 
 
+def for_plan(text):
+    """The plan never says "senior", and a draft that repeats "senior center" is thrown away
+    for the fixed answer. The state's other name for the same place, which
+    /in-home-care.html gives, is "adult community center"; the plan reads that instead.
+    Program names (Senior Care Options) are capitalized and stay."""
+    text = re.sub(r"senior centers, sometimes called \W?adult community centers\W?", "adult community centers", text)
+    return text.replace("senior center", "adult community center")
+
+
 def page_text(raw):
     title = re.search(r"<title>(.*?)</title>", raw, re.S)
     t = raw
@@ -55,7 +64,7 @@ def page_text(raw):
         t = re.sub(pat, " ", t, flags=re.S | re.I)
     t = re.sub(r"<[^>]+>", " ", t)
     t = html.unescape(re.sub(r"\s+", " ", t)).strip()
-    return (html.unescape(title.group(1)).strip() if title else ""), t[:MAX_CHARS]
+    return (html.unescape(title.group(1)).strip() if title else ""), for_plan(t)[:MAX_CHARS]
 
 
 FAQ_ITEM = re.compile(r'<details class="nl-faq-item"([^>]*)>(.*?)</details>', re.S)
@@ -98,8 +107,8 @@ def faqs():
         for attrs, body in FAQ_ITEM.findall(raw):
             q = re.search(r"<summary>(.*?)</summary>(.*)", body, re.S)
             anchor = re.search(r'\bid="(faq-[^"]+)"', attrs)
-            title = plain(q.group(1)) if q else ""
-            text = cut(plain(q.group(2)), FAQ_CHARS) if q else ""
+            title = for_plan(plain(q.group(1))) if q else ""
+            text = cut(for_plan(plain(q.group(2))), FAQ_CHARS) if q else ""
             if not anchor or not title or not text:
                 print(f"::error::build-start-pages: a question on {url} has no faq- id, title or answer; left out: {title[:80]}")
                 continue
