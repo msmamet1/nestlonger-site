@@ -151,7 +151,8 @@
       'bathroom-check': 'house', 'ramp-calculator': 'house', 'adu-planner': 'house',
       'paying-for-it': 'money', 'benefits-check': 'money', 'in-home-care': 'care', 'paperwork': 'paperwork',
       'planner': 'house', 'coming-home': 'fall', 'towns': 'house', 'adu-permits': 'house', 'contractors': 'house', 'doorways': 'house', 'handrails': 'house',
-      'reach-and-counters': 'house', 'bathroom-measurements': 'house', 'bed-rails': 'house', 'aging-in-place-modifications': 'house'
+      'reach-and-counters': 'house', 'bathroom-measurements': 'house', 'bed-rails': 'house', 'aging-in-place-modifications': 'house',
+      'guide-adult-foster-care': 'care', 'guide-assisted-or-home': 'care', 'guide-guardianship': 'paperwork', 'guide-estate-recovery': 'money'
     };
     var THEM = { mom: 'your mom', dad: 'your dad', both: 'your parents', self: 'you', other: 'this person' };
     var WHERE = { mom: 'Where does your mom live?', dad: 'Where does your dad live?', both: 'Where do your parents live?', self: 'Where do you live?', other: 'Where do they live?' };
@@ -727,9 +728,22 @@
       .catch(function () {}) : null;
     // A ZIP that has a "who helps in <town>" page gets a link to it: the town's
     // Council on Aging and the Medicare-certified agencies that serve it.
+    var RIDE_LINKS = ['/in-home-care.html#faq-how-does-my-parent-sign-up-for-the-ride',
+      '/who-helps/#faq-how-does-a-parent-who-no-longer-drives-get-a-ride-in-massachusetts'];
+    // True when any step of the plan links one of these addresses, or starts with one of them.
+    function planLinks(list) {
+      return ((s.answer && s.answer.steps) || []).some(function (st) {
+        return list.some(function (u) { return String(st.href || '').replace(/^https:\/\/www\.nestlonger\.com/, '').indexOf(u) === 0; });
+      });
+    }
     function localLine(pro) {
       var town = whoZips && whoZips[(s.zip || '').slice(0, 5)];
       if (!town) return null;
+      // Which service runs rides depends on the town, so a plan with a rides step goes to the town's own.
+      if (planLinks(RIDE_LINKS)) return el('p', { 'class': 'nl-plan-cta-local' }, ['Near you: ',
+        el('a', { href: '../who-helps/' + town[0] + '.html#rides', target: '_blank', rel: 'noopener' },
+          [el('strong', { text: 'who runs rides in ' + town[1] })]),
+        ', and the town\'s Council on Aging.']);
       return el('p', { 'class': 'nl-plan-cta-local' }, ['Near you: ',
         el('a', { href: '../who-helps/' + town[0] + '.html' + (pro && pro[3] === 'home-care' ? '#home-health' : ''), target: '_blank', rel: 'noopener' },
           [el('strong', { text: 'who helps in ' + town[1] })]),
