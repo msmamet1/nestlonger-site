@@ -129,7 +129,7 @@
   (function () {
     'use strict';
     var KEY = 'nl_start_v1';
-    var MAX_STEPS = 12;
+    var MAX_STEPS = 16;
     var app = document.getElementById('nl-start-app');
     var bar = document.getElementById('nl-start-progress');
     var nojs = document.getElementById('nl-start-nojs');
@@ -171,7 +171,12 @@
     function persist() { try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
     function profile() {
       return { who: s.who, zip: s.zip, topic: s.topic, topic_text: s.topic_text, src: s.src,
-               intake: s.intake.map(function (x) { return { q: x.q, a: x.a }; }) };
+               intake: s.intake.filter(function (x) { return x.a; }).map(function (x) {
+                 var o = { q: x.q, a: x.a };
+                 if (x.k) o.k = x.k;
+                 if (x.from_words) o.from_words = true;
+                 return o;
+               }) };
     }
     document.getElementById('nl-nojs-src').value = s.src;
 
@@ -189,8 +194,10 @@
       if (!s.history.length) return;
       var prev = s.history.pop();
       if (s.screen === 'answer') { s.answer = null; s.brief = null; }
+      // Answers read from their own words were never a screen, so Back passes them.
+      while (prev === 'intake' && s.intake.length && s.intake[s.intake.length - 1].from_words) s.intake.pop();
       if (prev === 'intake' && s.intake.length) s.pending = s.intake.pop();
-      else if (prev !== 'intake') s.pending = null;
+      else if (prev !== 'intake') { s.pending = null; s.intake = []; }
       s.screen = prev;
       persist();
       render();
@@ -200,14 +207,16 @@
     function stepNumber() {
       var base = { who: 1, zip: 2, topic: 3 }[s.screen];
       if (base) return base;
-      var n = 3 + s.intake.length;
+      var n = 3 + s.intake.filter(function (x) { return !x.from_words; }).length;
       if (s.screen === 'intake' || s.screen === 'loading') return n + 1;
       return { answer: n + 1, path: n + 2, contact: n + 3, save: n + 4, done: n + 4 }[s.screen] || n;
     }
     function progress() {
       var n = stepNumber();
       bar.style.width = (s.screen === 'done' ? 100 : Math.min(100, Math.round(100 * n / MAX_STEPS))) + '%';
-      gtagEv('flow_step', { step_number: n, screen_id: s.screen });
+      // The question's key says which screen it was, never what was answered.
+      var k = s.screen === 'intake' && s.pending && s.pending.question && s.pending.question.key;
+      gtagEv('flow_step', { step_number: n, screen_id: s.screen + (k ? '_' + k : '') });
     }
 
     // ---------- small DOM helpers ----------
@@ -264,7 +273,7 @@
         var b = el('button', { type: 'button', 'class': 'nl-start-tile' + (picked.indexOf(o) > -1 ? ' is-picked' : ''), 'aria-pressed': String(picked.indexOf(o) > -1), text: o });
         b.addEventListener('click', function () {
           // "Not sure" or "None of these" stands alone, so it answers at once.
-          if (/^(not sure|none of these|none)$/i.test(o)) { onDone(o); return; }
+          if (/^(not sure|none of these|none|rather not say)$/i.test(o)) { onDone(o); return; }
           var i = picked.indexOf(o);
           if (i > -1) picked.splice(i, 1); else picked.push(o);
           b.classList.toggle('is-picked'); b.setAttribute('aria-pressed', String(i === -1));
@@ -368,17 +377,24 @@
       },
       intake: function () {
         if (s.pending && s.pending.question) return showQuestion(s.pending);
-        waitScreen('One moment...', s.topic_text && !s.intake.length
-          ? [['Reading what you wrote', 2000], ['Picking a question to understand it better', 0]]
-          : [['Reading your answer', 1500], ['Picking the next question', 0]], 'intake');
-        api('next', { profile: profile() }).then(function (r) {
+        // Most questions come back at once; the waiting screen shows only for a slow one.
+        var slow = setTimeout(function () {
+          if (s.screen !== 'intake') return;
+          waitScreen('One moment...', s.topic_text && !s.intake.length
+            ? [['Reading what you wrote', 2000], ['Picking a question to understand it better', 0]]
+            : [['Reading your answer', 1500], ['Picking the next question', 0]], 'intake');
+        }, 350);
+        // v 2: this page can show the basics and the open question.
+        api('next', { v: 2, profile: profile() }).then(function (r) {
+          clearTimeout(slow);
           if (s.screen !== 'intake') return;
           if (r.topic && s.topic === 'other') s.topic = r.topic;
+          if (r.known && !s.intake.length) s.intake = r.known;
           if (r.done || !r.question) { s.pending = null; go('answer', { replace: true }); return; }
           s.pending = { q: r.question.text, question: r.question, a: '' };
           persist();
           showQuestion(s.pending);
-        }).catch(function () { s.pending = null; go('answer', { replace: true }); });
+        }).catch(function () { clearTimeout(slow); s.pending = null; go('answer', { replace: true }); });
       },
       answer: function () {
         if (s.answer) return showAnswer();
@@ -484,11 +500,12 @@
       var q = p.question;
       var prev = p.a || '';
       var pick = function (val, label) {
-        s.intake.push({ q: q.text, a: label || val, question: q });
+        s.intake.push({ k: q.key || '', q: q.text, a: label || val, question: q });
         s.pending = null;
         persist();
         go('intake');
       };
+      if (q.open) return showOpen(q, prev);
       var kids = [q.multi ? multiTiles(q.options, prev, function (v) { pick(v, v); }) : tiles(q.options, prev, pick)];
       if (!q.multi) {
         var own = el('textarea', { 'class': 'nl-textarea', rows: '3', maxlength: '400', 'aria-label': 'Your answer, in your own words' });
@@ -498,7 +515,26 @@
         kids.push(el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Or answer in your own words',
           on: { click: function (e) { e.currentTarget.hidden = true; ownBox.hidden = false; own.focus(); } } }), ownBox);
       }
+      if (q.hint) kids.unshift(el('p', { 'class': 'nl-form-lede', text: q.hint }));
       screen(q.text, kids);
+    }
+
+    // The last question: anything else, in their own words, or straight to the plan.
+    function showOpen(q, prev) {
+      var text = el('textarea', { 'class': 'nl-textarea', rows: '4', maxlength: '600', 'aria-label': q.text });
+      text.value = prev;
+      function finish(v) {
+        s.intake.push({ k: q.key, q: q.text, a: v, question: q });
+        s.pending = null;
+        persist();
+        go('answer');
+      }
+      screen(q.text, [
+        el('p', { 'class': 'nl-form-lede', text: q.hint }),
+        el('div', { 'class': 'nl-field' }, [text]),
+        el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Get my plan', on: { click: function () { finish(text.value.trim()); } } }),
+        el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Nothing to add', on: { click: function () { finish(''); } } })
+      ]);
     }
 
     // The plan: the summary, then each step as a title that opens to its detail, so the
@@ -523,6 +559,7 @@
       });
       var box = el('div', { 'class': 'nl-start-answer' });
       if (a.summary) box.appendChild(el('p', { 'class': 'nl-start-summary', text: a.summary }));
+      if (a.basis) box.appendChild(el('p', { 'class': 'nl-start-note nl-start-basis', style: 'margin-bottom: var(--nl-space-m)', text: a.basis }));
       if (a.out_of_area) box.appendChild(el('p', { 'class': 'nl-start-note', text: 'NestLonger is starting in Massachusetts, so some of these pages are about Massachusetts rules and programs.' }));
       box.appendChild(list);
       return box;
