@@ -58,6 +58,12 @@
       "src": [
         "town-board"
       ]
+    },
+    {
+      "text": "The assessors take property tax exemption applications from July 1 to April 1 of each fiscal year and say that deadline cannot be extended or waived. The town's page has the fiscal 2027 forms, among them the senior exemption, the surviving spouse exemption and the senior deferral. The office is open until 6:00 p.m. on Tuesdays and closed on Fridays.",
+      "src": [
+        "town-exempt"
+      ]
     }
   ],
   "asap": {
@@ -109,6 +115,12 @@
       "id": "town-board",
       "name": "Town of Kingston, \"Council On Aging Advisory Board\", kingstonma.gov",
       "url": "https://kingstonma.gov/256/Council-On-Aging-Advisory-Board"
+    },
+    {
+      "id": "town-exempt",
+      "name": "Town of Kingston, \"Tax Exemptions\" (Assessors), kingstonma.gov",
+      "url": "https://kingstonma.gov/161/Tax-Exemptions",
+      "read": "2026-12-23"
     }
   ],
   "home_health": {
@@ -644,5 +656,29 @@
         "abuse_icon": false
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Middleborough Council on Aging",
+      "phone": "(508) 947-2330"
+    },
+    "heat": {
+      "name": "South Shore Community Action Council",
+      "phone": "(508) 746-6707",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(781) 585-0509",
+      "ext": "",
+      "url": "https://kingstonma.gov/157/Assessors"
+    },
+    "clause_41c_age": null,
+    "court": {
+      "name": "Plymouth Probate and Family Court",
+      "address": "52 Obery St., Plymouth, MA 02360",
+      "phone": "(508) 747-6204",
+      "url": "https://www.mass.gov/locations/plymouth-probate-and-family-court"
+    }
   }
 }

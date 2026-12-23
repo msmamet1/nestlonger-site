@@ -516,5 +516,29 @@
         "abuse_icon": false
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Health and Social Services Consortium, Inc. (HESSCO), Walpole office",
+      "phone": "(781) 327-5254"
+    },
+    "heat": {
+      "name": "South Shore Community Action Council",
+      "phone": "(508) 746-6707",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(781) 659-8014",
+      "ext": "",
+      "url": "https://townofnorwell.net/departments/assessors/index.php"
+    },
+    "clause_41c_age": null,
+    "court": {
+      "name": "Plymouth Probate and Family Court",
+      "address": "52 Obery St., Plymouth, MA 02360",
+      "phone": "(508) 747-6204",
+      "url": "https://www.mass.gov/locations/plymouth-probate-and-family-court"
+    }
   }
 }

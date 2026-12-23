@@ -734,5 +734,29 @@
         "url": "https://ridebat.com/"
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Middleborough Council on Aging",
+      "phone": "(508) 947-2330"
+    },
+    "heat": {
+      "name": "Self Help",
+      "phone": "(508) 588-5440",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(781) 293-5259",
+      "ext": "1108",
+      "url": "https://www.hanson-ma.gov/board-assessors"
+    },
+    "clause_41c_age": null,
+    "court": {
+      "name": "Plymouth Probate and Family Court",
+      "address": "52 Obery St., Plymouth, MA 02360",
+      "phone": "(508) 747-6204",
+      "url": "https://www.mass.gov/locations/plymouth-probate-and-family-court"
+    }
   }
 }

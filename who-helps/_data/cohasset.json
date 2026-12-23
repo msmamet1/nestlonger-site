@@ -469,5 +469,29 @@
         "url": "https://www.mbta.com/accessibility/the-ride/how-apply-the-ride"
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Health and Social Services Consortium, Inc. (HESSCO), Walpole office",
+      "phone": "(781) 327-5254"
+    },
+    "heat": {
+      "name": "South Shore Community Action Council",
+      "phone": "(508) 746-6707",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(781) 383-4100",
+      "ext": "5124",
+      "url": "http://cohassetma.org/DocumentCenter/View/4807/Income-and-Expense-Form-FY-2023"
+    },
+    "clause_41c_age": 70,
+    "court": {
+      "name": "Norfolk Probate and Family Court",
+      "address": "35 Shawmut Road, Canton, MA 02021",
+      "phone": "(781) 830-1200",
+      "url": "https://www.mass.gov/locations/norfolk-probate-and-family-court"
+    }
   }
 }

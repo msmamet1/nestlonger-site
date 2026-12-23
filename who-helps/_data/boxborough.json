@@ -61,6 +61,12 @@
       "src": [
         "town"
       ]
+    },
+    {
+      "text": "The Principal Assessor's office at Town Hall answers questions about property tax exemptions, tax deferrals, the Community Preservation Act exemption and the Senior Tax Work-Off Abatement Program. It keeps hours Monday to Friday, 8:00 a.m. to 4:00 p.m., remote on Fridays. Property tax bills come four times a year, due the first of February, May, August and November.",
+      "src": [
+        "town-exempt"
+      ]
     }
   ],
   "asap": {
@@ -103,6 +109,12 @@
       "id": "town-news",
       "name": "Boxborough Council on Aging, \"The Boxborough Buzz\", January 2027, boxborough-ma.gov",
       "url": "https://www.boxborough-ma.gov/DocumentCenter/View/7479/January-2027-Buzz",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "town-exempt",
+      "name": "Town of Boxborough, \"Questions about Abatements and Taxes,\" boxborough-ma.gov",
+      "url": "https://www.boxborough-ma.gov/873/Questions-about-Abatements-and-Taxes",
       "read": "2026-12-23"
     }
   ],
@@ -455,5 +467,29 @@
         "url": "https://mrta.us/"
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Minuteman Senior Services, Burlington office",
+      "phone": "(781) 221-7029"
+    },
+    "heat": {
+      "name": "South Middlesex Opportunity Council",
+      "phone": "(508) 620-2342",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(978) 264-1721",
+      "ext": "",
+      "url": "https://www.boxborough-ma.gov/m/directory/department?did=46"
+    },
+    "clause_41c_age": 65,
+    "court": {
+      "name": "Middlesex Probate and Family Court North",
+      "address": "370 Jackson Street, 5th floor, Lowell, MA 01852",
+      "phone": "(978) 656-7700",
+      "url": "https://www.mass.gov/locations/middlesex-probate-and-family-court-north-lowell"
+    }
   }
 }

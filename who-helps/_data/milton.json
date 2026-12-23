@@ -1078,5 +1078,29 @@
         "abuse_icon": false
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Health and Social Services Consortium, Inc. (HESSCO), Walpole office",
+      "phone": "(781) 327-5254"
+    },
+    "heat": {
+      "name": "Quincy Community Action Programs",
+      "phone": "(617) 479-8181",
+      "note": "ext. 301"
+    },
+    "assessors": {
+      "phone": "(617) 898-4863",
+      "ext": "",
+      "url": "https://www.miltonma.gov/173/Assessors-Department"
+    },
+    "clause_41c_age": null,
+    "court": {
+      "name": "Norfolk Probate and Family Court",
+      "address": "35 Shawmut Road, Canton, MA 02021",
+      "phone": "(781) 830-1200",
+      "url": "https://www.mass.gov/locations/norfolk-probate-and-family-court"
+    }
   }
 }

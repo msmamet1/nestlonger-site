@@ -444,5 +444,29 @@
         "url": "https://mrta.us/"
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Minuteman Senior Services, Burlington office",
+      "phone": "(781) 221-7029"
+    },
+    "heat": {
+      "name": "Making Opportunity Count",
+      "phone": "(978) 342-4520",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(978) 456-4100",
+      "ext": "315",
+      "url": "https://www.harvard-ma.gov/314/Assessors"
+    },
+    "clause_41c_age": 65,
+    "court": {
+      "name": "Worcester Probate and Family Court",
+      "address": "225 Main Street, Worcester, MA 01608",
+      "phone": "(508) 831-2200",
+      "url": "https://www.mass.gov/locations/worcester-probate-and-family-court"
+    }
   }
 }

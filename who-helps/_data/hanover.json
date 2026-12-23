@@ -670,5 +670,29 @@
         "url": "https://gatra.org/"
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Middleborough Council on Aging",
+      "phone": "(508) 947-2330"
+    },
+    "heat": {
+      "name": "South Shore Community Action Council",
+      "phone": "(508) 746-6707",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(781) 826-6401",
+      "ext": "",
+      "url": "https://www.hanover-ma.gov/assessing"
+    },
+    "clause_41c_age": null,
+    "court": {
+      "name": "Plymouth Probate and Family Court",
+      "address": "52 Obery St., Plymouth, MA 02360",
+      "phone": "(508) 747-6204",
+      "url": "https://www.mass.gov/locations/plymouth-probate-and-family-court"
+    }
   }
 }

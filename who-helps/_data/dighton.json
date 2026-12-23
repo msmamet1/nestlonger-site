@@ -546,5 +546,29 @@
         "url": "https://gatra.org/"
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Bristol Aging & Wellness, Inc., Fall River office",
+      "phone": "(508) 676-5465"
+    },
+    "heat": {
+      "name": "Citizens for Citizens",
+      "phone": "(508) 823-6346",
+      "note": "Taunton office"
+    },
+    "assessors": {
+      "phone": "(508) 669-6431",
+      "ext": "8",
+      "url": "https://dighton-ma.gov/216/Assessing"
+    },
+    "clause_41c_age": null,
+    "court": {
+      "name": "Bristol Probate and Family Court",
+      "address": "40 Broadway, Suite 240, Taunton, MA 02780",
+      "phone": "(508) 977-6040",
+      "url": "https://www.mass.gov/locations/bristol-probate-and-family-court"
+    }
   }
 }
