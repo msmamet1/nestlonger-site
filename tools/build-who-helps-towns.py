@@ -439,7 +439,9 @@ def page(t, all_listings=()):
 
     out.append(f'        <h2>{e(name)} Council on Aging</h2>')
     out.append('        <table>\n          <tbody>')
-    out.append(f'            <tr><th scope="row">Office</th><td>{e(coa["name"])} (the state lists it as {e(coa["listed_as"])}){cite(coa["src"])}</td></tr>')
+    # No listed_as means the state's council map has no entry for the town, so only the town's page is cited.
+    listed = f' (the state lists it as {e(coa["listed_as"])})' if coa.get("listed_as") else ""
+    out.append(f'            <tr><th scope="row">Office</th><td>{e(coa["name"])}{listed}{cite(coa["src"])}</td></tr>')
     out.append(f'            <tr><th scope="row">Address</th><td>{e(coa["address"])}</td></tr>')
     out.append(f'            <tr><th scope="row">Phone</th><td><a href="tel:{tel(coa["phone"])}">{e(coa["phone"])}</a></td></tr>')
     for o in coa.get("other_phones", []):
@@ -447,7 +449,8 @@ def page(t, all_listings=()):
     out.append(f'            <tr><th scope="row">Hours</th><td>{e(coa["hours"])}{cite(["town"])}</td></tr>')
     out.append(f'            <tr><th scope="row">Web</th><td><a href="{e(coa["url"], quote=True)}">The town\'s page</a></td></tr>')
     out.append('          </tbody>\n        </table>')
-    out.append(f'        <p class="nl-post-meta">Source: <a href="{e(STATE_SOURCES[0]["url"], quote=True)}">mass.gov, Find Your Local Council on Aging</a> and <a href="{e(coa["url"], quote=True)}">the town\'s page</a>, read {bt.human(t["checked"])}.</p>')
+    state_page = f'<a href="{e(STATE_SOURCES[0]["url"], quote=True)}">mass.gov, Find Your Local Council on Aging</a> and ' if coa.get("listed_as") else ""
+    out.append(f'        <p class="nl-post-meta">Source: {state_page}<a href="{e(coa["url"], quote=True)}">the town\'s page</a>, read {bt.human(t["checked"])}.</p>')
     out.append(f'        <h3>What {e(name)} says it offers</h3>\n        <ul>')
     for s in t["services"]:
         out.append(f'          <li>{e(s["text"])}{cite(s["src"])}</li>')

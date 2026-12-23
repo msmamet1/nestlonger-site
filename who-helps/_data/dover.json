@@ -1,0 +1,522 @@
+{
+  "slug": "dover",
+  "name": "Dover",
+  "region": "MetroWest",
+  "checked": "2026-12-22",
+  "release": "staged",
+  "summary": "Dover's Council on Aging works from the Caryl Community Center on Springdale Avenue, with ride vouchers, a medical equipment loan closet, volunteer snow shoveling and Medicare counseling, and Springwell in Waltham is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Dover Council on Aging",
+    "listed_as": "Dover Senior Center",
+    "address": "4 Springdale Avenue, Dover, MA 02030",
+    "phone": "(508) 315-5734",
+    "url": "https://www.doverma.gov/182/Council-on-Aging-COA",
+    "hours": "Monday to Thursday from 9:00 a.m., to 4:30 p.m. on the town's page and 5:00 p.m. in the January-February 2027 newsletter; Friday 9:00 a.m. to 1:00 p.m.",
+    "src": [
+      "state-coa",
+      "town"
+    ]
+  },
+  "services": [
+    {
+      "text": "Rides to local medical and other stops, and to medical appointments in Boston, run on vouchers bought at the Council on Aging. From January 1, 2027 a local ride voucher costs $40, up from $30, and a one-way Boston ride voucher $30, up from $20.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "JFK Transportation drives the rides Monday to Friday from 7 a.m. to 5 p.m., and the town asks for 48 hours' notice.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "The Council lends commodes, crutches, tub seats, walkers and wheelchairs; call to ask what is in stock.",
+      "src": [
+        "town-faq"
+      ]
+    },
+    {
+      "text": "Volunteers shovel walkways, steps, the front of the garage and the path to the oil tank for older residents.",
+      "src": [
+        "town-snow"
+      ]
+    },
+    {
+      "text": "Coordinators help with fuel assistance applications to the South Middlesex Opportunity Council and Salvation Army food voucher forms, and go over public benefit and Social Security paperwork. The town says the help is confidential.",
+      "src": [
+        "town-energy"
+      ]
+    },
+    {
+      "text": "SHINE counselors give free one-hour Medicare appointments in person, on January 21 and February 17, 2027 in the current newsletter, and the town's public health nurse runs a blood pressure clinic on January 7 and February 4.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "Lunches at the center cost $5. On alternate Thursdays the Council hands out bread and farm stand produce from 12:00 to 12:30 p.m., with curbside pickup or home delivery on request.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "Springwell gives a talk at the center on making a plan for aging in place on February 24, 2027, 10:30 a.m. to noon.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "The Council runs the property tax work-off program for homeowners 60 and older, with a credit of up to $2,000 per household in the town's fiscal year 2026 sheet. The Assessor, (508) 785-0032 extension 241, handles exemptions.",
+      "src": [
+        "town-tax"
+      ]
+    }
+  ],
+  "asap": {
+    "name": "Springwell, Inc.",
+    "address": "307 Waverley Oaks Rd, Suite 205, Waltham, MA 02452",
+    "phone": "(617) 926-4100",
+    "url": "https://www.springwell.com/",
+    "src": [
+      "state-asap"
+    ]
+  },
+  "vso": {
+    "office_serving": "Dover (02030)",
+    "address": "5 Springdale Avenue, Dover, MA 02030",
+    "phone": "(508) 647-6545",
+    "building": "Town Hall",
+    "read": "2026-12-22",
+    "src": [
+      "state-vso"
+    ]
+  },
+  "sources": [
+    {
+      "id": "town",
+      "name": "Town of Dover, \"Council on Aging (COA)\", doverma.gov",
+      "url": "https://www.doverma.gov/182/Council-on-Aging-COA"
+    },
+    {
+      "id": "town-news",
+      "name": "Dover Council on Aging, \"Dover COA News\", January-February 2027, doverma.gov",
+      "url": "https://www.doverma.gov/DocumentCenter/View/6334"
+    },
+    {
+      "id": "town-rides",
+      "name": "Town of Dover, \"Transportation\", doverma.gov",
+      "url": "https://www.doverma.gov/299/Transportation"
+    },
+    {
+      "id": "town-faq",
+      "name": "Town of Dover, Council on Aging, frequently asked questions, doverma.gov",
+      "url": "https://www.doverma.gov/Faq.aspx?TID=36"
+    },
+    {
+      "id": "town-snow",
+      "name": "Town of Dover, \"Winter Snow Shoveling\", doverma.gov",
+      "url": "https://www.doverma.gov/302/Winter-Snow-Shoveling"
+    },
+    {
+      "id": "town-energy",
+      "name": "Town of Dover, \"Financial / Energy Assistance Coordinator\", doverma.gov",
+      "url": "https://www.doverma.gov/340/Financial-Energy-Assistance-Coordinator"
+    },
+    {
+      "id": "town-tax",
+      "name": "Town of Dover, \"Senior Tax Relief Programs FY2026\", doverma.gov",
+      "url": "https://www.doverma.gov/DocumentCenter/View/3277/Senior-Tax-Relief-Programs-FY2026"
+    }
+  ],
+  "home_health": {
+    "read": "2026-12-22",
+    "dataset_modified": "2026-09-21",
+    "zips": [
+      "02030"
+    ],
+    "agencies": [
+      {
+        "ccn": "227551",
+        "name": "BAYADA Home Health Care, Inc",
+        "city": "Canton",
+        "state": "MA",
+        "phone": "(617) 969-2600",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227269",
+        "name": "Caretenders",
+        "city": "Needham Heights",
+        "state": "MA",
+        "phone": "(617) 332-5015",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227475",
+        "name": "Elara Caring",
+        "city": "Braintree",
+        "state": "MA",
+        "phone": "(617) 969-7517",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "5",
+        "star_note": null
+      },
+      {
+        "ccn": "227422",
+        "name": "Hebrew SeniorLife - Home Health Care",
+        "city": "Dedham",
+        "state": "MA",
+        "phone": "(781) 234-9900",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227777",
+        "name": "Intrakey Nursing Service",
+        "city": "Chelmsford",
+        "state": "MA",
+        "phone": "(617) 937-9850",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227727",
+        "name": "Mary Ann More Home Health Agency",
+        "city": "Framingham",
+        "state": "MA",
+        "phone": "(508) 788-6050",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227207",
+        "name": "Mass General Brigham Home Care, Inc",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 290-4000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227050",
+        "name": "Metrowest HomeCare and Hospice, an Amedisys Company",
+        "city": "Marlborough",
+        "state": "MA",
+        "phone": "(508) 383-7000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227139",
+        "name": "Natick Walpole Visiting Nurse Association",
+        "city": "Walpole",
+        "state": "MA",
+        "phone": "(508) 668-1066",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227462",
+        "name": "North Hill Home Health Care Inc",
+        "city": "Needham",
+        "state": "MA",
+        "phone": "(781) 433-6609",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227569",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227588",
+        "name": "Pivot Point HomeCare Services LLC",
+        "city": "Westborough",
+        "state": "MA",
+        "phone": "(508) 873-1358",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227666",
+        "name": "Preferred Transitions Home Health Care Inc",
+        "city": "Milford",
+        "state": "MA",
+        "phone": "(978) 352-6640",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227063",
+        "name": "VNA and Hospice of Greater Milford",
+        "city": "Milford",
+        "state": "MA",
+        "phone": "(508) 473-0862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227098",
+        "name": "VNA Care Network",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(800) 728-1862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227456",
+        "name": "West River Home Health",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 707-9578",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      }
+    ]
+  },
+  "hospice": {
+    "read": "2026-12-22",
+    "dataset_modified": "2026-11-05",
+    "zips": [
+      "02030"
+    ],
+    "hospices": [
+      {
+        "ccn": "221578",
+        "name": "AccentCare Hospice & Palliative Care of Massachuse",
+        "city": "Norwood",
+        "state": "MA",
+        "phone": "(866) 670-9449"
+      },
+      {
+        "ccn": "221522",
+        "name": "Care Dimensions, Inc",
+        "city": "Danvers",
+        "state": "MA",
+        "phone": "(978) 822-3846"
+      },
+      {
+        "ccn": "221582",
+        "name": "Compassionate Care Hospice",
+        "city": "Woburn",
+        "state": "MA",
+        "phone": "(781) 935-5550"
+      },
+      {
+        "ccn": "221605",
+        "name": "First Choice Healthcare Inc",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(617) 738-1113"
+      },
+      {
+        "ccn": "221500",
+        "name": "Good Shepherd Community Care",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(617) 969-6130"
+      },
+      {
+        "ccn": "221621",
+        "name": "Hands and Hearts Hospice Corporation",
+        "city": "Wellesley Hills",
+        "state": "MA",
+        "phone": "(617) 675-1900"
+      },
+      {
+        "ccn": "221570",
+        "name": "Hospice Services of Massachusetts",
+        "city": "Lakeville",
+        "state": "MA",
+        "phone": "(508) 291-0049"
+      },
+      {
+        "ccn": "221614",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077"
+      }
+    ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "02030",
+    "programs": [
+      {
+        "id": "D8L7",
+        "name": "Zdorovie ADH Center",
+        "town": "Natick",
+        "phone": "(508) 650-0144",
+        "capacity": 84,
+        "miles": 4.6
+      },
+      {
+        "id": "D4X6",
+        "name": "Rainbow ADHC of Needham Riverside, LLC",
+        "town": "Needham",
+        "phone": "(301) 370-4714",
+        "capacity": 132,
+        "miles": 5.5
+      },
+      {
+        "id": "DOO9",
+        "name": "Zdorovie ADH Needham",
+        "town": "Needham",
+        "phone": "(781) 449-7855",
+        "capacity": 84,
+        "miles": 5.5
+      },
+      {
+        "id": "DHHC",
+        "name": "Forever Young Adult Day Health Center",
+        "town": "Dedham",
+        "phone": "(617) 792-9548",
+        "capacity": 74,
+        "miles": 5.8
+      },
+      {
+        "id": "DYS3",
+        "name": "Newton Gardens at Serenity Care",
+        "town": "Newton",
+        "phone": "(413) 627-9772",
+        "capacity": 60,
+        "miles": 6.6
+      }
+    ]
+  }
+}

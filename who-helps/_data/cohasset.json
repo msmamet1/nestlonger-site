@@ -1,0 +1,439 @@
+{
+  "slug": "cohasset",
+  "name": "Cohasset",
+  "region": "South Shore",
+  "checked": "2026-12-22",
+  "release": "staged",
+  "summary": "Cohasset Elder Affairs runs the town's senior center at Willcutt Commons on Sohier Street, with a medical van, volunteer drivers, lunches three days a week and a home safety check done with the fire department, and Old Colony Elder Services in Brockton is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Cohasset Elder Affairs (Willcutt Commons)",
+    "address": "91 Sohier Street, Cohasset, MA 02025",
+    "phone": "(781) 383-9112",
+    "url": "https://www.cohassetma.org/1139/Elder-Affairs",
+    "hours": "Not given on the town's Elder Affairs page when we read it; call before you go",
+    "src": [
+      "town"
+    ]
+  },
+  "services": [
+    {
+      "text": "Cohasset Cares is a home safety check that Elder Affairs does with the fire department and the public health department.",
+      "src": [
+        "town-services"
+      ]
+    },
+    {
+      "text": "Elder Affairs lists a local handyman for small jobs and home maintenance among its services.",
+      "src": [
+        "town-services"
+      ]
+    },
+    {
+      "text": "A wheelchair-accessible van takes residents 60 and older or with a disability to medical appointments within 15 miles, Monday to Friday. Book 48 hours ahead; the town asks for a $5 donation for rides outside Cohasset.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "FISH volunteers drive residents to out-of-town medical appointments on weekdays; their cars do not take wheelchairs. Wednesday morning trips around town run from 8:45 to 11 a.m., and the van also goes to Stop & Shop and Shaw's.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "text": "Lunch is served at Willcutt Commons on Tuesdays, Wednesdays and Thursdays. A ride picks people up from 11 a.m. and takes them home from 1 p.m.",
+      "src": [
+        "town-rides",
+        "town-services"
+      ]
+    },
+    {
+      "text": "The services page also lists a SHINE counselor for Medicare questions, fuel assistance appointments and legal help by referral, and food pantry orders are delivered to home-bound households.",
+      "src": [
+        "town-services"
+      ]
+    },
+    {
+      "text": "Are You Okay? is a telephone reassurance program run through the Norfolk County Sheriff's Office.",
+      "src": [
+        "town-services"
+      ]
+    },
+    {
+      "text": "Elder Affairs offers the services of a licensed social worker for concerns about mental health and aging, and helps families looking for services for an older relative.",
+      "src": [
+        "town-about"
+      ]
+    },
+    {
+      "text": "Town nurses hold hours at the center on the first Monday of the month from 10 to 11 a.m. The VISTA newsletter is mailed each month to every resident 60 and older.",
+      "src": [
+        "town-programs",
+        "town-vista"
+      ]
+    }
+  ],
+  "asap": {
+    "name": "Old Colony Elder Services, Inc.",
+    "address": "144 Main St., Brockton, MA 02301",
+    "phone": "(508) 584-1561",
+    "url": "https://www.ocesma.org/",
+    "src": [
+      "state-asap"
+    ]
+  },
+  "vso": {
+    "office_serving": "Cohasset (02025)",
+    "address": "91 Sohier Street, Cohasset, MA 02025",
+    "phone": "(781) 635-4407",
+    "read": "2026-12-22",
+    "src": [
+      "state-vso"
+    ]
+  },
+  "sources": [
+    {
+      "id": "town",
+      "name": "Town of Cohasset, \"Elder Affairs\", cohassetma.org",
+      "url": "https://www.cohassetma.org/1139/Elder-Affairs"
+    },
+    {
+      "id": "town-services",
+      "name": "Town of Cohasset, Elder Affairs, \"Services\", cohassetma.org",
+      "url": "https://www.cohassetma.org/172/Services"
+    },
+    {
+      "id": "town-rides",
+      "name": "Town of Cohasset, Elder Affairs, \"Transportation Services\", cohassetma.org",
+      "url": "https://www.cohassetma.org/174/Transportation-Services"
+    },
+    {
+      "id": "town-about",
+      "name": "Town of Cohasset, Elder Affairs, \"About Us\", cohassetma.org",
+      "url": "https://www.cohassetma.org/700/About-Us"
+    },
+    {
+      "id": "town-programs",
+      "name": "Town of Cohasset, Elder Affairs, \"Programs\", cohassetma.org",
+      "url": "https://www.cohassetma.org/711/Programs"
+    },
+    {
+      "id": "town-vista",
+      "name": "Town of Cohasset, Elder Affairs, \"VISTA Newsletter\", cohassetma.org",
+      "url": "https://www.cohassetma.org/170/VISTA-Newsletter"
+    }
+  ],
+  "home_health": {
+    "read": "2026-12-22",
+    "dataset_modified": "2026-09-21",
+    "zips": [
+      "02025"
+    ],
+    "agencies": [
+      {
+        "ccn": "227537",
+        "name": "BAYADA Home Health Care Inc",
+        "city": "Plymouth",
+        "state": "MA",
+        "phone": "(508) 830-0999",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      },
+      {
+        "ccn": "227269",
+        "name": "Caretenders",
+        "city": "Needham Heights",
+        "state": "MA",
+        "phone": "(617) 332-5015",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227241",
+        "name": "CROI Health",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(781) 659-2342",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227500",
+        "name": "Enhabit Home Health",
+        "city": "Wilmington",
+        "state": "MA",
+        "phone": "(205) 521-8011",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227776",
+        "name": "Home Sweet Home Health Services LLC",
+        "city": "Hull",
+        "state": "MA",
+        "phone": "(718) 773-8337",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      },
+      {
+        "ccn": "227207",
+        "name": "Mass General Brigham Home Care, Inc",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 290-4000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227569",
+        "name": "Pathways Healthcare",
+        "city": "Westwood",
+        "state": "MA",
+        "phone": "(617) 481-9077",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227672",
+        "name": "Presidential Home Health Care LLC",
+        "city": "Quincy",
+        "state": "MA",
+        "phone": "(617) 866-3881",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "home health aides"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227082",
+        "name": "South Shore Visiting Nurse Association",
+        "city": "Rockland",
+        "state": "MA",
+        "phone": "(781) 624-7822",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227555",
+        "name": "Visiting Rehab and Nursing Services",
+        "city": "Mansfield",
+        "state": "MA",
+        "phone": "(781) 281-2235",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2",
+        "star_note": null
+      },
+      {
+        "ccn": "227098",
+        "name": "VNA Care Network",
+        "city": "Worcester",
+        "state": "MA",
+        "phone": "(800) 728-1862",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3",
+        "star_note": null
+      }
+    ]
+  },
+  "hospice": {
+    "read": "2026-12-22",
+    "dataset_modified": "2026-11-05",
+    "zips": [
+      "02025"
+    ],
+    "hospices": [
+      {
+        "ccn": "221610",
+        "name": "Autumn Hospice",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(781) 480-1445"
+      },
+      {
+        "ccn": "221544",
+        "name": "Beacon Hospice, an Amedisys Company",
+        "city": "Charlestown",
+        "state": "MA",
+        "phone": "(617) 242-4872"
+      },
+      {
+        "ccn": "221522",
+        "name": "Care Dimensions, Inc",
+        "city": "Danvers",
+        "state": "MA",
+        "phone": "(978) 822-3846"
+      },
+      {
+        "ccn": "221583",
+        "name": "CROI Health",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(781) 659-2342"
+      },
+      {
+        "ccn": "221591",
+        "name": "Gentiva",
+        "city": "Auburndale",
+        "state": "MA",
+        "phone": "(617) 332-0813"
+      },
+      {
+        "ccn": "221512",
+        "name": "Hopehealth Hospice & Palliative Care",
+        "city": "Attleboro",
+        "state": "MA",
+        "phone": "(508) 957-0200"
+      },
+      {
+        "ccn": "221514",
+        "name": "Old Colony Hospice, Inc",
+        "city": "West Bridgewater",
+        "state": "MA",
+        "phone": "(781) 341-4145"
+      },
+      {
+        "ccn": "221622",
+        "name": "Tides Hospice, LLC",
+        "city": "Norwell",
+        "state": "MA",
+        "phone": "(774) 218-4095"
+      }
+    ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "02025",
+    "programs": [
+      {
+        "id": "DZRY",
+        "name": "Active Day of Hingham",
+        "town": "Weymouth",
+        "phone": "(781) 749-1310",
+        "capacity": 101,
+        "miles": 6.1
+      },
+      {
+        "id": "DKFV",
+        "name": "Mai-Ly Adult Day Health",
+        "town": "Weymouth",
+        "phone": "(781) 399-8044",
+        "capacity": 72,
+        "miles": 6.8
+      },
+      {
+        "id": "DC72",
+        "name": "Enriched Adult Day Care Inc",
+        "town": "Hanover",
+        "phone": "(774) 444-6389",
+        "capacity": 35,
+        "miles": 8.1
+      },
+      {
+        "id": "D3P2",
+        "name": "Carepro Adult Day Health",
+        "town": "Weymouth",
+        "phone": "(781) 340-7811",
+        "capacity": 36,
+        "miles": 8.5
+      },
+      {
+        "id": "DKJX",
+        "name": "A Joyful Adult Health Care Center",
+        "town": "Braintree",
+        "phone": "(781) 999-2642",
+        "capacity": 120,
+        "miles": 9.8
+      }
+    ]
+  },
+  "assisted_living": {
+    "read": "2026-12-22",
+    "list_date": "2026-12-17",
+    "residences": [
+      {
+        "name": "Sunrise of Cohasset",
+        "phone": "(781) 383-6300",
+        "units": 62,
+        "special_care": 22
+      }
+    ]
+  }
+}

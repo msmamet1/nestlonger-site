@@ -1,0 +1,345 @@
+{
+  "slug": "nahant",
+  "name": "Nahant",
+  "region": "Greater Boston",
+  "checked": "2026-12-22",
+  "release": "staged",
+  "summary": "Nahant's Council on Aging runs the Tiffany Room on the lower level of Town Hall, with a weekday lunch, monthly clinics, a caregiver group and fuel assistance sign-ups, and First Point Community Resources in Lynn, formerly Greater Lynn Senior Services, is the region's Aging Services Access Point. Here is how to reach each, and what the town and the state say each one does.",
+  "coa": {
+    "name": "Nahant Council on Aging (Tiffany Room)",
+    "listed_as": "Nahant Senior Center",
+    "address": "334 Nahant Road, Nahant, MA 01908",
+    "phone": "(781) 581-7557",
+    "url": "https://nahant.org/council-on-aging/",
+    "hours": "Monday to Friday 9:00 a.m. to 1:00 p.m., on the Council's own site",
+    "src": [
+      "state-coa",
+      "town"
+    ]
+  },
+  "services": [
+    {
+      "text": "Lunch is served in the Tiffany Room at 11:30 a.m. Monday to Friday for $5; reserve 24 hours ahead at (781) 581-7557.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "Caregiver Connections, for people caring for someone with memory loss, meets every third Tuesday at 11 a.m. at Nahant Village Church, 27 Cliff Street.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "Staff help renters and homeowners apply for fuel assistance through LEO, with a sign-up day at the center on December 17, 2026.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "A blood pressure clinic runs one Wednesday a month with no appointment. The Council lists hearing and foot clinics as bi-monthly; call for a time.",
+      "src": [
+        "town-news",
+        "coa-services"
+      ]
+    },
+    {
+      "text": "An estate attorney gives a free first consultation on wills, trusts and probate; book through the Council.",
+      "src": [
+        "coa-services"
+      ]
+    },
+    {
+      "text": "The Council's contact form takes ride requests. Its every-other-Monday trips to Market Basket were paused in the December 2026 newsletter, and it points residents with a disability to the MBTA's door-to-door service, The RIDE, (617) 337-2727.",
+      "src": [
+        "coa-contact",
+        "town-news"
+      ]
+    },
+    {
+      "text": "For Medicare questions the newsletter sends residents to SHINE counselors at Mystic Valley Elder Services in Malden, (781) 324-7705.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "text": "Navigate Nahant brings library books and other items to people who cannot get to the library, free, for a short or long stretch. Call the library at (781) 581-0306.",
+      "src": [
+        "coa-services"
+      ]
+    },
+    {
+      "text": "Balance and chair exercise classes in the Tiffany Room are free. Strength, yoga and chair yoga at the Community Center on Valley Road cost $3.",
+      "src": [
+        "coa-classes"
+      ]
+    }
+  ],
+  "asap": {
+    "name": "First Point Community Resources",
+    "address": "8 Silsbee St., Lynn, MA 01901",
+    "phone": "(781) 599-0110",
+    "url": "https://www.glss.net/",
+    "src": [
+      "state-asap"
+    ]
+  },
+  "vso": {
+    "office_serving": "Nahant (01908)",
+    "address": "334 Nahant Road, Nahant, MA 01908",
+    "phone": "(781) 581-0088",
+    "read": "2026-12-22",
+    "src": [
+      "town-vets",
+      "state-vso"
+    ]
+  },
+  "sources": [
+    {
+      "id": "town",
+      "name": "Town of Nahant, \"Council on Aging\", nahant.org",
+      "url": "https://nahant.org/council-on-aging/"
+    },
+    {
+      "id": "town-news",
+      "name": "Nahant Council on Aging, \"Nahant Tiffany Times\", December 2026, nahantcouncilonaging.org",
+      "url": "https://nahantcouncilonaging.org/2026/11/24/december-2026-newsletter/"
+    },
+    {
+      "id": "coa-services",
+      "name": "Nahant Council on Aging, \"Services\", nahantcouncilonaging.org",
+      "url": "https://nahantcouncilonaging.org/services/"
+    },
+    {
+      "id": "coa-contact",
+      "name": "Nahant Council on Aging, \"Contact Us\", nahantcouncilonaging.org",
+      "url": "https://nahantcouncilonaging.org/contact-us/"
+    },
+    {
+      "id": "coa-classes",
+      "name": "Nahant Council on Aging, \"Weekly Activities\", nahantcouncilonaging.org",
+      "url": "https://nahantcouncilonaging.org/weekly-activities/"
+    },
+    {
+      "id": "town-vets",
+      "name": "Town of Nahant, \"Veterans Services\", nahant.org",
+      "url": "https://nahant.org/veterans-services/"
+    }
+  ],
+  "home_health": {
+    "read": "2026-12-22",
+    "dataset_modified": "2026-09-21",
+    "zips": [
+      "01908"
+    ],
+    "agencies": [
+      {
+        "ccn": "227263",
+        "name": "All Care Vna-Greater Lynn Inc",
+        "city": "Lynn",
+        "state": "MA",
+        "phone": "(781) 598-2454",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "4",
+        "star_note": null
+      },
+      {
+        "ccn": "227269",
+        "name": "Caretenders",
+        "city": "Needham Heights",
+        "state": "MA",
+        "phone": "(617) 332-5015",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227648",
+        "name": "Crossway HomeCare LLC",
+        "city": "North Andover",
+        "state": "MA",
+        "phone": "(978) 390-0958",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "1",
+        "star_note": null
+      },
+      {
+        "ccn": "227500",
+        "name": "Enhabit Home Health",
+        "city": "Wilmington",
+        "state": "MA",
+        "phone": "(205) 521-8011",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227545",
+        "name": "Ideal Health Care System Inc",
+        "city": "Peabody",
+        "state": "MA",
+        "phone": "(781) 477-9688",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "1.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227777",
+        "name": "Intrakey Nursing Service",
+        "city": "Chelmsford",
+        "state": "MA",
+        "phone": "(617) 937-9850",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "2.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227207",
+        "name": "Mass General Brigham Home Care, Inc",
+        "city": "Newton",
+        "state": "MA",
+        "phone": "(781) 290-4000",
+        "services": [
+          "nursing",
+          "physical therapy",
+          "occupational therapy",
+          "speech therapy",
+          "medical social services",
+          "home health aides"
+        ],
+        "star": "3.5",
+        "star_note": null
+      },
+      {
+        "ccn": "227688",
+        "name": "Uniting With You Home Care LLC",
+        "city": "Swampscott",
+        "state": "MA",
+        "phone": "(781) 922-0137",
+        "services": [
+          "nursing",
+          "home health aides"
+        ],
+        "star": null,
+        "star_note": "The number of patient episodes for this measure is too small to report."
+      }
+    ]
+  },
+  "hospice": {
+    "read": "2026-12-22",
+    "dataset_modified": "2026-11-05",
+    "zips": [
+      "01908"
+    ],
+    "hospices": [
+      {
+        "ccn": "221562",
+        "name": "All Care Hospice Inc",
+        "city": "Lynn",
+        "state": "MA",
+        "phone": "(781) 586-1608"
+      },
+      {
+        "ccn": "221522",
+        "name": "Care Dimensions, Inc",
+        "city": "Danvers",
+        "state": "MA",
+        "phone": "(978) 822-3846"
+      },
+      {
+        "ccn": "221613",
+        "name": "Convenient Hospice Services, Inc",
+        "city": "Sudbury",
+        "state": "MA",
+        "phone": "(781) 642-0880"
+      }
+    ]
+  },
+  "adult_day": {
+    "read": "2026-12-22",
+    "list_date": "2026-09-08",
+    "zip": "01908",
+    "programs": [
+      {
+        "id": "DTJ4",
+        "name": "Lynn Adult Day Care Center",
+        "town": "Lynn",
+        "phone": "(781) 469-2500",
+        "capacity": 189,
+        "miles": 2.5
+      },
+      {
+        "id": "DY73",
+        "name": "Lynn Zabota Adult Day Care",
+        "town": "Lynn",
+        "phone": "(781) 595-3200",
+        "capacity": 143,
+        "miles": 2.5
+      },
+      {
+        "id": "DPHR",
+        "name": "North Shore Adult Day Health Care Center",
+        "town": "Lynn",
+        "phone": "(781) 595-4888",
+        "capacity": 96,
+        "miles": 2.5
+      },
+      {
+        "id": "DXNQ",
+        "name": "Rainbow ADHC of Lynn, Inc",
+        "town": "Lynn",
+        "phone": "(781) 584-8382",
+        "capacity": 125,
+        "miles": 2.5
+      },
+      {
+        "id": "DYFP",
+        "name": "Best Choice Adult Day Health Care Inc",
+        "town": "Revere",
+        "phone": "(781) 289-9000",
+        "capacity": 120,
+        "miles": 3.9
+      }
+    ]
+  }
+}
