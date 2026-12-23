@@ -234,9 +234,10 @@ def page(towns):
     for n, s in enumerate(sources, 1):
         out.append(f'          <li id="src-{n}"><a href="{e(s["url"], quote=True)}">{e(s["name"])}</a>.</li>')
     out.append('        </ol>\n      </div>')
+    out.append(bt.plan("end", SRC))
     out.append('    </div>\n  </article>\n')
     out.append(f'  <script type="application/json" id="nl-planner-data">{blob}</script>')
-    out += [SCRIPT, "", bt.EMAIL.replace("@@SRC@@", SRC), "", bt.FOOTER, "", bt.NAV_SCRIPT, "</body>", "</html>", ""]
+    out += [SCRIPT, "", bt.FOOTER, "", bt.NAV_SCRIPT, "</body>", "</html>", ""]
     return "\n".join(out)
 
 

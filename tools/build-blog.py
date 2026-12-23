@@ -267,6 +267,20 @@ PRODUCT_LINK_RE = re.compile(
 )
 
 
+# Posts already near 15,000 px on a phone get the plan block at the end only.
+LONG_POSTS = {"jubileetv-review", "home-care-vs-home-health-massachusetts"}
+
+
+def with_plan(fragment, slug):
+    """The plan block after the first answered section: before the second <h2>, in a
+    post with three or more. tools/sync-shared-links.py writes what goes in it."""
+    heads = [m.start() for m in re.finditer(r"<h2\b", fragment)]
+    if len(heads) < 3 or slug in LONG_POSTS:
+        return fragment
+    block = f'<aside class="nl-post-cta nl-plan-start" data-plan="mid" data-src="blog/{slug}"></aside>\n'
+    return fragment[: heads[1]] + block + fragment[heads[1]:]
+
+
 def tag_product_links(fragment, slug):
     """Append from=<slug> to every link to a page in PRODUCT_PAGES. A link
     that already carries from= is left alone, so a re-run changes nothing."""
@@ -445,7 +459,7 @@ def render_post(post, template, published):
         "@@DATE_HUMAN@@": post["date_human"],
         "@@JSONLD@@": build_jsonld(post),
         "@@IMAGE_BLOCK@@": image_block(meta).rstrip("\n"),
-        "@@BODY@@": tag_product_links(post["body_html"], post["slug"]),
+        "@@BODY@@": with_plan(tag_product_links(post["body_html"], post["slug"]), post["slug"]),
         "@@SOURCES_BLOCK@@": sources_block(meta).rstrip("\n"),
         "@@FAQ_BLOCK@@": faq_block(meta).rstrip("\n"),
         "@@RELATED_BLOCK@@": tag_product_links(

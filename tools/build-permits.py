@@ -400,8 +400,9 @@ def page():
     for i, s in enumerate(SOURCES, 1):
         out.append(f'          <li id="src-{i}"><a href="{e(s["url"], quote=True)}">{e(s["name"])}</a>.</li>')
     out.append('        </ol>\n      </div>')
+    out.append(bt.plan("end", SRC))
     out.append('    </div>\n  </article>\n')
-    out += [bt.EMAIL.replace("@@SRC@@", SRC), "", bt.FOOTER, "", bt.NAV_SCRIPT, LOOKUP_SCRIPT, "</body>", "</html>", ""]
+    out += [bt.FOOTER, "", bt.NAV_SCRIPT, LOOKUP_SCRIPT, "</body>", "</html>", ""]
     return "\n".join(out)
 
 

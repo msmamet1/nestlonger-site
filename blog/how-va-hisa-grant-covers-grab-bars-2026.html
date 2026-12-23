@@ -31,7 +31,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=60c4efa1eb" />
+  <link rel="stylesheet" href="../assets/styles.css?v=b5da123b59" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -177,6 +177,17 @@
 <h2>What HISA is, and what it pays</h2>
 <p>HISA stands for Home Improvements and Structural Alterations. The VA describes it as a benefit for <a href="https://www.prosthetics.va.gov/psas/HISA2.asp">"medically necessary improvements and structural alterations to Veterans'/Servicemembers' primary residence"</a> (U.S. Department of Veterans Affairs). The covered purposes include getting in and out of the home, and the <a href="https://www.prosthetics.va.gov/psas/HISA2.asp">"use of essential lavatory and sanitary facilities (e.g. roll in showers)"</a> - which is where grab bars, a roll-in shower, and similar bathroom safety work fit.</p>
 <p>The amounts are lifetime, not per project, and that is the detail that changes the math. The VA approves <a href="https://www.prosthetics.va.gov/psas/HISA2.asp">up to $6,800 for a service-connected disability, and up to $2,000 for a disability that is not service-connected</a> (a veteran with a non-service-connected disability can reach the higher tier only if they also have a service-connected disability rated at least 50 percent). A few grab bars and a full accessible-bathroom retrofit are very different jobs, so compare the itemized estimate the application requires against the cap before you plan around it.</p>
+<aside class="nl-post-cta nl-plan-start" data-plan="mid" data-src="blog/how-va-hisa-grant-covers-grab-bars-2026" aria-label="Start a free plan">
+  <div class="nl-post-cta-h">Who are you asking about?</div>
+  <div class="nl-start-tiles">
+    <a class="nl-start-tile" href="../start/?src=blog/how-va-hisa-grant-covers-grab-bars-2026&amp;who=mom">My mom</a>
+    <a class="nl-start-tile" href="../start/?src=blog/how-va-hisa-grant-covers-grab-bars-2026&amp;who=dad">My dad</a>
+    <a class="nl-start-tile" href="../start/?src=blog/how-va-hisa-grant-covers-grab-bars-2026&amp;who=both">Both my parents</a>
+    <a class="nl-start-tile" href="../start/?src=blog/how-va-hisa-grant-covers-grab-bars-2026&amp;who=self">Myself</a>
+    <a class="nl-start-tile" href="../start/?src=blog/how-va-hisa-grant-covers-grab-bars-2026&amp;who=other">Someone else in my family</a>
+  </div>
+  <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
+</aside>
 <h2>The strings: a prescription and a process</h2>
 <p>HISA is not a reimbursement you claim after the fact. Before any work begins, the application has to include <a href="https://www.prosthetics.va.gov/psas/HISA2.asp">a prescription written or approved by a VA physician that names the specific project and gives the diagnosis and medical justification</a>, along with VA Form 10-0103 and a written itemized cost estimate for labor, materials, and permits. If your parent rents, the owner has to provide notarized authorization for the modification.</p>
 <p>The practical read: this is a benefit worth pursuing, but it is a paperwork project with a clinical gate. Start with your parent's VA physician and the local Prosthetic and Sensory Aids Service, because nothing moves until the prescription exists.</p>
@@ -227,26 +238,19 @@
           </a>
         </div>
       </div>
-      <div class="nl-post-cta">
-        <div class="nl-post-cta-h">Not sure where to start?</div>
-        <p>Tell us what your parent needs. We read every request and follow up by email. Free to families.</p>
-        <a href="../start/?src=blog/how-va-hisa-grant-covers-grab-bars-2026" class="nl-btn nl-btn-primary">Get a free plan</a>
-      </div>
+      <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="blog/how-va-hisa-grant-covers-grab-bars-2026" aria-label="Start a free plan">
+        <div class="nl-post-cta-h">Who are you asking about?</div>
+        <div class="nl-start-tiles">
+          <a class="nl-start-tile" href="../start/?src=blog/how-va-hisa-grant-covers-grab-bars-2026&amp;who=mom">My mom</a>
+          <a class="nl-start-tile" href="../start/?src=blog/how-va-hisa-grant-covers-grab-bars-2026&amp;who=dad">My dad</a>
+          <a class="nl-start-tile" href="../start/?src=blog/how-va-hisa-grant-covers-grab-bars-2026&amp;who=both">Both my parents</a>
+          <a class="nl-start-tile" href="../start/?src=blog/how-va-hisa-grant-covers-grab-bars-2026&amp;who=self">Myself</a>
+          <a class="nl-start-tile" href="../start/?src=blog/how-va-hisa-grant-covers-grab-bars-2026&amp;who=other">Someone else in my family</a>
+        </div>
+        <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
+      </aside>
     </div>
   </article>
-
-  <section class="nl-email-cta">
-    <div class="nl-email-cta-inner">
-      <div class="nl-eyebrow">Not sure where to start?</div>
-      <h2 class="nl-email-cta-h">
-        A few questions, <em>then a clear first step.</em>
-      </h2>
-      <p class="nl-email-cta-lede">
-        Tell us what is going on with your parent: the house, the money, help at home, the paperwork. You get an answer for your situation, free.
-      </p>
-      <a href="../start/?src=blog/how-va-hisa-grant-covers-grab-bars-2026" class="nl-btn nl-btn-primary">Get a free plan</a>
-    </div>
-  </section>
 
   </main>
 
@@ -448,6 +452,9 @@
         if (u.origin !== location.origin) return;
         if (/\/get-matched\.html$/.test(u.pathname) || u.pathname.indexOf('/start/') === 0) {
           send('cta_click', { src: u.searchParams.get('src') || 'none', page: location.pathname });
+          var at = a.closest('[data-plan]');
+          at = at ? at.getAttribute('data-plan') : a.closest('.nl-nav') ? 'nav' : a.closest('.nl-hero') ? 'hero' : a.closest('.nl-email-cta') ? 'end' : '';
+          if (at) send('plan_' + at);
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
           send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));

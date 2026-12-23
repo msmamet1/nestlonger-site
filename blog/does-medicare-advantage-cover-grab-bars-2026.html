@@ -31,7 +31,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=60c4efa1eb" />
+  <link rel="stylesheet" href="../assets/styles.css?v=b5da123b59" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -179,6 +179,17 @@
 <h2>Why Original Medicare is a dead end here</h2>
 <p>Original Medicare covers durable medical equipment that is primarily medical and used in the home, like a wheelchair or a hospital bed. Grab bars sit outside that. Medicare's list of excluded equipment covers items <a href="https://www.medicareinteractive.org/understanding-medicare/medicare-covered-services/durable-medical-equipment-dme/equipment-and-supplies-excluded-from-medicare-coverage">"intended only to make things more convenient or comfortable," and it names grab bars specifically, alongside stairway elevators and bathtub and toilet seats</a> (Medicare Interactive, a service of the Medicare Rights Center). A grab bar bolted to a bathroom wall is treated as a home modification, not medical equipment. This is not a paperwork problem you can appeal your way through. It is a coverage boundary.</p>
 <p>So when a page tells you "Medicare covers grab bars," it is either wrong or it is quietly talking about Medicare Advantage, which is a different thing your parent has to have actively chosen.</p>
+<aside class="nl-post-cta nl-plan-start" data-plan="mid" data-src="blog/does-medicare-advantage-cover-grab-bars-2026" aria-label="Start a free plan">
+  <div class="nl-post-cta-h">Who are you asking about?</div>
+  <div class="nl-start-tiles">
+    <a class="nl-start-tile" href="../start/?src=blog/does-medicare-advantage-cover-grab-bars-2026&amp;who=mom">My mom</a>
+    <a class="nl-start-tile" href="../start/?src=blog/does-medicare-advantage-cover-grab-bars-2026&amp;who=dad">My dad</a>
+    <a class="nl-start-tile" href="../start/?src=blog/does-medicare-advantage-cover-grab-bars-2026&amp;who=both">Both my parents</a>
+    <a class="nl-start-tile" href="../start/?src=blog/does-medicare-advantage-cover-grab-bars-2026&amp;who=self">Myself</a>
+    <a class="nl-start-tile" href="../start/?src=blog/does-medicare-advantage-cover-grab-bars-2026&amp;who=other">Someone else in my family</a>
+  </div>
+  <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
+</aside>
 <h2>Where Medicare Advantage can come in, and the strings attached</h2>
 <p>Medicare Advantage plans (Part C) can offer extra benefits Original Medicare does not. One route is a category called Special Supplemental Benefits for the Chronically Ill, or SSBCI. Federal rules define an SSBCI as a benefit that has <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.102">"a reasonable expectation of improving or maintaining the health or overall function of the enrollee," and it "may also include a benefit that is not primarily health related"</a> (Electronic Code of Federal Regulations, 42 CFR 422.102(f)). A grab bar that keeps someone from falling fits that description, which is why home safety modifications can appear here.</p>
 <p>But SSBCI is not offered to everyone on the plan. It can go only to an enrollee the plan has documented as chronically ill, and the federal definition requires <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.102">all three of a life-threatening or function-limiting chronic condition, a high risk of hospitalization or other adverse outcomes, and a need for intensive care coordination</a> (42 CFR 422.102(f)(1)). One chronic condition on its own does not qualify a member; the plan has to establish all three.</p>
@@ -241,26 +252,19 @@
           </a>
         </div>
       </div>
-      <div class="nl-post-cta">
-        <div class="nl-post-cta-h">Not sure where to start?</div>
-        <p>Tell us what your parent needs. We read every request and follow up by email. Free to families.</p>
-        <a href="../start/?src=blog/does-medicare-advantage-cover-grab-bars-2026" class="nl-btn nl-btn-primary">Get a free plan</a>
-      </div>
+      <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="blog/does-medicare-advantage-cover-grab-bars-2026" aria-label="Start a free plan">
+        <div class="nl-post-cta-h">Who are you asking about?</div>
+        <div class="nl-start-tiles">
+          <a class="nl-start-tile" href="../start/?src=blog/does-medicare-advantage-cover-grab-bars-2026&amp;who=mom">My mom</a>
+          <a class="nl-start-tile" href="../start/?src=blog/does-medicare-advantage-cover-grab-bars-2026&amp;who=dad">My dad</a>
+          <a class="nl-start-tile" href="../start/?src=blog/does-medicare-advantage-cover-grab-bars-2026&amp;who=both">Both my parents</a>
+          <a class="nl-start-tile" href="../start/?src=blog/does-medicare-advantage-cover-grab-bars-2026&amp;who=self">Myself</a>
+          <a class="nl-start-tile" href="../start/?src=blog/does-medicare-advantage-cover-grab-bars-2026&amp;who=other">Someone else in my family</a>
+        </div>
+        <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
+      </aside>
     </div>
   </article>
-
-  <section class="nl-email-cta">
-    <div class="nl-email-cta-inner">
-      <div class="nl-eyebrow">Not sure where to start?</div>
-      <h2 class="nl-email-cta-h">
-        A few questions, <em>then a clear first step.</em>
-      </h2>
-      <p class="nl-email-cta-lede">
-        Tell us what is going on with your parent: the house, the money, help at home, the paperwork. You get an answer for your situation, free.
-      </p>
-      <a href="../start/?src=blog/does-medicare-advantage-cover-grab-bars-2026" class="nl-btn nl-btn-primary">Get a free plan</a>
-    </div>
-  </section>
 
   </main>
 
@@ -462,6 +466,9 @@
         if (u.origin !== location.origin) return;
         if (/\/get-matched\.html$/.test(u.pathname) || u.pathname.indexOf('/start/') === 0) {
           send('cta_click', { src: u.searchParams.get('src') || 'none', page: location.pathname });
+          var at = a.closest('[data-plan]');
+          at = at ? at.getAttribute('data-plan') : a.closest('.nl-nav') ? 'nav' : a.closest('.nl-hero') ? 'hero' : a.closest('.nl-email-cta') ? 'end' : '';
+          if (at) send('plan_' + at);
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
           send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));

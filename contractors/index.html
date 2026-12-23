@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=60c4efa1eb" />
+  <link rel="stylesheet" href="../assets/styles.css?v=b5da123b59" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -172,6 +172,17 @@
           <li>Whether a job needs one, the other or both depends on the work. Not all home improvement work needs an HIC registration; the state’s list of exceptions includes landscaping, interior painting, and work done only within a licensed trade, such as by an electrician or plumber.<sup><a href="#src-1">[1]</a></sup></li>
           <li>Ask to see the HIC identification card the state issues to every registered contractor, and look for the registration number on the contractor’s website and ads.<sup><a href="#src-1">[1]</a></sup></li>
         </ul>
+        <aside class="nl-post-cta nl-plan-start" data-plan="mid" data-src="contractors" aria-label="Start a free plan">
+          <div class="nl-post-cta-h">Who are you asking about?</div>
+          <div class="nl-start-tiles">
+            <a class="nl-start-tile" href="../start/?src=contractors&amp;who=mom">My mom</a>
+            <a class="nl-start-tile" href="../start/?src=contractors&amp;who=dad">My dad</a>
+            <a class="nl-start-tile" href="../start/?src=contractors&amp;who=both">Both my parents</a>
+            <a class="nl-start-tile" href="../start/?src=contractors&amp;who=self">Myself</a>
+            <a class="nl-start-tile" href="../start/?src=contractors&amp;who=other">Someone else in my family</a>
+          </div>
+          <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
+        </aside>
         <h2>If you cannot find the contractor</h2>
         <p>A missing record is a reason to ask, not proof of anything. The state lists reasons a contractor may not appear in the Contractor Hub: the registration has expired, a complaint has not yet been decided, the fees are unpaid, or the registration was suspended or revoked.<sup><a href="#src-1">[1]</a></sup> Names and spellings vary, so try the registration number too. To report a contractor you believe is not registered, the state gives an email address for its registration staff on its <a href="https://www.mass.gov/info-details/hic-homeowner-resources">homeowner resources page</a>.<sup><a href="#src-1">[1]</a></sup></p>
         <p>Hiring an unregistered contractor matters if the job goes wrong: you cannot use the state’s arbitration program or apply to the Guaranty Fund, though you can still file a complaint.<sup><a href="#src-1">[1]</a></sup></p>
@@ -242,22 +253,20 @@
           <li id="src-9"><a href="https://www.mass.gov/info-details/hic-contractor-resources">Office of Consumer Affairs and Business Regulation, &quot;HIC Contractor Resources&quot;, mass.gov</a>, read December 23, 2026.</li>
         </ol>
       </div>
+      <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="contractors" aria-label="Start a free plan">
+        <div class="nl-post-cta-h">Who are you asking about?</div>
+        <div class="nl-start-tiles">
+          <a class="nl-start-tile" href="../start/?src=contractors&amp;who=mom">My mom</a>
+          <a class="nl-start-tile" href="../start/?src=contractors&amp;who=dad">My dad</a>
+          <a class="nl-start-tile" href="../start/?src=contractors&amp;who=both">Both my parents</a>
+          <a class="nl-start-tile" href="../start/?src=contractors&amp;who=self">Myself</a>
+          <a class="nl-start-tile" href="../start/?src=contractors&amp;who=other">Someone else in my family</a>
+        </div>
+        <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
+      </aside>
     </div>
   </article>
   </main>
-
-  <section class="nl-email-cta">
-    <div class="nl-email-cta-inner">
-      <div class="nl-eyebrow">Not sure where to start?</div>
-      <h2 class="nl-email-cta-h">
-        A few questions, <em>then a clear first step.</em>
-      </h2>
-      <p class="nl-email-cta-lede">
-        Tell us what is going on with your parent: the house, the money, help at home, the paperwork. You get an answer for your situation, free.
-      </p>
-      <a href="../start/?src=contractors" class="nl-btn nl-btn-primary">Get a free plan</a>
-    </div>
-  </section>
 
   <footer class="nl-footer">
     <div class="nl-footer-inner">
@@ -342,6 +351,9 @@
         if (u.origin !== location.origin) return;
         if (/\/get-matched\.html$/.test(u.pathname) || u.pathname.indexOf('/start/') === 0) {
           send('cta_click', { src: u.searchParams.get('src') || 'none', page: location.pathname });
+          var at = a.closest('[data-plan]');
+          at = at ? at.getAttribute('data-plan') : a.closest('.nl-nav') ? 'nav' : a.closest('.nl-hero') ? 'hero' : a.closest('.nl-email-cta') ? 'end' : '';
+          if (at) send('plan_' + at);
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
           send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));

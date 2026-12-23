@@ -214,18 +214,11 @@ FOOTER = """  <footer class="nl-footer">
     <div class="nl-footer-fine">© 2026 NestLonger. The home you love, for as long as possible.</div>
   </footer>"""
 
-EMAIL = """  <section class="nl-email-cta">
-    <div class="nl-email-cta-inner">
-      <div class="nl-eyebrow">Not sure where to start?</div>
-      <h2 class="nl-email-cta-h">
-        A few questions, <em>then a clear first step.</em>
-      </h2>
-      <p class="nl-email-cta-lede">
-        Tell us what is going on with your parent: the house, the money, help at home, the paperwork. You get an answer for your situation, free.
-      </p>
-      <a href="../start/?src=@@SRC@@" class="nl-btn nl-btn-primary">Get a free plan</a>
-    </div>
-  </section>"""
+
+def plan(place, src):
+    """The plan block, empty: tools/sync-shared-links.py writes what goes in it."""
+    return f'      <aside class="nl-post-cta nl-plan-start" data-plan="{place}" data-src="{src}"></aside>'
+
 
 NAV_SCRIPT = """  <script>
     (function () {
@@ -536,6 +529,7 @@ def town_page(t, towns=()):
     for f in t["facts"]:
         out.append(f'            <tr><th scope="row">{e(f["label"])}</th><td>{e(f["value"])}{cite(f["src"], order)}</td></tr>')
     out.append('          </tbody>\n        </table>')
+    out.append(plan("mid", src))
     out.append(f'        <h2>How to apply in {e(name)}</h2>\n        <ol>')
     for p in t["process"]:
         out.append(f'          <li>{e(p["text"])}{cite(p["src"], order)}</li>')
@@ -573,13 +567,9 @@ def town_page(t, towns=()):
     for n, s in enumerate(sources, 1):
         out.append(f'          <li id="src-{n}"><a href="{e(s["url"], quote=True)}">{e(s["name"])}</a>. Retrieved {human(s.get("read", t["checked"]))}.</li>')
     out.append('        </ol>\n      </div>')
-    out.append(f"""      <div class="nl-post-cta">
-        <div class="nl-post-cta-h">Not sure where to start?</div>
-        <p>Tell us what your parent needs. We read every request and follow up by email. Free to families.</p>
-        <a href="../start/?src={src}" class="nl-btn nl-btn-primary">Get a free plan</a>
-      </div>""")
+    out.append(plan("end", src))
     out.append('    </div>\n  </article>\n')
-    out += [EMAIL.replace("@@SRC@@", src), "", FOOTER, "", NAV_SCRIPT, "</body>", "</html>", ""]
+    out += [FOOTER, "", NAV_SCRIPT, "</body>", "</html>", ""]
     return path, "\n".join(out)
 
 
@@ -655,8 +645,9 @@ def index_page(towns):
         out.append('      </section>')
     out += bigger_table(towns)
     out.append(faq_html)
+    out.append(plan("end", "towns"))
     out.append('    </div>\n  </section>\n')
-    out += [EMAIL.replace("@@SRC@@", "towns"), "", FOOTER, "", NAV_SCRIPT, "</body>", "</html>", ""]
+    out += [FOOTER, "", NAV_SCRIPT, "</body>", "</html>", ""]
     return path, "\n".join(out)
 
 

@@ -541,7 +541,7 @@ def listings(t, all_listings):
     name = t["name"]
     mine = [x for x in all_listings if t["slug"] in x["towns"]]
     join = (f'        <p>Are you a contractor or handyman serving {e(name)}? '
-            f'<a href="../partner-apply.html">Add your business</a>. It takes a Massachusetts construction supervisor license and a confirmation email.</p>')
+            f'<a href="../partner-apply.html">Add your business</a>.</p>')
     if not mine:
         return [], join
     ok = "<!-- claim-ok: license number and read date as the state record showed them -->"
@@ -733,13 +733,10 @@ def page(t, all_listings=()):
     for n, s in enumerate(sources, 1):
         out.append(f'          <li id="src-{n}"><a href="{e(s["url"], quote=True)}">{e(s["name"])}</a>. Retrieved {bt.human(s.get("read", t["checked"]))}.</li>')
     out.append('        </ol>\n        </details>\n      </div>')
-    out.append(f"""      <div class="nl-post-cta">
-        <div class="nl-post-cta-h">Not sure where to start?</div>
-        <p>Tell us what your parent needs. We read every request and follow up by email. Free to families.</p>
-        <a href="../start/?src={src}" class="nl-btn nl-btn-primary">Get a free plan</a>
-      </div>""")
+    # End block only: several of these pages are near the 15,000 px limit on a phone.
+    out.append(bt.plan("end", src))
     out.append('    </div>\n  </article>\n  </main>\n')
-    out += [bt.EMAIL.replace("@@SRC@@", src), "", bt.FOOTER, "", bt.NAV_SCRIPT, "</body>", "</html>", ""]
+    out += [bt.FOOTER, "", bt.NAV_SCRIPT, "</body>", "</html>", ""]
     return path, "\n".join(out)
 
 

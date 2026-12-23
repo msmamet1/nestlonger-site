@@ -24,7 +24,14 @@ This script does that one job and nothing else:
    one next_nav, next_footer, next_answer, next_block or next_body event when a
    link opens another page of the site, named for where the link was. A new card
    or related-links component goes in BLOCK inside the script.
+   A link to /start/ also sends plan_mid, plan_end, plan_nav or plan_hero, named
+   for where it was.
    The older product_cta_click and post_product_click scripts are left alone.
+5. Plan block: fills every <aside class="nl-post-cta nl-plan-start"
+   data-plan="mid|end" data-src="..."> with the first question of /start/, one
+   link an answer. The page or its generator says where the block goes and names
+   its src; the words are here, once. WHO must match WHO in start/index.html,
+   which takes who out of the address before GA4 records the page.
 
 It keeps each page's own path prefix ("" at the root, "../" one level down,
 "/" on 404.html, taken from the page's existing Grab bars link) and its
@@ -147,6 +154,9 @@ TRACK = """  <script id="nl-cta-track">
         if (u.origin !== location.origin) return;
         if (/\\/get-matched\\.html$/.test(u.pathname) || u.pathname.indexOf('/start/') === 0) {
           send('cta_click', { src: u.searchParams.get('src') || 'none', page: location.pathname });
+          var at = a.closest('[data-plan]');
+          at = at ? at.getAttribute('data-plan') : a.closest('.nl-nav') ? 'nav' : a.closest('.nl-hero') ? 'hero' : a.closest('.nl-email-cta') ? 'end' : '';
+          if (at) send('plan_' + at);
         } else if (u.pathname !== location.pathname && /(\\/|\\.html)$/.test(u.pathname)) {
           send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
@@ -187,6 +197,12 @@ TRACK = """  <script id="nl-cta-track">
     })();
   </script>
 """
+# The plan's first question, as links, so it works with JavaScript off.
+WHO = [("mom", "My mom"), ("dad", "My dad"), ("both", "Both my parents"),
+       ("self", "Myself"), ("other", "Someone else in my family")]
+PLAN_RE = re.compile(
+    r'(?P<ind>[ \t]*)<aside class="nl-post-cta nl-plan-start" data-plan="(?P<place>mid|end)" '
+    r'data-src="(?P<src>[^"]*)"[^>]*>.*?</aside>', re.S)
 TRACK_RE = re.compile(r'[ \t]*<script id="nl-cta-track">.*?</script>\n', re.S)
 BODY_END = re.compile(r'</body>')
 
@@ -285,6 +301,22 @@ def fix_landmarks(html):
     return html
 
 
+def fix_plan(html, prefix):
+    """Fill each plan block. Retry-safe."""
+    def fill(m):
+        i, src = m.group("ind"), m.group("src")
+        tiles = "".join(
+            f'{i}    <a class="nl-start-tile" href="{prefix}start/?src={src}&amp;who={who}">{label}</a>\n'
+            for who, label in WHO)
+        return (f'{i}<aside class="nl-post-cta nl-plan-start" data-plan="{m.group("place")}" data-src="{src}" '
+                f'aria-label="Start a free plan">\n'
+                f'{i}  <div class="nl-post-cta-h">Who are you asking about?</div>\n'
+                f'{i}  <div class="nl-start-tiles">\n{tiles}{i}  </div>\n'
+                f'{i}  <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>\n'
+                f'{i}</aside>')
+    return PLAN_RE.sub(fill, html)
+
+
 def fix_track(html):
     """One TRACK block, just before </body>. Retry-safe."""
     html = TRACK_RE.sub("", html)
@@ -317,7 +349,7 @@ def main():
             print(f"  skip (no Grab bars link): {path.relative_to(ROOT)}")
             continue
         page = path.relative_to(ROOT).as_posix()
-        new = fix_track(fix_landmarks(fix_nav(fix_footer(html, prefix), page, prefix)))
+        new = fix_track(fix_plan(fix_landmarks(fix_nav(fix_footer(html, prefix), page, prefix)), prefix))
         if new != html:
             path.write_text(new, encoding="utf-8")
             changed += 1

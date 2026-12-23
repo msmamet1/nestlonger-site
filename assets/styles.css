@@ -1453,6 +1453,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* ===== RESPONSIVE ===== */
 @media (max-width: 880px) {
   .nl-hero-inner, .nl-section-cta-inner { grid-template-columns: 1fr; gap: 40px; }
+  /* On a phone the plan block after the first section does this card's job. */
+  .nl-hero-form { display: none; }
   .nl-stats, .nl-steps, .nl-ins-grid { grid-template-columns: 1fr 1fr; }
   .nl-footer-inner { grid-template-columns: 1fr; gap: 32px; }
   .nl-nav-links { gap: 14px; }
@@ -2066,6 +2068,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-start-tile { min-height: 56px; text-align: left; padding: var(--nl-space-m) var(--nl-space-l); background: var(--nl-cream); border: 1px solid var(--nl-border); border-radius: var(--nl-radius-m); font: inherit; font-size: var(--nl-type-body); color: var(--nl-charcoal); cursor: pointer; }
 .nl-start-tile:hover { border-color: var(--nl-sage); }
 .nl-start-tile:focus-visible { outline: 2px solid var(--nl-sage); outline-offset: 2px; }
+/* The same tiles as links: the plan's first question inside another page. */
+.nl-plan-start { max-width: 720px; }
+.nl-plan-start .nl-start-tiles { margin: var(--nl-space-m) 0; }
+.nl-plan-start a.nl-start-tile { display: flex; align-items: center; color: var(--nl-charcoal); text-decoration: none; }
+.nl-plan-start p { margin: 0; }
+.nl-section-inner > .nl-plan-start:first-child { margin-top: 0; }
 .nl-start-tile.is-picked { border-color: var(--nl-sage); background: var(--nl-sage-light); }
 .nl-start-continue { margin-top: var(--nl-space-m); min-height: 48px; }
 .nl-start-own { margin-bottom: var(--nl-space-l); }
@@ -2304,7 +2312,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
    open and each guide's address written out. */
 @media print {
   .nl-nav, .nl-footer, .nl-skip, .nl-email-cta, .nl-start-bar, .nl-start-back, .nl-start-skip, .nl-start-acct,
-  .nl-btn, .nl-link-btn, .nl-plan-more, .nl-plan-share, .nl-plan-checkins, .nl-ch-form, .nl-rd-cta { display: none !important; }
+  .nl-btn, .nl-link-btn, .nl-plan-more, .nl-plan-share, .nl-plan-checkins, .nl-ch-form, .nl-rd-cta, .nl-plan-start { display: none !important; }
   body { background: white; color: black; }
   .nl-form-page, .nl-start .nl-form-inner { padding: 0; max-width: none; }
   .nl-start-summary.is-folded { display: block; overflow: visible; }

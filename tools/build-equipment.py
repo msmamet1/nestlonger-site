@@ -88,7 +88,7 @@ def shell(title, desc, path, jsonld, staged, src, depth):
 
 
 def tail(src, depth):
-    return [deeper(bt.EMAIL.replace("@@SRC@@", src), depth), "", deeper(bt.FOOTER, depth), "",
+    return [deeper(bt.FOOTER, depth), "",
             bt.NAV_SCRIPT, "</body>", "</html>", ""]
 
 
@@ -191,11 +191,7 @@ def model_page(m, cat):
     for s in m["sources"].values():
         out.append(f'          <li><a href="{E(s["url"], quote=True)}">{E(s["name"])}</a>. Retrieved {bt.human(m["read"])}.</li>')
     out.append('        </ol>\n      </div>')
-    out.append(f"""      <div class="nl-post-cta">
-        <div class="nl-post-cta-h">Planning around the stairs?</div>
-        <p>Tell us about the house and what your parent needs. We read every request and follow up by email. Free to families.</p>
-        <a href="../../start/?src={src}" class="nl-btn nl-btn-primary">Get a free plan</a>
-      </div>""")
+    out.append(bt.plan("end", src))
     out.append('    </div>\n  </article>\n  </main>\n')
     out += tail(src, 2)
     return path, "\n".join(out)
@@ -262,11 +258,7 @@ def category_page(cat, models):
                'To correct something, email <a href="mailto:hello@nestlonger.com">hello@nestlonger.com</a>. '
                'For the bigger picture, read <a href="../../stairlifts-ramps.html">stair lifts and ramps in Massachusetts</a>.</p>')
     out.append('      </div>')
-    out.append(f"""      <div class="nl-post-cta">
-        <div class="nl-post-cta-h">Planning around the stairs?</div>
-        <p>Tell us about the house and what your parent needs. We read every request and follow up by email. Free to families.</p>
-        <a href="../../start/?src={src}" class="nl-btn nl-btn-primary">Get a free plan</a>
-      </div>""")
+    out.append(bt.plan("end", src))
     out.append('    </div>\n  </article>\n  </main>\n')
     out += tail(src, 2)
     return path, "\n".join(out)
@@ -298,6 +290,7 @@ def index_page(cats):
     out.append('        </ul>')
     out.append('        <p>More categories are being added.</p>')
     out.append('      </div>')
+    out.append(bt.plan("end", "equipment"))
     out.append('    </div>\n  </article>\n  </main>\n')
     out += tail("equipment", 1)
     return path, "\n".join(out)

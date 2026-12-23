@@ -43,7 +43,7 @@ PAGES = [
 
 DROP = [
     r"<script\b.*?</script>", r"<style\b.*?</style>", r"<header\b.*?</header>",
-    r"<footer\b.*?</footer>", r"<nav\b.*?</nav>", r'<section class="nl-email-cta".*?</section>',
+    r"<footer\b.*?</footer>", r"<nav\b.*?</nav>", r'<section class="nl-email-cta".*?</section>', r'<aside class="nl-post-cta.*?</aside>',
     r"<form\b.*?</form>",
 ]
 

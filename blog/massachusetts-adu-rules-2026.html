@@ -31,7 +31,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=60c4efa1eb" />
+  <link rel="stylesheet" href="../assets/styles.css?v=b5da123b59" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -175,6 +175,17 @@
 <h2>What "by right" actually changed</h2>
 <p>The Affordable Homes Act legalized ADUs statewide, and the Executive Office of Housing and Livable Communities wrote the rules that took effect February 2, 2025. The state now says a qualifying unit is <a href="https://www.mass.gov/info-details/remaining-barriers-to-accessory-dwelling-units-adus">legalized "by-right in every zoning district subject to the Zoning Enabling Act," a change that "excludes the City of Boston"</a> (Mass.gov, Executive Office of Housing and Livable Communities). By right means a homeowner with plans that qualify <a href="https://www.mass.gov/info-details/remaining-barriers-to-accessory-dwelling-units-adus">"may take their plans directly to the local building inspector for a building permit"</a> - the building inspector checks the plans against the code, rather than a zoning board deciding whether to allow the unit at all.</p>
 <p>The unit has to be a "Protected Use ADU" to get that protection. That means it stays within the state's size limit - broadly, 900 square feet or half the primary dwelling, with the exact ceiling set by the regulation (760 CMR 71.00) - and meets the building code. Boston runs its own separate ADU ordinance and is not covered by the statewide framework.</p>
+<aside class="nl-post-cta nl-plan-start" data-plan="mid" data-src="blog/massachusetts-adu-rules-2026" aria-label="Start a free plan">
+  <div class="nl-post-cta-h">Who are you asking about?</div>
+  <div class="nl-start-tiles">
+    <a class="nl-start-tile" href="../start/?src=blog/massachusetts-adu-rules-2026&amp;who=mom">My mom</a>
+    <a class="nl-start-tile" href="../start/?src=blog/massachusetts-adu-rules-2026&amp;who=dad">My dad</a>
+    <a class="nl-start-tile" href="../start/?src=blog/massachusetts-adu-rules-2026&amp;who=both">Both my parents</a>
+    <a class="nl-start-tile" href="../start/?src=blog/massachusetts-adu-rules-2026&amp;who=self">Myself</a>
+    <a class="nl-start-tile" href="../start/?src=blog/massachusetts-adu-rules-2026&amp;who=other">Someone else in my family</a>
+  </div>
+  <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
+</aside>
 <h2>What the state took away from towns</h2>
 <p>Two things a town used to be able to do, it no longer can.</p>
 <p>It cannot require a special permit or public hearing for a qualifying unit. That is the whole point of by-right: the discretionary approval that used to take months and could end in a denial is gone for units that qualify.</p>
@@ -225,26 +236,19 @@
           </a>
         </div>
       </div>
-      <div class="nl-post-cta">
-        <div class="nl-post-cta-h">Not sure where to start?</div>
-        <p>Tell us what your parent needs. We read every request and follow up by email. Free to families.</p>
-        <a href="../start/?src=blog/massachusetts-adu-rules-2026" class="nl-btn nl-btn-primary">Get a free plan</a>
-      </div>
+      <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="blog/massachusetts-adu-rules-2026" aria-label="Start a free plan">
+        <div class="nl-post-cta-h">Who are you asking about?</div>
+        <div class="nl-start-tiles">
+          <a class="nl-start-tile" href="../start/?src=blog/massachusetts-adu-rules-2026&amp;who=mom">My mom</a>
+          <a class="nl-start-tile" href="../start/?src=blog/massachusetts-adu-rules-2026&amp;who=dad">My dad</a>
+          <a class="nl-start-tile" href="../start/?src=blog/massachusetts-adu-rules-2026&amp;who=both">Both my parents</a>
+          <a class="nl-start-tile" href="../start/?src=blog/massachusetts-adu-rules-2026&amp;who=self">Myself</a>
+          <a class="nl-start-tile" href="../start/?src=blog/massachusetts-adu-rules-2026&amp;who=other">Someone else in my family</a>
+        </div>
+        <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
+      </aside>
     </div>
   </article>
-
-  <section class="nl-email-cta">
-    <div class="nl-email-cta-inner">
-      <div class="nl-eyebrow">Not sure where to start?</div>
-      <h2 class="nl-email-cta-h">
-        A few questions, <em>then a clear first step.</em>
-      </h2>
-      <p class="nl-email-cta-lede">
-        Tell us what is going on with your parent: the house, the money, help at home, the paperwork. You get an answer for your situation, free.
-      </p>
-      <a href="../start/?src=blog/massachusetts-adu-rules-2026" class="nl-btn nl-btn-primary">Get a free plan</a>
-    </div>
-  </section>
 
   </main>
 
@@ -446,6 +450,9 @@
         if (u.origin !== location.origin) return;
         if (/\/get-matched\.html$/.test(u.pathname) || u.pathname.indexOf('/start/') === 0) {
           send('cta_click', { src: u.searchParams.get('src') || 'none', page: location.pathname });
+          var at = a.closest('[data-plan]');
+          at = at ? at.getAttribute('data-plan') : a.closest('.nl-nav') ? 'nav' : a.closest('.nl-hero') ? 'hero' : a.closest('.nl-email-cta') ? 'end' : '';
+          if (at) send('plan_' + at);
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
           send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));

@@ -31,7 +31,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=60c4efa1eb" />
+  <link rel="stylesheet" href="../assets/styles.css?v=b5da123b59" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -183,6 +183,17 @@
 <p>You move onto your parent's lot. Either your parent stays in the house they know and your family takes the new unit, or your parent moves into the smaller unit and your family takes the main house. Whichever building your parent ends up in is the one that has to work for them, and that may be the existing house rather than the new one.</p>
 <p>Your parent stays on their own lot and builds a unit for a caregiver, a relative, or a tenant. The ADU is not for your parent at all; it is how the property keeps someone close by.</p>
 <p>None of these is the right answer for every family. What matters is deciding before design, because the lot, the size limit and the money all follow from it.</p>
+<aside class="nl-post-cta nl-plan-start" data-plan="mid" data-src="blog/adu-for-an-aging-parent-massachusetts" aria-label="Start a free plan">
+  <div class="nl-post-cta-h">Who are you asking about?</div>
+  <div class="nl-start-tiles">
+    <a class="nl-start-tile" href="../start/?src=blog/adu-for-an-aging-parent-massachusetts&amp;who=mom">My mom</a>
+    <a class="nl-start-tile" href="../start/?src=blog/adu-for-an-aging-parent-massachusetts&amp;who=dad">My dad</a>
+    <a class="nl-start-tile" href="../start/?src=blog/adu-for-an-aging-parent-massachusetts&amp;who=both">Both my parents</a>
+    <a class="nl-start-tile" href="../start/?src=blog/adu-for-an-aging-parent-massachusetts&amp;who=self">Myself</a>
+    <a class="nl-start-tile" href="../start/?src=blog/adu-for-an-aging-parent-massachusetts&amp;who=other">Someone else in my family</a>
+  </div>
+  <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
+</aside>
 <h2>What a Massachusetts town can no longer require</h2>
 <p>The state's ADU regulations, 760 CMR 71.00, list what a town may not impose on a protected-use ADU. Two of those prohibitions bear directly on a unit for a parent.</p>
 <p>The first is any limit on who lives there. The regulation defines a prohibited use and occupancy restriction as one that <a href="https://www.mass.gov/doc/760-cmr-7100/download">limits the use or occupancy of the ADU "based upon the characteristics of, or relations between, the occupants, such as but not limited to, income, age, familial relationship"</a>. If your town's older bylaw allowed an accessory apartment only for relatives, that condition cannot be applied to a protected-use unit. You do not have to document that the person living there is your parent, and the unit is not locked to family use after your parent no longer needs it.</p>
@@ -251,26 +262,19 @@
           </a>
         </div>
       </div>
-      <div class="nl-post-cta">
-        <div class="nl-post-cta-h">Not sure where to start?</div>
-        <p>Tell us what your parent needs. We read every request and follow up by email. Free to families.</p>
-        <a href="../start/?src=blog/adu-for-an-aging-parent-massachusetts" class="nl-btn nl-btn-primary">Get a free plan</a>
-      </div>
+      <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="blog/adu-for-an-aging-parent-massachusetts" aria-label="Start a free plan">
+        <div class="nl-post-cta-h">Who are you asking about?</div>
+        <div class="nl-start-tiles">
+          <a class="nl-start-tile" href="../start/?src=blog/adu-for-an-aging-parent-massachusetts&amp;who=mom">My mom</a>
+          <a class="nl-start-tile" href="../start/?src=blog/adu-for-an-aging-parent-massachusetts&amp;who=dad">My dad</a>
+          <a class="nl-start-tile" href="../start/?src=blog/adu-for-an-aging-parent-massachusetts&amp;who=both">Both my parents</a>
+          <a class="nl-start-tile" href="../start/?src=blog/adu-for-an-aging-parent-massachusetts&amp;who=self">Myself</a>
+          <a class="nl-start-tile" href="../start/?src=blog/adu-for-an-aging-parent-massachusetts&amp;who=other">Someone else in my family</a>
+        </div>
+        <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
+      </aside>
     </div>
   </article>
-
-  <section class="nl-email-cta">
-    <div class="nl-email-cta-inner">
-      <div class="nl-eyebrow">Not sure where to start?</div>
-      <h2 class="nl-email-cta-h">
-        A few questions, <em>then a clear first step.</em>
-      </h2>
-      <p class="nl-email-cta-lede">
-        Tell us what is going on with your parent: the house, the money, help at home, the paperwork. You get an answer for your situation, free.
-      </p>
-      <a href="../start/?src=blog/adu-for-an-aging-parent-massachusetts" class="nl-btn nl-btn-primary">Get a free plan</a>
-    </div>
-  </section>
 
   </main>
 
@@ -472,6 +476,9 @@
         if (u.origin !== location.origin) return;
         if (/\/get-matched\.html$/.test(u.pathname) || u.pathname.indexOf('/start/') === 0) {
           send('cta_click', { src: u.searchParams.get('src') || 'none', page: location.pathname });
+          var at = a.closest('[data-plan]');
+          at = at ? at.getAttribute('data-plan') : a.closest('.nl-nav') ? 'nav' : a.closest('.nl-hero') ? 'hero' : a.closest('.nl-email-cta') ? 'end' : '';
+          if (at) send('plan_' + at);
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
           send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
