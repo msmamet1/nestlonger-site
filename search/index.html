@@ -18,7 +18,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=99f2f185eb" />
+  <link rel="stylesheet" href="../assets/styles.css?v=7d86e1e1c2" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -73,7 +73,7 @@
           <input class="nl-input" id="nl-search-q" type="search" autocomplete="off" autocapitalize="off" enterkeyhint="search" maxlength="120" aria-describedby="nl-search-note" />
           <button class="nl-btn nl-btn-primary" type="submit">Search</button>
         </div>
-        <p class="nl-search-note" id="nl-search-note">Use a few words, or ask it as a question. Add your town for local offices. What you type stays in your browser.</p>
+        <p class="nl-search-note" id="nl-search-note">Use a few words, or ask it as a question. Add your town for local offices. We save what is searched for, never who searched, to make the site better. <a href="../privacy.html#site-search">Privacy</a></p>
       </form>
       <noscript><p class="nl-form-lede">Search needs JavaScript, which is off in this browser. These pages lead to everything on the site.</p></noscript>
 
@@ -106,7 +106,8 @@
 
   <script id="nl-search">
     // Site search. The index (index.json, written by tools/build-search.py) is loaded once
-    // and searched here in the browser; what is typed is not sent anywhere.
+    // and searched here in the browser. A finished search is saved by our own Worker
+    // (saveSearch) with nothing about who searched.
     (function () {
       var $ = function (id) { return document.getElementById(id); };
       var form = $('nl-search-form'), box = $('nl-search-q'), status = $('nl-search-status');
@@ -421,7 +422,7 @@
       }
 
       // The words live after the # so Back returns to the same results and a search can be
-      // shared, without the words reaching a server.
+      // shared, and so the words never reach GA4.
       function remember() {
         var text = box.value.trim();
         var hash = text ? '#q=' + encodeURIComponent(text) : '';
@@ -430,36 +431,54 @@
       function count(name, extra) {
         if (typeof gtag === 'function') gtag('event', name, extra); // never the words
       }
+      // A finished search is saved once: on Search, on opening a result, or after four
+      // seconds without typing. The words, what was found and the result opened; not who.
+      var sent = {};
+      function found() { return !shown.hits.length ? 'none' : shown.close ? 'close' : 'yes'; }
+      function save(opened) {
+        if (navigator.webdriver || !navigator.sendBeacon) return;
+        navigator.sendBeacon('/api/search', JSON.stringify({ words: last, found: found(), opened: opened }));
+      }
+      function saveSearch() {
+        if (!shown || box.value.trim() !== last || sent[last]) return;
+        sent[last] = 1;
+        save('');
+      }
       function settled() {
         remember();
         if (!shown || last === counted) return;
         counted = last;
-        count('site_search', { found: !shown.hits.length ? 'none' : shown.close ? 'close' : 'yes' });
+        count('site_search', { found: found() });
       }
       function fromAddress() {
         var m = location.hash.match(/^#q=(.*)$/), text = '';
         try { text = m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; } catch (e) { /* a broken link: start empty */ }
         box.value = text.slice(0, 120);
+        sent[box.value.trim()] = 1; // Back, or a shared link: not a new search
         run();
       }
 
-      var wait, rest, counted = '';
+      var wait, rest, stop, counted = '';
       form.hidden = false;
       box.addEventListener('input', function () {
-        clearTimeout(wait); clearTimeout(rest);
+        clearTimeout(wait); clearTimeout(rest); clearTimeout(stop);
+        stop = setTimeout(saveSearch, 4000);
         wait = setTimeout(run, 140);
         rest = setTimeout(settled, 1500);
       });
       form.addEventListener('submit', function (ev) {
         ev.preventDefault();
-        clearTimeout(wait); clearTimeout(rest);
+        clearTimeout(wait); clearTimeout(rest); clearTimeout(stop);
         run();
-        load().then(function () { settled(); }, function () {});
+        load().then(function () { settled(); saveSearch(); }, function () {});
         if (window.matchMedia('(pointer: coarse)').matches) box.blur(); // put the keyboard away
       });
       list.addEventListener('click', function (ev) {
-        if (!(ev.target.closest && ev.target.closest('a'))) return;
+        var a = ev.target.closest && ev.target.closest('a');
+        if (!a) return;
         settled();
+        saveSearch();
+        save(a.pathname + a.hash);
         count('site_search_open', { transport_type: 'beacon' });
       });
       more.addEventListener('click', function () {

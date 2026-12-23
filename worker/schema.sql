@@ -200,3 +200,17 @@ CREATE TABLE IF NOT EXISTS answer_fallbacks (
   hit         TEXT,
   created_at  TEXT NOT NULL
 );
+
+-- Site searches (POST /api/search, added 2026-12-23). The Worker also creates this table
+-- on first use. Nothing about who searched: no IP hash, no user agent, no time. A finished
+-- search adds a row with opened = ''; opening a result adds one with the page's path. times
+-- counts repeats on the same day. found: yes, close (nothing matched all the words), none.
+-- Rollback: DROP TABLE searches;
+CREATE TABLE IF NOT EXISTS searches (
+  day    TEXT NOT NULL,
+  words  TEXT NOT NULL,
+  found  TEXT NOT NULL,
+  opened TEXT NOT NULL DEFAULT '',
+  times  INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (day, words, found, opened)
+);
