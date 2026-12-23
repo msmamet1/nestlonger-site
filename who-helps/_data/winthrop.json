@@ -711,5 +711,29 @@
         "url": "https://www.mbta.com/accessibility/the-ride/how-apply-the-ride"
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Mystic Valley Aging Services, Inc., Malden office",
+      "phone": "(781) 388-4845"
+    },
+    "heat": {
+      "name": "CAPIC",
+      "phone": "(617) 884-6130",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(617) 846-2716",
+      "ext": "",
+      "url": "https://www.winthropma.gov/158/Assessing-Department"
+    },
+    "clause_41c_age": null,
+    "court": {
+      "name": "Suffolk Probate and Family Court",
+      "address": "24 New Chardon St., Boston, MA 02114",
+      "phone": "(617) 788-8301",
+      "url": "https://www.mass.gov/locations/suffolk-probate-and-family-court"
+    }
   }
 }

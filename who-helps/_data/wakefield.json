@@ -802,5 +802,29 @@
         "abuse_icon": false
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Mystic Valley Aging Services, Inc., Malden office",
+      "phone": "(781) 388-4845"
+    },
+    "heat": {
+      "name": "LEO",
+      "phone": "(781) 581-7220",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(781) 246-6380",
+      "ext": "",
+      "url": "https://www.wakefieldma.gov/281/Assessor"
+    },
+    "clause_41c_age": 65,
+    "court": {
+      "name": "Middlesex Probate and Family Court South",
+      "address": "10-U Commerce Way, Woburn, MA 01801",
+      "phone": "(781) 865-4008",
+      "url": "https://www.mass.gov/locations/middlesex-probate-and-family-court-south-woburn"
+    }
   }
 }

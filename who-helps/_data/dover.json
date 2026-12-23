@@ -536,5 +536,29 @@
         "url": "https://mwrta.com/"
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Needham Council on Aging",
+      "phone": "(781) 453-8076"
+    },
+    "heat": {
+      "name": "South Middlesex Opportunity Council",
+      "phone": "(508) 620-2342",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(508) 785-0032",
+      "ext": "241",
+      "url": "https://www.doverma.gov/m/directory/department?did=7"
+    },
+    "clause_41c_age": 65,
+    "court": {
+      "name": "Norfolk Probate and Family Court",
+      "address": "35 Shawmut Road, Canton, MA 02021",
+      "phone": "(781) 830-1200",
+      "url": "https://www.mass.gov/locations/norfolk-probate-and-family-court"
+    }
   }
 }

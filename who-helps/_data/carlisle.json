@@ -453,5 +453,29 @@
         "phone_for": "paratransit"
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Minuteman Senior Services, Burlington office",
+      "phone": "(781) 221-7029"
+    },
+    "heat": {
+      "name": "Community Teamwork",
+      "phone": "(978) 459-6161",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(978) 369-0392",
+      "ext": "",
+      "url": "https://www.carlislema.gov/162/Assessors"
+    },
+    "clause_41c_age": null,
+    "court": {
+      "name": "Middlesex Probate and Family Court North",
+      "address": "370 Jackson Street, 5th floor, Lowell, MA 01852",
+      "phone": "(978) 656-7700",
+      "url": "https://www.mass.gov/locations/middlesex-probate-and-family-court-north-lowell"
+    }
   }
 }

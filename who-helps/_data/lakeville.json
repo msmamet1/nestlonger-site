@@ -628,5 +628,29 @@
         "url": "https://gatra.org/"
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Middleborough Council on Aging",
+      "phone": "(508) 947-2330"
+    },
+    "heat": {
+      "name": "Citizens for Citizens",
+      "phone": "(508) 823-6346",
+      "note": "Taunton office"
+    },
+    "assessors": {
+      "phone": "(508) 946-8809",
+      "ext": "",
+      "url": "https://www.lakevillema.org/221/Board-of-Assessors"
+    },
+    "clause_41c_age": 65,
+    "court": {
+      "name": "Plymouth Probate and Family Court",
+      "address": "52 Obery St., Plymouth, MA 02360",
+      "phone": "(508) 747-6204",
+      "url": "https://www.mass.gov/locations/plymouth-probate-and-family-court"
+    }
   }
 }

@@ -59,6 +59,12 @@
       "src": [
         "town-tax"
       ]
+    },
+    {
+      "text": "Lincoln's assessors list the town's property tax relief programs on one page: an exemption from the Community Preservation Act tax, a deferral that starts at age 60, a temporary hardship deferral and others. For fiscal 2027 the page gives a filing deadline of December 31, 2026, with exceptions, and the town takes the forms down once the deadline has passed. A deferral is recorded as a lien on the house, with interest, and is repaid when the property changes hands or the homeowner dies.",
+      "src": [
+        "town-exempt"
+      ]
     }
   ],
   "asap": {
@@ -91,6 +97,12 @@
       "id": "town-tax",
       "name": "Town of Lincoln, \"Senior and Veterans Tax Work-Off Programs\", lincolntown.org",
       "url": "https://www.lincolntown.org/385/Senior-and-Veterans-Tax-Work-Off-Program"
+    },
+    {
+      "id": "town-exempt",
+      "name": "Town of Lincoln, \"Property Tax Relief Programs\" (Assessors), lincolntown.org",
+      "url": "https://www.lincolntown.org/1001/Property-Tax-Relief-Programs",
+      "read": "2026-12-23"
     }
   ],
   "home_health": {
@@ -494,5 +506,29 @@
         "abuse_icon": false
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Minuteman Senior Services, Burlington office",
+      "phone": "(781) 221-7029"
+    },
+    "heat": {
+      "name": "South Middlesex Opportunity Council",
+      "phone": "(508) 620-2342",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(781) 259-2611",
+      "ext": "",
+      "url": "https://www.lincolntown.org/m/directory/department?did=8"
+    },
+    "clause_41c_age": 65,
+    "court": {
+      "name": "Middlesex Probate and Family Court North",
+      "address": "370 Jackson Street, 5th floor, Lowell, MA 01852",
+      "phone": "(978) 656-7700",
+      "url": "https://www.mass.gov/locations/middlesex-probate-and-family-court-north-lowell"
+    }
   }
 }

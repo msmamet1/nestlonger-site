@@ -736,5 +736,29 @@
         "abuse_icon": false
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Needham Council on Aging",
+      "phone": "(781) 453-8076"
+    },
+    "heat": {
+      "name": "Community Teamwork",
+      "phone": "(978) 459-6161",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(617) 993-2630",
+      "ext": "",
+      "url": "https://belmont-ma.gov/166/Assessors-Office"
+    },
+    "clause_41c_age": 70,
+    "court": {
+      "name": "Middlesex Probate and Family Court South",
+      "address": "10-U Commerce Way, Woburn, MA 01801",
+      "phone": "(781) 865-4008",
+      "url": "https://www.mass.gov/locations/middlesex-probate-and-family-court-south-woburn"
+    }
   }
 }

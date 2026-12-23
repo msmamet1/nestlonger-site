@@ -472,5 +472,29 @@
         "url": "https://mwrta.com/"
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Tri-Valley, Inc., Worcester office",
+      "phone": "(508) 949-6640"
+    },
+    "heat": {
+      "name": "South Middlesex Opportunity Council",
+      "phone": "(508) 620-2342",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(508) 529-1002",
+      "ext": "",
+      "url": "https://www.uptonma.gov/164/Board-of-Assessors"
+    },
+    "clause_41c_age": 65,
+    "court": {
+      "name": "Worcester Probate and Family Court",
+      "address": "225 Main Street, Worcester, MA 01608",
+      "phone": "(508) 831-2200",
+      "url": "https://www.mass.gov/locations/worcester-probate-and-family-court"
+    }
   }
 }

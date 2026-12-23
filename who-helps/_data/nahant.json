@@ -379,5 +379,29 @@
         "abuse_icon": false
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Mystic Valley Aging Services, Inc., Malden office",
+      "phone": "(781) 388-4845"
+    },
+    "heat": {
+      "name": "LEO",
+      "phone": "(781) 581-7220",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(781) 581-0212",
+      "ext": "",
+      "url": "https://nahant.org/assessor/"
+    },
+    "clause_41c_age": 65,
+    "court": {
+      "name": "Essex Probate and Family Court",
+      "address": "36 Federal St., Salem, MA 01970",
+      "phone": "(978) 744-1020",
+      "url": "https://www.mass.gov/locations/essex-probate-and-family-court"
+    }
   }
 }

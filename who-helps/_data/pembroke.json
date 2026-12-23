@@ -61,6 +61,12 @@
         "town-groups",
         "town-scams"
       ]
+    },
+    {
+      "text": "Property tax exemption applications for fiscal 2027 are due April 1, 2027, by email, by mail or at the assessors' office, 100 Center Street, Room 14. The town sends a receipt for each one and says an application without a receipt is not filed. The form for a blind homeowner, the senior forms and the surviving spouse form are on the town's page.",
+      "src": [
+        "town-exempt"
+      ]
     }
   ],
   "asap": {
@@ -127,6 +133,12 @@
       "id": "town-scams",
       "name": "Town of Pembroke, \"Help for Scams\" (Senior Services), pembroke-ma.gov",
       "url": "https://www.pembroke-ma.gov/1943/Help-for-Scams",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "town-exempt",
+      "name": "Town of Pembroke, \"Property Tax Exemptions\" (Assessors' Department), pembroke-ma.gov",
+      "url": "https://www.pembroke-ma.gov/2338/Property-Tax-Exemptions",
       "read": "2026-12-23"
     }
   ],
@@ -665,5 +677,29 @@
         "url": "https://gatra.org/"
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Middleborough Council on Aging",
+      "phone": "(508) 947-2330"
+    },
+    "heat": {
+      "name": "South Shore Community Action Council",
+      "phone": "(508) 746-6707",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(781) 293-2393",
+      "ext": "",
+      "url": "https://www.pembroke-ma.gov/1756/Assessors-Department"
+    },
+    "clause_41c_age": 65,
+    "court": {
+      "name": "Plymouth Probate and Family Court",
+      "address": "52 Obery St., Plymouth, MA 02360",
+      "phone": "(508) 747-6204",
+      "url": "https://www.mass.gov/locations/plymouth-probate-and-family-court"
+    }
   }
 }

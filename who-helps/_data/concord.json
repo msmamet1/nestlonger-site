@@ -613,5 +613,29 @@
         "url": "https://www.mbta.com/accessibility/the-ride/how-apply-the-ride"
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Minuteman Senior Services, Burlington office",
+      "phone": "(781) 221-7029"
+    },
+    "heat": {
+      "name": "South Middlesex Opportunity Council",
+      "phone": "(508) 620-2342",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(978) 318-3070",
+      "ext": "",
+      "url": "https://www.concordma.gov/m/directory/department?did=74"
+    },
+    "clause_41c_age": 65,
+    "court": {
+      "name": "Middlesex Probate and Family Court North",
+      "address": "370 Jackson Street, 5th floor, Lowell, MA 01852",
+      "phone": "(978) 656-7700",
+      "url": "https://www.mass.gov/locations/middlesex-probate-and-family-court-north-lowell"
+    }
   }
 }

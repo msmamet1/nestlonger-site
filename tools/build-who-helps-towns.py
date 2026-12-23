@@ -137,6 +137,22 @@ NURSING_SOURCES = [
 ]
 SFF_SOURCE = {"id": "cms-sff", "name": "Centers for Medicare & Medicaid Services, \"Special Focus Facility (SFF) Program\", November 2026, cms.gov",
               "url": "https://www.cms.gov/files/document/sff-posting-candidate-list-november-2026.pdf"}
+MONEY_SOURCES = [
+    {"id": "shine-list", "name": "Commonwealth of Massachusetts, \"Towns by SHINE Regional Office,\" revised November 2026, mass.gov",
+     "url": "https://www.mass.gov/info-details/find-a-shine-counselor-near-you"},
+    {"id": "heat-list", "name": "Executive Office of Housing and Livable Communities, \"Cold Relief Brochure,\" winter 2026 to 2027, mass.gov",
+     "url": "https://www.mass.gov/doc/fy-2027-cold-relief-brochure/download"},
+    {"id": "clause-41c", "name": "Division of Local Services, \"Property Tax Exemption Clauses Adopted\" (as towns reported it), dor.state.ma.us",
+     "url": "https://dls-gw.dor.state.ma.us/reports/rdpage.aspx?rdreport=localoptions.propertytax"},
+]
+# Each row's label opens this site's answer on it.
+MONEY_READ = {
+    "Medicare questions": '<a href="../paying-for-it.html#faq-who-can-help-my-parent-choose-a-medicare-plan-in-massachusetts">Medicare questions</a>',
+    "Heating bills": '<a href="../paying-for-it.html#faq-what-is-fuel-assistance-in-massachusetts">Heating bills</a>',
+    "Property tax": '<a href="../paying-for-it.html#faq-is-there-a-property-tax-exemption-for-an-older-homeowner-in">Property tax</a>',
+    "Guardianship and estates": '<a href="../paperwork.html#faq-how-do-i-become-my-parents-guardian-in-massachusetts">Guardianship</a> and '
+                                '<a href="../paperwork.html#faq-how-does-probate-work-in-massachusetts">estates</a>',
+}
 CARE_COMPARE_HOME = "https://www.medicare.gov/care-compare/details/nursing-home/"
 # CMS's own words for each reason a home has no overall rating (Nursing Home Data Dictionary, footnote table).
 NH_FOOTNOTES = {
@@ -360,6 +376,33 @@ def rides(t, cite):
     return out
 
 
+def money(t, cite):
+    """Four public offices for the bills and the papers. Which office and which phone only: nothing here says what a program pays or who gets it."""
+    e = html.escape
+    m = t.get("money")
+    if not m:
+        return []
+    name, a, h, k = t["name"], m["assessors"], m["heat"], m["court"]
+    age = m["clause_41c_age"]
+    tax = (f'{e(name)} reports an exemption for older owners (clause 41C) from age {age}.' if age
+           else "Ask from what age the exemption for older owners (clause 41C) applies.")
+    rows = [
+        ("Medicare questions", f'SHINE: {e(m["shine"]["name"])}', "", ["shine-list"], m["shine"]["phone"], ""),
+        ("Heating bills", e(h["name"]), "Home energy assistance applications.", ["heat-list"], h["phone"], h["note"]),
+        ("Property tax", f'<a href="{e(a["url"], quote=True)}">{e(name)} assessors</a>', tax, ["town-assessors"] + (["clause-41c"] if age else []),
+         a["phone"], f'ext. {a["ext"]}' if a["ext"] else ""),
+        ("Guardianship and estates", e(k["name"]), e(k["address"]), ["probate-court"], k["phone"], ""),
+    ]
+    out = [f'        <h2 id="bills-and-papers">Help with bills and papers in {e(name)}</h2>', '        <table>\n          <tbody>']
+    for what, office, note, ids, phone, extra in rows:
+        note = f' <span class="nl-post-note">{note}</span>' if note else ""
+        extra = f' <span class="nl-post-note">{e(extra)}</span>' if extra else ""
+        out.append(f'            <tr><th scope="row">{MONEY_READ[what]}<br><span class="nl-post-note">{office}{cite(ids)}</span>{note}</th><td>{phone_link(phone)}{extra}</td></tr>')
+    out.append('          </tbody>\n        </table>')
+    out.append(f'        <p class="nl-post-meta">Offices read {bt.human(m["read"])}.</p>')
+    return out
+
+
 def nursing(t, cite):
     """Medicare-certified nursing homes in the town, alphabetical, with CMS's rating and flags in CMS's words; nothing where there is none."""
     e = html.escape
@@ -531,13 +574,18 @@ def listings(t, all_listings):
 def extra_sources(t):
     """Sources for the housing, rides and nursing home sections, each with its own read date."""
     out = []
-    h, r, nh = t.get("housing"), t.get("transit"), t.get("nursing_homes")
+    h, r, nh, m = t.get("housing"), t.get("transit"), t.get("nursing_homes"), t.get("money")
     if h:
         out += [s | {"read": h["read"]} for s in HOUSING_SOURCES if s["id"] != "lha-units" or h["units"]]
     if r:
         out += [s | {"read": r["read"]} for s in TRANSIT_SOURCES]
         if any(s["name"] == RIDE_NAME for s in r["services"]):
             out.append(RIDE_SOURCE | {"read": r["read"]})
+    if m:
+        out += [s | {"read": m["read"]} for s in MONEY_SOURCES if s["id"] != "clause-41c" or m["clause_41c_age"]]
+        out.append({"id": "town-assessors", "name": f'Town of {t["name"]}, assessors\' office, {m["assessors"]["url"].split("/")[2].removeprefix("www.")}',
+                    "url": m["assessors"]["url"], "read": m["read"]})
+        out.append({"id": "probate-court", "name": f'Massachusetts Trial Court, "{m["court"]["name"]}", mass.gov', "url": m["court"]["url"], "read": m["read"]})
     if nh:
         out += [s | {"read": nh["read"]} for s in NURSING_SOURCES]
         if any(x["special_focus"] for x in nh["homes"]):
@@ -583,7 +631,7 @@ def page(t, all_listings=()):
                             "addressLocality": parts[-2], "addressRegion": "MA", "postalCode": v["address"].split()[-1]}}
     webpage = {
         "@type": "WebPage", "@id": f"{SITE}/{path}#webpage", "url": f"{SITE}/{path}",
-        "name": title, "description": desc, "dateModified": max([t["checked"]] + [t[k]["read"] for k in ("adult_day", "assisted_living", "housing", "transit", "nursing_homes") if t.get(k)]),
+        "name": title, "description": desc, "dateModified": max([t["checked"]] + [t[k]["read"] for k in ("adult_day", "assisted_living", "housing", "transit", "money", "nursing_homes") if t.get(k)]),
         "isPartOf": {"@id": f"{SITE}/#website"}, "publisher": {"@id": f"{SITE}/#organization"},
         "about": {"@type": "City", "name": name, "containedInPlace": {"@type": "State", "name": "Massachusetts"}},
         "mentions": [office(coa, "coa"), office(asap, "asap")] + ([vso_office(t)] if t.get("vso") else []),
@@ -642,6 +690,7 @@ def page(t, all_listings=()):
     out += vso_section(t, cite)
     out += housing(t, cite)
     out += rides(t, cite)
+    out += money(t, cite)
     out += home_health(t, cite)
     out += hospice(t, cite)
     out += adult_day(t, cite)
@@ -669,10 +718,13 @@ def page(t, all_listings=()):
         out.append(join)
     out.append(f'        <p>More for {e(name)} families: {", ".join(more[:-1])} and {more[-1]}.</p>')
     out.append('      </div>')
-    out.append('      <div class="nl-post-sources">\n        <h2>Sources</h2>\n        <ol>')
+    out.append('      <div class="nl-post-sources">\n        <h2>Sources</h2>\n        <details class="nl-steps-fold">')
+    # Folded so the page stays inside the layout budget; a footnote link opens it, and each section names its own source.
+    out.append(f'          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the {len(sources)} sources</span><span class="nl-steps-fold-hide">Hide the {len(sources)} sources</span></summary>')
+    out.append('        <ol>')
     for n, s in enumerate(sources, 1):
         out.append(f'          <li id="src-{n}"><a href="{e(s["url"], quote=True)}">{e(s["name"])}</a>. Retrieved {bt.human(s.get("read", t["checked"]))}.</li>')
-    out.append('        </ol>\n      </div>')
+    out.append('        </ol>\n        </details>\n      </div>')
     out.append(f"""      <div class="nl-post-cta">
         <div class="nl-post-cta-h">Not sure where to start?</div>
         <p>Tell us what your parent needs. We read every request and follow up by email. Free to families.</p>

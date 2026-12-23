@@ -690,5 +690,29 @@
         "abuse_icon": false
       }
     ]
+  },
+  "money": {
+    "read": "2026-12-23",
+    "shine": {
+      "name": "Tri-Valley, Inc., Worcester office",
+      "phone": "(508) 949-6640"
+    },
+    "heat": {
+      "name": "South Middlesex Opportunity Council",
+      "phone": "(508) 620-2342",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(508) 533-3203",
+      "ext": "",
+      "url": "https://medwayma.gov/departments/assessing-department/"
+    },
+    "clause_41c_age": 65,
+    "court": {
+      "name": "Norfolk Probate and Family Court",
+      "address": "35 Shawmut Road, Canton, MA 02021",
+      "phone": "(781) 830-1200",
+      "url": "https://www.mass.gov/locations/norfolk-probate-and-family-court"
+    }
   }
 }
