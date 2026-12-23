@@ -668,8 +668,10 @@ async function startAnswerInner(request, env, ctx, body) {
   const p = cleanProfile(body.profile);
   const fixed = fixedAnswer(p);
   if (!(await modelAllowed(request, env))) return { ...fixed, check: 'not_allowed' };
-  const pages = await loadPages(env, ctx, p.topic);
-  if (!pages.length) return { ...fixed, check: 'no_pages', check_hit: LAST_PAGES_ERROR };
+  const guides = await loadPages(env, ctx, p.topic);
+  if (!guides.length) return { ...fixed, check: 'no_pages', check_hit: LAST_PAGES_ERROR };
+  // The single answers that match this family's words go first; each is cited by its own anchor.
+  const pages = [...pickFaqs(PAGES_CACHE.faqs, p), ...guides];
   // One rewrite if the first draft trips the claim rules, naming what tripped them.
   let note = '';
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -806,7 +808,7 @@ function answerSystem() {
     'You get the situation as JSON, the NestLonger pages you may draw on, and any published cost ranges.',
     'Write:',
     '- summary: two or three sentences that restate the situation in the family\'s own terms and name the first thing to do. Speak to the person filling this in ("your mom", "your dad", "your parents", "you", per `who`).',
-    '- steps: the first step, then two to four after it, in order. Each has a short title that starts with a verb, one or two sentences on how, and the url of the one page it rests on, copied exactly from the pages given. cost_job is the `job` of a published cost range when the step is that job, else "".',
+    '- steps: the first step, then two to four after it, in order. Each has a short title that starts with a verb, one or two sentences on how, and the url of the one page it rests on, copied exactly from the pages given. A page whose url has a # in it is one question and its answer: when a step rests on it, use that url, # part included. cost_job is the `job` of a published cost range when the step is that job, else "".',
     '- uncovered: if part of the situation is not covered by any page given, name that part in under 12 words with no personal details; else "".',
     '- professional and brief_ask: the kind of professional who can help with the first step, and one sentence on what to ask them. care manager: a geriatric care manager, who plans care and helps families talk with doctors and arrange help. home care agency: aides at home. contractor: changes to the house or an ADU. handyman: small jobs such as grab bars or railings. benefits specialist: programs, bills and benefit forms. elder law attorney: wills, proxies, trusts. other: none of these.',
     'Rules: use only facts that are on the pages given. No number that is not on a page or in the cost ranges. Never say a person qualifies for a program or that anything is covered or paid for. Never present a cost as a quote. Never name a business or a person. No medical, legal or financial advice; say when to ask a professional. No proportions about the world ("most", "many", "usually", "often"). Never say "loved one", "senior", "elderly" or "journey". Plain, warm, practical words.',
@@ -821,7 +823,8 @@ async function loadPages(env, ctx, topic) {
       // Cache only a good response: a cached 404 would switch the model answer off for an hour.
       const res = await fetch(`${PAGES_URL}?v=${Math.floor(Date.now() / 3600_000)}`, { cf: { cacheTtlByStatus: { '200-299': 3600, '300-599': 0 } } });
       if (!res.ok) throw new Error(`pages.json ${res.status}`);
-      PAGES_CACHE = { at: Date.now(), pages: (await res.json()).pages || [] };
+      const data = await res.json();
+      PAGES_CACHE = { at: Date.now(), pages: data.pages || [], faqs: data.faqs || [] };
     }
     const want = topic === 'fall' ? ['fall', 'house', 'care'] : topic === 'other' ? TOPIC_KEYS : [topic];
     return PAGES_CACHE.pages.filter((x) => (x.topics || []).some((t) => want.includes(t))).slice(0, 12);
@@ -830,6 +833,69 @@ async function loadPages(env, ctx, topic) {
     console.error('loadPages failed', String(err));
     return [];
   }
+}
+
+// The questions answered across the site that best match this family's words: plain word
+// matching, no model call. Rarer words count more, a word in the question counts more than
+// one in the answer, and the family's own words and taps count more than the topic label.
+const FAQ_PICKS = 10;
+const FAQ_TEXT_MAX = 9000;
+const FAQ_STOP = new Set('a an and any are as at be been before but by can cant could did do does dont for from get gets getting got had has have he her hers him his how i if in into is it its just know like may me more most my need needs no not now of off on one only or other our out over she should since so some still sure than that the their them then there these they this to too up us was we were what when where which who why will with would you your soon possible ago last week month months few day days every first right once twice nearly take want lot around getting mom moms mother dad dads father parent parents person massachusetts home house help helps yes'.split(' '));
+// Words families use, and the words the site's questions use for the same thing.
+const FAQ_SAME = {
+  lonely: 'grieving company', loneliness: 'grieving company', isolated: 'company', withdrawn: 'grieving company', alone: 'company', rarely: 'company',
+  died: 'grieving death', passed: 'grieving death', widow: 'grieving death', widowed: 'grieving death', widower: 'grieving death', grief: 'grieving',
+  hours: 'far away', state: 'away', distance: 'far away', rent: 'landlord rental', renting: 'landlord rental', rented: 'landlord rental', renter: 'landlord rental',
+  va: 'veteran', military: 'veteran', served: 'veteran', shower: 'bathroom', tub: 'bathroom', memory: 'dementia', forgetful: 'dementia', poa: 'attorney', wheelchair: 'ramp',
+};
+function faqWords(text) {
+  return (String(text).toLowerCase().replace(/[\u2019']/g, '').match(/[a-z]{2,}/g) || [])
+    .filter((w) => !FAQ_STOP.has(w))
+    .map(faqStem);
+}
+function faqStem(w) {
+  return w.length > 5 && w.endsWith('ing') ? w.slice(0, -3) : w.length > 4 && w.endsWith('ies') ? w.slice(0, -3) + 'y' : w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w;
+}
+let FAQ_INDEX = null; // the word index, built once per copy of pages.json
+function pickFaqs(faqs, p) {
+  if (!Array.isArray(faqs) || !faqs.length) return [];
+  if (!p.topic_text && !p.intake.length) return []; // nothing of theirs to match yet
+  if (!FAQ_INDEX || FAQ_INDEX.faqs !== faqs) {
+    const docs = faqs.map((f) => ({ f, title: new Set(faqWords(f.title)), text: new Set(faqWords(f.text)) }));
+    const seenIn = new Map();
+    for (const d of docs) for (const w of new Set([...d.title, ...d.text])) seenIn.set(w, (seenIn.get(w) || 0) + 1);
+    FAQ_INDEX = { faqs, docs, seenIn };
+  }
+  const { docs, seenIn } = FAQ_INDEX;
+  const want = new Map();
+  const add = (text, weight) => {
+    const raw = String(text).toLowerCase().replace(/[\u2019']/g, '').match(/[a-z]{2,}/g) || [];
+    const same = raw.filter((w) => Object.hasOwn(FAQ_SAME, w)).map((w) => FAQ_SAME[w]).join(' ');
+    for (const w of [...faqWords(text), ...faqWords(same)]) want.set(w, Math.max(want.get(w) || 0, weight));
+  };
+  add(TOPICS[p.topic].label, 0.5);
+  // A question they said no to is not about them ("Do they have MassHealth now?" "No").
+  for (const x of p.intake) { add(x.a, 1); if (!/^(no|none|not sure)\b/i.test(x.a)) add(x.q, 0.5); }
+  add(p.topic_text, 1.5);
+  const scored = docs.map((d) => {
+    let score = 0;
+    for (const [w, weight] of want) {
+      const rare = Math.log(1 + docs.length / (seenIn.get(w) || docs.length));
+      if (d.title.has(w)) score += 2 * weight * rare; else if (d.text.has(w)) score += weight * rare;
+    }
+    return { f: d.f, score: score && (d.f.topics || []).includes(p.topic) ? score + 1.5 : score };
+  }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
+  const out = [];
+  let used = 0;
+  for (const { f, score } of scored) {
+    // A weak match is noise to the model: stop well below the best one.
+    if (out.length >= FAQ_PICKS || score < scored[0].score * 0.3) break;
+    const size = f.url.length + f.title.length + f.text.length;
+    if (used + size > FAQ_TEXT_MAX) continue;
+    used += size;
+    out.push(f);
+  }
+  return out;
 }
 
 async function logGap(env, topic, question) {
