@@ -54,7 +54,8 @@ def for_plan(text):
     /in-home-care.html gives, is "adult community center"; the plan reads that instead.
     Program names (Senior Care Options) are capitalized and stay."""
     text = re.sub(r"senior centers, sometimes called \W?adult community centers\W?", "adult community centers", text)
-    return text.replace("senior center", "adult community center")
+    text = text.replace("senior center", "adult community center")
+    return re.sub(r"\b([Aa]) (?=adult community center)", r"\1n ", text)
 
 
 def page_text(raw):
