@@ -56,6 +56,7 @@ skips it. Removing the key releases it on the next build.
 ZIP lookup for the plan screen: who-helps/zips.json maps each ZIP code in a
 town's home_health "zips" to [slug, town name], staged towns included, so the
 /start/ plan can link a visitor whose ZIP is listed to that town's page.
+who-helps/near.json holds the office names and phones the plan lists for that town.
 
 Uses the shared page shell from tools/build-towns.py. Standard library only.
 """
@@ -75,6 +76,7 @@ LISTINGS = OUT / "_listings.json"
 TRADE_LABEL = {"contractor": "Contractor", "handyman": "Handyman", "other": "Other home work"}
 SITE = "https://www.nestlonger.com"
 ZIPS = OUT / "zips.json"
+NEAR = OUT / "near.json"
 LIST_START = "<!-- WHO-HELPS-TOWNS:START -->"
 LIST_END = "<!-- WHO-HELPS-TOWNS:END -->"
 
@@ -772,6 +774,32 @@ def write_zips(towns):
         ZIPS.write_text(text)
 
 
+def write_near(towns):
+    """Office names and phones by town slug, for the "Call these" rows on the /start/ plan screen.
+    Each office is [name, phone] or [name, phone, extension]."""
+    def office(o, note=""):
+        ext = str(o.get("ext") or "") or "".join(re.findall(r"^ext\. (\d+)$", note or ""))
+        # The plan has room for the office's name only: no "Inc.", branch office or building,
+        # except where the parentheses say it is the Council on Aging.
+        name = re.sub(r", Inc\.|, [\w ]+ office$", "", o["name"])
+        name = re.sub(r" \((?!Council on Aging\)|HESSCO\)).*\)$", "", name).replace("Health and Social Services Consortium (HESSCO)", "HESSCO")
+        return [name, o["phone"]] + ([ext] if ext else [])
+    near = {}
+    for t in towns:
+        m = t.get("money") or {}
+        near[t["slug"]] = {
+            "coa": office(t["coa"]), "asap": office(t["asap"]),
+            **{k: office(m[k], m[k].get("note")) for k in ("shine", "heat") if m.get(k)},
+            "rides": [office({"name": s.get("short") or s["name"], "phone": s["phone"]})
+                      for s in (t.get("transit") or {}).get("services") or []],
+        }
+    text = json.dumps(near, separators=(",", ":"), ensure_ascii=False) + "\n"
+    if len(text.encode()) > 12_000:
+        sys.exit(f"near.json is {len(text.encode())} bytes, over the 12 KB it may cost a phone")
+    if not NEAR.exists() or NEAR.read_text() != text:
+        NEAR.write_text(text)
+
+
 def main():
     towns = [json.loads(p.read_text()) for p in sorted(DATA.glob("*.json"))]
     all_listings = load_listings()
@@ -780,6 +808,7 @@ def main():
         (ROOT / path).write_text(text)
     update_index(towns)
     write_zips(towns)
+    write_near(towns)
     print(f"who-helps: {len(towns)} town pages, {sum(not is_staged(t) for t in towns)} released")
 
 

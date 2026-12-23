@@ -2123,9 +2123,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (max-width: 600px) {
   .nl-start-answer .nl-start-summary { font-size: var(--nl-type-small); margin-bottom: var(--nl-space-m); }
   .nl-plan-cta { padding: var(--nl-space-m); }
+  .nl-plan-cta p { font-size: var(--nl-type-small); line-height: 1.4; margin-bottom: var(--nl-space-s); }
   .nl-start-summary.is-folded { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin-bottom: var(--nl-space-xs); }
   .nl-plan-more:not([hidden]) { display: block; }
 }
+.nl-plan-cta-local { margin: 0 0 var(--nl-space-m); font-size: var(--nl-type-small); line-height: 1.4; }
+.nl-plan-cta-local ul { list-style: none; margin: 0 0 var(--nl-space-xs); padding: 0; }
+.nl-plan-cta-local li { padding: 6px 0; border-top: 1px solid var(--nl-sage); }
+.nl-plan-cta-local li a { white-space: nowrap; font-weight: 600; }
+.nl-plan-cta-local li span { display: block; }
+.nl-plan-cta-local p { margin: 0; }
+.nl-plan-cta-local .nl-plan-local-h { font-weight: 600; margin-bottom: var(--nl-space-xs); }
 .nl-plan-cta-btns { display: flex; flex-wrap: wrap; gap: var(--nl-space-s); }
 .nl-plan-cta-btns .nl-btn { flex: 1 1 200px; text-align: center; }
 .nl-plan-steps-h { font-size: var(--nl-type-small); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--nl-text-secondary); margin: 0 0 var(--nl-space-s); }
@@ -2296,7 +2304,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
    open and each guide's address written out. */
 @media print {
   .nl-nav, .nl-footer, .nl-skip, .nl-email-cta, .nl-start-bar, .nl-start-back, .nl-start-skip, .nl-start-acct,
-  .nl-btn, .nl-link-btn, .nl-plan-more, .nl-plan-share, .nl-plan-checkins, .nl-plan-cta-local, .nl-ch-form, .nl-rd-cta { display: none !important; }
+  .nl-btn, .nl-link-btn, .nl-plan-more, .nl-plan-share, .nl-plan-checkins, .nl-ch-form, .nl-rd-cta { display: none !important; }
   body { background: white; color: black; }
   .nl-form-page, .nl-start .nl-form-inner { padding: 0; max-width: none; }
   .nl-start-summary.is-folded { display: block; overflow: visible; }

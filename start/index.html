@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://www.nestlonger.com/start/" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=068996576a" />
+  <link rel="stylesheet" href="../assets/styles.css?v=60c4efa1eb" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -437,6 +437,7 @@
           ['Double-checking the wording', 8000],
           ['Almost done. Thanks for waiting.', 0]
         ], 'answer');
+        loadNear();
         api('answer', { profile: profile() }).then(function (r) {
           if (s.screen !== 'answer') return;
           s.answer = r.answer; s.brief = r.brief || null; s.share = null; persist();
@@ -698,7 +699,7 @@
       }
       var first = s.answer && s.answer.steps && s.answer.steps[0];
       var pro = PROS[(first && first.pro) || (s.brief && s.brief.professional)];
-      var btns, local = localLine(pro);
+      var btns, local = localBlock() || localLine(pro);
       var cta = el('div', { 'class': 'nl-plan-cta' }, [
         el('p', { 'class': 'nl-plan-cta-k', text: 'Your first step' }),
         el('h2', { 'class': 'nl-plan-cta-h', text: first ? first.title : 'Your first step' }),
@@ -710,10 +711,13 @@
           el('button', { type: 'button', 'class': 'nl-btn nl-btn-ghost', text: 'Email me the plan', on: { click: function () { choose('plan'); } } })
         ])
       ]);
-      // The ZIP list may still be loading when a saved answer is shown again.
-      if (!whoZips && zipsReady) zipsReady.then(function () {
-        var l = localLine(pro);
-        if (l && btns.parentNode === cta) cta.insertBefore(l, btns);
+      // The ZIP list and the phone numbers may still be loading when a saved answer is shown again.
+      if (!nearOffices) loadNear().then(function () {
+        var l = localBlock() || localLine(pro);
+        if (!l || btns.parentNode !== cta) return;
+        if (local) cta.removeChild(local);
+        cta.insertBefore(l, btns);
+        local = l;
       });
       screen('Here is where to start', [a, cta,
         el('h2', { 'class': 'nl-plan-steps-h', text: 'The whole plan, step by step' }), list, planTools()]);
@@ -728,6 +732,52 @@
       .catch(function () {}) : null;
     // A ZIP that has a "who helps in <town>" page gets a link to it: the town's
     // Council on Aging and the Medicare-certified agencies that serve it.
+    // The offices to call by town, read only once a plan is on its way and its ZIP has a town page.
+    var nearOffices = null, nearAsked = null;
+    function loadNear() {
+      if (!zipsReady) return Promise.resolve();
+      return zipsReady.then(function () {
+        if (!whoZips || !whoZips[(s.zip || '').slice(0, 5)]) return;
+        nearAsked = nearAsked || fetch('../who-helps/near.json')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) { nearOffices = j; })
+          .catch(function () {});
+        return nearAsked;
+      });
+    }
+    function callLink(o, office) {
+      return el('a', { href: 'tel:+1' + o[1].replace(/\D/g, '') + (o[2] ? ',' + o[2] : ''), text: o[1] + (o[2] ? ' ext. ' + o[2] : ''),
+        on: { click: function () { gtagEv('plan_local_call', { office: office }); } } });
+    }
+    // Two or three public offices for the town with their numbers: the Council on Aging, the
+    // state's Aging Services Access Point, and one more when a step of the plan calls for it.
+    function localBlock() {
+      var town = whoZips && whoZips[(s.zip || '').slice(0, 5)];
+      var t = town && nearOffices && nearOffices[town[0]];
+      if (!t) return null;
+      var rides = planLinks(RIDE_LINKS);
+      var rows = [['coa', [t.coa], 'Council on Aging: ask about rides and meals'],
+        ['asap', [t.asap], 'State agency: ask about home care']];
+      if (rides && t.rides.length) rows.push(['rides', t.rides, 'Shared rides, booked ahead']);
+      else if (t.heat && planLinks(['/paying-for-it.html#faq-what-is-fuel-assistance-in-massachusetts'])) rows.push(['heat', [t.heat], 'Help with heating bills']);
+      else if (t.shine && planLinks(['/paying-for-it.html'])) rows.push(['shine', [t.shine], 'SHINE counselors, for Medicare questions']);
+      return el('div', { 'class': 'nl-plan-cta-local' }, [
+        el('p', { 'class': 'nl-plan-local-h', text: 'Call these in ' + town[1] }),
+        el('ul', {}, rows.map(function (r) {
+          var li = el('li', {}, []);
+          r[1].forEach(function (o, i) {
+            if (i) li.appendChild(document.createTextNode(' or '));
+            li.appendChild(el('strong', { text: o[0] }));
+            li.appendChild(document.createTextNode(' '));
+            li.appendChild(callLink(o, r[0]));
+          });
+          li.appendChild(el('span', { text: r[2] }));
+          return li;
+        })),
+        el('p', {}, [el('a', { href: '../who-helps/' + town[0] + '.html' + (rides ? '#rides' : ''), target: '_blank', rel: 'noopener',
+          text: (rides ? 'Who runs rides in ' : 'Who helps in ') + town[1] })])
+      ]);
+    }
     var RIDE_LINKS = ['/in-home-care.html#faq-how-does-my-parent-sign-up-for-the-ride',
       '/who-helps/#faq-how-does-a-parent-who-no-longer-drives-get-a-ride-in-massachusetts'];
     // True when any step of the plan links one of these addresses, or starts with one of them.
