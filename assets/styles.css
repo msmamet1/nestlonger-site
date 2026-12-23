@@ -2251,6 +2251,60 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (max-width: 880px) { .nl-search { padding: 40px var(--nl-page-pad-mobile) 64px; } }
 .nl-search [hidden] { display: none; }
 
+/* ===== PLAN: SHARE, TICK OFF, CHECK IN ===== */
+.nl-link-btn { background: none; border: 0; padding: 12px 0; margin: -12px 0; min-height: 44px; font: inherit; color: var(--nl-sage-dark); text-decoration: underline; cursor: pointer; }
+.nl-link-btn[hidden], .nl-plan-tools [hidden], .nl-plan-help[hidden] { display: none; }
+.nl-start-carried { padding: var(--nl-space-m); background: var(--nl-sage-light); border-radius: var(--nl-radius-m); color: var(--nl-charcoal); }
+.nl-check { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 10px 0; font-size: var(--nl-type-small); line-height: 1.5; cursor: pointer; }
+.nl-check input, .nl-plan-tick input { flex: 0 0 auto; width: 22px; height: 22px; margin: 0; accent-color: var(--nl-sage); cursor: pointer; }
+.nl-plan-step-body .nl-plan-help { min-height: 44px; margin: var(--nl-space-xs) 0 var(--nl-space-s); }
+.nl-plan-tools { margin: 0 0 var(--nl-space-l); }
+.nl-plan-cta-btns + .nl-start-note { margin-top: var(--nl-space-m); }
+.nl-plan-share { margin-top: var(--nl-space-m); font-size: var(--nl-type-small); line-height: 1.55; }
+.nl-plan-share:empty { display: none; }
+.nl-plan-share .nl-input { margin: var(--nl-space-s) 0 var(--nl-space-m); }
+.nl-plan-share .nl-link-btn, .nl-plan-tools > .nl-link-btn { margin: var(--nl-space-s) 0 0; font-size: var(--nl-type-small); }
+.nl-plan-checkins { margin: 0 0 var(--nl-space-l); padding: var(--nl-space-s) 0; border-top: 1px solid var(--nl-border); border-bottom: 1px solid var(--nl-border); }
+.nl-plan-steps--tick li { display: grid; grid-template-columns: 44px 1fr; align-items: start; }
+.nl-plan-tick { display: flex; align-items: center; width: 44px; min-height: 58px; cursor: pointer; }
+.nl-plan-steps--tick .nl-plan-step-n { display: none; }
+.nl-plan-steps--tick .nl-plan-step-body { padding-left: 0; }
+.nl-plan-steps--tick .is-done summary > span:last-child { color: var(--nl-mid); text-decoration: line-through; }
+.nl-plan-count { margin: var(--nl-space-m) 0; font-weight: 600; }
+.nl-plan-gone { margin: 0 0 var(--nl-space-l); padding: var(--nl-space-m); background: var(--nl-sage-light); border-radius: var(--nl-radius-m); }
+
+/* ===== COMING HOME LIST ===== */
+.nl-ch-form { margin: 0 0 var(--nl-space-xl); }
+.nl-ch-form[hidden], .nl-ch [hidden] { display: none; }
+.nl-ch-asks { border: 0; padding: 0; margin: 0 0 var(--nl-space-m); }
+.nl-ch-asks .nl-check { padding: 6px 0; min-height: 44px; align-items: center; }
+#nl-ch-out { outline: none; scroll-margin-top: 96px; }
+.nl-post-body .nl-ch-count { margin: 0 0 var(--nl-space-m); font-weight: 600; }
+.nl-ch-tools { margin: 0 0 var(--nl-space-l); }
+.nl-ch-group { margin: 0 0 var(--nl-space-l); }
+.nl-post-body .nl-ch-group h2 { margin-top: 0; margin-bottom: var(--nl-space-xs); }
+.nl-post-body .nl-ch-due { margin: 0 0 var(--nl-space-s); font-size: var(--nl-type-small); font-weight: 600; color: var(--nl-sage-dark); }
+.nl-post-body .is-live .nl-ch-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--nl-border); }
+.nl-post-body .is-live .nl-ch-list li { display: grid; grid-template-columns: 44px 1fr; margin: 0; padding: 0; border-bottom: 1px solid var(--nl-border); }
+.nl-post-body .is-live .nl-ch-list li[hidden] { display: none; }
+.is-live .nl-ch-list li > div { padding: 12px 0; line-height: 1.55; }
+.is-live .nl-ch-list .nl-plan-tick { min-height: 48px; align-items: flex-start; padding-top: 13px; }
+.is-live .nl-ch-list li.is-done > div { color: var(--nl-mid); text-decoration: line-through; }
+
+/* ===== PRINT =====
+   Paper gets the page itself: no menus, buttons or bands. A plan prints with every step
+   open and each guide's address written out. */
+@media print {
+  .nl-nav, .nl-footer, .nl-skip, .nl-email-cta, .nl-start-bar, .nl-start-back, .nl-start-skip, .nl-start-acct,
+  .nl-btn, .nl-link-btn, .nl-plan-more, .nl-plan-share, .nl-plan-checkins, .nl-plan-cta-local, .nl-ch-form, .nl-rd-cta { display: none !important; }
+  body { background: white; color: black; }
+  .nl-form-page, .nl-start .nl-form-inner { padding: 0; max-width: none; }
+  .nl-start-summary.is-folded { display: block; overflow: visible; }
+  .nl-plan-steps li, .nl-plan-cta { break-inside: avoid; }
+  .nl-plan-steps summary::after { display: none; }
+  .nl-plan-step-link::after { content: ': www.nestlonger.com' attr(href); font-weight: 400; }
+}
+
 /* ===== TOUCH FORM FIELDS =====
    iOS Safari zooms the page in when a focused field's text is under 16px, and
    leaves it zoomed and shifted sideways after the keyboard closes, so the page

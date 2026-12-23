@@ -132,6 +132,10 @@ without a code change. Redeploy after editing:
 npx wrangler deploy worker/index.js --name nestlonger-forms
 ```
 
+The plan check-in emails go out from the Worker's daily run. It needs a cron trigger
+(`0 14 * * *`) on the Worker and the `POSTAL_ADDRESS` secret; without either, no check-in is
+sent. `IP_SALT` also signs the plan links in emails, so changing it breaks them.
+
 Read the leads (CSV-friendly):
 
 ```bash

@@ -24,7 +24,10 @@
  *            only when SLACK_NOTIFY is "on" and the webhook is set. Off since 2026-12-17
  *            (Matthew: regression QA test leads flooded the channel). To turn back on,
  *            add the Worker secret SLACK_NOTIFY = on; no deploy needed.
- *            IP_SALT (optional),
+ *            IP_SALT: salts the stored IP hashes and signs plan links. Changing it breaks
+ *            every plan link already emailed.
+ *            POSTAL_ADDRESS: the line at the foot of a check-in email. Without it no
+ *            check-ins go out.
  *            CC_ROUTINE_TOKEN_DECISIONS (optional): the API token of the NestLonger
  *            decisions routine. When set, every stored family lead fires that routine
  *            (except the regression QA test lead, test@nestlonger.com),
@@ -100,6 +103,11 @@ async function handlePage(request) {
 }
 
 export default {
+  // Once a day (cron trigger, 14:00 UTC): the check-in emails families asked for.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(sendCheckins(env));
+  },
+
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/')) {
@@ -351,6 +359,8 @@ async function notifySlack(env, label, values, createdAt) {
  *   GET  /api/start/me       session -> the saved profile and answer
  *   POST /api/start/logout   ends the session
  *   POST /api/start/delete   deletes the account, profile and case briefs
+ *   /api/start/share, shared, share-off, owned, done, checkins, plan-help, stop
+ *                            sharing a plan and following it up (see THE PLAN AFTERWARDS)
  *
  * Nothing is stored before /submit. Name, email and phone never go to the model.
  * Every model call has a fixed fallback, and the model stops at the monthly ceiling.
@@ -580,6 +590,52 @@ const FIXED_STEPS = {
     { href: '/readiness/', title: 'Start with the readiness check', text: 'Twelve questions about the house, money and care, with a list of first steps.' },
   ],
 };
+// ---------- who can help with a step ----------
+// The first step keeps the model's own choice. Every other step is read from the page it
+// links to, one question at a time where a page mixes subjects. No entry means no line:
+// a wrong kind of expert is worse than none.
+const PRO_NAMES = ['care manager', 'home care agency', 'contractor', 'handyman', 'benefits specialist', 'elder law attorney'];
+const NO_PRO = '';
+const PRO_BY_PAGE = {
+  '/grab-bars.html': ['handyman', [[/falls?-?|falling|landlord|effective/, NO_PRO]]],
+  '/bathroom-check/': ['handyman'],
+  '/handrails/': ['handyman'],
+  '/bathroom-safety.html': ['contractor', [[/program|hisa/, 'benefits specialist'], [/commode|toilet|shower-chair|transfer-bench/, NO_PRO]]],
+  '/stairlifts-ramps.html': ['contractor', [[/program|hisa/, 'benefits specialist'], [/walk|cane|chair-or|scooter|patient-lift|gait|lift-chair/, NO_PRO]]],
+  '/aging-in-place-modifications/': ['contractor', [[/keep-living-alone/, 'care manager'], [/moving-in/, 'contractor'], [/faq-/, NO_PRO]]],
+  '/doorways/': ['contractor'],
+  '/ramp-calculator/': ['contractor'],
+  '/bathroom-measurements/': ['contractor'],
+  '/contractors/': ['contractor'],
+  '/adus.html': ['contractor'],
+  '/adu-planner/': ['contractor'],
+  '/towns/': ['contractor'],
+  '/in-home-care.html': ['home care agency', [
+    [/care-manager|assisted|memory-care|no-longer-care|refuses-care|need-help/, 'care manager'],
+    [/faq-(are-home-care|what-is-the-difference-between-home-care|how-do-i-check-a-home-health|what-training|what-does-a-home-health|what-is-custodial)/, 'home care agency'],
+    [/faq-/, NO_PRO]]],
+  '/who-helps/': [NO_PRO, [
+    [/attorney/, 'elder law attorney'], [/veteran|#benefits/, 'benefits specialist'],
+    [/care-manager|lives-far-away|assisted-living|nursing-home/, 'care manager'],
+    [/#home-care|home-care-agency|home-health-aide|companion/, 'home care agency'],
+    [/#contractor/, 'contractor'], [/#handyman/, 'handyman']]],
+  '/paying-for-it.html': ['benefits specialist', [[/estate-recovery|look-back|legally-responsible/, 'elder law attorney'], [/tax-deductible|dependent|reverse-mortgage|pfml/, NO_PRO]]],
+  '/benefits-check/': ['benefits specialist'],
+  '/paperwork.html': ['elder law attorney', [[/death-certificate|hipaa|dnr|molst|payee|fiduciary/, NO_PRO]]],
+};
+function proForHref(href) {
+  const [page, hash] = String(href || '').split('#');
+  const row = Object.hasOwn(PRO_BY_PAGE, page) ? PRO_BY_PAGE[page] : null;
+  if (!row) return NO_PRO;
+  const hit = hash && (row[1] || []).find(([re]) => re.test('#' + hash));
+  return hit ? hit[1] : row[0];
+}
+function stepPro(steps, n, first) {
+  if (n === 1 && PRO_NAMES.includes(first)) return first;
+  const s = steps[n - 1];
+  return (s && (PRO_NAMES.includes(s.pro) ? s.pro : proForHref(s.href))) || 'other';
+}
+
 // A general next step for situations no page covers. No named business.
 const GENERAL_STEP = {
   href: 'https://www.mass.gov/info-details/find-your-local-council-on-aging',
@@ -608,16 +664,25 @@ async function handleStart(request, env, ctx, url) {
   try {
     if (route === 'me' && request.method === 'GET') return await startMe(request, env);
     if (route === 'geo' && request.method === 'GET') return startGeo(request);
+    if (route === 'stop' && request.method === 'GET') return stopPage(env, url);
     if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
     if (route === 'submit') return await startSubmit(request, env, ctx);
     if (route === 'login') return await startLogin(request, env);
     if (route === 'logout') return await startLogout(request, env);
+    if (route === 'stop') return await stopCheckins(request, env, url);
     let body;
     try { body = await request.json(); } catch { return json({ error: 'Bad request' }, 400); }
+    if (route === 'share') return await sharePlan(request, env, body);
+    if (route === 'shared') return await sharedPlan(env, body);
+    if (route === 'share-off') return await shareOff(env, body);
+    if (route === 'owned') return await ownedPlan(request, env, body);
+    if (route === 'done') return await planDone(request, env, body);
+    if (route === 'checkins') return await planCheckins(request, env, body);
+    if (route === 'plan-help') return await planHelp(request, env, ctx, body);
     if (route === 'next') return json(await startNext(request, env, body));
     if (route === 'answer') return json(await startAnswer(request, env, ctx, body));
     if (route === 'save') return await startSave(request, env, body);
-    if (route === 'delete') return await startDelete(request, env);
+    if (route === 'delete') return await startDelete(request, env, body);
     if (route === 'reset-request') return await startResetRequest(request, env, ctx, body);
     if (route === 'reset') return await startReset(request, env, body);
     return json({ error: 'Not found' }, 404);
@@ -650,6 +715,27 @@ function json(obj, status = 200, headers = {}) {
 
 // ---------- the profile coming in from the page ----------
 
+// The free tools a family can come from with answers already given.
+const TOOLS = {
+  readiness: 'readiness check', 'benefits-check': 'benefits check', 'bathroom-check': 'bathroom check',
+  planner: 'ADU planner', 'coming-home': 'coming home planner',
+};
+function cleanTool(t) {
+  if (!t || typeof t !== 'object' || !Object.hasOwn(TOOLS, t.from) || !Array.isArray(t.answers)) return null;
+  const answers = t.answers.slice(0, 14).map((x) => ({
+    q: String((x && x.q) || '').trim().slice(0, 240), a: String((x && x.a) || '').trim().slice(0, 160),
+  })).filter((x) => x.q && x.a);
+  return answers.length ? { from: t.from, answers } : null;
+}
+// A tool answer that settles one of the basics, so it is not asked again. The benefits
+// check splits ages differently; "70 or older" settles nothing here.
+const TOOL_AGE = { 'Under 55': 'Under 60', '55 to 59': 'Under 60', '60 to 64': '60 to 64', '65 to 69': '65 to 74' };
+function toolBasics(p) {
+  if (!p.tool || p.tool.from !== 'benefits-check') return [];
+  const x = p.tool.answers.find((y) => Object.hasOwn(TOOL_AGE, y.a));
+  return x ? [{ k: 'age', q: basicQuestion('age', p.who).text, a: TOOL_AGE[x.a], from_words: true }] : [];
+}
+
 function cleanProfile(raw) {
   const p = raw && typeof raw === 'object' ? raw : {};
   const who = WHO[p.who] ? p.who : 'other';
@@ -670,6 +756,7 @@ function cleanProfile(raw) {
     topic_text: String(p.topic_text || '').slice(0, 600),
     src: String(p.src || '').slice(0, 80),
     intake,
+    tool: cleanTool(p.tool),
   };
 }
 
@@ -701,6 +788,7 @@ async function startNext(request, env, body) {
 async function startNextWithBasics(request, env, p) {
   let known = [];
   let topic;
+  const fresh = !p.intake.length;
   // Typed words may settle the topic and some basics; those are never asked.
   if (p.topic_text && !p.intake.length) {
     const read = await readWords(request, env, p);
@@ -708,6 +796,10 @@ async function startNextWithBasics(request, env, p) {
     if (p.topic === 'other' && read.topic !== 'other') { topic = read.topic; p.topic = topic; }
     // Falls they mention are kept even under the fall topic, which does not ask about them.
     known = known.filter((x) => x.k === 'falls' || BASICS_BY_TOPIC[p.topic].includes(x.k));
+    p.intake = known;
+  }
+  if (fresh) {
+    known = [...known, ...toolBasics(p).filter((x) => BASICS_BY_TOPIC[p.topic].includes(x.k) && !known.some((y) => y.k === x.k))];
     p.intake = known;
   }
   const extra = { ...(known.length ? { known } : {}), ...(topic ? { topic } : {}) };
@@ -819,6 +911,7 @@ function intakeSystem() {
     '- Ask about function and the house, never health: never ask for a diagnosis, a condition, a disease, a medication, income, savings, assets or account numbers. "Needs help with bathing" is a function and is fine.',
     '- Never repeat a question already answered, and never ask something the answers already settle. A question that asks the same thing in other words (for example which room worries them most, after they already said the bathroom) counts as a repeat.',
     '- about_them, when given, is what they already told us: age, who lives there, how they get around, falls, what they need a hand with, health to plan around. Never ask any of it again, in any words. Use it to pick the question that matters for this person: for someone on a walker, whether there is a full bathroom on the main floor matters more than what worries them.',
+    '- told_us_in, when given, holds answers they gave in one of our tools before this. They count as answered: never ask any of it again, in any words. Ask what those answers leave open.',
     '- Follow the answers where they lead: a fall leads to the bathroom, then to who helps at home.',
     '- multi=false almost always: one tap answers the question. multi=true only for a "Which of these..." question where several answers can be true at once. A question about what comes first, matters most, or the main one is never multi.',
     '- When in_their_words is given, this is a short back-and-forth about what they wrote, at most three questions. Start from their own words: ask about the thing they named, in their terms, to learn what happened, what worries them most and what would help first. Never ask what their words already answer. Set done=true once you understand the situation well enough to help.',
@@ -839,6 +932,7 @@ function modelProfile(p) {
     about_them: about.length ? Object.fromEntries(about.map((x) => [x.q, x.a])) : undefined,
     answers_so_far: p.intake.filter((x) => !x.k).map(({ q, a }) => ({ q, a })),
     anything_else: more ? more.a : undefined,
+    told_us_in: p.tool ? { [`the ${TOOLS[p.tool.from]}`]: p.tool.answers } : undefined,
   };
 }
 
@@ -848,6 +942,13 @@ function modelProfile(p) {
 // the model. They go to D1 (answer_fallbacks) and never to the browser.
 async function startAnswer(request, env, ctx, body) {
   const out = await startAnswerInner(request, env, ctx, body);
+  if (out && out.answer) {
+    out.answer.steps = out.answer.steps.map((s, i) => {
+      const pro = stepPro(out.answer.steps, i + 1, out.brief && out.brief.professional);
+      return pro === 'other' ? s : { ...s, pro };
+    });
+    out.answer.sig = await planSig(env, out.answer.steps);
+  }
   if (out && out.source === 'fixed') {
     const { check, check_hit, ...shown } = out;
     const done = logFallback(env, cleanProfile(body.profile).topic, check || 'unknown', check_hit || '');
@@ -891,7 +992,7 @@ async function startAnswerInner(request, env, ctx, body) {
   const must = required.map((s) => PAGES_CACHE.faqs.find((f) => f.url === s.href));
   const pages = [...must, ...pickFaqs(PAGES_CACHE.faqs, p).filter((f) => !must.includes(f)), ...guides];
   // Numbers the family gave us (an age, a year) are theirs to hear back.
-  const own = [p.topic_text, ...p.intake.flatMap((x) => [x.q, x.a])].join(' ');
+  const own = [p.topic_text, ...[...p.intake, ...(p.tool ? p.tool.answers : [])].flatMap((x) => [x.q, x.a])].join(' ');
   // One rewrite if the first draft trips the claim rules, naming what tripped them.
   let note = '';
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -916,7 +1017,7 @@ async function startAnswerInner(request, env, ctx, body) {
             },
           },
           uncovered: { type: 'string' },
-          professional: { type: 'string', enum: ['care manager', 'home care agency', 'contractor', 'handyman', 'benefits specialist', 'elder law attorney', 'other'] },
+          professional: { type: 'string', enum: [...PRO_NAMES, 'other'] },
           brief_ask: { type: 'string' },
         },
         required: ['summary', 'steps', 'uncovered', 'professional', 'brief_ask'],
@@ -1071,6 +1172,7 @@ function answerSystem() {
     '- summary: two or three sentences that restate the situation in the family\'s own terms and name the first thing to do. Speak to the person filling this in ("your mom", "your dad", "your parents", "you", per `who`).',
     '- steps: the first step, then two to four after it, in order. Each has a short title that starts with a verb, one or two sentences on how, and the url of the one page it rests on, copied exactly from the pages given. A page whose url has a # in it is one question and its answer: when a step rests on it, use that url, # part included. cost_job is the `job` of a published cost range when the step is that job, else "".',
     '- about_them, when given, is who this plan is for: age range, who lives there, how they get around, falls, what they need a hand with, health to plan around. Every step must suit that person. Leave out a step it rules out, and say why a step fits when it matters ("since she uses a walker"). Do not list the facts back one by one.',
+    '- told_us_in, when given, holds what they answered in one of our tools. Use it like the other answers: a gap they named (no grab bars, no plan to pay) belongs in the steps, and what they already have does not.',
     '- must_use, when given, lists urls this situation calls for: write a step resting on each, placed where it belongs in the order.',
     '- anything_else, when given, is what the family most wanted us to know. Answer it in the summary or a step. If no page given speaks to it, name it in uncovered.',
     '- uncovered: if part of the situation is not covered by any page given, name that part in under 12 words with no personal details; else "".',
@@ -1124,7 +1226,7 @@ function faqStem(w) {
 let FAQ_INDEX = null; // the word index, built once per copy of pages.json
 function pickFaqs(faqs, p) {
   if (!Array.isArray(faqs) || !faqs.length) return [];
-  if (!p.topic_text && !p.intake.length) return []; // nothing of theirs to match yet
+  if (!p.topic_text && !p.intake.length && !p.tool) return []; // nothing of theirs to match yet
   if (!FAQ_INDEX || FAQ_INDEX.faqs !== faqs) {
     const docs = faqs.map((f) => ({ f, title: new Set(faqWords(f.title)), text: new Set(faqWords(f.text)) }));
     const seenIn = new Map();
@@ -1145,6 +1247,13 @@ function pickFaqs(faqs, p) {
     if (x.k === 'more') { add(x.a, 1.5); continue; }
     add(x.a, 1);
     if (!/^(no|none|not sure)\b/i.test(x.a)) add(x.q, 0.5);
+  }
+  // A tool's yes and no answers mean something only with their question, and at a lower
+  // weight: there can be a dozen of them.
+  for (const x of p.tool ? p.tool.answers : []) {
+    if (/^not sure$/i.test(x.a)) continue;
+    add(x.q, 0.4);
+    if (!/^(yes|no)\b/i.test(x.a)) add(x.a, 0.6);
   }
   add(p.topic_text, 1.5);
   const scored = docs.map((d) => {
@@ -1284,6 +1393,11 @@ async function startSubmit(request, env, ctx) {
   const fallback = fixedAnswer(p);
   // The answer is the one the page showed; with JavaScript off it is the fixed answer.
   const answer = { ...(sanitizeAnswer(body.answer) || fallback.answer), basis: basisLine(p) };
+  // Only an answer this Worker wrote carries its mark; without one a plan can't be shared.
+  const marked = !!(body.answer && await sigOk(env, body.answer.sig, answer.steps));
+  if (marked) answer.sig = body.answer.sig;
+  // The step they want a hand with, counted from 1. The first, unless they picked another.
+  const helpStep = Math.min(Math.max(1, Math.trunc(Number(body.help_step)) || 1), answer.steps.length);
   const brief = body.brief && typeof body.brief === 'object' ? body.brief : fallback.brief;
 
   if (String(body.website || '').trim() !== '') return reply({ ok: true, answer, path });
@@ -1301,21 +1415,22 @@ async function startSubmit(request, env, ctx) {
   const prof = await env.DB.prepare(
     `INSERT INTO profiles (schema_version, created_at, updated_at, src, who, zip, out_of_area, topic, topic_text, intake, answer, path, name, email, phone, claim_hash, claim_expires)
      VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`
-  ).bind(now, now, p.src, p.who, p.zip, p.out_of_area, p.topic, p.topic_text, JSON.stringify(p.intake), JSON.stringify(answer), path, name, email, phone || null, claimHash, claimExpires).first();
+  ).bind(now, now, p.src, p.who, p.zip, p.out_of_area, p.topic, p.topic_text, JSON.stringify([...p.intake, ...toolAnswers(p)]), JSON.stringify(answer), path, name, email, phone || null, claimHash, claimExpires).first();
   const profileId = prof.id;
   await recordSubmission(env, ipHash, now);
+  await followUp(env, profileId, { checkins: body.checkins === true, share: body.share });
 
   const source = p.src ? `start/${p.src}` : 'start';
   if (path === 'help') {
-    const situation = { who: p.who, zip: p.zip, out_of_area: p.out_of_area, topic: TOPICS[p.topic].label, in_their_words: p.topic_text, answers: p.intake };
+    const situation = { who: p.who, zip: p.zip, out_of_area: p.out_of_area, topic: TOPICS[p.topic].label, in_their_words: p.topic_text, answers: [...p.intake, ...toolAnswers(p)] };
     await env.DB.batch([
       env.DB.prepare(
         `INSERT INTO leads (created_at, source, name, email, phone, zip, need, who, details, ip_hash, user_agent, profile_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?)`
       ).bind(now, source, name, email, phone || null, p.zip || '00000', p.topic, p.who, ipHash, (request.headers.get('User-Agent') || '').slice(0, 300), profileId),
       env.DB.prepare(
         `INSERT INTO case_briefs (profile_id, created_at, professional, brief, price_low, price_high, price_source) VALUES (?, ?, ?, ?, ?, ?, ?)`
-      ).bind(profileId, now, String(brief.professional || 'other').slice(0, 40), JSON.stringify({
-        situation, first_step: answer.steps[0] || null, next_steps: answer.steps.slice(1), ask: String(brief.ask || '').slice(0, 400),
+      ).bind(profileId, now, stepPro(answer.steps, helpStep, brief.professional), JSON.stringify({
+        situation, help_with: { step: helpStep, title: answer.steps[helpStep - 1].title }, first_step: answer.steps[0] || null, next_steps: answer.steps.slice(1), ask: String(brief.ask || '').slice(0, 400),
       }), ...priceFields(answer)),
     ]);
     await notifySlack(env, 'New family lead (onboarding flow)', { source, need: p.topic, who: p.who, zip: p.zip }, now);
@@ -1329,7 +1444,7 @@ async function startSubmit(request, env, ctx) {
        ON CONFLICT(email) DO UPDATE SET profile_id = excluded.profile_id`
     ).bind(now, email, source, ipHash, profileId).run();
   }
-  const mail = sendPlanEmail(env, profileId, { name, email, path, answer }).catch((e) => console.error('plan email failed', String(e)));
+  const mail = sendPlanEmail(env, profileId, { name, email, path, answer, helpStep }).catch((e) => console.error('plan email failed', String(e)));
   if (ctx && ctx.waitUntil) ctx.waitUntil(mail);
   return reply({ ok: true, claim, answer, path, email });
 }
@@ -1341,12 +1456,18 @@ function priceFields(answer) {
   return [nums[0] ?? null, nums[1] ?? null, r.source];
 }
 
+// Our own copy of the published range, never the words the page sent back.
+function knownRate(x) {
+  const r = RATES.find((y) => y.url === x.url && y.range === x.range);
+  return r ? rateOut(r) : null;
+}
 function sanitizeAnswer(a) {
   if (!a || typeof a !== 'object' || !Array.isArray(a.steps) || !a.steps.length) return null;
   const okHref = (h) => typeof h === 'string' && (h.startsWith('/') || h === GENERAL_STEP.href);
   const steps = a.steps.slice(0, 6).filter((s) => s && okHref(s.href)).map((s) => ({
     title: String(s.title || '').slice(0, 120), text: String(s.text || '').slice(0, 500), href: s.href,
-    rate: s.rate && RATES.find((r) => r.url === s.rate.url && r.range === s.rate.range) ? s.rate : null,
+    ...(PRO_NAMES.includes(s.pro) ? { pro: s.pro } : {}),
+    rate: s.rate ? knownRate(s.rate) : null,
   }));
   if (!steps.length) return null;
   return { summary: String(a.summary || '').slice(0, 700), steps, out_of_area: a.out_of_area ? 1 : 0 };
@@ -1411,9 +1532,11 @@ async function startLogout(request, env) {
   return json({ ok: true }, 200, { 'Set-Cookie': 'nl_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0' });
 }
 
-async function startDelete(request, env) {
-  const email = await sessionEmail(request, env);
-  if (!email) return json({ error: 'Not logged in' }, 401);
+async function startDelete(request, env, body) {
+  const own = await planOwner(request, env, body);
+  if (!own) return json({ error: 'Not logged in' }, 401);
+  const email = own.email;
+  await ensurePlanTables(env);
   const ids = (await env.DB.prepare('SELECT id FROM profiles WHERE email = ?').bind(email).all()).results.map((r) => r.id);
   const stmts = [
     env.DB.prepare('DELETE FROM sessions WHERE email = ?').bind(email),
@@ -1424,6 +1547,8 @@ async function startDelete(request, env) {
     stmts.push(env.DB.prepare('DELETE FROM case_briefs WHERE profile_id = ?').bind(id));
     stmts.push(env.DB.prepare(`UPDATE leads SET name = 'deleted', email = 'deleted', phone = NULL, zip = '00000', need = NULL, who = NULL, details = NULL, ip_hash = NULL, user_agent = NULL WHERE profile_id = ?`).bind(id));
     stmts.push(env.DB.prepare('DELETE FROM subscribers WHERE profile_id = ?').bind(id));
+    stmts.push(env.DB.prepare('DELETE FROM plan_shares WHERE profile_id = ?').bind(id));
+    stmts.push(env.DB.prepare('DELETE FROM plan_followups WHERE profile_id = ?').bind(id));
     stmts.push(env.DB.prepare('DELETE FROM profiles WHERE id = ?').bind(id));
   }
   await env.DB.batch(stmts);
@@ -1525,12 +1650,12 @@ const EMAIL_FROM = 'NestLonger <hello@nestlonger.com>';
 const EMAIL_DAILY_SOFT_CAP = 80;
 const RESET_MINUTES = 60;
 
-async function sendEmail(env, { to, subject, text, html }) {
+async function sendEmail(env, { to, subject, text, html, headers }) {
   if (!env.RESEND_API_KEY) throw new Error('no RESEND_API_KEY');
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: EMAIL_FROM, to: [to], subject, text, html }),
+    body: JSON.stringify({ from: EMAIL_FROM, to: [to], subject, text, html, ...(headers ? { headers } : {}) }),
   });
   if (!res.ok) throw new Error(`resend ${res.status}`);
   const day = new Date().toISOString().slice(0, 10);
@@ -1544,7 +1669,8 @@ async function emailsSentToday(env) {
 
 function absHref(h) { return h.startsWith('/') ? SITE + h : h; }
 
-function planEmail({ name, path, answer }) {
+function planEmail({ name, path, answer, helpStep = 1, link }) {
+  const helpLine = `You asked for help with step ${helpStep}. We have your request and will follow up by email.`;
   const steps = (answer.steps || []);
   const lines = [`Hi ${name},`, '', 'Here is where to start, from what you told us on NestLonger.', ''];
   if (answer.summary) lines.push(answer.summary, '');
@@ -1552,28 +1678,300 @@ function planEmail({ name, path, answer }) {
   steps.forEach((s, i) => {
     lines.push(`${i + 1}. ${s.title}`, `   ${s.text}`, `   ${absHref(s.href)}`);
     if (s.rate) lines.push(`   Published estimate: ${s.rate.range}, ${s.rate.unit} (${s.rate.source}, ${s.rate.url}). Not a quote.`);
+    if (s.pro) lines.push(`   Who can help: ${PRO_WORDS[s.pro]}`);
     lines.push('');
   });
-  if (path === 'help') lines.push('You asked for help with the first step. We have your request and will follow up by email.', '');
-  lines.push(`Your plan, if you saved it: ${SITE}/start/plan/`, '', 'NestLonger', `${SITE}/privacy.html`);
+  if (path === 'help') lines.push(helpLine, '');
+  lines.push(`See your plan, tick off steps or share it: ${link}`, 'This link opens your plan without a password. To send the plan to family, use Share on that page.', '', 'NestLonger', `${SITE}/privacy.html`);
   const text = lines.join('\n');
-  const li = steps.map((s) => `<li style="margin-bottom:14px"><a href="${escapeHtml(absHref(s.href))}" style="color:#3C5535;font-weight:600">${escapeHtml(s.title)}</a><br>${escapeHtml(s.text)}${s.rate ? `<br><span style="color:#6B6860">Published estimate: ${escapeHtml(s.rate.range)}, ${escapeHtml(s.rate.unit)} (<a href="${escapeHtml(s.rate.url)}" style="color:#6B6860">${escapeHtml(s.rate.source)}</a>). Not a quote.</span>` : ''}</li>`).join('');
+  const li = steps.map((s) => `<li style="margin-bottom:14px"><a href="${escapeHtml(absHref(s.href))}" style="color:#3C5535;font-weight:600">${escapeHtml(s.title)}</a><br>${escapeHtml(s.text)}${s.rate ? `<br><span style="color:#6B6860">Published estimate: ${escapeHtml(s.rate.range)}, ${escapeHtml(s.rate.unit)} (<a href="${escapeHtml(s.rate.url)}" style="color:#6B6860">${escapeHtml(s.rate.source)}</a>). Not a quote.</span>` : ''}${s.pro ? `<br><span style="color:#6B6860">Who can help: ${escapeHtml(PRO_WORDS[s.pro])}</span>` : ''}</li>`).join('');
   const html = `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#2C2C2A;max-width:560px">
 <p>Hi ${escapeHtml(name)},</p><p>Here is where to start, from what you told us on NestLonger.</p>
 ${answer.summary ? `<p>${escapeHtml(answer.summary)}</p>` : ''}${answer.basis ? `<p style="color:#6B6860">${escapeHtml(answer.basis)}</p>` : ''}<ol style="padding-left:20px">${li}</ol>
-${path === 'help' ? '<p>You asked for help with the first step. We have your request and will follow up by email.</p>' : ''}
-<p>Your plan, if you saved it: <a href="${SITE}/start/plan/" style="color:#3C5535">nestlonger.com/start/plan</a></p>
+${path === 'help' ? `<p>${helpLine}</p>` : ''}
+<p><a href="${link}" style="color:#3C5535;font-weight:600">See your plan, tick off steps or share it</a><br><span style="color:#6B6860;font-size:13px">This link opens your plan without a password. To send the plan to family, use Share on that page.</span></p>
 <p style="color:#6B6860;font-size:13px">NestLonger. <a href="${SITE}/privacy.html" style="color:#6B6860">Privacy</a></p></div>`;
   return { subject: 'Where to start, from NestLonger', text, html };
 }
 
-async function sendPlanEmail(env, profileId, { name, email, path, answer }) {
+async function sendPlanEmail(env, profileId, { name, email, path, answer, helpStep }) {
   if (await emailsSentToday(env) >= EMAIL_DAILY_SOFT_CAP) {
     await env.DB.prepare('UPDATE profiles SET plan_email_pending = 1 WHERE id = ?').bind(profileId).run();
     return;
   }
-  await sendEmail(env, { to: email, ...planEmail({ name, path, answer }) });
+  await sendEmail(env, { to: email, ...planEmail({ name, path, answer, helpStep, link: await ownerLink(env, profileId) }) });
   await env.DB.prepare('UPDATE profiles SET plan_email_pending = 0, plan_emailed_at = ? WHERE id = ?').bind(new Date().toISOString(), profileId).run();
+}
+
+// ===================================================== THE PLAN AFTERWARDS
+// What a family can do with a plan once they have it.
+//
+//   share      a private link to the steps, for a brother, a sister or the parent
+//   shared     that link's plan: the steps only, never the summary or the answers
+//   share-off  turns the link off
+//   owned      the family's own plan, by the link in their email or by their login
+//   done       which steps are ticked off
+//   checkins   the monthly email on or off
+//   plan-help  asks for help with one step of a saved plan
+//   stop       the stop link in a check-in email (GET shows a button, POST stops)
+//
+// A share link's token is random and only its SHA-256 is stored. The family's own link
+// is the profile number and a keyed mark, so nothing about it is stored at all. Both
+// ride after the # in the address, which browsers do not send to any server.
+
+const SHARE_DAYS = 90;
+const CHECKIN_FIRST_DAYS = 14;
+const CHECKIN_EVERY_DAYS = 30;
+const CHECKIN_MAX = 6;
+const CHECKINS_PER_DAY = 30;
+const PRO_WORDS = {
+  'care manager': 'a geriatric care manager', 'home care agency': 'a home care agency',
+  contractor: 'a home modification contractor', handyman: 'a handyman who does accessibility work',
+  'benefits specialist': 'a benefits specialist', 'elder law attorney': 'an elder law attorney',
+};
+
+let planTablesReady = false;
+async function ensurePlanTables(env) {
+  if (planTablesReady) return;
+  await env.DB.batch([
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS plan_shares (
+      token_hash TEXT PRIMARY KEY, off_hash TEXT NOT NULL, profile_id INTEGER, plan TEXT NOT NULL,
+      created_at TEXT NOT NULL, expires_at TEXT NOT NULL)`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS plan_followups (
+      profile_id INTEGER PRIMARY KEY, done TEXT NOT NULL DEFAULT '[]', checkins INTEGER NOT NULL DEFAULT 0,
+      next_send TEXT, sent INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL)`),
+  ]);
+  planTablesReady = true;
+}
+
+async function keyed(env, text) {
+  if (!env.IP_SALT) throw new Error('no IP_SALT');
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(env.IP_SALT), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = await crypto.subtle.sign('HMAC', key, enc.encode(text));
+  return [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 40);
+}
+function planSig(env, steps) { return keyed(env, 'answer:' + JSON.stringify((steps || []).map((s) => [s.title, s.text, s.href]))); }
+async function sigOk(env, sig, steps) { return timingSafeEqual(String(sig || ''), await planSig(env, steps)); }
+
+async function ownerToken(env, id) { return `${id}.${await keyed(env, `plan:${id}`)}`; }
+async function ownerLink(env, id) { return `${SITE}/start/plan/#p=${await ownerToken(env, id)}`; }
+
+// The family behind a request: their emailed link, or their login. Null when neither.
+async function planOwner(request, env, body) {
+  const m = /^(\d{1,12})\.([0-9a-f]{40})$/.exec(String((body && body.plan) || ''));
+  if (m) {
+    if (!timingSafeEqual(m[2], await keyed(env, `plan:${Number(m[1])}`))) return null;
+    return env.DB.prepare('SELECT id, email FROM profiles WHERE id = ?').bind(Number(m[1])).first();
+  }
+  const email = await sessionEmail(request, env);
+  if (!email) return null;
+  return env.DB.prepare('SELECT p.id, p.email FROM accounts a JOIN profiles p ON p.id = a.profile_id WHERE a.email = ?').bind(email).first();
+}
+const NO_PLAN = { error: 'This link does not open a plan. It may have been deleted. You can log in, or start again.' };
+
+function toolAnswers(p) { return p.tool ? p.tool.answers.map((x) => ({ ...x, tool: TOOLS[p.tool.from] })) : []; }
+function daysFromNow(n) { return new Date(Date.now() + n * 86400_000).toISOString(); }
+
+// At submit: the check-ins they asked for, and a link they made before leaving an email.
+async function followUp(env, profileId, { checkins, share }) {
+  try {
+    if (!checkins && !share) return;
+    await ensurePlanTables(env);
+    if (checkins) await setFollowup(env, profileId, { checkins: true });
+    if (/^[0-9a-f]{64}$/.test(String(share || ''))) {
+      await env.DB.prepare('UPDATE plan_shares SET profile_id = ? WHERE token_hash = ? AND profile_id IS NULL').bind(profileId, await sha256(share)).run();
+    }
+  } catch (err) {
+    console.error('follow up not stored', String(err)); // the lead itself is already in
+  }
+}
+
+async function setFollowup(env, id, { done, checkins }) {
+  const now = new Date().toISOString();
+  await env.DB.prepare('INSERT INTO plan_followups (profile_id, updated_at) VALUES (?, ?) ON CONFLICT(profile_id) DO NOTHING').bind(id, now).run();
+  if (done) await env.DB.prepare('UPDATE plan_followups SET done = ?, updated_at = ? WHERE profile_id = ?').bind(JSON.stringify(done), now, id).run();
+  if (checkins === true) {
+    await env.DB.prepare('UPDATE plan_followups SET checkins = 1, sent = 0, next_send = ?, updated_at = ? WHERE profile_id = ? AND checkins = 0').bind(daysFromNow(CHECKIN_FIRST_DAYS), now, id).run();
+  } else if (checkins === false) {
+    await env.DB.prepare('UPDATE plan_followups SET checkins = 0, next_send = NULL, updated_at = ? WHERE profile_id = ?').bind(now, id).run();
+  }
+}
+
+async function sharePlan(request, env, body) {
+  await ensurePlanTables(env);
+  let answer = null;
+  let profileId = null;
+  if (body.answer) answer = sanitizeAnswer(body.answer);
+  else {
+    const own = await planOwner(request, env, body);
+    if (!own) return json(NO_PLAN, 401);
+    const row = await env.DB.prepare('SELECT answer FROM profiles WHERE id = ?').bind(own.id).first();
+    const saved = JSON.parse(row.answer || '{}');
+    answer = sanitizeAnswer(saved);
+    if (answer) body = { answer: saved };
+    profileId = own.id;
+  }
+  // Only steps this Worker wrote get a page on this site.
+  if (!answer || !(await sigOk(env, body.answer.sig, answer.steps))) return json({ error: 'This plan can\'t be shared by link. You can still print it.' }, 400);
+  // A limit of its own, so making links never uses up the tries a request for help needs.
+  const ipHash = await hashIp('share:' + (request.headers.get('CF-Connecting-IP') || ''), env.IP_SALT);
+  if (await isRateLimited(env, ipHash)) return json({ error: 'That is a lot of links in a short time. Please try again later.' }, 429);
+  const token = randomToken();
+  const off = randomToken(16);
+  const now = new Date().toISOString();
+  await env.DB.prepare('INSERT INTO plan_shares (token_hash, off_hash, profile_id, plan, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(await sha256(token), await sha256(off), profileId, JSON.stringify({ steps: answer.steps, out_of_area: answer.out_of_area }), now, daysFromNow(SHARE_DAYS)).run();
+  await recordSubmission(env, ipHash, now);
+  return json({ ok: true, token, off, link: `${SITE}/start/plan/#s=${token}`, days: SHARE_DAYS });
+}
+
+async function sharedPlan(env, body) {
+  await ensurePlanTables(env);
+  const row = await env.DB.prepare('SELECT plan, expires_at FROM plan_shares WHERE token_hash = ?').bind(await sha256(String(body.token || ''))).first();
+  if (!row || row.expires_at < new Date().toISOString()) return json({ error: 'This link has been turned off or has run out. Ask the person who sent it for a new one.' }, 404);
+  return json({ ok: true, ...JSON.parse(row.plan), expires_at: row.expires_at });
+}
+
+async function shareOff(env, body) {
+  await ensurePlanTables(env);
+  await env.DB.prepare('DELETE FROM plan_shares WHERE token_hash = ? AND off_hash = ?').bind(await sha256(String(body.token || '')), await sha256(String(body.off || ''))).run();
+  return json({ ok: true });
+}
+
+async function ownedPlan(request, env, body) {
+  const own = await planOwner(request, env, body);
+  if (!own) return json(NO_PLAN, 401);
+  await ensurePlanTables(env);
+  const row = await env.DB.prepare(
+    `SELECT p.topic, p.answer, p.name, f.done, f.checkins, (SELECT COUNT(*) FROM plan_shares s WHERE s.profile_id = p.id AND s.expires_at > ?) AS shares
+     FROM profiles p LEFT JOIN plan_followups f ON f.profile_id = p.id WHERE p.id = ?`
+  ).bind(new Date().toISOString(), own.id).first();
+  const answer = JSON.parse(row.answer || '{}');
+  return json({
+    ok: true, name: row.name, topic_label: (TOPICS[row.topic] || TOPICS.other).label, answer,
+    done: JSON.parse(row.done || '[]'), checkins: !!row.checkins, shares: row.shares,
+  });
+}
+
+async function planDone(request, env, body) {
+  const own = await planOwner(request, env, body);
+  if (!own) return json(NO_PLAN, 401);
+  const done = [...new Set((Array.isArray(body.done) ? body.done : []).map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 6))].sort();
+  await ensurePlanTables(env);
+  await setFollowup(env, own.id, { done });
+  return json({ ok: true, done });
+}
+
+async function planCheckins(request, env, body) {
+  const own = await planOwner(request, env, body);
+  if (!own) return json(NO_PLAN, 401);
+  await ensurePlanTables(env);
+  if (body.shares === false) await env.DB.prepare('DELETE FROM plan_shares WHERE profile_id = ?').bind(own.id).run();
+  if (typeof body.on === 'boolean') await setFollowup(env, own.id, { checkins: body.on });
+  return json({ ok: true });
+}
+
+// The same record a request for help from the flow makes, for one step of a saved plan.
+async function planHelp(request, env, ctx, body) {
+  const own = await planOwner(request, env, body);
+  if (!own) return json(NO_PLAN, 401);
+  const ipHash = await hashIp(request.headers.get('CF-Connecting-IP') || '', env.IP_SALT);
+  if (await isRateLimited(env, ipHash)) return json({ error: 'That is a lot of requests in a short time. Please try again later.' }, 429);
+  const p = await env.DB.prepare('SELECT src, who, zip, out_of_area, topic, topic_text, intake, answer, name, email, phone FROM profiles WHERE id = ?').bind(own.id).first();
+  const answer = sanitizeAnswer(JSON.parse(p.answer || '{}'));
+  const step = Math.trunc(Number(body.step));
+  if (!answer || !(step >= 1 && step <= answer.steps.length)) return json({ error: 'Pick a step from your plan.' }, 400);
+  const now = new Date().toISOString();
+  const s = answer.steps[step - 1];
+  await env.DB.batch([
+    env.DB.prepare(`INSERT INTO leads (created_at, source, name, email, phone, zip, need, who, details, ip_hash, user_agent, profile_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?)`)
+      .bind(now, 'start/saved-plan', p.name || '', p.email, p.phone || null, p.zip || '00000', p.topic, p.who, ipHash, (request.headers.get('User-Agent') || '').slice(0, 300), own.id),
+    env.DB.prepare('INSERT INTO case_briefs (profile_id, created_at, professional, brief) VALUES (?, ?, ?, ?)')
+      .bind(own.id, now, stepPro(answer.steps, step, s.pro), JSON.stringify({
+        situation: { who: p.who, zip: p.zip, out_of_area: p.out_of_area, topic: (TOPICS[p.topic] || TOPICS.other).label, in_their_words: p.topic_text, answers: JSON.parse(p.intake || '[]') },
+        help_with: { step, title: s.title }, first_step: answer.steps[0], next_steps: answer.steps.slice(1), ask: '',
+      })),
+  ]);
+  await recordSubmission(env, ipHash, now);
+  await notifySlack(env, 'New family lead (saved plan)', { source: 'start/saved-plan', need: p.topic, who: p.who, zip: p.zip }, now);
+  if (env.CC_ROUTINE_TOKEN_DECISIONS && !isTestLead(p.email)) {
+    const wake = fireDecisionsRoutine(env);
+    if (ctx && ctx.waitUntil) ctx.waitUntil(wake); else await wake;
+  }
+  return json({ ok: true });
+}
+
+// ---------- the check-in email ----------
+
+function checkinEmail({ name, step, number, total, link, stop, last, postal }) {
+  const who = step.pro ? `Who can help: ${PRO_WORDS[step.pro]}. Ask us to help you find one from your plan.` : '';
+  const end = last ? 'This is the last check-in. Your plan stays at the link above.' : 'You asked us to check in about once a month.';
+  const text = [`Hi ${name},`, '', `The next step on your plan, ${number} of ${total}:`, '', step.title, step.text, absHref(step.href), ...(who ? ['', who] : []), '',
+    `Done already, or need a hand? Open your plan: ${link}`, '', `${end} Stop these emails: ${stop}`, '', postal, `${SITE}/privacy.html`].join('\n');
+  const html = `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#2C2C2A;max-width:560px">
+<p>Hi ${escapeHtml(name)},</p><p>The next step on your plan, ${number} of ${total}:</p>
+<p><a href="${escapeHtml(absHref(step.href))}" style="color:#3C5535;font-weight:600">${escapeHtml(step.title)}</a><br>${escapeHtml(step.text)}</p>
+${who ? `<p style="color:#6B6860">${escapeHtml(who)}</p>` : ''}
+<p>Done already, or need a hand? <a href="${link}" style="color:#3C5535;font-weight:600">Open your plan</a></p>
+<p style="color:#6B6860;font-size:13px">${end} <a href="${stop}" style="color:#6B6860">Stop these emails</a>.<br>${escapeHtml(postal)}. <a href="${SITE}/privacy.html" style="color:#6B6860">Privacy</a></p></div>`;
+  return { subject: 'The next step on your plan', text, html };
+}
+
+async function sendCheckins(env) {
+  await ensurePlanTables(env);
+  const now = new Date().toISOString();
+  await env.DB.prepare('DELETE FROM plan_shares WHERE expires_at < ?').bind(now).run();
+  // A check-in carries our postal address. Without the setting, none go out.
+  if (!env.POSTAL_ADDRESS) { console.error('check-ins not sent: no POSTAL_ADDRESS'); return; }
+  const due = (await env.DB.prepare(
+    `SELECT f.profile_id AS id, f.done, f.sent, f.next_send, p.name, p.email, p.answer FROM plan_followups f JOIN profiles p ON p.id = f.profile_id
+     WHERE f.checkins = 1 AND f.next_send <= ? ORDER BY f.next_send LIMIT ${CHECKINS_PER_DAY}`
+  ).bind(now).all()).results;
+  for (const f of due) {
+    try {
+      const answer = sanitizeAnswer(JSON.parse(f.answer || '{}'));
+      const done = JSON.parse(f.done || '[]');
+      const i = answer ? answer.steps.findIndex((_, n) => !done.includes(n + 1)) : -1;
+      // Every step ticked off: nothing left to check in about.
+      if (i < 0) { await setFollowup(env, f.id, { checkins: false }); continue; }
+      if (await emailsSentToday(env) >= EMAIL_DAILY_SOFT_CAP) return;
+      // Moved on before sending, so a failure or a second run can never send twice today.
+      const took = await env.DB.prepare('UPDATE plan_followups SET next_send = ? WHERE profile_id = ? AND checkins = 1 AND next_send = ?').bind(daysFromNow(1), f.id, f.next_send).run();
+      if (!took.meta.changes) continue;
+      const last = f.sent + 1 >= CHECKIN_MAX;
+      const token = await ownerToken(env, f.id);
+      const stop = `${SITE}/api/start/stop?p=${token}`;
+      await sendEmail(env, {
+        to: f.email,
+        ...checkinEmail({ name: f.name, step: answer.steps[i], number: i + 1, total: answer.steps.length, link: `${SITE}/start/plan/#p=${token}`, stop, last, postal: env.POSTAL_ADDRESS }),
+        headers: { 'List-Unsubscribe': `<${stop}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+      });
+      await env.DB.prepare('UPDATE plan_followups SET sent = sent + 1, checkins = ?, next_send = ? WHERE profile_id = ?')
+        .bind(last ? 0 : 1, last ? null : daysFromNow(CHECKIN_EVERY_DAYS), f.id).run();
+    } catch (err) {
+      console.error('check-in not sent', f.id, String(err));
+    }
+  }
+}
+
+function stopHtml(title, inner) {
+  return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>${title} - NestLonger</title>
+<link rel="stylesheet" href="/assets/styles.css"></head><body>
+<section class="nl-form-page"><div class="nl-form-inner nl-thanks"><h1 class="nl-form-h1">${title}</h1>${inner}</div></section></body></html>`,
+  { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
+}
+// Mail scanners open links, so opening this one changes nothing until the button is pressed.
+function stopPage(env, url) {
+  const p = String(url.searchParams.get('p') || '');
+  return stopHtml('Stop the check-in emails?', `<form method="post" action="/api/start/stop?p=${encodeURIComponent(p)}"><button type="submit" class="nl-btn nl-btn-primary">Stop these emails</button></form>`);
+}
+async function stopCheckins(request, env, url) {
+  const own = await planOwner(new Request(url), env, { plan: url.searchParams.get('p') });
+  if (own) { await ensurePlanTables(env); await setFollowup(env, own.id, { checkins: false }); }
+  return stopHtml('Stopped', '<p class="nl-form-lede">You won\'t get any more check-ins. Your plan is still at the link in your first email.</p>');
 }
 
 // ---------- password reset ----------

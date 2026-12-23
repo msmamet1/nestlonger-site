@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://www.nestlonger.com/start/" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=7d86e1e1c2" />
+  <link rel="stylesheet" href="../assets/styles.css?v=068996576a" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -150,7 +150,7 @@
       'grab-bars': 'house', 'bathroom-safety': 'house', 'stairlifts-ramps': 'house', 'adus': 'house',
       'bathroom-check': 'house', 'ramp-calculator': 'house', 'adu-planner': 'house',
       'paying-for-it': 'money', 'benefits-check': 'money', 'in-home-care': 'care', 'paperwork': 'paperwork',
-      'towns': 'house', 'adu-permits': 'house', 'contractors': 'house', 'doorways': 'house', 'handrails': 'house',
+      'planner': 'house', 'coming-home': 'fall', 'towns': 'house', 'adu-permits': 'house', 'contractors': 'house', 'doorways': 'house', 'handrails': 'house',
       'reach-and-counters': 'house', 'bathroom-measurements': 'house', 'bed-rails': 'house', 'aging-in-place-modifications': 'house'
     };
     var THEM = { mom: 'your mom', dad: 'your dad', both: 'your parents', self: 'you', other: 'this person' };
@@ -160,6 +160,21 @@
 
     // ---------- state ----------
     var s = load() || fresh();
+    // Answers from one of our tools, left in this tab by the tool's own button. They start
+    // a new plan, so an old one in this tab never mixes with them; who and where carry over.
+    var TOOLS = { readiness: 'readiness check', 'benefits-check': 'benefits check', 'bathroom-check': 'bathroom check',
+      planner: 'ADU planner', 'coming-home': 'coming home planner' };
+    (function () {
+      var t = null;
+      try { t = JSON.parse(sessionStorage.getItem('nl_tool_v1')); sessionStorage.removeItem('nl_tool_v1'); } catch (e) {}
+      if (!t || !TOOLS[t.from] || !Array.isArray(t.answers) || !t.answers.length) return;
+      var old = s;
+      s = fresh();
+      s.tool = { from: t.from, answers: t.answers };
+      s.who = old.who || '';
+      if (!s.zip) s.zip = old.zip || '';
+      persist();
+    })();
     function fresh() {
       var q = new URLSearchParams(location.search);
       var src = (q.get('src') || '').slice(0, 80);
@@ -178,7 +193,7 @@
                  if (x.k) o.k = x.k;
                  if (x.from_words) o.from_words = true;
                  return o;
-               }) };
+               }), tool: s.tool || undefined };
     }
     document.getElementById('nl-nojs-src').value = s.src;
 
@@ -317,9 +332,21 @@
       f();
     }
 
+    // Says what came along from a tool, and lets them start without it.
+    function toolNote() {
+      if (!s.tool) return null;
+      var n = s.tool.answers.length;
+      var note = el('p', { 'class': 'nl-start-note nl-start-carried' }, [
+        'We brought your ' + (n === 1 ? 'answer' : n + ' answers') + ' from the ' + TOOLS[s.tool.from] + ", so we won't ask again. ",
+        el('button', { type: 'button', 'class': 'nl-link-btn', text: 'Leave them out',
+          on: { click: function () { s.tool = null; persist(); note.textContent = 'Left out. We will start from the beginning.'; } } })
+      ]);
+      return note;
+    }
+
     var SCREENS = {
       who: function () {
-        screen('Who are you asking about?', [tiles(WHO, s.who, function (v) {
+        screen('Who are you asking about?', [toolNote(), tiles(WHO, s.who, function (v) {
           s.who = v;
           go(s.zipFromEntry ? (s.topicFromEntry ? 'intake' : 'topic') : 'zip');
         })]);
@@ -411,7 +438,7 @@
         ], 'answer');
         api('answer', { profile: profile() }).then(function (r) {
           if (s.screen !== 'answer') return;
-          s.answer = r.answer; s.brief = r.brief || null; persist();
+          s.answer = r.answer; s.brief = r.brief || null; s.share = null; persist();
           gtagEv('flow_answer', { topics: 1, steps: (r.answer && r.answer.steps || []).length, source: r.source || '' });
           showAnswer();
         }).catch(function () {
@@ -429,18 +456,22 @@
         var email = el('input', { 'class': 'nl-input', type: 'email', autocomplete: 'email', id: 'nl-st-email', value: s.email || '' });
         var phone = el('input', { 'class': 'nl-input', type: 'tel', autocomplete: 'tel', id: 'nl-st-phone' });
         var hp = el('input', { name: 'website', tabindex: '-1', autocomplete: 'off' });
+        var checkins = el('input', { type: 'checkbox', id: 'nl-st-checkins' });
+        var steps = (s.answer && s.answer.steps) || [];
+        var n_ = Math.min(s.help_step || 1, steps.length || 1);
         var err = el('p', { 'class': 'nl-start-err', role: 'alert' });
         var btn = el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: s.path === 'help' ? 'Send my request' : 'Email me the plan' });
         btn.addEventListener('click', function () {
           var n = name.value.trim(), e = email.value.trim();
           if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { err.textContent = 'Please add your first name and a working email.'; return; }
           btn.disabled = true;
-          api('submit', { profile: profile(), answer: s.answer, brief: s.brief, path: s.path, name: n, email: e, phone: phone.value.trim(), website: hp.value })
+          api('submit', { profile: profile(), answer: s.answer, brief: s.brief, path: s.path, name: n, email: e, phone: phone.value.trim(), website: hp.value,
+            help_step: n_, checkins: checkins.checked, share: (s.share && s.share.token) || '' })
             .then(function (r) {
               btn.disabled = false;
               if (!r.ok) { err.textContent = r.error || 'Something went wrong. Please try again.'; return; }
               s.name = n; s.email = e; s.claim = r.claim || ''; persist();
-              gtagEv('flow_complete', { path: s.path });
+              gtagEv('flow_complete', { path: s.path, checkins: checkins.checked ? 'yes' : 'no' });
               // A request for help is a lead: the same key event thanks.html sends for the old form.
               if (s.path === 'help') gtagEv('generate_lead', { form_type: 'start', src: s.src || 'direct' });
               go('save');
@@ -449,10 +480,12 @@
         });
         var hpBox = el('div', { 'class': 'nl-hp', 'aria-hidden': 'true', style: 'position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden' }, [hp]);
         screen(s.path === 'help' ? 'Where can we reach you?' : 'Where should we send the plan?', [
-          el('p', { 'class': 'nl-form-lede', text: s.path === 'help' ? "We'll email you the plan and follow up about step 1." : "We'll email you the plan so you have it when you need it." }),
+          el('p', { 'class': 'nl-form-lede', text: s.path === 'help' ? "We'll email you the plan and follow up about step " + n_ + (steps[n_ - 1] ? ': ' + steps[n_ - 1].title : '') + '.' : "We'll email you the plan so you have it when you need it." }),
           el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-name', text: 'First name' }), name]),
           el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-email', text: 'Email' }), email]),
           s.path === 'help' ? el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-phone' }, ['Phone ', el('span', { 'class': 'nl-label-opt', text: "(optional, if you'd like a call)" })]), phone]) : null,
+          el('label', { 'class': 'nl-check', 'for': 'nl-st-checkins' }, [checkins,
+            el('span', { text: 'Check in with me about once a month on the next step. Stop anytime.' })]),
           hpBox, err, btn,
           el('p', { 'class': 'nl-field-help' }, ['How we use what you tell us: ', el('a', { href: '../privacy.html', text: 'privacy' }), '.'])
         ]);
@@ -491,7 +524,7 @@
           ? "We have your request. We'll follow up by email. A copy of this answer is on its way to " + s.email + '.'
           : 'A copy of this answer is on its way to ' + s.email + '.' }));
         if (s.saved) kids.push(el('p', {}, ['Saved. Come back anytime: ', el('a', { href: 'plan/', text: 'your plan' }), '.']));
-        kids.push(answerBlock(true));
+        kids.push(answerBlock(true), planTools());
         kids.push(el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Start over',
           on: { click: startOver } }));
         screen('Thanks, ' + (s.name || 'and welcome') + '.', kids, { noBack: true });
@@ -539,6 +572,80 @@
       ]);
     }
 
+    // The kind of person a step needs, named so the family knows who they are asking
+    // for: [who, what they do, button words, section of /who-helps/].
+    var PROS = {
+      'care manager': ['a geriatric care manager', 'who plans care and helps you talk with doctors', 'a care manager', 'care-manager'],
+      'home care agency': ['a home care agency', 'which sends aides to help at home', 'a home care agency', 'home-care'],
+      'contractor': ['a home modification contractor', 'who makes changes to the house', 'a contractor', 'contractor'],
+      'handyman': ['a handyman who does accessibility work', 'for smaller jobs like grab bars and railings', 'a handyman', 'handyman'],
+      'benefits specialist': ['a benefits specialist', 'who helps with programs, bills and benefit forms', 'a benefits specialist', 'benefits'],
+      'elder law attorney': ['an elder law attorney', 'for wills, proxies and trusts', 'an attorney', 'attorney']
+    };
+    function whoCanHelp(pro) {
+      return ['Who can help: ', el('a', { href: '../who-helps/#' + pro[3], target: '_blank', rel: 'noopener' }, [el('strong', { text: pro[0] })]), ', ' + pro[1] + '.'];
+    }
+    function choose(path, step) {
+      s.path = path; s.help_step = step || 1;
+      gtagEv('flow_path', { path: path, step: s.help_step });
+      go('contact');
+    }
+
+    // ---------- share and print ----------
+    // The link is made only when they ask for one. It opens the steps, not the summary or
+    // the answers, and they can turn it off here or from their emailed plan.
+    function planTools() {
+      var a = s.answer || {};
+      var panel = el('div', { 'class': 'nl-plan-share', 'aria-live': 'polite' });
+      function show() {
+        panel.textContent = '';
+        if (!s.share) return;
+        var field = el('input', { 'class': 'nl-input', readonly: '', value: s.share.link, 'aria-label': 'Link to the plan' });
+        field.addEventListener('focus', function () { field.select(); });
+        var said = el('p', { 'class': 'nl-start-note', role: 'status' });
+        var copy = el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary', text: 'Copy the link', on: { click: function () {
+          function ok() { said.textContent = 'Copied.'; }
+          function no() { field.focus(); said.textContent = 'Press and hold the link to copy it.'; }
+          if (navigator.clipboard) navigator.clipboard.writeText(s.share.link).then(ok, no); else no();
+        } } });
+        var send = navigator.share ? el('button', { type: 'button', 'class': 'nl-btn nl-btn-ghost', text: 'Send it', on: { click: function () {
+          navigator.share({ title: 'A plan from NestLonger', url: s.share.link }).catch(function () {});
+        } } }) : null;
+        var off = el('button', { type: 'button', 'class': 'nl-link-btn', text: 'Turn off this link', on: { click: function () {
+          api('share-off', { token: s.share.token, off: s.share.off }).then(function (r) {
+            if (!r.ok) throw 0;
+            s.share = null; persist(); show(); panel.appendChild(el('p', { 'class': 'nl-start-note', text: 'The link is off. It no longer opens the plan.' }));
+          }).catch(function () { said.textContent = 'That did not work. Please try again.'; });
+        } } });
+        [el('p', { text: 'Anyone with this link can read the steps for ' + s.share.days + ' days. It leaves out the summary, your answers and your name. A step can mention something you told us, such as a fall, so read it over first.' }),
+          field, el('div', { 'class': 'nl-plan-cta-btns' }, [copy, send]), said, off].forEach(function (k) { panel.appendChild(k); });
+      }
+      show();
+      var share = a.sig ? el('button', { type: 'button', 'class': 'nl-btn nl-btn-ghost', text: 'Share with family', on: { click: function () {
+        if (s.share) { panel.querySelector('input').focus(); return; }
+        share.disabled = true;
+        api('share', { answer: a }).then(function (r) {
+          share.disabled = false;
+          if (!r.ok) { panel.textContent = r.error || 'That did not work. Please try again.'; return; }
+          s.share = { token: r.token, off: r.off, link: r.link, days: r.days }; persist();
+          gtagEv('plan_share', {});
+          show();
+        }).catch(function () { share.disabled = false; panel.textContent = 'That did not work. Please try again.'; });
+      } } }) : null;
+      return el('div', { 'class': 'nl-plan-tools' }, [
+        el('div', { 'class': 'nl-plan-cta-btns' }, [share,
+          el('button', { type: 'button', 'class': 'nl-btn nl-btn-ghost', text: 'Print', on: { click: function () { gtagEv('plan_print', {}); window.print(); } } })]),
+        panel
+      ]);
+    }
+    // Paper shows every step open, then the page goes back to how it was.
+    var opened = [];
+    window.addEventListener('beforeprint', function () {
+      opened = [].slice.call(app.querySelectorAll('details:not([open])'));
+      opened.forEach(function (d) { d.open = true; });
+    });
+    window.addEventListener('afterprint', function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
+
     // The plan: the summary, then each step as a title that opens to its detail, so the
     // page reads in one glance. The first step starts open; on the thanks screen all do.
     function answerBlock(openAll, noneOpen) {
@@ -554,6 +661,11 @@
           ]));
         }
         body.appendChild(el('p', {}, [el('a', { 'class': 'nl-plan-step-link', href: st.href, target: '_blank', rel: 'noopener', text: 'Read the guide' })]));
+        var pro = PROS[st.pro];
+        if (pro) body.appendChild(el('p', { 'class': 'nl-plan-who' }, whoCanHelp(pro)));
+        // Once the request is in, the emailed plan takes the next one.
+        if (s.screen === 'answer') body.appendChild(el('button', { type: 'button', 'class': 'nl-btn nl-btn-ghost nl-plan-help',
+          text: pro ? 'Help me find ' + pro[2] : 'Get help with this step', on: { click: function () { choose('help', i + 1); } } }));
         var d = el('details', (openAll || (i === 0 && !noneOpen)) ? { open: '' } : {}, [
           el('summary', {}, [el('span', { 'class': 'nl-plan-step-n', text: String(i + 1) }), el('span', { text: st.title })]), body
         ]);
@@ -583,23 +695,13 @@
         // A summary short enough to fit needs no Read more.
         requestAnimationFrame(function () { if (sum.scrollHeight <= sum.clientHeight + 1) more.hidden = true; });
       }
-      // The kind of person the first step needs, named so the family knows who they
-      // are asking for: [who, what they do, button words].
-      var PROS = {
-        'care manager': ['a geriatric care manager', 'who plans care and helps you talk with doctors', 'a care manager', 'care-manager'],
-        'home care agency': ['a home care agency', 'which sends aides to help at home', 'a home care agency', 'home-care'],
-        'contractor': ['a home modification contractor', 'who makes changes to the house', 'a contractor', 'contractor'],
-        'handyman': ['a handyman who does accessibility work', 'for smaller jobs like grab bars and railings', 'a handyman', 'handyman'],
-        'benefits specialist': ['a benefits specialist', 'who helps with programs, bills and benefit forms', 'a benefits specialist', 'benefits'],
-        'elder law attorney': ['an elder law attorney', 'for wills, proxies and trusts', 'an attorney', 'attorney']
-      };
-      var pro = s.brief && PROS[s.brief.professional];
+      var first = s.answer && s.answer.steps && s.answer.steps[0];
+      var pro = PROS[(first && first.pro) || (s.brief && s.brief.professional)];
       var btns, local = localLine(pro);
-      function choose(path) { s.path = path; gtagEv('flow_path', { path: path }); go('contact'); }
       var cta = el('div', { 'class': 'nl-plan-cta' }, [
         el('p', { 'class': 'nl-plan-cta-k', text: 'Your first step' }),
-        el('h2', { 'class': 'nl-plan-cta-h', text: (s.answer && s.answer.steps && s.answer.steps[0] ? s.answer.steps[0].title : 'Your first step') }),
-        pro ? el('p', {}, ['Who can help: ', el('a', { href: '../who-helps/#' + pro[3], target: '_blank', rel: 'noopener' }, [el('strong', { text: pro[0] })]), ', ' + pro[1] + '. We can help you find one near you, free.'])
+        el('h2', { 'class': 'nl-plan-cta-h', text: first ? first.title : 'Your first step' }),
+        pro ? el('p', {}, whoCanHelp(pro).concat(' We can help you find one near you, free.'))
           : el('p', { text: 'Want help getting it done? We can help, free and with no obligation.' }),
         local,
         btns = el('div', { 'class': 'nl-plan-cta-btns' }, [
@@ -613,7 +715,7 @@
         if (l && btns.parentNode === cta) cta.insertBefore(l, btns);
       });
       screen('Here is where to start', [a, cta,
-        el('h2', { 'class': 'nl-plan-steps-h', text: 'The whole plan, step by step' }), list]);
+        el('h2', { 'class': 'nl-plan-steps-h', text: 'The whole plan, step by step' }), list, planTools()]);
     }
 
     // ---------- town pages by ZIP ----------
@@ -691,6 +793,7 @@
           <a href="../readiness/">Readiness check</a>
           <a href="../benefits-check/">Benefits check</a>
           <a href="../bathroom-check/">Bathroom check</a>
+          <a href="../guides/coming-home-from-the-hospital/">Coming home from the hospital</a>
           <a href="../adu-planner/">ADU planner</a>
           <a href="../ramp-calculator/">Ramp calculator</a>
           <a href="../bathroom-measurements/">Bathroom measurements</a>

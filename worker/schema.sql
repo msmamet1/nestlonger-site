@@ -214,3 +214,23 @@ CREATE TABLE IF NOT EXISTS searches (
   times  INTEGER NOT NULL DEFAULT 1,
   PRIMARY KEY (day, words, found, opened)
 );
+
+-- Links a family makes to share a plan (added 2026-12-23). The Worker also creates this
+-- table and the next on first use. token_hash and off_hash are SHA-256 of random tokens,
+-- the first in the link and the second held by the family to turn it off. plan holds the
+-- steps only. profile_id is empty until the family leaves an email. The daily run deletes
+-- expired rows.
+-- Rollback: DROP TABLE plan_shares;
+CREATE TABLE IF NOT EXISTS plan_shares (
+  token_hash TEXT PRIMARY KEY, off_hash TEXT NOT NULL, profile_id INTEGER, plan TEXT NOT NULL,
+  created_at TEXT NOT NULL, expires_at TEXT NOT NULL
+);
+
+-- What happens with a plan after it is emailed (added 2026-12-23). done: the ticked steps,
+-- counted from 1. checkins: 1 when they asked for the monthly email. next_send: when the
+-- next one is due. sent: how many went out, six at most.
+-- Rollback: DROP TABLE plan_followups;
+CREATE TABLE IF NOT EXISTS plan_followups (
+  profile_id INTEGER PRIMARY KEY, done TEXT NOT NULL DEFAULT '[]', checkins INTEGER NOT NULL DEFAULT 0,
+  next_send TEXT, sent INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL
+);
