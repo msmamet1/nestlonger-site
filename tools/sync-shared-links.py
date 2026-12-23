@@ -78,6 +78,7 @@ FOOTER_COLS = [
         ("readiness/", "Readiness check"),
         ("benefits-check/", "Benefits check"),
         ("bathroom-check/", "Bathroom check"),
+        ("guides/coming-home-from-the-hospital/", "Coming home from the hospital"),
         ("adu-planner/", "ADU planner"),
         ("ramp-calculator/", "Ramp calculator"),
         ("bathroom-measurements/", "Bathroom measurements"),

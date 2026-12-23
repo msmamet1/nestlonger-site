@@ -163,6 +163,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/coming-home-from-the-hospital/index.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/handrails/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

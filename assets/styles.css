@@ -2273,12 +2273,30 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-plan-count { margin: var(--nl-space-m) 0; font-weight: 600; }
 .nl-plan-gone { margin: 0 0 var(--nl-space-l); padding: var(--nl-space-m); background: var(--nl-sage-light); border-radius: var(--nl-radius-m); }
 
+/* ===== COMING HOME LIST ===== */
+.nl-ch-form { margin: 0 0 var(--nl-space-xl); }
+.nl-ch-form[hidden], .nl-ch [hidden] { display: none; }
+.nl-ch-asks { border: 0; padding: 0; margin: 0 0 var(--nl-space-m); }
+.nl-ch-asks .nl-check { padding: 6px 0; min-height: 44px; align-items: center; }
+#nl-ch-out { outline: none; scroll-margin-top: 96px; }
+.nl-post-body .nl-ch-count { margin: 0 0 var(--nl-space-m); font-weight: 600; }
+.nl-ch-tools { margin: 0 0 var(--nl-space-l); }
+.nl-ch-group { margin: 0 0 var(--nl-space-l); }
+.nl-post-body .nl-ch-group h2 { margin-top: 0; margin-bottom: var(--nl-space-xs); }
+.nl-post-body .nl-ch-due { margin: 0 0 var(--nl-space-s); font-size: var(--nl-type-small); font-weight: 600; color: var(--nl-sage-dark); }
+.nl-post-body .is-live .nl-ch-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--nl-border); }
+.nl-post-body .is-live .nl-ch-list li { display: grid; grid-template-columns: 44px 1fr; margin: 0; padding: 0; border-bottom: 1px solid var(--nl-border); }
+.nl-post-body .is-live .nl-ch-list li[hidden] { display: none; }
+.is-live .nl-ch-list li > div { padding: 12px 0; line-height: 1.55; }
+.is-live .nl-ch-list .nl-plan-tick { min-height: 48px; align-items: flex-start; padding-top: 13px; }
+.is-live .nl-ch-list li.is-done > div { color: var(--nl-mid); text-decoration: line-through; }
+
 /* ===== PRINT =====
    Paper gets the page itself: no menus, buttons or bands. A plan prints with every step
    open and each guide's address written out. */
 @media print {
   .nl-nav, .nl-footer, .nl-skip, .nl-email-cta, .nl-start-bar, .nl-start-back, .nl-start-skip, .nl-start-acct,
-  .nl-btn, .nl-link-btn, .nl-plan-more, .nl-plan-share, .nl-plan-checkins, .nl-plan-cta-local { display: none !important; }
+  .nl-btn, .nl-link-btn, .nl-plan-more, .nl-plan-share, .nl-plan-checkins, .nl-plan-cta-local, .nl-ch-form, .nl-rd-cta { display: none !important; }
   body { background: white; color: black; }
   .nl-form-page, .nl-start .nl-form-inner { padding: 0; max-width: none; }
   .nl-start-summary.is-folded { display: block; overflow: visible; }
