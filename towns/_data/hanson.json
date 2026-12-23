@@ -100,5 +100,15 @@
       "name": "Office of the Attorney General, decision on the Hanson Annual Town Meeting of May 5, 2025, Case 11796, Article 22 (Accessory Dwelling Units) partly approved October 16, 2025, with the Planning Board's text of Section VI.B.1h as voted",
       "url": "https://www.hanson-ma.gov/sites/g/files/vyhlif3231/f/uploads/ag_ltr_and_bylaw_with_edits.pdf"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building Department",
+    "address": "Town Hall, second floor, 542 Liberty Street",
+    "phone": "781-293-5503",
+    "hours": "Monday, Wednesday and Thursday 8:00 am to 5:00 pm; Tuesday to 6:00 pm; closed Friday",
+    "permit_name": "PermitEyes",
+    "permit_url": "https://permiteyes.us/hanson/loginuser.php",
+    "src": "https://www.hanson-ma.gov/hanson-building-department",
+    "checked": "2026-12-23"
+  }
 }

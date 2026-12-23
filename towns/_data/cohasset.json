@@ -86,5 +86,16 @@
       "name": "Town of Cohasset, Code, Chapter 300 Zoning, Section 300-2.1, Definitions (accessory dwelling unit)",
       "url": "https://ecode360.com/47005599"
     }
-  ]
+  ],
+  "office": {
+    "name": "Building and Inspections",
+    "address": "Town Hall, 41 Highland Avenue",
+    "phone": "781-383-4100 ext. 5100",
+    "inspector_hours": "Monday to Thursday 8:30 to 10:00 am and 2:00 to 4:30 pm; Friday 8:30 to 10:00 am",
+    "permit_name": "PermitEyes",
+    "permit_url": "https://permiteyes.us/cohasset/loginuser.php",
+    "filing": "The town also asks for paper plans for the Building Commissioner to review.",
+    "src": "https://www.cohassetma.gov/163/Building-Inspections",
+    "checked": "2026-12-23"
+  }
 }

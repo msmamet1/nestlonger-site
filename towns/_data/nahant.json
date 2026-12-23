@@ -66,5 +66,16 @@
       "name": "Town of Nahant, Zoning Bylaws, updated March 11, 2026 (table of contents, Section 15, Rev. ATM 5-17-2025)",
       "url": "https://nahant.org/wp-content/uploads/2023/01/ZONING-BYLAWS-2025_.pdf"
     }
-  ]
+  ],
+  "office": {
+    "name": "Inspectional Services",
+    "address": "Town Hall, 334 Nahant Road",
+    "phone": "781-581-5263",
+    "hours": "Monday to Thursday 7:30 am to 4:00 pm; Friday to 12:30 pm",
+    "permit_name": "GovWell",
+    "permit_url": "https://app.govwell.com/nahant-ma",
+    "filing": "The town no longer takes new applications in its older system, Permit Pro.",
+    "src": "https://nahant.org/inspections/",
+    "checked": "2026-12-23"
+  }
 }
