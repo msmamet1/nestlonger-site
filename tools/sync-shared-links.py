@@ -47,7 +47,7 @@ EXTRA = [ROOT / "tools" / "blog-post.tmpl.html"]
 NAV_LINKS = [
     ("grab-bars.html", "Grab bars"),
     ("bathroom-safety.html", "Bathroom safety"),
-    ("adus.html", "ADUs"),
+    ("in-home-care.html", "Care"),
     ("paying-for-it.html", "Paying for it"),
     ("index.html#tools", "Free tools"),
     ("blog/", "Blog"),
@@ -61,13 +61,17 @@ FOOTER_COLS = [
         ("grab-bars.html", "Grab bars"),
         ("bathroom-safety.html", "Bathroom safety"),
         ("stairlifts-ramps.html", "Stair lifts and ramps"),
+        ("aging-in-place-modifications/", "Changes room by room"),
         ("adus.html", "ADUs"),
         ("towns/", "Town ADU rules"),
         ("adu-permits/", "ADU permit data"),
         ("contractors/", "Check a contractor"),
     ])],
     [("The money", [("paying-for-it.html", "Paying for it")]),
-     ("The care", [("in-home-care.html", "In-home care")]),
+     ("The care", [
+         ("in-home-care.html", "In-home care"),
+         ("who-helps/", "Who helps your family"),
+     ]),
      ("The paperwork", [("paperwork.html", "The paperwork")])],
     [("Free tools", [
         ("readiness/", "Readiness check"),
