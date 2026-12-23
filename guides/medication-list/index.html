@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Medicine list and emergency sheet to print, free, NestLonger</title>
+  <meta name="robots" content="noindex" />
+  <meta name="nl-release" content="staged" />
+  <meta name="nl-guide" content="care|Medicine list and emergency sheet|Type in the medicines, allergies and doctors, then print a sheet for the fridge and a card for the wallet." />
+  <meta name="description" content="Type in a parent’s medicines, allergies and doctors, then print a full sheet for the fridge and a card for the wallet. What you type stays on your device." />
+  <link rel="canonical" href="https://www.nestlonger.com/guides/medication-list/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.nestlonger.com/guides/medication-list/" />
+  <meta property="og:title" content="Medicine list and emergency sheet" />
+  <meta property="og:description" content="Type in a parent’s medicines, allergies and doctors, then print a full sheet for the fridge and a card for the wallet. What you type stays on your device." />
+  <meta property="og:site_name" content="NestLonger" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Medicine list and emergency sheet" />
+  <meta name="twitter:description" content="Type in a parent’s medicines, allergies and doctors, then print a full sheet for the fridge and a card for the wallet. What you type stays on your device." />
+
+  <link rel="icon" type="image/png" href="../../assets/favicon.png" />
+  <link rel="preload" href="../../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../assets/styles.css?v=60c4efa1eb" />
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse/i.test(navigator.userAgent) || !/AppleWebKit|Firefox/.test(navigator.userAgent)) window['ga-disable-G-D2CB1LRG5P'] = true;
+    gtag('config', 'G-D2CB1LRG5P');
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.nestlonger.com/guides/medication-list/#webpage",
+      "url": "https://www.nestlonger.com/guides/medication-list/",
+      "name": "Medicine list and emergency sheet",
+      "description": "Type in a parent’s medicines, allergies and doctors, then print a full sheet for the fridge and a card for the wallet. What you type stays on your device.",
+      "isPartOf": {
+        "@id": "https://www.nestlonger.com/#website"
+      },
+      "publisher": {
+        "@id": "https://www.nestlonger.com/#organization"
+      },
+      "citation": [
+        "https://www.nia.nih.gov/health/medicines-and-medication-management/taking-medicines-safely-you-age",
+        "https://www.nia.nih.gov/sites/default/files/2023-05/managing-medications-and-supplements-worksheet.pdf",
+        "https://www.fda.gov/drugs/safe-disposal-medicines/disposal-unused-medicines-what-you-should-know",
+        "https://actoncoa.com/166/Services-Offered",
+        "https://www.concordma.gov/933/File-of-Life",
+        "https://www.bedfordma.gov/558/Home-Safety",
+        "https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/outreach_and_social_services.php"
+      ],
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.nestlonger.com/guides/medication-list/#faq",
+      "isPartOf": {
+        "@id": "https://www.nestlonger.com/guides/medication-list/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What should my parent do about a missed dose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Call the pharmacist, and don’t take extra to catch up without asking. The National Institute on Aging puts “If I forget to take my medicine, what should I do?” on its list of questions for the pharmacist, because the answer depends on the medicine. Ask it for each new prescription and write the answer in the concerns column."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do we help a parent who mixes up pills?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with one place and one routine. The National Institute on Aging suggests tying pills to meals or bedtime, and using charts, calendars, weekly pill boxes, timers or a phone reminder. It also says to learn to tell the pills apart by size, shape, color or the number on them, and never to take medicine in the dark. If mix-ups go on, tell the doctor and ask whether every medicine is still needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do we do with old medicines?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Take them to a drug take-back site, such as a pharmacy or police station that has one, or use a prepaid mail-back envelope. The FDA calls take-back the best way to dispose of “most types” of unused medicine. With neither at hand, check the FDA’s flush list; what isn’t on it can go in the trash by the steps on its page."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    .nl-ml-med { border-top: 1px solid var(--nl-border); padding-top: var(--nl-space-m); margin-bottom: var(--nl-space-m); }
+    .nl-ml-med:first-child { border-top: 0; padding-top: 0; }
+    .nl-ml-med .nl-field, .nl-ml-med .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-ml-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--nl-space-m); }
+    .nl-ml-top { display: flex; justify-content: space-between; align-items: center; min-height: 32px; }
+    .nl-post-body .nl-ml-top p { margin: 0; font-weight: 600; }
+    .nl-ml-link { background: none; border: 0; padding: 12px 0; min-height: 44px; color: var(--nl-sage-dark); font: inherit; font-size: var(--nl-type-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .nl-ml-more summary { min-height: 44px; padding: 10px 0; color: var(--nl-sage-dark); font-size: var(--nl-type-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .nl-post-body .nl-ml-part { margin-top: var(--nl-space-xl); }
+    .nl-post-body .nl-ml-private { font-size: var(--nl-type-small); margin: 0 0 var(--nl-space-m); }
+    .nl-ml-form { margin-bottom: var(--nl-space-xl); }
+    .nl-ml-form[hidden] { display: none; }
+    .nl-ml-sheet { margin-bottom: var(--nl-space-xl); overflow-x: auto; }
+    .nl-ml-sheet table { font-size: var(--nl-type-fine); min-width: 640px; }
+    .nl-post-body .nl-ml-sheet td { height: 34px; }
+    .nl-post-body .nl-ml-sheet th, .nl-post-body .nl-ml-sheet td { border: 1px solid var(--nl-border); padding: 6px; vertical-align: top; overflow-wrap: anywhere; }
+    .nl-ml-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--nl-space-s); margin: 0 0 var(--nl-space-m); }
+    .nl-ml-box { border: 1px solid var(--nl-border); padding: 6px 8px; min-height: 52px; font-size: var(--nl-type-fine); overflow-wrap: anywhere; }
+    .nl-ml-box b { display: block; font-weight: 600; }
+    .nl-ml-box span { white-space: pre-line; }
+    .nl-ml-on .nl-ml-sheet { display: none; }
+    .nl-ml-card { display: none; }
+    @media print {
+      @page { margin: 0.5in; }
+      .nl-email-cta, .nl-eyebrow, .nl-blog-h1, .nl-blog-lede, .nl-post-body > :not(.nl-ml-sheet):not(.nl-ml-card), .nl-post-faq, .nl-post-sources { display: none !important; }
+      .nl-blog, .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
+      .nl-ml-on .nl-ml-sheet { display: block; }
+      .nl-ml-sheet { margin: 0; overflow: visible; font-size: 10pt; line-height: 1.3; }
+      .nl-post-body .nl-ml-sheet h2 { font-size: 15pt; margin: 0 0 6pt; }
+      .nl-post-body .nl-ml-sheet table { min-width: 0; width: 100%; table-layout: fixed; font-size: 9pt; }
+      .nl-ml-sheet th:first-child { width: 20%; }
+      .nl-post-body .nl-ml-sheet td { height: 0.42in; }
+      .nl-post-body .nl-ml-sheet th, .nl-post-body .nl-ml-sheet td { padding: 3pt 4pt; border-color: #777; }
+      .nl-ml-boxes { gap: 4pt; margin-bottom: 8pt; }
+      .nl-ml-box { min-height: 0.45in; font-size: 10pt; padding: 3pt 5pt; border-color: #777; }
+      .nl-ml-sheet tr, .nl-ml-box { break-inside: avoid; }
+      .nl-post-body .nl-ml-foot { font-size: 8.5pt; margin: 6pt 0 0; }
+      .nl-ml-wallet .nl-ml-sheet { display: none !important; }
+      .nl-ml-wallet .nl-ml-card { display: block; width: 3.5in; border: 1px dashed #777; font-size: 7.5pt; line-height: 1.25; overflow-wrap: anywhere; }
+      .nl-ml-card > div { min-height: 2in; padding: 0.1in 0.12in; }
+      .nl-ml-card > div + div { border-top: 1px dotted #777; }
+      .nl-post-body .nl-ml-card p { margin: 0 0 2pt; }
+      .nl-post-body .nl-ml-card ul { margin: 0; padding: 0; list-style: none; }
+      .nl-post-body .nl-ml-card li + li { margin-top: 1pt; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="nl-skip" href="#main">Skip to content</a>
+
+  <header class="nl-nav">
+    <div class="nl-nav-inner">
+      <a href="../../index.html" class="nl-wordmark" aria-label="NestLonger">Nest<span>Longer</span></a>
+      <nav class="nl-nav-links">
+        <a href="../../grab-bars.html">Grab bars</a>
+        <a href="../../bathroom-safety.html">Bathroom safety</a>
+        <a href="../../in-home-care.html">Care</a>
+        <a href="../../paying-for-it.html">Paying for it</a>
+        <a href="../../index.html#tools">Free tools</a>
+        <a href="../../blog/">Blog</a>
+        <a href="../../search/" class="nl-nav-search" aria-label="Search the site"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M11.8 11.8 16.5 16.5"/></svg></a>
+        <a href="../../start/?src=guide-medication-list" class="nl-btn nl-btn-primary nl-btn-sm">Get a free plan</a>
+        <details class="nl-nav-mobile">
+          <summary aria-label="Menu"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg></summary>
+          <div class="nl-nav-mobile-panel">
+          <a href="../../search/" class="nl-nav-search-row"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M11.8 11.8 16.5 16.5"/></svg>Search</a>
+          <a href="../../grab-bars.html">Grab bars</a>
+          <a href="../../bathroom-safety.html">Bathroom safety</a>
+          <a href="../../in-home-care.html">Care</a>
+          <a href="../../paying-for-it.html">Paying for it</a>
+          <a href="../../index.html#tools">Free tools</a>
+          <a href="../../blog/">Blog</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+  <article class="nl-blog">
+    <div class="nl-blog-inner">
+      <div class="nl-eyebrow"><a href="../../in-home-care.html">In-home care</a> · Free tool</div>
+      <h1 class="nl-blog-h1">Medicine list and emergency sheet</h1>
+      <p class="nl-blog-lede">Fill in what your parent takes, then print a sheet for the fridge and a card for the wallet.</p>
+
+      <div class="nl-post-body">
+        <div id="nl-ml-form" class="nl-form-card nl-ml-form" role="group" aria-label="Medicine list and emergency sheet" hidden>
+          <p class="nl-ml-private">What you type stays on this device. We never see it.</p>
+          <div id="nl-ml-meds">
+            <div class="nl-ml-med">
+              <div class="nl-ml-top"><p>Medicine <span class="nl-ml-n">1</span></p><button type="button" class="nl-ml-link" data-remove>Remove</button></div>
+              <div class="nl-field"><label class="nl-label">Name, from the bottle</label><input class="nl-input" type="text" data-med="name" autocomplete="off" autocapitalize="off" spellcheck="false" /></div>
+              <div class="nl-ml-pair">
+                <div class="nl-field"><label class="nl-label">Dose</label><input class="nl-input" type="text" data-med="dose" autocomplete="off" /></div>
+                <div class="nl-field"><!-- claim-ok: form label --><label class="nl-label">When and how often</label><input class="nl-input" type="text" data-med="when" autocomplete="off" /></div>
+              </div>
+              <div class="nl-field"><label class="nl-label">What it’s for</label><input class="nl-input" type="text" data-med="why" autocomplete="off" /></div>
+              <details class="nl-ml-more"><summary>Add the doctor, start date, color or concerns</summary>
+                <div class="nl-ml-pair">
+                  <div class="nl-field"><label class="nl-label">Who prescribed it</label><input class="nl-input" type="text" data-med="who" autocomplete="off" /></div>
+                  <div class="nl-field"><label class="nl-label">Date started</label><input class="nl-input" type="text" data-med="since" autocomplete="off" /></div>
+                  <div class="nl-field"><label class="nl-label">Color or shape</label><input class="nl-input" type="text" data-med="look" autocomplete="off" /></div>
+                  <div class="nl-field"><label class="nl-label">Concerns</label><input class="nl-input" type="text" data-med="worry" autocomplete="off" /></div>
+                </div>
+              </details>
+            </div>
+          </div>
+          <button type="button" class="nl-btn nl-btn-ghost" id="nl-ml-add">Add another medicine</button>
+
+          <h2 class="nl-ml-part">For an emergency</h2>
+          <p>Fill in what you know. Nothing here is required.</p>
+          <div class="nl-ml-pair">
+          <div class="nl-field">
+            <label class="nl-label" for="nl-ml-name">Parent’s name</label>
+            <input class="nl-input" type="text" id="nl-ml-name" data-in="name" autocomplete="off" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="nl-ml-born">Date of birth</label>
+            <input class="nl-input" type="text" id="nl-ml-born" data-in="born" autocomplete="off" />
+          </div>
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="nl-ml-allergies">Allergies</label>
+            <input class="nl-input" type="text" id="nl-ml-allergies" data-in="allergies" autocomplete="off" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="nl-ml-conditions">Health conditions</label>
+            <textarea class="nl-textarea" id="nl-ml-conditions" data-in="conditions" rows="2" autocomplete="off"></textarea>
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="nl-ml-doctors">Doctors, with phone numbers</label>
+            <textarea class="nl-textarea" id="nl-ml-doctors" data-in="doctors" rows="2" autocomplete="off"></textarea>
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="nl-ml-pharmacy">Pharmacy, with phone number</label>
+            <input class="nl-input" type="text" id="nl-ml-pharmacy" data-in="pharmacy" autocomplete="off" />
+          </div>
+          <div class="nl-ml-pair">
+          <div class="nl-field">
+            <label class="nl-label" for="nl-ml-call1">Call first: name and phone</label>
+            <input class="nl-input" type="text" id="nl-ml-call1" data-in="call1" autocomplete="off" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="nl-ml-call2">Call second: name and phone</label>
+            <input class="nl-input" type="text" id="nl-ml-call2" data-in="call2" autocomplete="off" />
+          </div>
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="nl-ml-plan">Health plan name</label>
+            <input class="nl-input" type="text" id="nl-ml-plan" aria-describedby="nl-ml-plan-h" data-in="plan" autocomplete="off" />
+            <p class="nl-field-help" id="nl-ml-plan-h">The name only. Leave member and Social Security numbers off a sheet that hangs on the fridge.</p>
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="nl-ml-proxy">Where the health care proxy form is kept</label>
+            <input class="nl-input" type="text" id="nl-ml-proxy" data-in="proxy" autocomplete="off" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="nl-ml-know">Anything a stranger should know</label>
+            <input class="nl-input" type="text" id="nl-ml-know" aria-describedby="nl-ml-know-h" data-in="know" autocomplete="off" />
+            <p class="nl-field-help" id="nl-ml-know-h">For example: hard of hearing, or the dog is friendly.</p>
+          </div>
+
+          <div class="nl-plan-cta-btns">
+            <button type="button" class="nl-btn nl-btn-primary" id="nl-ml-print">Print the full sheet</button>
+            <button type="button" class="nl-btn nl-btn-ghost" id="nl-ml-wallet">Print a wallet card</button>
+          </div>
+          <label class="nl-check"><input type="checkbox" id="nl-ml-keep" /><span>Keep this on this device so I can update it</span></label>
+          <p class="nl-field-help">On a shared computer, leave this off.</p>
+          <button type="button" class="nl-ml-link" id="nl-ml-erase">Erase it</button>
+          <p class="nl-start-hint" id="nl-ml-said" role="status"></p>
+        </div>
+
+        <div class="nl-ml-sheet" id="nl-ml-sheet">
+          <h2>Medicine list and emergency sheet</h2>
+          <div class="nl-ml-boxes">
+            <div class="nl-ml-box" data-out="name"><b>Name</b><span></span></div>
+            <div class="nl-ml-box" data-out="born"><b>Date of birth</b><span></span></div>
+            <div class="nl-ml-box" data-out="allergies"><b>Allergies</b><span></span></div>
+            <div class="nl-ml-box" data-out="conditions"><b>Conditions</b><span></span></div>
+            <div class="nl-ml-box" data-out="doctors"><b>Doctors, with phone</b><span></span></div>
+            <div class="nl-ml-box" data-out="pharmacy"><b>Pharmacy, with phone</b><span></span></div>
+            <div class="nl-ml-box" data-out="call1"><b>Call first</b><span></span></div>
+            <div class="nl-ml-box" data-out="call2"><b>Call second</b><span></span></div>
+            <div class="nl-ml-box" data-out="plan"><b>Health plan</b><span></span></div>
+            <div class="nl-ml-box" data-out="proxy"><b>Health care proxy form is kept</b><span></span></div>
+            <div class="nl-ml-box" data-out="know"><b>Good to know</b><span></span></div>
+          </div>
+          <table>
+            <thead><tr><th scope="col">Name of medicine or supplement</th><th scope="col">What it’s for</th><th scope="col">Dose</th><th scope="col">When and how often</th><th scope="col">Date started</th><th scope="col">Color or shape</th><th scope="col">Who prescribed it</th><th scope="col">Concerns</th></tr></thead><!-- claim-ok: column names from the linked NIA worksheet -->
+            <tbody id="nl-ml-rows">
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <p class="nl-ml-foot">Filled in on <span class="nl-ml-date">____________</span>. Check this list with the doctor or pharmacist. www.nestlonger.com/guides/medication-list/</p>
+        </div>
+
+        <div class="nl-ml-card" id="nl-ml-card">
+          <div>
+            <p><b data-card="name"></b> <span data-card="born"></span></p>
+            <p><b>Allergies:</b> <span data-card="allergies"></span></p>
+            <p><b>Conditions:</b> <span data-card="conditions"></span></p>
+            <p><b>Call first:</b> <span data-card="call1"></span></p>
+            <p><b>Call second:</b> <span data-card="call2"></span></p>
+          </div>
+          <div>
+            <p><b>Medicines</b>, filled in on <span class="nl-ml-date"></span></p>
+            <ul id="nl-ml-small"></ul>
+            <p>Check this list with the doctor or pharmacist.</p>
+          </div>
+        </div>
+
+        <h2 id="how">How to fill it in</h2>
+        <ol>
+          <li>Put every bottle on the table: prescriptions, over-the-counter medicines, vitamins and supplements. They all go on the list.<sup><a href="#src-1">[1]</a></sup></li>
+          <li>Copy the words from the bottle: the name, the amount and the times. For a prescription, add the doctor who ordered it and what it’s for.<sup><a href="#src-1">[1]</a></sup></li>
+          <li>Show the list to everyone who treats your parent. The National Institute on Aging names dentists and physical therapists too.<sup><a href="#src-1">[1]</a></sup></li>
+          <li>Keep one copy in a safe place at home and one in a wallet or purse.<sup><a href="#src-1">[1]</a></sup></li>
+          <li>When a medicine changes, change the list that day and print both again.</li>
+        </ol>
+        <p>Your parent just came home from a hospital stay? Match the bottles against the hospital’s new list first. Here is <a href="../coming-home-from-the-hospital/">what else to do that week</a>.</p>
+
+        <h2 id="abbreviations">What the letters on the label mean</h2>
+        <table>
+          <thead><tr><th scope="col">On the label</th><th scope="col">In plain words<sup><a href="#src-1">[1]</a></sup></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">prn</th><td>as needed</td></tr>
+            <tr><th scope="row">qd</th><td>every day</td></tr>
+            <tr><th scope="row">bid</th><td>twice a day</td></tr>
+            <tr><th scope="row">tid</th><td>three times a day</td></tr>
+            <tr><th scope="row">qid</th><td>four times a day</td></tr>
+            <tr><th scope="row">ac</th><td>before meals</td></tr>
+            <tr><th scope="row">pc</th><td>after meals</td></tr>
+            <tr><th scope="row">hs</th><td>at bedtime</td></tr>
+            <tr><th scope="row">po</th><td>by mouth</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="where">Where to keep it</h2>
+        <p>Put the full sheet on the refrigerator door. Concord’s Council on Aging says emergency crews know to look there for a File of Life, a red magnetic holder with a medical history, a medicine list and contacts inside.<sup><a href="#src-5">[5]</a></sup> These Councils on Aging say they give out the File of Life. Anywhere else in Massachusetts, call the town’s Council on Aging and ask.</p>
+        <!-- nl-towns -->
+        <table>
+          <thead><tr><th scope="col">Town</th><th scope="col">What to ask for</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../../who-helps/acton.html">Acton</a></td><td>Wallet and refrigerator cards. <a style="white-space:nowrap" href="tel:+19789296652">(978) 929-6652</a><sup><a href="#src-4">[4]</a></sup></td></tr>
+            <tr><td>Bedford</td><td>The refrigerator magnet. <a style="white-space:nowrap" href="tel:+17812756825">(781) 275-6825</a><sup><a href="#src-6">[6]</a></sup></td></tr>
+            <tr><td>Concord</td><td>A large set for the refrigerator and a small one for a wallet, free. <a style="white-space:nowrap" href="tel:+19783183020">(978) 318-3020</a><sup><a href="#src-5">[5]</a></sup></td></tr>
+            <tr><td>Hopkinton</td><td>The File of Life, through the outreach staff. <a style="white-space:nowrap" href="tel:+15084979730">(508) 497-9730</a><sup><a href="#src-7">[7]</a></sup></td></tr>
+          </tbody>
+        </table>
+        <!-- /nl-towns -->
+        <p>The sheet asks where the health care proxy form is kept, so nobody has to hunt for it. If there isn’t one yet, <a href="../../paperwork.html#health-care-proxy-form">here is the Massachusetts form</a>.</p>
+
+        <div class="nl-rd-cta">
+          <p class="nl-rd-cta-h">More on your mind than the medicines?</p>
+          <p>Answer a few questions about your parent and the house. You get the next steps in order, and who can help with each one. Nothing you typed on this page goes along.</p>
+          <a href="../../start/?src=guide-medication-list" class="nl-btn nl-btn-primary">Get a free plan</a>
+        </div>
+      </div>
+
+      <section class="nl-post-faq">
+        <h2>Common questions</h2>
+        <div class="nl-faq-list">
+          <details class="nl-faq-item" id="faq-what-should-my-parent-do-about-a-missed-dose">
+            <summary><h3 class="nl-faq-q">What should my parent do about a missed dose?</h3></summary>
+            <p class="nl-faq-a">Call the pharmacist, and don’t take extra to catch up without asking. The National Institute on Aging puts “If I forget to take my medicine, what should I do?” on its list of questions for the pharmacist, because the answer depends on the medicine.<sup><a href="#src-1">[1]</a></sup> Ask it for each new prescription and write the answer in the concerns column.</p>
+          </details>
+          <details class="nl-faq-item" id="faq-how-do-we-help-a-parent-who-mixes-up-pills">
+            <summary><h3 class="nl-faq-q">How do we help a parent who mixes up pills?</h3></summary>
+            <p class="nl-faq-a">Start with one place and one routine. The National Institute on Aging suggests tying pills to meals or bedtime, and using charts, calendars, weekly pill boxes, timers or a phone reminder. It also says to learn to tell the pills apart by size, shape, color or the number on them, and never to take medicine in the dark.<sup><a href="#src-1">[1]</a></sup> If mix-ups go on, tell the doctor and ask whether every medicine is still needed.</p>
+          </details>
+          <details class="nl-faq-item" id="faq-what-do-we-do-with-old-medicines">
+            <summary><h3 class="nl-faq-q">What do we do with old medicines?</h3></summary>
+            <p class="nl-faq-a">Take them to a drug take-back site, such as a pharmacy or police station that has one, or use a prepaid mail-back envelope. The FDA calls take-back the best way to dispose of “most types” of unused medicine.<!-- claim-ok: quoted from the linked FDA page --> With neither at hand, check the FDA’s flush list; what isn’t on it can go in the trash by the steps on its page.<sup><a href="#src-3">[3]</a></sup></p>
+          </details>
+        </div>
+      </section>
+
+      <div class="nl-post-sources">
+        <h2>Sources</h2>
+        <ol>
+          <li id="src-1"><a href="https://www.nia.nih.gov/health/medicines-and-medication-management/taking-medicines-safely-you-age">National Institute on Aging, "Taking Medicines Safely as You Age", nia.nih.gov</a>, content reviewed September 22, 2022, read December 23, 2026.</li>
+          <li id="src-2"><a href="https://www.nia.nih.gov/sites/default/files/2023-05/managing-medications-and-supplements-worksheet.pdf">National Institute on Aging, "Worksheet: Managing Medications and Supplements" (PDF), nia.nih.gov</a>, the source of the columns on the sheet, read December 23, 2026.</li>
+          <li id="src-3"><a href="https://www.fda.gov/drugs/safe-disposal-medicines/disposal-unused-medicines-what-you-should-know">U.S. Food and Drug Administration, "Disposal of Unused Medicines: What You Should Know", fda.gov</a>, current as of October 31, 2024, read December 23, 2026.</li>
+          <li id="src-4"><a href="https://actoncoa.com/166/Services-Offered">Acton Council on Aging, "Services Offered", actoncoa.com</a>, read December 23, 2026.</li>
+          <li id="src-5"><a href="https://www.concordma.gov/933/File-of-Life">Town of Concord, "File of Life", concordma.gov</a>, read December 23, 2026.</li>
+          <li id="src-6"><a href="https://www.bedfordma.gov/558/Home-Safety">Town of Bedford, "Home Safety", bedfordma.gov</a>, read December 23, 2026.</li>
+          <li id="src-7"><a href="https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/outreach_and_social_services.php">Town of Hopkinton, "Outreach and Social Services", hopkintonma.gov</a>, read December 23, 2026.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <script>
+    // Everything typed here stays in the page. It is written to this device only while the
+    // keep box is ticked, and the two GA4 events carry a count of medicines and no words.
+    (function () {
+      var form = document.getElementById('nl-ml-form'), meds = document.getElementById('nl-ml-meds');
+      if (!form || !meds) return;
+      var KEY = 'nl_medicine_list_v1', COLS = ['name', 'why', 'dose', 'when', 'since', 'look', 'who', 'worry'];
+      var body = document.body, keep = document.getElementById('nl-ml-keep'), said = document.getElementById('nl-ml-said');
+      var rows = document.getElementById('nl-ml-rows'), blank = meds.firstElementChild.cloneNode(true), next = 0;
+      function each(root, sel, fn) { [].forEach.call(root.querySelectorAll(sel), fn); }
+
+      function dress(card) {
+        each(card, '.nl-field', function (f) {
+          var input = f.querySelector('input');
+          input.id = 'nl-ml-m' + (next++);
+          f.querySelector('label').htmlFor = input.id;
+        });
+      }
+      function number() {
+        each(meds, '.nl-ml-med', function (card, i) {
+          card.querySelector('.nl-ml-n').textContent = i + 1;
+          card.querySelector('[data-remove]').setAttribute('aria-label', 'Remove medicine ' + (i + 1));
+          card.querySelector('[data-remove]').hidden = meds.children.length === 1;
+        });
+      }
+      function add(values) {
+        var card = blank.cloneNode(true);
+        dress(card);
+        if (values) each(card, '[data-med]', function (f) { f.value = values[f.getAttribute('data-med')] || ''; });
+        meds.appendChild(card);
+        number();
+        return card;
+      }
+      function read() {
+        var s = { meds: [], about: {} };
+        each(meds, '.nl-ml-med', function (card) {
+          var m = {}, any = false;
+          each(card, '[data-med]', function (f) { m[f.getAttribute('data-med')] = f.value.trim(); if (f.value.trim()) any = true; });
+          if (any) s.meds.push(m);
+        });
+        each(form, '[data-in]', function (f) { s.about[f.getAttribute('data-in')] = f.value.trim(); });
+        return s;
+      }
+      function forget() { try { localStorage.removeItem(KEY); } catch (e) {} }
+      function save() {
+        if (!keep.checked) return;
+        try { localStorage.setItem(KEY, JSON.stringify(read())); }
+        catch (e) { keep.checked = false; said.textContent = 'This browser would not keep it. Print it before you close the page.'; }
+      }
+      function fill(s) {
+        meds.textContent = '';
+        (s && s.meds && s.meds.length ? s.meds : [null]).forEach(function (m) { add(m); });
+        each(form, '[data-in]', function (f) { f.value = (s && s.about && s.about[f.getAttribute('data-in')]) || ''; });
+      }
+
+      // The sheet and the card are filled from the form right before printing.
+      function lay() {
+        var s = read(), d = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        rows.textContent = '';
+        for (var i = 0; i < Math.max(8, s.meds.length); i++) {
+          var tr = document.createElement('tr');
+          COLS.forEach(function (c) { var td = document.createElement('td'); td.textContent = s.meds[i] ? s.meds[i][c] : ''; tr.appendChild(td); });
+          rows.appendChild(tr);
+        }
+        each(document, '[data-out]', function (b) { b.querySelector('span').textContent = s.about[b.getAttribute('data-out')]; });
+        each(document, '[data-card]', function (b) { b.textContent = s.about[b.getAttribute('data-card')]; });
+        var small = document.getElementById('nl-ml-small');
+        small.textContent = '';
+        s.meds.forEach(function (m) { var li = document.createElement('li'); li.textContent = [m.name, m.dose].filter(Boolean).join(', '); small.appendChild(li); });
+        each(document, '.nl-ml-date', function (x) { x.textContent = d; });
+        return s.meds.length;
+      }
+      function print(kind) {
+        body.classList.toggle('nl-ml-wallet', kind === 'wallet');
+        var n = lay();
+        if (window.gtag) gtag('event', 'medicine_list_print', { kind: kind, medicines: n });
+        window.print();
+      }
+      window.addEventListener('beforeprint', lay);
+      window.addEventListener('afterprint', function () { body.classList.remove('nl-ml-wallet'); });
+      document.getElementById('nl-ml-print').addEventListener('click', function () { print('full'); });
+      document.getElementById('nl-ml-wallet').addEventListener('click', function () { print('wallet'); });
+      document.getElementById('nl-ml-add').addEventListener('click', function () { add().querySelector('input').focus(); save(); });
+      meds.addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-remove]');
+        if (!b) return;
+        b.closest('.nl-ml-med').remove();
+        number(); save();
+        document.getElementById('nl-ml-add').focus();
+      });
+      form.addEventListener('input', function (ev) { if (ev.target !== keep) save(); });
+      keep.addEventListener('change', function () {
+        if (keep.checked) { said.textContent = 'Kept on this device.'; save(); } else { forget(); said.textContent = 'No longer kept on this device.'; }
+      });
+      document.getElementById('nl-ml-erase').addEventListener('click', function () {
+        forget(); keep.checked = false; fill(null); lay(); said.textContent = 'Erased.';
+      });
+
+      var kept = null;
+      try { kept = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+      keep.checked = !!kept;
+      fill(kept);
+      body.classList.add('nl-ml-on');
+      form.hidden = false;
+    })();
+  </script>
+
+  <section class="nl-email-cta">
+    <div class="nl-email-cta-inner">
+      <div class="nl-eyebrow">Not sure where to start?</div>
+      <h2 class="nl-email-cta-h">
+        A few questions, <em>then a clear first step.</em>
+      </h2>
+      <p class="nl-email-cta-lede">
+        Tell us what is going on with your parent: the house, the money, help at home, the paperwork. You get an answer for your situation, free.
+      </p>
+      <a href="../../start/?src=guide-medication-list" class="nl-btn nl-btn-primary">Get a free plan</a>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="nl-footer">
+    <div class="nl-footer-inner">
+      <div class="nl-footer-brand">
+        <div class="nl-wordmark nl-wordmark-footer">Nest<span>Longer</span></div>
+        <div class="nl-footer-tag">Stay home, safely.</div>
+        <p class="nl-footer-blurb">
+          NestLonger helps adult children get ahead of the hard stuff, before the crisis forces their hand.
+        </p>
+      </div>
+      <div class="nl-footer-cols">
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">The home</div>
+          <a href="../../grab-bars.html">Grab bars</a>
+          <a href="../../bathroom-safety.html">Bathroom safety</a>
+          <a href="../../stairlifts-ramps.html">Stair lifts and ramps</a>
+          <a href="../../aging-in-place-modifications/">Changes room by room</a>
+          <a href="../../adus.html">ADUs</a>
+          <a href="../../towns/">Town ADU rules</a>
+          <a href="../../adu-permits/">ADU permit data</a>
+          <a href="../../contractors/">Check a contractor</a>
+        </div>
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">The money</div>
+          <a href="../../paying-for-it.html">Paying for it</a>
+          <div class="nl-footer-col-h">The care</div>
+          <a href="../../in-home-care.html">In-home care</a>
+          <a href="../../who-helps/">Who helps your family</a>
+          <div class="nl-footer-col-h">The paperwork</div>
+          <a href="../../paperwork.html">The paperwork</a>
+        </div>
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">Free tools</div>
+          <a href="../../readiness/">Readiness check</a>
+          <a href="../../benefits-check/">Benefits check</a>
+          <a href="../../bathroom-check/">Bathroom check</a>
+          <a href="../../guides/coming-home-from-the-hospital/">Coming home from the hospital</a>
+          <a href="../../adu-planner/">ADU planner</a>
+          <a href="../../ramp-calculator/">Ramp calculator</a>
+          <a href="../../bathroom-measurements/">Bathroom measurements</a>
+          <a href="../../doorways/">Doorway measurements</a>
+          <a href="../../handrails/">Handrail measurements</a>
+          <a href="../../reach-and-counters/">Counter and reach measurements</a>
+          <a href="../../bed-rails/">Bed rail safety</a>
+        </div>
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">Company</div>
+          <a href="../../about.html">About</a>
+          <a href="../../blog/">Blog</a>
+          <a href="../../search/">Search the site</a>
+          <a href="../../privacy.html">Privacy policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="nl-footer-fine"><span>© 2026 NestLonger.</span><span>The home you love, for as long as possible.</span></div>
+  </footer>
+
+  <script>
+    (function () {
+      var nav = document.querySelector('.nl-nav');
+      if (!nav) return;
+      var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 40); };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+  <script id="nl-cta-track">
+    // Conversion path measurement, the same on every page (tools/sync-shared-links.py).
+    // A click on a link into Get matched or the start flow is one GA4 cta_click with
+    // its src and this page; the first focus in a lead form is one form_start.
+    // Sends no field values, does nothing without gtag, never holds up navigation.
+    (function () {
+      if (!window.URL || !document.addEventListener) return;
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href]');
+        if (!a || typeof gtag !== 'function') return;
+        var u;
+        try { u = new URL(a.href, location.href); } catch (e) { return; }
+        if (u.origin !== location.origin) return;
+        if (!/\/get-matched\.html$/.test(u.pathname) && u.pathname.indexOf('/start/') !== 0) return;
+        gtag('event', 'cta_click', {
+          src: u.searchParams.get('src') || 'none', page: location.pathname, transport_type: 'beacon'
+        });
+      });
+      var started = false;
+      document.addEventListener('focusin', function (ev) {
+        if (started || typeof gtag !== 'function') return;
+        var f = ev.target.closest && ev.target.closest('form[action="/api/lead"]');
+        if (!f) return;
+        started = true;
+        var s = f.querySelector('input[name="source"]');
+        gtag('event', 'form_start', { src: (s && s.value) || 'none', page: location.pathname });
+      });
+    })();
+  </script>
+</body>
+</html>

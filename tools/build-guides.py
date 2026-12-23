@@ -9,7 +9,7 @@ parts that change when some other page goes live:
       <meta name="nl-guide" content="care|Link text|One sentence on what it answers" />
   where the part is care, money, paperwork or home. A guide without the tag is not listed.
 - any guide, between <!-- nl-towns --> and <!-- /nl-towns -->: each town name in a table cell
-  links its /who-helps/ page once that page is live, and is plain text until then.
+  links its /who-helps/ page once that page is live, and is plain text until then. A cell that names no town is left alone.
 
 A page is live when it does not carry <meta name="nl-release" content="staged" />.
 """
@@ -51,6 +51,8 @@ def guide_list():
 def link_towns(text, slugs):
     def cell(match):
         names = [n.strip() for n in re.sub(r"<[^>]+>", "", match.group(2)).split(",")]
+        if not any(html.unescape(name) in slugs for name in names):
+            return match.group(0)  # a cell of something else, such as what a town lends
         done = []
         for name in names:
             slug = slugs.get(html.unescape(name))
