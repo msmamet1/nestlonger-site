@@ -8,7 +8,8 @@ This script does that one job and nothing else:
 1. Nav: rewrites the <nav class="nl-nav-links"> block to NAV_LINKS, in the
    inline bar and in the mobile panel (the panel also carries MOBILE_ONLY),
    keeps the page's own call-to-action button line exactly as it was, and sets
-   class="is-active" on the link that names the page.
+   class="is-active" on the link that names the page. The search link follows the
+   links: an icon in the bar, and the first, labelled line of the mobile panel.
 2. Footer: rewrites the <div class="nl-footer-cols"> block to FOOTER_COLS, four
    named columns, and the fine-print line under it.
 3. Landmarks: makes sure every page has one <main id="main"> (wrapping
@@ -88,6 +89,7 @@ FOOTER_COLS = [
     [("Company", [
         ("about.html", "About"),
         ("blog/", "Blog"),
+        ("search/", "Search the site"),
         ("privacy.html", "Privacy policy"),
     ])],
 ]
@@ -99,6 +101,12 @@ MENU_SVG = (
     '<svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" fill="none" '
     'stroke="currentColor" stroke-width="1.6" stroke-linecap="round">'
     '<path d="M1 1h16M1 6h16M1 11h16"/></svg>'
+)
+SEARCH = "search/"
+SEARCH_SVG = (
+    '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" '
+    'stroke="currentColor" stroke-width="1.6" stroke-linecap="round">'
+    '<circle cx="7.5" cy="7.5" r="5.5"/><path d="M11.8 11.8 16.5 16.5"/></svg>'
 )
 
 GRAB = re.compile(r'<a href="([^"]*?)grab-bars\.html"')
@@ -160,6 +168,8 @@ def is_active(page, href):
     """The nav link that names the page. Blog pages light up Blog."""
     if href == "blog/":
         return page.startswith("blog/") or page == "tools/blog-post.tmpl.html"
+    if href == SEARCH:
+        return page == "search/index.html"
     return page == href
 
 
@@ -170,6 +180,14 @@ def link(prefix, page, href, label, indent):
         target = prefix + href
     active = ' class="is-active"' if is_active(page, href) else ""
     return f'{indent}<a href="{target}"{active}>{label}</a>\n'
+
+
+def search_link(prefix, page, indent, in_bar):
+    active = " is-active" if is_active(page, SEARCH) else ""
+    if in_bar:
+        return (f'{indent}<a href="{prefix}{SEARCH}" class="nl-nav-search{active}" '
+                f'aria-label="Search the site">{SEARCH_SVG}</a>\n')
+    return f'{indent}<a href="{prefix}{SEARCH}" class="nl-nav-search-row{active}">{SEARCH_SVG}Search</a>\n'
 
 
 def fix_nav(html, page, prefix):
@@ -184,11 +202,13 @@ def fix_nav(html, page, prefix):
     out = ['<nav class="nl-nav-links">\n']
     for href, label in NAV_LINKS:
         out.append(link(prefix, page, href, label, i1))
+    out.append(search_link(prefix, page, i1, in_bar=True))
     if cta:
         out.append(i1 + cta.group(0).strip() + "\n")
     out.append(i1 + '<details class="nl-nav-mobile">\n')
     out.append(i2 + f'<summary aria-label="Menu">{MENU_SVG}</summary>\n')
     out.append(i2 + '<div class="nl-nav-mobile-panel">\n')
+    out.append(search_link(prefix, page, i2, in_bar=False))
     mobile = NAV_LINKS[:-1] + MOBILE_ONLY + NAV_LINKS[-1:]
     for href, label in mobile:
         out.append(link(prefix, page, href, label, i2))

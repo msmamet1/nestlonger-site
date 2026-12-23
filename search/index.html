@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Search the site, NestLonger</title>
+  <meta name="description" content="Search every NestLonger page, guide, free tool and town page, and open the answer you need." />
+  <!-- One page for every search: what a visitor types stays after the # in the address,
+       which no server and no search engine reads, so no search ever makes a URL of its own. -->
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://www.nestlonger.com/search/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.nestlonger.com/search/" />
+  <meta property="og:title" content="Search the site, NestLonger" />
+  <meta property="og:description" content="Search every NestLonger page, guide, free tool and town page, and open the answer you need." />
+  <meta property="og:site_name" content="NestLonger" />
+
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/styles.css?v=99f2f185eb" />
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse/i.test(navigator.userAgent) || !/AppleWebKit|Firefox/.test(navigator.userAgent)) window['ga-disable-G-D2CB1LRG5P'] = true;
+    // The address can carry what was typed (#q=), so GA4 is given the bare page address.
+    gtag('config', 'G-D2CB1LRG5P', { page_location: location.origin + '/search/' });
+  </script>
+
+</head>
+<body id="top">
+  <a class="nl-skip" href="#main">Skip to content</a>
+
+  <header class="nl-nav">
+    <div class="nl-nav-inner">
+      <a href="../index.html" class="nl-wordmark" aria-label="NestLonger">Nest<span>Longer</span></a>
+      <nav class="nl-nav-links">
+        <a href="../grab-bars.html">Grab bars</a>
+        <a href="../bathroom-safety.html">Bathroom safety</a>
+        <a href="../in-home-care.html">Care</a>
+        <a href="../paying-for-it.html">Paying for it</a>
+        <a href="../index.html#tools">Free tools</a>
+        <a href="../blog/">Blog</a>
+        <a href="../search/" class="nl-nav-search is-active" aria-label="Search the site"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M11.8 11.8 16.5 16.5"/></svg></a>
+        <a href="../start/?src=search" class="nl-btn nl-btn-primary nl-btn-sm">Get a free plan</a>
+        <details class="nl-nav-mobile">
+          <summary aria-label="Menu"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg></summary>
+          <div class="nl-nav-mobile-panel">
+          <a href="../search/" class="nl-nav-search-row is-active"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M11.8 11.8 16.5 16.5"/></svg>Search</a>
+          <a href="../grab-bars.html">Grab bars</a>
+          <a href="../bathroom-safety.html">Bathroom safety</a>
+          <a href="../in-home-care.html">Care</a>
+          <a href="../paying-for-it.html">Paying for it</a>
+          <a href="../index.html#tools">Free tools</a>
+          <a href="../blog/">Blog</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+  <section class="nl-search">
+    <div class="nl-search-inner">
+      <h1 class="nl-form-h1">What are you looking for?</h1>
+      <form id="nl-search-form" role="search" action="./" hidden>
+        <label class="nl-label" for="nl-search-q">Search NestLonger</label>
+        <div class="nl-search-row">
+          <input class="nl-input" id="nl-search-q" type="search" autocomplete="off" autocapitalize="off" enterkeyhint="search" maxlength="120" aria-describedby="nl-search-note" />
+          <button class="nl-btn nl-btn-primary" type="submit">Search</button>
+        </div>
+        <p class="nl-search-note" id="nl-search-note">Use a few words, or ask it as a question. Add your town for local offices. What you type stays in your browser.</p>
+      </form>
+      <noscript><p class="nl-form-lede">Search needs JavaScript, which is off in this browser. These pages lead to everything on the site.</p></noscript>
+
+      <p class="nl-search-status" id="nl-search-status" role="status"></p>
+
+      <div class="nl-search-try" id="nl-search-try">
+        <div class="nl-search-try-h">Start with a page</div>
+        <div class="nl-search-chips">
+          <a href="../grab-bars.html">Grab bars</a>
+          <a href="../bathroom-safety.html">Bathroom safety</a>
+          <a href="../stairlifts-ramps.html">Stair lifts and ramps</a>
+          <a href="../in-home-care.html">In-home care</a>
+          <a href="../who-helps/">Who helps your family</a>
+          <a href="../paying-for-it.html">Paying for it</a>
+          <a href="../paperwork.html">The paperwork</a>
+          <a href="../adus.html">ADUs</a>
+          <a href="../blog/">Blog</a>
+        </div>
+      </div>
+
+      <ol class="nl-search-hits" id="nl-search-hits"></ol>
+      <button class="nl-btn nl-btn-ghost nl-search-more" id="nl-search-more" type="button" hidden>Show more results</button>
+
+      <div class="nl-search-end" id="nl-search-end" hidden>
+        <p>Not what you need? Answer a few questions about the home and get next steps for it.</p>
+        <a href="../start/?src=search" class="nl-btn nl-btn-primary">Get a free plan</a>
+      </div>
+    </div>
+  </section>
+
+  <script id="nl-search">
+    // Site search. The index (index.json, written by tools/build-search.py) is loaded once
+    // and searched here in the browser; what is typed is not sent anywhere.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var form = $('nl-search-form'), box = $('nl-search-q'), status = $('nl-search-status');
+      var list = $('nl-search-hits'), more = $('nl-search-more'), end = $('nl-search-end'), tryBox = $('nl-search-try');
+      var PAGE = 10, PER_PAGE = 3;
+
+      // ---- Words ----
+      var STOP = {}, SOFT = {};
+      ('a about after all also am an and any are as at be because been before being between both but by can could did do does ' +
+       'doing for from had has have he her here hers him his how i if in into is it its just like may me might more most must my ' +
+       'no not of off on once only or other our out over own please same she should so some such than that the their them then ' +
+       'there these they this those through to too under until up us was we were what when where which while who whom why will ' +
+       'with would you your s t im ive dont cant whats hes shes').split(' ').forEach(function (w) { STOP[w] = 1; });
+      // Words that say little about which page: they count only a little.
+      ('mom mother moms dad father dads parent parents family massachusetts ma mass state need needs help helps get getting find ' +
+       'best good want someone person people old older home house use much long new free information').split(' ').forEach(function (w) { SOFT[stem(w)] = 1; });
+
+      function stem(w) {
+        if (w.length < 4 || /\d/.test(w)) return w;
+        if (/ies$/.test(w) && w.length > 4) w = w.slice(0, -3) + 'y';
+        else if (/(ss|sh|ch|x)es$/.test(w)) w = w.slice(0, -2);
+        else if (/[^aious]s$/.test(w)) w = w.slice(0, -1);
+        var m = w.match(/^(.*[aeiouy].*)(ing|ed)$/);
+        if (m && m[1].length > 2) {
+          w = m[1];
+          if (/([bdgmnprt])\1$/.test(w)) w = w.slice(0, -1);
+        }
+        return w.length > 4 ? w.replace(/e$/, '') : w;
+      }
+      function split(text) {
+        return (text.toLowerCase().replace(/[\u2019']/g, '').match(/[a-z0-9]+/g) || []);
+      }
+
+      // Different names for the same thing. Any name in a row finds all of them.
+      var SAME = [
+        ['adu', 'accessory dwelling', 'accessory apartment', 'in law apartment', 'inlaw apartment', 'in law suite', 'mother in law', 'inlaw', 'granny flat', 'granny pod', 'backyard cottage', 'guest house', 'tiny house'],
+        ['stair lift', 'stairlift', 'chair lift', 'chairlift', 'stair chair', 'stair glide', 'stairglide'],
+        ['grab bar', 'grab rail', 'shower bar', 'safety bar', 'handicap bar', 'shower handle'],
+        ['handrail', 'hand rail', 'banister', 'stair rail', 'railing'],
+        ['bed rail', 'bedrail', 'bed handle'],
+        ['tub', 'bathtub', 'bath tub'],
+        ['walk in tub', 'walkin tub'], ['walk in shower', 'walkin shower', 'roll in shower', 'curbless'],
+        ['wheelchair', 'wheel chair'], ['door', 'doorway'], ['toilet', 'commode'],
+        ['elevator', 'platform lift'],
+        ['prefab', 'modular', 'manufactured'],
+        ['contractor', 'builder', 'handyman', 'remodeler'], ['install', 'installer', 'installation'],
+        ['masshealth', 'medicaid', 'mass health'],
+        ['power attorney', 'poa'], ['health care proxy', 'healthcare proxy', 'medical proxy', 'hcp'],
+        ['living will', 'advance directive'], ['guardianship', 'guardian', 'conservator'],
+        ['lawyer', 'attorney'],
+        ['personal care attendant', 'pca'], ['home health aide', 'hha'], ['aide', 'caregiver', 'carer', 'helper'],
+        ['get paid care', 'paid caregiver', 'family caregiver', 'adult foster care', 'personal care attendant'],
+        ['council aging', 'coa', 'senior center'], ['aging services access point', 'elder services'],
+        ['nursing home', 'skilled nursing facility', 'rest home', 'snf'],
+        ['adult day', 'day care', 'daycare', 'day program'],
+        ['dementia', 'alzheimer', 'alzheimers', 'memory loss', 'memory care'],
+        ['veteran', 'va', 'veterans'], ['social security', 'ssi', 'ssdi'],
+        ['pay', 'cost', 'price', 'afford', 'paid', 'expense'], ['loan', 'finance', 'financing', 'borrow'], ['tax', 'deduct', 'deductible', 'write off'],
+        ['heat', 'heating', 'fuel', 'heap', 'liheap'], ['snap', 'food stamps'], ['meal', 'food', 'lunch'],
+        ['ride', 'transportation', 'transport', 'van'],
+        ['fall', 'fell', 'fallen', 'falling'], ['rental', 'rent', 'tenant'], ['permit', 'permission'],
+        ['hospital discharge', 'coming home from hospital', 'sent home from hospital'],
+        ['hospice', 'palliative'], ['lonely', 'loneliness', 'alone', 'isolated', 'companion', 'companionship'],
+        ['building department', 'building inspector', 'building commissioner', 'inspectional services']
+      ].map(function (row) {
+        return row.map(function (name) { return split(name).filter(function (w) { return !STOP[w]; }).map(stem); });
+      });
+
+      // ---- Index ----
+      var index = null, loading = null;
+      function load() {
+        if (index) return Promise.resolve(index);
+        if (loading) return loading;
+        loading = fetch('index.json').then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          return r.json();
+        }).then(function (data) { return (index = prepare(data)); });
+        loading.catch(function () { loading = null; });
+        return loading;
+      }
+      function setOf(words) {
+        var s = {};
+        words.forEach(function (w) { s[stem(w)] = 1; });
+        return s;
+      }
+      function prepare(data) {
+        var df = {}, towns = {}, pageTitles = data.pages.map(function (p) {
+          if (p[3]) towns[p[3].toLowerCase()] = p[3];
+          return setOf(split(p[1]));
+        });
+        var entries = data.entries.map(function (e) {
+          var titleWords = split(e[2]);
+          var x = {
+            page: data.pages[e[0]], pageNo: e[0], anchor: e[1], title: e[2], sum: e[3],
+            inTitle: setOf(titleWords), inSum: setOf(split(e[3])), inText: setOf(e[4] ? e[4].split(' ') : []),
+            inPage: pageTitles[e[0]], size: 0
+          };
+          titleWords.forEach(function (w) { if (!STOP[w] && !SOFT[stem(w)]) x.size++; });
+          var seen = {};
+          [x.inTitle, x.inSum, x.inText].forEach(function (s) { for (var k in s) seen[k] = 1; });
+          for (var k in seen) df[k] = (df[k] || 0) + 1;
+          return x;
+        });
+        return { entries: entries, df: df, vocab: Object.keys(df), towns: towns };
+      }
+
+      // ---- Reading the question ----
+      // One slip: a letter missing, added, changed or swapped (two in a long word).
+      function near(a, b, max) {
+        if (Math.abs(a.length - b.length) > max) return false;
+        var prev2, prev = [], cur, i, j;
+        for (j = 0; j <= b.length; j++) prev[j] = j;
+        for (i = 1; i <= a.length; i++) {
+          cur = [i];
+          for (j = 1; j <= b.length; j++) {
+            var c = a[i - 1] === b[j - 1] ? 0 : 1;
+            cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + c);
+            if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], prev2[j - 2] + 1);
+          }
+          prev2 = prev; prev = cur;
+        }
+        return prev[b.length] <= max;
+      }
+      function known(w) {
+        if (index.df[w]) return true;
+        return SAME.some(function (row) { return row.some(function (n) { return n.indexOf(w) > -1; }); });
+      }
+      function correct(w) {
+        if (w.length < 5 || /\d/.test(w)) return null;
+        var max = w.length > 7 ? 2 : 1, best = null;
+        index.vocab.forEach(function (v) {
+          if (v[0] !== w[0] || v.length < 4 || /\d/.test(v) || !near(w, v, max)) return;
+          var score = (near(w, v, 1) ? 1e6 : 0) + index.df[v];
+          if (!best || score > best[1]) best = [v, score];
+        });
+        return best && best[0];
+      }
+
+      function read(text) {
+        var words = split(text), town = null, i;
+        // The longest covered town named, as whole words.
+        for (var len = 3; len && !town; len--) {
+          for (i = 0; i + len <= words.length; i++) {
+            var name = words.slice(i, i + len).join(' ');
+            if (index.towns[name]) { town = index.towns[name]; words.splice(i, len); break; }
+          }
+        }
+        var kept = words.filter(function (w) { return !STOP[w]; });
+        if (!kept.length && !town) kept = words;
+        var stems = kept.map(stem), fixed = [], concepts = [];
+        var typing = text && !/\s$/.test(text);
+        stems = stems.map(function (w, n) {
+          if (known(w)) return w;
+          var last = n === stems.length - 1 && typing && kept[n].length > (n ? 1 : 2);
+          if (last && index.vocab.some(function (v) { return v.indexOf(kept[n]) === 0; })) return { start: kept[n] };
+          var c = correct(w);
+          if (c) { fixed.push(kept[n]); return c; }
+          return w;
+        });
+        for (i = 0; i < stems.length;) {
+          var row = null, used = 1;
+          SAME.forEach(function (r) {
+            r.forEach(function (n) {
+              if ((row && n.length <= used) || i + n.length > stems.length) return;
+              for (var k = 0; k < n.length; k++) if (n[k] !== stems[i + k]) return;
+              row = r; used = n.length;
+            });
+          });
+          var own = stems.slice(i, i + used);
+          concepts.push({ ways: row ? [own].concat(row) : [own], soft: !row && own.length === 1 && !!SOFT[own[0]] });
+          i += used;
+        }
+        return { town: town, concepts: concepts, fixed: fixed };
+      }
+
+      // ---- Ranking ----
+      function idf(w) { return Math.log(1 + index.entries.length / (1 + (index.df[w] || 0))); }
+      function has(set, w) {
+        if (typeof w === 'string') return !!set[w];
+        for (var k in set) if (k.indexOf(w.start) === 0) return true;
+        return false;
+      }
+      function rate(entry, way) {
+        var total = 0, inTitle = 0;
+        for (var i = 0; i < way.length; i++) {
+          var w = way[i], f = 0;
+          if (has(entry.inTitle, w)) { f = 8; inTitle++; }
+          else if (has(entry.inSum, w)) f = 3;
+          else if (has(entry.inPage, w)) f = 2;
+          else if (has(entry.inText, w)) f = 1.2;
+          if (!f) return null;
+          total += f;
+        }
+        return { score: total / way.length, title: inTitle === way.length ? way.length : 0 };
+      }
+      // A word the site never uses counts as an ordinary one, so it cannot hide the rest.
+      function weight(c) {
+        if (c.soft) return 0.4;
+        var w = 0;
+        c.ways[0].forEach(function (s) { w = Math.max(w, typeof s === 'string' && index.df[s] ? idf(s) : 3); });
+        return w;
+      }
+      function rank(q, townPages) {
+        var weights = q.concepts.map(weight);
+        var all = weights.reduce(function (a, b) { return a + b; }, 0);
+        var out = [];
+        index.entries.forEach(function (e) {
+          var town = e.page[3];
+          if (town ? (q.town ? town !== q.town : !townPages) : false) return;
+          var score = 0, met = 0, titled = 0;
+          q.concepts.forEach(function (c, n) {
+            var best = null;
+            c.ways.forEach(function (way, k) {
+              var r = rate(e, way);
+              if (!r) return;
+              if (k) r.score *= 0.9; // the words typed, before another name for them
+              if (!best || r.score > best.score) best = r;
+            });
+            if (!best) return;
+            score += best.score * weights[n];
+            met += weights[n];
+            if (!c.soft) titled += best.title;
+          });
+          var cover = all ? met / all : 0;
+          if (q.town && town) {
+            if (!q.concepts.length) { if (e.anchor) return; score = 10; cover = 1; }
+            score *= 3; // the town asked for comes first
+          } else if (!cover) return;
+          score *= cover * cover * (0.75 + 0.5 * Math.min(1, titled / Math.max(1, e.size)));
+          if (!e.anchor) score *= 1.15; // the page itself, over one part of it
+          out.push({ e: e, score: score, cover: cover });
+        });
+        return out.sort(function (a, b) { return b.score - a.score; });
+      }
+      function search(text) {
+        var q = read(text);
+        if (!q.town && !q.concepts.length) return { hits: [], close: false, fixed: [] };
+        var strong = function (h) { return h.cover >= 0.45; };
+        var found = rank(q, false), hits = found.filter(strong);
+        if (!hits.length && !q.town) {
+          // Nothing general: one page per question will do for the towns.
+          var seen = {};
+          hits = rank(q, true).filter(strong).filter(function (h) { return h.e.page[3] && !seen[h.e.anchor] && (seen[h.e.anchor] = 1); }).slice(0, 3);
+        }
+        // Close, not found: no result holds most of what was asked.
+        var close = !hits.some(function (h) { return h.cover >= 0.6; });
+        if (close) hits = (hits.length ? hits : found.filter(function (h) { return h.cover >= 0.3; })).slice(0, 5);
+        var count = {};
+        if (hits.length) {
+          var floor = hits[0].score * 0.12;
+          hits = hits.filter(function (h) {
+            count[h.e.pageNo] = (count[h.e.pageNo] || 0) + 1;
+            return h.score >= floor && count[h.e.pageNo] <= PER_PAGE;
+          });
+        }
+        return { hits: hits, close: close, fixed: q.fixed, q: q };
+      }
+
+      // ---- Drawing ----
+      function marked(el, text, q) {
+        var ways = {};
+        q.concepts.forEach(function (c) { if (!c.soft) c.ways.forEach(function (way) { way.forEach(function (w) { if (typeof w === 'string') ways[w] = 1; }); }); });
+        text.split(/([A-Za-z0-9\u2019']+)/).forEach(function (bit, i) {
+          if (i % 2 && ways[stem(bit.toLowerCase().replace(/[\u2019']/g, ''))]) {
+            var m = document.createElement('mark');
+            m.textContent = bit;
+            el.appendChild(m);
+          } else el.appendChild(document.createTextNode(bit));
+        });
+      }
+      function span(cls) { var s = document.createElement('span'); s.className = cls; return s; }
+      function draw(res, from) {
+        res.hits.slice(from, from + PAGE).forEach(function (h) {
+          var e = h.e, li = document.createElement('li'), a = document.createElement('a');
+          a.href = '..' + e.page[0] + (e.anchor ? '#' + e.anchor : '');
+          var where = span('nl-search-from'), title = span('nl-search-title'), sum = span('nl-search-sum');
+          where.textContent = e.anchor ? 'On the page: ' + e.page[1] : e.page[2];
+          marked(title, e.title, res.q);
+          marked(sum, e.sum, res.q);
+          a.appendChild(where); a.appendChild(title); a.appendChild(sum);
+          li.appendChild(a); list.appendChild(li);
+        });
+        more.hidden = list.children.length >= res.hits.length;
+      }
+
+      var shown = null, last = '';
+      function clear() {
+        list.textContent = ''; status.textContent = '';
+        more.hidden = end.hidden = true; tryBox.hidden = false; shown = null;
+      }
+      function run() {
+        var text = box.value.trim();
+        if (text === last && shown) return;
+        last = text;
+        if (text.length < 2) { clear(); return; }
+        load().then(function () {
+          if (text !== last) return;
+          var res = shown = search(box.value.replace(/^\s+/, ''));
+          var n = res.hits.length, said = '\u201c' + text + '\u201d';
+          list.textContent = '';
+          status.textContent = !n ? 'Nothing on the site matches ' + said + ' yet. Try fewer or different words.'
+            : res.close ? 'Nothing matches all of ' + said + '. These come closest.'
+            : (n === 1 ? '1 result' : n + ' results') + ' for ' + said +
+              (res.fixed.length ? '. \u201c' + res.fixed.join(' ') + '\u201d was not found, so these use the nearest spelling.' : '');
+          tryBox.hidden = n > 0;
+          end.hidden = false;
+          draw(res, 0);
+        }, function () {
+          status.textContent = 'Search did not load. Check your connection and try again, or start with a page below.';
+          tryBox.hidden = false;
+        });
+      }
+
+      // The words live after the # so Back returns to the same results and a search can be
+      // shared, without the words reaching a server.
+      function remember() {
+        var text = box.value.trim();
+        var hash = text ? '#q=' + encodeURIComponent(text) : '';
+        if (location.hash !== hash) history.replaceState(null, '', location.pathname + hash);
+      }
+      function count(name, extra) {
+        if (typeof gtag === 'function') gtag('event', name, extra); // never the words
+      }
+      function settled() {
+        remember();
+        if (!shown || last === counted) return;
+        counted = last;
+        count('site_search', { found: !shown.hits.length ? 'none' : shown.close ? 'close' : 'yes' });
+      }
+      function fromAddress() {
+        var m = location.hash.match(/^#q=(.*)$/), text = '';
+        try { text = m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; } catch (e) { /* a broken link: start empty */ }
+        box.value = text.slice(0, 120);
+        run();
+      }
+
+      var wait, rest, counted = '';
+      form.hidden = false;
+      box.addEventListener('input', function () {
+        clearTimeout(wait); clearTimeout(rest);
+        wait = setTimeout(run, 140);
+        rest = setTimeout(settled, 1500);
+      });
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        clearTimeout(wait); clearTimeout(rest);
+        run();
+        load().then(function () { settled(); }, function () {});
+        if (window.matchMedia('(pointer: coarse)').matches) box.blur(); // put the keyboard away
+      });
+      list.addEventListener('click', function (ev) {
+        if (!(ev.target.closest && ev.target.closest('a'))) return;
+        settled();
+        count('site_search_open', { transport_type: 'beacon' });
+      });
+      more.addEventListener('click', function () {
+        var from = list.children.length;
+        draw(shown, from);
+        var next = list.children[from];
+        if (next) next.querySelector('a').focus();
+      });
+      window.addEventListener('hashchange', fromAddress);
+      fromAddress();
+      if (!box.value) {
+        load().catch(function () {});
+        box.focus({ preventScroll: true });
+      }
+      window.nlSearch = { load: load, search: search };
+    })();
+  </script>
+
+  </main>
+
+  <footer class="nl-footer">
+    <div class="nl-footer-inner">
+      <div class="nl-footer-brand">
+        <div class="nl-wordmark nl-wordmark-footer">Nest<span>Longer</span></div>
+        <div class="nl-footer-tag">Stay home, safely.</div>
+        <p class="nl-footer-blurb">
+          NestLonger helps adult children get ahead of the hard stuff, before the crisis forces their hand.
+        </p>
+      </div>
+      <div class="nl-footer-cols">
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">The home</div>
+          <a href="../grab-bars.html">Grab bars</a>
+          <a href="../bathroom-safety.html">Bathroom safety</a>
+          <a href="../stairlifts-ramps.html">Stair lifts and ramps</a>
+          <a href="../aging-in-place-modifications/">Changes room by room</a>
+          <a href="../adus.html">ADUs</a>
+          <a href="../towns/">Town ADU rules</a>
+          <a href="../adu-permits/">ADU permit data</a>
+          <a href="../contractors/">Check a contractor</a>
+        </div>
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">The money</div>
+          <a href="../paying-for-it.html">Paying for it</a>
+          <div class="nl-footer-col-h">The care</div>
+          <a href="../in-home-care.html">In-home care</a>
+          <a href="../who-helps/">Who helps your family</a>
+          <div class="nl-footer-col-h">The paperwork</div>
+          <a href="../paperwork.html">The paperwork</a>
+        </div>
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">Free tools</div>
+          <a href="../readiness/">Readiness check</a>
+          <a href="../benefits-check/">Benefits check</a>
+          <a href="../bathroom-check/">Bathroom check</a>
+          <a href="../adu-planner/">ADU planner</a>
+          <a href="../ramp-calculator/">Ramp calculator</a>
+          <a href="../bathroom-measurements/">Bathroom measurements</a>
+          <a href="../doorways/">Doorway measurements</a>
+          <a href="../handrails/">Handrail measurements</a>
+          <a href="../reach-and-counters/">Counter and reach measurements</a>
+          <a href="../bed-rails/">Bed rail safety</a>
+        </div>
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">Company</div>
+          <a href="../about.html">About</a>
+          <a href="../blog/">Blog</a>
+          <a href="../search/">Search the site</a>
+          <a href="../privacy.html">Privacy policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="nl-footer-fine"><span>© 2026 NestLonger.</span><span>The home you love, for as long as possible.</span></div>
+  </footer>
+
+  <script>
+    (function () {
+      var nav = document.querySelector('.nl-nav');
+      if (!nav) return;
+      var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 40); };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+  <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
+  <script id="nl-cta-track">
+    // Conversion path measurement, the same on every page (tools/sync-shared-links.py).
+    // A click on a link into Get matched or the start flow is one GA4 cta_click with
+    // its src and this page; the first focus in a lead form is one form_start.
+    // Sends no field values, does nothing without gtag, never holds up navigation.
+    (function () {
+      if (!window.URL || !document.addEventListener) return;
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href]');
+        if (!a || typeof gtag !== 'function') return;
+        var u;
+        try { u = new URL(a.href, location.href); } catch (e) { return; }
+        if (u.origin !== location.origin) return;
+        if (!/\/get-matched\.html$/.test(u.pathname) && u.pathname.indexOf('/start/') !== 0) return;
+        gtag('event', 'cta_click', {
+          src: u.searchParams.get('src') || 'none', page: location.pathname, transport_type: 'beacon'
+        });
+      });
+      var started = false;
+      document.addEventListener('focusin', function (ev) {
+        if (started || typeof gtag !== 'function') return;
+        var f = ev.target.closest && ev.target.closest('form[action="/api/lead"]');
+        if (!f) return;
+        started = true;
+        var s = f.querySelector('input[name="source"]');
+        gtag('event', 'form_start', { src: (s && s.value) || 'none', page: location.pathname });
+      });
+    })();
+  </script>
+</body>
+</html>

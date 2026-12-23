@@ -20,6 +20,7 @@ Static HTML site for **www.nestlonger.com**. Hosted on GitHub Pages, served from
 ├── robots.txt
 ├── CNAME              ← www.nestlonger.com
 ├── .nojekyll          ← disables Jekyll processing
+├── search/            ← site search page and its index (tools/build-search.py)
 ├── llms.txt           ← AEO site summary and page index
 └── assets/
     ├── styles.css     ← single consolidated stylesheet
