@@ -481,5 +481,53 @@
         "miles": 12.5
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Scituate Housing Authority",
+      "address": "791 Country Way, Scituate, MA 02066",
+      "phone": "(781) 545-3375"
+    },
+    "units": 158,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "Greater Attleboro Taunton Regional Transit Authority",
+        "short": "GATRA",
+        "phone": "(800) 483-2500",
+        "url": "https://gatra.org/"
+      }
+    ]
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225722",
+        "name": "Cardigan Nursing & Rehabilitation Center",
+        "phone": "(781) 545-9477",
+        "beds": 65,
+        "star": "5",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      },
+      {
+        "ccn": "225282",
+        "name": "Life Care Center of the South Shore",
+        "phone": "(781) 544-7210",
+        "beds": 117,
+        "star": "4",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      }
+    ]
   }
 }

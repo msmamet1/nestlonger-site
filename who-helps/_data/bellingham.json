@@ -612,5 +612,27 @@
         "miles": 13.9
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Bellingham Housing Authority",
+      "address": "Ten Wrentham Manor, Bellingham, MA 02019",
+      "phone": "(508) 883-4999"
+    },
+    "units": 120,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "Greater Attleboro Taunton Regional Transit Authority",
+        "short": "GATRA",
+        "phone": "(800) 483-2500",
+        "url": "https://gatra.org/"
+      }
+    ]
   }
 }

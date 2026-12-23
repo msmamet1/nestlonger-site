@@ -537,5 +537,43 @@
         "special_care": 24
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Duxbury Housing Authority",
+      "address": "59 Chestnut Street, Duxbury, MA 02332",
+      "phone": "(781) 934-6618"
+    },
+    "units": 52,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "Greater Attleboro Taunton Regional Transit Authority",
+        "short": "GATRA",
+        "phone": "(800) 483-2500",
+        "url": "https://gatra.org/"
+      }
+    ]
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225279",
+        "name": "Bay Path at Duxbury Nursing & Rehabilitation Ctr",
+        "phone": "(781) 585-5561",
+        "beds": 120,
+        "star": "5",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      }
+    ]
   }
 }

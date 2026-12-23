@@ -898,5 +898,63 @@
         "special_care": 49
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Natick Housing Authority",
+      "address": "4 Cottage Street, Natick, MA 01760",
+      "phone": "(508) 653-2971"
+    },
+    "units": 325,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "MetroWest Regional Transit Authority",
+        "short": "MWRTA",
+        "phone": "(508) 935-2222",
+        "url": "https://mwrta.com/"
+      }
+    ]
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225727",
+        "name": "Beaumont Rehab & Skilled Nursing Ctr - Natick",
+        "phone": "(617) 913-6704",
+        "beds": 53,
+        "star": "3",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      },
+      {
+        "ccn": "225516",
+        "name": "Eliot Center for Health and Rehabilitation",
+        "phone": "(508) 655-1000",
+        "beds": 114,
+        "star": "3",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      },
+      {
+        "ccn": "225555",
+        "name": "Mary Ann Morse Nursing & Rehabilitation",
+        "phone": "(508) 433-4403",
+        "beds": 124,
+        "star": "5",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      }
+    ]
   }
 }

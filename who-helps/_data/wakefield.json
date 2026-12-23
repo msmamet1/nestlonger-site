@@ -754,5 +754,53 @@
         "special_care": 27
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Wakefield Housing Authority",
+      "address": "26 Crescent Street, Wakefield, MA 01880",
+      "phone": "(781) 245-7328"
+    },
+    "units": 116,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "The RIDE",
+        "phone": "(617) 337-2727",
+        "phone_for": "MBTA Mobility Center",
+        "url": "https://www.mbta.com/accessibility/the-ride/how-apply-the-ride"
+      }
+    ]
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225736",
+        "name": "Greenwood Nursing & Rehabilitation Center",
+        "phone": "(781) 246-0211",
+        "beds": 36,
+        "star": "5",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      },
+      {
+        "ccn": "225400",
+        "name": "RegalCare at Wakefield",
+        "phone": "(781) 245-7600",
+        "beds": 149,
+        "star": "1",
+        "star_footnote": null,
+        "special_focus": "SFF Candidate",
+        "abuse_icon": false
+      }
+    ]
   }
 }

@@ -71,6 +71,12 @@
         "town-programs",
         "town-vista"
       ]
+    },
+    {
+      "text": "The Cohasset Housing Authority's one property, Harborview on Elm Street, has 64 apartments for older adults and people with disabilities. Its office is open Tuesday and Thursday, 10 a.m. to 4 p.m.",
+      "src": [
+        "cha"
+      ]
     }
   ],
   "asap": {
@@ -121,6 +127,12 @@
       "id": "town-vista",
       "name": "Town of Cohasset, Elder Affairs, \"VISTA Newsletter\", cohassetma.org",
       "url": "https://www.cohassetma.org/170/VISTA-Newsletter"
+    },
+    {
+      "id": "cha",
+      "name": "Cohasset Housing Authority, home page and \"Harborview\", cohassethousingauthority.com",
+      "url": "http://www.cohassethousingauthority.com/Properties.aspx?Action=Show&ID=120",
+      "read": "2026-12-23"
     }
   ],
   "home_health": {
@@ -433,6 +445,28 @@
         "phone": "(781) 383-6300",
         "units": 62,
         "special_care": 22
+      }
+    ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Cohasset Housing Authority",
+      "address": "60 Elm Street, Cohasset, MA 02025",
+      "phone": "(781) 383-1948"
+    },
+    "units": 64,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "The RIDE",
+        "phone": "(617) 337-2727",
+        "phone_for": "MBTA Mobility Center",
+        "url": "https://www.mbta.com/accessibility/the-ride/how-apply-the-ride"
       }
     ]
   }

@@ -475,5 +475,46 @@
         "special_care": 54
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Norwell Housing Authority",
+      "address": "399 Washington Street, Norwell, MA 02061",
+      "phone": "(781) 659-7690"
+    },
+    "units": 80,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": []
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225482",
+        "name": "Royal Norwell Nursing and Rehabilitation Center",
+        "phone": "(781) 659-4901",
+        "beds": 86,
+        "star": "3",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      },
+      {
+        "ccn": "225597",
+        "name": "Southwood at Norwell Nursing Ctr",
+        "phone": "(781) 982-7450",
+        "beds": 142,
+        "star": "5",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      }
+    ]
   }
 }

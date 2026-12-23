@@ -712,5 +712,27 @@
         "special_care": 8
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Hanson Housing Authority",
+      "address": "80 Meetinghouse Lane, Hanson, MA 02341",
+      "phone": "(781) 293-7474"
+    },
+    "units": 68,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "Brockton Area Transit Authority",
+        "short": "BAT",
+        "phone": "(508) 588-1000",
+        "url": "https://ridebat.com/"
+      }
+    ]
   }
 }

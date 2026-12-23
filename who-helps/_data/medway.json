@@ -652,5 +652,43 @@
         "special_care": 40
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Medway Housing Authority",
+      "address": "Mahan Circle, Medway, MA 02053",
+      "phone": "(508) 533-2434"
+    },
+    "units": 94,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "Greater Attleboro Taunton Regional Transit Authority",
+        "short": "GATRA",
+        "phone": "(800) 483-2500",
+        "url": "https://gatra.org/"
+      }
+    ]
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225412",
+        "name": "Medway Country Manor Skilled Nursing & Rehabilitat",
+        "phone": "(508) 259-7883",
+        "beds": 123,
+        "star": null,
+        "star_footnote": "18",
+        "special_focus": "SFF",
+        "abuse_icon": false
+      }
+    ]
   }
 }

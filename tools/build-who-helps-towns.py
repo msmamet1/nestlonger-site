@@ -27,6 +27,13 @@ Where the facts come from:
   (tools/fetch-state-care-lists.py). Residences follow the COO's terms of
   2026-12-22: last among the listings, only where the town has one, and never
   in a title or meta description.
+- Housing authority and transit authority: the state's own lists
+  (tools/fetch-housing-transit.py). The apartment count is old, so its date is
+  printed beside it, and it is never called a vacancy.
+- Nursing homes: CMS Provider Information (tools/fetch-cms-providers.py), on the
+  COO's terms of 2026-12-23: after assisted living, only where the town has one,
+  CMS's rating called CMS's, its special focus status and abuse icon in CMS's
+  own words, and never in a title or meta description.
 
 Rules (CLAUDE.md, and the directory terms decided 2026-12-12): public offices
 only; facts as the source states them, each with its source and read date; no
@@ -86,8 +93,7 @@ STATE_SOURCES = [
 VSO_ROLE_URL = "https://www.mass.gov/info-details/local-veterans-service-officers"
 VSO_ABOUT = "It takes applications for state veterans' benefits."
 
-COA_ABOUT = ("The state describes Councils on Aging as municipal agencies that oversee local senior centers, "
-             "each setting its own priorities from local needs and resources.")
+COA_ABOUT = "The state says each Council on Aging sets its own priorities from local needs and resources."
 
 CMS_SOURCES = [
     {"id": "cms-hh", "name": "Centers for Medicare & Medicaid Services, \"Home Health Care Agencies\", Provider Data Catalog, data.cms.gov",
@@ -109,6 +115,36 @@ ASSISTED_LIVING_SOURCES = [
     {"id": "alr-list", "name": "Executive Office of Aging & Independence, \"Certified Assisted Living Residences (ALR) in Massachusetts\", mass.gov",
      "url": "https://www.mass.gov/doc/list-of-certified-assisted-living-residences-as-of-december-2026/download"},
 ]
+HOUSING_SOURCES = [
+    {"id": "lha-list", "name": "Executive Office of Housing and Livable Communities, \"Local Housing Authority Contact Listing\", mass.gov",
+     "url": "https://www.mass.gov/info-details/local-housing-authority-contact-listing"},
+    {"id": "lha-units", "name": "Executive Office of Housing and Livable Communities, \"Local Housing Authority Unit Counts by Program Listing\", mass.gov",
+     "url": "https://www.mass.gov/doc/local-housing-authority-unit-counts-by-program-listing/download"},
+]
+TRANSIT_SOURCES = [
+    {"id": "transit-list", "name": "Massachusetts Department of Transportation, \"Public transportation in Massachusetts\", mass.gov",
+     "url": "https://www.mass.gov/info-details/public-transportation-in-massachusetts"},
+]
+RIDE_SOURCE = {"id": "mbta-ride", "name": "MBTA, \"How to Apply for The RIDE\", mbta.com",
+               "url": "https://www.mbta.com/accessibility/the-ride/how-apply-the-ride"}
+RIDE_NAME = "The RIDE"
+RIDE_MATCH = "https://massridematch.org/"
+# Town-run transit the same state page names beside the authorities.
+TOWN_TRANSIT = {"acton": ("Cross Acton Transit", "https://crosstownconnect.org/acton-route/")}
+NURSING_SOURCES = [
+    {"id": "cms-nh", "name": "Centers for Medicare & Medicaid Services, \"Provider Information\" (nursing homes), Provider Data Catalog, data.cms.gov",
+     "url": "https://data.cms.gov/provider-data/dataset/4pq5-n9py"},
+]
+SFF_SOURCE = {"id": "cms-sff", "name": "Centers for Medicare & Medicaid Services, \"Special Focus Facility (SFF) Program\", November 2026, cms.gov",
+              "url": "https://www.cms.gov/files/document/sff-posting-candidate-list-november-2026.pdf"}
+CARE_COMPARE_HOME = "https://www.medicare.gov/care-compare/details/nursing-home/"
+# CMS's own words for each reason a home has no overall rating (Nursing Home Data Dictionary, footnote table).
+NH_FOOTNOTES = {
+    "1": "Newly certified nursing home with less than 12-15 months of data available or the nursing home opened less than 6 months ago",
+    "2": "Not enough data available to calculate a star rating",
+    "18": "This facility is not rated due to a history of serious quality issues and is included in the special focus facility program",
+}
+NH_FOCUS = {"SFF": "Special Focus Facility", "SFF Candidate": "Special Focus Facility candidate"}
 # Area codes a Massachusetts number can carry, and the toll-free ones; the page says so when a listed number has another.
 LOCAL_CODES = {"339", "351", "413", "508", "617", "774", "781", "857", "978", "800", "833", "844", "855", "866", "877", "888"}
 CARE_COMPARE = "https://www.medicare.gov/care-compare/?providerType=HomeHealth"
@@ -125,9 +161,9 @@ ASAP_ABOUT = ("Services the state lists for every Aging Services Access Point in
 
 ASK = [
     ("Say where your parent lives and what changed",
-     "A fall, a hospital stay, missed meals or a stop to driving. The office can only point you to what fits once it knows."),
+     "A fall, a hospital stay, missed meals or a stop to driving."),
     ("Ask the Council on Aging about local help",
-     "Rides, meals, outreach visits and health insurance counseling are run town by town, so ask what this town offers and how to sign up."),
+     "Rides, meals, outreach visits and health insurance counseling differ by town, so ask how to sign up."),
     ("Ask the ASAP about help at home",
      "Its home care program and Options Counseling are where to start when your parent needs help with daily tasks at home."),
     ("Write down what happens next",
@@ -264,6 +300,123 @@ def hospice(t, cite):
     return out
 
 
+def housing(t, cite):
+    """The town's housing authority from the state's list, with its dated count of state-aided apartments for older adults."""
+    e = html.escape
+    h = t.get("housing")
+    if not h:
+        return []
+    name, a = t["name"], h["authority"]
+    apply_link = '<a href="../in-home-care.html#faq-how-does-my-parent-apply-for-state-public-housing-for-older-adults">'
+    out = [f'        <h2 id="housing">Public housing for older adults in {e(name)}</h2>']
+    source = f'Source: <a href="{HOUSING_SOURCES[0]["url"]}">the state\'s housing authority list</a>'
+    if a:
+        out.append('        <table>\n          <tbody>')
+        out.append(f'            <tr><th scope="row">Office</th><td>{e(a["name"])}{cite(["lha-list"])}</td></tr>')
+        out.append(f'            <tr><th scope="row">Address</th><td>{e(a["address"])}</td></tr>')
+        out.append(f'            <tr><th scope="row">Phone</th><td>{phone_link(a["phone"])}</td></tr>')
+        if h["units"]:
+            out.append(f'            <tr><th scope="row">Apartments</th><td>{h["units"]} state-aided for older adults, as of {bt.human(h["units_date"])}{cite(["lha-units"])} '
+                       f'<!-- claim-ok: unit count from the state file, dated and linked --></td></tr>')
+            source += f' and <a href="{HOUSING_SOURCES[1]["url"]}">unit counts</a>'
+        out.append('          </tbody>\n        </table>')
+        tail = f'{"A total, not openings. " if h["units"] else ""}{apply_link}How to apply for state public housing</a>.'
+        out.append(f'        <p class="nl-post-meta">{tail} {source}, read {bt.human(h["read"])}.</p>')
+    else:
+        out.append(f'        <p>The state lists no housing authority for {e(name)}.{cite(["lha-list"])} One application covers the authorities your parent picks in other towns: '
+                   f'{apply_link}how to apply for state public housing</a>.</p>')
+        out.append(f'        <p class="nl-post-meta">{source}, read {bt.human(h["read"])}.</p>')
+    return out
+
+
+def rides(t, cite):
+    """The transit authority the state lists for the town, the council's own rides and Ride Match."""
+    e = html.escape
+    r = t.get("transit")
+    if not r:
+        return []
+    name, services_ = t["name"], r["services"]
+    out = [f'        <h2 id="rides">Rides in {e(name)} for a parent who does not drive</h2>']
+    council = f'<a href="#offers">what {e(name)} says it offers</a>'
+    match = f'<a href="{RIDE_MATCH}">Ride Match</a>, the state\'s directory'
+    if services_:
+        out.append('        <table>\n          <tbody>')
+        for s in services_:
+            label = s["name"] + (f' ({s["short"]})' if s.get("short") else ", the MBTA's paratransit service")
+            ids = ["transit-list"] + (["mbta-ride"] if s["name"] == RIDE_NAME else [])
+            note = f' <span class="nl-post-note">Covers part of {e(name)}.</span>' if s.get("part") else ""
+            what = f' <span class="nl-post-note">{e(s["phone_for"])}</span>' if s.get("phone_for") else ""
+            out.append(f'            <tr><th scope="row"><a href="{e(s["url"], quote=True)}">{e(label)}</a>{cite(ids)}{note}</th><td>{phone_link(s["phone"])}{what}</td></tr>')
+        out.append('          </tbody>\n        </table>')
+        own = TOWN_TRANSIT.get(t["slug"])
+        extra = f' The state also names <a href="{own[1]}">{e(own[0])}</a>, run by the town.' if own else ""
+        out.append(f'        <p>Ask about paratransit, a shared ride booked ahead; riders usually have to apply first.{cite(["transit-list"])} '
+                   f'<!-- claim-ok: "usually" is the state page\'s own word --> See also {council} and {match}.{extra}</p>')
+    else:
+        out.append(f'        <p>The state\'s list shows no transit authority for {e(name)}.{cite(["transit-list"])} Start with the Council on Aging\'s rides, '
+                   f'under {council}, then {match} of public, private and volunteer rides.</p>')
+    out.append(f'        <p class="nl-post-meta">Source: <a href="{TRANSIT_SOURCES[0]["url"]}">the state\'s list of transit authorities</a>, '
+               f'updated {bt.human(r["list_date"])}, read {bt.human(r["read"])}.</p>')
+    return out
+
+
+def nursing(t, cite):
+    """Medicare-certified nursing homes in the town, alphabetical, with CMS's rating and flags in CMS's words; nothing where there is none."""
+    e = html.escape
+    nh = t.get("nursing_homes")
+    if not nh:
+        return []
+    name, homes = t["name"], nh["homes"]
+    n = len(homes)
+    ok = "<!-- claim-ok: CMS beds, rating and status, dated and linked -->"
+    marks = [(sum(h["special_focus"] == k for h in homes), f"has the CMS status {v}") for k, v in NH_FOCUS.items()]
+    marks.append((sum(h["abuse_icon"] for h in homes), "carries the CMS abuse icon"))
+    noted = "".join(f'; {"one" if c == 1 else c} {what if c == 1 else what.replace("has ", "have ").replace("carries", "carry")}'
+                    for c, what in marks if c and n > 1)
+    out = [f'        <h2 id="nursing-homes">Nursing homes and rehab in {e(name)}</h2>']
+    out.append(f'        <p>For a short rehab stay on the way home, start with '
+               f'<a href="index.html#faq-what-should-we-ask-before-a-parent-leaves-the-hospital">what to ask before a parent leaves the hospital</a> and '
+               f'<a href="index.html#faq-how-do-you-find-and-choose-a-nursing-home-in-massachusetts">how to choose a nursing home</a>. '
+               f'CMS lists {"one Medicare-certified home" if n == 1 else f"{str(WORDS.get(n, n)).lower()} Medicare-certified homes"} with a {e(name)} address{noted}.{cite(["cms-nh"])} {ok}</p>')
+    rows = ['        <table>', '          <thead><tr><th scope="col">Home and phone</th><th scope="col">CMS overall rating</th></tr></thead>', '          <tbody>']
+    for h in homes:
+        if h["star"]:
+            star = f'{e(h["star"])} of 5'
+        elif h["star_footnote"] in NH_FOOTNOTES:
+            star = f'Not rated. CMS: &ldquo;{e(NH_FOOTNOTES[h["star_footnote"]])}.&rdquo;'
+        else:
+            sys.exit(f'{t["slug"]}: {h["name"]} has no rating and CMS footnote {h["star_footnote"]!r}, which NH_FOOTNOTES does not carry')
+        flags = []
+        if h["special_focus"]:
+            if h["special_focus"] not in NH_FOCUS:
+                sys.exit(f'{t["slug"]}: unknown special focus status {h["special_focus"]!r}')
+            flags.append(f'CMS status: {NH_FOCUS[h["special_focus"]]}{cite(["cms-sff"])}')
+        if h["abuse_icon"]:
+            flags.append("CMS abuse icon: cited for abuse or neglect at harm level or above")
+        flag = "".join(f"<br><strong>{f}</strong>" for f in flags)
+        rows.append(f'            <tr><td><strong>{e(h["name"])}</strong><br>{phone_link(h["phone"])}'
+                   f'<br><span class="nl-post-note">{h["beds"]} certified beds. <a href="{CARE_COMPARE_HOME}{h["ccn"]}">Care Compare</a></span>{flag}</td><td>{star} {ok}</td></tr>')
+    rows += ['          </tbody>', '        </table>']
+    focus = {h["special_focus"] for h in homes} - {None}
+    if focus:
+        rows.append(f'        <p>CMS says Special Focus Facilities &ldquo;have a history of serious quality issues and are included in a special program '
+                    f'to stimulate improvements in their quality of care.&rdquo;'
+                    + (' Candidates are the facilities &ldquo;with the most points in a state,&rdquo; counted from inspection deficiencies.' if "SFF Candidate" in focus else "")
+                    + f'{cite(["cms-sff"])} <a href="{SFF_SOURCE["url"]}">CMS\'s explanation</a>. <!-- claim-ok: CMS\'s own words, quoted and linked --></p>')
+    if n > 1:
+        # Folded so the longest town pages stay inside the layout budget; the lead above names any CMS status.
+        out.append('        <details class="nl-steps-fold">')
+        out.append(f'          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the {n} homes</span><span class="nl-steps-fold-hide">Hide the {n} homes</span></summary>')
+        out += ["  " + r for r in rows]
+        out.append('        </details>')
+    else:
+        out += rows
+    out.append(f'        <p class="nl-post-meta">Source: <a href="{NURSING_SOURCES[0]["url"]}">CMS Provider Information</a>, data.cms.gov, '
+               f'dataset updated {bt.human(nh["dataset_modified"])}, read {bt.human(nh["read"])}. The rating is CMS\'s. '
+               f'NestLonger has not checked or referred them and takes no fee. {ok}</p>')
+    return out
+
+
 WORDS = {2: "Two", 3: "Three", 4: "Four", 5: "Five"}
 
 
@@ -375,6 +528,23 @@ def listings(t, all_listings):
     return out, ""
 
 
+def extra_sources(t):
+    """Sources for the housing, rides and nursing home sections, each with its own read date."""
+    out = []
+    h, r, nh = t.get("housing"), t.get("transit"), t.get("nursing_homes")
+    if h:
+        out += [s | {"read": h["read"]} for s in HOUSING_SOURCES if s["id"] != "lha-units" or h["units"]]
+    if r:
+        out += [s | {"read": r["read"]} for s in TRANSIT_SOURCES]
+        if any(s["name"] == RIDE_NAME for s in r["services"]):
+            out.append(RIDE_SOURCE | {"read": r["read"]})
+    if nh:
+        out += [s | {"read": nh["read"]} for s in NURSING_SOURCES]
+        if any(x["special_focus"] for x in nh["homes"]):
+            out.append(SFF_SOURCE | {"read": nh["read"]})
+    return out
+
+
 def page(t, all_listings=()):
     e = html.escape
     slug, name = t["slug"], t["name"]
@@ -382,7 +552,8 @@ def page(t, all_listings=()):
     sources = (t["sources"] + STATE_SOURCES + (CMS_SOURCES if t.get("home_health") else [])
                + (CMS_HOSPICE_SOURCES if t.get("hospice") else [])
                + ([s | {"read": t["adult_day"]["read"]} for s in ADULT_DAY_SOURCES] if t.get("adult_day") else [])
-               + ([s | {"read": t["assisted_living"]["read"]} for s in ASSISTED_LIVING_SOURCES] if t.get("assisted_living") else []))
+               + ([s | {"read": t["assisted_living"]["read"]} for s in ASSISTED_LIVING_SOURCES] if t.get("assisted_living") else [])
+               + extra_sources(t))
     order = [s["id"] for s in sources]
     for item in t["services"] + [t["coa"], t["asap"]] + ([t["vso"]] if t.get("vso") else []):
         missing = set(item["src"]) - set(order)
@@ -412,7 +583,7 @@ def page(t, all_listings=()):
                             "addressLocality": parts[-2], "addressRegion": "MA", "postalCode": v["address"].split()[-1]}}
     webpage = {
         "@type": "WebPage", "@id": f"{SITE}/{path}#webpage", "url": f"{SITE}/{path}",
-        "name": title, "description": desc, "dateModified": max([t["checked"]] + [t[k]["read"] for k in ("adult_day", "assisted_living") if t.get(k)]),
+        "name": title, "description": desc, "dateModified": max([t["checked"]] + [t[k]["read"] for k in ("adult_day", "assisted_living", "housing", "transit", "nursing_homes") if t.get(k)]),
         "isPartOf": {"@id": f"{SITE}/#website"}, "publisher": {"@id": f"{SITE}/#organization"},
         "about": {"@type": "City", "name": name, "containedInPlace": {"@type": "State", "name": "Massachusetts"}},
         "mentions": [office(coa, "coa"), office(asap, "asap")] + ([vso_office(t)] if t.get("vso") else []),
@@ -451,7 +622,7 @@ def page(t, all_listings=()):
     out.append('          </tbody>\n        </table>')
     state_page = f'<a href="{e(STATE_SOURCES[0]["url"], quote=True)}">mass.gov, Find Your Local Council on Aging</a> and ' if coa.get("listed_as") else ""
     out.append(f'        <p class="nl-post-meta">Source: {state_page}<a href="{e(coa["url"], quote=True)}">the town\'s page</a>, read {bt.human(t["checked"])}.</p>')
-    out.append(f'        <h3>What {e(name)} says it offers</h3>\n        <ul>')
+    out.append(f'        <h3 id="offers">What {e(name)} says it offers</h3>\n        <ul>')
     for s in t["services"]:
         out.append(f'          <li>{e(s["text"])}{cite(s["src"])}</li>')
     out.append('        </ul>')
@@ -469,12 +640,15 @@ def page(t, all_listings=()):
     out.append(f'        <p>{e(ASAP_ABOUT)}{cite(["state-asap"])}</p>')
 
     out += vso_section(t, cite)
+    out += housing(t, cite)
+    out += rides(t, cite)
     out += home_health(t, cite)
     out += hospice(t, cite)
     out += adult_day(t, cite)
     listed, join = listings(t, all_listings)
     out += listed
     out += assisted_living(t, cite)
+    out += nursing(t, cite)
 
     out.append('        <h2>What to ask when you call</h2>\n        <ol>')
     for h, b in ASK:
@@ -483,7 +657,7 @@ def page(t, all_listings=()):
 
     out.append('        <h2>About this page</h2>')
     kinds = [k for k, key in [("agencies", "home_health"), ("hospices", "hospice"), ("adult day programs", "adult_day"),
-                              ("residences", "assisted_living")] if t.get(key)]
+                              ("residences", "assisted_living"), ("nursing homes", "nursing_homes")] if t.get(key)]
     others = (", " + ", ".join(kinds[:-1]) if len(kinds) > 1 else "") + (f" or {kinds[-1]}" if kinds else "")
     out.append(f'        <p>NestLonger has not checked or referred these offices{e(others)}. The details are as the state{", CMS" if t.get("home_health") else ""} and the town list them on the date above; call to confirm before you go. To correct or remove a listing, email <a href="mailto:hello@nestlonger.com">hello@nestlonger.com</a>.</p>')
     more = []

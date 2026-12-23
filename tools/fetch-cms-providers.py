@@ -4,6 +4,7 @@ into its data file, from the CMS Provider Data Catalog.
 
     python3 tools/fetch-cms-providers.py            # every who-helps/_data/*.json
     python3 tools/fetch-cms-providers.py plymouth   # one town
+    python3 tools/fetch-cms-providers.py --nursing-homes-only   # leave the agencies and hospices as they are
 
 Run by hand at build time, not by CI; commit the data files it changes, then
 run tools/build-who-helps-towns.py (or tools/build-sitemap.py) to render.
@@ -23,6 +24,13 @@ neighbouring city's agencies are not listed as serving the town.
 Hospices the same way, from Hospice - Zip Data (95rg-2usp) and Hospice -
 General Information (yc9t-dgbk): name, office city and phone only.
 
+Nursing homes from Provider Information (4pq5-n9py), on the COO's terms of
+2026-12-23: every home whose CMS address names the town exactly, with its
+phone, certified beds, overall star rating or CMS's reason for none, special
+focus status and abuse icon. A town with none gets no "nursing_homes" block.
+Refresh them with the rest: an old rating or flag is unfair to the home or the
+family.
+
 Office towns from the ZIP code CMS lists: CMS spells some office towns its own
 way (one MA agency's city reads "Peadoby"). Each agency's and hospice's office
 town is the CMS spelling when it is a city or town name in the state's
@@ -30,7 +38,8 @@ Councils on Aging map data (the source the who-helps pages already cite); otherw
 town that data gives for the office's ZIP code; otherwise the CMS spelling.
 
 Writes, per town, "home_health": {"read", "dataset_modified", "zips", "agencies"}
-and "hospice": {"read", "dataset_modified", "zips", "hospices"}.
+and "hospice": {"read", "dataset_modified", "zips", "hospices"}, and, where the
+town has one, "nursing_homes": {"read", "dataset_modified", "homes"}.
 Names and cities are converted from the CMS capitals to title case; every
 other value is as CMS publishes it. Standard library only.
 """
@@ -50,6 +59,7 @@ DATA = ROOT / "who-helps" / "_data"
 API = "https://data.cms.gov/provider-data/api/1"
 ZIPS, AGENCIES = "m5eg-upu5", "6jpm-sxkc"
 HOSPICE_ZIPS, HOSPICES = "95rg-2usp", "yc9t-dgbk"
+NURSING_HOMES = "4pq5-n9py"
 CENSUS = "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_cousub20_natl.txt"
 MIN_LAND_SHARE = 0.10
 COA = ("https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/Councils_on_Aging/"
@@ -165,10 +175,51 @@ def census_zips(town):
     return sorted(z for z, a in parts.items() if a / total >= MIN_LAND_SHARE)
 
 
+def nursing_homes(town, rows):
+    """The homes whose CMS address names this town exactly ("BEDFORD" is not "NEW BEDFORD"), alphabetical."""
+    homes = []
+    for r in rows:
+        if r["citytown"].strip().lower() != town.lower():
+            continue
+        name = r["provider_name"].strip()
+        name = title(name) if name.isupper() else name
+        homes.append({
+            "ccn": r["cms_certification_number_ccn"],
+            "name": re.sub(r", in$", ", Inc", name, flags=re.I),  # CMS cuts long names short
+            "phone": phone(r["telephone_number"]),
+            "beds": int(r["number_of_certified_beds"]),
+            "star": r["overall_rating"].strip() or None,
+            "star_footnote": r["overall_rating_footnote"].strip() or None,
+            "special_focus": r["special_focus_status"].strip() or None,
+            "abuse_icon": r["abuse_icon"].strip() == "Y",
+        })
+    return sorted(homes, key=lambda h: h["name"].lower())
+
+
+def write_nursing_homes(files, read):
+    mod, rows = modified(NURSING_HOMES), query(NURSING_HOMES, "state", "MA")
+    if len(rows) < 200:
+        sys.exit(f"only {len(rows)} Massachusetts nursing homes read; check dataset {NURSING_HOMES}")
+    for p in files:
+        t = json.loads(p.read_text())
+        homes = nursing_homes(t["name"], rows)
+        t.pop("nursing_homes", None)
+        if homes:
+            t["nursing_homes"] = {"read": read, "dataset_modified": mod, "homes": homes}
+            print(f"{t['slug']}: " + "; ".join(f"{h['name']} {h['beds']} beds, {h['star'] or 'no rating'}"
+                  + (f", {h['special_focus']}" if h["special_focus"] else "") + (", abuse icon" if h["abuse_icon"] else "") for h in homes))
+        p.write_text(json.dumps(t, indent=2, ensure_ascii=False) + "\n")
+
+
 def main():
-    only = set(sys.argv[1:])
+    args = sys.argv[1:]
+    nursing_only = "--nursing-homes-only" in args
+    only = {a for a in args if not a.startswith("--")}
     files = [p for p in sorted(DATA.glob("*.json")) if not only or p.stem in only]
     read = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    write_nursing_homes(files, read)
+    if nursing_only:
+        return
     mod = max(modified(ZIPS), modified(AGENCIES))
     ma = {r["cms_certification_number_ccn"]: r for r in query(AGENCIES, "state", "MA")}
     hmod = max(modified(HOSPICE_ZIPS), modified(HOSPICES))

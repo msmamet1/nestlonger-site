@@ -341,5 +341,43 @@
         "miles": 3.9
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Nahant Housing Authority",
+      "address": "194 Nahant Road, Nahant, MA 01908",
+      "phone": "(781) 581-9623"
+    },
+    "units": 29,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "The RIDE",
+        "phone": "(617) 337-2727",
+        "phone_for": "MBTA Mobility Center",
+        "url": "https://www.mbta.com/accessibility/the-ride/how-apply-the-ride"
+      }
+    ]
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225471",
+        "name": "Jesmond Skilled Nursing & Rehabilitation Center",
+        "phone": "(781) 581-0420",
+        "beds": 57,
+        "star": "3",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      }
+    ]
   }
 }

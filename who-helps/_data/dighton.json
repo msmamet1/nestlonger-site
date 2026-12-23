@@ -524,5 +524,27 @@
         "miles": 7.9
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Dighton Housing Authority",
+      "address": "300 Lincoln Avenue, North Dighton, MA 02764",
+      "phone": "(508) 823-8361"
+    },
+    "units": 64,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "Greater Attleboro Taunton Regional Transit Authority",
+        "short": "GATRA",
+        "phone": "(800) 483-2500",
+        "url": "https://gatra.org/"
+      }
+    ]
   }
 }

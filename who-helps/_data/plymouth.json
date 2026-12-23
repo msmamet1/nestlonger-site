@@ -809,5 +809,63 @@
         "special_care": 29
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Plymouth Housing Authority",
+      "address": "130 Court Street, P.O. Box 3537, Plymouth, MA 02361",
+      "phone": "(508) 746-2105"
+    },
+    "units": 191,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "Greater Attleboro Taunton Regional Transit Authority",
+        "short": "GATRA",
+        "phone": "(800) 483-2500",
+        "url": "https://gatra.org/"
+      }
+    ]
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225666",
+        "name": "Life Care Center of Plymouth",
+        "phone": "(508) 747-9800",
+        "beds": 150,
+        "star": "5",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      },
+      {
+        "ccn": "225284",
+        "name": "Plymouth Harborside Healthcare",
+        "phone": "(508) 747-4790",
+        "beds": 101,
+        "star": "1",
+        "star_footnote": null,
+        "special_focus": "SFF Candidate",
+        "abuse_icon": false
+      },
+      {
+        "ccn": "225207",
+        "name": "Plymouth Rehabilitation & Health Care Center",
+        "phone": "(508) 746-4343",
+        "beds": 186,
+        "star": "1",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      }
+    ]
   }
 }

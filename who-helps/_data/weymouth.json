@@ -1283,5 +1283,63 @@
         "special_care": 50
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Weymouth Housing Authority",
+      "address": "402 Essex Street, Weymouth, MA 02188",
+      "phone": "(781) 331-2323"
+    },
+    "units": 216,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "The RIDE",
+        "phone": "(617) 337-2727",
+        "phone_for": "MBTA Mobility Center",
+        "url": "https://www.mbta.com/accessibility/the-ride/how-apply-the-ride"
+      }
+    ]
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225634",
+        "name": "Care One at Weymouth",
+        "phone": "(781) 443-4829",
+        "beds": 154,
+        "star": "3",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      },
+      {
+        "ccn": "225739",
+        "name": "Dwyer Home",
+        "phone": "(781) 660-5030",
+        "beds": 50,
+        "star": "5",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      },
+      {
+        "ccn": "225613",
+        "name": "Pope Nursing Home",
+        "phone": "(508) 648-3331",
+        "beds": 49,
+        "star": "2",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      }
+    ]
   }
 }

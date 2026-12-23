@@ -450,5 +450,27 @@
         "miles": 9.8
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Upton Housing Authority",
+      "address": "Coachroad Apartments, P.O. Box 715, West Upton, MA 01568",
+      "phone": "(508) 529-3293"
+    },
+    "units": 40,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "MetroWest Regional Transit Authority",
+        "short": "MWRTA",
+        "phone": "(508) 935-2222",
+        "url": "https://mwrta.com/"
+      }
+    ]
   }
 }

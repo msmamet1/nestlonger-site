@@ -454,5 +454,27 @@
         "miles": 7.6
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Hull Housing Authority",
+      "address": "Six Atlantic House Court, Hull, MA 02045",
+      "phone": "(781) 925-4544"
+    },
+    "units": 40,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "The RIDE",
+        "phone": "(617) 337-2727",
+        "phone_for": "MBTA Mobility Center",
+        "url": "https://www.mbta.com/accessibility/the-ride/how-apply-the-ride"
+      }
+    ]
   }
 }

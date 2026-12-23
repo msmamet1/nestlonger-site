@@ -606,5 +606,43 @@
         "special_care": 15
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Kingston Housing Authority",
+      "address": "15 Hillcrest Road, Kingston, MA 02364",
+      "phone": "(781) 585-8028"
+    },
+    "units": 48,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "Greater Attleboro Taunton Regional Transit Authority",
+        "short": "GATRA",
+        "phone": "(800) 483-2500",
+        "url": "https://gatra.org/"
+      }
+    ]
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225544",
+        "name": "Wingate at Silver Lake",
+        "phone": "(781) 585-4100",
+        "beds": 164,
+        "star": "4",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      }
+    ]
   }
 }

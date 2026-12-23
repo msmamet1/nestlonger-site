@@ -770,5 +770,60 @@
         "special_care": 0
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Wellesley Housing Authority",
+      "address": "109 Barton Road, Wellesley Hills, MA 02181",
+      "phone": "(781) 235-0223"
+    },
+    "units": 133,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "The RIDE",
+        "phone": "(617) 337-2727",
+        "phone_for": "MBTA Mobility Center",
+        "url": "https://www.mbta.com/accessibility/the-ride/how-apply-the-ride",
+        "part": true
+      },
+      {
+        "name": "MetroWest Regional Transit Authority",
+        "short": "MWRTA",
+        "phone": "(508) 935-2222",
+        "url": "https://mwrta.com/"
+      }
+    ]
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225222",
+        "name": "Adviniacare Newton Wellesley",
+        "phone": "(781) 237-6400",
+        "beds": 110,
+        "star": "3",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      },
+      {
+        "ccn": "225266",
+        "name": "Elizabeth Seton",
+        "phone": "(781) 997-1130",
+        "beds": 84,
+        "star": "5",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      }
+    ]
   }
 }

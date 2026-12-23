@@ -56,7 +56,7 @@
       ]
     },
     {
-      "text": "The Council runs support groups at the center for grief (Wednesday mornings), hearing loss, people with impaired vision and Parkinson's, plus a dementia support and music cafe program; the outreach coordinator at 781-294-8220 takes RSVPs and also helps residents protect themselves from scams.",
+      "text": "The Council runs support groups at the center for grief (Wednesday mornings), hearing loss (first Friday of the month, 11 a.m.), people with impaired vision (second Tuesday, 10 a.m.) and Parkinson's (fourth Thursday, 11 a.m.), plus a dementia support and music cafe program; the outreach coordinator at 781-294-8220 takes RSVPs and also helps residents protect themselves from scams.",
       "src": [
         "town-groups",
         "town-scams"
@@ -120,12 +120,14 @@
     {
       "id": "town-groups",
       "name": "Town of Pembroke, \"Support Groups\" (Senior Services), pembroke-ma.gov",
-      "url": "https://www.pembroke-ma.gov/1938/Support-Groups"
+      "url": "https://www.pembroke-ma.gov/1938/Support-Groups",
+      "read": "2026-12-23"
     },
     {
       "id": "town-scams",
       "name": "Town of Pembroke, \"Help for Scams\" (Senior Services), pembroke-ma.gov",
-      "url": "https://www.pembroke-ma.gov/1943/Help-for-Scams"
+      "url": "https://www.pembroke-ma.gov/1943/Help-for-Scams",
+      "read": "2026-12-23"
     }
   ],
   "home_health": {
@@ -639,6 +641,28 @@
         "phone": "(781) 243-3020",
         "units": 48,
         "special_care": 48
+      }
+    ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Pembroke Housing Authority",
+      "address": "Kilcommons Drive, Pembroke, MA 02359",
+      "phone": "(781) 293-3088"
+    },
+    "units": 116,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "Greater Attleboro Taunton Regional Transit Authority",
+        "short": "GATRA",
+        "phone": "(800) 483-2500",
+        "url": "https://gatra.org/"
       }
     ]
   }

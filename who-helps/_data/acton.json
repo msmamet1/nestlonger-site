@@ -76,6 +76,12 @@
       "src": [
         "town-offered"
       ]
+    },
+    {
+      "text": "The Council gives out File of Life cards, wallet and refrigerator sized, that tell first responders about medicines and conditions. Through the town's Senior Work Program, older residents work for town departments to offset their taxes; Human Resources, 978-929-6613, runs it.",
+      "src": [
+        "town-offered"
+      ]
     }
   ],
   "asap": {
@@ -125,7 +131,8 @@
     {
       "id": "town-offered",
       "name": "Town of Acton, \"Services Offered\", Acton Senior Center, actoncoa.com",
-      "url": "https://actoncoa.com/166/Services-Offered"
+      "url": "https://actoncoa.com/166/Services-Offered",
+      "read": "2026-12-23"
     }
   ],
   "home_health": {
@@ -725,6 +732,45 @@
         "phone": "(978) 264-4666",
         "units": 79,
         "special_care": 15
+      }
+    ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Acton Housing Authority",
+      "address": "68 Windsor Avenue, P.O. Box 681, Acton, MA 01720",
+      "phone": "(978) 263-5339"
+    },
+    "units": 91,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "Lowell Regional Transit Authority",
+        "short": "LRTA",
+        "phone": "(978) 459-0152",
+        "url": "https://lrta.com/",
+        "phone_for": "paratransit"
+      }
+    ]
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225191",
+        "name": "Life Care Center of Acton",
+        "phone": "(978) 795-2021",
+        "beds": 155,
+        "star": "2",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
       }
     ]
   }

@@ -689,5 +689,27 @@
         "special_care": 30
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Winthrop Housing Authority",
+      "address": "9 Golden Drive, Winthrop, MA 02152",
+      "phone": "(617) 846-7100"
+    },
+    "units": 348,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "The RIDE",
+        "phone": "(617) 337-2727",
+        "phone_for": "MBTA Mobility Center",
+        "url": "https://www.mbta.com/accessibility/the-ride/how-apply-the-ride"
+      }
+    ]
   }
 }

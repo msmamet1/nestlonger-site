@@ -32,34 +32,34 @@
       ]
     },
     {
-      "text": "Go Boxborough! books rides to medical appointments outside the van's area, days or hours, Monday to Friday from 8:30 a.m. to 3:30 p.m., including to Boston and Worcester, with a wheelchair van partner for riders who need one; book at least 48 hours ahead.",
+      "text": "Go Boxborough! books rides to medical appointments outside the van's area, days or hours, Monday to Friday from 8:30 a.m. to 3:30 p.m., including to Boston and Worcester, with a wheelchair van partner for riders who need one; book at least 48 hours ahead, at 978-264-1730. The January 2027 newsletter says medical rides can be reserved a month in advance and local rides a week in advance, and that van rides are free until further notice.",
       "src": [
-        "town-rides"
+        "town-rides",
+        "town-news"
       ]
     },
     {
-      "text": "For heating bills, the Low-Income Home Energy Assistance Program run by the Southern Middlesex Opportunity Council (SMOC) helps with heating costs from November 1 to April 30; call Community Services at 978-264-1735 for an appointment to apply online.",
+      "text": "The Nashoba Associated Boards of Health runs a Well Adult Clinic for blood pressure checks and health questions at the Community Center on the second Wednesday of the month, 1 to 2 p.m., straight after the Council's free noon lunch for residents 60 and over.",
       "src": [
         "town-news"
       ]
     },
     {
-      "text": "Individual SHINE health insurance counseling appointments are made through the Acton Senior Center, 978-929-6652, and the Nashoba Associated Boards of Health holds a Well Adult Clinic for blood pressure checks at the Community Center after the monthly lunch.",
+      "text": "A lawyer gives free 15-minute sessions at Town Hall on the first Wednesday of the month, 11 a.m. to 1 p.m., by appointment with the Council on Aging. A podiatrist comes to the Community Center every six to eight weeks; the fee is $45.",
       "src": [
         "town-news"
       ]
     },
     {
-      "text": "The town's Veterans' Service Officer keeps office hours at Town Hall on Tuesdays; call 978-929-6614 for an appointment.",
+      "text": "A grief support group meets at the library at 3 p.m. on the first Tuesday of the month, and residents can call the Council for free help with phones and computers.",
       "src": [
         "town-news"
       ]
     },
     {
-      "text": "The Council on Aging also posts a home safety sheet for older adults and a list of local discounts for seniors, and during its change of director it points residents to the Acton (978-929-6652), Harvard (978-456-4120) and Littleton (978-540-2470) Council on Aging newsletters.",
+      "text": "The Council on Aging also posts a home safety sheet for older adults and a list of local discounts for seniors.",
       "src": [
-        "town",
-        "town-news"
+        "town"
       ]
     }
   ],
@@ -86,7 +86,8 @@
     {
       "id": "town",
       "name": "Town of Boxborough, \"Council on Aging\", boxborough-ma.gov",
-      "url": "https://www.boxborough-ma.gov/286/Council-on-Aging"
+      "url": "https://www.boxborough-ma.gov/286/Council-on-Aging",
+      "read": "2026-12-23"
     },
     {
       "id": "town-van",
@@ -100,8 +101,9 @@
     },
     {
       "id": "town-news",
-      "name": "Boxborough Council on Aging, \"The Boxborough Buzz\" newsletter, November-December 2026, boxborough-ma.gov",
-      "url": "https://www.boxborough-ma.gov/DocumentCenter/View/7253"
+      "name": "Boxborough Council on Aging, \"The Boxborough Buzz\", January 2027, boxborough-ma.gov",
+      "url": "https://www.boxborough-ma.gov/DocumentCenter/View/7479/January-2027-Buzz",
+      "read": "2026-12-23"
     }
   ],
   "home_health": {
@@ -433,6 +435,24 @@
         "phone": "(323) 854-0678",
         "capacity": 102,
         "miles": 8.7
+      }
+    ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": null,
+    "units": null,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "Montachusett Regional Transit Authority",
+        "short": "MART",
+        "phone": "(978) 345-7711",
+        "url": "https://mrta.us/"
       }
     ]
   }

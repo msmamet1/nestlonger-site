@@ -25,6 +25,12 @@
       ]
     },
     {
+      "text": "The Sudbury Connection van, wheelchair accessible, takes residents 60 and older or with a disability around Sudbury and to health care in Wayland, Framingham, Marlborough, Maynard and Concord, Monday to Friday, booked 48 business hours ahead at 508-820-4650 once an application is approved. Catch Connect gives same-day rides within Sudbury, Monday to Friday, 8 a.m. to 6 p.m., by app or at 508-283-5083. The town says both are free for now.",
+      "src": [
+        "town-ride-options"
+      ]
+    },
+    {
       "text": "An elder law attorney gives free private 20-minute consultations once a month, AARP-trained volunteers help with income taxes in the spring, and SHINE volunteers advise on Medicare coverage, claims and plan changes, each by appointment through the center.",
       "src": [
         "town-consult"
@@ -55,10 +61,9 @@
       ]
     },
     {
-      "text": "A medical equipment loan closet lends wheelchairs, walkers, knee scooters, rollators, crutches, canes, shower chairs, toilet frames and bed rails by appointment; the page says equipment must not be left at the center. For rides, the center sends residents to the town Transportation Committee's page.",
+      "text": "A medical equipment loan closet lends wheelchairs, walkers, knee scooters, rollators, crutches, canes, shower chairs, toilet frames and bed rails by appointment; the page says equipment must not be left at the center.",
       "src": [
-        "town-equip",
-        "town-rides"
+        "town-equip"
       ]
     },
     {
@@ -129,9 +134,10 @@
       "url": "https://sudburyseniorcenter.org/services/medical-loan-closet/"
     },
     {
-      "id": "town-rides",
-      "name": "Sudbury Senior Center, \"Transportation\", sudburyseniorcenter.org",
-      "url": "https://sudburyseniorcenter.org/services/transportation/"
+      "id": "town-ride-options",
+      "name": "Sudbury Transportation Committee, \"Sudbury Transportation Options\", October 19, 2026, sudbury.ma.us",
+      "url": "https://sudbury.ma.us/transportation/2026/10/19/sudbury-transportation-options-2026/",
+      "read": "2026-12-23"
     }
   ],
   "home_health": {
@@ -776,6 +782,54 @@
         "phone": "(978) 218-3004",
         "units": 45,
         "special_care": 0
+      }
+    ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Sudbury Housing Authority",
+      "address": "55 Hudson Road, Sudbury, MA 01776",
+      "phone": "(978) 443-5112"
+    },
+    "units": 64,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "MetroWest Regional Transit Authority",
+        "short": "MWRTA",
+        "phone": "(508) 935-2222",
+        "url": "https://mwrta.com/"
+      }
+    ]
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225710",
+        "name": "Regalcare at Sudbury",
+        "phone": "(978) 443-2722",
+        "beds": 142,
+        "star": "2",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      },
+      {
+        "ccn": "225531",
+        "name": "Sudbury Pines Extended Care",
+        "phone": "(617) 512-6625",
+        "beds": 92,
+        "star": "2",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
       }
     ]
   }

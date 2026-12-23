@@ -587,5 +587,28 @@
         "miles": 5.3
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Maynard Housing Authority",
+      "address": "15 Powder Mill Circle, Maynard, MA 01754",
+      "phone": "(978) 897-8738"
+    },
+    "units": 56,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "Lowell Regional Transit Authority",
+        "short": "LRTA",
+        "phone": "(978) 459-0152",
+        "url": "https://lrta.com/",
+        "phone_for": "paratransit"
+      }
+    ]
   }
 }

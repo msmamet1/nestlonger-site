@@ -1040,5 +1040,43 @@
         "special_care": 0
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Milton Housing Authority",
+      "address": "65 Miller Avenue, Milton, MA 02186",
+      "phone": "(617) 698-2169"
+    },
+    "units": 39,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "The RIDE",
+        "phone": "(617) 337-2727",
+        "phone_for": "MBTA Mobility Center",
+        "url": "https://www.mbta.com/accessibility/the-ride/how-apply-the-ride"
+      }
+    ]
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225274",
+        "name": "Brush Hill Care Center",
+        "phone": "(617) 333-0600",
+        "beds": 160,
+        "star": "2",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      }
+    ]
   }
 }

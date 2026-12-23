@@ -619,5 +619,63 @@
         "special_care": 26
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Hingham Housing Authority",
+      "address": "30 Thaxter Street, Hingham, MA 02043",
+      "phone": "(781) 741-1417"
+    },
+    "units": 84,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "The RIDE",
+        "phone": "(617) 337-2727",
+        "phone_for": "MBTA Mobility Center",
+        "url": "https://www.mbta.com/accessibility/the-ride/how-apply-the-ride"
+      }
+    ]
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225662",
+        "name": "Harbor House Nursing & Rehabilitation Center",
+        "phone": "(781) 749-4774",
+        "beds": 142,
+        "star": "4",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      },
+      {
+        "ccn": "225773",
+        "name": "Linden Ponds",
+        "phone": "(781) 534-7088",
+        "beds": 132,
+        "star": "4",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      },
+      {
+        "ccn": "225254",
+        "name": "Queen Anne Nursing Home, Inc",
+        "phone": "(781) 749-4982",
+        "beds": 106,
+        "star": "4",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      }
+    ]
   }
 }

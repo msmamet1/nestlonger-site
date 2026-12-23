@@ -729,5 +729,43 @@
         "special_care": 26
       }
     ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Bedford Housing Authority",
+      "address": "Ashby Place, Bedford, MA 01730",
+      "phone": "(781) 275-2428"
+    },
+    "units": 80,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "The RIDE",
+        "phone": "(617) 337-2727",
+        "phone_for": "MBTA Mobility Center",
+        "url": "https://www.mbta.com/accessibility/the-ride/how-apply-the-ride"
+      }
+    ]
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225273",
+        "name": "Carleton-Willard Village Retirement & Nursing Ctr",
+        "phone": "(781) 275-8700",
+        "beds": 179,
+        "star": "4",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      }
+    ]
   }
 }

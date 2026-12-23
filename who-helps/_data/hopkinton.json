@@ -43,7 +43,7 @@
       ]
     },
     {
-      "text": "The senior center is the town's intake site for fuel assistance, for applicants of any age.",
+      "text": "The senior center is the town's intake site for fuel assistance, for applicants of any age. Its outreach coordinators also give out the File of Life, a medical information card for an emergency, and help with technology.",
       "src": [
         "town-outreach"
       ]
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "text": "For food, the town's FAQ points to the pantry at Project Just Because, 77 South Street, 508-435-6511; for subsidized housing, to the Hopkinton Housing Authority, 100 Davis Road, 508-435-6022.",
+      "text": "For food, the town's FAQ points to the pantry at Project Just Because, 77 South Street, 508-435-6511; for subsidized housing, to the Hopkinton Housing Authority, 100 Davis Road, 508-435-6022. The same page puts a SHINE counselor at the center every Tuesday from 9 a.m. to noon.",
       "src": [
         "town-faq"
       ]
@@ -106,7 +106,8 @@
     {
       "id": "town-outreach",
       "name": "Town of Hopkinton, \"Outreach and Social Services\" (Senior Services), hopkintonma.gov",
-      "url": "https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/outreach_and_social_services.php"
+      "url": "https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/outreach_and_social_services.php",
+      "read": "2026-12-23"
     },
     {
       "id": "town-shine",
@@ -116,7 +117,8 @@
     {
       "id": "town-faq",
       "name": "Town of Hopkinton, \"FAQs\" (Senior Services), hopkintonma.gov",
-      "url": "https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/faqs.php"
+      "url": "https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/faqs.php",
+      "read": "2026-12-23"
     }
   ],
   "home_health": {
@@ -727,6 +729,28 @@
         "phone": "(508) 435-1250",
         "units": 173,
         "special_care": 59
+      }
+    ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": {
+      "name": "Hopkinton Housing Authority",
+      "address": "100 Davis Road, Hopkinton, MA 01748",
+      "phone": "(508) 435-6022"
+    },
+    "units": 92,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "MetroWest Regional Transit Authority",
+        "short": "MWRTA",
+        "phone": "(508) 935-2222",
+        "url": "https://mwrta.com/"
       }
     ]
   }

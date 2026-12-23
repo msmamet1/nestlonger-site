@@ -43,7 +43,7 @@
       ]
     },
     {
-      "text": "The Public Health Nurse, who works with the Council on Aging & Human Services and the Board of Health, runs wellness clinics at Lincoln Woods and Bemis Hall and makes home visits for nursing evaluations; podiatry clinics are held at Bemis Hall twice a month by appointment.",
+      "text": "The Public Health Nurse, who works with the Council on Aging & Human Services and the Board of Health, runs wellness clinics at Lincoln Woods and Bemis Hall and makes home visits for nursing evaluations; podiatry clinics are held at Bemis Hall twice a month by appointment. The Council credits about 150 volunteers for its work, and says those under 60 are welcome at almost all of its programs.",
       "src": [
         "town"
       ]
@@ -84,7 +84,8 @@
     {
       "id": "town",
       "name": "Town of Lincoln, \"Council on Aging & Human Services\", lincolntown.org",
-      "url": "https://www.lincolntown.org/132/Council-on-Aging-Human-Services"
+      "url": "https://www.lincolntown.org/132/Council-on-Aging-Human-Services",
+      "read": "2026-12-23"
     },
     {
       "id": "town-tax",
@@ -457,6 +458,40 @@
         "phone": "(781) 338-5985",
         "units": 64,
         "special_care": 24
+      }
+    ]
+  },
+  "housing": {
+    "read": "2026-12-23",
+    "authority": null,
+    "units": null,
+    "units_date": "2022-04-30"
+  },
+  "transit": {
+    "read": "2026-12-23",
+    "list_date": "2024-08-02",
+    "services": [
+      {
+        "name": "The RIDE",
+        "phone": "(617) 337-2727",
+        "phone_for": "MBTA Mobility Center",
+        "url": "https://www.mbta.com/accessibility/the-ride/how-apply-the-ride"
+      }
+    ]
+  },
+  "nursing_homes": {
+    "read": "2026-12-23",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225782",
+        "name": "The Commons Skilled Nursing & Rehabilitation",
+        "phone": "(781) 430-6715",
+        "beds": 32,
+        "star": "5",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
       }
     ]
   }
