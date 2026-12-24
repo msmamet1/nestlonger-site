@@ -102,6 +102,9 @@
     .nl-post-body .nl-hc-sheet h4 { margin: var(--nl-space-m) 0 var(--nl-space-s); font-size: var(--nl-type-small); font-weight: 600; color: var(--nl-sage-dark); }
     .nl-post-body .nl-hc-sheet p, .nl-post-body .nl-hc-sheet li { font-size: var(--nl-type-small); line-height: 1.55; }
     .nl-hc-sheet .nl-plan-cta-btns { margin-top: var(--nl-space-m); }
+    .nl-post-body .nl-hc-compare { table-layout: fixed; width: 100%; margin-top: var(--nl-space-s); }
+    .nl-post-body .nl-hc-compare th, .nl-post-body .nl-hc-compare td { border: 1px solid var(--nl-border); padding: 8px; font-size: var(--nl-type-small); vertical-align: top; }
+    .nl-hc-compare thead td, .nl-hc-compare thead th:first-child { width: 34%; }
     .nl-hc-line { display: none; }
     .nl-hc-only { display: none; }
     @media screen { .nl-hc-short li:nth-child(n+4) { display: none; } }
@@ -120,6 +123,8 @@
       .nl-hc-only { display: block; }
       .nl-hc-day + .nl-hc-day { break-before: page; }
       .nl-hc-sheet table { font-size: 10pt; }
+      .nl-post-body .nl-hc-compare th, .nl-post-body .nl-hc-compare td { border-color: #777; }
+      .nl-hc-compare tbody tr { height: 0.9in; break-inside: avoid; }
     }
   </style>
 </head>
@@ -217,6 +222,25 @@
           </ol>
           <div class="nl-plan-cta-btns" hidden>
             <button type="button" class="nl-btn nl-btn-ghost" data-print="questions">Print this</button>
+          </div>
+        </section>
+        <section class="nl-form-card nl-hc-sheet" id="sheet-compare">
+          <h3>Compare two or three people</h3>
+          <p>Fill this in the same day, while you still remember.</p>
+          <table class="nl-hc-compare">
+            <thead><tr><td></td><th scope="col">Person 1</th><th scope="col">Person 2</th><th scope="col">Person 3</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Name</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Has done this care before</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Can do our days and hours</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">What they won’t do</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">What the reference said</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Price an hour</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">How my parent was with them</th><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-ghost" data-print="compare">Print this</button>
           </div>
         </section>
         <p>Stay off some subjects. In Massachusetts an employer can’t choose by race, color, religion, national origin, ancestry, sex, pregnancy, sexual orientation, gender identity, genetic information, disability, age or military service.<sup><a href="#src-1">[1]</a></sup> So don’t ask about them. Ask whether the person can do the tasks.</p>
@@ -343,7 +367,7 @@
           </details>
           <details class="nl-faq-item" id="faq-what-if-the-caregiver-stays-overnight-or-lives-in">
             <summary><h3 class="nl-faq-q">What if the caregiver stays overnight or lives in?</h3></summary>
-            <p class="nl-faq-a">More rules apply: which sleep hours are paid, days of rest, privacy, and notice with time to move out. Here are <a href="../../who-helps/#faq-what-are-the-rules-for-a-live-in-caregiver-in-massachusetts">the live-in rules in Massachusetts</a>.</p>
+            <p class="nl-faq-a">More rules apply: which sleep hours are paid, days of rest, privacy, and notice with time to move out. Here are <a href="../overnight-and-live-in-care/#rules">the live-in rules in Massachusetts</a>.</p>
           </details>
         </div>
       </section>
