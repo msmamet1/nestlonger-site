@@ -2314,6 +2314,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .nl-nav, .nl-footer, .nl-skip, .nl-email-cta, .nl-start-bar, .nl-start-back, .nl-start-skip, .nl-start-acct,
   .nl-btn, .nl-link-btn, .nl-plan-more, .nl-plan-share, .nl-plan-checkins, .nl-ch-form, .nl-rd-cta, .nl-plan-start { display: none !important; }
   body { background: white; color: black; }
+  body > i[aria-hidden] { display: none !important; } /* reading marks: left in, they print blank pages */
   .nl-form-page, .nl-start .nl-form-inner { padding: 0; max-width: none; }
   .nl-start-summary.is-folded { display: block; overflow: visible; }
   .nl-plan-steps li, .nl-plan-cta { break-inside: avoid; }
