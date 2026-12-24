@@ -21,7 +21,7 @@
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preload" href="assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/styles.css?v=63288944b2" />
+  <link rel="stylesheet" href="assets/styles.css?v=76312d5bb0" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -297,6 +297,124 @@
         </p>
       </div>
       <div class="nl-post-body">
+        <!-- The planner's figures are the table's below; change them together. Drawn from sections
+             604.5, 607.4 and 608.3, read on access-board.gov 2026-12-24. -->
+        <div class="nl-quickcheck nl-gbp" id="planner">
+          <h3>Pick the place, and see where the bars go</h3>
+          <fieldset class="nl-gbp-pick" hidden>
+            <legend>Where will the bars go?</legend>
+            <label><input type="radio" name="nl-gbp" value="shower" checked> Walk-in shower, with a seat</label>
+            <label><input type="radio" name="nl-gbp" value="roll-in"> Roll-in shower</label>
+            <label><input type="radio" name="nl-gbp" value="bathtub"> Bathtub</label>
+            <label><input type="radio" name="nl-gbp" value="toilet"> Toilet</label>
+          </fieldset>
+          <div class="nl-gbp-place" id="place-shower">
+            <figure class="nl-draw">
+              <svg viewBox="0 0 320 222" role="img" aria-label="A 36 by 36 inch walk-in shower seen from above. The seat is on the left wall and the way in is along the bottom. Bar 1 runs along the right wall, across from the seat. Bar 2 is on the back wall, from the right corner to 18 inches from that wall.">
+                <path class="nl-draw-fill" d="M20 34h162v162H20z"/>
+                <path class="nl-draw-line nl-draw-seat" d="M24 38h70v144H24z"/>
+                <path class="nl-draw-wall" d="M20 196V34h162v162"/>
+                <path class="nl-draw-size nl-draw-dash" d="M20 196h162"/>
+                <path class="nl-draw-bar" d="M174 48v142M101 42h66"/>
+                <g text-anchor="middle"><text x="59" y="114">Seat</text><text x="101" y="215">Way in</text><text class="nl-draw-num" x="134" y="22">Bar 2</text><text x="134" y="64">18 in</text></g>
+                <text class="nl-draw-num" x="194" y="108">Bar 1</text><text x="194" y="126">across from</text><text x="194" y="144">the seat</text>
+              </svg>
+            </figure>
+            <div>
+              <h4>Walk-in shower, with a seat: tell the installer</h4>
+              <ul>
+                <li>Two bars.</li>
+                <li>Bar 1 on the wall across from the seat (608.3.1).</li>
+                <li>Bar 2 on the back wall, from the same corner to 18 inches out (608.3.1).</li>
+                <li>Every bar level, with the top 33 to 36 inches above the floor (609.4).</li>
+                <li>Bar, screws and wall together hold 250 pounds (609.8).</li>
+              </ul>
+              <p class="nl-gbp-note">Sections 608.3.1, 609.4 and 609.8 of the <a href="https://www.access-board.gov/ada/">2010 ADA Standards</a>, read December 24, 2026. A starting point at a house, not a rule.</p>
+            </div>
+          </div>
+          <div class="nl-gbp-place" id="place-roll-in" hidden>
+            <figure class="nl-draw">
+              <svg viewBox="0 0 320 270" role="img" aria-label="Two 60 by 30 inch roll-in showers seen from above, each open along the bottom. With no seat there are three bars: one on the left wall, one on the back wall and one on the right wall. With a seat on the left wall there are two bars: one on the back wall, starting past the seat, and one on the right wall across from the seat. None is above the seat.">
+                <path class="nl-draw-fill" d="M20 26h156v78H20zM20 164h156v78H20z"/>
+                <path class="nl-draw-line nl-draw-seat" d="M24 168h38v66H24z"/>
+                <path class="nl-draw-wall" d="M20 104V26h156v78M20 242v-78h156v78"/>
+                <path class="nl-draw-size nl-draw-dash" d="M20 104h156M20 242h156"/>
+                <path class="nl-draw-bar" d="M28 42v54M38 34h120M168 42v54M72 172h86M168 180v54"/>
+                <text class="nl-draw-name" x="20" y="16">No seat</text><text class="nl-draw-name" x="20" y="154">With a seat</text>
+                <g text-anchor="middle"><text x="98" y="122">Way in</text><text x="98" y="260">Way in</text><text x="43" y="206">Seat</text></g>
+                <text class="nl-draw-num" x="190" y="58">Three bars</text><text x="190" y="76">one on each wall</text>
+                <text class="nl-draw-num" x="190" y="188">Two bars</text><text x="190" y="206">none above</text><text x="190" y="224">the seat</text>
+              </svg>
+            </figure>
+            <div>
+              <h4>Roll-in shower: tell the installer</h4>
+              <ul>
+                <li>With no seat: a bar on all three walls (608.3.2).</li>
+                <li>With a seat: a bar on the back wall and one on the wall across from the seat. None above the seat (608.3.2).</li>
+                <li>Every bar level, with the top 33 to 36 inches above the floor (609.4).</li>
+                <li>Bar, screws and wall together hold 250 pounds (609.8).</li>
+              </ul>
+              <p class="nl-gbp-note">Sections 608.3.2, 609.4 and 609.8 of the <a href="https://www.access-board.gov/ada/">2010 ADA Standards</a>, read December 24, 2026. A starting point at a house, not a rule.</p>
+            </div>
+          </div>
+          <div class="nl-gbp-place" id="place-bathtub" hidden>
+            <figure class="nl-draw">
+              <svg viewBox="0 0 320 320" role="img" aria-label="A bathtub drawn twice. From the front, the long wall has two bars: one 33 to 36 inches above the floor, and one 8 to 10 inches above the rim of the tub. From above, a bar at least 24 inches long is on the end wall with the controls, at the front edge. In a tub with no built-in seat, a bar at least 12 inches long is on the other end wall, at the front edge.">
+                <text class="nl-draw-name" x="70" y="16">The long wall, from the front</text>
+                <path class="nl-draw-line nl-draw-fill" d="M72 110h176v49H72z"/>
+                <path class="nl-draw-wall" d="M70 26v135h180V26"/>
+                <path class="nl-draw-bar" d="M108 56h114M108 83h114"/>
+                <g text-anchor="middle"><text class="nl-draw-num" x="160" y="46">33 to 36 in up</text><text class="nl-draw-num" x="160" y="104">8 to 10 in above the rim</text><text x="160" y="140">Tub</text></g>
+                <text class="nl-draw-name" x="70" y="194">The two ends, from above</text>
+                <path class="nl-draw-fill" d="M70 204h180v90H70z"/>
+                <path class="nl-draw-wall" d="M70 294v-90h180v90"/>
+                <path class="nl-draw-size nl-draw-dash" d="M70 294h180"/>
+                <path class="nl-draw-bar" d="M242 220v70M78 256v34"/>
+                <g text-anchor="middle"><text x="160" y="248">Tub</text><text x="160" y="312">Front edge</text></g>
+                <text x="258" y="222">Controls</text><text class="nl-draw-num" x="258" y="250">24 in</text><text x="258" y="268">or more</text>
+                <g text-anchor="end"><text class="nl-draw-num" x="62" y="262">12 in</text><text x="62" y="280">or more</text></g>
+              </svg>
+            </figure>
+            <div>
+              <h4>Bathtub: tell the installer</h4>
+              <ul>
+                <li>Two bars on the long wall: one with its top 33 to 36 inches above the floor, one 8 to 10 inches above the rim (607.4, 609.4).</li>
+                <li>One on the end wall with the controls, at least 24 inches long, at the front edge (607.4).</li>
+                <li>With no built-in seat, one on the other end wall too, at least 12 inches long, at the front edge (607.4).</li>
+                <li>Every bar level. The end bars also have their top 33 to 36 inches above the floor (609.4).</li>
+                <li>Bar, screws and wall together hold 250 pounds (609.8).</li>
+              </ul>
+              <p class="nl-gbp-note">Sections 607.4, 609.4 and 609.8 of the <a href="https://www.access-board.gov/ada/">2010 ADA Standards</a>, read December 24, 2026. A starting point at a house, not a rule.</p>
+            </div>
+          </div>
+          <div class="nl-gbp-place" id="place-toilet" hidden>
+            <figure class="nl-draw">
+              <svg viewBox="0 0 320 222" role="img" aria-label="A toilet seen from above, in a corner. The rear wall bar is behind the toilet and at least 36 inches long: 12 inches past the centerline of the toilet on one side and 24 inches on the other. The side wall bar is at least 42 inches long and starts no more than 12 inches from the rear wall.">
+                <path class="nl-draw-wall" d="M30 214V30h250"/>
+                <path class="nl-draw-line nl-draw-seat" d="M60 48h44v18H60zM62 68h40c4 24 0 46-20 46s-24-22-20-46z"/>
+                <path class="nl-draw-bar" d="M50 38h99M38 68v116"/>
+                <path class="nl-draw-size nl-draw-dash" d="M82 48v94"/>
+                <path class="nl-draw-size" d="M47 142h105"/>
+                <circle class="nl-draw-dot" cx="47" cy="142" r="3"/><circle class="nl-draw-dot" cx="82" cy="142" r="3"/><circle class="nl-draw-dot" cx="152" cy="142" r="3"/>
+                <text x="30" y="20"><tspan class="nl-draw-num">Rear wall bar</tspan>, 36 in or more</text>
+                <g text-anchor="middle"><text x="65" y="160">12 in</text><text x="117" y="160">24 in</text></g>
+                <text x="54" y="190"><tspan class="nl-draw-num">Side wall bar</tspan>, 42 in or more</text>
+              </svg>
+            </figure>
+            <div>
+              <h4>Toilet: tell the installer</h4>
+              <ul>
+                <li>Side wall: a bar at least 42 inches long, starting no more than 12 inches from the rear wall (604.5.1).</li>
+                <li>Rear wall: a bar at least 36 inches long, 12 inches past the centerline of the toilet on one side and 24 on the other (604.5.2).</li>
+                <li>Every bar level, with the top 33 to 36 inches above the floor (609.4).</li>
+                <li>Bar, screws and wall together hold 250 pounds (609.8).</li>
+              </ul>
+              <p class="nl-gbp-note">Sections 604.5, 609.4 and 609.8 of the <a href="https://www.access-board.gov/ada/">2010 ADA Standards</a>, read December 24, 2026. A starting point at a house, not a rule.</p>
+            </div>
+          </div>
+          <p class="nl-gbp-url">www.nestlonger.com/grab-bars.html</p>
+          <p class="nl-gbp-pick" hidden><button type="button" class="nl-btn nl-btn-ghost" id="nl-gbp-print">Print this for the installer</button></p>
+        </div>
         <table>
           <tbody>
             <tr><th scope="row">Walk-in shower, with a seat</th><td>On the wall across from the seat, and along the back wall to 18 inches from that wall (608.3.1).</td></tr>
@@ -601,6 +719,28 @@
         });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
       targets.forEach(function (t) { t.classList.add('nl-reveal'); io.observe(t); });
+    })();
+  </script>
+  <script>
+    // The grab bar planner: shows the drawing and list for the place picked, and prints that one.
+    // Without JavaScript the first drawing and the full table show, with no picker and no button.
+    (function () {
+      var box = document.getElementById('planner'), body = document.body;
+      [].forEach.call(box.querySelectorAll('.nl-gbp-pick'), function (e) { e.hidden = false; });
+      var picks = box.querySelectorAll('input[name="nl-gbp"]');
+      function show() {
+        [].forEach.call(picks, function (r) { document.getElementById('place-' + r.value).hidden = !r.checked; });
+      }
+      box.addEventListener('change', function (e) {
+        show();
+        if (window.gtag) gtag('event', 'grab_bar_plan', { place: e.target.value });
+      });
+      show(); // a browser may bring back an earlier pick on reload
+      document.getElementById('nl-gbp-print').addEventListener('click', function () {
+        body.classList.add('nl-gbp-print');
+        window.print();
+      });
+      window.addEventListener('afterprint', function () { body.classList.remove('nl-gbp-print'); });
     })();
   </script>
   <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>

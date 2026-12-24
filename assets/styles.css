@@ -2334,6 +2334,52 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .is-live .nl-ch-list .nl-plan-tick { min-height: 48px; align-items: flex-start; padding-top: 13px; }
 .is-live .nl-ch-list li.is-done > div { color: var(--nl-mid); text-decoration: line-through; }
 
+/* ===== DRAWINGS =====
+   Line drawings with measurements: /bathroom-measurements/ and the grab bar planner. */
+.nl-draw { margin: var(--nl-space-l) 0; max-width: 480px; }
+.nl-draw svg { display: block; width: 100%; height: auto; }
+.nl-draw text { font: 400 13px var(--nl-font-sans); fill: var(--nl-charcoal); }
+.nl-draw .nl-draw-name { font-weight: 600; }
+.nl-draw .nl-draw-num { font-weight: 700; fill: var(--nl-sage); }
+.nl-draw path, .nl-draw circle { fill: none; }
+.nl-draw .nl-draw-line { stroke: var(--nl-charcoal); stroke-width: 1.5; }
+.nl-draw .nl-draw-wall { stroke: var(--nl-charcoal); stroke-width: 3; }
+.nl-draw .nl-draw-bar { stroke: var(--nl-charcoal); stroke-width: 5; stroke-linecap: round; }
+.nl-draw .nl-draw-size { stroke: var(--nl-sage); stroke-width: 1.5; }
+.nl-draw .nl-draw-wall + .nl-draw-size { stroke-width: 3; }
+.nl-draw .nl-draw-dash { stroke-dasharray: 5 4; }
+.nl-draw .nl-draw-fill { fill: var(--nl-cream); }
+.nl-draw .nl-draw-dot { fill: var(--nl-sage); }
+@media print { .nl-draw { break-inside: avoid; } }
+
+/* ===== GRAB BAR PLANNER =====
+   grab-bars.html#planner: pick a place, see one drawing and one list, print that one. */
+.nl-gbp { max-width: 760px; }
+.nl-post-body .nl-gbp h3 { margin: 0; }
+.nl-post-body .nl-gbp h4 { margin: var(--nl-space-m) 0 var(--nl-space-s); font-size: var(--nl-type-body); font-weight: 600; }
+.nl-gbp [hidden] { display: none; }
+.nl-gbp-pick label { min-height: 44px; }
+.nl-gbp .nl-draw { max-width: 400px; margin: 0; }
+.nl-gbp .nl-draw text { font-size: 14px; }
+.nl-gbp .nl-draw .nl-draw-bar { stroke: var(--nl-sage); stroke-width: 6; }
+.nl-gbp .nl-draw .nl-draw-seat { fill: white; }
+.nl-gbp-note { margin-top: var(--nl-space-m); font-size: var(--nl-type-small); }
+.nl-gbp-url { display: none; }
+@media (max-width: 600px) {
+  .nl-post-body .nl-gbp { padding: 20px 16px; }
+  .nl-gbp-pick label { display: flex; margin-right: 0; }
+}
+@media (min-width: 881px) {
+  .nl-gbp-place:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--nl-space-l); align-items: start; }
+  .nl-post-body .nl-gbp h4 { margin-top: 0; }
+}
+@media print {
+  .nl-gbp-print main > :not(#where), .nl-gbp-print #where .nl-section-head, .nl-gbp-print #where .nl-post-body > :not(#planner), .nl-gbp-print .nl-gbp-pick { display: none !important; }
+  .nl-gbp-print #where { padding: 0; }
+  .nl-gbp-print .nl-post-body .nl-gbp { padding: 0; border: 0; background: white; max-width: none; }
+  .nl-gbp-print .nl-gbp-url { display: block; }
+}
+
 /* ===== PRINT =====
    Paper gets the page itself: no menus, buttons or bands. A plan prints with every step
    open and each guide's address written out. */

@@ -10,7 +10,7 @@
     "bathmeas": ["bathroom-measurements/", "Measure the bathroom", "The sizes to write down before you call."],
     "contractors": ["contractors/", "Check the contractor", "Look up the license before anyone starts."],
     "bath": ["bathroom-safety.html", "Compare the bigger bathroom changes", "Each one, and who it suits."],
-    "grab": ["grab-bars.html", "Put in grab bars", "Where they go, and who puts them in."],
+    "grab": ["grab-bars.html", "Put in grab bars", "Pick the place, and see each bar drawn."],
     "lifts": ["stairlifts-ramps.html", "Get past the stairs", "Stair lifts, ramps and elevators compared."],
     "ramp": ["ramp-calculator/", "Work out the ramp", "Measure the rise, get the length."],
     "doors": ["doorways/", "Measure the doorways", "See if a walker or a wheelchair fits through."],
