@@ -179,6 +179,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/cane-walker-or-rollator/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/coming-home-from-the-hospital/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -189,7 +194,17 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/hiring-a-caregiver/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/masshealth-estate-recovery/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/medication-list/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
