@@ -32,6 +32,7 @@
     "finance": ["blog/how-to-finance-an-adu-massachusetts-2026.html", "See how families pay for an ADU", "The loans, and what each one asks for."]
   },
   "pages": {
+    "guides/porch-and-wheelchair-lifts/index.html": ["ramp", "contractors", {"to": "mods", "why": "What else to change while you’re at it."}],
     "guides/respite-care-massachusetts/index.html": ["hire", "meds", "benefits"],
     "guides/parent-refuses-help/index.html": ["readiness", {"to": "who", "why": "The offices in your parent’s town, with phones."}, "papers"],
     "guides/dementia-care-at-home/index.html": ["papers", "assisted", {"to": "bathcheck", "why": "Tap what’s there, see what to change first."}],
