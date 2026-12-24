@@ -524,30 +524,30 @@ def town_page(t, towns=()):
     out.append(f'      <div class="nl-post-meta">Last checked against the town and state sources <time datetime="{t["checked"]}">{human(t["checked"])}</time></div>')
     out.append('      <div class="nl-post-body">')
     out.append(f'        <p>{e(t["summary"])}</p>')
-    out.append(f'        <h2>The rules in {e(name)}</h2>')
+    out.append(f'        <h2 id="rules">The rules in {e(name)}</h2>')
     out.append('        <table>\n          <tbody>')
     for f in t["facts"]:
         out.append(f'            <tr><th scope="row">{e(f["label"])}</th><td>{e(f["value"])}{cite(f["src"], order)}</td></tr>')
     out.append('          </tbody>\n        </table>')
     out.append(plan("mid", src))
-    out.append(f'        <h2>How to apply in {e(name)}</h2>\n        <ol>')
+    out.append(f'        <h2 id="apply">How to apply in {e(name)}</h2>\n        <ol>')
     for p in t["process"]:
         out.append(f'          <li>{e(p["text"])}{cite(p["src"], order)}</li>')
     out.append('        </ol>')
     out += office_block(t)
     if t["conflicts"]:
-        out.append(f"        <h2>Where {e(name)}'s published text and state law differ</h2>\n        <ul>")
+        out.append(f"        <h2 id=\"differ\">Where {e(name)}'s published text and state law differ</h2>\n        <ul>")
         for c in t["conflicts"]:
             out.append(f'          <li>{e(c["text"])}{cite(c["src"], order)}</li>')
         out.append('        </ul>')
-    out.append('        <h2>What state law sets for every town</h2>\n        <ul>')
+    out.append('        <h2 id="state-law">What state law sets for every town</h2>\n        <ul>')
     for text, ids, *link in STATE_RULES:
         out.append(f'          <li>{e(text)}{cite(ids, order)}{" " + link[0] if link else ""}</li>')
     out.append('        </ul>')
     if prow:
-        out.append(f'        <h2>ADU permits in {e(name)}</h2>')
+        out.append(f'        <h2 id="permits">ADU permits in {e(name)}</h2>')
         out.append(f'        <p>{html.escape(permits().town_sentence(prow), quote=False)}{cite(["adu-tracker", "adu-survey-csv"], order)} Read <time datetime="{permits().CHECKED}">{human(permits().CHECKED)}</time>. To compare towns, see <a href="../adu-permits/#{permits().region_id(permits().region_of(prow))}">ADU permits in Massachusetts towns</a>.</p>')
-    out.append('        <h2>Before you design</h2>')
+    out.append('        <h2 id="design">Before you design</h2>')
     out.append(f'        <p>This page is a summary, not a permit decision. Confirm your lot with the town before you pay for plans: start at <a href="{e(t["town_page"], quote=True)}">the {e(name)} ADU page</a>. For what an ADU involves and how families pay for one, see <a href="../adus.html">ADUs</a>, <a href="../blog/massachusetts-adu-rules-2026.html">Massachusetts ADU rules in 2026</a> and <a href="../blog/how-to-finance-an-adu-massachusetts-2026.html">how to finance an ADU in Massachusetts</a>. To see these rules next to the state planning and financing programs, use the <a href="../adu-planner/?town={e(t["slug"], quote=True)}">ADU planner</a>.</p>')
     wh = ROOT / "who-helps" / "_data" / f"{slug}.json"
     if wh.exists() and json.loads(wh.read_text()).get("release") != "staged":

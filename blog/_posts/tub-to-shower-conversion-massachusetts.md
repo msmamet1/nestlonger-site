@@ -49,7 +49,7 @@ In Massachusetts a tub to shower conversion is plumbing work. A licensed plumber
 
 This page is about what the law and the code ask for, so you can tell a good quote from a vague one. It does not give a price. NestLonger publishes cost figures only with a stated basis, and we do not have one yet for this job.
 
-## Will a shower fit where the tub is?
+## Will a shower fit where the tub is? {#will-it-fit}
 
 Start with a tape measure. Two numbers matter: how long the tub space is from wall to wall, and how deep it is from the back wall to the open front where your parent steps in. The Massachusetts code measures a shower at rough-in, which means the framing before the wall board and tile go on. The ADA measures clear inside the finished shower. Measure what you can and let the plumber confirm.
 
@@ -80,7 +80,7 @@ Start with a tape measure. Two numbers matter: how long the tub space is from wa
   </div>
 </form>
 
-## The sizes side by side
+## The sizes side by side {#sizes}
 
 The Massachusetts code sets the smallest shower anyone may build. The ADA standards set accessible sizes for public places; they do not bind a private home, but they are the measured reference for a parent who sits or rolls in.
 
@@ -103,7 +103,7 @@ The Massachusetts code sets the smallest shower anyone may build. The ADA standa
   <figcaption>Massachusetts measures at rough-in and the ADA measures clear inside the finished walls, so the same space reads smaller on the ADA scale. Sources: 248 CMR 10.10(4)(d), mass.gov, and ADA Standards 608.2 and 608.7, access-board.gov, both retrieved 2026-12-15.</figcaption>
 </figure>
 
-## What the code asks of the new shower
+## What the code asks of the new shower {#code}
 
 Beyond size, [248 CMR 10.10(4)](https://www.mass.gov/doc/248-cmr-10-uniform-state-plumbing-code/download) sets the rules a plumber builds to, and a few of them matter to your parent directly.
 
@@ -111,7 +111,7 @@ Beyond size, [248 CMR 10.10(4)](https://www.mass.gov/doc/248-cmr-10-uniform-stat
 - **The hand-held shower.** It counts as a shower head under the same valve rule and needs a vacuum breaker. The ADA calls for a hose at least [59 inches](https://www.access-board.gov/ada/) long that also works as a fixed head (608.6), which helps a parent who showers seated.
 - **The floor.** A shower pan turns up at least 3 inches above the finished threshold on every side but the entry, under [248 CMR 10.10(4)(d)](https://www.mass.gov/doc/248-cmr-10-uniform-state-plumbing-code/download). In a shower with no threshold, the code lets a second floor drain in the same bathroom connect to the shower's drain piping.
 
-## Permits and inspections, in order
+## Permits and inspections, in order {#permits}
 
 [248 CMR 3.05](https://www.mass.gov/doc/248-cmr-300/download) sets the sequence. Until the inspector issues a permit, plumbing may not be installed, altered, removed, replaced or repaired, and the application is made in writing before work starts. Permits go to licensed plumbers only. The state's [consumer fact sheet](https://www.mass.gov/info-details/plumbers-and-gas-fitters-consumer-fact-sheet) says the minor-repair exception does not include replacing or relocating a fixture, so pulling out a tub is not exempt.
 
@@ -165,7 +165,7 @@ Two details in that rule help you plan the weeks. The inspector [may require two
 
 Plumbing is not the only permit. Tearing out a tub can mean wall and floor work, so ask your parent's town building department whether the job also needs a building permit.
 
-## Who can do the work, and what the contract must say
+## Who can do the work, and what the contract must say {#who}
 
 Only a master or journeyman plumber licensed by the state Board, with a permit from the local inspector, can do plumbing work at your parent's home, the [fact sheet](https://www.mass.gov/info-details/plumbers-and-gas-fitters-consumer-fact-sheet) says. [Chapter 142, section 3](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142/Section3) requires every plumber's sign, listing or advertisement to show the license type and number. The [fact sheet](https://www.mass.gov/info-details/plumbers-and-gas-fitters-consumer-fact-sheet) gives the Board's phone line and online portal for checking a license and its disciplinary history.
 
@@ -175,7 +175,7 @@ If a remodeling company runs the whole job, [chapter 142A, section 2](https://ma
 
 Say your father lives in Marshfield and has started sitting on the edge of the tub to swing his legs over. You measure the tub space yourself: 60 inches long and 33 deep. That meets the state's [32 inch minimum](https://www.mass.gov/doc/248-cmr-10-uniform-state-plumbing-code/download) but not the ADA's [36 by 36 transfer shower](https://www.access-board.gov/ada/), so you ask each plumber two questions: can the back wall move, and if not, how will a seat and grab bars fit? The plumber pulls the permit from the Marshfield plumbing inspector, if the inspector asks for a rough inspection, it happens before the wall board goes up, and the valve is set before the final inspection. You keep the permit with the contract.
 
-## Questions to ask before you sign
+## Questions to ask before you sign {#ask}
 
 Keep the answers in writing.
 

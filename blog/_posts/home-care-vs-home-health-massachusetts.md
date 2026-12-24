@@ -55,7 +55,7 @@ Home health is skilled nursing or therapy at home that a doctor orders and a nur
 - Next: answer the two questions below, then use the checklist when you call agencies.
 </aside>
 
-## The difference, in the words of the law
+## The difference, in the words of the law {#difference}
 
 The clearest line between the two is in the 2026 home care law itself. [Chapter 180](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180) defines home care services as "supportive services provided to an individual in their residence to enable such individual to remain in their residence safely and comfortably", and then lists what it does not include: hospice, home health services from an agency licensed under chapter 111, section 51K, the MassHealth Personal Care Attendant program and MassHealth Adult Foster Care. Home health is not a bigger version of home care. It is a different service, run under a different law.
 
@@ -84,7 +84,7 @@ So the first question for your family is not which agency, but which kind of hel
   </div>
 </form>
 
-## Side by side
+## Side by side {#side-by-side}
 
 <figure class="nl-post-figure">
   <p class="nl-post-figure-title">Home health and home care in Massachusetts, December 2026</p>
@@ -105,7 +105,7 @@ So the first question for your family is not which agency, but which kind of hel
   <figcaption>Home health runs on a doctor's order and federal rules today; home care's rules are being written now. Sources: M.G.L. c. 111, s. 51K and Acts of 2026, c. 180 (malegislature.gov), DPH (mass.gov), 42 CFR 409.42, 484.50 and 484.80 (ecfr.gov), Care Compare (medicare.gov), all retrieved 2026-12-08.</figcaption>
 </figure>
 
-## What Medicare's home health rules ask for
+## What Medicare's home health rules ask for {#medicare}
 
 Medicare's home health benefit has conditions, and they are written in one federal rule, [42 CFR 409.42](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-409/subpart-E/section-409.42). Your parent must be confined to the home; under the care of a physician or allowed practitioner who sets up the plan of care; in need of intermittent skilled nursing, physical therapy or speech-language pathology, as that practitioner certifies; under a written plan of care; and served by a participating home health agency. Whether your parent meets them is the practitioner's and Medicare's call. What a family can do is ask the doctor's office, before discharge from a hospital stay, whether home health is being ordered and which agency will come.
 
@@ -113,7 +113,7 @@ Those rules are also why a certified agency's aides are trained to a known stand
 
 And they give your family paperwork to hold the agency to. [42 CFR 484.50](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.50) says a certified agency must, at the first evaluation visit and before care starts, give written notice of your parent's rights and its transfer and discharge policies, with the administrator's name and phone number for complaints. Your parent also has the right to be told, orally and in writing, what payment to expect from Medicare, Medicaid or other federal programs, and what charges they may have to pay before care begins.
 
-## What the 2026 home care law changes
+## What the 2026 home care law changes {#new-law}
 
 Before this law, the Governor's office said, the home care industry was [operating without a statewide licensing system](https://www.mass.gov/news/governor-healey-signs-bill-strengthening-safety-quality-and-oversight-of-home-care). [Chapter 180 of the Acts of 2026](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180) says no one may operate a home care agency, provide home care services, or use the words "home care" to describe its services without a license from the Executive Office of Health and Human Services. A license lasts [3 years](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180), and the office can fine an agency that fails to comply [up to $500 a day](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180).
 
@@ -162,7 +162,7 @@ Those requirements take hold through the regulations, on a timeline the law sets
 
 Section 5 means the first licenses go to agencies that already work for the public programs: the law tells the state to issue a temporary license to an applicant once it verifies the applicant "is currently contracted with an aging services access point or MassHealth" ([Chapter 180, section 5](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180)). For a private-pay family, that is a useful question in the meantime: does the agency hold one of those contracts?
 
-## The home health license on paper and in practice
+## The home health license on paper and in practice {#license}
 
 Home health has the opposite gap. The license is in the statute. [Section 51K](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter111/Section51K) says no one may operate as a home health agency or use the words "home health" without a Department of Public Health license, and that an agency certified for Medicare or Medicaid is deemed to meet the initial application. But the Department's own page for agencies, read December 8, 2026, still says ["Massachusetts laws for the Department of Public Health do not include licensure of home health agencies"](https://www.mass.gov/how-to/apply-for-home-health-agency-medicare-certification) and that Medicare certification is optional. The same page says every home health agency, certified or not, must report employee misconduct toward the people it serves to the Department.
 
@@ -172,7 +172,7 @@ Until the two agree, the working check for home health is Medicare certification
 
 Say your mother lives alone in Weymouth and comes home from the hospital after a hip repair. The surgeon orders physical therapy at home, so a home health agency sends a therapist and, for a few weeks, an aide. That agency gives her the written notice of rights and charges at the first visit. Meanwhile she cannot get in and out of the shower alone, and the therapy plan does not include someone there every morning. That is home care, and you are hiring it yourself. When the therapy ends, the home care may not. Ask the home care agency now what it holds, put the rate and total cost in writing, and make sure both agencies know about each other.
 
-## Questions to ask any agency
+## Questions to ask any agency {#ask}
 
 Ask by phone or email, and keep the answers in writing.
 

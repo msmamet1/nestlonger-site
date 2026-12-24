@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=f1b1f37e5a" />
+  <link rel="stylesheet" href="../assets/styles.css?v=63288944b2" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -159,7 +159,7 @@
     <div class="nl-blog-inner">
       <div class="nl-eyebrow"><a href="../readiness/">Around the house</a> · Free tool</div>
       <h1 class="nl-blog-h1">ADA counter height and reach range: the kitchen, switch and outlet measurements</h1>
-      <p class="nl-blog-lede">The measurements the ADA standard sets for how high a person can reach, where switches and outlets go, and how high counters and tables sit, in one place, each linked to its section. Then check a counter or a switch in your parent's home against them. Free, and no email needed.</p>
+      <p class="nl-blog-lede">Switches and outlets go 15 to 48 inches above the floor where nothing is in the way (308.2.1, 308.3.1), and a kitchen work surface no higher than 34 inches (804.3.2), under the ADA standard.<sup><a href="#src-1">[1]</a></sup> Check your parent’s kitchen below.</p>
 
       <div class="nl-post-body">
         <form class="nl-quickcheck" id="nl-rc-form" action="./" method="get">
@@ -173,8 +173,24 @@
           </fieldset>
           <div id="nl-rc-result" class="nl-qc-result" aria-live="polite" tabindex="-1" hidden></div>
         </form>
+        <!-- nl-on-page -->
+        <nav class="nl-on-page" aria-label="On this page">
+          <details>
+            <summary>On this page</summary>
+            <ul>
+              <li><a href="#reach">How high a person can reach</a></li>
+              <li><a href="#switches">Switches and outlets</a></li>
+              <li><a href="#counters">Kitchen counters</a></li>
+              <li><a href="#tables">Tables and desks</a></li>
+              <li><a href="#questions">Questions</a></li>
+              <li><a href="#at-home">What applies at home</a></li>
+            </ul>
+          </details>
+          <script>if (innerWidth > 880) document.currentScript.previousElementSibling.open = true;</script>
+        </nav>
+        <!-- /nl-on-page -->
 
-        <h2>How high and how low a person can reach</h2>
+        <h2 id="reach">How high and how low a person can reach</h2>
         <p>The reach ranges in section 308 of the 2010 ADA Standards for Accessible Design, as the U.S. Access Board publishes them, measured from the floor. For the bathroom, see the <a href="../bathroom-measurements/">bathroom measurements</a>. A forward reach is reaching straight ahead; a side reach is reaching to the side from beside the thing.<sup><a href="#src-1">[1]</a></sup></p>
         <table>
           <tbody>
@@ -197,7 +213,7 @@
           </div>
           <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
         </aside>
-        <h2>Light switches, outlets and controls</h2>
+        <h2 id="switches">Light switches, outlets and controls</h2>
         <p>Section 309 covers operable parts, which the standard's advisory says include light switches, circuit breakers, outlets, and appliance, plumbing and environmental controls (205.1).<sup><a href="#src-1">[1]</a></sup></p>
         <table>
           <tbody>
@@ -208,7 +224,7 @@
           </tbody>
         </table>
 
-        <h2>Kitchen counters and clearances</h2>
+        <h2 id="counters">Kitchen counters and clearances</h2>
         <p>From section 804, Kitchens and Kitchenettes. The standard applies the work surface rule in residential units that are required to meet it (804.3).<sup><a href="#src-1">[1]</a></sup></p>
         <table>
           <tbody>
@@ -221,7 +237,7 @@
           </tbody>
         </table>
 
-        <h2>Tables and desks</h2>
+        <h2 id="tables">Tables and desks</h2>
         <p>From section 902, Dining Surfaces and Work Surfaces.<sup><a href="#src-1">[1]</a></sup></p>
         <table>
           <tbody>
@@ -260,7 +276,7 @@
           </div>
         </section>
 
-        <h2>What applies at your parent's home</h2>
+        <h2 id="at-home">What applies at your parent's home</h2>
         <p>The ADA standards are written for public places, not private homes. At a home, these measurements are a reference for a kitchen and switches an older person can reach and use, not a rule the house has to meet. For new wiring or a kitchen change, ask the town's building department which rules apply and whether the work needs a permit.</p>
         <p>This page compares numbers. It is not a design, a safety rating or a permit decision, and it does not check whether your parent qualifies for any program. Nothing you enter is stored or sent anywhere; the page counts only that a result was shown.</p>
         <p>When you are ready to talk to a professional about the work, <a href="../start/?src=reach-and-counters">tell us what your parent needs</a>. For the bathroom, see the <a href="../bathroom-measurements/">bathroom measurements</a>; for doors and stairs, the <a href="../doorways/">doorway</a> and <a href="../handrails/">handrail</a> measurements; for the rest of the house, try the <a href="../readiness/">readiness check</a>.</p>
@@ -436,6 +452,50 @@
     })();
   </script>
   <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
+  <script id="nl-src">
+    // Source marks (tools/sync-shared-links.py).
+    (function () {
+      if (!('popover' in HTMLElement.prototype)) return;
+      var box, mark, wasOpen;
+      function el(tag, name, text) { var n = document.createElement(tag); if (name) n.className = name; n.textContent = text; return n; }
+      function markOf(ev) { return ev.target.closest && ev.target.closest('sup a[href^="#src-"]'); }
+      document.addEventListener('pointerdown', function (ev) {
+        wasOpen = box && box.matches(':popover-open') && markOf(ev) === mark;
+      }, true);
+      document.addEventListener('click', function (ev) {
+        var a = markOf(ev), li = a && document.getElementById(a.hash.slice(1)), link = li && li.querySelector('a[href^="http"]');
+        if (!link || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+        ev.preventDefault();
+        if (wasOpen && a === mark) { wasOpen = false; return; }
+        if (!box) {
+          box = el('div', 'nl-src-box', '');
+          box.popover = 'auto'; box.tabIndex = -1;
+          box.setAttribute('role', 'dialog');
+          box.addEventListener('toggle', function (e) {
+            if (e.newState === 'closed' && (box.contains(document.activeElement) || document.activeElement === document.body)) mark.focus({ preventScroll: true });
+          });
+          document.body.appendChild(box);
+        }
+        if (box.matches(':popover-open')) box.hidePopover();
+        mark = a;
+        var all = li.textContent.replace(/\s+/g, ' ').trim(), name = link.textContent.replace(/\s+/g, ' ').trim(), at = all.indexOf(name);
+        var rest = at < 0 ? '' : all.slice(at + name.length).replace(/^[\s.,;]+/, '');
+        box.textContent = '';
+        box.setAttribute('aria-label', 'Source ' + a.textContent.replace(/\D/g, ''));
+        box.appendChild(el('p', 'nl-src-name', at < 0 ? all : all.slice(0, at) + name));
+        if (rest) box.appendChild(el('p', 'nl-src-read', rest.charAt(0).toUpperCase() + rest.slice(1)));
+        var open = el('a', '', 'Open the source');
+        open.href = link.href;
+        box.appendChild(open);
+        box.showPopover();
+        var r = a.getBoundingClientRect(), wide = document.documentElement.clientWidth;
+        box.style.left = Math.max(16, Math.min(r.left - 24, wide - box.offsetWidth - 16)) + pageXOffset + 'px';
+        var under = r.bottom + 10, over = r.top - 10 - box.offsetHeight;
+        box.style.top = (under + box.offsetHeight > innerHeight && over > 72 ? over : under) + pageYOffset + 'px';
+        box.focus({ preventScroll: true });
+      });
+    })();
+  </script>
   <script id="nl-cta-track">
     // Clicks and reading depth (tools/sync-shared-links.py). Sends event names and
     // this page's address, never words, numbers or places.

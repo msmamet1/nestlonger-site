@@ -62,7 +62,7 @@ A durable power of attorney lets your parent name you, in writing, to handle the
 
 This page explains what the law and the agencies say. It is not legal advice, and an attorney should read your parent's document before you rely on it.
 
-## Which paper does the job in front of you need?
+## Which paper does the job in front of you need? {#which-paper}
 
 Pick the thing you are trying to do, then say whether your parent can still understand and sign a document.
 
@@ -97,7 +97,7 @@ Pick the thing you are trying to do, then say whether your parent can still unde
   </div>
 </form>
 
-## What words make it durable?
+## What words make it durable? {#durable}
 
 [Section 5-501](https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-501) asks for a writing in which your parent names an attorney in fact. That is the law's term for the person who acts, and it does not mean a lawyer. The writing has to contain one of these sentences, or similar words with the same intent:
 
@@ -142,7 +142,7 @@ The first works from the day it is signed. The second waits, which is why people
 
 An older document is not stale because of its age. Unless it states an end date, a durable power of attorney can be used [however long ago it was signed](https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-502).
 
-## Does it have to be notarized?
+## Does it have to be notarized? {#notary}
 
 Two different laws answer this, and the second is easy to miss.
 
@@ -152,7 +152,7 @@ The real estate law does more. [Chapter 183, section 32](https://malegislature.g
 
 So a signed document with no notary can meet the first law and still hold up the sale of the house. If your parent owns a home, have it acknowledged on the day it is signed.
 
-## Where a power of attorney stops
+## Where a power of attorney stops {#stops}
 
 Each office below has its own rule. The table is the list to keep.
 
@@ -184,7 +184,7 @@ Three of these are worth planning for:
 - **Federal taxes.** A general document can fall short because it does not name tax types, forms and years. If it grants authority broad enough to include federal taxes, [Publication 947](https://www.irs.gov/publications/p947) lets the attorney in fact sign Form 2848 for your parent, with a signed statement that the original is valid under state law.
 - **State taxes.** Form M-2848 is also titled "Power of Attorney," and it turns up in searches for one. It reaches [state tax matters only](https://www.mass.gov/doc/form-m-2848-power-of-attorney-and-declaration-of-representative/download). It does not let you pay your parent's bills.
 
-## What if the bank says no?
+## What if the bank says no? {#bank}
 
 The law gives you three things to bring to that conversation:
 
@@ -200,7 +200,7 @@ Say your mother lives in Scituate and names you in a durable power of attorney. 
 
 The document may be durable, but the sale also needs one that can be [acknowledged and recorded](https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183/Section32), and she may no longer be able to sign a new one. That can leave you asking the court for a [conservator](https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-401). A notary at the first signing would have avoided that question. Her Social Security still takes its own application either way.
 
-## Before your parent signs
+## Before your parent signs {#before-signing}
 
 <ul class="nl-checklist" id="poa-list">
   <li><label><input type="checkbox"> <span>The document names the attorney in fact, and a backup if your parent wants one.</span></label></li>

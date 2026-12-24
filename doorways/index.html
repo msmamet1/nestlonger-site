@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=f1b1f37e5a" />
+  <link rel="stylesheet" href="../assets/styles.css?v=63288944b2" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -176,7 +176,7 @@
     <div class="nl-blog-inner">
       <div class="nl-eyebrow"><a href="../stairlifts-ramps.html">Stair lifts and ramps</a> · Free tool</div>
       <h1 class="nl-blog-h1">ADA door width and threshold height: the doorway measurements</h1>
-      <p class="nl-blog-lede">The measurements the ADA standard sets for a doorway and the hallway leading to it, in one place, each linked to its section. Then check a door in your parent's home against them. Free, and no email needed. For getting into the house in the first place, see the <a href="../ramp-calculator/">ramp calculator</a>.</p>
+      <p class="nl-blog-lede">A doorway needs at least 32 inches of clear width with the door open, and a threshold no more than 1/2 inch high, under sections 404.2.3 and 404.2.5 of the ADA standard.<sup><a href="#src-1">[1]</a></sup> Check a door in your parent’s home below. For the steps outside, see the <a href="../ramp-calculator/">ramp calculator</a>.</p>
 
       <div class="nl-post-body">
         <form class="nl-quickcheck" id="nl-dw-form" action="./" method="get">
@@ -190,8 +190,24 @@
           </fieldset>
           <div id="nl-dw-result" class="nl-qc-result" aria-live="polite" tabindex="-1" hidden></div>
         </form>
+        <!-- nl-on-page -->
+        <nav class="nl-on-page" aria-label="On this page">
+          <details>
+            <summary>On this page</summary>
+            <ul>
+              <li><a href="#doorway">The door</a></li>
+              <li><a href="#threshold">The threshold</a></li>
+              <li><a href="#threshold-ramp">A small ramp for a high one</a></li>
+              <li><a href="#hallway">The hallway and the handle</a></li>
+              <li><a href="#questions">Questions</a></li>
+              <li><a href="#at-home">What applies at home</a></li>
+            </ul>
+          </details>
+          <script>if (innerWidth > 880) document.currentScript.previousElementSibling.open = true;</script>
+        </nav>
+        <!-- /nl-on-page -->
 
-        <h2>The doorway</h2>
+        <h2 id="doorway">The doorway</h2>
         <p>From section 404.2 of the 2010 ADA Standards for Accessible Design, as the U.S. Access Board publishes them.<sup><a href="#src-1">[1]</a></sup></p>
         <table>
           <tbody>
@@ -213,7 +229,7 @@
           </div>
           <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
         </aside>
-        <h2>The threshold</h2>
+        <h2 id="threshold">The threshold</h2>
         <p>Sections 404.2.5 and 303 set how high the step at a doorway can be.<sup><a href="#src-1">[1]</a></sup></p>
         <table>
           <tbody>
@@ -223,7 +239,7 @@
           </tbody>
         </table>
 
-        <h2>Above 1/2 inch: a threshold ramp</h2>
+        <h2 id="threshold-ramp">Above 1/2 inch: a threshold ramp</h2>
         <p>A change in floor level higher than 1/2 inch is ramped, under section 303.4, and the ramp follows section 405. That covers a raised threshold or a step down at a door. To work out the length for a given height, use the <a href="../ramp-calculator/">ramp calculator</a>.<sup><a href="#src-1">[1]</a></sup></p>
         <table>
           <tbody>
@@ -237,7 +253,7 @@
           </tbody>
         </table>
 
-        <h2>The hallway, the handle and the door</h2>
+        <h2 id="hallway">The hallway, the handle and the door</h2>
         <p>The route to the door, and the parts of the door a hand has to use.<sup><a href="#src-1">[1]</a></sup></p>
         <table>
           <tbody>
@@ -288,7 +304,7 @@
           </div>
         </section>
 
-        <h2>What applies at your parent's home</h2>
+        <h2 id="at-home">What applies at your parent's home</h2>
         <p>The ADA standards are written for public places, not private homes. At a home, these measurements are a reference for what a wheelchair or walker user can get through, not a rule the house has to meet. For a change to a door or a doorway, the town building department says what a permit needs.</p>
         <p id="massachusetts">A house in Massachusetts follows 780 CMR 51.00, the Massachusetts Residential Code, and its amendments set door sizes for a house. The main exit door is side-hinged, with a clear width of at least 32 inches between the face of the door and the stop with the door open 90 degrees; a side-hinged second exit door has at least 28 inches (R311.2). A door into a habitable room is at least 30 inches wide nominally, which is the door's size rather than its clear opening; a bathroom door may be 28 inches, or 24 inches in an existing building (R311.2.1).<sup><a href="#src-2">[2]</a></sup></p>
         <p>This page compares numbers. It is not a design, a safety rating or a permit decision, and it does not check whether your parent qualifies for any program. Nothing you enter is stored or sent anywhere; the page counts only that a result was shown.</p>
@@ -472,6 +488,50 @@
     })();
   </script>
   <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
+  <script id="nl-src">
+    // Source marks (tools/sync-shared-links.py).
+    (function () {
+      if (!('popover' in HTMLElement.prototype)) return;
+      var box, mark, wasOpen;
+      function el(tag, name, text) { var n = document.createElement(tag); if (name) n.className = name; n.textContent = text; return n; }
+      function markOf(ev) { return ev.target.closest && ev.target.closest('sup a[href^="#src-"]'); }
+      document.addEventListener('pointerdown', function (ev) {
+        wasOpen = box && box.matches(':popover-open') && markOf(ev) === mark;
+      }, true);
+      document.addEventListener('click', function (ev) {
+        var a = markOf(ev), li = a && document.getElementById(a.hash.slice(1)), link = li && li.querySelector('a[href^="http"]');
+        if (!link || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+        ev.preventDefault();
+        if (wasOpen && a === mark) { wasOpen = false; return; }
+        if (!box) {
+          box = el('div', 'nl-src-box', '');
+          box.popover = 'auto'; box.tabIndex = -1;
+          box.setAttribute('role', 'dialog');
+          box.addEventListener('toggle', function (e) {
+            if (e.newState === 'closed' && (box.contains(document.activeElement) || document.activeElement === document.body)) mark.focus({ preventScroll: true });
+          });
+          document.body.appendChild(box);
+        }
+        if (box.matches(':popover-open')) box.hidePopover();
+        mark = a;
+        var all = li.textContent.replace(/\s+/g, ' ').trim(), name = link.textContent.replace(/\s+/g, ' ').trim(), at = all.indexOf(name);
+        var rest = at < 0 ? '' : all.slice(at + name.length).replace(/^[\s.,;]+/, '');
+        box.textContent = '';
+        box.setAttribute('aria-label', 'Source ' + a.textContent.replace(/\D/g, ''));
+        box.appendChild(el('p', 'nl-src-name', at < 0 ? all : all.slice(0, at) + name));
+        if (rest) box.appendChild(el('p', 'nl-src-read', rest.charAt(0).toUpperCase() + rest.slice(1)));
+        var open = el('a', '', 'Open the source');
+        open.href = link.href;
+        box.appendChild(open);
+        box.showPopover();
+        var r = a.getBoundingClientRect(), wide = document.documentElement.clientWidth;
+        box.style.left = Math.max(16, Math.min(r.left - 24, wide - box.offsetWidth - 16)) + pageXOffset + 'px';
+        var under = r.bottom + 10, over = r.top - 10 - box.offsetHeight;
+        box.style.top = (under + box.offsetHeight > innerHeight && over > 72 ? over : under) + pageYOffset + 'px';
+        box.focus({ preventScroll: true });
+      });
+    })();
+  </script>
   <script id="nl-cta-track">
     // Clicks and reading depth (tools/sync-shared-links.py). Sends event names and
     // this page's address, never words, numbers or places.

@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=f1b1f37e5a" />
+  <link rel="stylesheet" href="../assets/styles.css?v=63288944b2" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -197,7 +197,25 @@
         <div class="nl-inshort">
           <p><strong>Call first:</strong> the Plymouth Center for Active Living, <a href="tel:+15088304230">(508) 830-4230</a>, for what the town runs. Then Old Colony Elder Services, Inc., <a href="tel:+15085841561">(508) 584-1561</a>, for help at home.</p>
         </div>
-        <h2>Plymouth Council on Aging</h2>
+        <!-- nl-on-page -->
+        <nav class="nl-on-page" aria-label="On this page">
+          <details>
+            <summary>On this page</summary>
+            <ul>
+              <li><a href="#council">Council on Aging</a></li>
+              <li><a href="#aging-services">The agency for help at home</a></li>
+              <li><a href="#veterans">Veterans’ officer</a></li>
+              <li><a href="#rides">Rides</a></li>
+              <li><a href="#bills-and-papers">Bills and papers</a></li>
+              <li><a href="#home-health">Nurses and therapy at home</a></li>
+              <li><a href="#adult-day">Adult day programs</a></li>
+              <li><a href="#nursing-homes">Nursing homes</a></li>
+            </ul>
+          </details>
+          <script>if (innerWidth > 880) document.currentScript.previousElementSibling.open = true;</script>
+        </nav>
+        <!-- /nl-on-page -->
+        <h2 id="council">Plymouth Council on Aging</h2>
         <table>
           <tbody>
             <tr><th scope="row">Office</th><td>Plymouth Center for Active Living (the state lists it as Plymouth Senior Center)<sup><a href="#src-1">[1]</a></sup><sup><a href="#src-7">[7]</a></sup></td></tr>
@@ -224,7 +242,7 @@
           <li>Clinics at CAL, by appointment, include foot care and a hearing aid service on the second Tuesday of the month (screenings, cleanings and a video ear exam). AARP Tax-Aide volunteers prepare income tax returns from February to April 15.<sup><a href="#src-6">[6]</a></sup></li>
         </ul>
         <p>The state says each Council on Aging sets its own priorities from local needs and resources.<sup><a href="#src-7">[7]</a></sup></p>
-        <h2>The regional Aging Services Access Point</h2>
+        <h2 id="aging-services">The regional Aging Services Access Point</h2>
         <p>An Aging Services Access Point is an agency under contract with the state's Executive Office of Aging &amp; Independence for adults 60 and older and their caregivers. For Plymouth it is Old Colony Elder Services, Inc.<sup><a href="#src-8">[8]</a></sup></p>
         <table>
           <tbody>
@@ -236,7 +254,7 @@
         </table>
         <p class="nl-post-meta">Source: <a href="https://www.mass.gov/info-details/find-your-regional-aging-services-access-point-asap">mass.gov, Find Your Regional Aging Services Access Point</a>, read December 13, 2026.</p>
         <p>Services the state lists for every Aging Services Access Point include the home care program, home-delivered and group meals, Options Counseling on the services available nearby, and family caregiver support.<sup><a href="#src-8">[8]</a></sup></p>
-        <h2>Plymouth's Veterans' Service Officer</h2>
+        <h2 id="veterans">Plymouth's Veterans' Service Officer</h2>
         <table>
           <tbody>
             <tr><th scope="row">Office</th><td>Plymouth Veterans&#x27; Service Officer, Town Hall<sup><a href="#src-9">[9]</a></sup></td></tr>
@@ -524,6 +542,50 @@
       var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 40); };
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+  <script id="nl-src">
+    // Source marks (tools/sync-shared-links.py).
+    (function () {
+      if (!('popover' in HTMLElement.prototype)) return;
+      var box, mark, wasOpen;
+      function el(tag, name, text) { var n = document.createElement(tag); if (name) n.className = name; n.textContent = text; return n; }
+      function markOf(ev) { return ev.target.closest && ev.target.closest('sup a[href^="#src-"]'); }
+      document.addEventListener('pointerdown', function (ev) {
+        wasOpen = box && box.matches(':popover-open') && markOf(ev) === mark;
+      }, true);
+      document.addEventListener('click', function (ev) {
+        var a = markOf(ev), li = a && document.getElementById(a.hash.slice(1)), link = li && li.querySelector('a[href^="http"]');
+        if (!link || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+        ev.preventDefault();
+        if (wasOpen && a === mark) { wasOpen = false; return; }
+        if (!box) {
+          box = el('div', 'nl-src-box', '');
+          box.popover = 'auto'; box.tabIndex = -1;
+          box.setAttribute('role', 'dialog');
+          box.addEventListener('toggle', function (e) {
+            if (e.newState === 'closed' && (box.contains(document.activeElement) || document.activeElement === document.body)) mark.focus({ preventScroll: true });
+          });
+          document.body.appendChild(box);
+        }
+        if (box.matches(':popover-open')) box.hidePopover();
+        mark = a;
+        var all = li.textContent.replace(/\s+/g, ' ').trim(), name = link.textContent.replace(/\s+/g, ' ').trim(), at = all.indexOf(name);
+        var rest = at < 0 ? '' : all.slice(at + name.length).replace(/^[\s.,;]+/, '');
+        box.textContent = '';
+        box.setAttribute('aria-label', 'Source ' + a.textContent.replace(/\D/g, ''));
+        box.appendChild(el('p', 'nl-src-name', at < 0 ? all : all.slice(0, at) + name));
+        if (rest) box.appendChild(el('p', 'nl-src-read', rest.charAt(0).toUpperCase() + rest.slice(1)));
+        var open = el('a', '', 'Open the source');
+        open.href = link.href;
+        box.appendChild(open);
+        box.showPopover();
+        var r = a.getBoundingClientRect(), wide = document.documentElement.clientWidth;
+        box.style.left = Math.max(16, Math.min(r.left - 24, wide - box.offsetWidth - 16)) + pageXOffset + 'px';
+        var under = r.bottom + 10, over = r.top - 10 - box.offsetHeight;
+        box.style.top = (under + box.offsetHeight > innerHeight && over > 72 ? over : under) + pageYOffset + 'px';
+        box.focus({ preventScroll: true });
+      });
     })();
   </script>
   <script id="nl-cta-track">

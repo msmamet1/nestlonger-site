@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=f1b1f37e5a" />
+  <link rel="stylesheet" href="../assets/styles.css?v=63288944b2" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -137,7 +137,24 @@
       <h1 class="nl-blog-h1">ADU permits in Massachusetts, by city and town</h1>
       <p class="nl-blog-lede">How many ADUs has your city or town approved? Applications and approvals for accessory dwelling units since the state law changed. Every figure is the state's, from the ADU survey of local building officials<sup><a href="#src-1">[1]</a></sup><sup><a href="#src-2">[2]</a></sup>. Checked <time datetime="2026-12-22">December 22, 2026</time>.</p>
       <div class="nl-post-body">
-        <h2>Statewide</h2>
+        <!-- nl-on-page -->
+        <nav class="nl-on-page" aria-label="On this page">
+          <details>
+            <summary>On this page</summary>
+            <ul>
+              <li><a href="#statewide">The whole state</a></li>
+              <li><a href="#find">Find your town</a></li>
+              <li><a href="#highest">The towns with the highest counts</a></li>
+              <li><a href="#split">Backyard or attached</a></li>
+              <li><a href="#region-south-shore">Town by town, by region</a></li>
+              <li><a href="#reading">How to read the figures</a></li>
+              <li><a href="#next">If you are thinking about one</a></li>
+            </ul>
+          </details>
+          <script>if (innerWidth > 880) document.currentScript.previousElementSibling.open = true;</script>
+        </nav>
+        <!-- /nl-on-page -->
+        <h2 id="statewide">Statewide</h2>
         <ul>
           <li>2,824 applications for ADU building permits were submitted from January 2025 through June 2026.<sup><a href="#src-1">[1]</a></sup><sup><a href="#src-2">[2]</a></sup></li>
           <li>2,084 ADUs were approved over the same period, 854 of them from January to June 2026.<sup><a href="#src-1">[1]</a></sup><sup><a href="#src-3">[3]</a></sup></li>
@@ -746,14 +763,14 @@
           <h3 id="shrewsbury">Shrewsbury</h3>
           <p>24 applications and 12 ADUs approved: 3 detached and 9 attached or inside the house. 1 with a certificate of occupancy. 2025, full year: 16 applications, 9 approved. January to June 2026: 8 applications, 3 approved.<sup><a href="#src-2">[2]</a></sup></p>
         </details>
-        <h2>How to read these figures</h2>
+        <h2 id="reading">How to read these figures</h2>
         <ul>
           <li>The state surveyed municipal building officials in July 2025, January 2026 and July 2026. The 2026 figures are from 265 responses to the July 2026 survey; 293 municipalities responded to one or both 2025 surveys<sup><a href="#src-1">[1]</a></sup>.</li>
           <li>Building officials are required to record the number, type, location, cost and size of ADUs applied for and approved, and to share it with the state on request, under 760 CMR 71.04<sup><a href="#src-1">[1]</a></sup>.</li>
           <li>An approval is a building permit issued for an ADU<sup><a href="#src-1">[1]</a></sup>.</li>
           <li>The figures are as each town reported them and are not checked by NestLonger. They change when the state publishes a new survey; this page is updated from the next one.</li>
         </ul>
-        <h2>If you are thinking about one</h2>
+        <h2 id="next">If you are thinking about one</h2>
         <p>What a town allows comes from its own bylaw and the state rules: see <a href="../towns/">ADU rules by town</a>, or pick a town in the <a href="../adu-planner/">ADU planner</a> to see its rules next to the state planning and financing programs. Cost figures, each with its source, are on <a href="../adus.html">our ADU page</a>.</p>
         <p><a class="nl-btn nl-btn-primary" href="../start/?src=adu-permits">Get a free plan</a></p>
       </div>
@@ -920,6 +937,50 @@
         e.preventDefault();
         show(typed());
         if (window.gtag && typed()) gtag('event', 'permit_lookup', {place: typed().name});
+      });
+    })();
+  </script>
+  <script id="nl-src">
+    // Source marks (tools/sync-shared-links.py).
+    (function () {
+      if (!('popover' in HTMLElement.prototype)) return;
+      var box, mark, wasOpen;
+      function el(tag, name, text) { var n = document.createElement(tag); if (name) n.className = name; n.textContent = text; return n; }
+      function markOf(ev) { return ev.target.closest && ev.target.closest('sup a[href^="#src-"]'); }
+      document.addEventListener('pointerdown', function (ev) {
+        wasOpen = box && box.matches(':popover-open') && markOf(ev) === mark;
+      }, true);
+      document.addEventListener('click', function (ev) {
+        var a = markOf(ev), li = a && document.getElementById(a.hash.slice(1)), link = li && li.querySelector('a[href^="http"]');
+        if (!link || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+        ev.preventDefault();
+        if (wasOpen && a === mark) { wasOpen = false; return; }
+        if (!box) {
+          box = el('div', 'nl-src-box', '');
+          box.popover = 'auto'; box.tabIndex = -1;
+          box.setAttribute('role', 'dialog');
+          box.addEventListener('toggle', function (e) {
+            if (e.newState === 'closed' && (box.contains(document.activeElement) || document.activeElement === document.body)) mark.focus({ preventScroll: true });
+          });
+          document.body.appendChild(box);
+        }
+        if (box.matches(':popover-open')) box.hidePopover();
+        mark = a;
+        var all = li.textContent.replace(/\s+/g, ' ').trim(), name = link.textContent.replace(/\s+/g, ' ').trim(), at = all.indexOf(name);
+        var rest = at < 0 ? '' : all.slice(at + name.length).replace(/^[\s.,;]+/, '');
+        box.textContent = '';
+        box.setAttribute('aria-label', 'Source ' + a.textContent.replace(/\D/g, ''));
+        box.appendChild(el('p', 'nl-src-name', at < 0 ? all : all.slice(0, at) + name));
+        if (rest) box.appendChild(el('p', 'nl-src-read', rest.charAt(0).toUpperCase() + rest.slice(1)));
+        var open = el('a', '', 'Open the source');
+        open.href = link.href;
+        box.appendChild(open);
+        box.showPopover();
+        var r = a.getBoundingClientRect(), wide = document.documentElement.clientWidth;
+        box.style.left = Math.max(16, Math.min(r.left - 24, wide - box.offsetWidth - 16)) + pageXOffset + 'px';
+        var under = r.bottom + 10, over = r.top - 10 - box.offsetHeight;
+        box.style.top = (under + box.offsetHeight > innerHeight && over > 72 ? over : under) + pageYOffset + 'px';
+        box.focus({ preventScroll: true });
       });
     })();
   </script>

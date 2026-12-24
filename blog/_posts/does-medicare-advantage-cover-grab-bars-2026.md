@@ -33,25 +33,25 @@ If your parent is on Original Medicare, it will not pay to install <a href="../g
 
 That gap between "Medicare" and "your parent's specific plan" is where the confusion sits, so it is worth being precise about what each part does.
 
-## Why Original Medicare is a dead end here
+## Why Original Medicare is a dead end here {#original-medicare}
 
 Original Medicare covers durable medical equipment that is primarily medical and used in the home, like a wheelchair or a hospital bed. Grab bars sit outside that. Medicare's list of excluded equipment covers items <a href="https://www.medicareinteractive.org/understanding-medicare/medicare-covered-services/durable-medical-equipment-dme/equipment-and-supplies-excluded-from-medicare-coverage">"intended only to make things more convenient or comfortable," and it names grab bars specifically, alongside stairway elevators and bathtub and toilet seats</a> (Medicare Interactive, a service of the Medicare Rights Center). A grab bar bolted to a bathroom wall is treated as a home modification, not medical equipment. This is not a paperwork problem you can appeal your way through. It is a coverage boundary.
 
 So when a page tells you "Medicare covers grab bars," it is either wrong or it is quietly talking about Medicare Advantage, which is a different thing your parent has to have actively chosen.
 
-## Where Medicare Advantage can come in, and the strings attached
+## Where Medicare Advantage can come in, and the strings attached {#medicare-advantage}
 
 Medicare Advantage plans (Part C) can offer extra benefits Original Medicare does not. One route is a category called Special Supplemental Benefits for the Chronically Ill, or SSBCI. Federal rules define an SSBCI as a benefit that has <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.102">"a reasonable expectation of improving or maintaining the health or overall function of the enrollee," and it "may also include a benefit that is not primarily health related"</a> (Electronic Code of Federal Regulations, 42 CFR 422.102(f)). A grab bar that keeps someone from falling fits that description, which is why home safety modifications can appear here.
 
 But SSBCI is not offered to everyone on the plan. It can go only to an enrollee the plan has documented as chronically ill, and the federal definition requires <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.102">all three of a life-threatening or function-limiting chronic condition, a high risk of hospitalization or other adverse outcomes, and a need for intensive care coordination</a> (42 CFR 422.102(f)(1)). One chronic condition on its own does not qualify a member; the plan has to establish all three.
 
-## What changed for 2026
+## What changed for 2026 {#changed}
 
 For the 2026 plan year, CMS tightened this. Its <a href="https://www.cms.gov/newsroom/fact-sheets/contract-year-2026-policy-and-technical-changes-medicare-advantage-program-medicare-prescription-final">Contract Year 2026 final rule codified a list of items that may not be offered as SSBCI</a>, such as non-healthy food, alcohol, tobacco, and life insurance (Centers for Medicare & Medicaid Services, CMS-4208-F). Home safety modifications are not on that banned list. What the rule does is raise the bar for evidence: a plan offering a benefit as SSBCI must be able to <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.102">demonstrate through a written bibliography of acceptable evidence that the item has a reasonable expectation of improving or maintaining health or overall function</a>, and CMS reviews those offerings each year (42 CFR 422.102(f)(3)).
 
 The practical translation for a family: a grab-bar benefit is allowed in 2026, but it is not guaranteed to exist on any given plan, and a plan that offers it can attach conditions to it.
 
-## How to actually check your parent's plan
+## How to actually check your parent's plan {#check-the-plan}
 
 Here is the part no coverage article gives you. The same federal rule requires a plan to <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.102">list the written policies and objective criteria for each SSBCI on its public-facing website</a> (42 CFR 422.102(f)(4)). So you do not have to guess.
 
@@ -62,7 +62,7 @@ Here is the part no coverage article gives you. The same federal rule requires a
 
 If the plan does not offer it, that is a real answer too, and it tells you to look at the options below rather than spend weeks on an appeal that cannot succeed.
 
-## In Massachusetts, there is a fallback that does not depend on the plan
+## In Massachusetts, there is a fallback that does not depend on the plan {#massachusetts}
 
 If your parent is in Massachusetts and their Medicare Advantage plan does not cover the modification, the state runs its own program that can. MassAbility's Home Modification Loan Program provides <a href="https://www.mass.gov/home-modification-loan-program-hmlp">a zero-interest, deferred-payment loan for home modifications that can include bathroom and kitchen upgrades, ramps, and stair-lifts</a> (Mass.gov, Home Modification Loan Program). A household member who is over 60 or has a disability may qualify, with documentation of need and income-based limits, and the loan is not repaid until the home is sold or transferred.
 

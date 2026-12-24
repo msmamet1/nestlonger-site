@@ -55,7 +55,7 @@ A [stair lift](../stairlifts-ramps.html) in a Massachusetts home is outside the 
 - Next: answer the two questions below, then take the checklist to the first installer visit.
 </aside>
 
-## Which kind of lift is in the quote?
+## Which kind of lift is in the quote? {#which-lift}
 
 Start with what the equipment does, not what the quote calls it.
 
@@ -85,7 +85,7 @@ Massachusetts treats the first one differently from the other two, and that diff
   </div>
 </form>
 
-## What Massachusetts law says, side by side
+## What Massachusetts law says, side by side {#law}
 
 Chapter 143 of the General Laws runs the state's elevator system. [Section 62](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter143/Section62) says the word elevator includes "wheelchair lifts" and other associated devices, "except stair lifts located and installed in residential homes". [Section 71E](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter143/Section71E) repeats the exception for "inclined stair lifts located and installed in residential homes" and adds limited use elevators, which it defines as passenger elevators with a capacity of no more than [1,400 pounds and travel of no more than 25 feet](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter143/Section71E), to the list of what counts.
 
@@ -116,7 +116,7 @@ For a wheelchair lift or home elevator, the paperwork starts before the work. Se
 
 One gray zone is worth asking about in writing. Some quotes are for a platform that carries a wheelchair along the stairs on a rail. Chapter 143 does not name that equipment. Ask the installer whether the state treats it as a wheelchair lift, which needs approval, or a stair lift, which does not, and ask them to put the answer in the contract.
 
-## The two paths, start to finish
+## The two paths, start to finish {#steps}
 
 <figure class="nl-post-figure">
   <p class="nl-post-figure-title">From quote to first ride, by type of lift</p>
@@ -174,7 +174,7 @@ One gray zone is worth asking about in writing. Some quotes are for a platform t
   <figcaption>The state approval, licensing and inspection steps apply only to the right-hand path. Sources: M.G.L. chapter 143, sections 62, 64, 65, 71B and 71E, and chapter 142A, section 2, malegislature.gov, retrieved 2026-12-01.</figcaption>
 </figure>
 
-## What to ask at the first installer visit
+## What to ask at the first installer visit {#ask}
 
 Say your mom lives in a Cape in Marshfield and the only full bathroom is upstairs. She can still sit and stand on her own, but the stairs scare her. A stair lift is the likely answer, and the first visit is where you find out whether the quote fits her stairs and her contract protects her.
 
@@ -191,7 +191,7 @@ Say your mom lives in a Cape in Marshfield and the only full bathroom is upstair
 
 The contract question is not optional in Massachusetts. [Chapter 142A, section 2](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2) says every residential contracting agreement "in an amount in excess of one thousand dollars shall be in writing", and lists what it must include: the contractor's registration number, the start and completion dates, a detailed description of the work, the total price and the payment schedule. Our guide to [hiring someone to install grab bars](grab-bar-installation-for-a-parent-massachusetts.html) covers the deposit and payment rules in the same law.
 
-## Paying for it: two programs to check
+## Paying for it: two programs to check {#paying}
 
 Each program decides who qualifies under its own rules for the current year. We list what each one says about stairs; we never promise that one will pay.
 

@@ -47,7 +47,7 @@ The Frail Elder Waiver is a MassHealth program for a parent [60 or older](https:
 - Next: answer the three questions below, then call the local Aging Services Access Point for the clinical assessment.
 </aside>
 
-## What the Frail Elder Waiver is
+## What the Frail Elder Waiver is {#what}
 
 A waiver is a MassHealth program that offers services at home to people who would otherwise need a facility. The state calls this one a [Home- and Community-Based Services waiver](https://www.mass.gov/info-details/frail-elder-waiver-information-for-applicants-and-participants) for people 60 and older "who meet the level of care for a nursing facility but prefer to remain in the community."
 
@@ -55,7 +55,7 @@ Every participant works with a case manager on a Comprehensive Service Plan: you
 
 The list is what the waiver offers, not what your parent will get. Services follow the approved plan, and [MassHealth cannot pay for waiver services delivered before that plan is developed and approved](https://www.mass.gov/info-details/frail-elder-waiver-information-for-applicants-and-participants).
 
-## Who qualifies in 2026
+## Who qualifies in 2026 {#who-qualifies}
 
 The state's page and the regulation behind it, [130 CMR 519.007(B)](https://www.mass.gov/regulations/130-CMR-519000-masshealth-coverage-types), set the tests. Your parent must:
 
@@ -98,7 +98,7 @@ One line in the fact sheet matters before you plan around the waiver: ["There is
   </div>
 </form>
 
-## Why the waiver's income line is higher than regular MassHealth
+## Why the waiver's income line is higher than regular MassHealth {#income}
 
 A parent 65 or older living at home who applies for regular MassHealth Standard is measured against [100% of the federal poverty level](https://www.mass.gov/regulations/130-CMR-519000-masshealth-coverage-types) (130 CMR 519.005), counting the couple's income when they are married. The waiver uses [300% of the SSI federal benefit rate](https://www.mass.gov/regulations/130-CMR-519000-masshealth-coverage-types) (130 CMR 519.007(B)) and counts your parent's income alone.
 
@@ -143,13 +143,13 @@ Assets work differently for a married parent. Regular MassHealth Standard at hom
 
 The fifth row is the reason to apply early. The regulation's three-month look-back for MassHealth Standard says retroactive eligibility ["does not apply to services rendered under a home- and community-based services waiver"](https://www.mass.gov/regulations/130-CMR-519000-masshealth-coverage-types) (130 CMR 519.002(A)(3)(a)). Put that together with the service plan rule above: the waiver does not reach back before your parent's plan is approved, so the date you start matters.
 
-## On the South Shore: who to call
+## On the South Shore: who to call {#who-to-call}
 
 The state names [23 Aging Services Access Points](https://www.mass.gov/info-details/find-your-regional-aging-services-access-point-asap), each serving a set of towns, and [the ASAP does the clinical eligibility assessment](https://www.mass.gov/info-details/frail-elder-waiver-information-for-applicants-and-participants) for the waiver. For the South Shore towns this site serves, the state's list names one: Old Colony Elder Services in Brockton, whose [area served](https://www.mass.gov/info-details/find-your-regional-aging-services-access-point-asap) includes Cohasset, Duxbury, Hanover, Hingham, Hull, Kingston, Marshfield, Milton, Norwell, Pembroke, Plymouth, Scituate and Weymouth, along with Quincy and Braintree. Check your parent's town on the state's list before you call. If you are not sure which ASAP serves the town, the state says to call the MassOptions call center at [800-243-4636](https://www.mass.gov/info-details/frail-elder-waiver-information-for-applicants-and-participants) and ask for a referral to an options counselor.
 
 Say your dad lives in Weymouth with your mom, and since his fall last winter he needs help to bathe and dress. His own Social Security and pension come to more than the regular [$1,330](https://www.mass.gov/doc/2026-masshealth-income-standards-and-federal-poverty-guidelines-0/download) single line but under the waiver's [$2,982](https://www.mass.gov/doc/frail-elder-waiver-fact-sheet-0/download), and your mom's pension does not count toward his. You call the ASAP that serves Weymouth, ask for a Frail Elder Waiver clinical assessment, and file the MassHealth application at the same time, because the waiver does not reach back to the weeks before the plan is approved.
 
-## How to apply
+## How to apply {#apply}
 
 The state gives [two ways to start](https://www.mass.gov/info-details/frail-elder-waiver-information-for-applicants-and-participants): contact the local ASAP to request a clinical eligibility assessment, or complete and mail the waiver application to the local ASAP. Financial eligibility is decided by MassHealth itself, and the ASAP or MassHealth Customer Service can help with the MassHealth application.
 

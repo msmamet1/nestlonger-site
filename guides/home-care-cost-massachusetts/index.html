@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=f1b1f37e5a" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=63288944b2" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -144,6 +144,23 @@
       <p><a href="../../start/?src=guide-home-care-cost" class="nl-btn nl-btn-primary">Get a free plan</a></p>
 
       <div class="nl-post-body">
+        <!-- nl-on-page -->
+        <nav class="nl-on-page" aria-label="On this page">
+          <details>
+            <summary>On this page</summary>
+            <ul>
+              <li><a href="#hours">What your hours come to</a></li>
+              <li><a href="#two-prices">Why some prices are lower</a></li>
+              <li><a href="#live-in">Live-in help</a></li>
+              <li><a href="#fewer">Ways to need fewer hours</a></li>
+              <li><a href="#ask">What to ask every agency</a></li>
+              <li><a href="#your-town">Who to call in your town</a></li>
+              <li><a href="#common-questions">Questions</a></li>
+            </ul>
+          </details>
+          <script>if (innerWidth > 880) document.currentScript.previousElementSibling.open = true;</script>
+        </nav>
+        <!-- /nl-on-page -->
         <h2 id="hours">What your hours would come to</h2>
         <p>This is NestLonger’s arithmetic, not a quote: the hours times the $40 Massachusetts median for 2025.<sup><a href="#src-1">[1]</a></sup> Months are rounded.</p><!-- claim-ok: CareScout 2025 Massachusetts median, or our own arithmetic on it, labeled and sourced -->
         <table class="nl-eq-stack" id="sums">
@@ -213,7 +230,7 @@
       </div>
 
       <section class="nl-post-faq">
-        <h2>Common questions</h2>
+        <h2 id="common-questions">Common questions</h2>
         <div class="nl-faq-list">
           <details class="nl-faq-item" id="faq-how-much-is-24-hour-home-care-a-month">
             <summary><h3 class="nl-faq-q">How much is 24 hour home care a month?</h3></summary>
@@ -339,6 +356,50 @@
       var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 40); };
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+  <script id="nl-src">
+    // Source marks (tools/sync-shared-links.py).
+    (function () {
+      if (!('popover' in HTMLElement.prototype)) return;
+      var box, mark, wasOpen;
+      function el(tag, name, text) { var n = document.createElement(tag); if (name) n.className = name; n.textContent = text; return n; }
+      function markOf(ev) { return ev.target.closest && ev.target.closest('sup a[href^="#src-"]'); }
+      document.addEventListener('pointerdown', function (ev) {
+        wasOpen = box && box.matches(':popover-open') && markOf(ev) === mark;
+      }, true);
+      document.addEventListener('click', function (ev) {
+        var a = markOf(ev), li = a && document.getElementById(a.hash.slice(1)), link = li && li.querySelector('a[href^="http"]');
+        if (!link || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+        ev.preventDefault();
+        if (wasOpen && a === mark) { wasOpen = false; return; }
+        if (!box) {
+          box = el('div', 'nl-src-box', '');
+          box.popover = 'auto'; box.tabIndex = -1;
+          box.setAttribute('role', 'dialog');
+          box.addEventListener('toggle', function (e) {
+            if (e.newState === 'closed' && (box.contains(document.activeElement) || document.activeElement === document.body)) mark.focus({ preventScroll: true });
+          });
+          document.body.appendChild(box);
+        }
+        if (box.matches(':popover-open')) box.hidePopover();
+        mark = a;
+        var all = li.textContent.replace(/\s+/g, ' ').trim(), name = link.textContent.replace(/\s+/g, ' ').trim(), at = all.indexOf(name);
+        var rest = at < 0 ? '' : all.slice(at + name.length).replace(/^[\s.,;]+/, '');
+        box.textContent = '';
+        box.setAttribute('aria-label', 'Source ' + a.textContent.replace(/\D/g, ''));
+        box.appendChild(el('p', 'nl-src-name', at < 0 ? all : all.slice(0, at) + name));
+        if (rest) box.appendChild(el('p', 'nl-src-read', rest.charAt(0).toUpperCase() + rest.slice(1)));
+        var open = el('a', '', 'Open the source');
+        open.href = link.href;
+        box.appendChild(open);
+        box.showPopover();
+        var r = a.getBoundingClientRect(), wide = document.documentElement.clientWidth;
+        box.style.left = Math.max(16, Math.min(r.left - 24, wide - box.offsetWidth - 16)) + pageXOffset + 'px';
+        var under = r.bottom + 10, over = r.top - 10 - box.offsetHeight;
+        box.style.top = (under + box.offsetHeight > innerHeight && over > 72 ? over : under) + pageYOffset + 'px';
+        box.focus({ preventScroll: true });
+      });
     })();
   </script>
   <script id="nl-cta-track">

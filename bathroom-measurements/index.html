@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=f1b1f37e5a" />
+  <link rel="stylesheet" href="../assets/styles.css?v=63288944b2" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -255,8 +255,25 @@
           </fieldset>
           <div id="nl-bm-result" class="nl-qc-result" aria-live="polite" tabindex="-1" hidden></div>
         </form>
+        <!-- nl-on-page -->
+        <nav class="nl-on-page" aria-label="On this page">
+          <details>
+            <summary>On this page</summary>
+            <ul>
+              <li><a href="#toilet">The toilet</a></li>
+              <li><a href="#grab-bar-height">Grab bars</a></li>
+              <li><a href="#bathtub">The bathtub</a></li>
+              <li><a href="#shower">The shower</a></li>
+              <li><a href="#sink">The sink and mirror</a></li>
+              <li><a href="#questions">Questions</a></li>
+              <li><a href="#at-home">What applies at home</a></li>
+            </ul>
+          </details>
+          <script>if (innerWidth > 880) document.currentScript.previousElementSibling.open = true;</script>
+        </nav>
+        <!-- /nl-on-page -->
 
-        <h2>The toilet</h2>
+        <h2 id="toilet">The toilet</h2>
         <p>From sections 604.2 to 604.7 of the 2010 ADA Standards for Accessible Design, as the U.S. Access Board publishes them.<sup><a href="#src-1">[1]</a></sup></p>
         <table>
           <tbody>
@@ -280,7 +297,7 @@
           </tbody>
         </table>
 
-        <h2>The bathtub</h2>
+        <h2 id="bathtub">The bathtub</h2>
         <p>From sections 607 and 610.2, for a tub with a seat at the head end or a removable seat that sits in the tub.<sup><a href="#src-1">[1]</a></sup></p>
         <table>
           <tbody>
@@ -389,7 +406,7 @@
           </div>
         </section>
 
-        <h2>What applies at your parent's home</h2>
+        <h2 id="at-home">What applies at your parent's home</h2>
         <p>The ADA standards are written for public places, so at home they are a reference, not a rule. For a home they allow a toilet seat 15 to 19 inches high (604.4), walls reinforced for grab bars to be added later (604.5, 607.4 and 608.3), and a cabinet under the sink if it comes out without removing the sink, with the floor and walls finished behind it (606.2).<sup><a href="#src-1">[1]</a></sup> Ask the town's building department whether the work needs a permit.</p>
         <p>This page compares numbers. It is not a design, a safety rating or a permit decision, and it does not check whether your parent qualifies for any program. Nothing you enter is stored or sent anywhere; the page counts only that a result was shown.</p>
       </div>
@@ -565,6 +582,50 @@
     })();
   </script>
   <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
+  <script id="nl-src">
+    // Source marks (tools/sync-shared-links.py).
+    (function () {
+      if (!('popover' in HTMLElement.prototype)) return;
+      var box, mark, wasOpen;
+      function el(tag, name, text) { var n = document.createElement(tag); if (name) n.className = name; n.textContent = text; return n; }
+      function markOf(ev) { return ev.target.closest && ev.target.closest('sup a[href^="#src-"]'); }
+      document.addEventListener('pointerdown', function (ev) {
+        wasOpen = box && box.matches(':popover-open') && markOf(ev) === mark;
+      }, true);
+      document.addEventListener('click', function (ev) {
+        var a = markOf(ev), li = a && document.getElementById(a.hash.slice(1)), link = li && li.querySelector('a[href^="http"]');
+        if (!link || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+        ev.preventDefault();
+        if (wasOpen && a === mark) { wasOpen = false; return; }
+        if (!box) {
+          box = el('div', 'nl-src-box', '');
+          box.popover = 'auto'; box.tabIndex = -1;
+          box.setAttribute('role', 'dialog');
+          box.addEventListener('toggle', function (e) {
+            if (e.newState === 'closed' && (box.contains(document.activeElement) || document.activeElement === document.body)) mark.focus({ preventScroll: true });
+          });
+          document.body.appendChild(box);
+        }
+        if (box.matches(':popover-open')) box.hidePopover();
+        mark = a;
+        var all = li.textContent.replace(/\s+/g, ' ').trim(), name = link.textContent.replace(/\s+/g, ' ').trim(), at = all.indexOf(name);
+        var rest = at < 0 ? '' : all.slice(at + name.length).replace(/^[\s.,;]+/, '');
+        box.textContent = '';
+        box.setAttribute('aria-label', 'Source ' + a.textContent.replace(/\D/g, ''));
+        box.appendChild(el('p', 'nl-src-name', at < 0 ? all : all.slice(0, at) + name));
+        if (rest) box.appendChild(el('p', 'nl-src-read', rest.charAt(0).toUpperCase() + rest.slice(1)));
+        var open = el('a', '', 'Open the source');
+        open.href = link.href;
+        box.appendChild(open);
+        box.showPopover();
+        var r = a.getBoundingClientRect(), wide = document.documentElement.clientWidth;
+        box.style.left = Math.max(16, Math.min(r.left - 24, wide - box.offsetWidth - 16)) + pageXOffset + 'px';
+        var under = r.bottom + 10, over = r.top - 10 - box.offsetHeight;
+        box.style.top = (under + box.offsetHeight > innerHeight && over > 72 ? over : under) + pageYOffset + 'px';
+        box.focus({ preventScroll: true });
+      });
+    })();
+  </script>
   <script id="nl-cta-track">
     // Clicks and reading depth (tools/sync-shared-links.py). Sends event names and
     // this page's address, never words, numbers or places.

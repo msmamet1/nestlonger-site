@@ -208,7 +208,7 @@ def vso_section(t, cite):
         return []
     e = html.escape
     name = t["name"]
-    out = [f"        <h2>{e(name)}'s Veterans' Service Officer</h2>"]
+    out = [f"        <h2 id=\"veterans\">{e(name)}'s Veterans' Service Officer</h2>"]
     out.append('        <table>\n          <tbody>')
     if v.get("district_office_in"):
         where = f"{name} is served by the district office in {v['district_office_in']}"
@@ -652,7 +652,7 @@ def page(t, all_listings=()):
     out.append(f'          <p><strong>Call first:</strong> the {e(coa["name"])}, <a href="tel:{tel(coa["phone"])}">{e(coa["phone"])}</a>, for what the town runs. Then {e(asap["name"])}, <a href="tel:{tel(asap["phone"])}">{e(asap["phone"])}</a>, for help at home.</p>')
     out.append('        </div>')
 
-    out.append(f'        <h2>{e(name)} Council on Aging</h2>')
+    out.append(f'        <h2 id="council">{e(name)} Council on Aging</h2>')
     out.append('        <table>\n          <tbody>')
     # No listed_as means the state's council map has no entry for the town, so only the town's page is cited.
     listed = f' (the state lists it as {e(coa["listed_as"])})' if coa.get("listed_as") else ""
@@ -672,7 +672,7 @@ def page(t, all_listings=()):
     out.append('        </ul>')
     out.append(f'        <p>{e(COA_ABOUT)}{cite(["state-coa"])}</p>')
 
-    out.append('        <h2>The regional Aging Services Access Point</h2>')
+    out.append('        <h2 id="aging-services">The regional Aging Services Access Point</h2>')
     out.append(f'        <p>An Aging Services Access Point is an agency under contract with the state\'s Executive Office of Aging &amp; Independence for adults 60 and older and their caregivers. For {e(name)} it is {e(asap["name"].rstrip("."))}.{cite(asap["src"])}</p>')
     out.append('        <table>\n          <tbody>')
     out.append(f'            <tr><th scope="row">Agency</th><td>{e(asap["name"])}</td></tr>')

@@ -80,7 +80,7 @@ JubileeTV is worth trying if your parent watches TV through a cable box or a Rok
 
 **How we reviewed it.** We have not used JubileeTV. We read the company’s help pages, prices and return terms on December 23, 2026, and two reviews by people who tested it. NestLonger earns nothing if you buy one.
 
-## Would it work in your parent’s house?
+## Would it work in your parent’s house? {#fit}
 
 Two things decide it: how the TV gets its picture, and how your parent feels about a camera.
 
@@ -113,7 +113,7 @@ Two things decide it: how the TV gets its picture, and how your parent feels abo
 
 The house also needs internet service. JubileeTV recommends at least [5 Mbps up and down](https://docs.getjubileetv.com/technical-requirements).
 
-## What does your parent have to do?
+## What does your parent have to do? {#parent-does}
 
 Less than with a tablet. The table shows what each feature asks of them, and how they can stop it.
 
@@ -139,7 +139,7 @@ Less than with a tablet. The table shows what each feature asks of them, and how
 
 If even the JubileeTV remote is too much, you can pick a [simpler mode](https://docs.getjubileetv.com/jubileetv-usage-modes). One keeps your parent’s own remote. Another uses a six-button remote, sold separately, that moves only through the channels you choose.
 
-## What does it cost over three years?
+## What does it cost over three years? {#cost}
 
 There are two ways to buy. Order [from the maker](https://docs.getjubileetv.com/membership-and-service-plan) and you are renting the equipment. Buy the box at a store such as Amazon or Best Buy, where the [list price is $199](https://docs.getjubileetv.com/getting-started), and you own it and pay a lower fee.
 
@@ -196,7 +196,7 @@ A second TV in the same house adds [$19 a month](https://docs.getjubileetv.com/u
 
 Check the date on any other review you read. The two from 2024 that we cite here list prices that no longer match the maker’s page.
 
-## What happens if you cancel?
+## What happens if you cancel? {#cancel}
 
 From the [cancellation policy](https://docs.getjubileetv.com/cancellation-and-return-policy), updated December 5, 2026:
 
@@ -206,7 +206,7 @@ From the [cancellation policy](https://docs.getjubileetv.com/cancellation-and-re
 
 **One point to get in writing.** The policy page says canceling takes effect immediately. The company’s [FAQ](https://getjubileetv.com/pages/frequently-asked-questions) says monthly service runs to the end of the billing cycle. Until those agree, cancel at the end of a cycle.
 
-## The Massachusetts rule on listening in
+## The Massachusetts rule on listening in {#listening}
 
 Drop In sends sound as well as video, and the TV gives no sign of it. That matters here. Massachusetts defines an interception as [secretly hearing or recording speech](https://malegislature.gov/Laws/GeneralLaws/PartIV/TitleI/Chapter272/Section99) through a device without prior authority from everyone in the conversation, and doing it willfully is a crime (M.G.L. c. 272, s. 99).
 
@@ -218,7 +218,7 @@ Your parent’s yes does not speak for a home health aide, a visiting friend or 
 
 This is what the statute says, not legal advice. If a parent cannot agree because of dementia, ask an attorney before you turn it on.
 
-## What testers found
+## What testers found {#testers}
 
 Both of these reviewers used the product, which we did not.
 
@@ -227,7 +227,7 @@ Both of these reviewers used the product, which we did not.
 
 Both had trouble balancing the box on top of a thin TV. Measure yours, and plan to do the setup yourself.
 
-## Who it suits, and who should skip it
+## Who it suits, and who should skip it {#who-it-suits}
 
 We judged it on four things: what it asks of the parent, what the family can fix from away, the three-year cost, and how plainly it handles privacy.
 

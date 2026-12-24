@@ -32,6 +32,9 @@ This script does that one job and nothing else:
    link an answer. The page or its generator says where the block goes and names
    its src; the words are here, once. WHO must match WHO in start/index.html,
    which takes who out of the address before GA4 records the page.
+6. Sources: writes SOURCES on every page with numbered source marks. A tap on a
+   mark opens a small box with the source's name, its read date and a link out,
+   filled from the list already on the page.
 
 It keeps each page's own path prefix ("" at the root, "../" one level down,
 "/" on 404.html, taken from the page's existing Grab bars link) and its
@@ -197,6 +200,53 @@ TRACK = """  <script id="nl-cta-track">
     })();
   </script>
 """
+# A numbered source mark opens its source in place. Filled from the page's own list; without
+# popover support, or with JavaScript off, the mark stays the link it is.
+SOURCES = """  <script id="nl-src">
+    // Source marks (tools/sync-shared-links.py).
+    (function () {
+      if (!('popover' in HTMLElement.prototype)) return;
+      var box, mark, wasOpen;
+      function el(tag, name, text) { var n = document.createElement(tag); if (name) n.className = name; n.textContent = text; return n; }
+      function markOf(ev) { return ev.target.closest && ev.target.closest('sup a[href^="#src-"]'); }
+      document.addEventListener('pointerdown', function (ev) {
+        wasOpen = box && box.matches(':popover-open') && markOf(ev) === mark;
+      }, true);
+      document.addEventListener('click', function (ev) {
+        var a = markOf(ev), li = a && document.getElementById(a.hash.slice(1)), link = li && li.querySelector('a[href^="http"]');
+        if (!link || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+        ev.preventDefault();
+        if (wasOpen && a === mark) { wasOpen = false; return; }
+        if (!box) {
+          box = el('div', 'nl-src-box', '');
+          box.popover = 'auto'; box.tabIndex = -1;
+          box.setAttribute('role', 'dialog');
+          box.addEventListener('toggle', function (e) {
+            if (e.newState === 'closed' && (box.contains(document.activeElement) || document.activeElement === document.body)) mark.focus({ preventScroll: true });
+          });
+          document.body.appendChild(box);
+        }
+        if (box.matches(':popover-open')) box.hidePopover();
+        mark = a;
+        var all = li.textContent.replace(/\\s+/g, ' ').trim(), name = link.textContent.replace(/\\s+/g, ' ').trim(), at = all.indexOf(name);
+        var rest = at < 0 ? '' : all.slice(at + name.length).replace(/^[\\s.,;]+/, '');
+        box.textContent = '';
+        box.setAttribute('aria-label', 'Source ' + a.textContent.replace(/\\D/g, ''));
+        box.appendChild(el('p', 'nl-src-name', at < 0 ? all : all.slice(0, at) + name));
+        if (rest) box.appendChild(el('p', 'nl-src-read', rest.charAt(0).toUpperCase() + rest.slice(1)));
+        var open = el('a', '', 'Open the source');
+        open.href = link.href;
+        box.appendChild(open);
+        box.showPopover();
+        var r = a.getBoundingClientRect(), wide = document.documentElement.clientWidth;
+        box.style.left = Math.max(16, Math.min(r.left - 24, wide - box.offsetWidth - 16)) + pageXOffset + 'px';
+        var under = r.bottom + 10, over = r.top - 10 - box.offsetHeight;
+        box.style.top = (under + box.offsetHeight > innerHeight && over > 72 ? over : under) + pageYOffset + 'px';
+        box.focus({ preventScroll: true });
+      });
+    })();
+  </script>
+"""
 # The plan's first question, as links, so it works with JavaScript off.
 WHO = [("mom", "My mom"), ("dad", "My dad"), ("both", "Both my parents"),
        ("self", "Myself"), ("other", "Someone else in my family")]
@@ -204,6 +254,7 @@ PLAN_RE = re.compile(
     r'(?P<ind>[ \t]*)<aside class="nl-post-cta nl-plan-start" data-plan="(?P<place>mid|end)" '
     r'data-src="(?P<src>[^"]*)"[^>]*>.*?</aside>', re.S)
 TRACK_RE = re.compile(r'[ \t]*<script id="nl-cta-track">.*?</script>\n', re.S)
+SOURCES_RE = re.compile(r'[ \t]*<script id="nl-src">.*?</script>\n', re.S)
 BODY_END = re.compile(r'</body>')
 
 
@@ -318,13 +369,13 @@ def fix_plan(html, prefix):
 
 
 def fix_track(html):
-    """One TRACK block, just before </body>. Retry-safe."""
-    html = TRACK_RE.sub("", html)
+    """One TRACK block, just before </body>, after SOURCES on a page with numbered marks. Retry-safe."""
+    html = SOURCES_RE.sub("", TRACK_RE.sub("", html))
     ends = list(BODY_END.finditer(html))
     if not ends:
         return html
     i = ends[-1].start()
-    return html[:i] + TRACK + html[i:]
+    return html[:i] + (SOURCES if '<sup><a href="#src-' in html else "") + TRACK + html[i:]
 
 
 def pages():

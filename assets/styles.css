@@ -1358,6 +1358,28 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   margin-bottom: 20px;
 }
 .nl-post-related { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--nl-border); }
+/* On this page: jump links under the opening, written by tools/build-on-this-page.py. */
+main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
+.nl-on-page { margin: 24px 0 32px; border-top: 1px solid var(--nl-border); border-bottom: 1px solid var(--nl-border); }
+.nl-on-page summary { padding: 14px 0; font-size: var(--nl-type-small); font-weight: 500; color: var(--nl-charcoal); cursor: pointer; }
+.nl-on-page summary:hover { color: var(--nl-sage); }
+.nl-on-page ul, .nl-post-body .nl-on-page ul { list-style: none; margin: 0; padding: 0 0 12px; }
+.nl-on-page li, .nl-post-body .nl-on-page li { margin: 0; padding: 0; }
+.nl-on-page li a { display: block; padding: 8px 0; font-size: var(--nl-type-small); color: var(--nl-sage); text-decoration: none; }
+.nl-on-page li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* A source, opened beside its mark (the nl-src script in tools/sync-shared-links.py). */
+.nl-src-box {
+  position: absolute; inset: auto; margin: 0; width: min(340px, calc(100vw - 32px));
+  max-height: 60vh; overflow: auto; padding: 16px;
+  background: var(--nl-cream); border: 1px solid var(--nl-border); border-radius: var(--nl-radius-m);
+  box-shadow: var(--nl-shadow-lift); font-size: var(--nl-type-small); line-height: 1.55; color: var(--nl-charcoal);
+}
+.nl-src-box:focus { outline: none; }
+.nl-src-box p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.nl-src-read { color: var(--nl-mid); }
+.nl-src-box a { color: var(--nl-sage); text-decoration: underline; text-underline-offset: 3px; }
+
 /* Read next: three hand-picked pages, written by tools/build-read-next.py. */
 .nl-read-next { max-width: 720px; }
 .nl-read-next .nl-blog-item { padding: 16px 0; }

@@ -37,7 +37,7 @@ In Massachusetts, a town can no longer require that an ADU be lived in by family
 
 That changes how you plan a unit for your mom or dad. The old question was whether the town would let you build an "in-law apartment" and on what conditions. The question now is which of you lives where, how big the unit can be, and how you pay for it.
 
-## The first decision: who moves
+## The first decision: who moves {#who-moves}
 
 Before anyone draws plans, settle which way the move goes. There are three shapes, and each points at a different lot and a different design.
 
@@ -49,7 +49,7 @@ Your parent stays on their own lot and builds a unit for a caregiver, a relative
 
 None of these is the right answer for every family. What matters is deciding before design, because the lot, the size limit and the money all follow from it.
 
-## What a Massachusetts town can no longer require
+## What a Massachusetts town can no longer require {#cannot-require}
 
 The state's ADU regulations, 760 CMR 71.00, list what a town may not impose on a protected-use ADU. Two of those prohibitions bear directly on a unit for a parent.
 
@@ -59,17 +59,17 @@ The second is owner occupancy. The state's summary says towns may not <a href="h
 
 A town also cannot require a special permit or other discretionary zoning approval for a qualifying unit. We cover the permit side in detail in <a href="massachusetts-adu-rules-2026.html">what your town can still require</a>.
 
-## The size limit, and why it matters for a parent's unit
+## The size limit, and why it matters for a parent's unit {#size}
 
 A protected-use ADU can be <a href="https://www.mass.gov/doc/760-cmr-7100/download">no larger than "½ the Gross Floor Area of the Principal Dwelling or 900 square feet, whichever is smaller"</a>. For a large house the cap is 900 square feet. For a smaller one it is half the house: a 1,400-square-foot Cape sets a 700-square-foot ceiling.
 
 Everything your parent needs has to fit inside that number. A bathroom laid out for a walker or a wheelchair, a bedroom on the same floor, and clear paths between them all take space that a unit designed for a renter would spend elsewhere. Plan those rooms first and let the rest of the floor plan fit around them, not the reverse.
 
-## What the town still controls
+## What the town still controls {#town-controls}
 
 By right is not unregulated. The state lets towns apply <a href="https://www.mass.gov/info-details/accessory-dwelling-units">"reasonable restrictions and requirements"</a> including site plan review, Title V septic requirements, setbacks, and the bulk and height of the structure, and towns may restrict or prohibit short-term rental of the unit. On a South Shore lot with a septic system, Title V can add septic work to a detached unit, so find out early whether you are on town sewer.
 
-## Paying for it when the unit is for a parent
+## Paying for it when the unit is for a parent {#paying}
 
 Massachusetts has a loan built for this case. The Home Modification Loan Program is open when <a href="https://www.mass.gov/home-modification-loan-program-hmlp">"you or a household member has a disability (or is over 60 years old)"</a>, subject to documentation of need and income requirements. CEDAC, which administers it, lists <a href="https://cedac.org/hmlp/">"creation of additional living space, including accessory dwelling units or in-law apartments"</a> among the uses it can fund in certain circumstances, with <a href="https://cedac.org/hmlp/">loans up to $50,000 for property owners at 0% interest and no monthly payments</a>, repaid when the property is sold or transferred.
 
@@ -79,7 +79,7 @@ On the South Shore, CEDAC names NeighborWorks Housing Solutions as <a href="http
 
 In the first half of 2025, the state reported that <a href="https://www.mass.gov/news/adu-applications-surge-statewide-under-governor-healeys-affordable-homes-act">Plymouth filed 32 ADU applications</a>, more than any other community outside Boston, out of 844 filed statewide between January 1 and June 30, 2025. If your parent's lot or yours is in Plymouth, the building department reviewing your plans has seen more of these than any other in the state outside Boston.
 
-## What to settle before you talk to a builder
+## What to settle before you talk to a builder {#before-a-builder}
 
 Four answers make the first conversation useful:
 

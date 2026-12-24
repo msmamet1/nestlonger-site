@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=f1b1f37e5a" />
+  <link rel="stylesheet" href="../assets/styles.css?v=63288944b2" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -165,7 +165,23 @@
         </div>
       </div>
       <div class="nl-post-body">
-        <h2>Two records, and what each one means</h2>
+        <!-- nl-on-page -->
+        <nav class="nl-on-page" aria-label="On this page">
+          <details>
+            <summary>On this page</summary>
+            <ul>
+              <li><a href="#records">What the two records mean</a></li>
+              <li><a href="#missing">If you can’t find the contractor</a></li>
+              <li><a href="#caps">Aging-in-place specialists (CAPS)</a></li>
+              <li><a href="#before-signing">Before your parent signs</a></li>
+              <li><a href="#wrong">If something goes wrong</a></li>
+              <li><a href="#questions">Questions</a></li>
+            </ul>
+          </details>
+          <script>if (innerWidth > 880) document.currentScript.previousElementSibling.open = true;</script>
+        </nav>
+        <!-- /nl-on-page -->
+        <h2 id="records">Two records, and what each one means</h2>
         <ul>
           <li><strong>Home Improvement Contractor (HIC) registration.</strong> There is no exam: the contractor registers, pays a fee, and pays once into the state’s Guaranty Fund.<sup><a href="#src-1">[1]</a></sup> The record shows the registration status (active, suspended or revoked), public complaints and their outcomes, Guaranty Fund payouts the contractor owes, and arbitration cases decided against the contractor.<sup><a href="#src-3">[3]</a></sup></li>
           <li><strong>Construction Supervisor License (CSL).</strong> The license holder has passed an exam on the state building code.<sup><a href="#src-1">[1]</a></sup> Records run from 2001 to the present.<sup><a href="#src-4">[4]</a></sup></li>
@@ -183,7 +199,7 @@
           </div>
           <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
         </aside>
-        <h2>If you cannot find the contractor</h2>
+        <h2 id="missing">If you cannot find the contractor</h2>
         <p>A missing record is a reason to ask, not proof of anything. The state lists reasons a contractor may not appear in the Contractor Hub: the registration has expired, a complaint has not yet been decided, the fees are unpaid, or the registration was suspended or revoked.<sup><a href="#src-1">[1]</a></sup> Names and spellings vary, so try the registration number too. To report a contractor you believe is not registered, the state gives an email address for its registration staff on its <a href="https://www.mass.gov/info-details/hic-homeowner-resources">homeowner resources page</a>.<sup><a href="#src-1">[1]</a></sup></p>
         <p>Hiring an unregistered contractor matters if the job goes wrong: you cannot use the state’s arbitration program or apply to the Guaranty Fund, though you can still file a complaint.<sup><a href="#src-1">[1]</a></sup></p>
         <h2 id="caps">Certified Aging-in-Place Specialist (CAPS)</h2>
@@ -193,7 +209,7 @@
           <li><strong>What NAHB asks of contractors:</strong> remodelers and contractors submit proof of liability insurance and workers' compensation insurance, or work for a company that holds both, "where required by local jurisdiction," and a valid business license "if state required."<sup><a href="#src-6">[6]</a></sup></li>
           <li><strong>What it is not:</strong> a Massachusetts license or registration. A contractor with CAPS still needs the HIC registration, and the Construction Supervisor License where the work calls for it, so check both records above either way. NAHB's <a href="https://www.nahb.org/education-and-events/credentials/certified-aging-in-place-specialist-caps">CAPS page</a> links to its own directory of credential holders; NestLonger does not list them.</li>
         </ul>
-        <h2>Before your parent signs</h2>
+        <h2 id="before-signing">Before your parent signs</h2>
         <ul>
           <li>A home improvement contract over $1,000 must be in writing.<sup><a href="#src-2">[2]</a></sup> The state suggests a written contract for every job, whatever the price.<sup><a href="#src-2">[2]</a></sup></li>
           <li>The contractor’s registration number must be on the first page, along with both parties’ names and street addresses, the start and completion dates, a detailed description of the work and materials, the total price and the payment schedule.<sup><a href="#src-2">[2]</a></sup></li>
@@ -203,7 +219,7 @@
           <li>Contractors may not lend you money, or act with a lender on a loan secured by a mortgage on your home.<sup><a href="#src-1">[1]</a></sup></li>
         </ul>
         <p>The state publishes <a href="https://www.mass.gov/info-details/home-improvement-contract-sample-language">the required contract language and a sample contract</a>.<sup><a href="#src-2">[2]</a></sup></p>
-        <h2>If something goes wrong</h2>
+        <h2 id="wrong">If something goes wrong</h2>
         <ul>
           <li><strong>Arbitration:</strong> available through the state’s program if there was a written contract, the contractor was registered at the time, the work was on a one-to-four family, owner-occupied primary residence in Massachusetts, and the contractor pulled the building permit.<sup><a href="#src-1">[1]</a></sup></li>
           <li><strong>Guaranty Fund:</strong> if you win in arbitration or court and the contractor does not pay, you can apply for up to $25,000 of your actual losses, if you meet the eligibility rules.<sup><a href="#src-1">[1]</a></sup></li>
@@ -353,6 +369,50 @@
     })();
   </script>
   <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
+  <script id="nl-src">
+    // Source marks (tools/sync-shared-links.py).
+    (function () {
+      if (!('popover' in HTMLElement.prototype)) return;
+      var box, mark, wasOpen;
+      function el(tag, name, text) { var n = document.createElement(tag); if (name) n.className = name; n.textContent = text; return n; }
+      function markOf(ev) { return ev.target.closest && ev.target.closest('sup a[href^="#src-"]'); }
+      document.addEventListener('pointerdown', function (ev) {
+        wasOpen = box && box.matches(':popover-open') && markOf(ev) === mark;
+      }, true);
+      document.addEventListener('click', function (ev) {
+        var a = markOf(ev), li = a && document.getElementById(a.hash.slice(1)), link = li && li.querySelector('a[href^="http"]');
+        if (!link || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+        ev.preventDefault();
+        if (wasOpen && a === mark) { wasOpen = false; return; }
+        if (!box) {
+          box = el('div', 'nl-src-box', '');
+          box.popover = 'auto'; box.tabIndex = -1;
+          box.setAttribute('role', 'dialog');
+          box.addEventListener('toggle', function (e) {
+            if (e.newState === 'closed' && (box.contains(document.activeElement) || document.activeElement === document.body)) mark.focus({ preventScroll: true });
+          });
+          document.body.appendChild(box);
+        }
+        if (box.matches(':popover-open')) box.hidePopover();
+        mark = a;
+        var all = li.textContent.replace(/\s+/g, ' ').trim(), name = link.textContent.replace(/\s+/g, ' ').trim(), at = all.indexOf(name);
+        var rest = at < 0 ? '' : all.slice(at + name.length).replace(/^[\s.,;]+/, '');
+        box.textContent = '';
+        box.setAttribute('aria-label', 'Source ' + a.textContent.replace(/\D/g, ''));
+        box.appendChild(el('p', 'nl-src-name', at < 0 ? all : all.slice(0, at) + name));
+        if (rest) box.appendChild(el('p', 'nl-src-read', rest.charAt(0).toUpperCase() + rest.slice(1)));
+        var open = el('a', '', 'Open the source');
+        open.href = link.href;
+        box.appendChild(open);
+        box.showPopover();
+        var r = a.getBoundingClientRect(), wide = document.documentElement.clientWidth;
+        box.style.left = Math.max(16, Math.min(r.left - 24, wide - box.offsetWidth - 16)) + pageXOffset + 'px';
+        var under = r.bottom + 10, over = r.top - 10 - box.offsetHeight;
+        box.style.top = (under + box.offsetHeight > innerHeight && over > 72 ? over : under) + pageYOffset + 'px';
+        box.focus({ preventScroll: true });
+      });
+    })();
+  </script>
   <script id="nl-cta-track">
     // Clicks and reading depth (tools/sync-shared-links.py). Sends event names and
     // this page's address, never words, numbers or places.
