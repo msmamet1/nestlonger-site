@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Massachusetts estate tax when there is a house: the $2,000,000 test, NestLonger</title>
+  <title>Massachusetts estate tax estimate when there is a house, NestLonger</title>
   <meta name="robots" content="noindex" />
   <meta name="nl-release" content="staged" />
   <meta name="nl-guide" content="money|Massachusetts estate tax and the house|What counts toward the $2,000,000 line, when the return is due, and the lien to clear before a sale." />
-  <meta name="description" content="A Massachusetts estate tax return is due when the estate is over $2,000,000, and the house counts. What to add up, the nine month deadline, and the lien on the house." />
+  <meta name="description" content="A Massachusetts estate tax return is due over $2,000,000, and the house counts. Estimate the tax, and see what to add up, the nine month deadline and the lien." />
   <link rel="canonical" href="https://www.nestlonger.com/guides/massachusetts-estate-tax/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.nestlonger.com/guides/massachusetts-estate-tax/" />
-  <meta property="og:title" content="Massachusetts estate tax when there is a house: the $2,000,000 test" />
-  <meta property="og:description" content="A Massachusetts estate tax return is due when the estate is over $2,000,000, and the house counts. What to add up, the nine month deadline, and the lien on the house." />
+  <meta property="og:title" content="Massachusetts estate tax estimate when there is a house" />
+  <meta property="og:description" content="A Massachusetts estate tax return is due over $2,000,000, and the house counts. Estimate the tax, and see what to add up, the nine month deadline and the lien." />
   <meta property="og:site_name" content="NestLonger" />
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Massachusetts estate tax when there is a house: the $2,000,000 test" />
-  <meta name="twitter:description" content="A Massachusetts estate tax return is due when the estate is over $2,000,000, and the house counts. What to add up, the nine month deadline, and the lien on the house." />
+  <meta name="twitter:title" content="Massachusetts estate tax estimate when there is a house" />
+  <meta name="twitter:description" content="A Massachusetts estate tax return is due over $2,000,000, and the house counts. Estimate the tax, and see what to add up, the nine month deadline and the lien." />
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -41,8 +41,8 @@
       "@type": "WebPage",
       "@id": "https://www.nestlonger.com/guides/massachusetts-estate-tax/#webpage",
       "url": "https://www.nestlonger.com/guides/massachusetts-estate-tax/",
-      "name": "Massachusetts estate tax when there is a house: the $2,000,000 test",
-      "description": "A Massachusetts estate tax return is due when the estate is over $2,000,000, and the house counts. What to add up, the nine month deadline, and the lien on the house.",
+      "name": "Massachusetts estate tax estimate when there is a house",
+      "description": "A Massachusetts estate tax return is due over $2,000,000, and the house counts. Estimate the tax, and see what to add up, the nine month deadline and the lien.",
       "isPartOf": {
         "@id": "https://www.nestlonger.com/#website"
       },
@@ -107,6 +107,11 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-post-body .nl-est label { display: block; margin: 0; padding: 0 0 6px; font-weight: 500; }
+    .nl-est .nl-input { max-width: 16rem; }
+    .nl-est output { display: block; }
+    .nl-est output strong { display: block; font-size: var(--nl-type-h3); line-height: 1.3; color: var(--nl-sage); margin-bottom: var(--nl-space-xs); }
+    .nl-est-note { font-size: var(--nl-type-small); color: var(--nl-mid); }
   </style>
 </head>
 <body id="top">
@@ -183,7 +188,20 @@
           <li><strong>Hire someone who has filed an M-706 before.</strong> It is worked out from federal tax rules as they stood at the end of 2000,<sup><a href="#src-1">[1]</a></sup> so it isn’t a form to learn on.</li>
           <li><strong>Need more time to file?</strong> The state gives six more months by itself if at least 80% of the tax is paid by the first deadline.<sup><a href="#src-1">[1]</a></sup></li>
         </ol>
-        <p>Over the line doesn’t mean the whole estate is taxed. The law takes up to $99,600 off the tax as a credit, for deaths on or after January 1, 2023.<sup><a href="#src-2">[2]</a></sup></p>
+        <p>Over the line doesn’t mean the whole estate is taxed. The law takes up to $99,600 off the tax as a credit, for deaths on or after January 1, 2023.<sup><a href="#src-2">[2]</a></sup> <a href="#estimate">Estimate it below</a>.</p>
+
+        <h2 id="estimate">Estimate the tax</h2>
+        <p>This is for a Massachusetts resident who died on or after January 1, 2023, and owned no property in another state. For deaths from August 1, 2025, the state changed how property elsewhere is counted.<sup><a href="#src-1">[1]</a></sup></p>
+        <form class="nl-quickcheck nl-est" id="nl-et-form" action="./" method="get" hidden>
+          <div>
+            <label for="nl-et-estate">Taxable estate: the total, less debts, funeral costs and what goes to a spouse or a charity</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="nl-et-estate" placeholder="For example, 2,300,000" />
+          </div>
+          <output id="nl-et-result" for="nl-et-estate" aria-live="polite"></output>
+          <p id="nl-et-none" hidden>A return can still be due. The state’s filing line counts everything your parent owned plus certain gifts, before debts and what goes to a spouse. See <a href="#faq-can-a-return-be-due-even-if-no-tax-is">when a return is due with no tax</a>. <a href="#lien">The lien</a> applies either way.</p>
+          <p class="nl-est-note">An estimate from the state’s own table, less the $99,600 credit.<sup><a href="#src-1">[1]</a></sup> It isn’t tax advice. Whoever prepares the return works out the real figure. Nothing you type is saved or sent.</p>
+        </form>
+        <p>By the same table, a taxable estate of $2,100,000 comes to $7,200 in tax, $2,500,000 to $39,200, and $3,000,000 to $82,400. At $2,000,000 it comes to nothing.<sup><a href="#src-1">[1]</a></sup></p><!-- claim-ok: worked from Table B of the state's Estate Tax Guide, read 2026-12-24 -->
 
         <h2 id="lien">The lien: read this before you sell the house</h2>
         <p>When someone dies, the state automatically has a lien on their real estate, whether they owned it alone or with someone.<sup><a href="#src-1">[1]</a></sup> A lien is a legal claim. It has to be cleared before the house can be sold with a clean title.</p>
@@ -198,7 +216,7 @@
         <p><strong>Being under the line doesn’t clear the lien by itself.</strong> There is also a mismatch to hand to your closing lawyer. The state’s guide says the affidavit must state that no Massachusetts filing is needed.<sup><a href="#src-1">[1]</a></sup> The statute says it states that no federal filing is needed.<sup><a href="#src-3">[3]</a></sup> Have the lawyer write it.</p>
 
         <h2 id="call">Who to call</h2>
-        <p>The state’s Estate Tax Unit answers at <a style="white-space:nowrap" href="tel:+16178876930">617-887-6930</a>.<sup><a href="#src-1">[1]</a></sup> For the house itself, see <a href="../massachusetts-estate-tax/">settling a small estate</a> and <a href="../../paperwork.html#faq-how-does-probate-work-in-massachusetts">how probate works</a>.</p>
+        <p>The state’s Estate Tax Unit answers at <a style="white-space:nowrap" href="tel:+16178876930">617-887-6930</a>.<sup><a href="#src-1">[1]</a></sup> For the house itself, see <a href="../settling-a-small-estate/">settling a small estate</a> and <a href="../../paperwork.html#faq-how-does-probate-work-in-massachusetts">how probate works</a>.</p>
         <p>This page explains the state’s guide and the law. It is not legal advice or tax advice.</p>
       </div>
 
@@ -246,7 +264,7 @@
       <div class="nl-post-sources">
         <h2>Sources</h2>
         <ol>
-          <li id="src-1"><a href="https://www.mass.gov/info-details/estate-tax-guide">Massachusetts Department of Revenue, "Estate Tax Guide", updated April 23, 2026, mass.gov</a>, read December 23, 2026.</li>
+          <li id="src-1"><a href="https://www.mass.gov/info-details/estate-tax-guide">Massachusetts Department of Revenue, "Estate Tax Guide", updated April 23, 2026, mass.gov</a>, read December 24, 2026.</li>
           <li id="src-2"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter65C/Section2A">Massachusetts General Laws chapter 65C, section 2A, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-3"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter65C/Section14">Massachusetts General Laws chapter 65C, section 14, malegislature.gov</a>, read December 23, 2026.</li>
         </ol>
@@ -264,6 +282,62 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    (function () {
+      var form = document.getElementById('nl-et-form'), out = document.getElementById('nl-et-result');
+      var estate = document.getElementById('nl-et-estate'), none = document.getElementById('nl-et-none');
+      // Table B of the state's Estate Tax Guide, read 2026-12-24: adjusted taxable estate
+      // from, credit, percent of the amount over the row's start. Lower rows never pass
+      // the $99,600 credit, so they are left out.
+      var TABLE = [
+        [1040000, 38800, 6.4], [1540000, 70800, 7.2], [2040000, 106800, 8],
+        [2540000, 146800, 8.8], [3040000, 190800, 9.6], [3540000, 238800, 10.4],
+        [4040000, 290800, 11.2], [5040000, 402800, 12], [6040000, 522800, 12.8],
+        [7040000, 650800, 13.6], [8040000, 786800, 14.4], [9040000, 930800, 15.2],
+        [10040000, 1082800, 16]
+      ];
+      function tax(taxable) {
+        var adjusted = taxable - 60000, credit = 0;
+        TABLE.forEach(function (row) {
+          if (adjusted >= row[0]) credit = row[1] + (adjusted - row[0]) * row[2] / 100;
+        });
+        return Math.max(0, Math.round(credit - 99600));
+      }
+      // Reads "$2,100,000" or "40"; anything that is not a plain number gives null.
+      function num(field) {
+        var v = field.value.replace(/[$,\s]/g, '');
+        return /^\d+(\.\d+)?$/.test(v) ? parseFloat(v) : null;
+      }
+      function dollars(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      function show(head, text) {
+        out.textContent = '';
+        if (head) { var s = document.createElement('strong'); s.textContent = head; out.appendChild(s); }
+        out.appendChild(document.createTextNode(text));
+      }
+      function update() {
+        var v = num(estate);
+        none.hidden = true;
+        if (v === null || v < 1 || v > 1e9) { show('', 'Type the taxable estate in dollars, up to $1,000,000,000.'); return false; }
+        var due = tax(v);
+        none.hidden = v > 2000000;
+        if (v <= 2000000) show('No tax by this estimate', 'The state’s table comes to $99,600 or less, and the credit takes it all off.');
+        else show(due < 100 ? 'Under $100' : 'About ' + dollars(Math.round(due / 100) * 100), 'Estimated Massachusetts tax on a taxable estate of ' + dollars(v) + '.');
+        return true;
+      }
+      // Counts that an estimate was shown, once a visit, and never what was typed.
+      var counted = false;
+      form.addEventListener('input', function () {
+        if (update() && !counted) {
+          counted = true;
+          if (window.gtag) gtag('event', 'estate_tax_result');
+        }
+      });
+      form.addEventListener('submit', function (e) { e.preventDefault(); });
+      update();
+      form.hidden = false;
+    })();
+  </script>
 
   </main>
 
