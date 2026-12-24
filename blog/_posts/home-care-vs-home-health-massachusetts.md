@@ -45,7 +45,7 @@ faq:
     a: "Nothing in the Massachusetts definitions stops it. Chapter 180 of the Acts of 2026 defines home care services as supportive help with daily activities and leaves home health services, the skilled nursing and therapy licensed under chapter 111, section 51K, outside that definition. They are separate services from separate kinds of agency, so a family can arrange both. Tell each agency what the other is doing so the plans do not overlap."
 ---
 
-Home health is skilled nursing or therapy at home that a doctor orders and a nurse or therapist supervises. Home care is help with daily life: bathing, dressing, meals, company. Massachusetts law keeps them apart, licenses them through different offices, and in 2026 is building a licensing system for home care for the first time.
+Home health is skilled nursing or therapy at home that a doctor orders and a nurse or therapist supervises. [Home care](../in-home-care.html) is help with daily life: bathing, dressing, meals, company. Massachusetts law keeps them apart, licenses them through different offices, and in 2026 is building a licensing system for home care for the first time.
 
 <aside class="nl-inshort" markdown="1">
 <p class="nl-inshort-h">In short</p>
@@ -187,7 +187,3 @@ Ask by phone or email, and keep the answers in writing.
   <li><label><input type="checkbox"> <span>Who do we call when a shift is missed, and who takes complaints?</span></label></li>
 </ul>
 <p class="nl-checklist-count" data-for="agency-questions" aria-live="polite"></p>
-
-## Where to go next
-
-The public programs for help at home each set their own rules for who qualifies, and they are on [paying for it](../paying-for-it.html); the [benefits check](../benefits-check/) shows which ones to look at for your parent. Our guide to the [Frail Elder Waiver](frail-elder-waiver-massachusetts-2026.html) explains the MassHealth program for a parent who meets the level of care for a nursing facility but wants to stay home. For the kinds of help at home, the state programs behind them and the questions in one place, see [in-home care](../in-home-care.html).

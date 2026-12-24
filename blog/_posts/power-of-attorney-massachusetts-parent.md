@@ -49,7 +49,7 @@ faq:
     a: "The National Institute on Aging says a durable power of attorney for finances must be created while the person still has the legal capacity to make decisions. Without one, a family can ask the Probate and Family Court for a conservator. Under M.G.L. chapter 190B, section 5-401, the court looks at whether a clinically diagnosed impairment keeps the person from managing property and business affairs effectively, and whether the property will be wasted or money is needed for their support."
 ---
 
-A durable power of attorney lets your parent name you, in writing, to handle their money and property, and it keeps working if they lose capacity. In Massachusetts it needs [specific wording](https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-501). It does not reach Social Security or VA benefits, and health care decisions take a separate document.
+A durable power of attorney lets your parent name you, in writing, to handle their money and property, and it keeps working if they lose capacity. In Massachusetts it needs [specific wording](https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-501). It does not reach Social Security or VA benefits, and health care decisions take a [separate document](../paperwork.html#health-care-proxy-form).
 
 <aside class="nl-inshort" markdown="1">
 <p class="nl-inshort-h">In short</p>
@@ -215,7 +215,3 @@ The document may be durable, but the sale also needs one that can be [acknowledg
 <p class="nl-checklist-count" data-for="poa-list" aria-live="polite"></p>
 
 For forms, the state's Trial Court Law Libraries [ask you to contact them](https://www.mass.gov/info-details/massachusetts-legal-forms-for-subjects-m-p) for help finding one.
-
-## Where to go next
-
-[The paperwork](../paperwork.html) goes through the health care proxy, guardianship and the homestead declaration, section by section. The [readiness check](../readiness/) shows what else to arrange while your parent is well. If you would like a plan for your family, [tell us what is going on](../start/?src=blog/power-of-attorney-massachusetts-parent) and we will follow up by email.

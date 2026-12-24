@@ -37,7 +37,7 @@ faq:
     a: "The regulation, 130 CMR 519.007(B)(3), says a person whose income, assets or both are over the waiver standards may still establish eligibility for MassHealth Standard by reducing assets, by meeting a deductible, or both. MassHealth decides each application, so ask MassHealth or the local Aging Services Access Point how that would work for your parent."
 ---
 
-The Frail Elder Waiver is a MassHealth program for a parent [60 or older](https://www.mass.gov/info-details/frail-elder-waiver-information-for-applicants-and-participants) who meets the level of care for a nursing facility but wants to live at home. In 2026 it counts your parent's own income only, [up to $2,982 a month](https://www.mass.gov/doc/frail-elder-waiver-fact-sheet-0/download). The local Aging Services Access Point is where you start.
+The Frail Elder Waiver is a MassHealth program for a parent [60 or older](https://www.mass.gov/info-details/frail-elder-waiver-information-for-applicants-and-participants) who meets the level of care for a nursing facility but wants to live at home. In 2026 it counts your parent's own income only, [up to $2,982 a month](https://www.mass.gov/doc/frail-elder-waiver-fact-sheet-0/download). The local [Aging Services Access Point](../who-helps/#towns) is where you start.
 
 <aside class="nl-inshort" markdown="1">
 <p class="nl-inshort-h">In short</p>
@@ -167,7 +167,3 @@ Before the first call, gather what the assessment and the application will ask a
 <p class="nl-checklist-count" data-for="few-first-call" aria-live="polite"></p>
 
 Once your parent is enrolled, the waiver can sit alongside a health plan: participants 65 or older [may be able to enroll in a Senior Care Options plan](https://www.mass.gov/info-details/frail-elder-waiver-information-for-applicants-and-participants) and keep access to all waiver services.
-
-## Where to go next
-
-The waiver is one of several public programs a family checks before paying for help at home. [Paying for it](../paying-for-it.html) sets the Home Care Program, PACE, Senior Care Options and the home modification loan side by side, each with its own rules and where to apply. To see which of those programs' published rules your parent's situation lines up with, the free [benefits check](../benefits-check/) asks four questions and links every rule to mass.gov; it does not say whether your parent qualifies, because each program decides that. If the next question is what kind of help to bring in, [in-home care](../in-home-care.html) explains the difference between home care, home health and care management, and what Massachusetts licenses.

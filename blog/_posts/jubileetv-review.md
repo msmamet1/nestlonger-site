@@ -254,7 +254,3 @@ Say your father lives in Hingham and watches the Bruins on an Xfinity box. Twice
   <li><label><input type="checkbox"> <span>Day 50 is on your calendar, to keep it or send it back.</span></label></li>
 </ul>
 <p class="nl-checklist-count" data-for="jtv-list" aria-live="polite"></p>
-
-## Where to go next
-
-If the TV is one of several things slipping, [in-home care](../in-home-care.html) explains the kinds of help that come to the house, and the [readiness check](../readiness/) shows what else to look at. If you would like a plan for your family, [tell us what is going on](../start/?src=blog/jubileetv-review) and we will follow up by email.

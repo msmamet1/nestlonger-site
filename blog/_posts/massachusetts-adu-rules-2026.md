@@ -17,7 +17,7 @@ faq:
     a: "Municipalities may adopt reasonable regulations governing ADUs with administrative approval, and can set stricter design rules in historic districts and restrict short-term rentals. What they cannot do is ban qualifying ADUs, require a special permit, or impose owner-occupancy."
 ---
 
-Since February 2, 2025, every Massachusetts town outside Boston has to allow one qualifying accessory dwelling unit by right on a single-family lot - no special permit, no zoning hearing. If you are thinking about a backyard unit or an in-law conversion for a parent, the question is no longer whether the town allows it. It is which parts of the process the town still controls, and which parts the state has taken off the table.
+Since February 2, 2025, every Massachusetts town outside Boston has to allow one qualifying <a href="../adus.html">accessory dwelling unit</a> by right on a single-family lot - no special permit, no zoning hearing. If you are thinking about a backyard unit or an in-law conversion for a parent, the question is no longer whether the town allows it. It is which parts of the process the town still controls, and which parts the state has taken off the table.
 
 ## What "by right" actually changed
 
@@ -42,5 +42,3 @@ The other thing that has not gone away is cost, and here the state is blunt abou
 ## What this means if you are planning one for a parent
 
 The permit is now the predictable part. The variables that decide your project are the ones the state left with the town and the site: the building code, whether your lot is on town sewer or septic, whether you are converting existing space or building new, and any local design rules. Before you design anything, the two questions worth answering are which of those apply to your specific lot, and whether the unit is an internal conversion or a detached build, because that split drives both the cost and which local rules bite.
-
-Related: <a href="../adus.html">how an ADU project works</a>.

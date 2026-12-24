@@ -45,7 +45,7 @@ faq:
     a: "The VA's HISA page lists stair glides, porch lifts and portable ramps among the removable equipment HISA excludes. Its listed purposes include construction of permanent ramping to give access to the home, and the lifetime benefit amounts are $6,800 or $2,000 depending on the disability. The local Prosthetic and Sensory Aids Service decides each case."
 ---
 
-A stair lift in a Massachusetts home is outside the state elevator law. A wheelchair lift or home elevator is not: it needs plans approved by the state before work starts, a licensed elevator mechanic, and a state inspection. Know which one the quote is for before you sign.
+A [stair lift](../stairlifts-ramps.html) in a Massachusetts home is outside the state elevator law. A wheelchair lift or home elevator is not: it needs plans approved by the state before work starts, a licensed elevator mechanic, and a state inspection. Know which one the quote is for before you sign.
 
 <aside class="nl-inshort" markdown="1">
 <p class="nl-inshort-h">In short</p>
@@ -198,7 +198,3 @@ Each program decides who qualifies under its own rules for the current year. We 
 The VA's Home Improvements and Structural Alterations benefit, HISA, provides [medically necessary improvements and structural alterations](https://www.prosthetics.va.gov/psas/HISA2.asp) to a veteran's or servicemember's primary residence. Its page lists [removable equipment "such as portable ramps; porch lifts, and stair glides"](https://www.prosthetics.va.gov/psas/HISA2.asp) among what HISA excludes. The lifetime amounts are [$6,800 or $2,000](https://www.prosthetics.va.gov/psas/HISA2.asp), depending on the disability, and the application needs a prescription written or approved by a VA physician. Our [HISA guide](how-va-hisa-grant-covers-grab-bars-2026.html) walks through the application.
 
 The state's Home Modification Loan Program is administered by CEDAC, which names [installing a "ramp, stair-lift, or walk-in shower"](https://cedac.org/hmlp/) among the projects applicants bring to it. Loans run [up to $50,000 for property owners at 0% interest](https://cedac.org/hmlp/), with no monthly payments, repaid when the property is sold or transferred. On the South Shore, CEDAC names NeighborWorks Housing Solutions as [the regional provider for all communities in Southeastern Massachusetts](https://cedac.org/hmlp/). That office decides whether your parent's household and project qualify. For the other public programs a family checks before paying, see [paying for it](../paying-for-it.html).
-
-## Where to go next
-
-If the stairs are the problem, the decision is which equipment fits your parent's body and house, and then which path in the chart above the job follows. [See how stair lifts, ramps and home elevators compare](../stairlifts-ramps.html).

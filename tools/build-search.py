@@ -40,7 +40,7 @@ STAGED = re.compile(r'<meta[^>]+name="nl-release"[^>]*content="staged"', re.I)
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 # Elements whose text is not an answer: code, controls, footnote numbers, the closing calls to action.
 SKIP_TAGS = {"script", "style", "noscript", "svg", "sup", "form", "nav", "header", "footer", "button", "select", "template"}
-SKIP_CLASSES = {"nl-email-cta", "nl-section-cta", "nl-plan-start", "nl-post-meta", "nl-eyebrow", "nl-credit"}
+SKIP_CLASSES = {"nl-email-cta", "nl-section-cta", "nl-plan-start", "nl-post-meta", "nl-eyebrow", "nl-credit", "nl-read-next"}
 # Tags that do not break a word or a sentence.
 INLINE = {"a", "strong", "em", "b", "i", "span", "time", "mark", "abbr", "code"}
 SKIP_HEADINGS = {"sources", "about this page"}

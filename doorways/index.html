@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=e865e0712a" />
+  <link rel="stylesheet" href="../assets/styles.css?v=fbcee4dd09" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -295,6 +295,25 @@
         <p>When you are ready to talk to a professional about the work, <a href="../start/?src=doorways">tell us what your parent needs</a>. For the rest of the house, try the <a href="../readiness/">readiness check</a>.</p>
       </div>
 
+      <!-- nl-read-next -->
+      <section class="nl-post-related nl-read-next">
+        <h2>Read next</h2>
+        <div class="nl-blog-list">
+          <a class="nl-blog-item" href="../ramp-calculator/">
+            <h3 class="nl-blog-item-h">Work out the ramp</h3>
+            <p class="nl-blog-item-body">If there is a step outside the door.</p>
+          </a>
+          <a class="nl-blog-item" href="../contractors/">
+            <h3 class="nl-blog-item-h">Check the contractor</h3>
+            <p class="nl-blog-item-body">Look up the license before anyone starts.</p>
+          </a>
+          <a class="nl-blog-item" href="../reach-and-counters/">
+            <h3 class="nl-blog-item-h">Look at the kitchen</h3>
+            <p class="nl-blog-item-body">Counters and shelves your parent can reach.</p>
+          </a>
+        </div>
+      </section>
+      <!-- /nl-read-next -->
       <div class="nl-post-sources">
         <h2>Sources</h2>
         <ol>
@@ -368,7 +387,13 @@
         out.appendChild(ul);
         out.appendChild(el('p', null, 'These measurements come from a standard written for public places. What your parent needs depends on how they move; an occupational therapist can say.'));
         var more = el('p');
-        more.appendChild(el('a', {href: '../stairlifts-ramps.html'}, 'See stair lifts and ramps'));
+        if (w !== null && w < 32) {
+          more.appendChild(el('a', {href: '#faq-how-to-widen-a-doorway-swing-clear-hinges'}, 'See two ways to make it wider'));
+          more.appendChild(document.createElement('br'));
+          more.appendChild(el('a', {href: '../contractors/'}, 'Then check who does the work'));
+        } else {
+          more.appendChild(el('a', {href: '../ramp-calculator/'}, 'Next, the step outside'));
+        }
         out.appendChild(more);
         out.appendChild(el('a', {href: '../start/?src=doorways', 'class': 'nl-btn nl-btn-primary'}, 'Get a free plan'));
         out.hidden = false;

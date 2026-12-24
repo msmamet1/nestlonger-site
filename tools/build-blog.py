@@ -357,26 +357,6 @@ def faq_block(meta):
     return "\n".join(lines) + "\n"
 
 
-def related_block(post, published):
-    """Up to three other published posts in the same category, newest first."""
-    peers = [
-        p for p in published
-        if p["category"] == post["category"] and p["slug"] != post["slug"]
-    ][:3]
-    if not peers:
-        return ""
-    cat = html.escape(post["category"])
-    lines = [
-        '      <div class="nl-post-related">',
-        f"        <h2>More on {cat}</h2>",
-        '        <div class="nl-blog-list">',
-    ]
-    for p in peers:
-        lines.append(_blog_item(p, href=f'{p["slug"]}.html'))
-    lines += ["        </div>", "      </div>"]
-    return "\n".join(lines) + "\n"
-
-
 def _blog_item(post, href):
     return (
         f'          <a class="nl-blog-item" href="{href}">\n'
@@ -439,7 +419,7 @@ def build_jsonld(post):
     return json.dumps(doc, indent=2, ensure_ascii=False)
 
 
-def render_post(post, template, published):
+def render_post(post, template):
     meta = post["meta"]
     robots = ""
     if post["future"]:
@@ -462,9 +442,6 @@ def render_post(post, template, published):
         "@@BODY@@": with_plan(tag_product_links(post["body_html"], post["slug"]), post["slug"]),
         "@@SOURCES_BLOCK@@": sources_block(meta).rstrip("\n"),
         "@@FAQ_BLOCK@@": faq_block(meta).rstrip("\n"),
-        "@@RELATED_BLOCK@@": tag_product_links(
-            related_block(post, published), post["slug"]
-        ).rstrip("\n"),
     }
     out = template
     for token, value in tokens.items():
@@ -627,7 +604,7 @@ def main():
     )
 
     for post in posts:
-        html_out = render_post(post, template, published)
+        html_out = render_post(post, template)
         out_path = ROOT / "blog" / f"{post['slug']}.html"
         out_path.write_text(html_out, encoding="utf-8")
         state = ("draft (noindex, future date)" if post["future"]

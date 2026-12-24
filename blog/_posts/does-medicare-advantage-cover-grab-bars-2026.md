@@ -29,7 +29,7 @@ faq:
     a: "CMS's Contract Year 2026 final rule tightened the evidence plans must hold for these benefits and codified a list of things that can never be offered this way. Home safety modifications were not banned, but a plan must be able to show the benefit reasonably improves or maintains health or function."
 ---
 
-If your parent is on Original Medicare, it will not pay to install grab bars. Some Medicare Advantage plans may cover them as a benefit for members with a qualifying chronic illness, but only under specific 2026 rules, and only if that plan chose to offer it. The way to know is to read the plan, not the marketing.
+If your parent is on Original Medicare, it will not pay to install <a href="../grab-bars.html">grab bars</a>. Some Medicare Advantage plans may cover them as a benefit for members with a qualifying chronic illness, but only under specific 2026 rules, and only if that plan chose to offer it. The way to know is to read the plan, not the marketing.
 
 That gap between "Medicare" and "your parent's specific plan" is where the confusion sits, so it is worth being precise about what each part does.
 
@@ -67,5 +67,3 @@ If the plan does not offer it, that is a real answer too, and it tells you to lo
 If your parent is in Massachusetts and their Medicare Advantage plan does not cover the modification, the state runs its own program that can. MassAbility's Home Modification Loan Program provides <a href="https://www.mass.gov/home-modification-loan-program-hmlp">a zero-interest, deferred-payment loan for home modifications that can include bathroom and kitchen upgrades, ramps, and stair-lifts</a> (Mass.gov, Home Modification Loan Program). A household member who is over 60 or has a disability may qualify, with documentation of need and income-based limits, and the loan is not repaid until the home is sold or transferred.
 
 That last detail matters for the decision you are actually making. A zero-interest loan repaid only on sale means the cost of keeping your parent's bathroom safe comes out of the house's eventual value, not this month's budget, which can make it possible to do it now rather than wait for a fall to force it.
-
-Related: <a href="../grab-bars.html">how grab bar installation works</a>.

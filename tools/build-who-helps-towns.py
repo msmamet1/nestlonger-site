@@ -184,8 +184,6 @@ ASK = [
      "Rides, meals, outreach visits and health insurance counseling differ by town, so ask how to sign up."),
     ("Ask the ASAP about help at home",
      "Its home care program and Options Counseling are where to start when your parent needs help with daily tasks at home."),
-    ("Write down what happens next",
-     "Who you spoke with, what they will send or schedule, and when to call back."),
 ]
 
 
@@ -225,10 +223,6 @@ def vso_section(t, cite):
     out.append('          </tbody>\n        </table>')
     out.append(f'        <p class="nl-post-meta">{e(VSO_ABOUT)}{cite(v["src"])} Source: <a href="{STATE_SOURCES[2]["url"]}">mass.gov VSO finder</a>, read {bt.human(v["read"])}.</p>')
     return out
-
-
-def town_adu_exists(slug):
-    return (ROOT / "towns" / "_data" / f"{slug}.json").exists()
 
 
 def services(a):
@@ -711,20 +705,13 @@ def page(t, all_listings=()):
                               ("residences", "assisted_living"), ("nursing homes", "nursing_homes")] if t.get(key)]
     others = (", " + ", ".join(kinds[:-1]) if len(kinds) > 1 else "") + (f" or {kinds[-1]}" if kinds else "")
     out.append(f'        <p>NestLonger has not checked or referred these offices{e(others)}. The details are as the state{", CMS" if t.get("home_health") else ""} and the town list them on the date above; call to confirm before you go. To correct or remove a listing, email <a href="mailto:hello@nestlonger.com">hello@nestlonger.com</a>.</p>')
-    more = []
-    if town_adu_exists(slug):
-        more.append(f'<a href="../towns/{slug}.html">accessory dwelling unit rules in {e(name)}</a>')
-    more.append('<a href="index.html">the kinds of experts who help families</a>')
-    # The /guides/ hub takes the place of the in-home care link once it is live. A swap, not
-    # one more link: shared words lower each town page's unique share, and several sit at the floor.
-    guides = ROOT / "guides/index.html"
-    if guides.exists() and 'name="nl-release" content="staged"' not in guides.read_text(encoding="utf-8"):
-        more.append('<a href="../guides/">guides to care, money and paperwork</a>')
-    else:
-        more.append('<a href="../in-home-care.html">in-home care in Massachusetts</a>')
     if join:
         out.append(join)
-    out.append(f'        <p>More for {e(name)} families: {", ".join(more[:-1])} and {more[-1]}.</p>')
+    # The ADU page, the trip home and the money are in the "Read next" block. Only what that
+    # leaves out goes here: shared words lower each town page's unique share, and several sit at the floor.
+    guides = ROOT / "guides/index.html"
+    if guides.exists() and 'name="nl-release" content="staged"' not in guides.read_text(encoding="utf-8"):
+        out.append(f'        <p>More for {e(name)} families: <a href="../guides/">guides to care, money and paperwork</a>.</p>')
     out.append('      </div>')
     out.append('      <div class="nl-post-sources">\n        <h2>Sources</h2>\n        <details class="nl-steps-fold">')
     # Folded so the page stays inside the layout budget; a footnote link opens it, and each section names its own source.

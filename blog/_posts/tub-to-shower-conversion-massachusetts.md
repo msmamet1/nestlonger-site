@@ -43,7 +43,7 @@ In Massachusetts a tub to shower conversion is plumbing work. A licensed plumber
 <p class="nl-inshort-h">In short</p>
 
 - Only a licensed plumber can get the permit, and the town's plumbing inspector checks the work before the walls are closed ([248 CMR 3.05](https://www.mass.gov/doc/248-cmr-300/download)).
-- The state plumbing code's smallest shower is 32 by 32 inches at rough-in, or 30 inches wide if it is 48 inches long ([248 CMR 10.10(4)(d)](https://www.mass.gov/doc/248-cmr-10-uniform-state-plumbing-code/download)). An ADA transfer shower is 36 by 36 inches inside ([ADA 608.2.1](https://www.access-board.gov/ada/)).
+- The state plumbing code's smallest shower is 32 by 32 inches at rough-in, or 30 inches wide if it is 48 inches long ([248 CMR 10.10(4)(d)](https://www.mass.gov/doc/248-cmr-10-uniform-state-plumbing-code/download)). An [ADA transfer shower](../bathroom-measurements/) is 36 by 36 inches inside ([ADA 608.2.1](https://www.access-board.gov/ada/)).
 - Next: measure the tub space with the check below, then use the checklist when you call plumbers.
 </aside>
 
@@ -190,7 +190,3 @@ Keep the answers in writing.
   <li><label><input type="checkbox"> <span>Is the total price, the deposit and the payment schedule in the written contract?</span></label></li>
 </ul>
 <p class="nl-checklist-count" data-for="shower-questions" aria-live="polite"></p>
-
-## Where to go next
-
-If you are still choosing between a shower, a walk-in tub and a roll-in shower, [bathroom safety](../bathroom-safety.html) compares the three. The [bathroom check](../bathroom-check/) gives you a short list of what to change first, and [bathroom measurements](../bathroom-measurements/) has the grab bar, seat and control heights. When you are ready to talk to someone, [tell us about the bathroom](../start/?src=blog/tub-to-shower-conversion-massachusetts) and we will follow up by email.

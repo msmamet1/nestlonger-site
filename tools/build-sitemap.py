@@ -113,7 +113,7 @@ def entry(rel):
     return f"/{rel}", *DEFAULT, lastmod
 
 
-GENERATORS = ["build-towns.py", "build-who-helps-towns.py", "build-guides.py", "build-equipment.py", "build-planner.py", "build-permits.py", "sync-shared-links.py", "build-start-pages.py", "build-search.py"]
+GENERATORS = ["build-towns.py", "build-who-helps-towns.py", "build-guides.py", "build-equipment.py", "build-planner.py", "build-permits.py", "sync-shared-links.py", "build-start-pages.py", "build-read-next.py", "build-search.py"]
 
 
 def run_generators():

@@ -1358,6 +1358,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   margin-bottom: 20px;
 }
 .nl-post-related { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--nl-border); }
+/* Read next: three hand-picked pages, written by tools/build-read-next.py. */
+.nl-read-next { max-width: 720px; }
+.nl-read-next .nl-blog-item { padding: 16px 0; }
+.nl-read-next .nl-blog-item-h { margin-bottom: 4px; }
+.nl-section-inner > .nl-read-next:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 
 .nl-post-cta {
   margin-top: 56px; padding: 28px;

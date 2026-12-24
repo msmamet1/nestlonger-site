@@ -21,7 +21,7 @@ faq:
     a: "HISA does not pay for new construction, exterior decking, hot tubs, or routine home repairs, and it specifically excludes porch lifts and stair glides. It covers modifications inside and at the entrance to the primary residence that are medically necessary, such as grab bars, roll-in showers, and permanent ramps."
 ---
 
-If your parent is a veteran with a disability, the VA's HISA grant can pay for grab bars and other bathroom safety modifications - up to $6,800 over their lifetime, or $2,000 in some cases. It is a real benefit, not a loan, but it runs through a medical-necessity process with a doctor's prescription, and the lifetime cap is the part families miss.
+If your parent is a veteran with a disability, the VA's HISA grant can pay for <a href="../grab-bars.html">grab bars</a> and other bathroom safety modifications - up to $6,800 over their lifetime, or $2,000 in some cases. It is a real benefit, not a loan, but it runs through a medical-necessity process with a doctor's prescription, and the lifetime cap is the part families miss.
 
 Here is how it actually works, and where it stops.
 

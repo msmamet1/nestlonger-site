@@ -25,7 +25,7 @@ faq:
     a: "If the job costs more than $1,000, yes. Massachusetts General Laws chapter 142A, section 2 requires every residential contracting agreement over $1,000 to be in writing, with the contractor's registration number, start and completion dates, a description of the work, the total price and a payment schedule."
 ---
 
-To get grab bars installed for your parent, hire someone who will mount each bar to take a 250-pound force at any point, set horizontal bars 33 to 36 inches off the floor, and, in Massachusetts, put any job over $1,000 in a written contract carrying their registration number.
+To get grab bars installed for your parent, [hire someone](../contractors/) who will mount each bar to take a 250-pound force at any point, set horizontal bars 33 to 36 inches off the floor, and, in Massachusetts, put any job over $1,000 in a written contract carrying their registration number.
 
 Those three numbers come from two documents: the federal accessibility standard for grab bars, and the Massachusetts law on home improvement contracts. Neither is hard to read, and together they tell you what to ask for and what to sign.
 

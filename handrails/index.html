@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=e865e0712a" />
+  <link rel="stylesheet" href="../assets/styles.css?v=fbcee4dd09" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -304,6 +304,25 @@
         <p>When you are ready to talk to a professional about the work, <a href="../start/?src=handrails">tell us what your parent needs</a>. For the bathroom, see the <a href="../bathroom-measurements/">bathroom measurements</a>; for the rest of the house, try the <a href="../readiness/">readiness check</a>.</p>
       </div>
 
+      <!-- nl-read-next -->
+      <section class="nl-post-related nl-read-next">
+        <h2>Read next</h2>
+        <div class="nl-blog-list">
+          <a class="nl-blog-item" href="../bathroom-check/">
+            <h3 class="nl-blog-item-h">Check the bathroom</h3>
+            <p class="nl-blog-item-body">Tap what’s there, see what to change first.</p>
+          </a>
+          <a class="nl-blog-item" href="../doorways/">
+            <h3 class="nl-blog-item-h">Measure the doorways</h3>
+            <p class="nl-blog-item-body">See if a walker or a wheelchair fits through.</p>
+          </a>
+          <a class="nl-blog-item" href="../contractors/">
+            <h3 class="nl-blog-item-h">Check the contractor</h3>
+            <p class="nl-blog-item-body">Look up the license before anyone starts.</p>
+          </a>
+        </div>
+      </section>
+      <!-- /nl-read-next -->
       <div class="nl-post-sources">
         <h2>Sources</h2>
         <ol>
@@ -376,7 +395,13 @@
         out.appendChild(ul);
         out.appendChild(el('p', null, 'These measurements come from a standard written for public places. A Massachusetts house follows the state residential code, which sets the same 34 to 38 inch height and round rail size (R311.7.8.1, R311.7.8.5). Ask the town’s building department which rules apply at your parent’s home.'));
         var more = el('p');
-        more.appendChild(el('a', {href: '../stairlifts-ramps.html'}, 'See stair lifts and ramps'));
+        if (h !== null && (h < 34 || h > 38)) {
+          more.appendChild(el('a', {href: '../contractors/'}, 'Next, check who moves the rail'));
+          more.appendChild(document.createElement('br'));
+          more.appendChild(el('a', {href: '../stairlifts-ramps.html'}, 'If the stairs are too much, compare the lifts'));
+        } else {
+          more.appendChild(el('a', {href: '../bathroom-check/'}, 'Next, the bathroom'));
+        }
         out.appendChild(more);
         out.appendChild(el('a', {href: '../start/?src=handrails', 'class': 'nl-btn nl-btn-primary'}, 'Get a free plan'));
         out.hidden = false;

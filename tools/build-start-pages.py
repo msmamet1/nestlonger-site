@@ -41,7 +41,7 @@ PAGES = [
     ("/readiness/", "readiness/index.html", ["fall", "other", "house", "care", "money"]),
 ]
 
-DROP = [
+DROP = [r"<!-- nl-read-next -->.*?<!-- /nl-read-next -->", 
     r"<script\b.*?</script>", r"<style\b.*?</style>", r"<header\b.*?</header>",
     r"<footer\b.*?</footer>", r"<nav\b.*?</nav>", r'<section class="nl-email-cta".*?</section>', r'<aside class="nl-post-cta.*?</aside>',
     r"<form\b.*?</form>",
