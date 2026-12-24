@@ -32,6 +32,14 @@
     "finance": ["blog/how-to-finance-an-adu-massachusetts-2026.html", "See how families pay for an ADU", "The loans, and what each one asks for."]
   },
   "pages": {
+    "guides/claiming-a-parent-as-a-dependent/index.html": ["benefits", {"to": "hire", "why": "The pay, the taxes and the papers."}, "papers"],
+    "guides/masshealth-phone-numbers/index.html": ["estate", "papers", "afc"],
+    "guides/dementia-and-legal-papers/index.html": ["guard", {"to": "care", "why": "What help at home looks like, and who gives it."}, "estate"],
+    "guides/making-a-will-massachusetts/index.html": ["estate", "readiness", "benefits"],
+    "guides/probate-massachusetts/index.html": ["estate", {"to": "benefits", "why": "If your other parent is still at home."}, "readiness"],
+    "guides/when-caring-takes-over/index.html": ["assisted", "hire", "benefits"],
+    "guides/reporting-elder-abuse-massachusetts/index.html": ["guard", "papers", "who"],
+    "guides/moving-a-parent-to-massachusetts/index.html": ["bathcheck", "meds", "benefits"],
     "adu-permits/index.html": ["planner", "finance", "contractors"],
     "adu-planner/index.html": ["finance", "contractors", {"to": "care", "why": "For the months before the unit is ready."}],
     "adus.html": ["towns", "finance", {"to": "care", "why": "For the months before the unit is ready."}],
