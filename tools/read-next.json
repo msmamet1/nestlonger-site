@@ -32,6 +32,14 @@
     "finance": ["blog/how-to-finance-an-adu-massachusetts-2026.html", "See how families pay for an ADU", "The loans, and what each one asks for."]
   },
   "pages": {
+    "guides/respite-care-massachusetts/index.html": ["hire", "meds", "benefits"],
+    "guides/parent-refuses-help/index.html": ["readiness", {"to": "who", "why": "The offices in your parent’s town, with phones."}, "papers"],
+    "guides/dementia-care-at-home/index.html": ["papers", "assisted", {"to": "bathcheck", "why": "Tap what’s there, see what to change first."}],
+    "guides/hospice-and-palliative-care-at-home/index.html": ["papers", "meds", {"to": "who", "why": "The offices in your parent’s town, with phones."}],
+    "guides/parent-fell-cannot-get-up/index.html": ["bathcheck", "rails", "meds"],
+    "guides/helping-a-parent-bathe/index.html": ["bathcheck", "grab", "hire"],
+    "guides/how-to-use-a-patient-lift/index.html": [{"to": "doors", "why": "See if the lift fits through each one."}, "hire", "home"],
+    "guides/family-caregiver-agreement/index.html": ["hire", "afc", "benefits"],
     "guides/claiming-a-parent-as-a-dependent/index.html": ["benefits", {"to": "hire", "why": "The pay, the taxes and the papers."}, "papers"],
     "guides/masshealth-phone-numbers/index.html": ["estate", "papers", "afc"],
     "guides/dementia-and-legal-papers/index.html": ["guard", {"to": "care", "why": "What help at home looks like, and who gives it."}, "estate"],
