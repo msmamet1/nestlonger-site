@@ -1,50 +1,236 @@
 ---
-title: "How the VA HISA Grant Covers Grab Bars and Bathroom Safety (2026)"
-description: "The VA's HISA grant pays up to $6,800 lifetime for medically necessary home modifications like grab bars and roll-in showers. What it covers, and its limits."
+title: "VA HISA Grant 2026: The Limits, What Is on the List, How to Apply and How Long It Takes"
+description: "The VA’s HISA grant has a lifetime limit of $6,800 or $2,000. See which limit applies, what is on the VA’s list, how to apply and how long it takes."
 date: 2026-08-29
-category: Grab bars
+updated: 2026-12-24
+category: Paying for it
 sources:
-  - name: "U.S. Department of Veterans Affairs"
-    title: "Home Improvements and Structural Alterations (HISA), Prosthetic & Sensory Aids Service"
+  - name: "VA Prosthetic and Sensory Aids Service, HISA page"
+    title: "Home Improvements and Structural Alterations (HISA)"
     url: "https://www.prosthetics.va.gov/psas/HISA2.asp"
-    retrieved: 2026-08-29
-  - name: "Mass.gov (MassAbility)"
+    retrieved: 2026-12-24
+  - name: "VHA Directive 1173.14(2), amended November 16, 2025 (va.gov)"
+    title: "Home Improvements and Structural Alterations (HISA) Program"
+    url: "https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739"
+    retrieved: 2026-12-24
+  - name: "38 CFR 17.3105, lifetime limits"
+    title: "HISA benefit lifetime limits"
+    url: "https://www.law.cornell.edu/cfr/text/38/17.3105"
+    retrieved: 2026-12-24
+  - name: "38 CFR 17.3120, application"
+    title: "Application for HISA benefits"
+    url: "https://www.law.cornell.edu/cfr/text/38/17.3120"
+    retrieved: 2026-12-24
+  - name: "38 CFR 17.3125, approval"
+    title: "Approving HISA benefits applications"
+    url: "https://www.law.cornell.edu/cfr/text/38/17.3125"
+    retrieved: 2026-12-24
+  - name: "38 CFR 17.3130, payment"
+    title: "HISA benefits payment procedures"
+    url: "https://www.law.cornell.edu/cfr/text/38/17.3130"
+    retrieved: 2026-12-24
+  - name: "38 CFR 17.3230, items the VA provides"
+    title: "Authorized items and services"
+    url: "https://www.law.cornell.edu/cfr/text/38/17.3230"
+    retrieved: 2026-12-24
+  - name: "VA Form 10-0103 (March 2025)"
+    title: "Veterans Application for Assistance in Acquiring Home Improvements and Structural Alterations"
+    url: "https://www.va.gov/vaforms/medical/pdf/10-0103-fill.pdf"
+    retrieved: 2026-12-24
+  - name: "VA Office of Inspector General, report 21-03906-226, September 22, 2022"
+    title: "Home Improvements and Structural Alterations Program Needs Greater Oversight"
+    url: "https://www.oversight.gov/sites/default/files/oig-reports/VA/VAOIG-21-03906-226.pdf"
+    retrieved: 2026-12-24
+  - name: "VA Veterans Rural Health Resource Center, September 2024"
+    title: "Home Assessments and Modifications: Comprehensive Guide"
+    url: "https://www.ruralhealth.va.gov/products/docs/Home-Assessment-Modifications-Guide-for-Providers-508c.pdf"
+    retrieved: 2026-12-24
+  - name: "VA, disability housing grants (updated November 17, 2026)"
+    title: "Disability housing grants for Veterans"
+    url: "https://www.va.gov/housing-assistance/disability-housing-grants/"
+    retrieved: 2026-12-24
+  - name: "Executive Office of Veterans Services (mass.gov)"
+    title: "Local Veterans’ Service Officers"
+    url: "https://www.mass.gov/info-details/local-veterans-service-officers"
+    retrieved: 2026-12-24
+  - name: "MassAbility (mass.gov)"
     title: "Home Modification Loan Program (HMLP)"
     url: "https://www.mass.gov/home-modification-loan-program-hmlp"
-    retrieved: 2026-08-29
+    retrieved: 2026-12-24
+  - name: "CEDAC"
+    title: "Home Modification Loan Program"
+    url: "https://www.cedac.org/hmlp/"
+    retrieved: 2026-12-24
+  - name: "M.G.L. c. 142A, s. 2 (malegislature.gov)"
+    title: "Chapter 142A, Section 2: Residential contracting agreements; requirements"
+    url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2"
+    retrieved: 2026-12-24
 faq:
-  - q: "How much does the VA HISA grant pay for grab bars?"
-    a: "HISA is a lifetime benefit, not a per-project one. It pays up to $6,800 for a service-connected disability, or up to $2,000 for a disability that is not service-connected. Whether a project fits under the cap depends on its itemized cost estimate, which the application requires anyway."
-  - q: "Does HISA require a doctor's prescription?"
-    a: "Yes. A HISA application must include a prescription written or approved by a VA physician, with the diagnosis and a medical justification for the specific modification, plus VA Form 10-0103 and an itemized cost estimate. Renters also need the property owner's notarized authorization."
-  - q: "What does HISA not cover?"
-    a: "HISA does not pay for new construction, exterior decking, hot tubs, or routine home repairs, and it specifically excludes porch lifts and stair glides. It covers modifications inside and at the entrance to the primary residence that are medically necessary, such as grab bars, roll-in showers, and permanent ramps."
+  - q: "How long does it take to get a HISA grant approved?"
+    a: "The rule gives the VA 30 days to decide once it has a complete application (38 CFR 17.3125). It sets no deadline for the steps before that: the doctor’s prescription, the contractor’s estimate and the photo. If a paper is missing, the VA says so, and closes the file if it does not arrive within 30 days of that notice."
+  - q: "Will HISA pay for a stair lift or a walk-in tub?"
+    a: "VA policy puts both outside HISA. For stair glides, the same policy says they should be purchased with a different VA prosthetics fund, so ask the Prosthetics office about that route. Walk-in tubs are on the policy’s list of projects that do not meet the scope of HISA, while a tub converted to a seated shower is on the list that does."
+  - q: "Can my parent use HISA in a home I own?"
+    a: "The rule does not require the veteran to own the home. It has to be the primary place where they live. If you own it, you sign a statement allowing the work, and have it notarized (38 CFR 17.3120)."
+  - q: "My parent used HISA years ago. Is anything left?"
+    a: "Possibly. The limit is for a lifetime, and money that was approved but not spent stays available. A veteran who first applied before May 5, 2010 has a lower limit, $4,100 or $1,200 (38 CFR 17.3105). The Prosthetics office can look up the balance."
 ---
 
-If your parent is a veteran with a disability, the VA's HISA grant can pay for <a href="../grab-bars.html">grab bars</a> and other bathroom safety modifications - up to $6,800 over their lifetime, or $2,000 in some cases. It is a real benefit, not a loan, but it runs through a medical-necessity process with a doctor's prescription, and the lifetime cap is the part families miss.
+The VA’s HISA grant is money for medically necessary changes to a veteran’s home, such as a [roll-in shower or a permanent ramp](https://www.prosthetics.va.gov/psas/HISA2.asp). The lifetime limit is [$6,800 or $2,000](https://www.law.cornell.edu/cfr/text/38/17.3105), depending on the disability. It starts with a VA doctor’s prescription, not the form.
 
-Here is how it actually works, and where it stops.
+<aside class="nl-inshort" markdown="1">
+<p class="nl-inshort-h">In short</p>
 
-## What HISA is, and what it pays
+- **The limit:** [$6,800 or $2,000 for life](https://www.law.cornell.edu/cfr/text/38/17.3105), not per project.
+- **The wait:** the VA has [30 days to decide](https://www.law.cornell.edu/cfr/text/38/17.3125) once the application is complete. Getting it complete is up to your family.
+- **Not on the list:** stair lifts and portable ramps. VA policy says to buy those with [a different VA fund](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739), so ask for them separately.
+- **Next:** [measure the bathroom](../bathroom-measurements/), then ask your parent’s VA doctor for a HISA prescription.
+</aside>
 
-HISA stands for Home Improvements and Structural Alterations. The VA describes it as a benefit for <a href="https://www.prosthetics.va.gov/psas/HISA2.asp">"medically necessary improvements and structural alterations to Veterans'/Servicemembers' primary residence"</a> (U.S. Department of Veterans Affairs). The covered purposes include getting in and out of the home, and the <a href="https://www.prosthetics.va.gov/psas/HISA2.asp">"use of essential lavatory and sanitary facilities (e.g. roll in showers)"</a> - which is where grab bars, a roll-in shower, and similar bathroom safety work fit.
+HISA stands for Home Improvements and Structural Alterations. The VA decides every case. This page sets out its published rules, read December 24, 2026, so you know what to ask for.
 
-The amounts are lifetime, not per project, and that is the detail that changes the math. The VA approves <a href="https://www.prosthetics.va.gov/psas/HISA2.asp">up to $6,800 for a service-connected disability, and up to $2,000 for a disability that is not service-connected</a> (a veteran with a non-service-connected disability can reach the higher tier only if they also have a service-connected disability rated at least 50 percent). A few grab bars and a full accessible-bathroom retrofit are very different jobs, so compare the itemized estimate the application requires against the cap before you plan around it.
+## Which limit applies: $6,800 or $2,000? {#limit}
 
-## The strings: a prescription and a process
+It depends on what the work is for. “Service-connected” means the VA has tied the condition to your parent’s time in the military. Their VA rating letter says so.
 
-HISA is not a reimbursement you claim after the fact. Before any work begins, the application has to include <a href="https://www.prosthetics.va.gov/psas/HISA2.asp">a prescription written or approved by a VA physician that names the specific project and gives the diagnosis and medical justification</a>, along with VA Form 10-0103 and a written itemized cost estimate for labor, materials, and permits. If your parent rents, the owner has to provide notarized authorization for the modification.
+<form class="nl-quickcheck">
+  <fieldset>
+    <legend>1. Is the work for a service-connected disability?</legend>
+    <label><input type="radio" name="sc" value="yes"> Yes</label>
+    <label><input type="radio" name="sc" value="no"> No</label>
+    <label><input type="radio" name="sc" value="unsure"> Not sure</label>
+  </fieldset>
+  <fieldset>
+    <legend>2. Is any one service-connected disability rated 50 percent or more on its own?</legend>
+    <label><input type="radio" name="fifty" value="yes"> Yes</label>
+    <label><input type="radio" name="fifty" value="no"> No, or only when added together</label>
+    <label><input type="radio" name="fifty" value="unsure"> Not sure</label>
+  </fieldset>
+  <p class="nl-qc-nojs-note">Each answer below says which choices it fits.</p>
+  <div aria-live="polite">
+    <div class="nl-qc-result" data-when="sc=yes fifty=*"><p><strong>Work for a service-connected disability:</strong> the rule’s limit is <a href="https://www.law.cornell.edu/cfr/text/38/17.3105">$6,800</a>, whatever the rating.</p></div>
+    <div class="nl-qc-result" data-when="sc=no fifty=yes"><p><strong>Another condition, with one rating of 50 percent or more:</strong> the rule’s limit is <a href="https://www.law.cornell.edu/cfr/text/38/17.3105">$6,800</a>.</p></div>
+    <div class="nl-qc-result" data-when="sc=no fifty=no"><p><strong>Another condition, with no single rating of 50 percent:</strong> the rule’s limit is <a href="https://www.law.cornell.edu/cfr/text/38/17.3105">$2,000</a>. The veteran still has to be eligible for VA medical care.</p></div>
+    <div class="nl-qc-result" data-when="sc=no fifty=unsure"><p><strong>Another condition, and you are not sure of the ratings:</strong> find the rating letter. One rating of 50 percent or more is the line between <a href="https://www.law.cornell.edu/cfr/text/38/17.3105">$2,000 and $6,800</a>.</p></div>
+    <div class="nl-qc-result" data-when="sc=unsure fifty=*"><p><strong>Not sure what is service-connected:</strong> ask the town’s <a href="https://www.mass.gov/info-details/find-your-local-veterans-service-officer-vso">Veterans’ Service Officer</a> to go through the rating letter with you before you apply.</p></div>
+    <div class="nl-qc-none">Pick one answer for each question to see the limit in the rule.</div>
+  </div>
+</form>
 
-The practical read: this is a benefit worth pursuing, but it is a paperwork project with a clinical gate. Start with your parent's VA physician and the local Prosthetic and Sensory Aids Service, because nothing moves until the prescription exists.
+**Watch the 50 percent rule.** The VA’s page says [no combining of percentages](https://www.prosthetics.va.gov/psas/HISA2.asp). A parent rated 30 percent for one condition and 30 for another does not reach it by adding them up. VA staff have got this wrong: the VA’s Inspector General found [an estimated 2,603 veterans overpaid](https://www.oversight.gov/sites/default/files/oig-reports/VA/VAOIG-21-03906-226.pdf) from October 2016 through September 2021. If someone quotes you $6,800, ask which single rating it rests on.
 
-## Where HISA stops
+If the job costs more than the balance, your parent agrees on the form to [pay the difference](https://www.va.gov/vaforms/medical/pdf/10-0103-fill.pdf).
 
-HISA is specific about what it will not pay for, and the exclusions are worth knowing before you build a plan around it. It <a href="https://www.prosthetics.va.gov/psas/HISA2.asp">does not cover new construction, exterior decking, spas or hot tubs, home security systems, or routine repairs, and it specifically excludes porch lifts and stair glides</a>. That last pair matters: a family assuming HISA will handle a stairlift for a parent who cannot manage stairs will find it does not. Grab bars and a roll-in shower are in; the stair glide is out.
+## What is on the VA’s list, and what is not? {#list}
 
-## In Massachusetts, a state program picks up where HISA stops
+The VA’s public page is short. Its [policy directive](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739), last amended in November 2025, is much more specific.
 
-If your parent's HISA benefit is used up, or the work falls outside what HISA covers - a stairlift, say - Massachusetts has a program that does not have those limits. MassAbility's Home Modification Loan Program offers <a href="https://www.mass.gov/home-modification-loan-program-hmlp">a zero-interest, deferred-payment loan for modifications that can include bathroom and kitchen upgrades, ramps, and stair-lifts</a> (Mass.gov, Home Modification Loan Program). It is a loan rather than a grant, but it carries no interest and is not repaid until the home is sold or transferred, and it explicitly covers the stair-lifts HISA will not.
+<figure class="nl-post-figure">
+  <p class="nl-post-figure-title">Where VA policy puts each project</p>
+  <div class="nl-post-figure-scroll">
+  <table>
+    <thead>
+      <tr><th>Project</th><th>What the policy says</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Roll-in shower, or a tub changed to a seated shower</td><td>Within HISA</td></tr>
+      <tr><td>Permanent ramp</td><td>Within HISA</td></tr>
+      <tr><td>Wider doorways for a wheelchair</td><td>Within HISA</td></tr>
+      <tr><td>Handrails</td><td>Within HISA</td></tr>
+      <tr><td>Interior and exterior lighting</td><td>Within HISA</td></tr>
+      <tr><td>Grab bars</td><td>Not named. See below</td></tr>
+      <tr><td>Stair lift, porch lift, portable ramp, hospital bed</td><td>Not HISA. A different VA fund</td></tr>
+      <tr><td>Walk-in tub, jetted tub or spa</td><td>Outside HISA</td></tr>
+      <tr><td>Elevator, new construction, exterior deck</td><td>Outside HISA</td></tr>
+      <tr><td>New roof, furnace or other upkeep</td><td>Outside HISA</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <figcaption>Source: <a href="https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739">VHA Directive 1173.14(2)</a>, section 7, read December 24, 2026. These are the policy’s examples. The VA still has to find each project medically justified.</figcaption>
+</figure>
 
-So the two stack: use the HISA grant first for what it covers, and the state loan for the caps and exclusions it leaves behind.
+**A stair lift is a separate request.** The directive says stair glides, porch lifts and portable ramps “should be purchased using the [Prosthetic Service’s specific purpose funds and not HISA](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739).” So a no from HISA is not the VA’s last word on a stair lift. Ask the doctor for a prosthetics request instead, and ask whether it leaves the HISA balance alone.
 
-Related: <a href="../grab-bars.html">how grab bar installation works</a>.
+**Ask about grab bars by name.** We found no mention of [grab bars](../grab-bars.html) on the VA’s HISA page, in the directive or on the form. A VA [guide for its clinicians](https://www.ruralhealth.va.gov/products/docs/Home-Assessment-Modifications-Guide-for-Providers-508c.pdf) does list them among the equipment to recommend. Ask the Prosthetics office which route they use. If your parent needs a shower too, ask for the bars to be written into the same prescription.
+
+**A shower chair is not a HISA project either.** It falls under the VA’s rule for [household items and equipment](https://www.law.cornell.edu/cfr/text/38/17.3230), and needs its own request.
+
+## How do you apply? {#apply}
+
+Everything goes to the VA medical center where your parent gets care. If they are not in VA health care yet, [apply for that first](https://www.va.gov/health-care/how-to-apply/).
+
+The [rule](https://www.law.cornell.edu/cfr/text/38/17.3120) asks for five things. Tick them off as you go.
+
+<ul class="nl-checklist" id="hisa-list">
+  <li><label><input type="checkbox"> <span><strong>The prescription.</strong> Written or approved by a VA doctor, naming the project, the diagnosis and why it is needed.</span></label></li>
+  <li><label><input type="checkbox"> <span><strong><a href="https://www.va.gov/find-forms/about-form-10-0103/">VA Form 10-0103</a>.</strong> One page, signed by the veteran. Tick box 7 if you want half the money up front.</span></label></li>
+  <li><label><input type="checkbox"> <span><strong>The owner’s permission.</strong> Notarized if the veteran does not own the home.</span></label></li>
+  <li><label><input type="checkbox"> <span><strong>An itemized estimate.</strong> Labor, materials, permits and inspections, each on its own line.</span></label></li>
+  <li><label><input type="checkbox"> <span><strong>A color photo</strong> of the space before any work.</span></label></li>
+  <li><label><input type="checkbox"> <span><strong>Your own copies.</strong> Write the date you handed each one in.</span></label></li>
+</ul>
+<p class="nl-checklist-count" data-for="hisa-list" aria-live="polite"></p>
+
+**You do not need three bids.** An older [VA brochure](https://www.prosthetics.va.gov/Docs/HISA_NEW.pdf) still online asks for quotes from at least three contractors. The current directive says there is [no longer a requirement for three](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739). It does ask that the contractor be licensed, bonded or insured.
+
+**Wait for the approval letter.** The directive lets a VA office pay for work done without approval only in [narrow cases](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739). If the work is already finished, call Prosthetics now: one of those cases turns on filing within 30 days of completion.
+
+## How long does it take? {#how-long}
+
+The rules set four deadlines. Three are the VA’s. One is yours.
+
+<figure class="nl-post-figure">
+  <p class="nl-post-figure-title">The HISA clock, once the application is complete</p>
+  <svg viewBox="0 0 296 372" role="img" aria-label="Four deadlines in order. The VA decides within 30 days of a complete application. If you asked for an advance, the VA pays half within 30 days of approval. You send the final payment request within 60 days of the advance, or of approval if there was no advance. The VA decides on the final payment within 30 days, or within 30 days of its inspection.">
+    <style>
+      .hs-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#2C2C2A}
+      .hs-h{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;fill:#2C2C2A}
+      .hs-n{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;fill:#FFFFFF}
+    </style>
+    <line x1="26" y1="30" x2="26" y2="318" stroke="#D9D3C7" stroke-width="2"/>
+    <circle cx="26" cy="30" r="22" fill="#4A6741"/><text class="hs-n" x="26" y="35" text-anchor="middle">30</text>
+    <text class="hs-h" x="62" y="25">The VA decides</text>
+    <text class="hs-t" x="62" y="44">Days from a complete application</text>
+    <circle cx="26" cy="126" r="22" fill="#4A6741"/><text class="hs-n" x="26" y="131" text-anchor="middle">30</text>
+    <text class="hs-h" x="62" y="121">The VA sends the advance</text>
+    <text class="hs-t" x="62" y="140">Days from approval, if you asked.</text>
+    <text class="hs-t" x="62" y="158">Half of the approved amount</text>
+    <circle cx="26" cy="222" r="22" fill="#A85C28"/><text class="hs-n" x="26" y="227" text-anchor="middle">60</text>
+    <text class="hs-h" x="62" y="217">You ask for the final payment</text>
+    <text class="hs-t" x="62" y="236">Days from the advance, or from</text>
+    <text class="hs-t" x="62" y="254">approval if there was none</text>
+    <circle cx="26" cy="318" r="22" fill="#4A6741"/><text class="hs-n" x="26" y="323" text-anchor="middle">30</text>
+    <text class="hs-h" x="62" y="313">The VA decides on final payment</text>
+    <text class="hs-t" x="62" y="332">Days from your request, or from</text>
+    <text class="hs-t" x="62" y="350">its inspection if it does one</text>
+  </svg>
+  <figcaption>Green steps are the VA’s, the brown one is yours. Sources: <a href="https://www.law.cornell.edu/cfr/text/38/17.3125">38 CFR 17.3125</a> and <a href="https://www.law.cornell.edu/cfr/text/38/17.3130">17.3130</a>, read December 24, 2026.</figcaption>
+</figure>
+
+**The 60 days are the trap.** The work has to be done, photographed and billed inside them. Get a start date from the contractor before you turn in the application. If the job runs late, answer the VA’s reminder. You have [30 days to explain the delay](https://www.law.cornell.edu/cfr/text/38/17.3130) before it can close the file or ask for the advance back.
+
+**Do not count on the VA keeping track.** The VA’s Inspector General reported in 2022 that it found [no control in place](https://www.oversight.gov/sites/default/files/oig-reports/VA/VAOIG-21-03906-226.pdf) to make sure staff met these deadlines. That is why your own dated copies matter.
+
+If the answer is no, the letter must [say why and how to appeal](https://www.law.cornell.edu/cfr/text/38/17.3126).
+
+## In Massachusetts {#massachusetts}
+
+**Who to call.** Ask for the Prosthetics office and say “HISA.”
+
+- **[VA Boston](https://www.va.gov/boston-health-care/contact-us/)** (Brockton, West Roxbury, Jamaica Plain): 857-364-5426, 857-203-6312 or 774-826-1828.
+- **[VA Bedford](https://www.va.gov/bedford-health-care/contact-us/):** 800-838-6331, extension 2.
+- **[VA Providence](https://www.va.gov/providence-health-care/contact-us/)**, which runs the New Bedford and Hyannis clinics: 401-457-3047.
+
+**Free help nearby.** State law puts a Veterans’ Service Officer [in every city and town](https://www.mass.gov/info-details/local-veterans-service-officers). [Find your parent’s](../who-helps/#faq-who-helps-a-veteran-parent-apply-for-benefits) and bring the rating letter.
+
+**The deposit does not match the advance.** The VA’s advance is [half of the approved amount](https://www.law.cornell.edu/cfr/text/38/17.3130), and it goes to the veteran, not the contractor. Under state law a home improvement contractor cannot require more than [a third of the price up front](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2), or the cost of special-order materials if that is more. Hold the rest until the work is done, and [check the registration](../contractors/) before you sign.
+
+**If HISA does not stretch far enough.** The state’s [Home Modification Loan Program](https://www.mass.gov/home-modification-loan-program-hmlp) lists bathrooms, ramps and stair lifts among its projects. It is a loan, up to [$50,000 at zero interest for property owners](https://www.cedac.org/hmlp/), repaid when the home is sold or transferred. Income limits apply.
+
+Say your father in Weymouth gets VA care and has a bad hip that is not service-connected, and no single rating of 50 percent. His limit in the rule is [$2,000](https://www.law.cornell.edu/cfr/text/38/17.3105). You ask his VA doctor for two things: a HISA prescription for a seated shower with grab bars, and a separate prosthetics request for a stair lift. You send the loan program the part of the shower bill HISA leaves.
+
+## Is this the same as the bigger VA housing grants? {#bigger-grants}
+
+No. The Specially Adapted Housing and Special Home Adaptation grants are for [certain severe service-connected disabilities](https://www.va.gov/housing-assistance/disability-housing-grants/), such as the loss of use of more than one limb. Their maximums for fiscal year 2027 are [$133,042 and $26,654](https://www.va.gov/housing-assistance/disability-housing-grants/). A veteran can use HISA alongside one of them, but [not for the same work](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739).
+
+Not a veteran, or want to see everything at once? [Paying for it](../paying-for-it.html) lists the other programs.
