@@ -51,6 +51,7 @@
     "ramp-calculator/index.html": [{"to": "doors", "why": "The ramp ends at one. Is it wide enough?"}, "contractors", "pay"],
     "reach-and-counters/index.html": ["bathcheck", "doors", "contractors"],
     "readiness/index.html": ["papers", "who", "mods"],
+    "printables/index.html": ["readiness", "who", "care"],
     "stairlifts-ramps.html": ["ramp", "contractors", "pay"],
     "towns/index.html": ["planner", "permits", "care"],
     "who-helps/index.html": ["home", "pay", "papers"],
