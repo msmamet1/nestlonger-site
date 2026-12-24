@@ -92,7 +92,7 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "citation": "https://www.access-board.gov/ada/",
-            "text": "No steeper than 1:12, or 1 inch of rise for every 12 inches of length (405.2). The calculator above applies that slope to the rise you enter. The ADA standards are written for public places, not private homes; for a ramp at your parent's house, see the rule for a Massachusetts house."
+            "text": "No steeper than 1:12, or 1 inch of rise for every 12 inches of length (405.2). That is a slope of 8.33 percent, an angle of about 4.8 degrees. The calculator above applies that slope to the rise you enter. The ADA standards are written for public places, not private homes; for a ramp at your parent's house, see the rule for a Massachusetts house."
           }
         },
         {
@@ -101,7 +101,7 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "citation": "https://www.access-board.gov/ada/",
-            "text": "The rise is one step's height, measured at the house, times the number of steps. At 1:12, each inch of rise needs a foot of ramp (405.2). For example, 4 steps at the Massachusetts 8 1/4 inch maximum riser (R311.7.5.1, on our handrail page) rise 33 inches: 33 feet of ramp, in two runs (405.6). Enter your rise in the calculator above."
+            "text": "The rise is one step's height, measured at the house, times the number of steps. At 1:12, each inch of rise needs a foot of ramp (405.2). For example, 4 steps at the Massachusetts 8 1/4 inch maximum riser (R311.7.5.1, on our handrail page) rise 33 inches: 33 feet of ramp, in two runs (405.6). The table for 1 to 6 steps has the rest, or enter your steps in the calculator above."
           }
         },
         {
@@ -172,18 +172,47 @@
     <div class="nl-blog-inner">
       <div class="nl-eyebrow"><a href="../stairlifts-ramps.html">Stair lifts and ramps</a> · Free tool</div>
       <h1 class="nl-blog-h1">Wheelchair ramp slope calculator: how long a ramp needs to be</h1>
-      <p class="nl-blog-lede">Measure the height the ramp has to climb, from the ground to the top of the step, porch or threshold. Enter it below to see how long the ramp has to be at the 1:12 slope in the ADA standard, how many landings it needs, and whether it needs handrails. Free, and no email needed. To compare a ramp with a stair lift or a home lift, see <a href="../stairlifts-ramps.html">stair lifts, ramps and home elevators</a>.</p>
+      <p class="nl-blog-lede">Measure the height the ramp has to climb, from the ground to the top of the step, porch or threshold. Enter it, or count the steps, to see how long the ramp has to be at the 1:12 slope in the ADA standard, how many landings it needs, and whether it needs handrails. Free, and no email needed. To compare a ramp with a stair lift or a home lift, see <a href="../stairlifts-ramps.html">stair lifts, ramps and home elevators</a>.</p>
 
       <div class="nl-post-body">
         <form class="nl-quickcheck" id="nl-ramp-form" action="./" method="get">
           <fieldset>
             <legend>How high does the ramp have to climb, in inches?</legend>
             <label for="nl-ramp-rise" class="nl-hp">Rise in inches</label>
-            <input class="nl-input" type="number" name="rise" id="nl-ramp-rise" min="1" max="240" step="0.5" inputmode="decimal" placeholder="For example, 24" required />
-            <p class="nl-qc-nojs-note">With JavaScript off, use the rules below: the ramp's length in inches is the rise in inches times 12, split into runs of 30 inches of rise or less, with a landing at least 60 inches long at the top and bottom of each run.</p>
+            <input class="nl-input" type="number" name="rise" id="nl-ramp-rise" min="1" max="240" step="0.5" inputmode="decimal" placeholder="For example, 24" />
+            <p class="nl-qc-nojs-note">With JavaScript off, use the rules below: the ramp's length in inches is the rise in inches times 12, split into runs of 30 inches of rise or less, with a landing at least 60 inches long at the top and bottom of each run. Steps: multiply the number of steps by the height of one.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Or count the steps</legend>
+            <p id="nl-ramp-steps-how">Count every step up, the one into the door too. Measure one from the top of a step to the top of the next.</p>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;max-width:24rem;align-items:end">
+              <div>
+                <label for="nl-ramp-steps">Number of steps</label>
+                <input class="nl-input" type="number" name="steps" id="nl-ramp-steps" min="1" max="30" step="1" inputmode="numeric" aria-describedby="nl-ramp-steps-how" />
+              </div>
+              <div>
+                <label for="nl-ramp-step-height">One step, in inches</label>
+                <input class="nl-input" type="number" name="step_height" id="nl-ramp-step-height" min="3" max="12" step="0.25" inputmode="decimal" aria-describedby="nl-ramp-steps-how" />
+              </div>
+            </div>
           </fieldset>
           <div id="nl-ramp-result" class="nl-qc-result" aria-live="polite" tabindex="-1" hidden></div>
         </form>
+
+        <h2 id="by-steps">Ramp length for 1 to 6 steps</h2>
+        <p>Worked out at 1:12<sup><a href="#src-1">[1]</a></sup> with steps 8 1/4 inches high, the tallest the Massachusetts code allows (R311.7.5.1, on our <a href="../handrails/#stairs">handrail page</a>). Lower steps need less ramp, so measure yours. The last column adds a 60 inch landing at the top and bottom of each run.</p>
+        <!-- claim-ok: every figure in this table is arithmetic from the 1:12 slope, 30 inch run and 60 inch landings of the 2010 ADA Standards, cited above and below, and the R311.7.5.1 riser cited on /handrails/ -->
+        <table>
+          <thead><tr><th scope="col">Steps</th><th scope="col">Rise</th><th scope="col">Ramp</th><th scope="col">Runs</th><th scope="col">With landings</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>8.25&nbsp;in</td><td>8&nbsp;ft&nbsp;3&nbsp;in</td><td>1</td><td>18&nbsp;ft&nbsp;3&nbsp;in</td></tr>
+            <tr><th scope="row">2</th><td>16.5&nbsp;in</td><td>16&nbsp;ft&nbsp;6&nbsp;in</td><td>1</td><td>26&nbsp;ft&nbsp;6&nbsp;in</td></tr>
+            <tr><th scope="row">3</th><td>24.75&nbsp;in</td><td>24&nbsp;ft&nbsp;9&nbsp;in</td><td>1</td><td>34&nbsp;ft&nbsp;9&nbsp;in</td></tr>
+            <tr><th scope="row">4</th><td>33&nbsp;in</td><td>33&nbsp;ft</td><td>2</td><td>48&nbsp;ft</td></tr>
+            <tr><th scope="row">5</th><td>41.25&nbsp;in</td><td>41&nbsp;ft&nbsp;3&nbsp;in</td><td>2</td><td>56&nbsp;ft&nbsp;3&nbsp;in</td></tr>
+            <tr><th scope="row">6</th><td>49.5&nbsp;in</td><td>49&nbsp;ft&nbsp;6&nbsp;in</td><td>2</td><td>64&nbsp;ft&nbsp;6&nbsp;in</td></tr>
+          </tbody>
+        </table>
 
         <h2>The ramp slope rules this uses</h2>
         <p>These are the ramp rules in section 405 of the 2010 ADA Standards for Accessible Design, as the U.S. Access Board publishes them.<sup><a href="#src-1">[1]</a></sup></p>
@@ -221,7 +250,7 @@
         </table>
         <p>The lengths this calculator gives use the ADA's 1:12 slope and 60 inch landings, so they also meet the code's slope and landing depth. Ask the town's building department whether the work needs a permit.</p>
 
-        <p>This calculator works out lengths from the ADA rules above. It is not a design or a permit decision, and it does not check whether your parent qualifies for any program. Nothing you enter is stored or sent anywhere; the page counts only that a result was shown and the rise entered.</p>
+        <p>This calculator works out lengths from the ADA rules above. It is not a design or a permit decision, and it does not check whether your parent qualifies for any program. Nothing you enter is stored or sent anywhere; the page counts only that a result was shown and how many runs it needs.</p>
         <p>When you are ready to talk to a professional about the work, <a href="../start/?src=ramp-calculator">tell us what your parent needs</a>.</p>
       </div>
       <section class="nl-post-faq" id="questions">
@@ -249,11 +278,11 @@
           </details>
           <details class="nl-faq-item" id="faq-what-is-the-ada-ramp-slope">
             <summary><h3 class="nl-faq-q">What is the ADA ramp slope?</h3></summary>
-            <p class="nl-faq-a">No steeper than 1:12, or 1 inch of rise for every 12 inches of length (405.2). The calculator above applies that slope to the rise you enter.<sup><a href="#src-1">[1]</a></sup> The ADA standards are written for public places, not private homes; for a ramp at your parent's house, see <a href="#massachusetts">the rule for a Massachusetts house</a>.</p>
+            <p class="nl-faq-a">No steeper than 1:12, or 1 inch of rise for every 12 inches of length (405.2). That is a slope of 8.33 percent, an angle of about 4.8 degrees. The calculator above applies that slope to the rise you enter.<!-- claim-ok: arithmetic from the cited 1:12 rule in 405.2 --><sup><a href="#src-1">[1]</a></sup> The ADA standards are written for public places, not private homes; for a ramp at your parent's house, see <a href="#massachusetts">the rule for a Massachusetts house</a>.</p>
           </details>
           <details class="nl-faq-item" id="faq-how-long-should-a-ramp-be-for-3-4-or-5-steps">
             <summary><h3 class="nl-faq-q">How long should a ramp be for 3, 4 or 5 steps?</h3></summary>
-            <p class="nl-faq-a">The rise is one step's height, measured at the house, times the number of steps. At 1:12, each inch of rise needs a foot of ramp (405.2).<sup><a href="#src-1">[1]</a></sup> For example, 4 steps at the Massachusetts 8 1/4 inch maximum riser (R311.7.5.1, on our <a href="../handrails/#stairs">handrail page</a>) rise 33 inches: 33 feet of ramp, in two runs (405.6). Enter your rise in the calculator above. <!-- claim-ok: arithmetic from the cited 1:12 rule in 405.2 and the R311.7.5.1 riser cited on /handrails/ --></p>
+            <p class="nl-faq-a">The rise is one step's height, measured at the house, times the number of steps. At 1:12, each inch of rise needs a foot of ramp (405.2).<sup><a href="#src-1">[1]</a></sup> For example, 4 steps at the Massachusetts 8 1/4 inch maximum riser (R311.7.5.1, on our <a href="../handrails/#stairs">handrail page</a>) rise 33 inches: 33 feet of ramp, in two runs (405.6). The <a href="#by-steps">table for 1 to 6 steps</a> has the rest, or enter your steps in the calculator above. <!-- claim-ok: arithmetic from the cited 1:12 rule in 405.2 and the R311.7.5.1 riser cited on /handrails/ --></p>
           </details>
           <details class="nl-faq-item" id="faq-how-steep-can-a-wheelchair-ramp-be-at-a-house-in">
             <summary><h3 class="nl-faq-q">How steep can a wheelchair ramp be at a house in Massachusetts?</h3></summary>
@@ -318,7 +347,10 @@
       var form = document.getElementById('nl-ramp-form');
       var out = document.getElementById('nl-ramp-result');
       var input = document.getElementById('nl-ramp-rise');
-      if (!form || !out || !input) return;
+      var steps = document.getElementById('nl-ramp-steps');
+      var stepHeight = document.getElementById('nl-ramp-step-height');
+      if (!form || !out || !input || !steps || !stepHeight) return;
+      form.noValidate = true; // the messages below say what is missing
       form.classList.add('is-js');
       var button = document.createElement('button');
       button.type = 'submit';
@@ -339,20 +371,37 @@
       }
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var rise = parseFloat(String(input.value).replace(',', '.'));
         while (out.firstChild) out.removeChild(out.firstChild);
-        if (!(rise > 0) || rise > 240) {
-          out.appendChild(el('p', null, 'Enter a rise between 1 and 240 inches.'));
+        function say(text) {
+          out.appendChild(el('p', null, text));
           out.hidden = false; out.classList.add('is-match'); out.focus();
-          return;
         }
+        // A field holding something that is not a number reads as '' but reports badInput.
+        function filled(f) { return f.value !== '' || (f.validity && f.validity.badInput); }
+        function num(f) { return parseFloat(String(f.value).replace(',', '.')); }
+        var rise, heading;
+        if (filled(input)) {
+          rise = num(input);
+          heading = 'For a rise of ' + rise + ' inches';
+        } else if (!filled(steps) && !filled(stepHeight)) {
+          return say('Enter the rise, or count the steps.');
+        } else if (!filled(steps) || !filled(stepHeight)) {
+          return say('Enter both the number of steps and the height of one step.');
+        } else {
+          var n = num(steps), h = num(stepHeight);
+          if (!(n >= 1 && n <= 30) || n % 1) return say('Enter a whole number of steps, from 1 to 30.');
+          if (!(h >= 3 && h <= 12)) return say('Enter the height of one step, from 3 to 12 inches.');
+          rise = Math.round(n * h * 100) / 100;
+          heading = n + (n === 1 ? ' step of ' : ' steps of ') + h + ' inches: a rise of ' + rise + ' inches';
+        }
+        if (!(rise >= 1) || rise > 240) return say('Enter a rise between 1 and 240 inches.');
         var runs = Math.ceil(rise / 30);
         var slopeLength = rise * 12;
         var landings = runs + 1;
         var straight = slopeLength + landings * 60;
-        out.appendChild(el('p', {'class': 'nl-inshort-h'}, 'For a rise of ' + rise + ' inches'));
+        out.appendChild(el('p', {'class': 'nl-inshort-h'}, heading));
         var ul = el('ul');
-        ul.appendChild(el('li', null, 'Sloped length at 1:12: at least ' + feet(slopeLength) + '.'));
+        ul.appendChild(el('li', null, 'Sloped length at 1:12: at least ' + feet(slopeLength) + '. That slope is 8.33 percent, an angle of about 4.8 degrees.')); // claim-ok: arithmetic from 1:12
         ul.appendChild(el('li', null, runs === 1
           ? 'One run: the rise is 30 inches or less.'
           : runs + ' runs, each climbing no more than 30 inches, so ' + (runs - 1) + (runs - 1 === 1 ? ' landing' : ' landings') + ' between runs.'));
