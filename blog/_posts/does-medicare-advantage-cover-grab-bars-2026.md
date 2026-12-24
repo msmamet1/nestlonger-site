@@ -1,13 +1,18 @@
 ---
-title: "Does Medicare Advantage Cover Grab Bar Installation in 2026?"
-description: "Original Medicare won't pay for grab bars. Some Medicare Advantage plans may, as a chronic-illness benefit with 2026 rules attached. How to check your plan."
+title: "Does Medicare Advantage Cover Grab Bar Installation in 2027?"
+description: "Original Medicare won't pay for grab bars. Some Medicare Advantage plans may, as a chronic-illness benefit with 2027 rules attached. How to check your plan."
 date: 2026-08-29
+updated: 2026-12-24
 category: Grab bars
 sources:
   - name: "Electronic Code of Federal Regulations"
     title: "42 CFR 422.102 - Supplemental benefits"
     url: "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.102"
-    retrieved: 2026-08-29
+    retrieved: 2026-12-24
+  - name: "Centers for Medicare & Medicaid Services"
+    title: "Contract Year 2027 Medicare Advantage and Part D Final Rule fact sheet, April 2, 2026"
+    url: "https://www.cms.gov/newsroom/fact-sheets/contract-year-2027-medicare-advantage-part-d-final-rule"
+    retrieved: 2026-12-24
   - name: "Centers for Medicare & Medicaid Services"
     title: "Contract Year 2026 Policy and Technical Changes final rule fact sheet (CMS-4208-F)"
     url: "https://www.cms.gov/newsroom/fact-sheets/contract-year-2026-policy-and-technical-changes-medicare-advantage-program-medicare-prescription-final"
@@ -29,7 +34,7 @@ faq:
     a: "CMS's Contract Year 2026 final rule tightened the evidence plans must hold for these benefits and codified a list of things that can never be offered this way. Home safety modifications were not banned, but a plan must be able to show the benefit reasonably improves or maintains health or function."
 ---
 
-If your parent is on Original Medicare, it will not pay to install <a href="../grab-bars.html">grab bars</a>. Some Medicare Advantage plans may cover them as a benefit for members with a qualifying chronic illness, but only under specific 2026 rules, and only if that plan chose to offer it. The way to know is to read the plan, not the marketing.
+If your parent is on Original Medicare, it will not pay to install <a href="../grab-bars.html">grab bars</a>. Some Medicare Advantage plans may cover them as a benefit for members with a qualifying chronic illness, but only under specific federal rules, and only if that plan chose to offer it. The way to know is to read the plan, not the marketing.
 
 That gap between "Medicare" and "your parent's specific plan" is where the confusion sits, so it is worth being precise about what each part does.
 
@@ -49,7 +54,11 @@ But SSBCI is not offered to everyone on the plan. It can go only to an enrollee 
 
 For the 2026 plan year, CMS tightened this. Its <a href="https://www.cms.gov/newsroom/fact-sheets/contract-year-2026-policy-and-technical-changes-medicare-advantage-program-medicare-prescription-final">Contract Year 2026 final rule codified a list of items that may not be offered as SSBCI</a>, such as non-healthy food, alcohol, tobacco, and life insurance (Centers for Medicare & Medicaid Services, CMS-4208-F). Home safety modifications are not on that banned list. What the rule does is raise the bar for evidence: a plan offering a benefit as SSBCI must be able to <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.102">demonstrate through a written bibliography of acceptable evidence that the item has a reasonable expectation of improving or maintaining health or overall function</a>, and CMS reviews those offerings each year (42 CFR 422.102(f)(3)).
 
-The practical translation for a family: a grab-bar benefit is allowed in 2026, but it is not guaranteed to exist on any given plan, and a plan that offers it can attach conditions to it.
+The practical translation for a family: a grab-bar benefit is allowed under these rules, but it is not guaranteed to exist on any given plan, and a plan that offers it can attach conditions to it.
+
+## What changed for 2027 {#changed-2027}
+
+For the 2027 plan year, two things got clearer. CMS's <a href="https://www.cms.gov/newsroom/fact-sheets/contract-year-2027-medicare-advantage-part-d-final-rule">2027 final rule fact sheet, dated April 2, 2026</a>, says plans must publicly post the eligibility criteria they set for these benefits. And the regulation now says that having the conditions alone <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.102">"is not sufficient"</a>: the plan has to show, from health assessments, claims or something similar, that a member meets all three tests (42 CFR 422.102(f)(1)(i)(C)).
 
 ## How to actually check your parent's plan {#check-the-plan}
 
