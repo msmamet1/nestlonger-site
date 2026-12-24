@@ -92,6 +92,8 @@ Specs live in `msmamet1/nestlonger` at `product/specs/`, written by Donny (`prod
 
 **Shared links.** `tools/sync-shared-links.py` keeps the product links in the nav and the footer "Verticals" column the same on every page, including `tools/blog-post.tmpl.html` and the generated pages, keeping each page's path prefix. To add a product page to every footer, add it to `VERTICALS` in that script; to add it to the nav, extend `NAV_AFTER_GRAB_BARS`. Running a generator alone leaves its pages without the synced links until the next `build-sitemap.py`. Any other change to a shared block still means editing every page.
 
+**Read next and On this page.** `tools/build-read-next.py` writes the three "Read next" links at the end of every page from `tools/read-next.json`, and `tools/build-on-this-page.py` writes the jump list on long pages from `tools/on-this-page.json`; `build-sitemap.py` runs both. A new page needs an entry in the first file (released pages only as targets) and, when it is long, in the second. A block added to every page is hidden in the `@media print` rule of `assets/styles.css`, or it prints with every sheet.
+
 **The shared blocks are not byte-identical**, so blind find-and-replace across pages will corrupt them. Per-page variations to preserve:
 
 - nav CTA target and label (`Get a free plan` → `start/?src=<page>`, with topic labels on service page body buttons; `get-matched.html` only redirects to `/start/` since 2026-12-04, except partners → `Apply to join` → `partner-apply.html`); form pages have no nav CTA at all
