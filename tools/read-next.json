@@ -58,6 +58,7 @@
     "guides/declaration-of-homestead-massachusetts/index.html": ["pay", "estate", "readiness"],
     "guides/help-paying-a-parents-bills/index.html": ["papers", "benefits", {"to": "care", "why": "If the bills are one of several things slipping."}],
     "guides/home-care-cost-massachusetts/index.html": ["pay", "hire", "assisted"],
+    "guides/adult-day-programs-massachusetts/index.html": ["pay", "assisted", "meds"],
     "guides/massachusetts-estate-tax/index.html": ["papers", "estate", "care"],
     "guides/putting-a-child-on-the-deed/index.html": ["estate", "pay", "guard"],
     "guides/trusts-and-the-house/index.html": ["estate", "pay", "guard"],
