@@ -102,6 +102,11 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-post-body .nl-est label { display: block; margin: 0; padding: 0 0 6px; font-weight: 500; }
+    .nl-est .nl-input { max-width: 16rem; }
+    .nl-est output { display: block; }
+    .nl-est output strong { display: block; font-size: var(--nl-type-h3); line-height: 1.3; color: var(--nl-sage); margin-bottom: var(--nl-space-xs); }
+    .nl-est-note { font-size: var(--nl-type-small); color: var(--nl-mid); }
   </style>
 </head>
 <body id="top">
@@ -163,6 +168,18 @@
         <!-- /nl-on-page -->
         <h2 id="hours">What your hours would come to</h2>
         <p>This is NestLonger’s arithmetic, not a quote: the hours times the $40 Massachusetts median for 2025.<sup><a href="#src-1">[1]</a></sup> Months are rounded.</p><!-- claim-ok: CareScout 2025 Massachusetts median, or our own arithmetic on it, labeled and sourced -->
+        <form class="nl-quickcheck nl-est" id="nl-hc-form" action="./" method="get" hidden>
+          <div>
+            <label for="nl-hc-hours">Hours of paid help a week</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="nl-hc-hours" value="20" />
+          </div>
+          <div>
+            <label for="nl-hc-price">Price an hour, in dollars</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="nl-hc-price" value="40" />
+          </div>
+          <output id="nl-hc-result" for="nl-hc-hours nl-hc-price" aria-live="polite"></output>
+          <p class="nl-est-note">An estimate, not a quote. It starts at the $40 median for 2025.<sup><a href="#src-1">[1]</a></sup> Change the price to the one an agency gives you. Nothing you type is saved or sent.</p><!-- claim-ok: CareScout 2025 Massachusetts median, or our own arithmetic on it, labeled and sourced -->
+        </form>
         <table class="nl-eq-stack" id="sums">
           <thead><tr><th scope="col">The care</th><th scope="col">The sum</th><th scope="col">A week</th><th scope="col">A month</th></tr></thead>
           <tbody>
@@ -290,6 +307,43 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    (function () {
+      var form = document.getElementById('nl-hc-form'), out = document.getElementById('nl-hc-result');
+      var hours = document.getElementById('nl-hc-hours'), price = document.getElementById('nl-hc-price');
+      // Reads "$2,100,000" or "40"; anything that is not a plain number gives null.
+      function num(field) {
+        var v = field.value.replace(/[$,\s]/g, '');
+        return /^\d+(\.\d+)?$/.test(v) ? parseFloat(v) : null;
+      }
+      function dollars(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      function show(head, text) {
+        out.textContent = '';
+        if (head) { var s = document.createElement('strong'); s.textContent = head; out.appendChild(s); }
+        out.appendChild(document.createTextNode(text));
+      }
+      function update() {
+        var h = num(hours), p = num(price);
+        if (h === null || h < 1 || h > 168) { show('', 'Type the hours of help a week, from 1 to 168.'); return false; }
+        if (p === null || p < 1 || p > 500) { show('', 'Type the price of one hour, from $1 to $500.'); return false; }
+        var week = h * p;
+        show('About ' + dollars(Math.round(week * 52 / 12 / 100) * 100) + ' a month', dollars(week) + ' a week, times 52 weeks, divided by 12.');
+        return true;
+      }
+      // Counts that an estimate was shown, once a visit, and never what was typed.
+      var counted = false;
+      form.addEventListener('input', function () {
+        if (update() && !counted) {
+          counted = true;
+          if (window.gtag) gtag('event', 'home_care_cost_result');
+        }
+      });
+      form.addEventListener('submit', function (e) { e.preventDefault(); });
+      update();
+      form.hidden = false;
+    })();
+  </script>
 
   </main>
 
