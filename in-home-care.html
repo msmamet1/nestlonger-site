@@ -434,6 +434,15 @@
   ]
 }
   </script>
+  <style>
+    .nl-eq-stack th[scope="row"], .nl-eq-stack td { vertical-align: top; }
+    @media (max-width: 600px) {
+      .nl-eq-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .nl-eq-stack tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--nl-border); }
+      .nl-post-body .nl-eq-stack th[scope="row"], .nl-post-body .nl-eq-stack td { display: block; border: 0; padding: 2px 0; }
+      .nl-post-body .nl-eq-stack th[scope="row"] { font-weight: 600; }
+    }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -483,7 +492,7 @@
         <details>
           <summary>On this page</summary>
           <ul>
-            <li><a href="#kinds">Which kind of help</a></li>
+            <li><a href="#kinds">Who to call first</a></li>
             <li><a href="#questions">What to ask an agency</a></li>
             <li><a href="#paying">Programs that help with the cost</a></li>
             <li><a href="#long-distance">If you live far away</a></li>
@@ -515,29 +524,26 @@
              alt="An adult daughter takes her mother’s hand to help her up from the sofa in a living room."
              loading="lazy" decoding="async" />
         <div class="nl-section-head">
-          <div class="nl-eyebrow">Three kinds of help</div>
-          <h2 class="nl-h2">Home care, home health, <em>and someone to plan it.</em></h2>
+          <div class="nl-eyebrow">Where to start</div>
+          <h2 class="nl-h2">How to care for a parent at home: <em>who to call first</em></h2>
           <p class="nl-lede">
-            Each is described in the words of the state page it links to. What your parent needs is a question for your parent’s doctor and, for the public programs, for the assessment those programs start with.
+            Find the line that sounds like this week. One call is enough to start.
           </p>
         </div>
       </div>
-      <div class="nl-ins-grid">
-        <article class="nl-ins-card">
-          <span class="nl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span>
-          <h3 class="nl-ins-name">Home care</h3>
-          <p class="nl-ins-detail">Non-medical services “such as bathing, dressing, meal preparation, companionship, medication reminders and other daily supports,” as the <a href="https://www.mass.gov/news/governor-healey-signs-bill-strengthening-safety-quality-and-oversight-of-home-care">Governor’s office</a> describes what home care agencies provide.</p>
-        </article>
-        <article class="nl-ins-card">
-          <span class="nl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span>
-          <h3 class="nl-ins-name">Home health</h3>
-          <p class="nl-ins-detail">Nursing and therapy services at home. A Medicare-certified home health agency “must provide skilled nursing and at least one other qualifying service,” such as physical therapy, occupational therapy, speech/language pathology, medical social services or home health aides, according to the <a href="https://www.mass.gov/how-to/apply-for-home-health-agency-medicare-certification">Department of Public Health</a>. Ask your parent’s doctor what is ordered, and look up certified agencies on Medicare’s <a href="https://www.medicare.gov/care-compare/?providerType=HomeHealth">Care Compare</a>. How the two differ and how to choose an agency: <a href="blog/home-care-vs-home-health-massachusetts.html">home care vs home health</a>.</p>
-        </article>
-        <article class="nl-ins-card">
-          <span class="nl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span>
-          <h3 class="nl-ins-name">Care management</h3>
-          <p class="nl-ins-detail">Someone to assess what your parent needs and keep the plan current. The state’s <a href="https://www.mass.gov/info-details/home-care-program">Home Care Program</a> includes care management, with care coordination by care managers and nurses and support through the network of Aging Services Access Points, and every <a href="https://www.mass.gov/info-details/frail-elder-waiver-information-for-applicants-and-participants">Frail Elder Waiver</a> participant works with a case manager on a Comprehensive Service Plan. Who qualifies is on <a href="paying-for-it.html">paying for it</a>.</p>
-        </article>
+      <div class="nl-post-body">
+        <table class="nl-eq-stack" id="call-first">
+          <thead><tr><th scope="col">What is going on</th><th scope="col">Call first</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">They need help with bathing, dressing, meals or company</th><td>The Aging Services Access Point for their town. This kind of help is called home care. <a href="who-helps/">Find it by town</a>.</td></tr>
+            <tr><th scope="row">They need nursing or therapy at home, or are just out of the hospital</th><td>Their doctor, who orders it. This is called home health. Look up certified agencies on <a href="https://www.medicare.gov/care-compare/?providerType=HomeHealth">Care Compare</a>.</td></tr>
+            <tr><th scope="row">You don’t know what they need</th><td>The same Access Point. The state’s <a href="https://www.mass.gov/info-details/home-care-program">Home Care Program</a> includes care management: someone who looks at what your parent needs and keeps the plan current.</td></tr>
+            <tr><th scope="row">You already know who you want to hire</th><td>Nobody yet. Read <a href="guides/hiring-a-caregiver/">hiring a caregiver yourself</a> first: the questions, the record check and the agreement.</td></tr>
+            <tr><th scope="row">You’re the one who is worn out</th><td>MassOptions, <a style="white-space:nowrap" href="tel:+18002434636">(800) 243-4636</a>. Ask for a <a href="https://www.mass.gov/info-details/family-caregiver-support-program">caregiver specialist</a>.</td></tr>
+            <tr><th scope="row">Home may not be enough</th><td>Compare first: <a href="guides/assisted-living-or-care-at-home/">assisted living or care at home</a>.</td></tr>
+          </tbody>
+        </table>
+        <p><a href="blog/home-care-vs-home-health-massachusetts.html">Home care vs home health</a> explains the two names, and how to choose an agency.</p>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="mid" data-src="in-home-care" aria-label="Start a free plan">
         <div class="nl-post-cta-h">Who are you asking about?</div>
