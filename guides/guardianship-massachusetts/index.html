@@ -104,6 +104,18 @@
   ]
 }
   </script>
+  <style>
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -153,6 +165,7 @@
               <li><a href="#first">What to look at first</a></li>
               <li><a href="#when">When it may be the only way</a></li>
               <li><a href="#steps">The steps</a></li>
+              <li><a href="#dates">Your dates</a></li>
               <li><a href="#limits">What a guardian can’t do alone</a></li>
               <li><a href="#your-town">Who to call in your town</a></li>
               <li><a href="#common-questions">Questions</a></li>
@@ -191,7 +204,7 @@
         <h2 id="steps">The steps</h2>
         <ol>
           <li><strong>Decide how much to ask for.</strong> A limited guardianship covers only the areas where your parent needs help. A full one is called plenary.<sup><a href="#src-5">[5]</a></sup></li>
-          <li><strong>Get the medical certificate.</strong> It is form MPC 400, and it has to be dated within 30 days of the day you file.<sup><a href="#src-5">[5]</a></sup></li>
+          <li><strong>Get the medical certificate.</strong> It is form MPC 400, and it has to be dated within 30 days of the day you file.<sup><a href="#src-5">[5]</a></sup> <a href="#dates">Find your last day</a>.</li>
           <li><strong>Fill in the petition,</strong> form MPC 120, with a proposed bond (MPC 801), a proposed decree (MPC 720) and a military affidavit. Add a copy of any proxy, power of attorney or paper naming a guardian.<sup><a href="#src-5">[5]</a></sup></li>
           <li><strong>File in the county where your parent lives,</strong> in person, by mail or online.<sup><a href="#src-5">[5]</a></sup> The court lists no filing fee for a guardian petition. A conservator petition, for money and property, is $240 plus a $15 surcharge.<sup><a href="#src-6">[6]</a></sup></li>
           <li><strong>Give notice.</strong> Someone with no stake in the case hands your parent the petition and the court’s notice 14 days before the return date. Everyone named in the petition gets a copy by mail.<sup><a href="#src-5">[5]</a></sup></li>
@@ -199,6 +212,31 @@
           <li><strong>Report back.</strong> A guardian files a care plan within 60 days, and a report every year.<sup><a href="#src-5">[5]</a></sup></li>
         </ol>
         <p>In an emergency, the court can appoint a temporary guardian. That generally lasts less than 90 days.<sup><a href="#src-4">[4]</a></sup></p>
+
+        <h2 id="dates">Your dates</h2>
+        <p>Type the ones you have. Each one works alone.</p>
+        <section class="nl-form-card nl-tl" id="gd" aria-label="Your dates" hidden>
+          <div class="nl-field" id="gd-form-f">
+            <label class="nl-label" for="gd-form">Which medical form do you have?</label>
+            <select class="nl-select" id="gd-form"><option value="0">Medical Certificate (MPC 400)</option><option value="1">Clinical Team Report (MPC 402)</option></select>
+          </div>
+          <div class="nl-field" id="gd-date-f">
+            <label class="nl-label" for="gd-date">Date on it</label>
+            <input class="nl-input" type="date" autocomplete="off" id="gd-date" />
+          </div>
+          <div class="nl-field" id="gd-return-f">
+            <label class="nl-label" for="gd-return">Return date on the court’s notice</label>
+            <input class="nl-input" type="date" autocomplete="off" id="gd-return" />
+          </div>
+          <div class="nl-field" id="gd-appointed-f">
+            <label class="nl-label" for="gd-appointed">Date the court appointed you, if it has</label>
+            <input class="nl-input" type="date" autocomplete="off" id="gd-appointed" aria-describedby="gd-appointed-h" />
+            <p class="nl-field-help" id="gd-appointed-h">As a permanent guardian, not a temporary one.</p>
+          </div>
+          <div class="nl-tl-answer" id="gd-answer" aria-live="polite"></div>
+        </section>
+        <p>If the doctor’s certificate will be too old on the day you file, ask for a new one before you go. The court takes it only if it’s <a href="https://www.mass.gov/how-to/file-for-guardianship-of-an-incapacitated-person">dated within 30 days of filing</a>.<sup><a href="#src-5">[5]</a></sup> If your parent has an intellectual disability, the court takes a Clinical Team Report in its place, and <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-303">that has 180 days</a>.<sup><a href="#src-13">[13]</a></sup></p>
+        <p>The person who hands your parent the papers can’t have a stake in the case, so it can’t be you.<sup><a href="#src-5">[5]</a></sup> These are the court’s own counts. A judge can set other dates, and the court’s papers win. What you type stays on this page.</p>
 
         <h2 id="limits">What a guardian can’t do alone</h2>
         <ul>
@@ -275,7 +313,7 @@
           <li id="src-2"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-306">Massachusetts General Laws chapter 190B, section 5-306, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-3"><a href="https://www.mass.gov/info-details/alternatives-to-guardianship-and-conservatorship">Probate and Family Court, "Alternatives to guardianship and conservatorship", mass.gov</a>, read December 23, 2026.</li>
           <li id="src-4"><a href="https://www.mass.gov/how-to/request-temporary-guardianship-of-an-incapacitated-person">Probate and Family Court, "Request temporary guardianship of an incapacitated person", mass.gov</a>, read December 23, 2026.</li>
-          <li id="src-5"><a href="https://www.mass.gov/how-to/file-for-guardianship-of-an-incapacitated-person">Probate and Family Court, "File for guardianship of an incapacitated person", mass.gov</a>, read December 23, 2026.</li>
+          <li id="src-5"><a href="https://www.mass.gov/how-to/file-for-guardianship-of-an-incapacitated-person">Probate and Family Court, "File for guardianship of an incapacitated person", mass.gov</a>, read December 25, 2026.</li>
           <li id="src-6"><a href="https://www.mass.gov/info-details/probate-and-family-court-filing-fees">Probate and Family Court, "Probate and Family Court filing fees", mass.gov</a>, read December 23, 2026.</li>
           <li id="src-7"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-106">Massachusetts General Laws chapter 190B, section 5-106, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-8"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-309">Massachusetts General Laws chapter 190B, section 5-309, malegislature.gov</a>, read December 23, 2026.</li>
@@ -283,6 +321,7 @@
           <li id="src-10"><a href="https://www.mass.gov/info-details/learn-how-to-get-help-with-filing-for-guardianship">Probate and Family Court, "Learn how to get help with filing for guardianship", mass.gov</a>, read December 23, 2026.</li>
           <li id="src-11"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-408">Massachusetts General Laws chapter 190B, section 5-408, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-12"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-305">Massachusetts General Laws chapter 190B, section 5-305, malegislature.gov</a>, read December 23, 2026.</li>
+          <li id="src-13"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-303">Massachusetts General Laws chapter 190B, section 5-303, malegislature.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-guardianship" aria-label="Start a free plan">
@@ -298,6 +337,82 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Guardianship dates. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      // An answer line in bold, more lines, then a table if there is one. Text only, never markup.
+      // A line can be [words, link text, link address, words].
+      function put(box, lines, heads, rows) {
+        var key = JSON.stringify([lines, rows]);
+        if (box.dataset.said === key) return false;
+        box.dataset.said = key;
+        box.textContent = '';
+        lines.forEach(function (l, i) {
+          var p = box.appendChild(el('p'));
+          if (typeof l === 'string') { p.appendChild(i ? document.createTextNode(l) : el('strong', l)); return; }
+          p.appendChild(document.createTextNode(l[0]));
+          p.appendChild(el('a', l[1])).href = l[2];
+          p.appendChild(document.createTextNode(l[3]));
+        });
+        if (!rows) return true;
+        var t = box.appendChild(el('table')), head = t.appendChild(el('thead')).appendChild(el('tr')), body = t.appendChild(el('tbody'));
+        heads.forEach(function (h) { head.appendChild(el('th', h)).scope = 'col'; });
+        rows.forEach(function (r) {
+          var tr = body.appendChild(el('tr'));
+          tr.appendChild(el('th', r[0])).scope = 'row';
+          tr.appendChild(el('td', r[1]));
+        });
+        return true;
+      }
+      // Whole days in UTC, so a clock change never moves a date.
+      function read(id) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec($(id).value); return m && +m[1] >= 1900 ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3])) : null; }
+      function addDays(d, n) { return new Date(+d + n * 864e5); }
+      // The same day of a later month, or that month's last day when it has no such day.
+      function addMonths(d, n) {
+        var y = d.getUTCFullYear(), m = d.getUTCMonth() + n, last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+        return new Date(Date.UTC(y, m, Math.min(d.getUTCDate(), last)));
+      }
+      function long(d) { return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }); }
+      function today() { var n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); }
+      var FUTURE = 'That date is in the future. Check the year.';
+      function show() {
+        var box = $('gd-answer'), report = $('gd-form').value === '1', paper = report ? 'report' : 'certificate', now = today();
+        var made = read('gd-date'), back = read('gd-return'), named = read('gd-appointed'), lines = ['Dates to put in the calendar'], rows = [], end;
+        if (made > now || named > now) { put(box, [FUTURE]); return false; }
+        if (made) {
+          end = addDays(made, report ? 180 : 30);
+          rows.push([long(end), 'File the petition, or get a new ' + paper + '.']);
+          if (end < now) lines.push('The ' + paper + ' is already too old to file with.');
+        }
+        if (back) {
+          end = addDays(back, -14);
+          rows.push([long(end), 'Someone with no stake in the case has handed your parent the papers.']);
+          if (end < now && back >= now) lines.push('The day to hand over the papers has gone by. If it isn’t done, call the court.');
+        }
+        if (named) {
+          rows.push([long(addDays(named, 60)), 'File the Guardian’s Care Plan/Report (MPC 821).']);
+          lines.push('File the MPC 821 again every year. Ask the court which day it counts from.');
+        }
+        if (!rows.length) { put(box, []); return false; }
+        put(box, lines, ['By', 'What'], rows);
+        return true;
+      }
+      var card = $('gd'), timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      card.addEventListener('input', later);
+      card.addEventListener('change', function () {
+        clearTimeout(timer);
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'guardianship_dates');
+      });
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 

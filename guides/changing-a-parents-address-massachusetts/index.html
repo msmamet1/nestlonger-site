@@ -7,18 +7,18 @@
   <meta name="robots" content="noindex" />
   <meta name="nl-release" content="staged" />
   <meta name="nl-guide" content="paperwork|Changing a parent’s address|Who to tell and by when, what the Post Office won’t forward, and the trap in the car tax bill." />
-  <meta name="description" content="Start with the mail, then the two offices with a deadline: MassHealth in 10 days and the RMV in 30. Who else to tell when a parent moves, and how." />
+  <meta name="description" content="A checklist for when a parent moves: the mail first, then MassHealth in 10 days and the RMV in 30. Who else to tell, how, and one page to print." />
   <link rel="canonical" href="https://www.nestlonger.com/guides/changing-a-parents-address-massachusetts/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.nestlonger.com/guides/changing-a-parents-address-massachusetts/" />
   <meta property="og:title" content="How to change a parent’s address in Massachusetts" />
-  <meta property="og:description" content="Start with the mail, then the two offices with a deadline: MassHealth in 10 days and the RMV in 30. Who else to tell when a parent moves, and how." />
+  <meta property="og:description" content="A checklist for when a parent moves: the mail first, then MassHealth in 10 days and the RMV in 30. Who else to tell, how, and one page to print." />
   <meta property="og:site_name" content="NestLonger" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="How to change a parent’s address in Massachusetts" />
-  <meta name="twitter:description" content="Start with the mail, then the two offices with a deadline: MassHealth in 10 days and the RMV in 30. Who else to tell when a parent moves, and how." />
+  <meta name="twitter:description" content="A checklist for when a parent moves: the mail first, then MassHealth in 10 days and the RMV in 30. Who else to tell, how, and one page to print." />
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -42,7 +42,7 @@
       "@id": "https://www.nestlonger.com/guides/changing-a-parents-address-massachusetts/#webpage",
       "url": "https://www.nestlonger.com/guides/changing-a-parents-address-massachusetts/",
       "name": "How to change a parent’s address in Massachusetts",
-      "description": "Start with the mail, then the two offices with a deadline: MassHealth in 10 days and the RMV in 30. Who else to tell when a parent moves, and how.",
+      "description": "A checklist for when a parent moves: the mail first, then MassHealth in 10 days and the RMV in 30. Who else to tell, how, and one page to print.",
       "isPartOf": {
         "@id": "https://www.nestlonger.com/#website"
       },
@@ -95,6 +95,29 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+    .nl-sheet[hidden] { display: none; }
+    @media print {
+      @page { size: letter; margin: 0.6in; }
+      .nl-sheet-screen { display: none; }
+      .nl-post-body .nl-sheet h4 { margin: 9pt 0 0; font-size: 11pt; line-height: 1.2; color: black; }
+      .nl-post-body .nl-sheet .nl-sheet-only:has(.nl-sheet-fill) { margin: 5pt 0 0; }
+      .nl-post-body .nl-sheet-table { margin-top: 3pt; }
+      .nl-post-body .nl-sheet h3 { margin: 0; }
+      .nl-post-body .nl-sheet-table th, .nl-post-body .nl-sheet-table td { padding: 2pt 5pt; }
+      .nl-sheet-table tr { height: 0.3in; }
+      .nl-sheet-table thead th:first-child { width: 36%; }
+      .nl-post-body .nl-sheet .nl-sheet-end { margin: 5pt 0 0; font-size: 8pt; }
+    }
   </style>
 </head>
 <body id="top">
@@ -143,6 +166,7 @@
             <summary>On this page</summary>
             <ul>
               <li><a href="#who-to-tell">Who to tell, and by when</a></li>
+              <li><a href="#checklist">Print the checklist</a></li>
               <li><a href="#not-forwarded">What the Post Office won’t forward</a></li>
               <li><a href="#for-them">If you’re doing this for them</a></li>
               <li><a href="#car">If your parent has a car</a></li>
@@ -177,6 +201,61 @@
           </div>
           <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
         </aside>
+        <h2 id="checklist">A checklist to work down</h2>
+        <p>Type the day of the move and print it. Or print it blank.</p>
+        <section class="nl-form-card nl-tl nl-sheet" id="sheet-change-of-address" aria-label="Change of address checklist" hidden>
+          <h3 class="nl-sheet-only">Change of address checklist</h3>
+          <div class="nl-sheet-screen">
+          <div class="nl-field" id="ca-move-f">
+            <label class="nl-label" for="ca-move">Day of the move</label>
+            <input class="nl-input" type="date" autocomplete="off" id="ca-move" />
+          </div>
+          <div class="nl-field" id="ca-mh-f">
+            <label class="nl-label" for="ca-mh">Does your parent have MassHealth?</label>
+            <select class="nl-select" id="ca-mh"><option value="0">Yes</option><option value="1">No</option><option value="2">Not sure</option></select>
+          </div>
+          <div class="nl-tl-answer" id="ca-answer" aria-live="polite"></div>
+          </div>
+          <p class="nl-sheet-only">For <span class="nl-sheet-fill" style="width:2.4in"></span>Moving on <span id="ca-day"><span class="nl-sheet-fill" style="width:1.8in"></span></span></p>
+          <p class="nl-sheet-only">New address <span class="nl-sheet-fill" style="width:5.4in"></span></p>
+          <h4 class="nl-sheet-only">First, with a date</h4>
+          <table class="nl-sheet-table">
+            <thead><tr><th scope="col">Who</th><th scope="col">Tell them by</th><th scope="col">Done on</th><th scope="col">Spoke to</th></tr></thead>
+            <tbody>
+                <tr><td>The Post Office</td><td id="ca-by-1">2 weeks before</td><td></td><td></td></tr>
+                <tr id="ca-mh-row"><td>MassHealth, 800-841-2900</td><td id="ca-by-2">10 days after</td><td></td><td></td></tr>
+                <tr><td>The RMV, 857-368-8000</td><td id="ca-by-3">30 days after</td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <h4 class="nl-sheet-only">The same week</h4>
+          <table class="nl-sheet-table">
+            <thead><tr><th scope="col">Who</th><th scope="col">Phone</th><th scope="col">Done on</th><th scope="col">Spoke to</th></tr></thead>
+            <tbody>
+                <tr><td>Social Security, 800-772-1213</td><td></td><td></td><td></td></tr>
+                <tr><td>Bank</td><td></td><td></td><td></td></tr>
+                <tr><td>Pension or retirement account</td><td></td><td></td><td></td></tr>
+                <tr><td>Health insurance</td><td></td><td></td><td></td></tr>
+                <tr><td>Home or renters insurance</td><td></td><td></td><td></td></tr>
+                <tr><td>Car insurance</td><td></td><td></td><td></td></tr>
+                <tr><td>Doctors</td><td></td><td></td><td></td></tr>
+                <tr><td>Pharmacy</td><td></td><td></td><td></td></tr>
+                <tr><td>Credit cards</td><td></td><td></td><td></td></tr>
+                <tr><td>Phone and internet</td><td></td><td></td><td></td></tr>
+                <tr><td>Electricity, gas, oil and water</td><td></td><td></td><td></td></tr>
+                <tr><td>Family lawyer or tax preparer</td><td></td><td></td><td></td></tr>
+                <tr><td></td><td></td><td></td><td></td></tr>
+                <tr><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <p class="nl-sheet-only nl-sheet-end">From nestlonger.com. Medicare takes the new address from Social Security.</p>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-primary" data-print="change-of-address">Print the checklist</button>
+            <button type="button" class="nl-btn nl-btn-ghost" id="ca-clear">Clear it</button>
+          </div>
+        </section>
+        <p>Write down who you spoke to and when. If a bill goes missing in March, that line is what you’ll want.</p>
+        <p>The three dates are from the <a href="https://www.usps.com/manage/forward.htm">Post Office</a>, <a href="https://www.mass.gov/how-to/report-changes-to-masshealth">MassHealth</a> and <a href="https://www.mass.gov/how-to/change-your-address-with-the-rmv">the RMV</a>.<sup><a href="#src-1">[1]</a></sup><sup><a href="#src-2">[2]</a></sup><sup><a href="#src-3">[3]</a></sup> What you type stays on this page.</p>
+
         <h2 id="not-forwarded">What the Post Office won’t forward</h2>
         <p>Forwarding is a safety net, and it has holes. For security, some senders don’t let their mail be forwarded:<sup><a href="#src-1">[1]</a></sup></p>
         <ul>
@@ -259,6 +338,72 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Change of address checklist. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      // An answer line in bold, more lines, then a table if there is one. Text only, never markup.
+      // A line can be [words, link text, link address, words].
+      function put(box, lines, heads, rows) {
+        var key = JSON.stringify([lines, rows]);
+        if (box.dataset.said === key) return false;
+        box.dataset.said = key;
+        box.textContent = '';
+        lines.forEach(function (l, i) {
+          var p = box.appendChild(el('p'));
+          if (typeof l === 'string') { p.appendChild(i ? document.createTextNode(l) : el('strong', l)); return; }
+          p.appendChild(document.createTextNode(l[0]));
+          p.appendChild(el('a', l[1])).href = l[2];
+          p.appendChild(document.createTextNode(l[3]));
+        });
+        if (!rows) return true;
+        var t = box.appendChild(el('table')), head = t.appendChild(el('thead')).appendChild(el('tr')), body = t.appendChild(el('tbody'));
+        heads.forEach(function (h) { head.appendChild(el('th', h)).scope = 'col'; });
+        rows.forEach(function (r) {
+          var tr = body.appendChild(el('tr'));
+          tr.appendChild(el('th', r[0])).scope = 'row';
+          tr.appendChild(el('td', r[1]));
+        });
+        return true;
+      }
+      // Whole days in UTC, so a clock change never moves a date.
+      function read(id) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec($(id).value); return m && +m[1] >= 1900 ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3])) : null; }
+      function addDays(d, n) { return new Date(+d + n * 864e5); }
+      // The same day of a later month, or that month's last day when it has no such day.
+      function addMonths(d, n) {
+        var y = d.getUTCFullYear(), m = d.getUTCMonth() + n, last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+        return new Date(Date.UTC(y, m, Math.min(d.getUTCDate(), last)));
+      }
+      function long(d) { return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }); }
+      function today() { var n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); }
+      var FUTURE = 'That date is in the future. Check the year.';
+      // Days from the move. The Post Office asks for 7 to 10 business days, and 14 days covers ten.
+      var AFTER = [-14, 10, 30], blanks = AFTER.map(function (n, i) { return $('ca-by-' + (i + 1)).textContent; });
+      var card = $('sheet-change-of-address'), day = $('ca-day'), line = day.firstChild, timer;
+      function show() {
+        var box = $('ca-answer'), move = read('ca-move'), no = $('ca-mh').value === '1', now = today();
+        var by = move && AFTER.map(function (n) { return addDays(move, n); });
+        $('ca-mh-row').hidden = no;
+        AFTER.forEach(function (n, i) { $('ca-by-' + (i + 1)).textContent = by ? long(by[i]) : blanks[i]; });
+        day.replaceChildren(move ? el('strong', long(move)) : line);
+        if (!move) { put(box, []); return; }
+        var lines = ['Your dates'], rows = [[long(by[0]), 'The Post Office, so the mail follows from day one']];
+        if (!no) rows.push([long(by[1]), 'MassHealth']);
+        rows.push([long(by[2]), 'The RMV']);
+        if (by[0] < now && move >= now) lines.push('The Post Office day has gone by. File it today.');
+        put(box, lines, ['By', 'Who'], rows);
+      }
+      card.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(show, 500); });
+      card.addEventListener('change', function () { clearTimeout(timer); show(); }); // at once, so Print has the new dates
+      $('ca-clear').addEventListener('click', function () { $('ca-move').value = ''; $('ca-mh').value = '0'; show(); $('ca-move').focus(); });
+      show();
+      card.hidden = false;
+    })();
+  </script>
+
+  <script src="../../assets/print-sheets.js?v=4b63049f1e"></script>
 
   </main>
 

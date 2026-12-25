@@ -86,6 +86,18 @@
   ]
 }
   </script>
+  <style>
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -178,9 +190,32 @@
         <ol>
           <li>The person the court appoints to settle the estate, called the personal representative, sends MassHealth a copy of the probate petition and the death certificate by certified mail: MassHealth Estate Recovery Unit, P.O. Box 15205, Worcester, MA 01615-0205.<sup><a href="#src-1">[1]</a></sup></li>
           <li>MassHealth sends back a Notice of Claim with the amount. Ask for the billing records behind it.<sup><a href="#src-1">[1]</a></sup></li>
-          <li><strong>Answer within 60 days.</strong> To dispute the amount, or ask for a delay or a waiver, write by certified mail within 60 days of the notice. After that the claim stands as filed.<sup><a href="#src-1">[1]</a></sup></li>
+          <li><strong>Answer within 60 days.</strong> To dispute the amount, or ask for a delay or a waiver, write by certified mail within 60 days of the notice. After that the claim stands as filed. Here is <a href="#answer-by">how to find your day</a>.<sup><a href="#src-1">[1]</a></sup></li>
           <li>Only the personal representative can do this, so heirs who may qualify should tell them right away.<sup><a href="#src-1">[1]</a></sup></li>
         </ol>
+
+        <h2 id="answer-by">The day you have to answer by</h2>
+        <p>Look for the date printed on the Notice of Claim.</p>
+        <section class="nl-form-card nl-tl" id="cd" aria-label="The day you have to answer by" hidden>
+          <div class="nl-field" id="cd-notice-f">
+            <label class="nl-label" for="cd-notice">Date on the Notice of Claim</label>
+            <input class="nl-input" type="date" autocomplete="off" id="cd-notice" />
+          </div>
+          <div class="nl-field" id="cd-bond-f">
+            <label class="nl-label" for="cd-bond">Date the court approved the bond, if you know it</label>
+            <input class="nl-input" type="date" autocomplete="off" id="cd-bond" aria-describedby="cd-bond-h" />
+            <p class="nl-field-help" id="cd-bond-h">It’s on the court’s papers appointing the personal representative.</p>
+          </div>
+          <div class="nl-tl-answer" id="cd-answer" aria-live="polite"></div>
+        </section>
+        <p><strong>What to send,</strong> by certified mail, if any of these fits:<sup><a href="#src-1">[1]</a></sup></p>
+        <ul>
+          <li>“We dispute the amount.” Ask for the billing records if you don’t have them.</li>
+          <li>“We ask for a deferral.” Say who survives your parent.</li>
+          <li>“We ask for a hardship waiver.” Name the heir and <a href="#waivers">the waiver</a>.</li>
+        </ul>
+        <p>MassHealth’s FAQ gives the 60 days two ways: from the day you got the notice, and from the date on it. We count from the date on it, because it comes first. The dates are from <a href="https://www.mass.gov/doc/estate-recovery-frequently-asked-questions/download">MassHealth’s estate recovery FAQ</a>.<sup><a href="#src-1">[1]</a></sup> What you type stays on this page.</p>
+
         <h2 id="call">Who to call</h2>
         <ul>
           <li><strong>General questions:</strong> MassHealth, <a href="tel:+18008412900">800-841-2900</a>.<sup><a href="#src-1">[1]</a></sup></li>
@@ -230,7 +265,7 @@
       <div class="nl-post-sources">
         <h2>Sources</h2>
         <ol>
-          <li id="src-1"><a href="https://www.mass.gov/doc/estate-recovery-frequently-asked-questions/download">MassHealth, "MassHealth Estate Recovery FAQs" (PDF), mass.gov</a>, read December 23, 2026.</li>
+          <li id="src-1"><a href="https://www.mass.gov/doc/estate-recovery-frequently-asked-questions/download">MassHealth, "MassHealth Estate Recovery FAQs" (PDF), mass.gov</a>, read December 25, 2026.</li>
           <li id="src-2"><a href="https://www.mass.gov/info-details/massachusetts-medicaid-estate-recovery">MassHealth, "Massachusetts Medicaid Estate Recovery", mass.gov</a>, read December 23, 2026.</li>
         </ol>
       </div>
@@ -247,6 +282,77 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Estate claim dates. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      // An answer line in bold, more lines, then a table if there is one. Text only, never markup.
+      // A line can be [words, link text, link address, words].
+      function put(box, lines, heads, rows) {
+        var key = JSON.stringify([lines, rows]);
+        if (box.dataset.said === key) return false;
+        box.dataset.said = key;
+        box.textContent = '';
+        lines.forEach(function (l, i) {
+          var p = box.appendChild(el('p'));
+          if (typeof l === 'string') { p.appendChild(i ? document.createTextNode(l) : el('strong', l)); return; }
+          p.appendChild(document.createTextNode(l[0]));
+          p.appendChild(el('a', l[1])).href = l[2];
+          p.appendChild(document.createTextNode(l[3]));
+        });
+        if (!rows) return true;
+        var t = box.appendChild(el('table')), head = t.appendChild(el('thead')).appendChild(el('tr')), body = t.appendChild(el('tbody'));
+        heads.forEach(function (h) { head.appendChild(el('th', h)).scope = 'col'; });
+        rows.forEach(function (r) {
+          var tr = body.appendChild(el('tr'));
+          tr.appendChild(el('th', r[0])).scope = 'row';
+          tr.appendChild(el('td', r[1]));
+        });
+        return true;
+      }
+      // Whole days in UTC, so a clock change never moves a date.
+      function read(id) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec($(id).value); return m && +m[1] >= 1900 ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3])) : null; }
+      function addDays(d, n) { return new Date(+d + n * 864e5); }
+      // The same day of a later month, or that month's last day when it has no such day.
+      function addMonths(d, n) {
+        var y = d.getUTCFullYear(), m = d.getUTCMonth() + n, last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+        return new Date(Date.UTC(y, m, Math.min(d.getUTCDate(), last)));
+      }
+      function long(d) { return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }); }
+      function today() { var n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); }
+      var FUTURE = 'That date is in the future. Check the year.';
+      // MassHealth's FAQ: 60 days from the notice, and interest from four months and 60 days after the bond.
+      function show() {
+        var box = $('cd-answer'), notice = read('cd-notice'), bond = read('cd-bond'), now = today(), lines = [], end;
+        if (!notice && !bond) { put(box, []); return false; }
+        if (notice > now || bond > now) { put(box, [FUTURE]); return false; }
+        if (notice) {
+          end = addDays(notice, 60);
+          if (end < now) lines.push('The 60 days ended on ' + long(end) + '.', 'With no answer by then, the claim stands as filed. Call a lawyer before you pay it.');
+          else lines.push('Answer by ' + long(end) + '.', 'Mail it a week early, and keep the receipt.');
+        }
+        if (bond) {
+          end = addDays(addMonths(bond, 4), 60);
+          lines.push(end < now ? 'Interest started after ' + long(end) + ' if the claim wasn’t paid by then.' : 'Interest starts if the claim isn’t paid by ' + long(end) + '.');
+        }
+        put(box, lines);
+        return true;
+      }
+      var card = $('cd'), timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      card.addEventListener('input', later);
+      card.addEventListener('change', function () {
+        clearTimeout(timer);
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'claim_dates');
+      });
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 

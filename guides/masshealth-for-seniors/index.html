@@ -93,6 +93,18 @@
   ]
 }
   </script>
+  <style>
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -142,6 +154,7 @@
               <li><a href="#limits">The 2027 limits</a></li>
               <li><a href="#counts">What counts</a></li>
               <li><a href="#over">If your parent is over the limit</a></li>
+              <li><a href="#deductible">Work out the deductible</a></li>
               <li><a href="#apply">How to apply</a></li>
               <li><a href="#your-town">Who to call in your town</a></li>
               <li><a href="#common-questions">Questions</a></li>
@@ -156,7 +169,7 @@
           <thead><tr><th scope="col"></th><th scope="col">One person</th><th scope="col">Married couple living together</th></tr></thead>
           <tbody>
             <tr><th scope="row">Countable assets</th><td>$2,000 or less<sup><a href="#src-1">[1]</a></sup></td><td>$3,000 or less<sup><a href="#src-1">[1]</a></sup></td></tr>
-            <tr><th scope="row">Countable income a month, through February 2027</th><td>$1,330 or less<sup><a href="#src-2">[2]</a></sup></td><td>$1,804 or less<sup><a href="#src-2">[2]</a></sup></td></tr>
+            <tr><th scope="row">Countable income a month, through February 2027</th><td><span id="line-one">$1,330</span> or less<sup><a href="#src-2">[2]</a></sup></td><td><span id="line-couple">$1,804</span> or less<sup><a href="#src-2">[2]</a></sup></td></tr>
           </tbody>
         </table>
         <p>The income line is 100% of the federal poverty level, from the state’s sheet that took effect March 1, 2026. The next one is expected March 1, 2027. The sheet says its figures are rounded and may differ from the ones used to decide a case.<sup><a href="#src-2">[2]</a></sup> The rule is for MassHealth Standard.<sup><a href="#src-1">[1]</a></sup></p>
@@ -186,8 +199,37 @@
         <p><strong>The house.</strong> The rule counts all real estate your parent and their spouse own, “with the exception of the principal place of residence.”<sup><a href="#src-3">[3]</a></sup> For nursing home and other long-term care there is also a limit on home equity: the federal maximum is $1,172,000 in 2027.<sup><a href="#src-9">[9]</a></sup> MassHealth’s own page still showed the 2026 figure, $1,130,000, on December 24, 2026.<sup><a href="#src-4">[4]</a></sup> What can happen to the house later is a separate question: see <a href="../masshealth-estate-recovery/">MassHealth estate recovery</a>.</p>
 
         <h2 id="over">If your parent is over the limit</h2>
-        <p>Being over isn’t always the end of it. The rule says a person may still become eligible by reducing assets, by meeting a deductible, or both.<sup><a href="#src-1">[1]</a></sup> The deductible is an amount of medical bills, worked out over six months from the income that is over the line.<sup><a href="#src-3">[3]</a></sup> Ask before you spend or give anything away: a gift can count against your parent if they later need long-term care. Here is <a href="../../paying-for-it.html#faq-what-is-the-masshealth-look-back-period">how the look-back period works</a>.</p>
+        <p>Being over isn’t always the end of it. The rule says a person may still become eligible by reducing assets, by meeting a deductible, or both.<sup><a href="#src-1">[1]</a></sup> The deductible is an amount of medical bills, worked out over six months, and <a href="#deductible">it can be bigger than you’d think</a>.<sup><a href="#src-3">[3]</a></sup> Ask before you spend or give anything away: a gift can count against your parent if they later need long-term care. Here is <a href="../../paying-for-it.html#faq-what-is-the-masshealth-look-back-period">how the look-back period works</a>.</p>
         <p>The <a href="../../paying-for-it.html#faq-what-is-the-medicare-savings-program-in-massachusetts">Medicare Savings Programs</a> have had no asset limit since March 1, 2024, so savings alone don’t rule them out.<sup><a href="#src-4">[4]</a></sup></p>
+
+        <h2 id="deductible">The six-month deductible, worked out</h2>
+        <p>The number surprises people. The deductible isn’t measured from the income line. It’s measured from <a href="https://www.mass.gov/doc/130-cmr-520000-masshealth-financial-eligibility-0/download">a much lower one, $522 a month</a> for one person and $650 for a couple, and then multiplied by six.<sup><a href="#src-3">[3]</a></sup></p>
+        <section class="nl-form-card nl-tl" id="md" aria-label="The six-month deductible, worked out" hidden>
+          <div class="nl-field" id="md-who-f">
+            <label class="nl-label" for="md-who">Who is applying?</label>
+            <select class="nl-select" id="md-who"><option value="0">One person</option><option value="1">A married couple living together</option></select>
+          </div>
+          <div class="nl-field" id="md-income-f">
+            <label class="nl-label" for="md-income">Income a month, before anything is taken out</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="md-income" aria-describedby="md-income-h" />
+            <p class="nl-field-help" id="md-income-h">Social Security, pensions, rent and interest. Leave out pay from a job.</p>
+          </div>
+          <div class="nl-field" id="md-prem-f">
+            <label class="nl-label" for="md-prem">Health insurance premiums a month</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="md-prem" aria-describedby="md-prem-h" />
+            <p class="nl-field-help" id="md-prem-h">What your parent pays for Medicare Part B, a Medigap plan or a drug plan. Leave out any the state already pays. Put 0 if there are none. <!-- claim-ok: tells the reader what to type, no coverage claim --></p>
+          </div>
+          <div class="nl-tl-answer" id="md-answer" aria-live="polite"></div>
+        </section>
+        <p><strong>Which bills count.</strong> They have to be bills nobody else will pay, and either still owed or paid in the same six months.<sup><a href="#src-3">[3]</a></sup></p>
+        <ul>
+          <li>Medicare and other health insurance premiums, six months’ worth</li>
+          <li>Deductibles and copays</li>
+          <li>Care that MassHealth doesn’t cover but state law recognizes as medical</li> <!-- claim-ok: 130 CMR 520.032(B), which bills count, cited above -->
+          <li>Care that it does cover</li>
+        </ul>
+        <p>MassHealth doesn’t pay the bills you use to get there. They stay yours. Room and board, massage and special diets don’t count.<sup><a href="#src-3">[3]</a></sup></p>
+        <p><strong>Two things can change the number.</strong> A parent 65 or older who needs personal care attendant services can have a bigger deduction. Income from a job is counted differently.<sup><a href="#src-3">[3]</a></sup> This is the state’s sum, not its decision: MassHealth works out each case, and assets still have to be within the limit. A SHINE counselor can go through it with you, free.<sup><a href="#src-8">[8]</a></sup> What you type stays on this page.</p>
 
         <h2 id="apply">How to apply</h2>
         <ol>
@@ -264,8 +306,8 @@
         <h2>Sources</h2>
         <ol>
           <li id="src-1"><a href="https://www.mass.gov/doc/130-cmr-519000-masshealth-coverage-types-4/download">MassHealth, coverage types, 130 CMR 519.000 (PDF, revised February 13, 2026), mass.gov</a>, read December 23, 2026.</li>
-          <li id="src-2"><a href="https://www.mass.gov/doc/2026-masshealth-income-standards-and-federal-poverty-guidelines-0/download">MassHealth, "2026 MassHealth Income Standards and Federal Poverty Guidelines" (PDF), effective March 1, 2026, mass.gov</a>, read December 23, 2026.</li>
-          <li id="src-3"><a href="https://www.mass.gov/doc/130-cmr-520000-masshealth-financial-eligibility-0/download">MassHealth, financial eligibility, 130 CMR 520.000 (PDF), mass.gov</a>, read December 23, 2026.</li>
+          <li id="src-2"><a href="https://www.mass.gov/doc/2026-masshealth-income-standards-and-federal-poverty-guidelines-0/download">MassHealth, "2026 MassHealth Income Standards and Federal Poverty Guidelines" (PDF), effective March 1, 2026, mass.gov</a>, read December 25, 2026.</li>
+          <li id="src-3"><a href="https://www.mass.gov/doc/130-cmr-520000-masshealth-financial-eligibility-0/download">MassHealth, financial eligibility, 130 CMR 520.000 (PDF), mass.gov</a>, read December 25, 2026.</li>
           <li id="src-4"><a href="https://www.mass.gov/info-details/program-financial-guidelines-for-certain-masshealth-applicants-and-members">MassHealth, "Program financial guidelines for certain MassHealth applicants and members", mass.gov</a>, read December 23, 2026.</li>
           <li id="src-5"><a href="https://www.mass.gov/how-to/apply-for-masshealth-coverage-for-seniors-and-people-of-any-age-who-need-long-term-care-services">MassHealth, "Apply for MassHealth coverage for seniors and people of any age who need long-term-care services", mass.gov</a>, read December 23, 2026.</li>
           <li id="src-6"><a href="https://www.mass.gov/doc/application-for-health-coverage-for-seniors-and-people-needing-long-term-care-services/download">MassHealth, "Application for Health Coverage for Seniors and People Needing Long-Term-Care Services" (SACA-2, PDF, August 2026), mass.gov</a>, read December 23, 2026.</li>
@@ -287,6 +329,75 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // MassHealth deductible sum. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      // An answer line in bold, more lines, then a table if there is one. Text only, never markup.
+      // A line can be [words, link text, link address, words].
+      function put(box, lines, heads, rows) {
+        var key = JSON.stringify([lines, rows]);
+        if (box.dataset.said === key) return false;
+        box.dataset.said = key;
+        box.textContent = '';
+        lines.forEach(function (l, i) {
+          var p = box.appendChild(el('p'));
+          if (typeof l === 'string') { p.appendChild(i ? document.createTextNode(l) : el('strong', l)); return; }
+          p.appendChild(document.createTextNode(l[0]));
+          p.appendChild(el('a', l[1])).href = l[2];
+          p.appendChild(document.createTextNode(l[3]));
+        });
+        if (!rows) return true;
+        var t = box.appendChild(el('table')), head = t.appendChild(el('thead')).appendChild(el('tr')), body = t.appendChild(el('tbody'));
+        heads.forEach(function (h) { head.appendChild(el('th', h)).scope = 'col'; });
+        rows.forEach(function (r) {
+          var tr = body.appendChild(el('tr'));
+          tr.appendChild(el('th', r[0])).scope = 'row';
+          tr.appendChild(el('td', r[1]));
+        });
+        return true;
+      }
+      // An empty box is null, anything that isn't a plain amount is NaN.
+      function num(id) {
+        var input = $(id), t = input.value.replace(/[$,%\s]/g, ''), n = t === '' ? null : /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+        if (n !== n) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+        return n;
+      }
+      function bad(list) { return list.some(function (n) { return n !== n; }); }
+      function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      var NOT_NUMBERS = 'Numbers only, please.';
+      // 130 CMR 520.013 and 520.030: $20 off, then what is over the standard, times six.
+      // The income lines come from the table in #limits, so March's change is one edit.
+      var STANDARD = [522, 650], LINE = ['line-one', 'line-couple'].map(function (id) { return +$(id).textContent.replace(/[$,]/g, ''); });
+      function show() {
+        var box = $('md-answer'), who = +$('md-who').value, income = num('md-income'), prem = num('md-prem');
+        if (bad([income, prem])) { put(box, [NOT_NUMBERS]); return false; }
+        if (income === null) { put(box, []); return false; }
+        var counts = Math.max(0, income - 20);
+        if (counts <= LINE[who]) {
+          put(box, ['That’s at or under the income line, so there’s no deductible to work out.', 'Countable income is ' + usd(counts) + ' a month, after the state’s $20 deduction. The line is ' + usd(LINE[who]) + '.']);
+          return true;
+        }
+        var over = counts - STANDARD[who], sum = over * 6, paid = prem * 6, lines = ['The deductible is about ' + usd(sum) + ' for six months.'];
+        if (paid) lines.push(paid >= sum ? 'Six months of premiums, ' + usd(paid) + ', would cover it.' : 'Six months of premiums is ' + usd(paid) + '. That leaves ' + usd(sum - paid) + ' in other bills.');
+        put(box, lines, ['Step', 'Amount'], [['Income a month, less the state’s $20', usd(counts)], ['Less the deductible standard', usd(STANDARD[who])], ['Over it, each month', usd(over)], ['Times six', usd(sum)]]);
+        return true;
+      }
+      var card = $('md'), timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      card.addEventListener('input', later);
+      card.addEventListener('change', function () {
+        clearTimeout(timer);
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'deductible_sum');
+      });
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 
