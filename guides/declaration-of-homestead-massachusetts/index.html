@@ -113,6 +113,15 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer > :last-child { margin-bottom: 0; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
   </style>
 </head>
 <body id="top">
@@ -161,6 +170,7 @@
             <summary>On this page</summary>
             <ul>
               <li><a href="#compare">The three kinds</a></li>
+              <li><a href="#amount">How much is guarded</a></li>
               <li><a href="#file">How to file</a></li>
               <li><a href="#limits">What it doesn’t stop</a></li>
               <li><a href="#changes">When to look again</a></li>
@@ -195,6 +205,26 @@
           </div>
           <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
         </aside>
+        <h2 id="amount">How much is guarded?</h2>
+        <p>Three answers, from the law’s own sums.<sup><a href="#src-1">[1]</a></sup></p>
+        <section class="nl-form-card nl-tl" id="hs" aria-label="How much is guarded" hidden>
+          <div class="nl-field">
+            <label class="nl-label" for="hs-filed">Has a declaration been filed?</label>
+            <select class="nl-select" id="hs-filed"><option value="">Choose one</option><option value="0">No</option><option value="1">Yes, or about to</option></select>
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="hs-own">Who owns it and lives there?</label>
+            <select class="nl-select" id="hs-own" aria-describedby="hs-own-h"><option value="">Choose one</option><option value="0">One person</option><option value="1">Two people, owning it jointly</option><option value="2">Two people, each with their own share</option></select>
+            <p class="nl-field-help" id="hs-own-h">The deed says “joint tenants” or “tenants by the entirety” for jointly, and “tenants in common” for shares.</p>
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="hs-count">How many of them are 62 or older, or have a disability?</label>
+            <select class="nl-select" id="hs-count"><option value="">Choose one</option><option value="0">None</option><option value="1">One</option><option value="2">Two</option></select>
+          </div>
+          <div class="nl-tl-answer" id="hs-answer" aria-live="polite"></div>
+        </section>
+        <p>The amount is a ceiling on what’s guarded, not a payment. A mortgage, a tax bill and some other debts <a href="#limits">still get through</a>. For a house in a trust, ask a lawyer how the shares count. What you type stays on this page.</p>
+
         <h2 id="file">How to file</h2>
         <ol>
           <li><strong>Check whether there is one already.</strong> Search your parent’s name at the registry of deeds. A refinance doesn’t mean filing again.<sup><a href="#src-6">[6]</a></sup></li>
@@ -284,8 +314,8 @@
       <div class="nl-post-sources">
         <h2>Sources</h2>
         <ol>
-          <li id="src-1"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter188/Section1">Massachusetts General Laws chapter 188, section 1, malegislature.gov</a>, read December 23, 2026.</li>
-          <li id="src-2"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter188/Section2">Massachusetts General Laws chapter 188, section 2, as amended June 12, 2026, malegislature.gov</a>, read December 23, 2026.</li>
+          <li id="src-1"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter188/Section1">Massachusetts General Laws chapter 188, section 1, malegislature.gov</a>, read December 25, 2026.</li>
+          <li id="src-2"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter188/Section2">Massachusetts General Laws chapter 188, section 2, as amended June 12, 2026, malegislature.gov</a>, read December 25, 2026.</li>
           <li id="src-3"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter188/Section3">Massachusetts General Laws chapter 188, section 3, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-4"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter188/Section4">Massachusetts General Laws chapter 188, section 4, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-5"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter188/Section5">Massachusetts General Laws chapter 188, section 5, malegislature.gov</a>, read December 23, 2026.</li>
@@ -308,6 +338,62 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Homestead amount. Nothing chosen here is stored or sent.
+    (function () {
+      // M.G.L. c. 188 s. 1, "Automatic" and "Declared homestead exemption", read December 25, 2026.
+      var AUTO = 125000, FULL = 1000000, MIXED = 250000;
+      var card = document.getElementById('hs'), box = document.getElementById('hs-answer');
+      var $ = function (id) { return document.getElementById(id); };
+      // Each line is [bold part, plain part]. Text only, never markup.
+      function say(lines) {
+        var text = JSON.stringify(lines);
+        if (box.dataset.said === text) return;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l) {
+          var p = document.createElement('p');
+          if (l[0]) p.appendChild(document.createElement('strong')).textContent = l[0];
+          p.appendChild(document.createTextNode(l[1] || ''));
+          box.appendChild(p);
+        });
+      }
+      function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      var filed = $('hs-filed'), own = $('hs-own'), count = $('hs-count'), two = count.options[3];
+      function show() {
+        var one = own.value === '0';
+        if (one && two.parentNode) { if (two.selected) count.value = '1'; two.remove(); }
+        if (!one && !two.parentNode) count.add(two);
+        if (filed.value === '' || own.value === '' || (filed.value === '1' && count.value === '')) { say([]); return false; }
+        if (filed.value === '0') {
+          var plain = [[usd(AUTO) + (one ? ',' : ' between them,') + ' without filing.']];
+          if (own.value === '2') plain.push(['', 'Owners with their own shares split it by those shares.']);
+          plain.push(['', 'Filing a declaration raises it to ' + usd(FULL) + ' or more.']);
+          say(plain);
+          return true;
+        }
+        var n = +count.value, lines;
+        if (one) lines = [['Up to ' + usd(FULL) + '.'], ['', 'For one owner, the amount is the same at any age.']];
+        else if (own.value === '1') {
+          lines = [['Up to ' + usd(n ? FULL * n + (n === 1 ? MIXED : 0) : FULL) + ' for the two of them together.']];
+          if (n === 1) lines.push(['', 'Neither owner alone can claim more than ' + usd(FULL) + '.']);
+        } else lines = [[n === 1 ? 'Up to ' + usd(FULL) + ' for the one who qualifies, and up to ' + usd(FULL / 2) + ' for the other.' : 'Up to ' + usd(n ? FULL : FULL / 2) + ' each.']];
+        if (n && !one) lines.push(['', 'That counts only if each one who qualifies files as 62 or older, or as having a disability.']);
+        say(lines);
+        return true;
+      }
+      var sent;
+      function settle() {
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'homestead_amount');
+      }
+      card.addEventListener('change', settle);
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 

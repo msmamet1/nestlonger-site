@@ -94,6 +94,35 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer > :last-child { margin-bottom: 0; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+    .nl-tl .nl-plan-cta-btns { margin-top: var(--nl-space-m); }
+    .nl-tl-paper { display: none; }
+    .nl-hc-blank { display: inline-block; height: 0.2in; border-bottom: 1px solid #777; }
+    @media print {
+      @page { margin: 0.6in; }
+      .nl-tl .nl-tl-screen, .nl-tl .nl-plan-cta-btns { display: none; }
+      .nl-tl .nl-tl-paper { display: block; }
+      .nl-post-body .nl-tl-paper h3 { margin: 0 0 6pt; font-family: var(--nl-font-serif); font-size: 18pt; font-weight: 400; }
+      .nl-post-body .nl-tl-paper h4 { margin: 9pt 0 3pt; font-family: var(--nl-font-sans); font-size: 11.5pt; font-weight: 600; break-after: avoid; }
+      .nl-post-body .nl-tl-paper table { table-layout: fixed; width: 100%; margin: 0; }
+      .nl-post-body .nl-tl-paper th, .nl-post-body .nl-tl-paper td { border: 1px solid #777; padding: 3pt 5pt; font-size: 10.5pt; line-height: 1.25; vertical-align: middle; }
+      .nl-post-body .nl-tl-paper th { width: 36%; background: none; }
+      .nl-tl-paper tr { height: 0.39in; break-inside: avoid; }
+      .nl-post-body .nl-tl-paper p { margin: 0 0 5pt; font-size: 10.5pt; line-height: 1.35; }
+      .nl-hc-print { background: white; }
+      .nl-hc-print .nl-eyebrow, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
+      .nl-hc-print .nl-post-body > :not(.is-printing) { display: none !important; }
+      .nl-hc-print .nl-blog, .nl-hc-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
+      .nl-hc-print .nl-tl { margin: 0; border: 0; padding: 0; background: white; }
+    }
   </style>
 </head>
 <body id="top">
@@ -197,12 +226,65 @@
         <h2 id="get-ready">Get ready for the first one</h2>
         <p>Do this once and it works every time after.</p>
         <ul>
-          <li><strong>One page about the day.</strong> When they get up, what they eat, what they like to be called, what settles them.</li>
+          <li><strong>One page about the day.</strong> When they get up, what they eat, what they like to be called, what settles them. <a href="#about-them">Here is one to print</a>.</li>
           <li><strong>The medicines.</strong> Print the <a href="../medication-list/">medicine list</a> and leave it on the counter.</li>
           <li><strong>The numbers.</strong> You, the doctor, a neighbor, and one relative who can come over.</li>
           <li><strong>The papers.</strong> Where the <a href="../../paperwork.html">health care proxy</a> is.</li>
           <li><strong>A trial run.</strong> Stay home for the first visit and let the other person do the work.</li>
         </ul>
+
+        <h3 id="about-them">The page about them</h3>
+        <p>For an aide, a neighbor, a day program or a hospital nurse. Print it, fill it in once, and leave a copy on the counter.</p>
+        <section class="nl-form-card nl-tl" id="at" aria-label="The page about them">
+          <div class="nl-tl-screen">
+            <p><strong>What’s on it</strong></p>
+            <ul>
+              <li>What they like to be called</li>
+              <li>The day: getting up, meals, rest, bed</li>
+              <li>What they do alone, and where they need a hand</li>
+              <li>What settles them, and what upsets them</li>
+              <li>Hearing, glasses, teeth, walker: where each one is kept</li>
+              <li>Who to call, in order</li>
+            </ul>
+          </div>
+          <div class="nl-tl-paper">
+            <h3>About <span class="nl-hc-blank" style="width:3.4in"></span></h3>
+            <p>Likes to be called <span class="nl-hc-blank" style="width:2in"></span> Speaks <span class="nl-hc-blank" style="width:1.9in"></span></p>
+            <h4>The day</h4>
+            <table><tbody>
+              <tr><th scope="row">Gets up at, and how it goes</th><td></td></tr>
+              <tr><th scope="row">Breakfast</th><td></td></tr>
+              <tr><th scope="row">Lunch</th><td></td></tr>
+              <tr><th scope="row">Naps, walks, TV, visitors</th><td></td></tr>
+              <tr><th scope="row">Supper</th><td></td></tr>
+              <tr><th scope="row">Bed, and the night</th><td></td></tr>
+            </tbody></table>
+            <h4>What they do alone, and where they need a hand</h4>
+            <table><tbody>
+              <tr><th scope="row">Walking and stairs</th><td></td></tr>
+              <tr><th scope="row">The bathroom</th><td></td></tr>
+              <tr><th scope="row">Washing and dressing</th><td></td></tr>
+              <tr><th scope="row">Eating and drinking</th><td></td></tr>
+            </tbody></table>
+            <h4>What helps</h4>
+            <table><tbody>
+              <tr><th scope="row">What settles them</th><td></td></tr>
+              <tr><th scope="row">What upsets them</th><td></td></tr>
+              <tr><th scope="row">Good things to talk about</th><td></td></tr>
+              <tr><th scope="row">Where the glasses, hearing aids, teeth and walker are</th><td></td></tr>
+            </tbody></table>
+            <h4>Who to call, in order</h4>
+            <p>1. <span class="nl-hc-blank" style="width:3.4in"></span> <span class="nl-hc-blank" style="width:2.4in"></span></p>
+            <p>2. <span class="nl-hc-blank" style="width:3.4in"></span> <span class="nl-hc-blank" style="width:2.4in"></span></p>
+            <p>3. <span class="nl-hc-blank" style="width:3.4in"></span> <span class="nl-hc-blank" style="width:2.4in"></span></p>
+            <p>Medicines and allergies: see the medicine list. Emergency: 911.</p>
+            <p>From nestlonger.com. Date filled in <span class="nl-hc-blank" style="width:1.2in"></span></p>
+          </div>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-primary" id="at-print">Print the page</button>
+          </div>
+        </section>
+        <p>Fill it in with your parent if you can. The medicines go on <a href="../medication-list/">their own list</a>, so the two can be kept up to date apart.</p>
 
         <h2 id="asking">If it’s hard to ask your family</h2>
         <p>The National Institute on Aging suggests asking for a small thing first, sending a text if asking in person is too much, and matching the job to the person.<sup><a href="#src-2">[2]</a></sup> When someone offers, have the answer ready: “Thanks for asking. Here’s what you can do.”<sup><a href="#src-2">[2]</a></sup></p>
@@ -286,6 +368,25 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // The page about them. It is filled in by hand: nothing is typed, stored or sent.
+    (function () {
+      var sheet = document.getElementById('at'), print = document.getElementById('at-print');
+      print.parentNode.hidden = false;
+      function clearPrint() { document.body.classList.remove('nl-hc-print'); sheet.classList.remove('is-printing'); }
+      print.addEventListener('click', function () {
+        sheet.classList.add('is-printing');
+        document.body.classList.add('nl-hc-print');
+        if (window.gtag) gtag('event', 'sheet_print', { sheet: 'about-them' });
+        window.print();
+      });
+      // Off again at the next touch or key, not at afterprint: a phone can send that before
+      // its print preview is drawn, and the preview would show the page instead.
+      document.addEventListener('pointerdown', clearPrint);
+      document.addEventListener('keydown', clearPrint);
+    })();
+  </script>
 
   </main>
 

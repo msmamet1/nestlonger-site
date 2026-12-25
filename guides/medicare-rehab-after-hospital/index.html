@@ -88,6 +88,17 @@
   ]
 }
   </script>
+  <style>
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer > :last-child { margin-bottom: 0; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -136,6 +147,7 @@
             <ul>
               <li><a href="#ask-today">Ask this on the ward today</a></li>
               <li><a href="#cost">What each day costs</a></li>
+              <li><a href="#stay-cost">Add up a stay</a></li>
               <li><a href="#limit">100 days is a limit</a></li>
               <li><a href="#rehab-hospital">A rehab hospital</a></li>
               <li><a href="#stroke">If it was a stroke</a></li>
@@ -161,6 +173,21 @@
         </table>
         <p>Your parent doesn’t owe that deductible again if they already paid it for the hospital stay in the same benefit period.<sup><a href="#src-1">[1]</a></sup></p>
         <p>A benefit period starts the day they are admitted. It ends after 60 days in a row with no inpatient hospital care and no skilled care in a facility.<sup><a href="#src-1">[1]</a></sup></p>
+        <h3 id="stay-cost">Add up a stay</h3>
+        <p>Day 21 is when the daily amount starts. Find the date.</p>
+        <section class="nl-form-card nl-tl" id="sc" aria-label="Add up a stay" hidden>
+          <div class="nl-field">
+            <label class="nl-label" for="sc-start">First day in the rehab facility</label>
+            <input class="nl-input" type="date" autocomplete="off" id="sc-start" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="sc-days">How many days they might stay</label>
+            <input class="nl-input" type="text" inputmode="numeric" autocomplete="off" id="sc-days" aria-describedby="sc-days-h" />
+            <p class="nl-field-help" id="sc-days-h">This stay only. If they had rehab days earlier in the same benefit period, day 21 comes sooner. Ask the facility for the count.</p>
+          </div>
+          <div class="nl-tl-answer" id="sc-answer" aria-live="polite"></div>
+        </section>
+        <p>This is Original Medicare’s published daily amount, at the figures in the table above,<sup><a href="#src-1">[1]</a></sup> with each day at its own year’s figure.<sup><a href="#src-7">[7]</a></sup> It takes days 1 to 20 as $0 because the deductible was paid for the hospital stay. A Medicare Advantage plan sets its own amounts, so call the plan. Other coverage your parent has can change what they pay. What you type stays on this page.</p> <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 -->
                 <aside class="nl-post-cta nl-plan-start" data-plan="mid" data-src="guide-medicare-rehab" aria-label="Start a free plan">
                   <div class="nl-post-cta-h">Who are you asking about?</div>
                   <div class="nl-start-tiles">
@@ -259,12 +286,13 @@
       <div class="nl-post-sources">
         <h2>Sources</h2>
         <ol>
-          <li id="src-1"><a href="https://www.medicare.gov/coverage/skilled-nursing-facility-care">Medicare, “Skilled nursing facility care,” medicare.gov</a>, read December 24, 2026.</li>
+          <li id="src-1"><a href="https://www.medicare.gov/coverage/skilled-nursing-facility-care">Medicare, “Skilled nursing facility care,” medicare.gov</a>, read December 25, 2026.</li>
           <li id="src-2"><a href="https://www.medicare.gov/coverage/inpatient-rehabilitation-care">Medicare, “Inpatient rehabilitation care,” medicare.gov</a>, read December 24, 2026.</li>
           <li id="src-3"><a href="https://www.stroke.cindrr.research.va.gov/en/fact_sheet_library/stroke_rehabilitation.asp">Department of Veterans Affairs, RESCUE stroke caregiver library, “Stroke Rehabilitation,” va.gov</a>, read December 24, 2026.</li>
           <li id="src-4"><a href="https://www.stroke.cindrr.research.va.gov/en/fact_sheet_library/one_side_neglect.asp">Department of Veterans Affairs, RESCUE stroke caregiver library, “One-Side Neglect,” va.gov</a>, read December 24, 2026.</li>
           <li id="src-5"><a href="https://www.stroke.cindrr.research.va.gov/en/fact_sheet_library/after_stroke.asp">Department of Veterans Affairs, RESCUE stroke caregiver library, “After Stroke,” va.gov</a>, read December 24, 2026.</li>
           <li id="src-6"><a href="https://www.cdc.gov/stroke/signs-symptoms/index.html">CDC, “Signs and Symptoms of Stroke,” reviewed December 15, 2026, cdc.gov</a>, read December 24, 2026.</li>
+          <li id="src-7"><a href="https://www.ecfr.gov/current/title-42/section-409.85">Code of Federal Regulations, 42 CFR 409.85, skilled nursing facility coinsurance, ecfr.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-medicare-rehab" aria-label="Start a free plan">
@@ -280,6 +308,67 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Rehab day costs. Nothing typed here is stored or sent.
+    (function () {
+      // Medicare.gov, skilled nursing facility care, days 21 to 100, read December 25, 2026. Add each new year's figure.
+      // A day is charged at the figure for the calendar year it falls in: 42 CFR 409.85(a)(4).
+      var RATES = { 2026: 217, 2027: 222 };
+      var card = document.getElementById('sc'), box = document.getElementById('sc-answer');
+      var $ = function (id) { return document.getElementById(id); };
+      // Each line is [bold part, plain part]. Text only, never markup.
+      function say(lines) {
+        var text = JSON.stringify(lines);
+        if (box.dataset.said === text) return;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l) {
+          var p = document.createElement('p');
+          if (l[0]) p.appendChild(document.createElement('strong')).textContent = l[0];
+          p.appendChild(document.createTextNode(l[1] || ''));
+          box.appendChild(p);
+        });
+      }
+      function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      function show() {
+        var start = $('sc-start').value, typed = $('sc-days').value.trim(), n = /^\d+$/.test(typed) ? +typed : NaN;
+        var wrong = typed !== '' && !(n > 0 && n <= 365);
+        if (wrong) $('sc-days').setAttribute('aria-invalid', 'true'); else $('sc-days').removeAttribute('aria-invalid');
+        if (wrong) { say([['Check the number of days.', ' Type a whole number, 365 or less.']]); return false; }
+        if (!start || +start.slice(0, 4) < 1000 || typed === '') { say([]); return false; }
+        function day(k) { return new Date(Date.parse(start + 'T00:00:00Z') + (k - 1) * 864e5); }
+        function long(k) { return day(k).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }); }
+        var years = {}, total = 0, parts = [];
+        for (var k = 1; k <= Math.min(n, 100); k++) {
+          var y = day(k).getUTCFullYear();
+          if (!RATES[y]) { say([['We have figures for 2026 and 2027 only.']]); return false; }
+          if (k > 20) { years[y] = (years[y] || 0) + 1; total += RATES[y]; }
+        }
+        if (n <= 20) {
+          say([['$0 a day for ' + (n === 1 ? 'that day.' : 'all ' + n + ' days.'), ' Day 21 would be ' + long(21) + '.']]);
+          return true;
+        }
+        for (y in years) parts.push(years[y] + (years[y] === 1 ? ' day' : ' days') + ' at ' + usd(RATES[y]) + ' in ' + y);
+        var lines = [['About ' + usd(total) + ' for ' + (n > 100 ? 'the first 100 days.' : n + ' days.')], ['', 'The daily amount starts on day 21, ' + long(21) + '. That is ' + parts.join(' and ') + '.']];
+        if (n > 100) lines.push(['', 'From day 101, ' + long(101) + ', all costs are your parent’s.']);
+        say(lines);
+        return true;
+      }
+      var timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      function settle() {
+        clearTimeout(timer);
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'rehab_day_costs');
+      }
+      card.addEventListener('input', later);
+      card.addEventListener('change', settle);
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 

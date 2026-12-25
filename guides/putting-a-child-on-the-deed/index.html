@@ -105,6 +105,15 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer > :last-child { margin-bottom: 0; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
   </style>
 </head>
 <body id="top">
@@ -182,6 +191,25 @@
         </ul>
         <p>For a house bought decades ago those two can be far apart. Ask the lawyer or a tax preparer which one would apply to each way in the table, before you choose.</p>
 
+        <h3 id="tax-gap">See the gap with your numbers</h3>
+        <p>Three rough figures are enough.</p>
+        <section class="nl-form-card nl-tl" id="tg" aria-label="See the gap with your numbers" hidden>
+          <div class="nl-field">
+            <label class="nl-label" for="tg-paid">What your parent paid, plus improvements</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="tg-paid" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="tg-death">What it might be worth on the day they die</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="tg-death" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="tg-sale">What you might sell it for</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="tg-sale" />
+          </div>
+          <div class="nl-tl-answer" id="tg-answer" aria-live="polite"></div>
+        </section>
+        <p>The rules are the IRS’s, on what a gift or an inheritance starts from<sup><a href="#src-2">[2]</a></sup> and on the rates,<sup><a href="#src-10">[10]</a></sup> which were read for 2025. It leaves out state tax, selling costs, and the break for selling a home you’ve lived in.<sup><a href="#src-11">[11]</a></sup> It is for a house given whole. A joint name, a life estate or a trust can land somewhere else, and a house worth less than your parent paid has its own rule. Ask the lawyer or a tax preparer. What you type stays on this page.</p>
+
         <h2 id="also">What else can change</h2>
         <ul>
           <li><strong>Your troubles become the house’s.</strong> Once you own a share, ask what happens to it if you divorce, are sued or owe money.</li>
@@ -248,7 +276,7 @@
         <h2>Sources</h2>
         <ol>
           <li id="src-1"><a href="https://www.mass.gov/doc/130-cmr-520000-masshealth-financial-eligibility-0/download">MassHealth, 130 CMR 520.000, "Financial Eligibility" (PDF), mass.gov</a>, read December 23, 2026.</li>
-          <li id="src-2"><a href="https://www.irs.gov/publications/p551">Internal Revenue Service, Publication 551, "Basis of Assets", irs.gov</a>, read December 23, 2026.</li>
+          <li id="src-2"><a href="https://www.irs.gov/publications/p551">Internal Revenue Service, Publication 551, "Basis of Assets", irs.gov</a>, read December 25, 2026.</li>
           <li id="src-3"><a href="https://www.mass.gov/info-details/find-out-when-its-necessary-to-probate-an-estate">Probate and Family Court, "Find out when it’s necessary to probate an estate", mass.gov</a>, read December 23, 2026.</li>
           <li id="src-4"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter184/Section7">Massachusetts General Laws chapter 184, section 7, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-5"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183/Section11">Massachusetts General Laws chapter 183, section 11, malegislature.gov</a>, read December 23, 2026.</li>
@@ -256,6 +284,8 @@
           <li id="src-7"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter188/Section2">Massachusetts General Laws chapter 188, section 2, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-8"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleVI">Massachusetts General Laws chapter 190B, Article VI, malegislature.gov</a>, read December 24, 2026.</li>
           <li id="src-9"><a href="https://malegislature.gov/Bills/189/H1565">Massachusetts House bill 1565, 189th General Court, "An Act relative to transfer on death real estate registration", malegislature.gov</a>, read December 24, 2026.</li>
+          <li id="src-10"><a href="https://www.irs.gov/taxtopics/tc409">Internal Revenue Service, Topic 409, “Capital gains and losses”, rates for 2025, irs.gov</a>, read December 25, 2026.</li>
+          <li id="src-11"><a href="https://www.irs.gov/taxtopics/tc701">Internal Revenue Service, Topic 701, “Sale of your home”, irs.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-child-on-the-deed" aria-label="Start a free plan">
@@ -271,6 +301,72 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Gift or inherit. Nothing typed here is stored or sent.
+    (function () {
+      // IRS, Topic 409, federal long-term capital gains rate for 2025, read December 25, 2026. Read it again each year.
+      var RATE = 15;
+      var card = document.getElementById('tg'), box = document.getElementById('tg-answer');
+      var $ = function (id) { return document.getElementById(id); };
+      // Each line is [bold part, plain part]. Text only, never markup. rows, if any, is a table with its head first.
+      function say(lines, rows) {
+        var text = JSON.stringify([lines, rows]);
+        if (box.dataset.said === text) return;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l) {
+          var p = document.createElement('p');
+          if (l[0]) p.appendChild(document.createElement('strong')).textContent = l[0];
+          p.appendChild(document.createTextNode(l[1] || ''));
+          box.appendChild(p);
+        });
+        if (!rows) return;
+        var table = document.createElement('table');
+        rows.forEach(function (r, i) {
+          var tr = (i ? table.tBodies[0] || table.createTBody() : table.createTHead()).insertRow();
+          r.forEach(function (c, k) {
+            var cell = document.createElement(i && k || !i && !k ? 'td' : 'th');
+            if (cell.tagName === 'TH') cell.scope = i ? 'row' : 'col';
+            cell.textContent = c;
+            tr.appendChild(cell);
+          });
+        });
+        box.appendChild(table);
+      }
+      // An empty box is null, anything that isn't a plain amount is NaN.
+      function num(input) {
+        var t = input.value.replace(/[$,\s]/g, ''), n = t === '' ? null : /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+        if (n !== n) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+        return n;
+      }
+      function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      function show() {
+        var paid = num($('tg-paid')), death = num($('tg-death')), sale = num($('tg-sale'));
+        if (paid !== paid || death !== death || sale !== sale) { say([['Numbers only, please.', ' Type an amount such as 120,000.']]); return false; }
+        if (paid === null || death === null || sale === null) { say([]); return false; }
+        if (death < paid) { say([['Ask a tax preparer.', ' A house worth less than your parent paid has its own rule.']]); return true; }
+        var given = Math.max(0, sale - paid), left = Math.max(0, sale - death), gap = given - left;
+        say(gap ? [
+          ['A gift now could mean ' + usd(gap) + ' more gain to tax.'],
+          ['', 'At a federal rate of ' + RATE + '%, that is ' + usd(gap * RATE / 100) + '. Some people pay 0% and some pay 20%.']
+        ] : [['No difference with these figures.']], [['', 'Gain that could be taxed'], ['Given to you now', usd(given)], ['Left to you', usd(left)]]);
+        return true;
+      }
+      var timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      function settle() {
+        clearTimeout(timer);
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'gift_or_inherit');
+      }
+      card.addEventListener('input', later);
+      card.addEventListener('change', settle);
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 
