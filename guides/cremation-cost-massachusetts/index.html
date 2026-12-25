@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=0d343195a6" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=ab6a132787" />
 
   <style>
     .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
@@ -69,7 +69,10 @@
         "https://www.mass.gov/info-details/funeral-directors-consumer-fact-sheet",
         "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter114/Section44",
         "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVI/Chapter38/Section14",
-        "https://consumer.ftc.gov/articles/funeral-costs-pricing-checklist"
+        "https://consumer.ftc.gov/articles/funeral-costs-pricing-checklist",
+        "https://www.mass.gov/regulations/239-CMR-300-registration-requirements-standards-of-business-and-professional-practice",
+        "https://www.mass.gov/regulations/239-CMR-400-pre-need-funeral-contracts-and-arrangements",
+        "https://consumer.ftc.gov/articles/planning-your-own-funeral"
       ],
       "inLanguage": "en-US"
     },
@@ -185,6 +188,7 @@
               <li><a href="#phone">What to ask on the phone</a></li>
               <li><a href="#price-sheet">A price sheet for three homes</a></li>
               <li><a href="#signed">What has to be signed</a></li>
+              <li><a href="#wishes">Who decides, and a page of wishes</a></li>
               <li><a href="#dont-need">What you don’t have to buy</a></li>
               <li><a href="#common-questions">Questions</a></li>
             </ul>
@@ -264,8 +268,37 @@
         <ul>
           <li><strong>48 hours have to pass.</strong> No one can be cremated sooner than that after a death, unless the person died of a contagious or infectious disease.<sup><a href="#src-6">[6]</a></sup></li>
           <li><strong>A medical examiner has to authorize it.</strong> They or their investigator view the body and ask about the cause of death first. The $200 fee is for this.<sup><a href="#src-7">[7]</a></sup><sup><a href="#src-4">[4]</a></sup></li>
-          <li><strong>The family signs too.</strong> The funeral home brings you its authorization form. Ask who in the family has to sign, and whether more than one of you does.</li>
+          <li><strong>The family signs too.</strong> The funeral home brings you its authorization form. <a href="#wishes">Ask who in the family has to sign, and whether more than one of you does.</a></li>
         </ul>
+
+        <h2 id="wishes">Who decides, and how your parent can settle it now</h2>
+        <p>A Massachusetts funeral home has to follow <a href="https://www.mass.gov/regulations/239-CMR-300-registration-requirements-standards-of-business-and-professional-practice">this order</a>:</p>
+        <ol id="who-decides">
+          <li>A funeral contract your parent already signed with that home.</li>
+          <li>Your parent’s written wishes, if they signed them in front of a witness.</li>
+          <li>The family: husband or wife first, then the adult children, then parents, then brothers and sisters. If the children don’t agree, the majority decides, and a tie goes to a court.<!-- claim-ok: "majority" is the rule's own word, 239 CMR 3.09(1)(c), linked above --></li>
+        </ol>
+        <p>So one signed page can spare a family the argument.</p>
+        <section class="nl-form-card nl-sheet" id="sheet-wishes">
+          <h3>What I want for my funeral</h3>
+          <p class="nl-sheet-only">My name: <span class="nl-sheet-fill"></span> Date of birth: <span class="nl-sheet-fill" style="width:1.1in"></span></p>
+          <ul>
+            <li>Cremation, burial, or something else<span class="nl-sheet-line"></span></li>
+            <li>Where I want to be laid to rest<span class="nl-sheet-line"></span></li>
+            <li>A service or not, where, and who leads it<span class="nl-sheet-line"></span></li>
+            <li>Music, readings, clothes, flowers or gifts<span class="nl-sheet-line"></span></li>
+            <li>Who should be told<span class="nl-sheet-line"></span><span class="nl-sheet-line"></span></li>
+            <li>What I don’t want<span class="nl-sheet-line"></span></li>
+            <li>Anything I have already paid for, and where the contract is<span class="nl-sheet-line"></span></li>
+            <li>My signature and the date<span class="nl-sheet-line"></span></li>
+            <li>Witness: name, signature and the date<span class="nl-sheet-line"></span></li>
+          </ul>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-ghost" data-print="wishes">Print the page</button>
+          </div>
+        </section>
+        <p>Give copies to the family and the lawyer. <a href="https://consumer.ftc.gov/articles/planning-your-own-funeral">The FTC says</a> not to put these wishes only in the will, which may not be found or read until after the funeral, or keep the only copy in a safe deposit box.</p>
+        <p id="paying-ahead"><strong>Paying ahead is a separate choice.</strong> Your parent can plan without paying. If they do pay a Massachusetts funeral home ahead, <a href="https://www.mass.gov/regulations/239-CMR-400-pre-need-funeral-contracts-and-arrangements">the state’s rules</a> let them cancel within 10 days of signing for a full refund, and move the contract at any time to another home that agrees to take it. After the 10 days, a contract marked irrevocable can be moved but not cancelled, so ask which kind it is before signing. If your parent has a government benefits application pending, the home may ask them to sign away the 10 days.</p>
 
         <h2 id="dont-need">What you don’t have to buy</h2>
         <ul>
@@ -314,6 +347,9 @@
           <li id="src-6"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter114/Section44">M.G.L. c. 114, s. 44, malegislature.gov</a>, read December 24, 2026.</li>
           <li id="src-7"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVI/Chapter38/Section14">M.G.L. c. 38, s. 14, malegislature.gov</a>, read December 24, 2026.</li>
           <li id="src-8"><a href="https://consumer.ftc.gov/articles/funeral-costs-pricing-checklist">Federal Trade Commission, "Funeral Costs and Pricing Checklist", consumer.ftc.gov</a>, updated March 4, 2024, read December 25, 2026.</li>
+          <li id="src-9"><a href="https://www.mass.gov/regulations/239-CMR-300-registration-requirements-standards-of-business-and-professional-practice">Board of Registration in Embalming and Funeral Directing, 239 CMR 3.09, who a funeral home follows, mass.gov</a>, read December 25, 2026.</li>
+          <li id="src-10"><a href="https://www.mass.gov/regulations/239-CMR-400-pre-need-funeral-contracts-and-arrangements">Board of Registration in Embalming and Funeral Directing, 239 CMR 4.00, paying for a funeral ahead, mass.gov</a>, read December 25, 2026.</li>
+          <li id="src-11"><a href="https://consumer.ftc.gov/articles/planning-your-own-funeral">Federal Trade Commission, "Planning Your Own Funeral", consumer.ftc.gov</a>, updated March 4, 2024, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-cremation-cost" aria-label="Start a free plan">
@@ -329,6 +365,8 @@
       </aside>
     </div>
   </article>
+
+  <script src="../../assets/print-sheets.js?v=4b63049f1e"></script>
 
   <script>
     // Price sheet for three funeral homes. Nothing typed here is stored or sent; names go in as text, never as markup.

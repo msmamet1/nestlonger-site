@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=0d343195a6" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=ab6a132787" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -55,7 +55,9 @@
         "https://www.consumerfinance.gov/consumer-tools/managing-someone-elses-money/",
         "https://www.consumerfinance.gov/ask-cfpb/what-happens-if-i-have-a-joint-bank-account-with-someone-who-died-en-1101/",
         "https://www.mass.gov/info-details/report-abuse-of-adults-aged-60",
-        "https://www.mass.gov/info-details/find-your-regional-aging-services-access-point-asap"
+        "https://www.mass.gov/info-details/find-your-regional-aging-services-access-point-asap",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section57",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section57C"
       ],
       "inLanguage": "en-US"
     },
@@ -102,6 +104,7 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    @media print { @page { margin: 0.6in; } }
   </style>
 </head>
 <body id="top">
@@ -151,6 +154,7 @@
             <ul>
               <li><a href="#order">Which kind of help first</a></li>
               <li><a href="#yourself">What you can set up yourself</a></li>
+              <li><a href="#bill-list">Two sheets to print</a></li>
               <li><a href="#state-program">The state’s free program</a></li>
               <li><a href="#hire">Hiring someone</a></li>
               <li><a href="#your-town">Who to call in your town</a></li>
@@ -192,6 +196,75 @@
           </div>
           <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
         </aside>
+        <h2 id="bill-list">Two sheets for the kitchen drawer</h2>
+        <p>Fill in the list once, with your parent. Then tick the year sheet as each bill gets paid. Leave account numbers and passwords off both.</p>
+        <section class="nl-form-card nl-sheet" id="sheet-bill-list">
+          <h3>Who gets paid, and when</h3>
+          <p>Room for the mortgage or rent, electricity, heat, water, phone, internet, insurance, property tax and credit cards, with blank rows for the rest.</p>
+          <table class="nl-sheet-table">
+            <thead><tr><th scope="col">Bill</th><th scope="col">Who we pay, and phone</th><th scope="col">About how much</th><th scope="col">Day it is due</th><th scope="col">Automatic, or by hand</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Mortgage or rent</th><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Electricity</th><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Heat</th><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Water and sewer</th><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Phone</th><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Internet and TV</th><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Health insurance</th><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Home insurance</th><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Car insurance</th><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Property tax</th><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Credit card</th><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Credit card</th><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-ghost" data-print="bill-list">Print the bill list</button>
+          </div>
+        </section>
+        <section class="nl-form-card nl-sheet" id="sheet-bill-year">
+          <h3>Paid, month by month</h3>
+          <p>One row for each bill and a box for each month. Hang it where the mail gets opened.</p>
+          <table class="nl-sheet-table nl-sheet-months">
+            <thead><tr><th scope="col">Bill</th><th scope="col">J</th><th scope="col">F</th><th scope="col">M</th><th scope="col">A</th><th scope="col">M</th><th scope="col">J</th><th scope="col">J</th><th scope="col">A</th><th scope="col">S</th><th scope="col">O</th><th scope="col">N</th><th scope="col">D</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Mortgage or rent</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Electricity</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Heat</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Water and sewer</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Phone</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Internet and TV</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Health insurance</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Home insurance</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Car insurance</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Property tax</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Credit card</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Credit card</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-ghost" data-print="bill-year">Print the year sheet</button>
+          </div>
+        </section>
+        <p><strong>When property tax is due in Massachusetts.</strong> Look at last year’s bill: the town picks the schedule.</p>
+        <table id="tax-dates">
+          <thead><tr><th scope="col">The town bills</th><th scope="col">Payments are due</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section57C">Four times a year</a></th><td>August 1, November 1, February 1 and May 1</td></tr>
+            <tr><th scope="row"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section57C">Twice, with an estimated first bill</a></th><td>October 1 and April 1</td></tr>
+            <tr><th scope="row"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section57">Twice, on the usual schedule</a></th><td>November 1 and May 1</td></tr>
+          </tbody>
+        </table>
+        <p>A bill mailed late can move the date, so go by the one printed on it.</p>
+
         <h2 id="state-program">The state’s free program</h2>
         <p>The Money Management Program is run by the state’s aging office and the local Aging Services Access Points. It is for people 60 and older who have trouble managing their own money, and it’s free if your parent meets the income rule.<sup><a href="#src-1">[1]</a></sup> The state’s page doesn’t print the income figure, so ask.</p>
         <p>When you call, have these ready:</p>
@@ -280,6 +353,8 @@
           <li id="src-4"><a href="https://www.consumerfinance.gov/ask-cfpb/what-happens-if-i-have-a-joint-bank-account-with-someone-who-died-en-1101/">Consumer Financial Protection Bureau, "What happens if I have a joint bank account with someone who died?", consumerfinance.gov</a>, read December 23, 2026.</li>
           <li id="src-5"><a href="https://www.mass.gov/info-details/report-abuse-of-adults-aged-60">Commonwealth of Massachusetts, "Report abuse of adults aged 60+", mass.gov</a>, read December 23, 2026.</li>
           <li id="src-6"><a href="https://www.mass.gov/info-details/find-your-regional-aging-services-access-point-asap">Executive Office of Aging &amp; Independence, "Find Your Regional Aging Services Access Point (ASAP)", mass.gov</a>, read December 23, 2026.</li>
+          <li id="src-7"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section57">M.G.L. c. 59, s. 57, when property tax is due, malegislature.gov</a>, read December 25, 2026.</li>
+          <li id="src-8"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section57C">M.G.L. c. 59, s. 57C, quarterly and estimated tax bills, malegislature.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-help-paying-a-parents-bills" aria-label="Start a free plan">
@@ -295,6 +370,8 @@
       </aside>
     </div>
   </article>
+
+  <script src="../../assets/print-sheets.js?v=4b63049f1e"></script>
 
   </main>
 

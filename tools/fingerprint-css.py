@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Stamp a content hash onto every reference to assets/styles.css.
+"""Stamp a content hash onto every reference to assets/styles.css, and to each script
+in assets/*.js.
 
     python3 tools/fingerprint-css.py
 
@@ -41,6 +42,10 @@ def main():
     digest = hashlib.sha256(CSS.read_bytes()).hexdigest()[:10]
     print(f"  assets/styles.css  sha256[:10] = {digest}\n")
 
+    # The scripts in assets/ sit behind the same 4 hour cache, so they are stamped the same way.
+    scripts = [(re.compile(r'(src=")((?:(?:\.\./)+|/)?assets/' + re.escape(js.name) + r')(\?v=[0-9a-f]+)?(")'),
+                hashlib.sha256(js.read_bytes()).hexdigest()[:10]) for js in sorted((ROOT / "assets").glob("*.js"))]
+
     changed, checked = [], 0
     for path in sorted(ROOT.rglob("*.html")):
         if any(part in {".git", "node_modules"} for part in path.parts):
@@ -50,6 +55,8 @@ def main():
             continue
         checked += 1
         new = LINK.sub(lambda m: f"{m.group(1)}{m.group(2)}?v={digest}{m.group(4)}", text)
+        for pattern, js_digest in scripts:
+            new = pattern.sub(lambda m: f"{m.group(1)}{m.group(2)}?v={js_digest}{m.group(4)}", new)
         rel = path.relative_to(ROOT).as_posix()
         if new != text:
             path.write_text(new, encoding="utf-8")

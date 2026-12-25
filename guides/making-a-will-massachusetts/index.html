@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=0d343195a6" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=ab6a132787" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -114,6 +114,7 @@
     .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
     .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
     @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+    @media print { @page { margin: 0.6in; } }
   </style>
 </head>
 <body id="top">
@@ -163,11 +164,11 @@
             <ul>
               <li><a href="#valid">What makes a will valid</a></li>
               <li><a href="#witnesses">Who should witness it</a></li>
-              <li><a href="#notary">What the notary adds</a></li>
               <li><a href="#keep-it">Where to keep it</a></li>
               <li><a href="#who-gets-what">A list of who gets what</a></li>
               <li><a href="#no-will">If there is no will</a></li>
               <li><a href="#cost">What it costs</a></li>
+              <li><a href="#bring">What to bring to the lawyer</a></li>
               <li><a href="#common-questions">Questions</a></li>
             </ul>
           </details>
@@ -262,6 +263,35 @@
           <li>What would a change cost later?</li>
         </ol>
         <p>Your parent’s local Council on Aging may know of a free legal clinic. <a href="../../who-helps/">Find who to call in your town</a>.</p>
+
+        <h2 id="bring">What to bring to the lawyer</h2>
+        <p>Fill this in before the first call. The lawyer will ask for it, and the decisions in the second half take longer than the paperwork.</p>
+        <section class="nl-form-card nl-sheet" id="sheet-bring">
+          <h3>For the first visit with the lawyer</h3>
+          <p class="nl-sheet-only">Name: <span class="nl-sheet-fill"></span> Lawyer: <span class="nl-sheet-fill"></span> Date: <span class="nl-sheet-fill" style="width:1.1in"></span></p>
+          <h4>Bring</h4>
+          <ul class="nl-sheet-boxes">
+            <li><span>Any will, trust, health care proxy or power of attorney already signed</span><span class="nl-sheet-line"></span></li>
+            <li><span>The deed to the house, and any mortgage</span><span class="nl-sheet-line"></span></li>
+            <li><span>A list of accounts, and whose names are on each</span><span class="nl-sheet-line"></span></li>
+            <li><span>Life insurance and retirement accounts, and who is named on each</span><span class="nl-sheet-line"></span></li>
+            <li><span>Debts</span><span class="nl-sheet-line"></span></li>
+            <li><span>Marriage, divorce or death certificates, if there are any</span><span class="nl-sheet-line"></span></li>
+            <li><span>Full names and addresses of the family, and of anyone else to be named</span><span class="nl-sheet-line"></span></li>
+          </ul>
+          <h4>Decide, or talk about first</h4>
+          <ul class="nl-sheet-boxes">
+            <li><span>Who gets what, and what happens if one of them dies first</span><span class="nl-sheet-line"></span><span class="nl-sheet-line"></span></li>
+            <li><span>Who carries out the will, and who is second choice</span><span class="nl-sheet-line"></span></li>
+            <li><span>Who handles money if your parent can’t</span><span class="nl-sheet-line"></span></li>
+            <li><span>Who speaks to the doctors if your parent can’t</span><span class="nl-sheet-line"></span></li>
+            <li><span>Two witnesses who get nothing in the will, and aren’t married to anyone who does</span><span class="nl-sheet-line"></span></li>
+          </ul>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-ghost" data-print="bring">Print the list</button>
+          </div>
+        </section>
+        <p>The person named on a life insurance policy or a retirement account is a separate question from the will. Ask the lawyer to read both together. If the house is the main thing, read <a href="../trusts-and-the-house/">whether a trust helps</a> before the visit.</p>
       </div>
 
       <section class="nl-post-faq">
@@ -331,6 +361,8 @@
       </aside>
     </div>
   </article>
+
+  <script src="../../assets/print-sheets.js?v=4b63049f1e"></script>
 
   <script>
     // Who gets what with no will. Nothing typed here is stored or sent.

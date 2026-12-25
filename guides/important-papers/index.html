@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=0d343195a6" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=ab6a132787" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -51,7 +51,8 @@
         "https://www.nia.nih.gov/health/advance-care-planning/getting-your-affairs-order-checklist-documents-prepare-future",
         "https://www.nia.nih.gov/sites/default/files/2023-04/worksheet-important-documents-and-paperwork.pdf",
         "https://consumer.ftc.gov/consumer-alerts/2025/06/protecting-your-personal-information-which-documents-keep-which-shred",
-        "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records"
+        "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
+        "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleII/Section2-502"
       ],
       "breadcrumb": {
         "@id": "https://www.nestlonger.com/guides/important-papers/#breadcrumb"
@@ -95,6 +96,7 @@
     @media print {
       @page { margin: 0.6in; }
       .nl-eyebrow, .nl-blog-lede, .nl-ip-keep, #papers-more, #papers-more ~ *, .nl-post-sources { display: none !important; }
+      #papers-more ~ .nl-sheet.is-printing { display: block !important; } /* the letter prints alone, from its own button */
       .nl-blog, .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
       .nl-blog-h1 { font-size: 18pt; margin: 0 0 6pt; }
       .nl-post-body .nl-ch-group { margin: 0 0 10pt; }
@@ -246,6 +248,31 @@
           <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
         </aside>
 
+        <h2 id="letter">The letter that goes with the papers</h2>
+        <p>The checklist says where the papers are. This says what to do. Your parent writes it for whoever steps in, and it can be called a letter of instruction. It is not a will: a will needs <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleII/Section2-502">their signature and two witnesses</a>.</p>
+        <section class="nl-form-card nl-sheet" id="sheet-letter">
+          <h3>If I can’t, or I’m gone: what to do</h3>
+          <p class="nl-sheet-only">Written by: <span class="nl-sheet-fill"></span> For: <span class="nl-sheet-fill"></span> Date: <span class="nl-sheet-fill" style="width:1.1in"></span></p>
+          <ul>
+            <li>Call these people first<span class="nl-sheet-line"></span><span class="nl-sheet-line"></span></li>
+            <li>My doctor and my pharmacy<span class="nl-sheet-line"></span></li>
+            <li>My lawyer, and anyone who helps me with money or taxes<span class="nl-sheet-line"></span></li>
+            <li>Where my papers are, and who has a key<span class="nl-sheet-line"></span></li>
+            <li>The house: spare key, alarm, water shutoff, who plows or mows<span class="nl-sheet-line"></span><span class="nl-sheet-line"></span></li>
+            <li>Bills that pay themselves, and from which bank<span class="nl-sheet-line"></span></li>
+            <li>Bills I pay by hand<span class="nl-sheet-line"></span></li>
+            <li>Who comes to the house to help, and on which days<span class="nl-sheet-line"></span></li>
+            <li>My pet: food, vet, and who would take them<span class="nl-sheet-line"></span></li>
+            <li>Where my list of passwords is kept. Not the passwords.<span class="nl-sheet-line"></span></li>
+            <li>My funeral: what I want, or where I wrote it down<span class="nl-sheet-line"></span><span class="nl-sheet-line"></span></li>
+            <li>What I’d like you to know<span class="nl-sheet-line"></span><span class="nl-sheet-line"></span><span class="nl-sheet-line"></span></li>
+          </ul>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-ghost" data-print="letter">Print the letter</button>
+          </div>
+        </section>
+        <p>Keep it with the papers, not in the safe deposit box alone. Read it again on the same day each year as the checklist.</p>
+
         <h2 id="notary">Getting a paper notarized when your parent can’t get out</h2>
         <p>Ask a notary to come to the house. In Massachusetts the notary has to be <a href="https://malegislature.gov/Laws/GeneralLaws/PartIII/TitleI/Chapter222/Section16">in your parent’s presence</a> when they sign. Don’t count on a video call yet. The state’s law libraries quote the Secretary of the Commonwealth: <a href="https://www.mass.gov/info-details/massachusetts-law-about-notaries-public">“notaries shouldn’t use online remote platforms at this time”</a> (page updated July 17, 2026).</p>
         <table>
@@ -325,6 +352,7 @@
           <li id="src-5"><a href="https://www.mass.gov/doc/form-abp-10/download">Unclaimed Property Division, Form ABP-10 (PDF), mass.gov</a>, read December 24, 2026.</li>
           <li id="src-6"><a href="https://consumer.ftc.gov/consumer-alerts/2025/06/protecting-your-personal-information-which-documents-keep-which-shred">Federal Trade Commission, "Protecting your personal information: Which documents to keep and which to shred", consumer.ftc.gov</a>, June 10, 2025, read December 25, 2026.</li>
           <li id="src-7"><a href="https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records">Internal Revenue Service, "How long should I keep records?", irs.gov</a>, read December 25, 2026.</li>
+          <li id="src-8"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleII/Section2-502">Massachusetts General Laws chapter 190B, section 2-502, signing a will, malegislature.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-important-papers" aria-label="Start a free plan">
@@ -340,6 +368,8 @@
       </aside>
     </div>
   </article>
+
+  <script src="../../assets/print-sheets.js?v=4b63049f1e"></script>
 
   <script>
     // Ticks, and where each paper is. The list is plain HTML, so with JavaScript off it reads,

@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=0d343195a6" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=ab6a132787" />
 
   <style>
     .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
@@ -34,6 +34,7 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td[data-l]::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    @media print { @page { margin: 0.6in; } }
   </style>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
@@ -144,6 +145,7 @@
       <p class="nl-blog-lede"><a href="#at-home">If it has just happened at home, start here.</a> Ask the funeral home two things: that it will report the death to Social Security, and that it will order certified copies of the death certificate. Then work down the list of who to tell.</p>
 
       <div class="nl-post-body">
+        <p><a href="#checklist">Print the checklist</a></p>
         <!-- nl-on-page -->
         <nav class="nl-on-page" aria-label="On this page">
           <details>
@@ -153,6 +155,7 @@
               <li><a href="#certificate">The death certificate</a></li>
               <li><a href="#copies">Who needs a certified copy</a></li>
               <li><a href="#tell">Who to tell</a></li>
+              <li><a href="#checklist">The checklist, to print</a></li>
               <li><a href="#wait">What can wait</a></li>
               <li><a href="#estate">The estate</a></li>
               <li><a href="#common-questions">Questions</a></li>
@@ -224,6 +227,39 @@
                   </div>
                   <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
                 </aside>
+        <h2 id="checklist">The checklist, to print</h2>
+        <p>One page for the whole family. Put a name next to each job, so two people don’t make the same call.</p>
+        <section class="nl-form-card nl-sheet" id="sheet-after-death">
+          <h3>After a death: who does what</h3>
+          <p class="nl-sheet-only">For: <span class="nl-sheet-fill"></span> Funeral home and phone: <span class="nl-sheet-fill"></span></p>
+          <h4>Today</h4>
+          <ul class="nl-sheet-boxes">
+            <li><span>Ask the funeral home to report the death to Social Security.</span><span class="nl-sheet-line"></span></li>
+            <li><span>Ask it to order certified copies of the death certificate. How many?</span><span class="nl-sheet-line"></span></li>
+            <li><span>Look for the original will, and for any funeral plan already paid for or written down.</span><span class="nl-sheet-line"></span></li>
+          </ul>
+          <h4>When the certificates come</h4>
+          <ul class="nl-sheet-boxes">
+            <li><span>Bank: ask it to return the Social Security payment for the month of the death. It arrives the month after.</span><span class="nl-sheet-line"></span></li>
+            <li><span>Pension: call whoever pays it.</span><span class="nl-sheet-line"></span></li>
+            <li><span>Life insurance: ask the company how to claim.</span><span class="nl-sheet-line"></span></li>
+            <li><span>MassHealth, SNAP or other state help: tell each office.</span><span class="nl-sheet-line"></span></li>
+            <li><span>VA, if there was a VA benefit: <a style="white-space:nowrap" href="tel:+18008271000">800-827-1000</a>.</span><span class="nl-sheet-line"></span></li>
+            <li><span>RMV: mail the license, and any disability placard, with a copy of the certificate.</span><span class="nl-sheet-line"></span></li>
+            <li><span>Credit cards and credit bureaus: report the death to each one.</span><span class="nl-sheet-line"></span></li>
+          </ul>
+          <h4>Later</h4>
+          <ul class="nl-sheet-boxes">
+            <li><span>The last tax return.</span><span class="nl-sheet-line"></span></li>
+            <li><span>The car title.</span><span class="nl-sheet-line"></span></li>
+            <li><span>The house: find out how it is titled.</span><span class="nl-sheet-line"></span></li>
+            <li><span>The passport and the voter registration: cancel both.</span><span class="nl-sheet-line"></span></li>
+          </ul>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-ghost" data-print="after-death">Print the checklist</button>
+          </div>
+        </section>
+
         <h2 id="wait">What can wait</h2>
         <ul>
           <li><strong>The last tax return.</strong> It covers income up to the date of the death, and is filed the way your parent would have filed it.<sup><a href="#src-10">[10]</a></sup></li>
@@ -302,6 +338,8 @@
       </aside>
     </div>
   </article>
+
+  <script src="../../assets/print-sheets.js?v=4b63049f1e"></script>
 
   </main>
 

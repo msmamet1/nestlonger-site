@@ -2413,6 +2413,54 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   .nl-plan-step-link::after { content: ': www.nestlonger.com' attr(href); font-weight: 400; }
 }
 
+/* ===== PRINT SHEETS =====
+   A card on a guide that prints alone on one Letter page: checklists to tick, lines and
+   tables to write on. The button's script is assets/print-sheets.js. Ruled lines, blanks
+   and paper tables show on paper only. */
+.nl-sheet { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+@media (max-width: 600px) { .nl-sheet { padding: var(--nl-space-m); } .nl-post-body .nl-sheet li + li { margin-top: 4px; } }
+.nl-post-body .nl-sheet h3 { margin: 0 0 var(--nl-space-s); font-family: var(--nl-font-serif); font-size: var(--nl-type-h3); }
+.nl-post-body .nl-sheet h4 { margin: var(--nl-space-m) 0 var(--nl-space-s); font-size: var(--nl-type-small); font-weight: 600; color: var(--nl-sage-dark); }
+.nl-post-body .nl-sheet p, .nl-post-body .nl-sheet li { font-size: var(--nl-type-small); line-height: 1.55; }
+.nl-sheet .nl-plan-cta-btns { margin-top: var(--nl-space-m); }
+.nl-sheet .nl-plan-cta-btns[hidden] { display: none; }
+.nl-post-body .nl-sheet-compare { table-layout: fixed; width: 100%; margin-top: var(--nl-space-s); }
+.nl-post-body .nl-sheet-compare th, .nl-post-body .nl-sheet-compare td { border: 1px solid var(--nl-border); padding: 8px; font-size: var(--nl-type-small); vertical-align: top; }
+.nl-sheet-compare thead td, .nl-sheet-compare thead th:first-child { width: 34%; }
+.nl-sheet-line, .nl-sheet-only, .nl-post-body .nl-sheet-table { display: none; }
+.nl-post-body .nl-sheet-boxes { margin: 0; padding: 0; list-style: none; }
+.nl-sheet-boxes li { display: grid; grid-template-columns: 14px 1fr; gap: 0 10px; align-items: start; }
+.nl-sheet-boxes li::before { content: ''; width: 14px; height: 14px; margin-top: 4px; border: 1.5px solid var(--nl-sage-dark); border-radius: 3px; }
+@media screen { .nl-sheet-short li:nth-child(n+4) { display: none; } }
+.nl-sheet-more { background: none; border: 0; padding: 12px 0; min-height: 44px; color: var(--nl-sage-dark); font: inherit; font-size: var(--nl-type-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media print {
+  .nl-sheet-more { display: none; }
+  .nl-sheet-print .nl-email-cta, .nl-sheet-print .nl-eyebrow, .nl-sheet-print .nl-blog-h1, .nl-sheet-print .nl-blog-lede, .nl-sheet-print .nl-blog-inner > p,
+  .nl-sheet-print .nl-post-body > :not(.is-printing), .nl-sheet-print .nl-post-faq, .nl-sheet-print .nl-post-sources { display: none !important; }
+  .nl-sheet-print .nl-blog, .nl-sheet-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
+  .nl-sheet { border: 0; padding: 0; background: white; }
+  .nl-sheet .nl-plan-cta-btns, .nl-sheet sup { display: none; }
+  .nl-sheet li { break-inside: avoid; }
+  .nl-sheet-line { display: block; border-bottom: 1px solid #777; height: 0.24in; }
+  .nl-post-body .nl-sheet p, .nl-post-body .nl-sheet li { font-size: 10pt; line-height: 1.35; }
+  .nl-sheet-only { display: block; }
+  .nl-sheet-fill { display: inline-block; width: 1.8in; height: 0.2in; margin-right: 0.15in; border-bottom: 1px solid #777; }
+  .nl-post-body .nl-sheet-only:has(.nl-sheet-fill) { margin-bottom: 12pt; }
+  .nl-sheet-day + .nl-sheet-day { break-before: page; }
+  .nl-sheet table { font-size: 10pt; }
+  .nl-post-body .nl-sheet-compare th, .nl-post-body .nl-sheet-compare td { border-color: #777; }
+  .nl-sheet-compare tbody tr { height: 0.9in; break-inside: avoid; }
+  .nl-sheet-boxes li { grid-template-columns: 11pt 1fr 2.4in; gap: 0 8pt; }
+  .nl-post-body .nl-sheet .nl-sheet-boxes li + li { margin-top: 7pt; }
+  .nl-sheet-boxes li::before { width: 10pt; height: 10pt; margin-top: 2pt; border: 1px solid #777; border-radius: 0; }
+  .nl-sheet-boxes .nl-sheet-line { grid-column: 3; height: 0.2in; }
+  .nl-post-body .nl-sheet-table { display: table; table-layout: fixed; width: 100%; margin: 8pt 0 0; }
+  .nl-post-body .nl-sheet-table th, .nl-post-body .nl-sheet-table td { border: 1px solid #777; padding: 3pt 5pt; font-size: 10pt; line-height: 1.2; vertical-align: middle; text-align: left; }
+  .nl-sheet-table tr { height: 0.42in; break-inside: avoid; }
+  .nl-sheet-table thead th:first-child { width: 24%; }
+  .nl-post-body .nl-sheet-months th:not(:first-child) { padding: 3pt 0; text-align: center; }
+}
+
 /* ===== TOUCH FORM FIELDS =====
    iOS Safari zooms the page in when a focused field's text is under 16px, and
    leaves it zoomed and shifted sideways after the keyboard closes, so the page
