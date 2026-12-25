@@ -104,6 +104,16 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
   </style>
 </head>
 <body id="top">
@@ -156,6 +166,7 @@
               <li><a href="#notary">What the notary adds</a></li>
               <li><a href="#keep-it">Where to keep it</a></li>
               <li><a href="#who-gets-what">A list of who gets what</a></li>
+              <li><a href="#no-will">If there is no will</a></li>
               <li><a href="#cost">What it costs</a></li>
               <li><a href="#common-questions">Questions</a></li>
             </ul>
@@ -212,6 +223,36 @@
           <li><strong>It can change.</strong> They can write it before or after the will, and redo it later.<sup><a href="#src-9">[9]</a></sup> Sign and date the new one, and throw the old one away.</li>
         </ul>
         <p>Keep it with the will, and take a photo of each thing. If a piece is worth real money, or someone is likely to argue, put it in the will itself.</p>
+
+        <h2 id="no-will">If there is no will</h2>
+        <p>The state has a plan for that, and it may not be your parent’s plan. This is <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleII/Section2-102">the law’s split</a> for property that has to go through probate.<sup><a href="#src-10">[10]</a></sup><sup><a href="#src-11">[11]</a></sup></p>
+        <section class="nl-form-card nl-tl" id="nw" aria-label="If there is no will" hidden>
+          <div class="nl-field" id="nw-married-f">
+            <label class="nl-label" for="nw-married">Married?</label>
+            <select class="nl-select" id="nw-married"><option value="0">Yes</option><option value="1">No</option></select>
+          </div>
+          <div class="nl-field" id="nw-kids-f">
+            <label class="nl-label" for="nw-kids">Children or grandchildren?</label>
+            <select class="nl-select" id="nw-kids"><option value="0">Yes, all with each other</option><option value="1">Yes, some with someone else</option><option value="2">None</option></select>
+          </div>
+          <div class="nl-field" id="nw-par-f">
+            <label class="nl-label" for="nw-par">Is a parent of theirs still alive?</label>
+            <select class="nl-select" id="nw-par" aria-describedby="nw-par-h"><option value="0">No</option><option value="1">Yes</option></select>
+            <p class="nl-field-help" id="nw-par-h">It only counts when there are no children.</p>
+          </div>
+          <div class="nl-field" id="nw-amt-f">
+            <label class="nl-label" for="nw-amt">What would go through probate, after debts</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="nw-amt" />
+          </div>
+          <div class="nl-tl-answer" id="nw-answer" aria-live="polite"></div>
+        </section>
+        <p>Three things it leaves out:</p>
+        <ul>
+          <li><strong>Whatever already has a name on it.</strong> An account with a beneficiary, or a house owned jointly, goes to that person and isn’t in this sum.</li>
+          <li><strong>A son or daughter who died first.</strong> Their own children can <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleII/Section2-106">take a share</a>.<sup><a href="#src-12">[12]</a></sup></li>
+          <li><strong>A partner who isn’t married to your parent, and stepchildren.</strong> This part of the law gives them no share.<sup><a href="#src-10">[10]</a></sup><sup><a href="#src-11">[11]</a></sup></li>
+        </ul>
+        <p>This is general information, not legal advice. What you type stays on this page.</p>
 
         <h2 id="cost">What does a will cost?</h2>
         <p>Apart from the court’s safekeeping fee, we found no official price, so we won’t guess one. Ask these three on the first call:</p>
@@ -272,6 +313,9 @@
           <li id="src-7"><a href="https://www.mass.gov/info-details/probate-and-family-court-filing-fees">Probate and Family Court, “Probate and Family Court filing fees”, mass.gov</a>, read December 23, 2026.</li>
           <li id="src-8"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleII/Section2-506">Massachusetts General Laws, c. 190B, s. 2-506, wills signed elsewhere, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-9"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleII/Section2-513">Massachusetts General Laws, c. 190B, s. 2-513, a separate list of who gets what, malegislature.gov</a>, read December 25, 2026.</li>
+          <li id="src-10"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleII/Section2-102">Massachusetts General Laws, c. 190B, s. 2-102, the share of a husband or wife, malegislature.gov</a>, read December 25, 2026.</li>
+          <li id="src-11"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleII/Section2-103">Massachusetts General Laws, c. 190B, s. 2-103, everyone else’s share, malegislature.gov</a>, read December 25, 2026.</li>
+          <li id="src-12"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleII/Section2-106">Massachusetts General Laws, c. 190B, s. 2-106, when an heir has died, malegislature.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-making-a-will" aria-label="Start a free plan">
@@ -287,6 +331,69 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Who gets what with no will. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      // The first line is the answer, in bold. Text only, never markup.
+      function say(box, lines) {
+        var text = lines.join('|');
+        if (box.dataset.said === text) return false;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l, i) { var p = el('p'); p.appendChild(i ? document.createTextNode(l) : el('strong', l)); box.appendChild(p); });
+        return true;
+      }
+      // An empty box is null, anything that isn't a plain amount is NaN.
+      function num(id) {
+        var input = $(id), t = input.value.replace(/[$,%\s]/g, ''), n = t === '' ? null : /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+        if (n !== n) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+        return n;
+      }
+      function bad(list) { return list.some(function (n) { return n !== n; }); }
+      function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      var NOT_NUMBERS = 'Numbers only, please.';
+      // M.G.L. c. 190B, s. 2-102 and 2-103, read December 25, 2026.
+      function show() {
+        var box = $('nw-answer'), married = $('nw-married').value === '0', kids = +$('nw-kids').value, parent = $('nw-par').value === '1', all = num('nw-amt');
+        $('nw-par-f').hidden = kids !== 2;
+        if (bad([all])) { say(box, [NOT_NUMBERS]); return false; }
+        if (!all) { say(box, []); return false; }
+        if (!married) {
+          say(box, [kids !== 2 ? 'The children get all of it, split evenly.' : parent ? 'The parents of the person who died get all of it.' : 'It goes to brothers and sisters, or their children. With none, to the next of kin.']);
+          return true;
+        }
+        if (kids === 0 || (kids === 2 && !parent)) { say(box, ['The husband or wife gets all of it.']); return true; }
+        var first = kids === 1 ? 100000 : 200000, spouse = Math.min(all, first) + Math.max(0, all - first) * (kids === 1 ? 0.5 : 0.75), rest = all - spouse;
+        var rule = 'The husband or wife gets the first ' + usd(first) + (kids === 1 ? ' and half of the rest.' : ' and three-quarters of the rest.');
+        if (rest <= 0) { say(box, ['The husband or wife gets all of it.', rule + ' This is not over that first amount.']); return true; }
+        var others = kids === 1 ? 'The children of the person who died' : 'The parents of the person who died';
+        if (!say(box, ['The husband or wife gets ' + usd(spouse) + '. ' + others + ' get ' + usd(rest) + '.', rule])) return true;
+        var t = el('table'), head = t.appendChild(el('thead')).appendChild(el('tr')), body = t.appendChild(el('tbody'));
+        ['Who', 'Share'].forEach(function (h) { head.appendChild(el('th', h)).scope = 'col'; });
+        [['Husband or wife', usd(spouse)], [others + ', split evenly', usd(rest)]].forEach(function (r) {
+          var tr = body.appendChild(el('tr'));
+          tr.appendChild(el('th', r[0])).scope = 'row';
+          tr.appendChild(el('td', r[1]));
+        });
+        box.appendChild(t);
+        return true;
+      }
+      var card = $('nw'), timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      card.addEventListener('input', later);
+      card.addEventListener('change', function () {
+        clearTimeout(timer);
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'no_will_shares');
+      });
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 

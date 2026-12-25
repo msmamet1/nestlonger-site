@@ -102,6 +102,17 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
+    @media (min-width: 601px) { .nl-tl-answer th { white-space: nowrap; } }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
   </style>
 </head>
 <body id="top">
@@ -152,6 +163,7 @@
               <li><a href="#need-it">Do we need it at all?</a></li>
               <li><a href="#fees">What the court charges</a></li>
               <li><a href="#how-long">How long each part takes</a></li>
+              <li><a href="#dates">Get your dates</a></li>
               <li><a href="#file">File an informal probate</a></li>
               <li><a href="#common-questions">Questions</a></li>
             </ul>
@@ -212,8 +224,19 @@
         <p>Missed the 3 years? The court has a limited process for that, called <a href="https://www.mass.gov/info-details/learn-about-the-types-of-probate-for-an-estate">late and limited formal probate</a>.<sup><a href="#src-5">[5]</a></sup> It can confirm who owns the property. It can’t give a license to sell the house.<sup><a href="#src-5">[5]</a></sup></p>
         <p>If your parent had MassHealth, the state’s own claim follows different rules.<sup><a href="#src-3">[3]</a></sup> Read <a href="../masshealth-estate-recovery/">how estate recovery works</a> before you pay anything out.</p>
 
+        <h2 id="dates">Get your dates</h2>
+        <p>Type the date of death. These are the state’s own waits and limits, counted out.<sup><a href="#src-2">[2]</a></sup><sup><a href="#src-3">[3]</a></sup><sup><a href="#src-6">[6]</a></sup><sup><a href="#src-7">[7]</a></sup><sup><a href="#src-8">[8]</a></sup></p>
+        <section class="nl-form-card nl-tl" id="pd" aria-label="Get your dates" hidden>
+          <div class="nl-field" id="pd-death-f">
+            <label class="nl-label" for="pd-death">Date of death</label>
+            <input class="nl-input" type="date" autocomplete="off" id="pd-death" />
+          </div>
+          <div class="nl-tl-answer" id="pd-answer" aria-live="polite"></div>
+        </section>
+        <p>The three years has <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleIII/Section3-108">exceptions</a>,<sup><a href="#src-6">[6]</a></sup> and a creditor who has gone to court in time isn’t cut off by the one-year line.<sup><a href="#src-3">[3]</a></sup> If a date is close, or already gone, call a lawyer or the court before you do anything else. What you type stays on this page.</p>
+
         <h2 id="file">File an informal probate</h2>
-        <p>Informal probate goes to a magistrate, with no hearing. You need the original will if there is one, the death certificate, and to know who all the heirs are and where they live.<sup><a href="#src-5">[5]</a></sup></p>
+        <p>Informal probate goes to a magistrate, with no hearing. You need the original will if there is one, the death certificate, and to know who all the heirs are and where they live.<sup><a href="#src-5">[5]</a></sup> With no will, <a href="../making-a-will-massachusetts/#no-will">the law says who gets what</a>.</p>
         <ol>
           <li><strong>Give notice.</strong> Deliver written notice to everyone entitled to it, at least 7 days before you file.<sup><a href="#src-2">[2]</a></sup></li>
           <li><strong>Fill in the forms.</strong><sup><a href="#src-2">[2]</a></sup>
@@ -275,11 +298,13 @@
         <h2>Sources</h2>
         <ol>
           <li id="src-1"><a href="https://www.mass.gov/info-details/probate-and-family-court-filing-fees">Probate and Family Court, “Probate and Family Court filing fees”, mass.gov</a>, read December 23, 2026.</li>
-          <li id="src-2"><a href="https://www.mass.gov/info-details/file-an-informal-probate-for-an-estate">Probate and Family Court, “File an informal probate for an estate”, mass.gov</a>, read December 23, 2026.</li>
-          <li id="src-3"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleIII/Section3-803">Massachusetts General Laws, c. 190B, s. 3-803, claims by creditors, malegislature.gov</a>, read December 23, 2026.</li>
+          <li id="src-2"><a href="https://www.mass.gov/info-details/file-an-informal-probate-for-an-estate">Probate and Family Court, “File an informal probate for an estate”, mass.gov</a>, read December 25, 2026.</li>
+          <li id="src-3"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleIII/Section3-803">Massachusetts General Laws, c. 190B, s. 3-803, claims by creditors, malegislature.gov</a>, read December 25, 2026.</li>
           <li id="src-4"><a href="https://www.mass.gov/info-details/find-out-when-its-necessary-to-probate-an-estate">Probate and Family Court, “Find out when it’s necessary to probate an estate”, mass.gov</a>, read December 23, 2026.</li>
           <li id="src-5"><a href="https://www.mass.gov/info-details/learn-about-the-types-of-probate-for-an-estate">Probate and Family Court, “Learn about the types of probate for an estate”, mass.gov</a>, read December 23, 2026.</li>
-          <li id="src-6"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleIII/Section3-108">Massachusetts General Laws, c. 190B, s. 3-108, the 3 year limit, malegislature.gov</a>, read December 23, 2026.</li>
+          <li id="src-6"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleIII/Section3-108">Massachusetts General Laws, c. 190B, s. 3-108, the 3 year limit, malegislature.gov</a>, read December 25, 2026.</li>
+          <li id="src-7"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleIII/Section3-1201">Massachusetts General Laws, c. 190B, s. 3-1201, voluntary administration, malegislature.gov</a>, read December 25, 2026.</li>
+          <li id="src-8"><a href="https://www.mass.gov/info-details/massachusetts-estate-tax-guide">Department of Revenue, “Massachusetts Estate Tax Guide”, mass.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-probate" aria-label="Start a free plan">
@@ -295,6 +320,73 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Probate dates. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      // The first line is the answer, in bold. Text only, never markup.
+      function say(box, lines) {
+        var text = lines.join('|');
+        if (box.dataset.said === text) return false;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l, i) { var p = el('p'); p.appendChild(i ? document.createTextNode(l) : el('strong', l)); box.appendChild(p); });
+        return true;
+      }
+      // Whole days in UTC, so a clock change never moves a date.
+      function read(id) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec($(id).value); return m && +m[1] >= 1900 ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3])) : null; }
+      function addDays(d, n) { return new Date(+d + n * 864e5); }
+      // The same day of a later month, or that month's last day when it has no such day.
+      function addMonths(d, n) {
+        var y = d.getUTCFullYear(), m = d.getUTCMonth() + n, last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+        return new Date(Date.UTC(y, m, Math.min(d.getUTCDate(), last)));
+      }
+      function long(d) { return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }); }
+      function today() { var n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); }
+      var FUTURE = 'That date is in the future. Check the year.';
+      function show() {
+        var box = $('pd-answer'), d = read('pd-death');
+        if (!d) { say(box, []); return false; }
+        if (d > today()) { say(box, [FUTURE]); return false; }
+        // Each row is a date, words, link text, link address, words.
+        var end = addMonths(d, 36), rows = [
+          [addDays(d, 7), 'The soonest the court can make its order in an informal probate.'],
+          [addDays(d, 30), 'After this day, a small estate with no house can use ', 'voluntary administration', '#need-it', '.'],
+          [addMonths(d, 9), 'The state estate tax return and the payment are due, if the estate is over the ', 'filing limit', '../massachusetts-estate-tax/', '.'],
+          [addMonths(d, 12), 'Creditors generally have until this day to go to court.'],
+          [end, 'The last day to start probate, with exceptions.']
+        ];
+        var lines = ['Dates to put in the calendar'];
+        if (end < today()) lines.push('The three years has passed. Ask the court about late and limited formal probate.');
+        if (box.dataset.day === String(+d) && box.querySelector('table')) return true;
+        box.dataset.said = ''; box.dataset.day = +d;
+        say(box, lines);
+        var t = el('table'), head = t.appendChild(el('thead')).appendChild(el('tr')), body = t.appendChild(el('tbody'));
+        ['When', 'What'].forEach(function (h) { head.appendChild(el('th', h)).scope = 'col'; });
+        rows.forEach(function (r) {
+          var tr = body.appendChild(el('tr')), td;
+          tr.appendChild(el('th', long(r[0]))).scope = 'row';
+          td = tr.appendChild(el('td', r[1]));
+          if (r[2]) { td.appendChild(el('a', r[2])).href = r[3]; td.appendChild(document.createTextNode(r[4])); }
+        });
+        box.appendChild(t);
+        return true;
+      }
+      var card = $('pd'), timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      card.addEventListener('input', later);
+      card.addEventListener('change', function () {
+        clearTimeout(timer);
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'probate_dates');
+      });
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 

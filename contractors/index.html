@@ -46,7 +46,7 @@
       "publisher": {
         "@id": "https://www.nestlonger.com/#organization"
       },
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "citation": [
         "https://www.mass.gov/info-details/hic-homeowner-resources",
         "https://www.mass.gov/info-details/home-improvement-contract-sample-language",
@@ -81,7 +81,7 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "citation": "https://www.mass.gov/info-details/home-improvement-contract-sample-language",
-        "text": "No more than one-third of the total contract price, or the actual cost of special-order or custom-made materials that must be ordered before work starts, according to the state’s Home Improvement Contractor contract rules. Final payment cannot be demanded until the contract is completed to the satisfaction of all parties."
+        "text": "No more than one-third of the total contract price, or the actual cost of special-order or custom-made materials that must be ordered before work starts, whichever is greater, according to the state’s Home Improvement Contractor contract rules. Final payment cannot be demanded until the contract is completed to the satisfaction of all parties."
       }
     },
     {
@@ -114,6 +114,18 @@
   ]
 }
   </script>
+  <style>
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -175,6 +187,7 @@
               <li><a href="#missing">If you can’t find the contractor</a></li>
               <li><a href="#caps">Aging-in-place specialists (CAPS)</a></li>
               <li><a href="#before-signing">Before your parent signs</a></li>
+              <li><a href="#deposit">Check the deposit</a></li>
               <li><a href="#wrong">If something goes wrong</a></li>
               <li><a href="#questions">Questions</a></li>
             </ul>
@@ -234,12 +247,32 @@
         <ul>
           <li>A home improvement contract over $1,000 must be in writing.<sup><a href="#src-2">[2]</a></sup> The state suggests a written contract for every job, whatever the price.<sup><a href="#src-2">[2]</a></sup></li>
           <li>The contractor’s registration number must be on the first page, along with both parties’ names and street addresses, the start and completion dates, a detailed description of the work and materials, the total price and the payment schedule.<sup><a href="#src-2">[2]</a></sup></li>
-          <li>The deposit cannot be more than one-third of the total contract price, or the actual cost of special-order or custom-made materials that must be ordered before work starts. Final payment cannot be demanded until the work is finished to the satisfaction of all parties.<sup><a href="#src-2">[2]</a></sup></li>
+          <li>The deposit cannot be more than one-third of the total contract price, or the actual cost of special-order or custom-made materials that must be ordered before work starts, whichever is greater.<sup><a href="#src-11">[11]</a></sup> <a href="#deposit">Check a deposit</a>. Final payment cannot be demanded until the work is finished to the satisfaction of all parties.<sup><a href="#src-2">[2]</a></sup></li>
           <li>The registered contractor should pull the building permit. If you pull it yourself, you may not be eligible for the Guaranty Fund.<sup><a href="#src-1">[1]</a></sup><sup><a href="#src-2">[2]</a></sup></li>
           <li>If your parent signs at home rather than at the contractor’s office, the contract must include a 3-day cancellation notice.<sup><a href="#src-2">[2]</a></sup></li>
           <li>Contractors may not lend you money, or act with a lender on a loan secured by a mortgage on your home.<sup><a href="#src-1">[1]</a></sup></li>
         </ul>
         <p>The state publishes <a href="https://www.mass.gov/info-details/home-improvement-contract-sample-language">the required contract language and a sample contract</a>.<sup><a href="#src-2">[2]</a></sup></p>
+        <h2 id="deposit">Check the deposit</h2>
+        <p>In Massachusetts a home improvement contractor can’t ask for more than <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">a third of the price before work starts, or the real cost of special-order materials, whichever is greater</a>.<sup><a href="#src-11">[11]</a></sup></p>
+        <section class="nl-form-card nl-tl" id="dc" aria-label="Check the deposit" hidden>
+          <div class="nl-field" id="dc-price-f">
+            <label class="nl-label" for="dc-price">Total price on the contract</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="dc-price" />
+          </div>
+          <div class="nl-field" id="dc-special-f">
+            <label class="nl-label" for="dc-special">Cost of special-order or custom materials</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="dc-special" value="0" aria-describedby="dc-special-h" />
+            <p class="nl-field-help" id="dc-special-h">Such as a made-to-measure shower door or a stair lift rail. Put 0 if there are none.</p>
+          </div>
+          <div class="nl-field" id="dc-ask-f">
+            <label class="nl-label" for="dc-ask">Deposit they’re asking for</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="dc-ask" />
+          </div>
+          <div class="nl-tl-answer" id="dc-answer" aria-live="polite"></div>
+        </section>
+        <p>If it’s over, you can say: “The state’s limit is a third. Can you change the contract before we sign?” Ask for the special-order cost in writing, with what is being ordered. What you type stays on this page.</p>
+
         <h2 id="wrong">If something goes wrong</h2>
         <ul>
           <li><strong>Arbitration:</strong> available through the state’s program if there was a written contract, the contractor was registered at the time, the work was on a one-to-four family, owner-occupied primary residence in Massachusetts, and the contractor pulled the building permit.<sup><a href="#src-1">[1]</a></sup></li>
@@ -260,7 +293,7 @@
           </details>
           <details class="nl-faq-item" id="faq-how-much-can-a-contractor-ask-for-up-front-in-massachusetts">
             <summary><h3 class="nl-faq-q">How much can a contractor ask for up front in Massachusetts?</h3></summary>
-            <p class="nl-faq-a">No more than one-third of the total contract price, or the actual cost of special-order or custom-made materials that must be ordered before work starts, according to the state’s <a href="https://www.mass.gov/info-details/home-improvement-contract-sample-language">Home Improvement Contractor contract rules</a>. Final payment cannot be demanded until the contract is completed to the satisfaction of all parties.</p>
+            <p class="nl-faq-a">No more than one-third of the total contract price, or the actual cost of special-order or custom-made materials that must be ordered before work starts, whichever is greater, according to the state’s <a href="https://www.mass.gov/info-details/home-improvement-contract-sample-language">Home Improvement Contractor contract rules</a>. Final payment cannot be demanded until the contract is completed to the satisfaction of all parties.</p>
           </details>
           <details class="nl-faq-item" id="faq-what-is-the-difference-between-a-construction-supervisor">
             <summary><h3 class="nl-faq-q">What is the difference between a Construction Supervisor License and a Home Improvement Contractor registration?</h3></summary>
@@ -299,7 +332,7 @@
         <h2>Sources</h2>
         <ol>
           <li id="src-1"><a href="https://www.mass.gov/info-details/hic-homeowner-resources">Office of Consumer Affairs and Business Regulation, &quot;HIC Homeowner Resources&quot;, mass.gov</a>, read December 23, 2026.</li>
-          <li id="src-2"><a href="https://www.mass.gov/info-details/home-improvement-contract-sample-language">Office of Consumer Affairs and Business Regulation, &quot;Home Improvement Contract Sample Language&quot;, mass.gov</a>, read November 30, 2026.</li>
+          <li id="src-2"><a href="https://www.mass.gov/info-details/home-improvement-contract-sample-language">Office of Consumer Affairs and Business Regulation, &quot;Home Improvement Contract Sample Language&quot;, mass.gov</a>, read December 25, 2026.</li>
           <li id="src-3"><a href="https://www.mass.gov/doc/homeowner-guide-ma-contractor-hub-portal/download">Office of Consumer Affairs and Business Regulation, &quot;Homeowner Guide: MA Contractor Hub Portal&quot; (PDF), mass.gov</a>, read December 23, 2026.</li>
           <li id="src-4"><a href="https://www.mass.gov/how-to/check-a-license-issued-by-the-office-of-public-safety-and-inspections-opsi">Office of Public Safety and Inspections, &quot;Check a license issued by the Office of Public Safety and Inspections (OPSI)&quot;, mass.gov</a>, read December 23, 2026.</li>
           <li id="src-5"><a href="https://www.nahb.org/education-and-events/credentials/certified-aging-in-place-specialist-caps">National Association of Home Builders, &quot;Certified Aging-in-Place Specialist (CAPS)&quot;, nahb.org</a>, read December 1, 2026.</li>
@@ -308,6 +341,7 @@
           <li id="src-8"><a href="https://www.mass.gov/how-to/renew-your-construction-supervisor-license-csl">Office of Public Safety and Inspections, &quot;Renew your Construction Supervisor License (CSL)&quot;, mass.gov</a>, read December 14, 2026.</li>
           <li id="src-9"><a href="https://www.mass.gov/info-details/hic-contractor-resources">Office of Consumer Affairs and Business Regulation, &quot;HIC Contractor Resources&quot;, mass.gov</a>, read December 23, 2026.</li>
           <li id="src-10"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section14">Massachusetts General Laws, chapter 142A, section 14, &quot;Exemption from registration,&quot; malegislature.gov</a>, read December 24, 2026.</li>
+          <li id="src-11"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">Massachusetts General Laws, chapter 142A, section 2, the contract and the deposit, malegislature.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="contractors" aria-label="Start a free plan">
@@ -323,6 +357,53 @@
       </aside>
     </div>
   </article>
+  <script>
+    // Deposit check. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      // The first line is the answer, in bold. Text only, never markup.
+      function say(box, lines) {
+        var text = lines.join('|');
+        if (box.dataset.said === text) return false;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l, i) { var p = el('p'); p.appendChild(i ? document.createTextNode(l) : el('strong', l)); box.appendChild(p); });
+        return true;
+      }
+      // An empty box is null, anything that isn't a plain amount is NaN.
+      function num(id) {
+        var input = $(id), t = input.value.replace(/[$,%\s]/g, ''), n = t === '' ? null : /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+        if (n !== n) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+        return n;
+      }
+      function bad(list) { return list.some(function (n) { return n !== n; }); }
+      function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      var NOT_NUMBERS = 'Numbers only, please.';
+      // M.G.L. c. 142A, s. 2: the greater of a third of the price and the special-order cost.
+      function show() {
+        var box = $('dc-answer'), price = num('dc-price'), special = num('dc-special'), ask = num('dc-ask');
+        if (bad([price, special, ask])) { say(box, [NOT_NUMBERS]); return false; }
+        if (!price || special === null || ask === null) { say(box, []); return false; }
+        if (special > price) { say(box, ['The materials cost more than the whole job. Check the figures.']); return false; }
+        var limit = Math.max(Math.floor(price / 3), special);
+        say(box, [ask > limit ? 'Over the limit by ' + usd(Math.ceil(ask - limit)) + '.' : 'Within the limit.', 'The limit before work starts is ' + usd(limit) + '.']);
+        return true;
+      }
+      var card = $('dc'), timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      card.addEventListener('input', later);
+      card.addEventListener('change', function () {
+        clearTimeout(timer);
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'deposit_check');
+      });
+      show();
+      card.hidden = false;
+    })();
+  </script>
+
   </main>
 
   <footer class="nl-footer">

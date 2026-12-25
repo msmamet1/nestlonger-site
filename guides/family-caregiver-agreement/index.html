@@ -90,6 +90,34 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-tl textarea.nl-input { display: block; width: 100%; resize: vertical; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+    .nl-hc-sheet { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-pp { display: none; }
+    @media (max-width: 600px) { .nl-hc-sheet { padding: var(--nl-space-m); } }
+    @media print {
+      @page { size: letter; margin: 0.6in; }
+      .nl-hc-print { background: white; }
+      .nl-hc-print .nl-eyebrow, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
+      .nl-hc-print .nl-post-body > :not(.is-printing), .nl-hc-print .is-printing > :not(.nl-pp) { display: none !important; }
+      .nl-hc-print .nl-blog, .nl-hc-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
+      .nl-hc-print .nl-hc-sheet { margin: 0; border: 0; padding: 0; background: white; }
+      .nl-hc-print .is-printing > .nl-pp { display: block; color: black; }
+      .nl-post-body .nl-pp h3 { margin: 0 0 8pt; font-family: var(--nl-font-serif); font-size: 18pt; }
+      .nl-post-body .nl-pp h4 { margin: 11pt 0 3pt; font-family: var(--nl-font-sans); font-size: 11pt; font-weight: 600; break-after: avoid; }
+      .nl-post-body .nl-pp p { margin: 0 0 5pt; font-size: 10.5pt; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-line; }
+      .nl-post-body .nl-pp .nl-pp-line { height: 0.28in; margin: 0; border-bottom: 1px solid #777; }
+      .nl-post-body .nl-pp .nl-pp-fill { margin: 9pt 0 0; }
+      .nl-pp-blank { display: inline-block; height: 0.2in; border-bottom: 1px solid #777; }
+      .nl-pp-sign { break-inside: avoid; }
+      .nl-post-body .nl-pp .nl-pp-end { margin-top: 12pt; font-size: 8.5pt; color: #555; }
+    }
   </style>
 </head>
 <body id="top">
@@ -139,6 +167,7 @@
             <ul>
               <li><a href="#why">Why in writing</a></li>
               <li><a href="#what-goes-in">Nine things to put in</a></li>
+              <li><a href="#fill-in">Fill in the agreement</a></li>
               <li><a href="#log">The log</a></li>
               <li><a href="#taxes">Taxes</a></li>
               <li><a href="#common-questions">Questions</a></li>
@@ -165,7 +194,7 @@
           <li><strong>How it changes or ends.</strong> How much notice, and what happens if your parent goes to the hospital or moves.</li>
           <li><strong>Signatures and dates,</strong> with a copy for each person.</li>
         </ol>
-        <p>For wording, the U.S. Department of Labor has a <a href="https://www.dol.gov/sites/dolgov/files/WB/Files/Employment-Sample-Agreement-for-Home-Care-Workers.pdf">sample agreement for home care workers</a> with blanks for the tasks, pay, schedule and ending. Using it is voluntary, and it says it isn’t legal advice.<sup><a href="#src-2">[2]</a></sup></p>
+        <p>For wording, the U.S. Department of Labor has a <a href="https://www.dol.gov/sites/dolgov/files/WB/Files/Employment-Sample-Agreement-for-Home-Care-Workers.pdf">sample agreement for home care workers</a> with blanks for the tasks, pay, schedule and ending. Using it is voluntary, and it says it isn’t legal advice.<sup><a href="#src-2">[2]</a></sup> Or <a href="#fill-in">fill in ours below</a>.</p>
 <aside class="nl-post-cta nl-plan-start" data-plan="mid" data-src="guide-family-caregiver-agreement" aria-label="Start a free plan">
   <div class="nl-post-cta-h">Who are you asking about?</div>
   <div class="nl-start-tiles">
@@ -177,6 +206,72 @@
   </div>
   <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
 </aside>
+        <h2 id="fill-in">Fill in the agreement</h2>
+        <p>Type what you know and print it. Or print it blank and fill it in at the kitchen table.</p>
+        <section class="nl-form-card nl-tl nl-hc-sheet" id="fa" aria-label="Fill in the agreement" hidden>
+          <div class="nl-field" id="fa-giver-f">
+            <label class="nl-label" for="fa-giver">Who gives the care</label>
+            <input class="nl-input" type="text" autocomplete="off" id="fa-giver" />
+          </div>
+          <div class="nl-field" id="fa-getter-f">
+            <label class="nl-label" for="fa-getter">Who gets the care</label>
+            <input class="nl-input" type="text" autocomplete="off" id="fa-getter" />
+          </div>
+          <div class="nl-field" id="fa-signer-f">
+            <label class="nl-label" for="fa-signer">Who signs for them, if they can’t</label>
+            <input class="nl-input" type="text" autocomplete="off" id="fa-signer" aria-describedby="fa-signer-h" />
+            <p class="nl-field-help" id="fa-signer-h">Leave it empty if your parent signs.</p>
+          </div>
+          <div class="nl-field" id="fa-addr-f">
+            <label class="nl-label" for="fa-addr">Where the care is given</label>
+            <input class="nl-input" type="text" autocomplete="off" id="fa-addr" />
+          </div>
+          <div class="nl-field" id="fa-start-f">
+            <label class="nl-label" for="fa-start">Start date</label>
+            <input class="nl-input" type="date" autocomplete="off" id="fa-start" />
+          </div>
+          <div class="nl-field" id="fa-tasks-f">
+            <label class="nl-label" for="fa-tasks">The tasks</label>
+            <textarea class="nl-input" id="fa-tasks" rows="2" autocomplete="off" aria-describedby="fa-tasks-h"></textarea>
+            <p class="nl-field-help" id="fa-tasks-h">Meals, bathing, rides, medicines, laundry, nights. Name each one.</p>
+          </div>
+          <div class="nl-field" id="fa-hours-f">
+            <label class="nl-label" for="fa-hours">Days and hours</label>
+            <textarea class="nl-input" id="fa-hours" rows="2" autocomplete="off"></textarea>
+          </div>
+          <div class="nl-field" id="fa-rate-f">
+            <label class="nl-label" for="fa-rate">Pay for each hour</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="fa-rate" />
+          </div>
+          <div class="nl-field" id="fa-how-f">
+            <label class="nl-label" for="fa-how">How you chose the rate</label>
+            <textarea class="nl-input" id="fa-how" rows="2" autocomplete="off" aria-describedby="fa-how-h"></textarea>
+            <p class="nl-field-help" id="fa-how-h">Two local agencies, what they charge, and the dates you asked.</p>
+          </div>
+          <div class="nl-field" id="fa-paid-f">
+            <label class="nl-label" for="fa-paid">Pay day, and how</label>
+            <input class="nl-input" type="text" autocomplete="off" id="fa-paid" aria-describedby="fa-paid-h" />
+            <p class="nl-field-help" id="fa-paid-h">Such as every Friday, by check from Mom’s account.</p>
+          </div>
+          <div class="nl-field" id="fa-notice-f">
+            <label class="nl-label" for="fa-notice">Notice to change or end it</label>
+            <input class="nl-input" type="text" autocomplete="off" id="fa-notice" aria-describedby="fa-notice-h" />
+            <p class="nl-field-help" id="fa-notice-h">Such as two weeks, in writing.</p>
+          </div>
+          <div class="nl-plan-cta-btns">
+            <button type="button" class="nl-btn nl-btn-primary" id="fa-print">Print the agreement</button>
+            <button type="button" class="nl-btn nl-btn-ghost" id="fa-clear">Clear it</button>
+          </div>
+          <div class="nl-pp" id="fa-paper"></div>
+        </section>
+        <p><strong>Before anyone signs:</strong></p>
+        <ul>
+          <li>Have a lawyer read it if your parent may ask MassHealth for help within five years, or if there is a dementia diagnosis.</li>
+          <li>Show it to your brothers and sisters.</li>
+          <li>Start the pay after the signatures. Don’t write it to cover care already given.</li>
+        </ul>
+        <p>The headings follow the nine things above. The U.S. Department of Labor has <a href="https://www.dol.gov/sites/dolgov/files/WB/Files/Employment-Sample-Agreement-for-Home-Care-Workers.pdf">its own sample</a> for hired workers.<sup><a href="#src-2">[2]</a></sup> Ours isn’t legal advice either. What you type stays on this page.</p>
+
         <h2 id="log">Keep a log</h2>
         <p>Each day, write the hours and what was done. Print the <a href="../hiring-a-caregiver/#daily-log">daily log</a> from our hiring guide and use that. Pay only for hours in the log, and keep the logs with the checks.</p>
 
@@ -224,7 +319,7 @@
         <h2>Sources</h2>
         <ol>
           <li id="src-1"><a href="https://www.mass.gov/regulations/130-CMR-520000-masshealth-financial-eligibility">MassHealth, 130 CMR 520.000, “Financial Eligibility”, section 520.007(J)(4), mass.gov</a>, read December 23, 2026.</li>
-          <li id="src-2"><a href="https://www.dol.gov/sites/dolgov/files/WB/Files/Employment-Sample-Agreement-for-Home-Care-Workers.pdf">U.S. Department of Labor, “Employment Sample Agreement for Home Care Workers” (PDF), dol.gov</a>, read December 23, 2026.</li>
+          <li id="src-2"><a href="https://www.dol.gov/sites/dolgov/files/WB/Files/Employment-Sample-Agreement-for-Home-Care-Workers.pdf">U.S. Department of Labor, “Employment Sample Agreement for Home Care Workers” (PDF), dol.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-family-caregiver-agreement" aria-label="Start a free plan">
@@ -240,6 +335,68 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Family caregiver agreement. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      var sheet = $('fa'), paper = $('fa-paper');
+      var IDS = ['giver', 'getter', 'signer', 'addr', 'start', 'tasks', 'hours', 'rate', 'how', 'paid', 'notice'];
+      function blank(inches) { var e = el('span'); e.className = 'nl-pp-blank'; e.style.width = inches + 'in'; return e; }
+      function put(text, inches) { return text ? el('strong', text) : blank(inches); }
+      // A paragraph of words and boxes. What was typed goes in as text, never as markup.
+      function line(parts, cls, to) {
+        var p = el('p');
+        if (cls) p.className = cls;
+        parts.forEach(function (x) { p.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
+        return (to || paper).appendChild(p);
+      }
+      function long(text) { if (text) line([el('strong', text)]); else { line([], 'nl-pp-line'); line([], 'nl-pp-line'); } }
+      function draw() {
+        var v = {};
+        IDS.forEach(function (k) { v[k] = $('fa-' + k).value.trim(); });
+        ['addr', 'paid', 'notice'].forEach(function (k) { v[k] = v[k].replace(/\.$/, ''); });
+        if (v.start) v.start = new Date(v.start + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+        if (/^[\d.]/.test(v.rate)) v.rate = '$' + v.rate;
+        paper.textContent = '';
+        paper.appendChild(el('h3', 'Family caregiver agreement'));
+        line([put(v.giver, 2.4), ' will care for ', put(v.getter, 2.4), ' at ', put(v.addr, 3.2), ', starting ', put(v.start, 1.6), '.']);
+        if (v.signer) line([v.getter || 'The person getting care', ' is represented by ', put(v.signer), '.']);
+        paper.appendChild(el('h4', '1. The tasks')); long(v.tasks);
+        paper.appendChild(el('h4', '2. Days and hours')); long(v.hours);
+        paper.appendChild(el('h4', '3. Pay'));
+        line([v.rate ? put(v.rate) : '$', v.rate ? '' : blank(0.8), ' for each hour worked, paid ', put(v.paid, 3), ', after the work is done and from the log. No pay for care given before this agreement was signed.']);
+        paper.appendChild(el('h4', '4. How the rate was chosen')); long(v.how);
+        paper.appendChild(el('h4', '5. Changes and ending'));
+        line(['Either person can change or end this. Notice needed: ', put(v.notice, 2.4), '. Any change is in writing and signed. If the person getting care goes to the hospital or moves, pay stops until care starts again, unless this line says otherwise: ', blank(2.8)]);
+        paper.appendChild(el('h4', '6. The log'));
+        line(['The caregiver writes down the hours and tasks each day. Both keep a copy.']);
+        var sign = paper.appendChild(el('div'));
+        sign.className = 'nl-pp-sign';
+        sign.appendChild(el('h4', '7. Signatures'));
+        line(['Caregiver ', blank(3.8), ' Date ', blank(1.3)], 'nl-pp-fill', sign);
+        line(['Person getting care, or who signs for them ', blank(2.1), ' Date ', blank(1.3)], 'nl-pp-fill', sign);
+        line(['From nestlonger.com. General information, not legal advice.'], 'nl-pp-end', sign);
+      }
+      sheet.addEventListener('input', draw);
+      $('fa-clear').addEventListener('click', function () { IDS.forEach(function (k) { $('fa-' + k).value = ''; }); draw(); $('fa-giver').focus(); });
+      function clearPrint() { document.body.classList.remove('nl-hc-print'); sheet.classList.remove('is-printing'); }
+      $('fa-print').addEventListener('click', function () {
+        draw();
+        sheet.classList.add('is-printing');
+        document.body.classList.add('nl-hc-print');
+        if (window.gtag) gtag('event', 'sheet_print', { sheet: 'family-agreement' });
+        window.print();
+      });
+      // Off again at the next touch or key, not at afterprint: a phone can send that before
+      // its print preview is drawn, and the preview would show the page instead.
+      document.addEventListener('pointerdown', clearPrint);
+      document.addEventListener('keydown', clearPrint);
+      draw();
+      sheet.hidden = false;
+    })();
+  </script>
 
   </main>
 

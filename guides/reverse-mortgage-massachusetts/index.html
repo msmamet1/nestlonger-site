@@ -92,6 +92,18 @@
   ]
 }
   </script>
+  <style>
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -160,6 +172,31 @@
           </div>
           <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
         </aside>
+        <h2 id="growth">What it grows to</h2>
+        <p>Nothing is paid each month, so the debt grows. Each month’s <a href="https://www.consumerfinance.gov/ask-cfpb/how-does-the-interest-and-fees-work-on-a-reverse-mortgage-en-237/">interest and fees go on top of the last month’s</a>.<sup><a href="#src-9">[9]</a></sup></p>
+        <section class="nl-form-card nl-tl" id="rg" aria-label="What it grows to" hidden>
+          <div class="nl-field" id="rg-loan-f">
+            <label class="nl-label" for="rg-loan">What they’d owe at the start</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="rg-loan" aria-describedby="rg-loan-h" />
+            <p class="nl-field-help" id="rg-loan-h">The money they take, plus any costs added to the loan.</p>
+          </div>
+          <div class="nl-field" id="rg-rate-f">
+            <label class="nl-label" for="rg-rate">Yearly rate, with the 0.5% mortgage insurance added</label> <!-- claim-ok: the CFPB figure, source 9, linked just above the form -->
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="rg-rate" aria-describedby="rg-rate-h" />
+            <p class="nl-field-help" id="rg-rate-h">It is on the quote. A federally insured loan charges the 0.5% on top of the interest.</p> <!-- claim-ok: the CFPB figure, source 9, linked just above the form -->
+          </div>
+          <div class="nl-field" id="rg-years-f">
+            <label class="nl-label" for="rg-years">Years they might stay</label>
+            <input class="nl-input" type="text" inputmode="numeric" autocomplete="off" id="rg-years" />
+          </div>
+          <div class="nl-field" id="rg-house-f">
+            <label class="nl-label" for="rg-house">What the house is worth today, if you like</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="rg-house" />
+          </div>
+          <div class="nl-tl-answer" id="rg-answer" aria-live="polite"></div>
+        </section>
+        <p>It counts all the money as borrowed on day one, at one rate. Money taken later grows for less time, and a rate that moves changes the answer. If the debt ends up bigger than the house, a federally insured loan <a href="https://www.consumerfinance.gov/ask-cfpb/with-a-reverse-mortgage-loan-can-my-heirs-keep-or-sell-my-home-after-i-die-en-242/">lets the family settle it by selling</a> for at least 95 percent of the appraised value.<sup><a href="#src-8">[8]</a></sup> What you type stays on this page.</p>
+
         <h2 id="weigh-first">What to weigh first</h2>
         <table>
           <thead><tr><th scope="col">If the money is for</th><th scope="col">Look at this first</th></tr></thead>
@@ -170,7 +207,7 @@
             <tr><th scope="row">Staying in a house that is too big or too costly</th><td>Selling and moving somewhere smaller, or waiting. Someone who borrows too young may run out of money when care costs more.<sup><a href="#src-5">[5]</a></sup></td></tr>
           </tbody>
         </table>
-        <p>Then count the cost. The Division of Banks lists an origination fee, mortgage insurance, closing costs and service fees, and says they “may amount to thousands of dollars.”<sup><a href="#src-2">[2]</a></sup> Your parent also keeps paying the taxes, the insurance and the upkeep.<sup><a href="#src-2">[2]</a></sup></p>
+        <p>Then count the cost, and <a href="#growth">see what the debt grows to</a>. The Division of Banks lists an origination fee, mortgage insurance, closing costs and service fees, and says they “may amount to thousands of dollars.”<sup><a href="#src-2">[2]</a></sup> Your parent also keeps paying the taxes, the insurance and the upkeep.<sup><a href="#src-2">[2]</a></sup></p>
 
         <h2 id="walk-away">When to walk away</h2>
         <p>The state’s Division of Banks says to beware of:<sup><a href="#src-2">[2]</a></sup></p>
@@ -234,7 +271,8 @@
           <li id="src-5"><a href="https://www.consumerfinance.gov/ask-cfpb/can-anyone-take-out-a-reverse-mortgage-loan-en-227/">Consumer Financial Protection Bureau, "Can anyone take out a reverse mortgage loan?", consumerfinance.gov</a>, read December 23, 2026.</li>
           <li id="src-6"><a href="https://www.mass.gov/info-details/reverse-mortgage-counselors">Executive Office of Aging and Independence, "Reverse Mortgage Counselors", mass.gov</a>, read December 23, 2026.</li>
           <li id="src-7"><a href="https://www.consumerfinance.gov/ask-cfpb/what-happens-if-i-have-to-move-out-of-my-home-into-a-nursing-home-or-assisted-living-and-i-have-a-reverse-mortgage-en-243/">Consumer Financial Protection Bureau, "What happens if I have a reverse mortgage and I have to move out of my home?", consumerfinance.gov</a>, read December 23, 2026.</li>
-          <li id="src-8"><a href="https://www.consumerfinance.gov/ask-cfpb/with-a-reverse-mortgage-loan-can-my-heirs-keep-or-sell-my-home-after-i-die-en-242/">Consumer Financial Protection Bureau, "With a reverse mortgage loan, can my heirs keep or sell my home after I die?", consumerfinance.gov</a>, read December 23, 2026.</li>
+          <li id="src-8"><a href="https://www.consumerfinance.gov/ask-cfpb/with-a-reverse-mortgage-loan-can-my-heirs-keep-or-sell-my-home-after-i-die-en-242/">Consumer Financial Protection Bureau, "With a reverse mortgage loan, can my heirs keep or sell my home after I die?", consumerfinance.gov</a>, read December 25, 2026.</li>
+          <li id="src-9"><a href="https://www.consumerfinance.gov/ask-cfpb/how-does-the-interest-and-fees-work-on-a-reverse-mortgage-en-237/">Consumer Financial Protection Bureau, "How does the interest and fees work on a reverse mortgage?", consumerfinance.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-reverse-mortgage-massachusetts" aria-label="Start a free plan">
@@ -250,6 +288,54 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Reverse mortgage growth. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      // The first line is the answer, in bold. Text only, never markup.
+      function say(box, lines) {
+        var text = lines.join('|');
+        if (box.dataset.said === text) return false;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l, i) { var p = el('p'); p.appendChild(i ? document.createTextNode(l) : el('strong', l)); box.appendChild(p); });
+        return true;
+      }
+      // An empty box is null, anything that isn't a plain amount is NaN.
+      function num(id) {
+        var input = $(id), t = input.value.replace(/[$,%\s]/g, ''), n = t === '' ? null : /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+        if (n !== n) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+        return n;
+      }
+      function bad(list) { return list.some(function (n) { return n !== n; }); }
+      function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      var NOT_NUMBERS = 'Numbers only, please.';
+      function show() {
+        var box = $('rg-answer'), loan = num('rg-loan'), rate = num('rg-rate'), years = num('rg-years'), house = num('rg-house');
+        if (bad([loan, rate, years, house])) { say(box, [NOT_NUMBERS]); return false; }
+        if (rate > 25 || years > 50) { say(box, ['Check the rate and the years.']); return false; }
+        if (!loan || rate === null || !years) { say(box, []); return false; }
+        var owed = loan * Math.pow(1 + rate / 1200, 12 * years);
+        var lines = ['After ' + years + (years === 1 ? ' year' : ' years') + ', about ' + usd(owed) + ' would be owed.', usd(owed - loan) + ' of it is interest and insurance.'];
+        if (house) lines.push(owed > house ? 'That is more than the house is worth today.' : 'If the house were still worth ' + usd(house) + ', that leaves ' + usd(house - owed) + '.');
+        say(box, lines);
+        return true;
+      }
+      var card = $('rg'), timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      card.addEventListener('input', later);
+      card.addEventListener('change', function () {
+        clearTimeout(timer);
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'reverse_growth');
+      });
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 

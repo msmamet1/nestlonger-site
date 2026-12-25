@@ -102,6 +102,30 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-hc-sheet { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-pp { display: none; }
+    .nl-post-body #an-list { margin-bottom: var(--nl-space-m); }
+    @media (max-width: 600px) { .nl-hc-sheet { padding: var(--nl-space-m); } }
+    @media print {
+      @page { size: letter; margin: 0.6in; }
+      .nl-hc-print { background: white; }
+      .nl-hc-print .nl-eyebrow, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
+      .nl-hc-print .nl-post-body > :not(.is-printing), .nl-hc-print .is-printing > :not(.nl-pp) { display: none !important; }
+      .nl-hc-print .nl-blog, .nl-hc-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
+      .nl-hc-print .nl-hc-sheet { margin: 0; border: 0; padding: 0; background: white; }
+      .nl-hc-print .is-printing > .nl-pp { display: block; color: black; }
+      .nl-post-body .nl-pp h3 { margin: 0 0 8pt; font-family: var(--nl-font-serif); font-size: 18pt; }
+      .nl-post-body .nl-pp h4 { margin: 11pt 0 3pt; font-family: var(--nl-font-sans); font-size: 11pt; font-weight: 600; break-after: avoid; }
+      .nl-post-body .nl-pp p { margin: 0 0 5pt; font-size: 10.5pt; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-line; }
+      .nl-post-body .nl-pp .nl-pp-line { height: 0.28in; margin: 0; border-bottom: 1px solid #777; }
+      .nl-post-body .nl-pp .nl-pp-fill { margin: 9pt 0 0; }
+      .nl-pp-blank { display: inline-block; height: 0.2in; border-bottom: 1px solid #777; }
+      .nl-pp-sign { break-inside: avoid; }
+      .nl-post-body .nl-pp .nl-pp-end { margin-top: 12pt; font-size: 8.5pt; color: #555; }
+      .nl-post-body .nl-pp table { table-layout: fixed; width: 100%; margin: 4pt 0; }
+      .nl-post-body .nl-pp th, .nl-post-body .nl-pp td { border: 1px solid #777; padding: 3pt 5pt; font-size: 10pt; line-height: 1.3; }
+      .nl-pp tbody tr { height: 0.6in; break-inside: avoid; }
+    }
   </style>
 </head>
 <body id="top">
@@ -192,6 +216,50 @@
           <li><strong>Whether you want to hear back.</strong> You can ask to be told how it turned out. If you don’t ask, they won’t contact you.<sup><a href="#src-1">[1]</a></sup></li>
         </ol>
         <p>You don’t need all of it to call. Leave the questions to the investigator: don’t confront the person you suspect, and don’t tell them you’re reporting.</p>
+
+        <h3 id="notes-sheet">A page for your notes</h3>
+        <p>One page, in the order they ask. Print it, or copy the headings onto paper.</p>
+        <section class="nl-form-card nl-hc-sheet" id="an" aria-label="A page for your notes">
+          <ul id="an-list">
+            <li>Their name, address and phone</li>
+            <li>What I saw or heard: the date, the time, and the exact words</li>
+            <li>Who else is in the home, and when they’re out</li>
+            <li>Can they talk freely on the phone?</li>
+            <li>What they need help with</li>
+            <li>Who I spoke to, when, and what they said</li>
+          </ul>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-primary" id="an-print">Print the page</button>
+          </div>
+          <div class="nl-pp" id="an-paper">
+            <h3>Notes before I call (800) 922-2275</h3>
+            <p>In danger right now? Call 911.</p>
+            <h4>Who I’m worried about</h4>
+            <p class="nl-pp-fill">Name <span class="nl-pp-blank" style="width:2.7in"></span> Age <span class="nl-pp-blank" style="width:0.6in"></span> Phone <span class="nl-pp-blank" style="width:1.7in"></span></p>
+            <p class="nl-pp-fill">Address <span class="nl-pp-blank" style="width:6in"></span></p>
+            <h4>What I saw or heard</h4>
+            <table>
+              <thead><tr><th scope="col" style="width:17%">Date and time</th><th scope="col">What happened</th><th scope="col" style="width:36%">Exact words, and who said them</th></tr></thead>
+              <tbody>
+                <tr><td></td><td></td><td></td></tr>
+                <tr><td></td><td></td><td></td></tr>
+                <tr><td></td><td></td><td></td></tr>
+                <tr><td></td><td></td><td></td></tr>
+                <tr><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+            <h4>At home</h4>
+            <p class="nl-pp-fill">Who else lives there, and when they’re out <span class="nl-pp-blank" style="width:3.7in"></span></p>
+            <p class="nl-pp-fill">Can they talk freely on the phone? <span class="nl-pp-blank" style="width:1.2in"></span> Best time to reach them <span class="nl-pp-blank" style="width:1.4in"></span></p>
+            <p class="nl-pp-fill">What they need help with <span class="nl-pp-blank" style="width:4.8in"></span></p>
+            <h4>The call</h4>
+            <p class="nl-pp-fill">Date <span class="nl-pp-blank" style="width:1.2in"></span> Time <span class="nl-pp-blank" style="width:0.9in"></span> Who I spoke to <span class="nl-pp-blank" style="width:2.6in"></span></p>
+            <p class="nl-pp-fill">Do I want to hear how it turned out? If yes, ask. <span class="nl-pp-blank" style="width:2.6in"></span></p>
+            <p class="nl-pp-line"></p>
+            <p class="nl-pp-end">Leave the questions to the investigator. From nestlonger.com.</p>
+          </div>
+        </section>
+        <p>You don’t need a full page to call. If your parent is in danger now, call 911. Keep the page somewhere the person who may be hurting them won’t find it.</p>
 
         <h2 id="what-happens">What happens next</h2>
         <ol>
@@ -304,7 +372,7 @@
       <div class="nl-post-sources">
         <h2>Sources</h2>
         <ol>
-          <li id="src-1"><a href="https://www.mass.gov/info-details/report-abuse-of-adults-aged-60">Executive Office of Aging &amp; Independence, “Report Abuse of Adults Aged 60+”, mass.gov</a>, read December 23, 2026.</li>
+          <li id="src-1"><a href="https://www.mass.gov/info-details/report-abuse-of-adults-aged-60">Executive Office of Aging &amp; Independence, “Report Abuse of Adults Aged 60+”, mass.gov</a>, read December 25, 2026.</li>
           <li id="src-2"><a href="https://www.mass.gov/info-details/types-and-signs-of-abuse-of-adults-aged-60">Executive Office of Aging &amp; Independence, “Types and Signs of Abuse of Adults Aged 60+”, mass.gov</a>, read December 23, 2026.</li>
           <li id="src-3"><a href="https://www.mass.gov/info-details/tips-to-prevent-abuse-of-adults-aged-60">Executive Office of Aging &amp; Independence, “Tips to Prevent Abuse of Adults Aged 60+”, mass.gov</a>, read December 23, 2026.</li>
           <li id="src-4"><a href="https://www.mass.gov/how-to/file-a-complaint-regarding-a-nursing-home-or-other-health-care-facility">Department of Public Health, “File a complaint regarding a nursing home or other health care facility”, mass.gov</a>, read December 24, 2026.</li>
@@ -328,6 +396,26 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Prints the blank notes page. There is nothing to type, so nothing is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var sheet = $('an');
+      function clearPrint() { document.body.classList.remove('nl-hc-print'); sheet.classList.remove('is-printing'); }
+      $('an-print').addEventListener('click', function () {
+        sheet.classList.add('is-printing');
+        document.body.classList.add('nl-hc-print');
+        if (window.gtag) gtag('event', 'sheet_print', { sheet: 'abuse-notes' });
+        window.print();
+      });
+      // Off again at the next touch or key, not at afterprint: a phone can send that before
+      // its print preview is drawn, and the preview would show the page instead.
+      document.addEventListener('pointerdown', clearPrint);
+      document.addEventListener('keydown', clearPrint);
+      $('an-print').parentNode.hidden = false;
+    })();
+  </script>
 
   </main>
 

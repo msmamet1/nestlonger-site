@@ -161,6 +161,7 @@
               <li><a href="#when">When and where to apply</a></li>
               <li><a href="#circuit-breaker">The Circuit Breaker limits</a></li>
               <li><a href="#estimate">Estimate the credit</a></li>
+              <li><a href="#deferral-sum">What a deferral adds up to</a></li>
               <li><a href="#your-town">What your parent’s town reports</a></li>
               <li><a href="#common-questions">Questions</a></li>
             </ul>
@@ -243,6 +244,32 @@
           <div class="nl-tl-answer" id="cb-answer" aria-live="polite"></div>
         </section>
         <p>It’s an estimate, not a decision. The state takes the exemptions for age, dependents and blindness off income first, so the real credit can come out higher. To claim it, file Schedule CB with the Massachusetts return, even if your parent owes no tax.</p>
+
+        <h2 id="deferral-sum">What a deferral adds up to</h2>
+        <p>Putting off the tax is a loan from the town, paid back when the house is sold or your parent dies, unless a husband or wife who qualifies keeps it going.<sup><a href="#src-4">[4]</a></sup> See how big it gets.</p>
+        <section class="nl-form-card nl-tl" id="ds" aria-label="What a deferral adds up to" hidden>
+          <div class="nl-field" id="ds-tax-f">
+            <label class="nl-label" for="ds-tax">Tax put off each year</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="ds-tax" />
+          </div>
+          <div class="nl-field" id="ds-years-f">
+            <label class="nl-label" for="ds-years">For how many years</label>
+            <input class="nl-input" type="text" inputmode="numeric" autocomplete="off" id="ds-years" />
+          </div>
+          <div class="nl-field" id="ds-rate-f">
+            <label class="nl-label" for="ds-rate">The town’s rate, in percent</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="ds-rate" value="8" aria-describedby="ds-rate-h" />
+            <p class="nl-field-help" id="ds-rate-h">8 is the highest the law allows while they live there.</p>
+          </div>
+          <div class="nl-field" id="ds-house-f">
+            <label class="nl-label" for="ds-house">What the house is worth, if you like</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="ds-house" aria-describedby="ds-house-h" />
+            <p class="nl-field-help" id="ds-house-h">If they own it with someone other than a husband or wife, put in only their share.</p>
+          </div>
+          <div class="nl-tl-answer" id="ds-answer" aria-live="polite"></div>
+        </section>
+        <p>The rate is <a href="https://www.mass.gov/info-details/ask-dls-property-tax-deferrals-for-qualifying-seniors">8 percent a year unless the town voted a lower one</a>,<sup><a href="#src-4">[4]</a></sup> so ask the assessor. We count <a href="https://www.edgartown-ma.us/departments/assessor/tax-assistance-deferral-programs">simple interest</a>, the way Edgartown describes it,<sup><a href="#src-7">[7]</a></sup> and the same tax each year. The town’s own figure is the one that counts.</p>
+        <p>Once the house is sold or your parent dies, what’s still owed is charged at <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter60/Section62">the state’s rate for overdue property tax, 8 percent now</a>,<sup><a href="#src-4">[4]</a></sup><sup><a href="#src-8">[8]</a></sup> even where the town’s own rate was lower. An older state guide still says 16.<sup><a href="#src-9">[9]</a></sup> What you type stays on this page.</p>
 
         <h2 id="your-town">What your parent’s town reports</h2>
         <p>Every town below has adopted clause 41C. The age and amount are what the town told the state’s Division of Local Services.<sup><a href="#src-6">[6]</a></sup> “Ask the assessors” means the report has a gap or a figure we couldn’t confirm. Towns set income and savings limits too, so check those on the same call.</p>
@@ -341,9 +368,12 @@
           <li id="src-1"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section5">Massachusetts General Laws chapter 59, section 5, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-2"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section5K">Massachusetts General Laws chapter 59, section 5K, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-3"><a href="https://www.mass.gov/info-details/massachusetts-senior-circuit-breaker-tax-credit">Department of Revenue, "Senior Circuit Breaker Tax Credit", mass.gov</a>, read December 25, 2026.</li>
-          <li id="src-4"><a href="https://www.mass.gov/info-details/ask-dls-property-tax-deferrals-for-qualifying-seniors">Division of Local Services, "Property Tax Deferrals for Qualifying Seniors", mass.gov</a>, read December 23, 2026.</li>
+          <li id="src-4"><a href="https://www.mass.gov/info-details/ask-dls-property-tax-deferrals-for-qualifying-seniors">Division of Local Services, "Property Tax Deferrals for Qualifying Seniors", mass.gov</a>, read December 25, 2026.</li>
           <li id="src-5"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section59">Massachusetts General Laws chapter 59, section 59, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-6"><a href="https://dls-gw.dor.state.ma.us/reports/rdpage.aspx?rdreport=localoptions.propertytax">Division of Local Services, "Property Tax Exemption Clauses Adopted", dor.state.ma.us</a>, read December 23, 2026.</li>
+          <li id="src-7"><a href="https://www.edgartown-ma.us/departments/assessor/tax-assistance-deferral-programs">Town of Edgartown, "Tax Assistance &amp; Deferral Programs", edgartown-ma.us</a>, read December 25, 2026.</li>
+          <li id="src-8"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter60/Section62">Massachusetts General Laws chapter 60, section 62, malegislature.gov</a>, read December 25, 2026.</li>
+          <li id="src-9"><a href="https://www.mass.gov/files/documents/2018/01/02/dor-proptax-guide-deferrals.pdf">Department of Revenue, "Taxpayer’s Guide to Local Property Tax Deferrals", an older guide (PDF), mass.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-property-tax-help-older-homeowners" aria-label="Start a free plan">
@@ -434,6 +464,60 @@
       }
       card.addEventListener('input', later);
       card.addEventListener('change', settle);
+      show();
+      card.hidden = false;
+    })();
+  </script>
+
+  <script>
+    // What a property tax deferral adds up to. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      // The first line is the answer, in bold. Text only, never markup.
+      function say(box, lines) {
+        var text = lines.join('|');
+        if (box.dataset.said === text) return false;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l, i) { var p = el('p'); p.appendChild(i ? document.createTextNode(l) : el('strong', l)); box.appendChild(p); });
+        return true;
+      }
+      // An empty box is null, anything that isn't a plain amount is NaN.
+      function num(id) {
+        var input = $(id), t = input.value.replace(/[$,%\s]/g, ''), n = t === '' ? null : /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+        if (n !== n) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+        return n;
+      }
+      function bad(list) { return list.some(function (n) { return n !== n; }); }
+      function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      var NOT_NUMBERS = 'Numbers only, please.';
+      // Clause 41A: 8 percent at most, and the debt stops at half the owner's share of the house.
+      function show() {
+        var box = $('ds-answer'), tax = num('ds-tax'), years = num('ds-years'), rate = num('ds-rate'), house = num('ds-house');
+        if (bad([tax, years, rate, house])) { say(box, [NOT_NUMBERS]); return false; }
+        if (years > 40 || years % 1 || rate > 8) { say(box, ['Check the years and the rate. The law sets 8 percent as the highest.']); return false; }
+        if (!tax || !years || rate === null) { say(box, []); return false; }
+        // Each year's tax earns simple interest from that year to the end.
+        function owed(n) { return tax * n + tax * rate / 100 * n * (n + 1) / 2; }
+        var total = owed(years), over = 0;
+        var lines = ['After ' + years + (years === 1 ? ' year' : ' years') + ', about ' + usd(total) + ' would be owed.', usd(tax * years) + ' of it is tax and ' + usd(total - tax * years) + ' is interest.'];
+        if (house) {
+          for (var n = 1; n <= years && !over; n++) if (owed(n) > house / 2) over = n;
+          lines.push(over ? 'The law stops at half the value of the house, ' + usd(house / 2) + '. These figures pass it in year ' + over + '.' : 'That is ' + (total < house / 2 ? 'under half' : 'half') + ' the value of the house, where the law stops.');
+        }
+        say(box, lines);
+        return true;
+      }
+      var card = $('ds'), timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      card.addEventListener('input', later);
+      card.addEventListener('change', function () {
+        clearTimeout(timer);
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'deferral_sum');
+      });
       show();
       card.hidden = false;
     })();

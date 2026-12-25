@@ -101,6 +101,16 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
   </style>
 </head>
 <body id="top">
@@ -182,6 +192,19 @@
         <h2 id="five-years">The 60 month look-back</h2>
         <p>If your parent asks MassHealth to pay for a nursing home, it looks back over what they gave away. For money or property put into an irrevocable trust that can never pay it back to them, the look-back is 60 months.<sup><a href="#src-2">[2]</a></sup> A transfer inside that time can mean a period when MassHealth won’t pay for the nursing home.<sup><a href="#src-2">[2]</a></sup> Here is <a href="../../paying-for-it.html#faq-what-is-the-masshealth-look-back-period">more on the look-back</a>.</p>
 
+        <h3 id="look-back-date">Find your date</h3>
+        <p>Type the day the house, or the money, was given away or put in the trust.</p>
+        <section class="nl-form-card nl-tl" id="lb" aria-label="Find your date" hidden>
+          <div class="nl-field" id="lb-gift-f">
+            <label class="nl-label" for="lb-gift">The day it was given or put in the trust</label>
+            <input class="nl-input" type="date" autocomplete="off" id="lb-gift" aria-describedby="lb-gift-h" />
+            <p class="nl-field-help" id="lb-gift-h">For a house, use the day on the deed.</p>
+          </div>
+          <div class="nl-tl-answer" id="lb-answer" aria-live="polite"></div>
+        </section>
+        <p>The 60 months are <a href="https://www.mass.gov/doc/130-cmr-520000-masshealth-financial-eligibility-0/download">counted back from a day, not forward from the gift</a>.<sup><a href="#src-2">[2]</a></sup> It is the first day your parent is both living in a nursing home and has applied for MassHealth. So the month they apply can matter. Talk to an elder law attorney before anyone applies near the date.</p>
+        <p>This date is for a gift, or for an irrevocable trust that can never pay your parent back. MassHealth counts what is in a revocable trust however old the trust is.<sup><a href="#src-2">[2]</a></sup> Some transfers are allowed at any time,<sup><a href="#src-2">[2]</a></sup> and the lawyer will know which. What you type stays on this page.</p>
+
         <h2 id="ask">Eight questions for the lawyer</h2>
         <ol>
           <li>What problem does this trust solve for us that a will and a power of attorney don’t?</li>
@@ -252,7 +275,7 @@
         <h2>Sources</h2>
         <ol>
           <li id="src-1"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter203E/Section602">Massachusetts General Laws chapter 203E, section 602, malegislature.gov</a>, read December 23, 2026.</li>
-          <li id="src-2"><a href="https://www.mass.gov/doc/130-cmr-520000-masshealth-financial-eligibility-0/download">MassHealth, 130 CMR 520.000, "Financial Eligibility" (PDF), mass.gov</a>, read December 24, 2026.</li>
+          <li id="src-2"><a href="https://www.mass.gov/doc/130-cmr-520000-masshealth-financial-eligibility-0/download">MassHealth, 130 CMR 520.000, "Financial Eligibility" (PDF), mass.gov</a>, read December 25, 2026.</li>
           <li id="src-3"><a href="https://www.mass.gov/info-details/find-out-when-its-necessary-to-probate-an-estate">Probate and Family Court, "Find out when it’s necessary to probate an estate", mass.gov</a>, read December 23, 2026.</li>
           <li id="src-4"><a href="https://www.mass.gov/info-details/massachusetts-law-about-trusts">Trial Court Law Libraries, "Massachusetts law about trusts", mass.gov</a>, read December 23, 2026.</li>
           <li id="src-5"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter188/Section5">Massachusetts General Laws chapter 188, section 5, malegislature.gov</a>, read December 23, 2026.</li>
@@ -271,6 +294,55 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // The day a gift is 60 months old. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      // The first line is the answer, in bold. Text only, never markup.
+      function say(box, lines) {
+        var text = lines.join('|');
+        if (box.dataset.said === text) return false;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l, i) { var p = el('p'); p.appendChild(i ? document.createTextNode(l) : el('strong', l)); box.appendChild(p); });
+        return true;
+      }
+      // Whole days in UTC, so a clock change never moves a date.
+      function read(id) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec($(id).value); return m && +m[1] >= 1900 ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3])) : null; }
+      function addDays(d, n) { return new Date(+d + n * 864e5); }
+      // The same day of a later month, or that month's last day when it has no such day.
+      function addMonths(d, n) {
+        var y = d.getUTCFullYear(), m = d.getUTCMonth() + n, last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+        return new Date(Date.UTC(y, m, Math.min(d.getUTCDate(), last)));
+      }
+      function long(d) { return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }); }
+      function today() { var n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); }
+      var FUTURE = 'That date is in the future. Check the year.';
+      function show() {
+        var box = $('lb-answer'), d = read('lb-gift');
+        if (!d) { say(box, []); return false; }
+        if (d > today()) { say(box, [FUTURE]); return false; }
+        var end = addMonths(d, 60);
+        say(box, end <= today()
+          ? ['The 60 months ended on ' + long(end) + '.', 'An application now would look back to a later date than this gift.']
+          : ['It will be 60 months on ' + long(end) + '.', 'Before then, MassHealth can count this transfer if your parent is in a nursing home and applies.']);
+        return true;
+      }
+      var card = $('lb'), timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      card.addEventListener('input', later);
+      card.addEventListener('change', function () {
+        clearTimeout(timer);
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'look_back_date');
+      });
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 
