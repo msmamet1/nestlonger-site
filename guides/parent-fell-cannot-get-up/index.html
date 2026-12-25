@@ -53,7 +53,9 @@
         "https://www.patientsafety.va.gov/docs/WhatIfFall_RevNov12.pdf",
         "https://www.nhs.uk/conditions/falls/",
         "https://www.cdc.gov/steadi/pdf/STEADI-Brochure-Postural-Hypotension-508.pdf",
-        "https://dha.mil/Reference-Library/y/o/u/Your-Guide-to-Hip-or-Knee-Replacement"
+        "https://dha.mil/Reference-Library/y/o/u/Your-Guide-to-Hip-or-Knee-Replacement",
+        "https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-30Sec-508.pdf",
+        "https://www.cdc.gov/steadi/pdf/STEADI-Brochure-StayIndependent-508.pdf"
       ],
       "inLanguage": "en-US"
     },
@@ -92,6 +94,11 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-cc { margin: var(--nl-space-m) 0; }
+    .nl-cc .nl-input, .nl-cc .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-post-body .nl-cc p { margin: 0 0 8px; }
+    .nl-post-body .nl-cc p:last-child { margin: 0; }
+    @media (max-width: 600px) { .nl-cc { padding: 20px 16px; } }
   </style>
 </head>
 <body id="top">
@@ -134,6 +141,24 @@
       <p><a href="tel:911" class="nl-btn nl-btn-primary">Call 911</a></p>
 
       <div class="nl-post-body">
+        <!-- nl-on-page -->
+        <nav class="nl-on-page" aria-label="On this page">
+          <details>
+            <summary>On this page</summary>
+            <ul>
+              <li><a href="#check">Check before anyone moves</a></li>
+              <li><a href="#cannot-get-up">If they can’t get up</a></li>
+              <li><a href="#can-get-up">If they can get up</a></li>
+              <li><a href="#dizzy">If they get dizzy</a></li>
+              <li><a href="#chair-check">Check their leg strength</a></li>
+              <li><a href="#steadier">Help them get steadier</a></li>
+              <li><a href="#balance-class">Find a balance class</a></li>
+              <li><a href="#broken-hip">If they broke a hip</a></li>
+            </ul>
+          </details>
+          <script>if (innerWidth > 880) document.currentScript.previousElementSibling.open = true;</script>
+        </nav>
+        <!-- /nl-on-page -->
         <h2 id="check">Check before anyone moves</h2>
         <ol>
           <li><strong>Are they breathing?</strong> If not, call <a href="tel:911">911</a>.<sup><a href="#src-1">[1]</a></sup></li>
@@ -208,12 +233,39 @@
           <li>stay put if they feel dizzy</li>
         </ul>
 
+        <h2 id="chair-check">Check their leg strength in 30 seconds</h2>
+        <p>Doctors use <a href="https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-30Sec-508.pdf">this CDC test</a>.<sup><a href="#src-9">[9]</a></sup> Skip it if your parent is hurt, dizzy or unsteady today, and let the doctor do it.</p>
+        <ol>
+          <li>Put a straight chair with no arms against a wall. The CDC’s is 17 inches high at the seat.</li>
+          <li>They sit in the middle, feet flat, back straight, arms crossed on the chest. <strong>Stand right beside them.</strong></li>
+          <li>Say “Go” and start a 30 second timer. They stand all the way up, sit back down, and repeat.</li>
+          <li>Count each full stand. More than halfway up when time runs out counts too. If they have to use their arms, stop. The count is 0.</li>
+        </ol>
+        <div class="nl-form-card nl-cc" id="cc" role="group" aria-label="Score the chair stands" hidden>
+          <div class="nl-field-row">
+            <div class="nl-field">
+              <label class="nl-label" for="cc-age">Age</label>
+              <input class="nl-input" id="cc-age" type="text" inputmode="numeric" maxlength="3" autocomplete="off" />
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="cc-sex">The CDC’s figures are for</label>
+              <select class="nl-select" id="cc-sex"><option value="">Choose one</option><option value="w">A woman</option><option value="m">A man</option></select>
+            </div>
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="cc-count">Full stands in 30 seconds</label>
+            <input class="nl-input" id="cc-count" type="text" inputmode="numeric" maxlength="2" autocomplete="off" />
+          </div>
+          <div id="cc-answer" aria-live="polite"></div>
+        </div>
+        <p>It’s one check, not a diagnosis. The CDC also has <a href="https://www.cdc.gov/steadi/pdf/STEADI-Brochure-StayIndependent-508.pdf">12 yes or no statements</a> your parent can answer on paper.<sup><a href="#src-10">[10]</a></sup> At 4 points or more, the CDC says they may be at risk of falling, and to take the sheet to the doctor.</p>
+
         <h2 id="steadier">Help them get steadier</h2>
         <p>Stronger legs and better balance help prevent the next fall.<sup><a href="#src-3">[3]</a></sup> The CDC names tai chi as a good example.<sup><a href="#src-4">[4]</a></sup> Ask the doctor or a physical therapist which of these are safe for your parent, and have someone stand close the first few times.</p>
         <table>
           <thead><tr><th scope="col">Move</th><th scope="col">How</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Sit to stand</th><td>From a sturdy chair, stand up, then sit back down slowly.</td></tr>
+            <tr><th scope="row">Sit to stand</th><td>From a sturdy chair, stand up, then sit back down slowly. <a href="#chair-check">Count how many they can do</a>.</td></tr>
             <tr><th scope="row">One foot</th><td>Hold the back of the chair or a wall. Lift one foot, then the other.</td></tr>
             <tr><th scope="row">Heel to toe</th><td>Walk beside a wall, heel of one foot just in front of the toes of the other.</td></tr>
             <tr><th scope="row">Tai chi</th><td>Slow, set moves. If standing is too much, ask for a class done in a chair.</td></tr>
@@ -298,6 +350,8 @@
           <li id="src-6"><a href="https://dha.mil/Reference-Library/y/o/u/Your-Guide-to-Hip-or-Knee-Replacement">Defense Health Agency, “Your Guide to Hip or Knee Replacement” (PDF), dha.mil</a>, read December 25, 2026.</li>
           <li id="src-7"><a href="https://www.ncoa.org/article/evidence-based-program-a-matter-of-balance/">National Council on Aging, “Evidence-Based Program: A Matter of Balance”, ncoa.org</a>, read December 25, 2026.</li>
           <li id="src-8"><a href="https://www.mass.gov/info-details/fall-prevention-tips-and-informational-resources">Mass.gov, “Fall Prevention Tips and Informational Resources”, mass.gov</a>, read December 25, 2026.</li>
+          <li id="src-9"><a href="https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-30Sec-508.pdf">CDC, “Assessment: 30-Second Chair Stand”, 2017 (PDF), cdc.gov</a>, read December 25, 2026.</li>
+          <li id="src-10"><a href="https://www.cdc.gov/steadi/pdf/STEADI-Brochure-StayIndependent-508.pdf">CDC, “Stay Independent”, 2023 (PDF), cdc.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-off-the-floor" aria-label="Start a free plan">
@@ -313,6 +367,49 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // The chair stand check. Nothing typed here is stored or sent: one event says below or not below.
+    (function () {
+      // CDC, 30-Second Chair Stand, 2017: from this age, fewer than [men, women] is below average.
+      var CDC = [[60, 14, 12], [65, 12, 11], [70, 12, 10], [75, 11, 10], [80, 10, 9], [85, 8, 8], [90, 7, 4]];
+      var $ = function (id) { return document.getElementById(id); };
+      var timer, sender, sent;
+      function whole(id) { var v = $(id).value.trim(); return /^\d+$/.test(v) ? +v : NaN; }
+      function result() {
+        var age = whole('cc-age'), sex = $('cc-sex').value, n = whole('cc-count');
+        if (age < 60 && age >= 18 || age > 94) return { lines: [['', 'The CDC’s table runs from 60 to 94. Take the count to the doctor.']] };
+        if (!(age >= 60) || !sex || !(n <= 60)) return { lines: [] };
+        var row = CDC.filter(function (r) { return r[0] <= age; }).pop(), limit = sex === 'm' ? row[1] : row[2];
+        var who = ' For a ' + (sex === 'm' ? 'man' : 'woman') + ' of ' + age + ', the CDC counts fewer than ' + limit + ' as below average';
+        if (n >= limit) return { sent: 'not_below', lines: [['Not below average.', who + '. If ' + (sex === 'm' ? 'he' : 'she') + ' has fallen, or feels unsteady, tell the doctor anyway.']] };
+        return { sent: 'below', lines: [['Below average.', who + ', and says that indicates a risk for falls.'],
+          ['', 'Tell the doctor: “' + (sex === 'm' ? 'He' : 'She') + ' did ' + n + ' chair stand' + (n === 1 ? '' : 's') + ' in 30 seconds.”']] };
+      }
+      function show() {
+        var r = result(), box = $('cc-answer');
+        var text = r.lines.map(function (l) { return l.join(''); }).join('');
+        clearTimeout(sender);
+        // Sent once the answer has settled, so typing 12 doesn't count as 1 first.
+        if (r.sent && r.sent !== sent) sender = setTimeout(function () {
+          sent = r.sent;
+          if (window.gtag) gtag('event', 'chair_check', { result: r.sent });
+        }, 2000);
+        if (box.textContent === text) return;
+        box.textContent = '';
+        r.lines.forEach(function (l) {
+          var p = document.createElement('p'), b = document.createElement('strong');
+          b.textContent = l[0];
+          if (l[0]) p.appendChild(b);
+          p.appendChild(document.createTextNode(l[1]));
+          box.appendChild(p);
+        });
+      }
+      $('cc').addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(show, 500); });
+      $('cc').hidden = false;
+      show();
+    })();
+  </script>
 
   </main>
 

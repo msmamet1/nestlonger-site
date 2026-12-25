@@ -99,6 +99,40 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-ps { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-post-body .nl-ps table { table-layout: fixed; width: 100%; margin: 0; }
+    .nl-post-body .nl-ps-tool th, .nl-post-body .nl-ps-tool td { padding: 5px 4px; vertical-align: middle; font-size: var(--nl-type-small); }
+    .nl-post-body .nl-ps-tool tr > :first-child { width: 32%; padding-left: 0; }
+    .nl-ps-tool tbody th { font-weight: 500; text-align: left; }
+    .nl-ps .nl-input { min-height: 44px; padding: 8px 10px; font-size: 1rem; }
+    .nl-ps-blanks { display: block; font-size: var(--nl-type-fine); color: var(--nl-mid); }
+    .nl-post-body .nl-ps-answer { margin: var(--nl-space-m) 0; }
+    .nl-post-body .nl-ps-answer p { margin: 0 0 8px; }
+    .nl-ps-paper { display: none; }
+    @media (max-width: 600px) {
+      .nl-ps { padding: 20px 12px; }
+      .nl-ps-tool tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 8px; padding: 8px 0; border-bottom: 1px solid var(--nl-border); }
+      .nl-post-body .nl-ps-tool th, .nl-post-body .nl-ps-tool td { border: 0; padding: 2px 0; }
+      .nl-post-body .nl-ps-tool tr > :first-child { grid-column: 1 / -1; width: auto; }
+      .nl-ps-tool thead tr > :first-child { display: none; }
+      .nl-ps .nl-input { padding: 8px 6px; }
+    }
+    @media print {
+      @page { margin: 0.6in; }
+      .nl-ps > :not(.nl-ps-paper) { display: none !important; }
+      .nl-ps-paper { display: block; }
+      .nl-post-body .nl-ps-paper h3 { margin: 0 0 8pt; font-size: 15pt; }
+      .nl-post-body .nl-ps-paper table + table { margin-top: 14pt; }
+      .nl-post-body .nl-ps-paper th, .nl-post-body .nl-ps-paper td { border: 1px solid #777; padding: 4pt 5pt; font-size: 11pt; line-height: 1.3; vertical-align: middle; overflow-wrap: anywhere; }
+      .nl-post-body .nl-ps-paper tr > :first-child { width: 31%; }
+      .nl-ps-paper tr { height: 0.3in; break-inside: avoid; }
+      #ps-asked tbody tr { height: 0.72in; }
+      .nl-hc-print { background: white; }
+      .nl-hc-print .nl-eyebrow, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
+      .nl-hc-print .nl-post-body > :not(.is-printing) { display: none !important; }
+      .nl-hc-print .nl-blog, .nl-hc-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
+      .nl-hc-print .nl-ps { margin: 0; border: 0; padding: 0; background: white; }
+    }
   </style>
 </head>
 <body id="top">
@@ -141,6 +175,22 @@
       <p><a href="../../start/?src=guide-assisted-living-cost" class="nl-btn nl-btn-primary">Get a free plan</a></p>
 
       <div class="nl-post-body">
+        <!-- nl-on-page -->
+        <nav class="nl-on-page" aria-label="On this page">
+          <details>
+            <summary>On this page</summary>
+            <ul>
+              <li><a href="#figures">Two sources</a></li>
+              <li><a href="#fee">What the fee is</a></li>
+              <li><a href="#tour">Ten questions for the tour</a></li>
+              <li><a href="#compare">Put the places side by side</a></li>
+              <li><a href="#equal">Where the bills are equal</a></li>
+              <li><a href="#common-questions">Questions</a></li>
+            </ul>
+          </details>
+          <script>if (innerWidth > 880) document.currentScript.previousElementSibling.open = true;</script>
+        </nav>
+        <!-- /nl-on-page -->
         <h2 id="figures">Two sources, side by side</h2>
         <table class="nl-eq-stack" id="sources">
           <thead><tr><th scope="col"></th><th scope="col">CareScout, 2025</th><th scope="col">The state’s page</th></tr></thead>
@@ -183,7 +233,37 @@
           <li>What do we pay if my parent is in the hospital for two weeks?</li>
           <li>If my parent moves out or dies, when does the billing stop?</li>
         </ol>
-        <p>Ask for the Disclosure of Rights and Services too. The residence has to give it to you before you sign.<sup><a href="#src-3">[3]</a></sup></p>
+        <p>Ask for the Disclosure of Rights and Services too. The residence has to give it to you before you sign.<sup><a href="#src-3">[3]</a></sup> <a href="#compare">Write the answers on this sheet</a>.</p>
+
+        <h2 id="compare">Put the places side by side</h2>
+        <p>Bring this on each tour. Ask every place for the price at the care your parent needs today.</p>
+        <section class="nl-form-card nl-ps" id="ps" aria-label="Compare up to three residences" hidden>
+          <table class="nl-ps-tool" id="ps-grid">
+            <thead><tr><td></td></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="nl-ps-answer" id="ps-answer" aria-live="polite"></div>
+          <div class="nl-plan-cta-btns">
+            <button type="button" class="nl-btn nl-btn-primary" id="ps-print">Print the sheet</button>
+            <button type="button" class="nl-btn nl-btn-ghost" id="ps-clear">Clear it</button>
+          </div>
+          <div class="nl-ps-paper">
+            <h3>What each place costs</h3>
+            <table id="ps-money"><thead></thead><tbody></tbody></table>
+            <table id="ps-asked">
+              <thead><tr><th scope="col">Ask each one</th><td></td><td></td><td></td></tr></thead>
+              <tbody>
+                <tr><th scope="row">Who decides the care level, and how often?</th><!-- claim-ok: a question to ask, not a claim --><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Rises in the last three years?</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Notice before a rise?</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Billing during a hospital stay?</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">When does billing stop?</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Disclosure of Rights and Services given?</th><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <p>The cheapest month isn’t always the cheapest year. Get each figure in writing before you compare. What you type stays on this page, so print it before you close it.</p>
 
         <h2 id="equal">Where the two bills are about equal</h2>
         <p>Here is NestLonger’s arithmetic, with CareScout’s 2025 Massachusetts medians.<sup><a href="#src-1">[1]</a></sup> At $40 an hour, $9,600 a month buys 240 hours of care at home. That is about 55 hours a week, or close to eight hours a day.</p><!-- claim-ok: CareScout 2025 Massachusetts median, or our own arithmetic on it, labeled and sourced -->
@@ -197,7 +277,7 @@
       </div>
 
       <section class="nl-post-faq">
-        <h2>Common questions</h2>
+        <h2 id="common-questions">Common questions</h2>
         <div class="nl-faq-list">
           <details class="nl-faq-item" id="faq-why-is-carescouts-figure-higher-than-the-states">
             <summary><h3 class="nl-faq-q">Why is CareScout’s figure higher than the state’s?</h3></summary>
@@ -254,6 +334,154 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // The residence price sheet. Nothing typed here is stored or sent; names go in as text, never as markup.
+    // Without JavaScript the card stays hidden.
+    (function () {
+      var ROWS = ['Apartment', 'Care level today', 'Medication help', 'Other extras', 'Entrance fee, once'], FEE = 4;
+      var $ = function (id) { return document.getElementById(id); };
+      var sheet = $('ps'), names = [], money = [[], [], []], timer;
+
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      function head(text) { var th = el('th', text); th.scope = 'row'; return th; }
+      function dollars(n) { return '$' + n.toLocaleString('en-US'); }
+      function name(p) { return names[p].value.trim() || 'Place ' + (p + 1); }
+      // Whole dollars, or null for a blank or anything that isn't a price.
+      function price(box) {
+        var v = box.value.replace(/[$,\s]/g, '');
+        return /^\d+(\.\d*)?$/.test(v) ? Math.round(+v) : null;
+      }
+      function box(label) {
+        var i = el('input');
+        i.type = 'text'; i.className = 'nl-input'; i.autocomplete = 'off';
+        i.setAttribute('aria-label', label);
+        return i;
+      }
+      function row(table, first, cells) {
+        var tr = el('tr'); tr.appendChild(first);
+        cells.forEach(function (c) { var td = el('td'); if (c) td.appendChild(c); tr.appendChild(td); });
+        table.appendChild(tr);
+        return tr;
+      }
+
+      [0, 1, 2].forEach(function (p) {
+        var i = box('Name of place ' + (p + 1)), td = el('td');
+        i.maxLength = 40; i.placeholder = 'Place ' + (p + 1);
+        names.push(i); td.appendChild(i);
+        $('ps-grid').tHead.rows[0].appendChild(td);
+      });
+      ROWS.forEach(function (label, r) {
+        row($('ps-grid').tBodies[0], head(label), names.map(function (n, p) {
+          var i = box('');
+          i.inputMode = 'numeric'; i.maxLength = 10;
+          i.addEventListener('blur', function () { var v = price(i); if (v !== null) i.value = v.toLocaleString('en-US'); });
+          money[p].push(i);
+          return i;
+        }));
+      });
+      var month = row($('ps-grid').tBodies[0], head('A month'), [0, 0, 0]), year = row($('ps-grid').tBodies[0], head('First year'), [0, 0, 0]);
+
+      function read(p) {
+        var v = money[p].map(price), typed = v.filter(function (x) { return x !== null; }).length;
+        var m = v.slice(0, FEE).reduce(function (a, b) { return a + (b || 0); }, 0);
+        return { p: p, prices: v, used: typed > 0, blanks: typed ? v.length - typed : 0, month: m, year: m * 12 + (v[FEE] || 0) };
+      }
+      function list(places) {
+        var n = places.map(function (x) { return name(x.p); });
+        return n.length > 2 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n.join(' and ');
+      }
+      function lowest(places, key) {
+        var low = Math.min.apply(null, places.map(function (x) { return x[key]; }));
+        return places.filter(function (x) { return x[key] === low; });
+      }
+      // The answer, as [bold, plain] pairs. It needs an apartment price for two places.
+      function answer(all) {
+        var on = all.filter(function (x) { return x.prices[0] !== null; }), lines = [];
+        if (on.length < 2) return lines;
+        var m = lowest(on, 'month'), y = lowest(on, 'year'), three = on.length > 2;
+        if (m.length > 1) {
+          lines.push([list(m) + ' cost the same each month' + (m.length < on.length ? ', the least of the three.' : '.'),
+            y.length === 1 ? ' ' + name(y[0].p) + ' costs ' + (three ? 'the least' : 'less') + ' over the first year, because of the entrance fee.'
+              : y.length === on.length ? ' Over the first year, too.' : ' ' + list(y) + ' cost the least over the first year.']);
+        } else if (y.indexOf(m[0]) < 0) {
+          lines.push([name(m[0].p) + ' costs ' + (three ? 'the least' : 'less') + ' each month.',
+            ' ' + list(y) + (y.length > 1 ? ' cost ' : ' costs ') + (three ? 'the least' : 'less') + ' over the first year, because of the entrance fee.']);
+        } else {
+          var best = m[0], next = lowest(on.filter(function (x) { return x !== best; }), 'month')[0], gap = next.year - best.year;
+          lines.push([name(best.p) + ' is ' + dollars(next.month - best.month) + ' a month less than ' + name(next.p) + (three ? ', the next lowest.' : '.'),
+            gap ? ' Over the first year, it is ' + dollars(gap) + ' less.' : ' Over the first year, they cost the same.']);
+        }
+        if (all.some(function (x) { return x.blanks; })) lines.push(['', 'Some prices are missing, so ask before you decide.']);
+        return lines;
+      }
+      function total(cell, x, n) {
+        cell.textContent = '';
+        if (!x.used) return;
+        cell.appendChild(document.createTextNode(dollars(n)));
+        if (!x.blanks) return;
+        var note = el('span', x.blanks + (x.blanks === 1 ? ' blank' : ' blanks'));
+        note.className = 'nl-ps-blanks';
+        cell.appendChild(note);
+      }
+      function paper(all) {
+        var t = $('ps-money'), body = t.tBodies[0];
+        t.tHead.textContent = body.textContent = '';
+        function line(to, first, texts) { row(to, first, texts.map(function (x) { return document.createTextNode(x); })); }
+        line(t.tHead, el('td'), all.map(function (x) { return name(x.p); }));
+        ROWS.forEach(function (label, r) {
+          line(body, head(label), all.map(function (x) { return x.prices[r] === null ? '' : dollars(x.prices[r]); }));
+        });
+        [['A month', 'month'], ['First year', 'year']].forEach(function (k) {
+          var tr = row(body, head(k[0]), [0, 0, 0]);
+          all.forEach(function (x, p) { total(tr.cells[p + 1], x, x[k[1]]); });
+        });
+        all.forEach(function (x, p) { $('ps-asked').tHead.rows[0].cells[p + 1].textContent = name(x.p); });
+      }
+      function say(all) {
+        var lines = answer(all), out = $('ps-answer');
+        var text = lines.map(function (l) { return l.join(''); }).join('');
+        if (out.textContent === text) return;
+        out.textContent = '';
+        lines.forEach(function (l) {
+          var p = el('p');
+          if (l[0]) p.appendChild(el('strong', l[0]));
+          p.appendChild(document.createTextNode(l[1]));
+          out.appendChild(p);
+        });
+      }
+      function show() {
+        var all = [0, 1, 2].map(read);
+        all.forEach(function (x, p) {
+          total(month.cells[p + 1], x, x.month); total(year.cells[p + 1], x, x.year);
+          money[p].forEach(function (i, r) { i.setAttribute('aria-label', ROWS[r] + ', ' + name(p)); });
+        });
+        paper(all);
+        clearTimeout(timer);
+        timer = setTimeout(function () { say(all); }, 500); // so a screen reader hears the answer, not each digit
+      }
+
+      sheet.addEventListener('input', show);
+      sheet.hidden = false;
+      show();
+
+      $('ps-clear').addEventListener('click', function () {
+        names.concat(money[0], money[1], money[2]).forEach(function (i) { i.value = ''; });
+        show();
+      });
+      function clearPrint() { document.body.classList.remove('nl-hc-print'); sheet.classList.remove('is-printing'); }
+      $('ps-print').addEventListener('click', function () {
+        sheet.classList.add('is-printing');
+        document.body.classList.add('nl-hc-print');
+        if (window.gtag) gtag('event', 'sheet_print', { sheet: 'residences' });
+        window.print();
+      });
+      // Off again at the next touch or key, not at afterprint: a phone can send that before
+      // its print preview is drawn, and the preview would show the page instead.
+      document.addEventListener('pointerdown', clearPrint);
+      document.addEventListener('keydown', clearPrint);
+    })();
+  </script>
 
   </main>
 
