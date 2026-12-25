@@ -199,6 +199,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/health-care-proxy-molst-living-will/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/hiring-a-caregiver/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -214,7 +219,22 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/important-papers/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/masshealth-estate-recovery/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/masshealth-for-seniors/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/masshealth-or-medicare/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -225,6 +245,11 @@
   </url>
   <url>
     <loc>https://www.nestlonger.com/guides/overnight-and-live-in-care/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/property-tax-help-older-homeowners/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
