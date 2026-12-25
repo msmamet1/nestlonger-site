@@ -484,7 +484,11 @@
         if (window.gtag) gtag('event', 'readiness_print', {});
         window.print();
       });
-      window.addEventListener('afterprint', function () { document.body.classList.remove('nl-rd-paper'); });
+      // Off again at the next touch or key, not at afterprint: a phone can send that before
+      // its print preview is drawn, and the preview would show the page instead.
+      ['pointerdown', 'keydown'].forEach(function (t) {
+        document.addEventListener(t, function () { document.body.classList.remove('nl-rd-paper'); }, true);
+      });
     })();
   </script>
 
