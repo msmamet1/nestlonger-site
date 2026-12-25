@@ -118,6 +118,7 @@
     "blog/home-care-vs-home-health-massachusetts.html": ["pay", "benefits", "who"],
     "blog/how-to-finance-an-adu-massachusetts-2026.html": ["towns", "planner", "contractors"],
     "blog/how-va-hisa-grant-covers-grab-bars-2026.html": ["vet", {"to": "bathmeas", "why": "The sizes to put in the request."}, "contractors"],
+    "blog/jacuzzi-bath-remodel-review.html": ["bathmeas", "contractors", "bathcheck"],
     "blog/jubileetv-review.html": ["care", "readiness", "papers"],
     "blog/massachusetts-adu-rules-2026.html": ["towns", "planner", "contractors"],
     "blog/power-of-attorney-massachusetts-parent.html": [{"to": "papers", "title": "Do the other papers at the same time", "why": "The health care proxy and the homestead."}, "guard", "readiness"],

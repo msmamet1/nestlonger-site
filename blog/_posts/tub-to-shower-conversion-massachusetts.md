@@ -203,6 +203,8 @@ If your parent served, read [how the VA's home grant works](how-va-hisa-grant-co
 
 Only a master or journeyman plumber licensed by the state Board, with a permit from the local inspector, can do plumbing work at your parent's home, the [fact sheet](https://www.mass.gov/info-details/plumbers-and-gas-fitters-consumer-fact-sheet) says. [Chapter 142, section 3](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142/Section3) requires every plumber's sign, listing or advertisement to show the license type and number. The [fact sheet](https://www.mass.gov/info-details/plumbers-and-gas-fitters-consumer-fact-sheet) gives the Board's phone line and online portal for checking a license and its disciplinary history.
 
+Thinking about one of the companies on television? Our [Jacuzzi Bath Remodel review](jacuzzi-bath-remodel-review.html) covers prices, the one-day claim and what its warranty leaves out.
+
 If a remodeling company runs the whole job, [chapter 142A, section 2](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2) governs the contract for any job over $1,000. It must be in writing, with start and finish dates, a description of the work and materials, and the total price. A deposit may not exceed the greater of one-third of the contract price or the cost of special-order materials. The contract must also tell you which permits are needed, that getting them is the contractor's job, and that a homeowner who secures their own permits is excluded from the state guaranty fund.
 
 ## A South Shore example
