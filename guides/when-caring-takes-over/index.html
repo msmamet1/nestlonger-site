@@ -101,6 +101,26 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-hc-sheet { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    @media (max-width: 600px) { .nl-hc-sheet { padding: var(--nl-space-m); } }
+    .nl-post-body .nl-hc-sheet h3 { margin: 0 0 var(--nl-space-s); font-family: var(--nl-font-serif); font-size: var(--nl-type-h3); }
+    .nl-post-body .nl-hc-sheet p { font-size: var(--nl-type-small); line-height: 1.55; }
+    .nl-hc-sheet .nl-plan-cta-btns { margin-top: var(--nl-space-m); }
+    .nl-post-body .nl-hc-only { display: none; }
+    .nl-hc-blank { display: inline-block; height: 0.2in; border-bottom: 1px solid #777; }
+    @media print {
+      @page { margin: 0.6in; }
+      .nl-hc-print { background: white; }
+      .nl-hc-print .nl-eyebrow, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
+      .nl-hc-print .nl-post-body > :not(.is-printing) { display: none !important; }
+      .nl-hc-print .nl-blog, .nl-hc-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
+      .nl-hc-print .nl-hc-sheet { margin: 0; border: 0; padding: 0; background: white; }
+      .nl-hc-print .nl-hc-sheet .nl-plan-cta-btns, .nl-hc-print .nl-hc-screen { display: none; }
+      .nl-hc-print .nl-post-body p.nl-hc-only { display: block; font-size: 10pt; }
+      .nl-hc-print .nl-post-body table.nl-hc-only { display: table; table-layout: fixed; width: 100%; margin: 8pt 0; font-size: 10pt; }
+      .nl-hc-print .nl-post-body .nl-hc-only th, .nl-hc-print .nl-post-body .nl-hc-only td { border: 1px solid #777; padding: 4pt 5pt; font-size: 10pt; line-height: 1.3; vertical-align: middle; }
+      .nl-hc-print .nl-hc-only tbody tr { height: 0.45in; break-inside: avoid; }
+    }
   </style>
 </head>
 <body id="top">
@@ -152,6 +172,7 @@
               <li><a href="#this-week">What to do this week</a></li>
               <li><a href="#hardest">What’s hardest right now</a></li>
               <li><a href="#state-program">What the state program gives you</a></li>
+              <li><a href="#who-does-what">A plan to print</a></li>
               <li><a href="#family">What to say to your family</a></li>
               <li><a href="#never-enough">When nothing is enough</a></li>
               <li><a href="#home-stops-working">When home stops working</a></li>
@@ -203,6 +224,43 @@
           <li>Set up respite, which is someone taking over for a while so you can rest</li>
         </ul>
         <p><strong>Who it’s for:</strong> unpaid caregivers 18 or older who look after someone 60 or older, or someone of any age with Alzheimer’s or a related dementia. If that isn’t you, the state says other caregiver services may still fit, so call and ask.<sup><a href="#src-1">[1]</a></sup></p>
+
+        <h2 id="who-does-what">Who does what: a plan on one page</h2>
+        <p>Write down everything you do in a week. Then put a name beside each line, and make some of them someone else’s.</p>
+        <section class="nl-form-card nl-hc-sheet" id="sheet-plan">
+          <h3>Who does what</h3>
+          <p class="nl-hc-screen">The jobs in rows, with who does each one, which days, and who steps in.</p>
+          <p class="nl-hc-only">For: <span class="nl-hc-blank" style="width:1.7in"></span> Week of: <span class="nl-hc-blank" style="width:1.1in"></span> Next family call: <span class="nl-hc-blank" style="width:1.4in"></span></p>
+          <table class="nl-hc-only">
+            <thead><tr><th scope="col">Job</th><th scope="col">Who</th><th scope="col">Which days</th><th scope="col">If they can’t</th></tr></thead>
+            <tbody>
+              <tr><td>Rides to the doctor</td><td></td><td></td><td></td></tr>
+              <tr><td>Medicines: pick up and fill the box</td><td></td><td></td><td></td></tr>
+              <tr><td>Food shopping</td><td></td><td></td><td></td></tr>
+              <tr><td>Meals</td><td></td><td></td><td></td></tr>
+              <tr><td>Washing and dressing</td><td></td><td></td><td></td></tr>
+              <tr><td>Laundry and cleaning</td><td></td><td></td><td></td></tr>
+              <tr><td>Bills and mail</td><td></td><td></td><td></td></tr>
+              <tr><td>Calls to doctors and agencies</td><td></td><td></td><td></td></tr>
+              <tr><td>The house: repairs, snow, trash</td><td></td><td></td><td></td></tr>
+              <tr><td>A visit just for company</td><td></td><td></td><td></td></tr>
+              <tr><td>A night or weekend off for the main caregiver</td><td></td><td></td><td></td></tr>
+              <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+              <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+              <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <p class="nl-hc-only">If something happens, call first: <span class="nl-hc-blank" style="width:2.2in"></span> then: <span class="nl-hc-blank" style="width:2.2in"></span></p>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-ghost" data-print="plan">Print the plan</button>
+          </div>
+        </section>
+        <p>To make it stick:</p>
+        <ol>
+          <li><strong>Fill it in together,</strong> on a call or at the kitchen table, with your parent there if they can be.</li>
+          <li><strong>Let people pick.</strong> The National Institute on Aging suggests <a href="https://www.nia.nih.gov/health/caregiving/taking-care-yourself-tips-caregivers">keeping a list of what needs doing and letting people choose from it</a>.<sup><a href="#src-3">[3]</a></sup> Someone far away can take the bills and the calls.</li>
+          <li><strong>Set the date of the next call</strong> before you hang up, and print a new one then.</li>
+        </ol>
 
         <h2 id="family">What to say to your brother or sister</h2>
         <p>These are our words. Change them until they sound like you.</p>
@@ -273,7 +331,7 @@
         <ol>
           <li id="src-1"><a href="https://www.mass.gov/info-details/family-caregiver-support-program">Executive Office of Aging &amp; Independence, “Family Caregiver Support Program”, mass.gov</a>, read December 23, 2026.</li>
           <li id="src-2"><a href="https://www.masshelpline.com">Massachusetts Behavioral Health Help Line, masshelpline.com</a>, read December 23, 2026.</li>
-          <li id="src-3"><a href="https://www.nia.nih.gov/health/caregiving/taking-care-yourself-tips-caregivers">National Institute on Aging, “Taking Care of Yourself: Tips for Caregivers”, nia.nih.gov</a>, read December 23, 2026.</li>
+          <li id="src-3"><a href="https://www.nia.nih.gov/health/caregiving/taking-care-yourself-tips-caregivers">National Institute on Aging, “Taking Care of Yourself: Tips for Caregivers”, nia.nih.gov</a>, read December 25, 2026.</li>
           <li id="src-4"><a href="https://www.caregiver.org/resource/caregivers-guide-understanding-dementia-behaviors/">Family Caregiver Alliance, “Caregiver’s Guide to Understanding Dementia Behaviors”, caregiver.org</a>, read December 24, 2026.</li>
           <li id="src-5"><a href="https://www.caregiver.org/resource/emotional-side-caregiving/">Family Caregiver Alliance, “The Emotional Side of Caregiving”, caregiver.org</a>, read December 24, 2026.</li>
         </ol>
@@ -291,6 +349,32 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Prints the plan alone. Without JavaScript there is no button and the page prints whole.
+    (function () {
+      var body = document.body;
+      function clear() {
+        body.classList.remove('nl-hc-print');
+        [].forEach.call(document.querySelectorAll('.is-printing'), function (s) { s.classList.remove('is-printing'); });
+      }
+      [].forEach.call(document.querySelectorAll('[data-print]'), function (b) {
+        b.parentNode.hidden = false;
+        b.addEventListener('click', function () {
+          var name = b.getAttribute('data-print');
+          clear();
+          document.getElementById('sheet-' + name).classList.add('is-printing');
+          body.classList.add('nl-hc-print');
+          if (window.gtag) gtag('event', 'sheet_print', { sheet: name });
+          window.print();
+        });
+      });
+      // Off again at the next touch or key, not at afterprint: a phone can send that before
+      // its print preview is drawn, and the preview would show the page instead.
+      document.addEventListener('pointerdown', clear);
+      document.addEventListener('keydown', clear);
+    })();
+  </script>
 
   </main>
 

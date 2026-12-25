@@ -91,6 +91,17 @@
   ]
 }
   </script>
+  <style>
+    .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
+    .nl-eq-stack td { vertical-align: top; }
+    @media (max-width: 600px) {
+      .nl-eq-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .nl-eq-stack tr { display: block; padding: var(--nl-space-m) 0; border-bottom: 1px solid var(--nl-border); }
+      .nl-post-body .nl-eq-stack th[scope="row"], .nl-post-body .nl-eq-stack td { display: block; border: 0; padding: 2px 0; font-size: var(--nl-type-small); }
+      .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
+      .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
+    }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -140,6 +151,7 @@
               <li><a href="#compare">The two, side by side</a></li>
               <li><a href="#questions">Five questions that settle it</a></li>
               <li><a href="#home-first">If you try home first</a></li>
+              <li><a href="#assessment">Who decides how much care</a></li>
               <li><a href="#visit">If you visit a residence</a></li>
               <li><a href="#wont-go">If your parent says no</a></li>
               <li><a href="#your-town">Who to call in your town</a></li>
@@ -186,6 +198,26 @@
         <p>The state’s Home Care Program serves adults 60 and older who live at home. A care manager works out what your parent needs, and what you pay is based on their income.<sup><a href="#src-3">[3]</a></sup> Its list of services includes personal care, companions, home delivered meals, laundry, rides and respite care.<sup><a href="#src-3">[3]</a></sup> It isn’t open to someone living in assisted living or a nursing home.<sup><a href="#src-3">[3]</a></sup></p>
         <p>Set a date to look again, such as eight weeks out. Agree now on what would change your mind: a second fall, a missed medicine, or the person doing the caring getting sick.</p>
         <p>Here is <a href="../../in-home-care.html#faq-what-is-the-difference-between-home-care-and-home-health">how home care and home health differ</a>, with the questions to ask an agency, and <a href="../../who-helps/">who else can help</a>, such as a care manager who can weigh the two with you.</p>
+
+        <h2 id="assessment">Who decides how much care your parent needs</h2>
+        <p>Three different people, depending on where your parent will live.</p>
+        <table class="nl-eq-stack" id="assessment-table">
+          <thead><tr><th scope="col">For</th><th scope="col">Who does it</th><th scope="col">How to start</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Help at home, age 60 and up</th><td data-l="Who does it">The Aging Services Access Point for their town</td><td data-l="How to start">Call <a style="white-space:nowrap" href="tel:+18002434636">(800) 243-4636</a> and ask for an assessment</td></tr>
+            <tr><th scope="row">Assisted living</th><td data-l="Who does it">A nurse, <a href="https://www.mass.gov/doc/651-cmr-12-certification-procedures-and-standards-for-assisted-living-residences/download">in person, before your parent signs or moves in</a><sup><a href="#src-8">[8]</a></sup></td><td data-l="How to start">Ask the residence when its nurse can meet them</td></tr>
+            <tr><th scope="row">A nursing home</th><td data-l="Who does it">The home’s own staff. For anyone using MassHealth, the <a href="https://www.mass.gov/info-details/aging-services-access-points-asaps-information-for-nursing-facility-providers">same access point</a> also screens them<sup><a href="#src-9">[9]</a></sup></td><td data-l="How to start">From the hospital, ask the discharge planner. From home, call the nursing home, and the number above for MassHealth</td></tr>
+          </tbody>
+        </table>
+        <p>For assisted living, the state’s rule also asks for a check by your parent’s doctor in the past 90 days, and the residence has to tell you what the nurse found before the move.<sup><a href="#src-8">[8]</a></sup> <strong>Ask for it in writing.</strong></p>
+        <p>Have this ready for any of the three:</p>
+        <ul>
+          <li>the medicine list</li>
+          <li>what they can’t do alone: bathing, dressing, the toilet, eating, walking, getting out of a chair</li>
+          <li>the last fall, and the last hospital stay</li>
+          <li>what happens at night</li>
+        </ul>
+        <p>Be in the room. A parent may say “I’m fine” to a stranger with a clipboard. Write down a normal day beforehand, and hand it over.</p>
 
         <h2 id="visit">If you are looking at a residence</h2>
         <ul>
@@ -271,6 +303,8 @@
           <li id="src-5"><a href="https://www.nia.nih.gov/health/assisted-living-and-nursing-homes/long-term-care-facilities-assisted-living-nursing-homes">National Institute on Aging, "Long-Term Care Facilities: Assisted Living, Nursing Homes, and Other Residential Care", reviewed October 12, 2023, nia.nih.gov</a>, read December 24, 2026.</li>
           <li id="src-6"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D/Section6">Massachusetts General Laws, c. 201D, s. 6, malegislature.gov</a>, read December 24, 2026.</li>
           <li id="src-7"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-309">Massachusetts General Laws, c. 190B, s. 5-309(g), malegislature.gov</a>, read December 24, 2026.</li>
+          <li id="src-8"><a href="https://www.mass.gov/doc/651-cmr-12-certification-procedures-and-standards-for-assisted-living-residences/download">Executive Office of Aging &amp; Independence, 651 CMR 12.04(7), screening and assessment (PDF), mass.gov</a>, read December 25, 2026.</li>
+          <li id="src-9"><a href="https://www.mass.gov/info-details/aging-services-access-points-asaps-information-for-nursing-facility-providers">MassHealth, “Aging Services Access Points (ASAPs) Information for Nursing Facility Providers”, mass.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-assisted-or-home" aria-label="Start a free plan">

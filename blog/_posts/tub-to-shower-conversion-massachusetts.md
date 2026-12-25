@@ -2,6 +2,7 @@
 title: "Tub to Shower Conversion for a Parent in Massachusetts: Sizes, Permits and Inspections (2026)"
 description: "A tub to shower conversion in Massachusetts is plumbing work: a licensed plumber's permit, inspections, a 32 inch code minimum and a 120°F valve limit."
 date: 2026-12-15
+updated: 2026-12-25
 category: Bathroom safety
 sources:
   - name: "Board of State Examiners of Plumbers and Gas Fitters (mass.gov)"
@@ -28,6 +29,22 @@ sources:
     title: "ADA Accessibility Standards, section 608 Shower Compartments"
     url: "https://www.access-board.gov/ada/"
     retrieved: 2026-12-15
+  - name: "Federal Trade Commission"
+    title: "How to avoid government grant scams that offer free money for personal expenses, March 5, 2026"
+    url: "https://consumer.ftc.gov/consumer-alerts/2026/03/how-avoid-government-grant-scams-offer-free-money-personal-expenses"
+    retrieved: 2026-12-25
+  - name: "MassAbility (mass.gov)"
+    title: "Home Modification Loan Program (HMLP)"
+    url: "https://www.mass.gov/home-modification-loan-program-hmlp"
+    retrieved: 2026-12-25
+  - name: "Community Economic Development Assistance Corporation"
+    title: "Home Modification Loan Program"
+    url: "https://cedac.org/hmlp/"
+    retrieved: 2026-12-25
+  - name: "Commonwealth of Massachusetts (mass.gov)"
+    title: "Home Modification Resources"
+    url: "https://www.mass.gov/info-details/home-modification-resources"
+    retrieved: 2026-12-25
 faq:
   - q: "Can a homeowner pull the plumbing permit for a shower conversion in Massachusetts?"
     a: "No. The state's permit rule, 248 CMR 3.05, says plumbing permits are issued to properly licensed individuals only, and not to apprentices. The licensed plumber doing the work pulls it. If a home improvement contractor runs the whole job, Massachusetts General Laws chapter 142A, section 2 says the contract must tell you which permits are needed and that getting them is the contractor's obligation, and that homeowners who secure their own permits are excluded from the state's guaranty fund."
@@ -164,6 +181,23 @@ Beyond size, [248 CMR 10.10(4)](https://www.mass.gov/doc/248-cmr-10-uniform-stat
 Two details in that rule help you plan the weeks. The inspector [may require two inspections](https://www.mass.gov/doc/248-cmr-300/download), a rough one and a final one, and new work may not be covered until it has been tested and approved; if it is covered first, the inspector can order it uncovered. Once the plumber gives proper notice that the work is ready, the inspector must act within [two working days](https://www.mass.gov/doc/248-cmr-300/download).
 
 Plumbing is not the only permit. Tearing out a tub can mean wall and floor work, so ask your parent's town building department whether the job also needs a building permit.
+
+## Is a free walk-in shower offer real? {#free-offers}
+
+If someone called, texted or messaged your parent about it, treat it as a scam and hang up. The Federal Trade Commission says the government [doesn't give grants for personal needs](https://consumer.ftc.gov/consumer-alerts/2026/03/how-avoid-government-grant-scams-offer-free-money-personal-expenses), and won't contact you about a grant you didn't apply for.
+
+It's a scam if they:
+
+- say your parent was chosen, or already approved
+- want a fee first
+- ask for a bank account or Social Security number
+
+Two real places to ask in Massachusetts:
+
+- **The state's loan.** The [Home Modification Loan Program](https://www.mass.gov/home-modification-loan-program-hmlp) lends money at no interest for changes like a bathroom, when someone in the home is over 60 or has a disability. There's an income limit. It lends [up to $50,000](https://cedac.org/hmlp/) with no monthly payments, and has to be paid back when the home is sold or changes hands. Call [1-866-500-5599](tel:+18665005599).
+- **Rebuilding Together.** The state lists it as a nonprofit that does [free home modifications](https://www.mass.gov/info-details/home-modification-resources), with offices in Boston, Worcester and Haverhill. Ask what they do and how long the wait is.
+
+If your parent served, read [how the VA's home grant works](how-va-hisa-grant-covers-grab-bars-2026.html). Already gave out a number? Call the bank first, then report it at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/). <!-- claim-ok: a file name, not a coverage claim -->
 
 ## Who can do the work, and what the contract must say {#who}
 
