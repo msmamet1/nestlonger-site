@@ -215,6 +215,31 @@
         </table>
         <p><strong>One step can be a folding ramp. Two steps can't.</strong> The longest single-fold ramp from <a href="https://ezaccess.com/products/suitcase-singlefold-ramp">one maker</a> is 8 feet, read December 24, 2026, which is right for a step of 8 inches or less. Two steps need about 16 feet, so look at a modular aluminum ramp or a built one. For a door threshold, see <a href="../doorways/#which-ramp">which ramp for which height</a>.</p>
 
+        <h2 id="check-ramp">How steep is the ramp you already have?</h2>
+        <p>Put in two numbers. Measure the height it climbs, then the distance it covers along the ground, not along the ramp.</p>
+        <form class="nl-quickcheck" id="nl-slope-form" action="./" method="get" hidden>
+          <div>
+            <label for="nl-slope-height" style="display:block;margin:0">Height it climbs, in inches</label>
+            <input class="nl-input" type="number" id="nl-slope-height" min="0.5" max="240" step="any" inputmode="decimal" autocomplete="off" />
+          </div>
+          <div>
+            <label for="nl-slope-ground" style="display:block;margin:0">Distance along the ground, in feet</label>
+            <input class="nl-input" type="number" id="nl-slope-ground" min="0.5" max="240" step="any" inputmode="decimal" autocomplete="off" />
+          </div>
+          <button type="submit" class="nl-btn nl-btn-primary">Check the slope</button>
+          <div id="nl-slope-result" class="nl-qc-result" aria-live="polite"></div>
+        </form>
+        <!-- claim-ok: grade and angle are arithmetic on each slope; 1:12 and 1:8 are the limits cited beside them and below -->
+        <table>
+          <thead><tr><th scope="col">Slope</th><th scope="col">Grade</th><th scope="col">Angle</th><th scope="col">What it means</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1:12</th><td>8.3%</td><td>4.8°</td><td>The steepest a ramp run can be under <a href="https://www.access-board.gov/ada/">the ADA standard</a><sup><a href="#src-1">[1]</a></sup></td></tr><!-- claim-ok: arithmetic on the cited 1:12 limit, 405.2 -->
+            <tr><th scope="row">1:10</th><td>10%</td><td>5.7°</td><td>Steeper than the ADA standard</td></tr><!-- claim-ok: arithmetic -->
+            <tr><th scope="row">1:8</th><td>12.5%</td><td>7.1°</td><td>The steepest for a ramp at a Massachusetts house that <a href="#massachusetts">doesn’t serve the required exit door</a><sup><a href="#src-3">[3]</a></sup></td></tr><!-- claim-ok: arithmetic on the cited 1:8 limit, R311.8.1 -->
+          </tbody>
+        </table>
+        <p>Grade is the height divided by the ground distance, as a percent. The angle is what a phone’s level shows when you lay it on the ramp.</p>
+
         <h2>The ramp slope rules this uses</h2>
         <p>These are the ramp rules in section 405 of the 2010 ADA Standards for Accessible Design, as the U.S. Access Board publishes them.<sup><a href="#src-1">[1]</a></sup></p>
         <table>
@@ -251,7 +276,7 @@
         </table>
         <p>The lengths this calculator gives use the ADA's 1:12 slope and 60 inch landings, so they also meet the code's slope and landing depth. Ask the town's building department whether the work needs a permit.</p>
 
-        <p>This calculator works out lengths from the ADA rules above. It is not a design or a permit decision, and it does not check whether your parent qualifies for any program. Nothing you enter is stored or sent anywhere; the page counts only that a result was shown and how many runs it needs.</p>
+        <p>This calculator works out lengths from the ADA rules above. It is not a design or a permit decision, and it does not check whether your parent qualifies for any program. Nothing you enter is stored or sent anywhere; the page counts only that a result was shown, how many runs a new ramp needs, and whether a ramp you check is steeper than 1:12.</p>
         <p>When you are ready to talk to a professional about the work, <a href="../start/?src=ramp-calculator">tell us what your parent needs</a>.</p>
       </div>
       <section class="nl-post-faq" id="questions">
@@ -422,6 +447,54 @@
         out.classList.add('is-match');
         out.focus();
         if (window.gtag) gtag('event', 'ramp_calculator_result', {runs: runs});
+      });
+    })();
+  </script>
+  <script>
+    // How steep is the ramp you already have: two numbers in, the slope out.
+    (function () {
+      var form = document.getElementById('nl-slope-form');
+      if (!form) return;
+      var height = document.getElementById('nl-slope-height');
+      var ground = document.getElementById('nl-slope-ground');
+      var out = document.getElementById('nl-slope-result');
+      form.noValidate = true; // the message below says what is missing
+      form.hidden = false;
+      form.classList.add('is-js');
+      function read(field) {
+        var n = parseFloat(String(field.value).replace(',', '.'));
+        return n >= 0.5 && n <= 240 ? n : null;
+      }
+      function one(n) { return String(Math.round(n * 10) / 10); }
+      function an(n) { return (/^(8|11(\D|$)|18(\D|$))/.test(String(n)) ? 'an ' : 'a ') + n; }
+      function show(lines) {
+        while (out.firstChild) out.removeChild(out.firstChild);
+        lines.forEach(function (text, i) {
+          var p = document.createElement('p');
+          if (i === 0 && lines.length > 1) p.style.fontWeight = '600';
+          p.textContent = text;
+          out.appendChild(p);
+        });
+        out.classList.add('is-match');
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var h = read(height), g = read(ground);
+        if (h === null || g === null) {
+          show(['Enter both numbers, up to 240.']);
+          (h === null ? height : ground).focus();
+          return;
+        }
+        var run = g * 12;
+        var steeper = run < h * 12; // 1:12 on the numbers as typed, before rounding
+        var grade = one(h / run * 100);
+        show([
+          '1:' + one(run / h) + '. That is ' + an(grade) + '% grade, or ' + one(Math.atan2(h, run) * 180 / Math.PI) + '°.',
+          steeper
+            ? 'Steeper than 1:12. To meet 1:12, ' + an(h) + ' inch climb needs ' + h + (h === 1 ? ' foot' : ' feet') + ' of ramp.'
+            : 'No steeper than 1:12, the ADA limit for a ramp run.'
+        ]);
+        if (window.gtag) gtag('event', 'ramp_check', {result: steeper ? 'steeper' : 'ok'});
       });
     })();
   </script>
