@@ -99,6 +99,14 @@
   ]
 }
   </script>
+  <style>
+    @media print {
+      @page { size: letter; margin: 0.5in; }
+      .nl-sheet-screen { display: none; }
+      .nl-post-body .nl-sheet .nl-sheet-table tbody tr { height: 0.3in; }
+      .nl-post-body .nl-sheet .nl-sheet-end { margin-top: 10pt; font-size: 8.5pt; color: #555; }
+    }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -167,10 +175,60 @@
         <ol>
           <li><strong>Sign the health care proxy now,</strong> while your parent can. <a href="../../paperwork.html#health-care-proxy-form">Here is the state’s form</a>, and it needs no notary.</li>
           <li><strong>Sign the power of attorney at the same time.</strong> A proxy doesn’t cover money. <a href="../../paperwork.html#faq-how-do-i-get-power-of-attorney-for-my-parent">Here is how to get one done</a>.</li>
-          <li><strong>Talk about what matters to them.</strong> The person named in the proxy has to decide the way your parent would.<sup><a href="#src-7">[7]</a></sup> A living will is one way to write it down.</li>
+          <li><strong>Talk about what matters to them.</strong> The person named in the proxy has to decide the way your parent would.<sup><a href="#src-7">[7]</a></sup> A living will is one way to write it down. <a href="#talk-sheet">Eight questions to print</a> are another.</li>
           <li><strong>Hand out copies.</strong> A doctor who is given the proxy has to put it in your parent’s medical record.<sup><a href="#src-7">[7]</a></sup> Give one to the person it names.</li>
           <li><strong>If your parent is seriously ill, ask the doctor about a MOLST.</strong> Bring the person named in the proxy. The signed form stays with your parent, so keep it where an ambulance crew will see it.<sup><a href="#src-1">[1]</a></sup></li>
         </ol>
+
+        <h2 id="talk-sheet">Eight questions to answer together</h2>
+        <p>The person named in the proxy has to decide the way your parent would.<sup><a href="#src-7">[7]</a></sup> They can only do that if your parent has told them. Print this, sit down with it once, and write the answers in your parent’s own words.</p>
+        <section class="nl-form-card nl-sheet" id="sheet-agent-talk">
+          <div class="nl-sheet-screen">
+            <p><strong>What’s on it</strong></p>
+            <ul>
+              <li>What matters most, and what a good day looks like</li> <!-- claim-ok: a question to ask, not a claim -->
+              <li>What would be too much</li>
+              <li>CPR, a breathing machine and a feeding tube</li>
+              <li>Home, hospital or somewhere else</li>
+              <li>Who else to talk to, and who not to</li>
+              <li>The doctor, and where the papers are</li>
+            </ul>
+          </div>
+          <div class="nl-sheet-only">
+            <h3>What I want you to know</h3>
+            <p>My name <span class="nl-sheet-fill" style="width:2.6in"></span> Date <span class="nl-sheet-fill" style="width:1.4in"></span></p>
+            <p>The person I picked <span class="nl-sheet-fill" style="width:2.1in"></span> Phone <span class="nl-sheet-fill" style="width:1.6in"></span></p>
+            <h4>1. What matters most to me</h4> <!-- claim-ok: a question to ask, not a claim -->
+            <span class="nl-sheet-line"></span><span class="nl-sheet-line"></span>
+            <h4>2. What a good day looks like</h4>
+            <span class="nl-sheet-line"></span><span class="nl-sheet-line"></span>
+            <h4>3. What would be too much for me</h4>
+            <span class="nl-sheet-line"></span><span class="nl-sheet-line"></span>
+            <h4>4. If my heart stops, or I can’t breathe or eat on my own</h4>
+            <table class="nl-sheet-table">
+              <thead><tr><th scope="col">Treatment</th><th scope="col">Yes</th><th scope="col">Try it for a while</th><th scope="col">No</th><th scope="col">Not sure</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">CPR</th><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">A breathing machine</th><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">A feeding tube</th><td></td><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+            <h4>5. Where I’d want to be, if there’s a choice</h4>
+            <span class="nl-sheet-line"></span>
+            <h4>6. Who to talk to before you decide</h4>
+            <span class="nl-sheet-line"></span>
+            <h4>7. Who I don’t want deciding for me</h4>
+            <span class="nl-sheet-line"></span>
+            <h4>8. My doctor, and where the signed proxy is</h4>
+            <span class="nl-sheet-line"></span>
+            <p class="nl-sheet-end">From nestlonger.com. This isn’t a legal form or a medical order. Keep it with the signed health care proxy.</p>
+          </div>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-primary" data-print="agent-talk">Print the sheet</button>
+          </div>
+        </section>
+        <p>If you don’t know how to begin, say: “If you couldn’t talk for yourself, I’d have to. Tell me what you’d want me to say.”</p>
+        <p>The three treatments on the sheet come from the <a href="https://www.nia.nih.gov/health/advance-care-planning/preparing-living-will">National Institute on Aging’s list</a>. It suggests going back over the answers once a year, and after anything big changes.<sup><a href="#src-8">[8]</a></sup> This sheet isn’t a legal form and it isn’t a MOLST. It goes with the proxy.</p>
 
         <h2 id="where-from">Where the MOLST form comes from</h2>
         <p>From your parent’s doctor, nurse practitioner or physician assistant. They talk it through with your parent and fill it in, and both sign. The form then stays with your parent.<sup><a href="#src-1">[1]</a></sup></p>
@@ -235,7 +293,8 @@
           <li id="src-4"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D/Section2">Massachusetts General Laws chapter 201D, section 2, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-5"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-501">Massachusetts General Laws chapter 190B, section 5-501, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-6"><a href="https://www.mass.gov/lists/molst-and-comfort-care-dnr-verification">Department of Public Health, "MOLST and Comfort Care DNR Verification", mass.gov</a>, read December 24, 2026.</li>
-          <li id="src-7"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D/Section5">Massachusetts General Laws chapter 201D, section 5, malegislature.gov</a>, read December 23, 2026.</li>
+          <li id="src-7"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D/Section5">Massachusetts General Laws chapter 201D, section 5, malegislature.gov</a>, read December 25, 2026.</li>
+          <li id="src-8"><a href="https://www.nia.nih.gov/health/advance-care-planning/preparing-living-will">National Institute on Aging, “Preparing a Living Will,” nia.nih.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-health-care-proxy-molst-living-will" aria-label="Start a free plan">
@@ -251,6 +310,8 @@
       </aside>
     </div>
   </article>
+
+  <script src="../../assets/print-sheets.js?v=4b63049f1e"></script>
 
   </main>
 

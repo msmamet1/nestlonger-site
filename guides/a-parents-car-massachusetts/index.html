@@ -96,6 +96,37 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+    .nl-tl textarea.nl-input { display: block; width: 100%; resize: vertical; }
+    .nl-hc-sheet { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-pp { display: none; }
+    @media (max-width: 600px) { .nl-hc-sheet { padding: var(--nl-space-m); } }
+    @media print {
+      @page { size: letter; margin: 0.6in; }
+      .nl-hc-print { background: white; }
+      .nl-hc-print .nl-eyebrow, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
+      .nl-hc-print .nl-post-body > :not(.is-printing), .nl-hc-print .is-printing > :not(.nl-pp) { display: none !important; }
+      .nl-hc-print .nl-blog, .nl-hc-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
+      .nl-hc-print .nl-hc-sheet { margin: 0; border: 0; padding: 0; background: white; }
+      .nl-hc-print .is-printing > .nl-pp { display: block; color: black; }
+      .nl-post-body .nl-pp h3 { margin: 0 0 8pt; font-family: var(--nl-font-serif); font-size: 18pt; }
+      .nl-post-body .nl-pp h4 { margin: 11pt 0 3pt; font-family: var(--nl-font-sans); font-size: 11pt; font-weight: 600; break-after: avoid; }
+      .nl-post-body .nl-pp p { margin: 0 0 5pt; font-size: 10.5pt; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-line; }
+      .nl-post-body .nl-pp .nl-pp-line { height: 0.28in; margin: 0; border-bottom: 1px solid #777; }
+      .nl-post-body .nl-pp .nl-pp-fill { margin: 9pt 0 0; }
+      .nl-pp-blank { display: inline-block; height: 0.2in; border-bottom: 1px solid #777; }
+      .nl-pp-sign { break-inside: avoid; }
+      .nl-post-body .nl-pp .nl-pp-end { margin-top: 12pt; font-size: 8.5pt; color: #555; }
+    }
   </style>
 </head>
 <body id="top">
@@ -144,6 +175,7 @@
             <summary>On this page</summary>
             <ul>
               <li><a href="#bill-of-sale">Do you need a bill of sale?</a></li>
+              <li><a href="#print-bill">Print a bill of sale</a></li>
               <li><a href="#family">Keeping it in the family</a></li>
               <li><a href="#selling">Selling it</a></li>
               <li><a href="#charity">Giving it to a charity</a></li>
@@ -172,7 +204,72 @@
           <li>the seller’s name, address and signature</li>
           <li>the odometer reading</li>
         </ul>
-        <p>Put the same things on a bill of sale. Don’t cross anything out: the RMV won’t take a title with erasures or white-out.<sup><a href="#src-1">[1]</a></sup></p>
+        <p>Put the same things on a bill of sale. Don’t cross anything out: the RMV won’t take a title with erasures or white-out.<sup><a href="#src-1">[1]</a></sup> <a href="#print-bill">Here is one to fill in and print</a>.</p>
+
+        <h2 id="print-bill">Fill in a bill of sale</h2>
+        <p>Check the title first. If it has a space for the price, fill that in and you may not need this. If it doesn’t, or the car is too old to have a title, the RMV wants a bill of sale that shows the price.<sup><a href="#src-1">[1]</a></sup></p>
+        <section class="nl-form-card nl-tl nl-hc-sheet" id="bs" aria-label="Fill in a bill of sale" hidden>
+          <div class="nl-field" id="bs-seller-f">
+            <label class="nl-label" for="bs-seller">Seller’s name</label>
+            <input class="nl-input" type="text" autocomplete="off" id="bs-seller" aria-describedby="bs-seller-h" />
+            <p class="nl-field-help" id="bs-seller-h">The name on the title.</p>
+          </div>
+          <div class="nl-field" id="bs-saddr-f">
+            <label class="nl-label" for="bs-saddr">Seller’s address</label>
+            <input class="nl-input" type="text" autocomplete="off" id="bs-saddr" />
+          </div>
+          <div class="nl-field" id="bs-signer-f">
+            <label class="nl-label" for="bs-signer">Who signs for the seller, if they can’t</label>
+            <input class="nl-input" type="text" autocomplete="off" id="bs-signer" aria-describedby="bs-signer-h" />
+            <p class="nl-field-help" id="bs-signer-h">Leave it empty if your parent signs.</p>
+          </div>
+          <div class="nl-field" id="bs-buyer-f">
+            <label class="nl-label" for="bs-buyer">Buyer’s name</label>
+            <input class="nl-input" type="text" autocomplete="off" id="bs-buyer" />
+          </div>
+          <div class="nl-field" id="bs-baddr-f">
+            <label class="nl-label" for="bs-baddr">Buyer’s address</label>
+            <input class="nl-input" type="text" autocomplete="off" id="bs-baddr" />
+          </div>
+          <div class="nl-field" id="bs-car-f">
+            <label class="nl-label" for="bs-car">Year, make, model and color</label>
+            <input class="nl-input" type="text" autocomplete="off" id="bs-car" />
+          </div>
+          <div class="nl-field" id="bs-vin-f">
+            <label class="nl-label" for="bs-vin">Vehicle identification number (VIN)</label>
+            <input class="nl-input" type="text" autocomplete="off" id="bs-vin" aria-describedby="bs-vin-h" />
+            <p class="nl-field-help" id="bs-vin-h">17 characters, on the title and the dashboard.</p>
+          </div>
+          <div class="nl-field" id="bs-odo-f">
+            <label class="nl-label" for="bs-odo">Odometer reading, in miles</label>
+            <input class="nl-input" type="text" inputmode="numeric" autocomplete="off" id="bs-odo" />
+          </div>
+          <div class="nl-field" id="bs-price-f">
+            <label class="nl-label" for="bs-price">Price</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="bs-price" />
+          </div>
+          <div class="nl-field" id="bs-date-f">
+            <label class="nl-label" for="bs-date">Date of sale</label>
+            <input class="nl-input" type="date" autocomplete="off" id="bs-date" />
+          </div>
+          <div class="nl-field" id="bs-wrong-f">
+            <label class="nl-label" for="bs-wrong">What you know is wrong with it</label>
+            <textarea class="nl-input" id="bs-wrong" rows="2" autocomplete="off" aria-describedby="bs-wrong-h"></textarea>
+            <p class="nl-field-help" id="bs-wrong-h">Write “None known” if that’s true.</p>
+          </div>
+          <div class="nl-plan-cta-btns">
+            <button type="button" class="nl-btn nl-btn-primary" id="bs-print">Print the bill of sale</button>
+            <button type="button" class="nl-btn nl-btn-ghost" id="bs-clear">Clear it</button>
+          </div>
+          <div class="nl-pp" id="bs-paper"></div>
+        </section>
+        <ul>
+          <li><strong>Print two.</strong> Both people sign both, and each keeps one.</li>
+          <li><strong>Type it, don’t correct it.</strong> The RMV won’t take erasures or white-out.<sup><a href="#src-1">[1]</a></sup> If something is wrong, print a new one.</li>
+          <li><strong>Write down what’s wrong with the car.</strong> A private seller here has to tell the buyer about known defects that make it unsafe or badly affect its use.<sup><a href="#src-3">[3]</a></sup></li>
+          <li><strong>The title still has to be signed over.</strong> This paper goes with it.</li>
+        </ul>
+        <p>It isn’t an official form, and it isn’t legal advice. What you type stays on this page.</p>
 
         <h2 id="family">Keeping it in the family</h2>
         <table class="nl-eq-stack" id="family-table">
@@ -213,9 +310,26 @@
           <li><strong>Take the plates off and cancel the registration</strong> <a href="https://www.mass.gov/how-to/cancel-your-vehicle-registration-license-plates">online</a>. There’s no fee. If two people own the car, both sign a paper form instead.<sup><a href="#src-6">[6]</a></sup></li>
           <li><strong>Destroy the plates.</strong> Cut them in half. You don’t send them back.<sup><a href="#src-6">[6]</a></sup></li>
           <li><strong>Send the insurer a copy</strong> of the cancellation receipt, and end the policy.<sup><a href="#src-6">[6]</a></sup></li>
-          <li><strong>Ask the town assessors for part of the car tax back.</strong> Your parent can get an abatement when the car was sold or given away and the registration was canceled or moved to another car, both in the same calendar year.<sup><a href="#src-7">[7]</a></sup> Canceling the plates and keeping the car isn’t enough.<sup><a href="#src-7">[7]</a></sup></li>
+          <li><strong>Ask the town assessors for part of the car tax back.</strong> Your parent can get an abatement when the car was sold or given away and the registration was canceled or moved to another car, both in the same calendar year.<sup><a href="#src-7">[7]</a></sup> Canceling the plates and keeping the car isn’t enough.<sup><a href="#src-7">[7]</a></sup> <a href="#tax-back">See how much comes back, and the deadline</a>.</li>
         </ol>
-        <p>The deadline is three years after the bill was due, or one year after it was paid, whichever is later.<sup><a href="#src-7">[7]</a></sup></p>
+
+        <h2 id="tax-back">How much of the car tax comes back</h2>
+        <p>The tax is for the whole year. You get back the months after the car went, and a month that has started doesn’t count.<sup><a href="#src-9">[9]</a></sup></p>
+        <section class="nl-form-card nl-tl" id="ct" aria-label="How much of the car tax comes back" hidden>
+          <div class="nl-field" id="ct-bill-f">
+            <label class="nl-label" for="ct-bill">The year’s bill</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="ct-bill" aria-describedby="ct-bill-h" />
+            <p class="nl-field-help" id="ct-bill-h">For a full year. If the car was first registered partway through this year, ask the assessors.</p>
+          </div>
+          <div class="nl-field" id="ct-month-f">
+            <label class="nl-label" for="ct-month">Month the car was gone and the plates were canceled</label>
+            <select class="nl-select" id="ct-month"><option value="0">Choose a month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select>
+          </div>
+          <div class="nl-tl-answer" id="ct-answer" aria-live="polite"></div>
+        </section>
+        <p>Both things have to happen in the same calendar year: the car is sold or given away, and the plates are canceled or moved to another car. If the plates came later, use that month.<sup><a href="#src-9">[9]</a></sup></p>
+        <p>Then ask the assessors in the town that sent the bill for the abatement form. Send it with the bill of sale and the plate cancellation receipt. You have three years from the due date, or a year from when it was paid, whichever is later. They have three months to answer.<sup><a href="#src-7">[7]</a></sup></p>
+        <p>What you type stays on this page.</p>
 
         <h2 id="after-a-death">After a death</h2>
         <p>A husband or wife can move the title into their own name with an <a href="https://www.mass.gov/info-details/surviving-spouseheirshipinheritance">Affidavit of Surviving Spouse</a> and the death certificate. Anyone else needs the court’s appointment of a personal representative, who signs the title over.<sup><a href="#src-8">[8]</a></sup> For an estate of $25,000 or less, not counting a car, and no house, here is <a href="../settling-a-small-estate/">the shorter court filing</a>.</p>
@@ -265,6 +379,7 @@
           <li id="src-6"><a href="https://www.mass.gov/how-to/cancel-your-vehicle-registration-license-plates">Registry of Motor Vehicles, "Cancel your vehicle registration (license plates)", mass.gov</a>, read December 25, 2026.</li>
           <li id="src-7"><a href="https://www.mass.gov/guides/motor-vehicle-excise">Department of Revenue, "Motor Vehicle Excise", mass.gov</a>, read December 25, 2026.</li>
           <li id="src-8"><a href="https://www.mass.gov/info-details/surviving-spouseheirshipinheritance">Registry of Motor Vehicles, "Surviving Spouse/Heirship/Inheritance", mass.gov</a>, read December 25, 2026.</li>
+          <li id="src-9"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter60A/Section1">Massachusetts General Laws, c. 60A, s. 1, the excise and the abatement, malegislature.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-parents-car" aria-label="Start a free plan">
@@ -280,6 +395,119 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Bill of sale. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      var sheet = $('bs'), paper = $('bs-paper');
+      var IDS = ['seller', 'saddr', 'signer', 'buyer', 'baddr', 'car', 'vin', 'odo', 'price', 'date', 'wrong'];
+      function blank(inches) { var e = el('span'); e.className = 'nl-pp-blank'; e.style.width = inches + 'in'; return e; }
+      function put(text, inches) { return text ? el('strong', text) : blank(inches); }
+      // A paragraph of words and boxes. What was typed goes in as text, never as markup.
+      function line(parts, cls, to) {
+        var p = el('p');
+        if (cls) p.className = cls;
+        parts.forEach(function (x) { p.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
+        return (to || paper).appendChild(p);
+      }
+      function commas(t) { return /^\d+$/.test(t) ? (+t).toLocaleString('en-US') : t; }
+      function draw() {
+        var v = {};
+        IDS.forEach(function (k) { v[k] = $('bs-' + k).value.trim(); });
+        if (v.date) v.date = new Date(v.date + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+        v.price = commas(v.price.replace(/^\$\s*/, ''));
+        v.odo = commas(v.odo.replace(/\s*miles?\.?$/i, ''));
+        paper.textContent = '';
+        paper.appendChild(el('h3', 'Bill of sale for a motor vehicle'));
+        line(['Massachusetts']);
+        paper.appendChild(el('h4', 'The car'));
+        line([put(v.car, 4.4)]);
+        line(['VIN ', put(v.vin, 3.2)]);
+        line(['Odometer reading ', put(v.odo, 1.5), ' miles']);
+        paper.appendChild(el('h4', 'The sale'));
+        line(['Price ', v.price ? el('strong', '$' + v.price) : '$', v.price ? '' : blank(1.5)]);
+        line(['Date of sale ', put(v.date, 1.9)]);
+        line(['The seller sells this car to the buyer for the price above and says they own it and have the right to sell it.']);
+        paper.appendChild(el('h4', 'What the seller knows is wrong with it'));
+        if (v.wrong) line([el('strong', v.wrong)]); else { line([], 'nl-pp-line'); line([], 'nl-pp-line'); }
+        [['Seller', v.seller, v.saddr, v.signer], ['Buyer', v.buyer, v.baddr]].forEach(function (who) {
+          var part = paper.appendChild(el('div'));
+          part.className = 'nl-pp-sign';
+          part.appendChild(el('h4', who[0]));
+          line(['Name ', put(who[1], 4)], '', part);
+          line(['Address ', put(who[2], 4)], '', part);
+          if (who[3]) line(['Signed for the seller by ', el('strong', who[3])], '', part);
+          line(['Signature ', blank(3.6), ' Date ', blank(1.3)], 'nl-pp-fill', part);
+        });
+        line(['From nestlonger.com. Not an official form. The title must also be signed over to the buyer.'], 'nl-pp-end');
+      }
+      sheet.addEventListener('input', draw);
+      $('bs-clear').addEventListener('click', function () { IDS.forEach(function (k) { $('bs-' + k).value = ''; }); draw(); $('bs-seller').focus(); });
+      function clearPrint() { document.body.classList.remove('nl-hc-print'); sheet.classList.remove('is-printing'); }
+      $('bs-print').addEventListener('click', function () {
+        draw();
+        sheet.classList.add('is-printing');
+        document.body.classList.add('nl-hc-print');
+        if (window.gtag) gtag('event', 'sheet_print', { sheet: 'car-bill-of-sale' });
+        window.print();
+      });
+      // Off again at the next touch or key, not at afterprint: a phone can send that before
+      // its print preview is drawn, and the preview would show the page instead.
+      document.addEventListener('pointerdown', clearPrint);
+      document.addEventListener('keydown', clearPrint);
+      draw();
+      sheet.hidden = false;
+    })();
+  </script>
+  <script>
+    // Car tax back. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      // The first line is the answer, in bold. Text only, never markup.
+      function say(box, lines) {
+        var text = lines.join('|');
+        if (box.dataset.said === text) return false;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l, i) { var p = el('p'); p.appendChild(i ? document.createTextNode(l) : el('strong', l)); box.appendChild(p); });
+        return true;
+      }
+      // An empty box is null, anything that isn't a plain amount is NaN.
+      function num(id) {
+        var input = $(id), t = input.value.replace(/[$,%\s]/g, ''), n = t === '' ? null : /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+        if (n !== n) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+        return n;
+      }
+      function bad(list) { return list.some(function (n) { return n !== n; }); }
+      function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      var NOT_NUMBERS = 'Numbers only, please.';
+      function show() {
+        var box = $('ct-answer'), bill = num('ct-bill'), month = +$('ct-month').value;
+        if (bill !== bill) { say(box, [NOT_NUMBERS]); return false; }
+        if (!bill || !month) { say(box, []); return false; }
+        var left = 12 - month;
+        // Chapter 60A: twelfths for the months after that one. The bill never drops under $5.
+        var back = Math.min(Math.round(bill * left / 12 * 100), Math.round((bill - 5) * 100)) / 100;
+        if (!left) return say(box, ['Nothing comes back for December.', 'No full month is left in the year. Cancel the plates before January 1, so next year’s bill doesn’t come.']);
+        if (back < 5) return say(box, ['It comes to less than $5, and the law doesn’t pay back less than that.']);
+        return say(box, ['About $' + back.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' comes back.', left + ' full month' + (left > 1 ? 's' : '') + ' left in the year, out of 12.']);
+      }
+      var card = $('ct'), timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      card.addEventListener('input', later);
+      card.addEventListener('change', function () {
+        clearTimeout(timer);
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'car_tax_back');
+      });
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 

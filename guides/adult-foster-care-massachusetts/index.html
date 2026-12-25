@@ -89,6 +89,24 @@
   ]
 }
   </script>
+  <style>
+    .nl-eq-stack th[scope="row"] { min-width: 90px; vertical-align: top; }
+    .nl-eq-stack td { vertical-align: top; }
+    @media (max-width: 600px) {
+      .nl-eq-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .nl-eq-stack tr { display: block; padding: var(--nl-space-m) 0; border-bottom: 1px solid var(--nl-border); }
+      .nl-post-body .nl-eq-stack th[scope="row"], .nl-post-body .nl-eq-stack td { display: block; border: 0; padding: 2px 0; font-size: var(--nl-type-small); }
+      .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
+      .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
+    }
+    @media print {
+      @page { size: letter; margin: 0.5in; }
+      .nl-sheet-screen { display: none; }
+      .nl-post-body .nl-sheet .nl-sheet-table tbody tr { height: 0.55in; }
+      .nl-post-body .nl-sheet .nl-sheet-end { margin-top: 10pt; font-size: 8.5pt; color: #555; }
+      .nl-post-body .nl-sheet .nl-sheet-table thead th:first-child { width: 34%; }
+    }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -137,6 +155,7 @@
             <ul>
               <li><a href="#who">Who can be the caregiver</a></li>
               <li><a href="#parent">What your parent needs to qualify</a></li>
+              <li><a href="#pay">What it pays</a></li>
               <li><a href="#daily">What the days are like</a></li>
               <li><a href="#start">How to start</a></li>
               <li><a href="#your-town">Who to call in your town</a></li>
@@ -157,7 +176,7 @@
           </tbody>
         </table>
         <p>The last row catches families out. If you are thinking of asking the court to make you your parent’s guardian, and also of being their caregiver under this program, talk to a lawyer about both before you file. Here is <a href="../guardianship-massachusetts/">what to look at before guardianship</a>.</p>
-        <p>The caregiver has to be at least 18, be able to live with your parent, and pass criminal record and sex offender registry checks and a tuberculosis screening.<sup><a href="#src-2">[2]</a></sup> The money comes from an agency, called the AFC provider. MassHealth pays the provider, and the provider pays the caregiver a stipend.<sup><a href="#src-2">[2]</a></sup> The rate doesn’t include room and board.<sup><a href="#src-2">[2]</a></sup></p>
+        <p>The caregiver has to be at least 18, be able to live with your parent, and pass criminal record and sex offender registry checks and a tuberculosis screening.<sup><a href="#src-2">[2]</a></sup> The money comes from an agency, called the AFC provider. MassHealth pays the provider, and the provider pays the caregiver a stipend.<sup><a href="#src-2">[2]</a></sup> <a href="#pay">Here is what the state pays, by level</a>. The rate doesn’t include room and board.<sup><a href="#src-2">[2]</a></sup></p>
 
         <aside class="nl-post-cta nl-plan-start" data-plan="mid" data-src="guide-adult-foster-care" aria-label="Start a free plan">
           <div class="nl-post-cta-h">Who are you asking about?</div>
@@ -173,7 +192,7 @@
         <h2 id="parent">What has to be true of your parent</h2>
         <ul>
           <li><strong>They have the right MassHealth.</strong> The fact sheet lists MassHealth Standard, CommonHealth, One Care, Senior Care Options and PACE.<sup><a href="#src-1">[1]</a></sup></li>
-          <li><strong>They need help every day with at least one of six things:</strong> bathing, dressing, using the toilet, moving from bed to chair, getting around, or eating. Help can mean hands-on, or someone beside them to cue and supervise the whole time.<sup><a href="#src-2">[2]</a></sup></li>
+          <li><strong>They need help every day with at least one of six things:</strong> bathing, dressing, using the toilet, moving from bed to chair, getting around, or eating. Help can mean hands-on, or someone beside them to cue and supervise through the whole task.<sup><a href="#src-2">[2]</a></sup></li>
           <li><strong>Their primary care provider orders it.</strong><sup><a href="#src-2">[2]</a></sup></li>
           <li><strong>MassHealth approves it before it starts.</strong> The provider asks for that approval, and your parent can appeal a no.<sup><a href="#src-2">[2]</a></sup></li>
         </ul>
@@ -181,6 +200,55 @@
 
         <h2 id="not-with">What it can’t be combined with</h2>
         <p>MassHealth doesn’t pay the AFC provider for days when your parent is also getting personal care attendant services or a home health aide through MassHealth, or is living in an assisted living residence or a nursing home.<sup><a href="#src-2">[2]</a></sup> If your parent has a personal care attendant now, ask what would stop, and when, before you switch.</p>
+
+        <h2 id="pay">What it pays</h2>
+        <p>The state publishes what it pays the provider. It doesn’t publish what you’d get. The provider pays you a stipend out of its rate, and each one sets its own.</p>
+        <table class="nl-eq-stack">
+          <thead><tr><th scope="col">Payment level</th><th scope="col">What it means</th><th scope="col">State pays the provider, a day</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Level I</th><td data-l="What it means">Hands-on help with one or two of the six daily tasks, or someone beside them to cue and supervise through the whole task<sup><a href="#src-2">[2]</a></sup></td><td data-l="State pays the provider, a day">$54.37<sup><a href="#src-6">[6]</a></sup></td></tr> <!-- claim-ok: the state’s own rates, 101 CMR 351.00, linked in the next line -->
+            <tr><th scope="row">Level II</th><td data-l="What it means">Hands-on help with three or more, or with two plus behavior such as wandering that needs you to step in often<sup><a href="#src-2">[2]</a></sup></td><td data-l="State pays the provider, a day">$91.31<sup><a href="#src-6">[6]</a></sup></td></tr> <!-- claim-ok: the state’s own rates, 101 CMR 351.00, linked in the next line -->
+          </tbody>
+        </table>
+        <p>These are <a href="https://www.mass.gov/doc/rates-for-certain-adult-foster-care-services-effective-november-1-2025-0/download">the state’s rates</a>, in effect since November 1, 2025, and read December 25, 2026.<sup><a href="#src-6">[6]</a></sup><sup><a href="#src-7">[7]</a></sup> The provider’s nurse, care manager and office come out of the same money, so your stipend will be less. MassHealth decides the level.</p>
+        <p>So ask every provider the same thing: “At this level, what do you pay the caregiver for each day, and how often?”</p> <!-- claim-ok: a question to ask, not a claim -->
+        <section class="nl-form-card nl-sheet" id="sheet-afc-providers">
+          <div class="nl-sheet-screen">
+            <p><strong>What’s on it</strong></p>
+            <ul>
+              <li>The stipend for each day at each level, and how often it’s paid</li> <!-- claim-ok: a question to ask, not a claim -->
+              <li>Who visits, and how often</li> <!-- claim-ok: a question to ask, not a claim -->
+              <li>Who steps in when you’re sick or away, and whether you’re still paid</li>
+              <li>What happens to the pay if your parent is in the hospital</li>
+              <li>How long until it starts</li>
+            </ul>
+          </div>
+          <div class="nl-sheet-only">
+            <h3>Adult Foster Care: three providers</h3>
+            <p>Ask each one the same questions, in the same order.</p>
+            <table class="nl-sheet-table">
+              <thead><tr><th scope="col">Question</th><th scope="col">Provider 1</th><th scope="col">Provider 2</th><th scope="col">Provider 3</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Name of the provider, and phone</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Who I spoke to, and the date</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Do you serve our town?</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Stipend a day at Level I</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Stipend a day at Level II</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">How often you pay, and how</th><td></td><td></td><td></td></tr> <!-- claim-ok: a question to ask, not a claim -->
+                <tr><th scope="row">Who visits us, and how often</th><td></td><td></td><td></td></tr> <!-- claim-ok: a question to ask, not a claim -->
+                <tr><th scope="row">Who steps in when I am sick or away</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Am I paid on those days?</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Am I paid if my parent is in the hospital?</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Training: how long, and is it paid?</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">How long until it starts</th><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+            <p class="nl-sheet-end">From nestlonger.com. The state pays providers $54.37 a day at Level I and $91.31 at Level II (101 CMR 351.00, effective November 1, 2025). The stipend is what the provider pays you.</p>
+          </div>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-primary" data-print="afc-providers">Print the sheet for three calls</button>
+          </div>
+        </section>
 
         <h2 id="daily">What living with it is like</h2>
         <ul>
@@ -194,7 +262,7 @@
         <ol>
           <li>Call MassHealth at <a href="tel:+18008412900">800-841-2900</a>. Ask which coverage your parent has, and for the Adult Foster Care providers that work in their town.<sup><a href="#src-1">[1]</a></sup></li>
           <li>Tell your parent’s doctor what you help with each day, and ask whether they would order Adult Foster Care.</li>
-          <li>Call two or three providers. Ask each one who visits and on what schedule, how the stipend is set and paid, and who covers when you are sick.</li>
+          <li>Call two or three providers. Ask each one who visits and on what schedule, how the stipend is set and paid, and who covers when you are sick. <a href="#sheet-afc-providers">Here is a sheet to print for the calls</a>.</li>
           <li>The provider you pick assesses your parent and asks MassHealth for approval.<sup><a href="#src-2">[2]</a></sup> Ask for the likely start date in writing before anyone gives up a job.</li>
         </ol>
         <h2 id="your-town">Who to call in your town</h2>
@@ -255,10 +323,12 @@
         <h2>Sources</h2>
         <ol>
           <li id="src-1"><a href="https://www.mass.gov/info-details/masshealth-adult-foster-care-program-fact-sheet">MassHealth, "MassHealth Adult Foster Care program fact sheet", mass.gov</a>, published March 20, 2026, read December 23, 2026.</li>
-          <li id="src-2"><a href="https://www.mass.gov/doc/adult-foster-care-regulations/download">MassHealth, Adult Foster Care regulations, 130 CMR 408.000 (PDF, transmittal letter AFC-22, dated October 5, 2026), mass.gov</a>, read December 23, 2026.</li>
+          <li id="src-2"><a href="https://www.mass.gov/doc/adult-foster-care-regulations/download">MassHealth, Adult Foster Care regulations, 130 CMR 408.000 (PDF, transmittal letter AFC-22, dated October 5, 2026), mass.gov</a>, read December 25, 2026.</li>
           <li id="src-3"><a href="https://www.mass.gov/info-details/find-your-regional-aging-services-access-point-asap">Executive Office of Aging &amp; Independence, "Find Your Regional Aging Services Access Point (ASAP)", mass.gov</a>, read December 23, 2026.</li>
           <li id="src-4"><a href="https://www.mass.gov/info-details/masshealth-group-adult-foster-care-program-fact-sheet">MassHealth, "MassHealth Group Adult Foster Care program fact sheet", mass.gov</a>, read December 23, 2026.</li>
           <li id="src-5"><a href="https://www.mass.gov/info-details/assisted-living-residences">Executive Office of Aging &amp; Independence, "Assisted Living Residences", mass.gov</a>, read December 23, 2026.</li>
+          <li id="src-6"><a href="https://www.mass.gov/doc/rates-for-certain-adult-foster-care-services-effective-november-1-2025-0/download">Executive Office of Health and Human Services, 101 CMR 351.00, “Rates for Certain Adult Foster Care Services,” effective November 1, 2025 (PDF), mass.gov</a>, read December 25, 2026.</li>
+          <li id="src-7"><a href="https://www.mass.gov/doc/staff-testimony-for-rates-for-certain-adult-foster-care-services-presented-at-the-remote-public-hearing-on-october-16-2026/download">Executive Office of Health and Human Services, hearing testimony of October 16, 2026, which leaves the daily rates as they are (PDF), mass.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-adult-foster-care" aria-label="Start a free plan">
@@ -274,6 +344,8 @@
       </aside>
     </div>
   </article>
+
+  <script src="../../assets/print-sheets.js?v=4b63049f1e"></script>
 
   </main>
 

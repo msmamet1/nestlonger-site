@@ -22,7 +22,7 @@
   <meta property="og:image" content="https://www.nestlonger.com/assets/images/hero-family-1440.webp" />
   <meta property="og:site_name" content="NestLonger" />
   <meta property="article:published_time" content="2026-08-29" />
-  <meta property="article:modified_time" content="2026-12-24" />
+  <meta property="article:modified_time" content="2026-12-25" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="VA HISA Grant 2026: The Limits, What Is on the List, How to Apply and How Long It Takes" />
@@ -54,7 +54,7 @@
       "headline": "VA HISA Grant 2026: The Limits, What Is on the List, How to Apply and How Long It Takes",
       "description": "The VA’s HISA grant has a lifetime limit of $6,800 or $2,000. See which limit applies, what is on the VA’s list, how to apply and how long it takes.",
       "datePublished": "2026-08-29",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "articleSection": "Paying for it",
       "image": "https://www.nestlonger.com/assets/images/hero-family-1440.webp",
       "author": {
@@ -287,6 +287,110 @@
 
 <p><strong>You do not need three bids.</strong> An older <a href="https://www.prosthetics.va.gov/Docs/HISA_NEW.pdf">VA brochure</a> still online asks for quotes from at least three contractors. The current directive says there is <a href="https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739">no longer a requirement for three</a>. It does ask that the contractor be licensed, bonded or insured.</p>
 <p><strong>Wait for the approval letter.</strong> The directive lets a VA office pay for work done without approval only in <a href="https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739">narrow cases</a>. If the work is already finished, call Prosthetics now: one of those cases turns on filing within 30 days of completion.</p>
+<h2 id="what-is-left">What would be left to pay</h2>
+<p>Use the limit you found above. If your parent has had HISA money before, it comes off, because the limit is for life.</p>
+<style>
+  .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+  .nl-tl [hidden] { display: none; }
+  .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+  .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+  .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+  .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+  .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+  .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+  .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
+  @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+</style>
+<section class="nl-form-card nl-tl" id="hl" aria-label="What would be left to pay" hidden>
+  <div class="nl-field" id="hl-price-f">
+    <label class="nl-label" for="hl-price">The contractor’s price</label>
+    <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="hl-price" />
+  </div>
+  <div class="nl-field" id="hl-lim-f">
+    <label class="nl-label" for="hl-lim">The limit that fits</label>
+    <select class="nl-select" id="hl-lim"><option value="0">Choose one</option><option value="1">$6,800</option><option value="2">$2,000</option></select>
+  </div>
+  <div class="nl-field" id="hl-used-f">
+    <label class="nl-label" for="hl-used">HISA money already used, if any</label>
+    <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="hl-used" />
+  </div>
+  <div class="nl-field" id="hl-dep-f">
+    <label class="nl-label" for="hl-dep">Deposit the contractor asks for</label>
+    <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="hl-dep" />
+  </div>
+  <div class="nl-tl-answer" id="hl-answer" aria-live="polite"></div>
+</section>
+
+<p>The VA sends <a href="https://www.law.cornell.edu/cfr/text/38/17.3130">half of what it approves</a> up front if you ask, and the rest after the final bill. It can approve less than the quote. Ask the contractor before you sign: “Can the last payment wait until the VA pays?” What you type stays on this page.</p>
+<script>
+  // What HISA would leave to pay. Nothing typed here is stored or sent.
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+    // The first line is the answer, in bold. Text only, never markup.
+    function say(box, lines, rows) {
+      var text = lines.concat(rows || []).join('|');
+      if (box.dataset.said === text) return false;
+      box.dataset.said = text;
+      box.textContent = '';
+      lines.forEach(function (l, i) { var p = el('p'); p.appendChild(i ? document.createTextNode(l) : el('strong', l)); box.appendChild(p); });
+      if (rows) {
+        var table = el('table'), top = el('tr'), body = el('tbody');
+        ['What', 'Amount'].forEach(function (t) { var th = el('th', t); th.scope = 'col'; top.appendChild(th); });
+        rows.forEach(function (r) { var tr = el('tr'), th = el('th', r[0]); th.scope = 'row'; tr.appendChild(th); tr.appendChild(el('td', r[1])); body.appendChild(tr); });
+        table.appendChild(el('thead')).appendChild(top);
+        table.appendChild(body);
+        box.appendChild(table);
+      }
+      return true;
+    }
+    // An empty box is null, anything that isn't a plain amount is NaN.
+    function num(id) {
+      var input = $(id), t = input.value.replace(/[$,%\s]/g, ''), n = t === '' ? null : /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+      if (n !== n) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+      return n;
+    }
+    function bad(list) { return list.some(function (n) { return n !== n; }); }
+    function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+    var NOT_NUMBERS = 'Numbers only, please.';
+    // The two questions in the limit section fill in the limit here.
+    var quick = document.querySelector('form.nl-quickcheck');
+    if (quick) quick.addEventListener('change', function () {
+      var sc = quick.querySelector('[name="sc"]:checked'), fifty = quick.querySelector('[name="fifty"]:checked');
+      sc = sc && sc.value; fifty = fifty && fifty.value;
+      if (sc === 'yes' || (sc === 'no' && fifty === 'yes')) $('hl-lim').value = '1';
+      else if (sc === 'no' && fifty === 'no') $('hl-lim').value = '2';
+      else return;
+      show();
+    });
+    function show() {
+      var box = $('hl-answer'), price = num('hl-price'), used = num('hl-used'), dep = num('hl-dep'), limit = [0, 6800, 2000][$('hl-lim').value];
+      if (bad([price, used, dep])) { say(box, [NOT_NUMBERS]); return false; }
+      if (!price || !limit) { say(box, []); return false; }
+      var left = Math.max(0, limit - (used || 0)), most = Math.min(price, left), advance = most / 2;
+      if (!left) return say(box, ['The ' + usd(limit) + ' is used up, so HISA has nothing left to pay toward this.', 'Ask the Veterans’ Service Officer about the state’s loan program and the bigger VA grants.']);
+      var lines = [price > most ? 'Your family’s part is at least ' + usd(price - most) + '.' : 'The price is within what HISA has left.'];
+      if (dep) {
+        // Chapter 142A, section 2 covers contracts over $1,000.
+        if (price > 1000 && dep > price / 3) lines.push('That deposit is more than a third of the price. The state allows more only for special-order materials.');
+        lines.push(dep > advance ? 'The deposit is ' + usd(dep - advance) + ' more than the advance. You’d need that on the first day.' : 'The advance would cover the deposit, if it comes first.');
+      }
+      return say(box, lines, [['The most HISA can pay on this job', usd(most)], ['Up front, if you ask for the advance', usd(advance)], ['After the work is done', usd(most - advance)]]);
+    }
+    var card = $('hl'), timer, sent;
+    function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+    card.addEventListener('input', later);
+    card.addEventListener('change', function () {
+      clearTimeout(timer);
+      if (!show() || sent) return;
+      sent = true;
+      if (window.gtag) gtag('event', 'hisa_sum');
+    });
+    show();
+    card.hidden = false;
+  })();
+</script>
+
 <h2 id="how-long">How long does it take?</h2>
 <p>The rules set four deadlines. Three are the VA’s. One is yours.</p>
 <figure class="nl-post-figure">
@@ -328,7 +432,7 @@
 <li><strong><a href="https://www.va.gov/providence-health-care/contact-us/">VA Providence</a></strong>, which runs the New Bedford and Hyannis clinics: 401-457-3047.</li>
 </ul>
 <p><strong>Free help nearby.</strong> State law puts a Veterans’ Service Officer <a href="https://www.mass.gov/info-details/local-veterans-service-officers">in every city and town</a>. <a href="../who-helps/#faq-who-helps-a-veteran-parent-apply-for-benefits">Find your parent’s</a> and bring the rating letter.</p>
-<p><strong>The deposit does not match the advance.</strong> The VA’s advance is <a href="https://www.law.cornell.edu/cfr/text/38/17.3130">half of the approved amount</a>, and it goes to the veteran, not the contractor. Under state law a home improvement contractor cannot require more than <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">a third of the price up front</a>, or the cost of special-order materials if that is more. Hold the rest until the work is done, and <a href="../contractors/">check the registration</a> before you sign.</p>
+<p><strong>The deposit does not match the <a href="#what-is-left">advance</a>.</strong> The VA’s advance is <a href="https://www.law.cornell.edu/cfr/text/38/17.3130">half of the approved amount</a>, and it goes to the veteran, not the contractor. Under state law a home improvement contractor cannot require more than <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">a third of the price up front</a>, or the cost of special-order materials if that is more. Hold the rest until the work is done, and <a href="../contractors/">check the registration</a> before you sign.</p>
 <p><strong>If HISA does not stretch far enough.</strong> The state’s <a href="https://www.mass.gov/home-modification-loan-program-hmlp">Home Modification Loan Program</a> lists bathrooms, ramps and stair lifts among its projects. It is a loan, up to <a href="https://www.cedac.org/hmlp/">$50,000 at zero interest for property owners</a>, repaid when the home is sold or transferred. Income limits apply.</p>
 <p>Say your father in Weymouth gets VA care and has a bad hip that is not service-connected, and no single rating of 50 percent. His limit in the rule is <a href="https://www.law.cornell.edu/cfr/text/38/17.3105">$2,000</a>. You ask his VA doctor for two things: a HISA prescription for a seated shower with grab bars, and a separate prosthetics request for a stair lift. You send the loan program the part of the shower bill HISA leaves.</p>
 <h2 id="bigger-grants">Is this the same as the bigger VA housing grants?</h2>
@@ -359,19 +463,19 @@
         <ol>
           <li><a href="https://www.prosthetics.va.gov/psas/HISA2.asp">VA Prosthetic and Sensory Aids Service, HISA page</a>. Retrieved 2026-12-24.</li>
           <li><a href="https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739">VHA Directive 1173.14(2), amended November 16, 2025 (va.gov)</a>. Retrieved 2026-12-24.</li>
-          <li><a href="https://www.law.cornell.edu/cfr/text/38/17.3105">38 CFR 17.3105, lifetime limits</a>. Retrieved 2026-12-24.</li>
+          <li><a href="https://www.law.cornell.edu/cfr/text/38/17.3105">38 CFR 17.3105, lifetime limits</a>. Retrieved 2026-12-25.</li>
           <li><a href="https://www.law.cornell.edu/cfr/text/38/17.3120">38 CFR 17.3120, application</a>. Retrieved 2026-12-24.</li>
           <li><a href="https://www.law.cornell.edu/cfr/text/38/17.3125">38 CFR 17.3125, approval</a>. Retrieved 2026-12-24.</li>
-          <li><a href="https://www.law.cornell.edu/cfr/text/38/17.3130">38 CFR 17.3130, payment</a>. Retrieved 2026-12-24.</li>
+          <li><a href="https://www.law.cornell.edu/cfr/text/38/17.3130">38 CFR 17.3130, payment</a>. Retrieved 2026-12-25.</li>
           <li><a href="https://www.law.cornell.edu/cfr/text/38/17.3230">38 CFR 17.3230, items the VA provides</a>. Retrieved 2026-12-24.</li>
-          <li><a href="https://www.va.gov/vaforms/medical/pdf/10-0103-fill.pdf">VA Form 10-0103 (March 2025)</a>. Retrieved 2026-12-24.</li>
+          <li><a href="https://www.va.gov/vaforms/medical/pdf/10-0103-fill.pdf">VA Form 10-0103 (March 2025)</a>. Retrieved 2026-12-25.</li>
           <li><a href="https://www.oversight.gov/sites/default/files/oig-reports/VA/VAOIG-21-03906-226.pdf">VA Office of Inspector General, report 21-03906-226, September 22, 2022</a>. Retrieved 2026-12-24.</li>
           <li><a href="https://www.ruralhealth.va.gov/products/docs/Home-Assessment-Modifications-Guide-for-Providers-508c.pdf">VA Veterans Rural Health Resource Center, September 2024</a>. Retrieved 2026-12-24.</li>
           <li><a href="https://www.va.gov/housing-assistance/disability-housing-grants/">VA, disability housing grants (updated November 17, 2026)</a>. Retrieved 2026-12-24.</li>
           <li><a href="https://www.mass.gov/info-details/local-veterans-service-officers">Executive Office of Veterans Services (mass.gov)</a>. Retrieved 2026-12-24.</li>
           <li><a href="https://www.mass.gov/home-modification-loan-program-hmlp">MassAbility (mass.gov)</a>. Retrieved 2026-12-24.</li>
           <li><a href="https://www.cedac.org/hmlp/">CEDAC</a>. Retrieved 2026-12-24.</li>
-          <li><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">M.G.L. c. 142A, s. 2 (malegislature.gov)</a>. Retrieved 2026-12-24.</li>
+          <li><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">M.G.L. c. 142A, s. 2 (malegislature.gov)</a>. Retrieved 2026-12-25.</li>
         </ol>
       </div>
       <section class="nl-post-faq">

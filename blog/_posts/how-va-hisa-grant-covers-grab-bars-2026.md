@@ -2,7 +2,7 @@
 title: "VA HISA Grant 2026: The Limits, What Is on the List, How to Apply and How Long It Takes"
 description: "The VA’s HISA grant has a lifetime limit of $6,800 or $2,000. See which limit applies, what is on the VA’s list, how to apply and how long it takes."
 date: 2026-08-29
-updated: 2026-12-24
+updated: 2026-12-25
 category: Paying for it
 sources:
   - name: "VA Prosthetic and Sensory Aids Service, HISA page"
@@ -16,7 +16,7 @@ sources:
   - name: "38 CFR 17.3105, lifetime limits"
     title: "HISA benefit lifetime limits"
     url: "https://www.law.cornell.edu/cfr/text/38/17.3105"
-    retrieved: 2026-12-24
+    retrieved: 2026-12-25
   - name: "38 CFR 17.3120, application"
     title: "Application for HISA benefits"
     url: "https://www.law.cornell.edu/cfr/text/38/17.3120"
@@ -28,7 +28,7 @@ sources:
   - name: "38 CFR 17.3130, payment"
     title: "HISA benefits payment procedures"
     url: "https://www.law.cornell.edu/cfr/text/38/17.3130"
-    retrieved: 2026-12-24
+    retrieved: 2026-12-25
   - name: "38 CFR 17.3230, items the VA provides"
     title: "Authorized items and services"
     url: "https://www.law.cornell.edu/cfr/text/38/17.3230"
@@ -36,7 +36,7 @@ sources:
   - name: "VA Form 10-0103 (March 2025)"
     title: "Veterans Application for Assistance in Acquiring Home Improvements and Structural Alterations"
     url: "https://www.va.gov/vaforms/medical/pdf/10-0103-fill.pdf"
-    retrieved: 2026-12-24
+    retrieved: 2026-12-25
   - name: "VA Office of Inspector General, report 21-03906-226, September 22, 2022"
     title: "Home Improvements and Structural Alterations Program Needs Greater Oversight"
     url: "https://www.oversight.gov/sites/default/files/oig-reports/VA/VAOIG-21-03906-226.pdf"
@@ -64,7 +64,7 @@ sources:
   - name: "M.G.L. c. 142A, s. 2 (malegislature.gov)"
     title: "Chapter 142A, Section 2: Residential contracting agreements; requirements"
     url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2"
-    retrieved: 2026-12-24
+    retrieved: 2026-12-25
 faq:
   - q: "How long does it take to get a HISA grant approved?"
     a: "The rule gives the VA 30 days to decide once it has a complete application (38 CFR 17.3125). It sets no deadline for the steps before that: the doctor’s prescription, the contractor’s estimate and the photo. If a paper is missing, the VA says so, and closes the file if it does not arrive within 30 days of that notice."
@@ -175,6 +175,113 @@ The [rule](https://www.law.cornell.edu/cfr/text/38/17.3120) asks for five things
 
 **Wait for the approval letter.** The directive lets a VA office pay for work done without approval only in [narrow cases](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739). If the work is already finished, call Prosthetics now: one of those cases turns on filing within 30 days of completion.
 
+## What would be left to pay {#what-is-left}
+
+Use the limit you found above. If your parent has had HISA money before, it comes off, because the limit is for life.
+
+<style>
+  .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+  .nl-tl [hidden] { display: none; }
+  .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+  .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+  .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+  .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+  .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+  .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+  .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
+  @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+</style>
+<section class="nl-form-card nl-tl" id="hl" aria-label="What would be left to pay" hidden>
+  <div class="nl-field" id="hl-price-f">
+    <label class="nl-label" for="hl-price">The contractor’s price</label>
+    <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="hl-price" />
+  </div>
+  <div class="nl-field" id="hl-lim-f">
+    <label class="nl-label" for="hl-lim">The limit that fits</label>
+    <select class="nl-select" id="hl-lim"><option value="0">Choose one</option><option value="1">$6,800</option><option value="2">$2,000</option></select>
+  </div>
+  <div class="nl-field" id="hl-used-f">
+    <label class="nl-label" for="hl-used">HISA money already used, if any</label>
+    <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="hl-used" />
+  </div>
+  <div class="nl-field" id="hl-dep-f">
+    <label class="nl-label" for="hl-dep">Deposit the contractor asks for</label>
+    <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="hl-dep" />
+  </div>
+  <div class="nl-tl-answer" id="hl-answer" aria-live="polite"></div>
+</section>
+
+The VA sends [half of what it approves](https://www.law.cornell.edu/cfr/text/38/17.3130) up front if you ask, and the rest after the final bill. It can approve less than the quote. Ask the contractor before you sign: “Can the last payment wait until the VA pays?” What you type stays on this page.
+
+<script>
+  // What HISA would leave to pay. Nothing typed here is stored or sent.
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+    // The first line is the answer, in bold. Text only, never markup.
+    function say(box, lines, rows) {
+      var text = lines.concat(rows || []).join('|');
+      if (box.dataset.said === text) return false;
+      box.dataset.said = text;
+      box.textContent = '';
+      lines.forEach(function (l, i) { var p = el('p'); p.appendChild(i ? document.createTextNode(l) : el('strong', l)); box.appendChild(p); });
+      if (rows) {
+        var table = el('table'), top = el('tr'), body = el('tbody');
+        ['What', 'Amount'].forEach(function (t) { var th = el('th', t); th.scope = 'col'; top.appendChild(th); });
+        rows.forEach(function (r) { var tr = el('tr'), th = el('th', r[0]); th.scope = 'row'; tr.appendChild(th); tr.appendChild(el('td', r[1])); body.appendChild(tr); });
+        table.appendChild(el('thead')).appendChild(top);
+        table.appendChild(body);
+        box.appendChild(table);
+      }
+      return true;
+    }
+    // An empty box is null, anything that isn't a plain amount is NaN.
+    function num(id) {
+      var input = $(id), t = input.value.replace(/[$,%\s]/g, ''), n = t === '' ? null : /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+      if (n !== n) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+      return n;
+    }
+    function bad(list) { return list.some(function (n) { return n !== n; }); }
+    function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+    var NOT_NUMBERS = 'Numbers only, please.';
+    // The two questions in the limit section fill in the limit here.
+    var quick = document.querySelector('form.nl-quickcheck');
+    if (quick) quick.addEventListener('change', function () {
+      var sc = quick.querySelector('[name="sc"]:checked'), fifty = quick.querySelector('[name="fifty"]:checked');
+      sc = sc && sc.value; fifty = fifty && fifty.value;
+      if (sc === 'yes' || (sc === 'no' && fifty === 'yes')) $('hl-lim').value = '1';
+      else if (sc === 'no' && fifty === 'no') $('hl-lim').value = '2';
+      else return;
+      show();
+    });
+    function show() {
+      var box = $('hl-answer'), price = num('hl-price'), used = num('hl-used'), dep = num('hl-dep'), limit = [0, 6800, 2000][$('hl-lim').value];
+      if (bad([price, used, dep])) { say(box, [NOT_NUMBERS]); return false; }
+      if (!price || !limit) { say(box, []); return false; }
+      var left = Math.max(0, limit - (used || 0)), most = Math.min(price, left), advance = most / 2;
+      if (!left) return say(box, ['The ' + usd(limit) + ' is used up, so HISA has nothing left to pay toward this.', 'Ask the Veterans’ Service Officer about the state’s loan program and the bigger VA grants.']);
+      var lines = [price > most ? 'Your family’s part is at least ' + usd(price - most) + '.' : 'The price is within what HISA has left.'];
+      if (dep) {
+        // Chapter 142A, section 2 covers contracts over $1,000.
+        if (price > 1000 && dep > price / 3) lines.push('That deposit is more than a third of the price. The state allows more only for special-order materials.');
+        lines.push(dep > advance ? 'The deposit is ' + usd(dep - advance) + ' more than the advance. You’d need that on the first day.' : 'The advance would cover the deposit, if it comes first.');
+      }
+      return say(box, lines, [['The most HISA can pay on this job', usd(most)], ['Up front, if you ask for the advance', usd(advance)], ['After the work is done', usd(most - advance)]]);
+    }
+    var card = $('hl'), timer, sent;
+    function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+    card.addEventListener('input', later);
+    card.addEventListener('change', function () {
+      clearTimeout(timer);
+      if (!show() || sent) return;
+      sent = true;
+      if (window.gtag) gtag('event', 'hisa_sum');
+    });
+    show();
+    card.hidden = false;
+  })();
+</script>
+
 ## How long does it take? {#how-long}
 
 The rules set four deadlines. Three are the VA’s. One is yours.
@@ -223,7 +330,7 @@ If the answer is no, the letter must [say why and how to appeal](https://www.law
 
 **Free help nearby.** State law puts a Veterans’ Service Officer [in every city and town](https://www.mass.gov/info-details/local-veterans-service-officers). [Find your parent’s](../who-helps/#faq-who-helps-a-veteran-parent-apply-for-benefits) and bring the rating letter.
 
-**The deposit does not match the advance.** The VA’s advance is [half of the approved amount](https://www.law.cornell.edu/cfr/text/38/17.3130), and it goes to the veteran, not the contractor. Under state law a home improvement contractor cannot require more than [a third of the price up front](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2), or the cost of special-order materials if that is more. Hold the rest until the work is done, and [check the registration](../contractors/) before you sign.
+**The deposit does not match the [advance](#what-is-left).** The VA’s advance is [half of the approved amount](https://www.law.cornell.edu/cfr/text/38/17.3130), and it goes to the veteran, not the contractor. Under state law a home improvement contractor cannot require more than [a third of the price up front](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2), or the cost of special-order materials if that is more. Hold the rest until the work is done, and [check the registration](../contractors/) before you sign.
 
 **If HISA does not stretch far enough.** The state’s [Home Modification Loan Program](https://www.mass.gov/home-modification-loan-program-hmlp) lists bathrooms, ramps and stair lifts among its projects. It is a loan, up to [$50,000 at zero interest for property owners](https://www.cedac.org/hmlp/), repaid when the home is sold or transferred. Income limits apply.
 

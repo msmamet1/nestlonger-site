@@ -34,6 +34,16 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td[data-l]::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
   </style>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
@@ -147,6 +157,7 @@
               <li><a href="#shower-chairs">Shower chairs</a></li>
               <li><a href="#table">What Medicare’s pages say</a></li>
               <li><a href="#cost">What it costs</a></li>
+              <li><a href="#your-share">Work out the 20%</a></li>
               <li><a href="#ask">Ask before you order</a></li>
               <li><a href="#your-town">Who can check it with you</a></li>
             </ul>
@@ -196,7 +207,32 @@
         </table>
         <p>Not sure which walker, or which bed? See <a href="../cane-walker-or-rollator/">canes, walkers and rollators</a> and <a href="../hospital-bed-at-home/">a hospital bed at home</a>.</p>
         <h2 id="cost">What the pages say it costs</h2>
-        <p>For equipment Medicare covers: 20% of the Medicare-approved amount, after the Part B deductible, if the supplier accepts assignment. That means the supplier takes Medicare’s price as the full price. Some things are rented, some are bought, and some become your parent’s after a number of rental payments.<sup><a href="#src-3">[3]</a></sup> <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --></p>
+        <p>For equipment Medicare covers: 20% of the Medicare-approved amount, after the Part B deductible, if the supplier accepts assignment. That means the supplier takes Medicare’s price as the full price. Some things are rented, some are bought, and some become your parent’s after a number of rental payments.<sup><a href="#src-3">[3]</a></sup> <a href="#your-share">Work out your parent’s part</a>. <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --></p>
+        <h2 id="your-share">Work out the 20%</h2>
+        <p>This is for equipment Medicare covers, bought from a supplier who accepts assignment. Ask the supplier for two prices: the Medicare-approved amount, and anything Medicare doesn’t count. <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --></p>
+        <section class="nl-form-card nl-tl" id="es" aria-label="Work out the 20%" hidden>
+          <div class="nl-field" id="es-year-f">
+            <label class="nl-label" for="es-year">Which year?</label>
+            <select class="nl-select" id="es-year"><option value="0">2027</option><option value="1">2026</option></select>
+          </div>
+          <div class="nl-field" id="es-amt-f">
+            <label class="nl-label" for="es-amt">Medicare-approved amount</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="es-amt" aria-describedby="es-amt-h" />
+            <p class="nl-field-help" id="es-amt-h">Ask the supplier.</p>
+          </div>
+          <div class="nl-field" id="es-paid-f">
+            <label class="nl-label" for="es-paid">How much of this year’s deductible is already paid?</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="es-paid" aria-describedby="es-paid-h" />
+            <p class="nl-field-help" id="es-paid-h">It’s on the Medicare summary notice. Put 0 if you don’t know.</p>
+          </div>
+          <div class="nl-field" id="es-extra-f">
+            <label class="nl-label" for="es-extra">The part Medicare doesn’t count</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="es-extra" aria-describedby="es-extra-h" />
+            <p class="nl-field-help" id="es-extra-h">Such as the chair around a seat lift.</p>
+          </div>
+          <div class="nl-tl-answer" id="es-answer" aria-live="polite"></div>
+        </section>
+        <p>The Part B deductible is <a href="https://www.medicare.gov/basics/costs/medicare-costs">$283 in 2026 and $292 in 2027</a>, once a year, across all Part B care.<sup><a href="#src-8">[8]</a></sup> <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --> A doctor’s visit in January may already have used it. This is Original Medicare only. If your parent has any other coverage, call the number on its card and ask. For a rental, the 20% comes with each month’s payment.<sup><a href="#src-3">[3]</a></sup> What you type stays on this page.</p>
         <h2 id="ask">Ask before you order</h2>
         <ol id="four-questions">
           <li>Has the doctor ordered it, for use at home?</li>
@@ -268,6 +304,7 @@
           <li id="src-5"><a href="https://www.medicare.gov/coverage/hospital-beds">Medicare, “Hospital beds,” medicare.gov</a>, read December 25, 2026.</li>
           <li id="src-6"><a href="https://www.mass.gov/shine-program">Executive Office of Aging &amp; Independence, “SHINE Program,” mass.gov</a>, read December 25, 2026.</li>
           <li id="src-7"><a href="https://www.mass.gov/info-details/find-a-shine-counselor-near-you">Executive Office of Aging &amp; Independence, “Find a SHINE Counselor Near You,” towns list revised November 2026, mass.gov</a>, read December 25, 2026.</li>
+          <li id="src-8"><a href="https://www.medicare.gov/basics/costs/medicare-costs">Medicare, “Costs,” 2026 and 2027, medicare.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-medicare-equipment" aria-label="Start a free plan">
@@ -283,6 +320,60 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // The family’s part of an equipment bill. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      // The first line is the answer, in bold. Text only, never markup.
+      function say(box, lines, rows) {
+        var text = lines.concat(rows || []).join('|');
+        if (box.dataset.said === text) return false;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l, i) { var p = el('p'); p.appendChild(i ? document.createTextNode(l) : el('strong', l)); box.appendChild(p); });
+        if (rows) {
+          var table = el('table'), top = el('tr'), body = el('tbody');
+          ['What', 'Amount'].forEach(function (t) { var th = el('th', t); th.scope = 'col'; top.appendChild(th); });
+          rows.forEach(function (r) { var tr = el('tr'), th = el('th', r[0]); th.scope = 'row'; tr.appendChild(th); tr.appendChild(el('td', r[1])); body.appendChild(tr); });
+          table.appendChild(el('thead')).appendChild(top);
+          table.appendChild(body);
+          box.appendChild(table);
+        }
+        return true;
+      }
+      // An empty box is null, anything that isn't a plain amount is NaN.
+      function num(id) {
+        var input = $(id), t = input.value.replace(/[$,%\s]/g, ''), n = t === '' ? null : /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+        if (n !== n) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+        return n;
+      }
+      function bad(list) { return list.some(function (n) { return n !== n; }); }
+      function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      var NOT_NUMBERS = 'Numbers only, please.';
+      var DEDUCTIBLE = [292, 283]; // Part B, 2027 and 2026, medicare.gov: the paragraph under the card gives both
+      function show() {
+        var box = $('es-answer'), amt = num('es-amt'), paid = num('es-paid'), extra = num('es-extra') || 0;
+        if (bad([amt, paid, num('es-extra')])) { say(box, [NOT_NUMBERS]); return false; }
+        if (amt === null) { say(box, []); return false; }
+        var first = Math.min(amt, Math.max(0, DEDUCTIBLE[$('es-year').value] - (paid || 0))), share = (amt - first) * 0.2;
+        return say(box, ['Your parent’s part comes to about ' + usd(first + share + extra) + '.'],
+          [['Deductible still to pay', usd(first)], ['20% of the rest', usd(share)], ['The part Medicare doesn’t count', usd(extra)]]);
+      }
+      var card = $('es'), timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      card.addEventListener('input', later);
+      card.addEventListener('change', function () {
+        clearTimeout(timer);
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'equipment_share');
+      });
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 

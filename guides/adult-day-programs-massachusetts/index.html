@@ -103,6 +103,12 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    @media print {
+      @page { size: letter; margin: 0.5in; }
+      .nl-sheet-screen { display: none; }
+      .nl-post-body .nl-sheet .nl-sheet-table tbody tr { height: 0.62in; }
+      .nl-post-body .nl-sheet .nl-sheet-end { margin-top: 10pt; font-size: 8.5pt; color: #555; }
+    }
   </style>
 </head>
 <body id="top">
@@ -155,6 +161,7 @@
               <li><a href="#kinds">The two kinds</a></li>
               <li><a href="#senior-center">Or a senior center</a></li>
               <li><a href="#ask">What to ask on the visit</a></li>
+              <li><a href="#visit-sheet">Print the visit sheet</a></li>
               <li><a href="#masshealth">If your parent has MassHealth</a></li>
               <li><a href="#common-questions">Questions</a></li>
             </ul>
@@ -350,7 +357,45 @@
           <li><strong>What are the earliest drop-off and the latest pickup?</strong> MassHealth’s page says programs open Monday to Friday, at least eight hours a day.<sup><a href="#src-4">[4]</a></sup> Hold that against your own workday.</li>
           <li><strong>What would make you ask us to leave?</strong> The agreement has to list the reasons.</li>
         </ol>
-        <p>Go at lunchtime. You’ll see the food, the noise and how staff talk to people.</p>
+        <p>Go at lunchtime. You’ll see the food, the noise and how staff talk to people. <a href="#visit-sheet">Print the questions to take with you</a>.</p>
+
+        <h2 id="visit-sheet">Take one sheet to every visit</h2>
+        <p>It has the six questions, the state’s rule beside the ones that have one, and room for three programs.<sup><a href="#src-3">[3]</a></sup> Fill it in before you drive home.</p>
+        <section class="nl-form-card nl-sheet" id="sheet-day-program-visit">
+          <div class="nl-sheet-screen">
+            <p><strong>What’s on it</strong></p>
+            <ul>
+              <li>The six questions, with the state’s rule beside the ones that have one</li>
+              <li>The price of a day, with the ride</li>
+              <li>What you saw at lunch</li>
+              <li>What your parent said</li>
+            </ul>
+          </div>
+          <div class="nl-sheet-only">
+            <h3>Adult day programs: what we saw</h3>
+            <table class="nl-sheet-table">
+              <thead><tr><th scope="col">Ask or look for</th><th scope="col">State rule</th><th scope="col">1.</th><th scope="col">2.</th><th scope="col">3.</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Name, phone and date</th><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">People here today, and aides</th><td>1 aide for every 12 people</td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Hours a nurse is in the building</th><td>At least 8 hours a day, more as the program grows</td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">A quieter room for people with dementia</th><td>Where needed, if it serves both groups</td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Who drives, how long, what it costs</th><td>Must be in the agreement</td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Earliest drop-off, latest pickup</th><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">What would make you ask us to leave</th><td>Must be in the agreement</td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Price of one day, with the ride</th><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">A trial day: when, and what it costs</th><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Lunch: the food, the noise, how staff talk to people</th><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">What my parent said on the way home</th><td></td><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+            <p class="nl-sheet-end">From nestlonger.com. The rules are from 105 CMR 158.000, for licensed adult day health programs. Social day programs are not covered by it.</p>
+          </div>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-primary" data-print="day-program-visit">Print the visit sheet</button>
+          </div>
+        </section>
+        <p>Ask for the price of one day with the ride included, and for a trial day. Then look at the last row first: would your parent go back?</p>
 
         <h2 id="masshealth">If your parent has MassHealth, or may apply</h2>
         <p>MassHealth calls this Adult Day Health. A program can be licensed without taking part in MassHealth,<sup><a href="#src-7">[7]</a></sup> so ask that first. Then, in the order the state gives:<sup><a href="#src-4">[4]</a></sup></p>
@@ -415,8 +460,8 @@
         <ol>
           <li id="src-1"><a href="https://a-us.storyblok.com/f/1018823/x/053cbd4fea/282102.pdf">CareScout, "Cost of Care Survey 2025, Median Cost Data Tables" (PDF)</a>, read December 23, 2026.</li>
           <li id="src-2"><a href="https://www.mass.gov/doc/list-of-health-care-facilities-licensed-or-certified-by-the-division/download">Department of Public Health, list of licensed health care facilities (spreadsheet), mass.gov</a>, read December 23, 2026.</li>
-          <li id="src-3"><a href="https://www.mass.gov/doc/105-cmr-158-licensure-of-adult-day-health-programs/download">Department of Public Health, 105 CMR 158.000, "Licensure of Adult Day Health Programs" (PDF), mass.gov</a>, read December 23, 2026.</li>
-          <li id="src-4"><a href="https://www.mass.gov/info-details/masshealth-adult-day-health-program">MassHealth, "MassHealth Adult Day Health Program", mass.gov</a>, read December 23, 2026.</li>
+          <li id="src-3"><a href="https://www.mass.gov/doc/105-cmr-158-licensure-of-adult-day-health-programs/download">Department of Public Health, 105 CMR 158.000, "Licensure of Adult Day Health Programs" (PDF), mass.gov</a>, read December 25, 2026.</li>
+          <li id="src-4"><a href="https://www.mass.gov/info-details/masshealth-adult-day-health-program">MassHealth, "MassHealth Adult Day Health Program", mass.gov</a>, read December 25, 2026.</li>
           <li id="src-5"><a href="https://www.mass.gov/info-details/aca-program-integrity-provisions">MassHealth, "ACA Program Integrity Provisions", mass.gov</a>, read December 23, 2026.</li>
           <li id="src-6"><a href="https://acl.gov/sites/default/files/news%202017-03/Adult_Day_Care_1.pdf">Administration for Community Living, "Adult Day Care" (PDF), acl.gov</a>, read December 23, 2026.</li>
           <li id="src-7"><a href="https://www.mass.gov/adult-day-health-licensure">Department of Public Health, "Adult Day Health Licensure", mass.gov</a>, read December 23, 2026.</li>
@@ -435,6 +480,8 @@
       </aside>
     </div>
   </article>
+
+  <script src="../../assets/print-sheets.js?v=4b63049f1e"></script>
 
   </main>
 
