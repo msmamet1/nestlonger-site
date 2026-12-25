@@ -108,6 +108,8 @@
     "guides/overnight-and-live-in-care/index.html": ["hire", "assisted", "pay"],
     "guides/property-tax-help-older-homeowners/index.html": ["benefits", "papers", "mods"],
     "guides/reverse-mortgage-massachusetts/index.html": ["benefits", "papers", "mods"],
+    "guides/changing-a-parents-address-massachusetts/index.html": ["who", "mods", "readiness"],
+    "guides/a-parents-car-massachusetts/index.html": [{"to": "who", "why": "The offices, with phone numbers. Ask about rides."}, "guard", "readiness"],
     "guides/settling-a-small-estate/index.html": ["estate", {"to": "benefits", "why": "If your other parent is still at home."}, "readiness"],
     "blog/adu-for-an-aging-parent-massachusetts.html": ["planner", "towns", "care"],
     "blog/aging-in-place-first-year-arranging-parents-home.html": ["mods", "papers", "who"],

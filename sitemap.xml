@@ -186,6 +186,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/assisted-living-cost-massachusetts/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/assisted-living-or-care-at-home/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -267,6 +272,11 @@
   </url>
   <url>
     <loc>https://www.nestlonger.com/guides/reverse-mortgage-massachusetts/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/settling-a-small-estate/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
