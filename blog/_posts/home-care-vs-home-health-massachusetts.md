@@ -105,6 +105,8 @@ So the first question for your family is not which agency, but which kind of hel
   <figcaption>Home health runs on a doctor's order and federal rules today; home care's rules are being written now. Sources: M.G.L. c. 111, s. 51K and Acts of 2026, c. 180 (malegislature.gov), DPH (mass.gov), 42 CFR 409.42, 484.50 and 484.80 (ecfr.gov), Care Compare (medicare.gov), all retrieved 2026-12-08.</figcaption>
 </figure>
 
+If nobody in the family can keep track of it all, [a care manager can](../guides/geriatric-care-manager/). Call the state's office first, because it's free.
+
 ## What Medicare's home health rules ask for {#medicare}
 
 Medicare's home health benefit has conditions, and they are written in one federal rule, [42 CFR 409.42](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-409/subpart-E/section-409.42). Your parent must be confined to the home; under the care of a physician or allowed practitioner who sets up the plan of care; in need of intermittent skilled nursing, physical therapy or speech-language pathology, as that practitioner certifies; under a written plan of care; and served by a participating home health agency. Whether your parent meets them is the practitioner's and Medicare's call. What a family can do is ask the doctor's office, before discharge from a hospital stay, whether home health is being ordered and which agency will come.
