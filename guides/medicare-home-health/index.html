@@ -62,7 +62,8 @@
         "@id": "https://www.nestlonger.com/#organization"
       },
       "citation": [
-        "https://www.medicare.gov/coverage/home-health-services"
+        "https://www.medicare.gov/coverage/home-health-services",
+        "https://www.mass.gov/info-details/personal-and-home-care-aide-state-training-phcast"
       ],
       "inLanguage": "en-US"
     },
@@ -70,14 +71,6 @@
       "@type": "FAQPage",
       "@id": "https://www.nestlonger.com/guides/medicare-home-health/#faq",
       "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Can my parent leave the house and still be homebound?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, for medical treatment, and for short, infrequent outings such as religious services. Medicare’s page also says a person can get home health care and still go to adult day care.[[1]]"
-          }
-        },
         {
           "@type": "Question",
           "name": "Is home health the same as home care?",
@@ -148,6 +141,7 @@
               <li><a href="#hours">How many hours</a></li>
               <li><a href="#covered">What is in, and what is out</a></li>
               <li><a href="#first">What has to happen first</a></li>
+              <li><a href="#homebound">What homebound means</a></li>
               <li><a href="#cost">What it costs</a></li>
               <li><a href="#notice">If Medicare won’t pay</a></li>
               <li><a href="#who-comes">Who comes, and who to call</a></li>
@@ -192,10 +186,26 @@
         <h2 id="first">What has to happen first</h2>
         <ol>
           <li><strong>A doctor or nurse practitioner sees your parent in person,</strong> confirms the need and orders the care.<sup><a href="#src-1">[1]</a></sup></li>
-          <li><strong>Your parent is “homebound.”</strong> Leaving home isn’t recommended, or takes help such as a walker or another person, and it takes “a lot of effort.”<sup><a href="#src-1">[1]</a></sup> <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --></li>
+          <li><strong>Your parent is “<a href="#homebound">homebound</a>.”</strong> Leaving home isn’t recommended, or takes help such as a walker or another person, and it takes “a lot of effort.”<sup><a href="#src-1">[1]</a></sup> <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --></li>
           <li><strong>The need is for part-time skilled care.</strong> Someone who needs more than that is outside this benefit.<sup><a href="#src-1">[1]</a></sup></li>
           <li><strong>A Medicare-certified agency gives the care.</strong> The provider should hand you a list of agencies that serve your area.<sup><a href="#src-1">[1]</a></sup></li>
         </ol>
+        <h2 id="homebound">What “homebound” means</h2>
+        <p>It doesn’t mean your parent never goes out. <a href="https://www.medicare.gov/coverage/home-health-services">Medicare’s page</a> has two conditions, and both have to be true:<sup><a href="#src-1">[1]</a></sup> <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --></p>
+        <ol>
+          <li>Because of an illness or injury, they need help to leave the house, such as a walker, a wheelchair, a special ride or another person. Or leaving isn’t recommended because of their condition.</li>
+          <li>They’re “normally unable to leave” home, and leaving “takes a lot of effort.” <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --></li>
+        </ol>
+        <table class="nl-eq-stack" id="homebound-table">
+          <thead><tr><th scope="col">What they still do</th><th scope="col">What Medicare’s page says<sup><a href="#src-1">[1]</a></sup></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Go to the doctor</th><td data-l="Medicare’s page">Fine. Medical treatment is allowed. <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --></td></tr>
+            <tr><th scope="row">Go to church on Sunday</th><td data-l="Medicare’s page">Fine. It allows “short, infrequent absences,” and religious services are its own example. <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --></td></tr>
+            <tr><th scope="row">Go to adult day care</th><td data-l="Medicare’s page">Fine. They can still get home health care. <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --></td></tr>
+            <tr><th scope="row">Drive to the store every day</th><td data-l="Medicare’s page">Not named. It’s hard to square with “normally unable to leave,” so ask the doctor. <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --></td></tr>
+          </tbody>
+        </table>
+        <p><strong>Tell the doctor what it takes, not only where they go.</strong> “She needs my arm and her walker to reach the car, and she’s in bed for two hours after.” The doctor or nurse practitioner has to confirm the need in person,<sup><a href="#src-1">[1]</a></sup> so say it at that visit.</p>
         <h2 id="cost">What it costs</h2>
         <p>Nothing for covered home health services. For medical equipment, 20% of the Medicare-approved amount after the Part B deductible.<sup><a href="#src-1">[1]</a></sup> <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --></p>
         <h2 id="notice">If the agency says Medicare won’t pay</h2>
@@ -214,6 +224,17 @@
         <p><strong>The clinical manager is the one to call</strong> about missed visits, a new face every time, or care that isn’t working. The rule says one has to be available whenever the agency is open.<sup><a href="#src-3">[3]</a></sup> Get the name on the first visit.</p>
         <p>The aide can only do what’s on the written instructions. If your parent needs something else, ask the nurse or therapist to change them. When a nurse or therapist is also coming, one of them has to check on the aide’s work at least every 14 days.<sup><a href="#src-2">[2]</a></sup></p>
         <p>The agency has to give you the visit schedule, the medicine instructions and the clinical manager’s name in writing. Ask to see <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.60">the plan of care</a>. It lists the visits, the medicines and the goals, and the doctor or other clinician in charge of it has to review it at least every 60 days.<sup><a href="#src-4">[4]</a></sup></p>
+        <h2 id="which-aide">Home health aide or personal care aide?</h2>
+        <table class="nl-eq-stack" id="which-aide-table">
+          <thead><tr><th scope="col"></th><th scope="col">Home health aide</th><th scope="col">Personal care aide</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Comes through</th><td data-l="Home health aide">A home health agency, on a doctor’s order</td><td data-l="Personal care aide">A home care agency, or you hire them yourself</td></tr>
+            <tr><th scope="row">Helps with</th><td data-l="Home health aide">Bathing, walking and exercises, from a nurse’s or therapist’s <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.80">written instructions</a><sup><a href="#src-2">[2]</a></sup></td><td data-l="Personal care aide">Bathing, dressing, hair and getting around, along with <a href="https://www.mass.gov/info-details/personal-and-home-care-aide-state-training-phcast">shopping, cooking and cleaning</a><sup><a href="#src-5">[5]</a></sup></td></tr>
+            <tr><th scope="row">Training</th><td data-l="Home health aide">A course of <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.80">at least 75 hours</a>, or another route the federal rule accepts, such as passing a skills test<sup><a href="#src-2">[2]</a></sup></td><td data-l="Personal care aide">Ask. The state’s free course takes <a href="https://www.mass.gov/info-details/personal-and-home-care-aide-state-training-phcast">about 37 hours, then about 10 more</a> for personal care<sup><a href="#src-5">[5]</a></sup></td></tr>
+            <tr><th scope="row">Who checks</th><td data-l="Home health aide">A nurse or therapist</td><td data-l="Personal care aide">The agency, or you</td></tr>
+          </tbody>
+        </table>
+        <p><strong>If it’s a bath twice a week and nothing medical, you want the second one.</strong> Start with <a href="../../in-home-care.html">help at home</a> or <a href="../hiring-a-caregiver/">hiring someone yourself</a>. Ask anyone you interview what training they finished, and who checks their work.</p>
         <h2 id="ask">Ask the agency</h2>
         <ol>
           <li>Are you Medicare-certified?</li>
@@ -229,10 +250,6 @@
       <section class="nl-post-faq">
         <h2 id="common-questions">Common questions</h2>
         <div class="nl-faq-list">
-          <details class="nl-faq-item" id="faq-can-my-parent-leave-the-house-and-still-be-homebound">
-            <summary><h3 class="nl-faq-q">Can my parent leave the house and still be homebound?</h3></summary>
-            <p class="nl-faq-a">Yes, for medical treatment, and for short, infrequent outings such as religious services. Medicare’s page also says a person can get home health care and still go to adult day care.<sup><a href="#src-1">[1]</a></sup></p>
-          </details>
           <details class="nl-faq-item" id="faq-is-home-health-the-same-as-home-care">
             <summary><h3 class="nl-faq-q">Is home health the same as home care?</h3></summary>
             <p class="nl-faq-a">No. Home health is medical: a nurse or therapist, ordered by a doctor. Home care is help with the day. Here is <a href="../../blog/home-care-vs-home-health-massachusetts.html">how the two differ in Massachusetts</a>.</p>
@@ -270,6 +287,7 @@
           <li id="src-2"><a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.80">Electronic Code of Federal Regulations, 42 CFR 484.80, home health aide services, ecfr.gov</a>, read December 25, 2026.</li>
           <li id="src-3"><a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-C/section-484.105">Electronic Code of Federal Regulations, 42 CFR 484.105, organization and administration of services, ecfr.gov</a>, read December 25, 2026.</li>
           <li id="src-4"><a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.60">Electronic Code of Federal Regulations, 42 CFR 484.60, care planning and the plan of care, ecfr.gov</a>, read December 25, 2026.</li>
+          <li id="src-5"><a href="https://www.mass.gov/info-details/personal-and-home-care-aide-state-training-phcast">Executive Office of Aging &amp; Independence, “Personal and Home Care Aide State Training (PHCAST)”, mass.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-medicare-home-health" aria-label="Start a free plan">

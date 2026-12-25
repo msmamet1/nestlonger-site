@@ -102,6 +102,46 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-hc-sheet { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-hc-blank { display: inline-block; height: 0.2in; border-bottom: 1px solid #777; }
+    .nl-wk [hidden] { display: none; }
+    .nl-wk fieldset { border: 0; margin: 0 0 var(--nl-space-m); padding: 0; min-width: 0; }
+    .nl-wk legend { padding: 0; margin-bottom: 8px; font-weight: 500; }
+    .nl-wk-person { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; margin-bottom: 8px; }
+    .nl-wk-person label { display: flex; gap: 8px; align-items: center; min-height: 44px; font-size: var(--nl-type-small); cursor: pointer; }
+    .nl-wk-person input[type="checkbox"] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--nl-sage); }
+    .nl-wk .nl-input, .nl-wk .nl-select { min-height: 44px; padding: 8px 10px; font-size: 1rem; }
+    .nl-wk-add { min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: var(--nl-type-small); color: var(--nl-sage); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .nl-wk-add:focus-visible { outline: 2px solid var(--nl-sage); outline-offset: 2px; }
+    .nl-post-body .nl-wk-grid { table-layout: fixed; }
+    .nl-post-body .nl-wk-grid th, .nl-post-body .nl-wk-grid td { padding: 3px; border: 0; font-size: var(--nl-type-small); }
+    .nl-post-body .nl-wk-grid tr > :first-child { width: 48px; padding-left: 0; }
+    .nl-post-body .nl-wk-grid .nl-select { background-position: right 8px center; padding-right: 24px; text-overflow: ellipsis; }
+    .nl-post-body .nl-wk-grid .is-empty { border: 1px dashed var(--nl-terracotta); }
+    .nl-post-body .nl-wk-answer { margin: var(--nl-space-m) 0; }
+    .nl-post-body .nl-wk-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-wk-paper h3 { margin: 0 0 var(--nl-space-s); font-family: var(--nl-font-serif); font-size: var(--nl-type-h3); }
+    .nl-post-body .nl-wk-paper td + td, .nl-post-body .nl-wk-paper tbody td { border-left: 1px solid var(--nl-border); }
+    .nl-wk.is-on .nl-wk-paper { display: none; }
+    @media (max-width: 600px) {
+      .nl-hc-sheet { padding: var(--nl-space-m); }
+      .nl-post-body .nl-wk-grid tr > :first-child { width: 36px; }
+      .nl-wk .nl-wk-grid .nl-select { padding-left: 6px; padding-right: 18px; background-position: right 5px center; }
+    }
+    @media print {
+      @page { margin: 0.6in; }
+      .nl-wk .nl-wk-tool { display: none; }
+      .nl-wk.is-on .nl-wk-paper { display: block; }
+      .nl-post-body .nl-wk-paper table { table-layout: fixed; width: 100%; margin: 8pt 0; }
+      .nl-post-body .nl-wk-paper th, .nl-post-body .nl-wk-paper td { border: 1px solid #777; padding: 4pt 5pt; font-size: 11pt; line-height: 1.3; vertical-align: middle; overflow-wrap: anywhere; }
+      .nl-wk-paper tbody tr { height: 0.6in; break-inside: avoid; }
+      .nl-hc-print { background: white; }
+      .nl-hc-print .nl-eyebrow, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
+      .nl-hc-print .nl-post-body > :not(.is-printing) { display: none !important; }
+      .nl-hc-print .nl-blog, .nl-hc-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
+      .nl-hc-print .nl-hc-sheet { margin: 0; border: 0; padding: 0; background: white; }
+      .nl-hc-print .nl-hc-sheet .nl-plan-cta-btns { display: none; }
+    }
   </style>
 </head>
 <body id="top">
@@ -163,7 +203,7 @@
               <li><a href="#count">Count the nights first</a></li>
               <li><a href="#who-employs">Agency, or your own hire</a></li>
               <li><a href="#rules">What the state asks of you</a></li>
-              <li><a href="#house">Get the house ready</a></li>
+              <li><a href="#week">A week on one page</a></li>
               <li><a href="#from-a-distance">Watching from a distance</a></li>
               <li><a href="#towns">Who to call in your town</a></li>
               <li><a href="#common-questions">Questions</a></li>
@@ -229,6 +269,45 @@
         </table>
         <p>Plan for the sleep rule. If your parent wakes the caregiver, that time isn’t uninterrupted sleep. Keep a timesheet that shows the nights as they really went.</p>
         <p>This page restates the regulation. It isn’t legal advice. For a live-in job, have a lawyer read the agreement before anyone moves in, and see <a href="https://www.mass.gov/info-details/domestic-workers">the Attorney General’s page</a> for the sample agreement and timesheet.<sup><a href="#src-2">[2]</a></sup></p>
+
+        <h2 id="week">A week of care on one page</h2>
+        <p>Put a name in every shift. The empty ones are your plan for tomorrow’s phone calls.</p>
+        <section class="nl-form-card nl-hc-sheet nl-wk" id="sheet-week" aria-label="A week of care">
+          <div class="nl-wk-tool" id="wk-tool" hidden>
+            <fieldset>
+              <legend>Who can help this week?</legend>
+              <div id="wk-people"></div>
+              <button type="button" class="nl-wk-add" id="wk-add">Add a person</button>
+            </fieldset>
+            <table class="nl-wk-grid" id="wk-grid">
+              <thead><tr><td></td><th scope="col">Morning<br>7 to 3</th><th scope="col">Evening<br>3 to 11</th><th scope="col">Night<br>11 to 7</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="nl-wk-paper" id="wk-paper">
+            <h3>A week of care</h3>
+            <p>For: <span class="nl-hc-blank" style="width:1.5in"></span> Week of: <span class="nl-hc-blank" style="width:1.1in"></span></p>
+            <table>
+              <thead><tr><td></td><th scope="col">Morning<br>7 to 3</th><th scope="col">Evening<br>3 to 11</th><th scope="col">Night<br>11 to 7</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Monday</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Tuesday</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Wednesday</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Thursday</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Friday</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Saturday</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Sunday</th><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+            <p id="wk-names"></p>
+          </div>
+          <div class="nl-wk-answer" id="wk-answer" aria-live="polite" hidden></div>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-primary" id="wk-print">Print the week</button>
+            <button type="button" class="nl-btn nl-btn-ghost" id="wk-clear">Clear it</button>
+          </div>
+        </section>
+        <p>The hours and the day off are <a href="https://www.mass.gov/doc/940-cmr-32-domestic-workers/download">the state’s rules for a caregiver you employ</a>.<sup><a href="#src-1">[1]</a></sup> An agency keeps its own count. What you type stays on this page. Print it before you close it.</p>
 
         <h2 id="house">Get the house ready</h2>
         <ul>
@@ -337,6 +416,130 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // The week of care grid. Nothing typed here is stored or sent; names go in as text, never as markup.
+    // Without JavaScript the blank grid shows and prints with the page.
+    (function () {
+      var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      var SHIFTS = ['morning', 'evening', 'night'], HOURS = ['7 to 3', '3 to 11', '11 to 7'];
+      var $ = function (id) { return document.getElementById(id); };
+      var sheet = $('sheet-week'), people = [], cells = [], timer;
+      var paper = $('wk-paper').querySelectorAll('tbody td');
+
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text) e.textContent = text;
+        return e;
+      }
+      function name(i) { return people[i].name.value.trim() || 'Person ' + (i + 1); }
+
+      function addPerson() {
+        var i = people.length;
+        if (i >= 8) return;
+        var row = el('div', 'nl-wk-person'), input = el('input', 'nl-input'), label = el('label'), box = el('input');
+        input.type = 'text'; input.maxLength = 40; input.autocomplete = 'off';
+        input.placeholder = 'Person ' + (i + 1);
+        input.setAttribute('aria-label', 'Name of person ' + (i + 1));
+        box.type = 'checkbox';
+        box.setAttribute('aria-label', 'We pay person ' + (i + 1));
+        label.appendChild(box); label.appendChild(document.createTextNode('We pay them'));
+        row.appendChild(input); row.appendChild(label);
+        $('wk-people').appendChild(row);
+        people.push({ name: input, paid: box });
+        cells.forEach(function (c) { var o = el('option', '', name(i)); o.value = i; c.appendChild(o); });
+        input.addEventListener('input', function () {
+          cells.forEach(function (c) { c.options[i + 1].textContent = name(i); });
+          clearTimeout(timer); timer = setTimeout(show, 500); // so a screen reader hears the name, not each letter
+        });
+        box.addEventListener('change', show);
+        $('wk-add').hidden = people.length >= 8;
+      }
+
+      DAYS.forEach(function (day) {
+        var tr = el('tr'), th = el('th', '', day.slice(0, 3));
+        th.scope = 'row'; tr.appendChild(th);
+        SHIFTS.forEach(function (shift, s) {
+          var td = el('td'), sel = el('select', 'nl-select is-empty'), none = el('option', '', '-');
+          none.value = ''; sel.appendChild(none);
+          sel.setAttribute('aria-label', day + ' ' + shift + ', ' + HOURS[s]);
+          sel.addEventListener('change', show);
+          td.appendChild(sel); tr.appendChild(td); cells.push(sel);
+        });
+        $('wk-grid').tBodies[0].appendChild(tr);
+      });
+
+      function emptyLine() {
+        var list = [], n = 0;
+        DAYS.forEach(function (day, d) {
+          var open = SHIFTS.filter(function (x, s) { return cells[d * 3 + s].value === ''; });
+          n += open.length;
+          if (open.length === 3) list.push('all of ' + day);
+          else open.forEach(function (x) { list.push(day + ' ' + x); });
+        });
+        if (n === 21) return ['Nobody is on yet.', ' 21 shifts to fill.'];
+        if (!n) return ['Every shift has a name.', ''];
+        return [n === 1 ? '1 shift has nobody:' : n + ' shifts have nobody:', ' ' + list.join(', ') + '.'];
+      }
+      // 24 hours off is three empty shifts in a row, with Sunday night running into Monday morning.
+      function hasDayOff(i) {
+        return cells.some(function (c, k) {
+          return [0, 1, 2].every(function (j) { return cells[(k + j) % 21].value !== String(i); });
+        });
+      }
+      function show() {
+        clearTimeout(timer);
+        var lines = [emptyLine()], on = [];
+        people.forEach(function (p, i) {
+          var n = cells.filter(function (c) { return c.value === String(i); }).length, h = n * 8;
+          if (n) on.push(name(i) + (p.paid.checked ? ' (paid)' : ''));
+          if (!p.paid.checked || h < 40) return;
+          if (h > 40) lines.push([name(i) + ':', ' ' + n + ' shifts, ' + h + ' hours. ' + (h - 40) + ' of them are past 40, at the overtime rate.']);
+          if (!hasDayOff(i)) lines.push([name(i), ' has no 24 hours off in a row this week. The state’s rule gives them that.']);
+        });
+        cells.forEach(function (c, k) {
+          c.classList.toggle('is-empty', c.value === '');
+          paper[k].textContent = c.value === '' ? '' : name(+c.value);
+        });
+        $('wk-names').textContent = on.length ? 'On this week: ' + on.join(', ') + '.' : '';
+        var box = $('wk-answer'), text = lines.map(function (l) { return l.join(''); }).join('');
+        if (box.textContent === text) return;
+        box.textContent = '';
+        lines.forEach(function (l) {
+          var p = el('p'); p.appendChild(el('strong', '', l[0])); p.appendChild(document.createTextNode(l[1])); box.appendChild(p);
+        });
+      }
+
+      for (var i = 0; i < 4; i++) addPerson();
+      $('wk-tool').hidden = $('wk-answer').hidden = $('wk-print').parentNode.hidden = false;
+      sheet.classList.add('is-on');
+      show();
+
+      $('wk-add').addEventListener('click', function () { addPerson(); people[people.length - 1].name.focus(); });
+      $('wk-clear').addEventListener('click', function () {
+        people.forEach(function (p, i) {
+          p.name.value = ''; p.paid.checked = false;
+          cells.forEach(function (c) { c.options[i + 1].textContent = name(i); });
+        });
+        cells.forEach(function (c) { c.value = ''; });
+        show();
+      });
+
+      function clearPrint() { document.body.classList.remove('nl-hc-print'); sheet.classList.remove('is-printing'); }
+      $('wk-print').addEventListener('click', function () {
+        show();
+        sheet.classList.add('is-printing');
+        document.body.classList.add('nl-hc-print');
+        if (window.gtag) gtag('event', 'sheet_print', { sheet: 'week' });
+        window.print();
+      });
+      // Off again at the next touch or key, not at afterprint: a phone can send that before
+      // its print preview is drawn, and the preview would show the page instead.
+      document.addEventListener('pointerdown', clearPrint);
+      document.addEventListener('keydown', clearPrint);
+    })();
+  </script>
 
   </main>
 
