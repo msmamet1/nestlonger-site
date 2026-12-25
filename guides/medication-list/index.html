@@ -54,7 +54,9 @@
         "https://actoncoa.com/166/Services-Offered",
         "https://www.concordma.gov/933/File-of-Life",
         "https://www.bedfordma.gov/558/Home-Safety",
-        "https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/outreach_and_social_services.php"
+        "https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/outreach_and_social_services.php",
+        "https://collections.nlm.nih.gov/master/borndig/101723859/200503_19.pdf",
+        "https://www.reginfo.gov/public/do/DownloadDocument?objectID=30972401"
       ],
       "inLanguage": "en-US"
     },
@@ -324,6 +326,18 @@
           </div>
         </div>
 
+        <h2 id="emergency-contacts">An emergency contact form for a parent</h2>
+        <p>It’s <a href="#main">the form at the top of this page</a>. Fill in the part called “For an emergency”, skip the medicines for now, and press “Print the full sheet”.</p>
+        <p>Who to put on it, in this order:</p>
+        <ol>
+          <li><strong>Call first:</strong> whoever can get to the house soonest. That may not be you.</li>
+          <li><strong>Call second:</strong> someone in a different house, for when the first one doesn’t pick up.</li>
+          <li><strong>A neighbor with a key.</strong> Put the name and number under “Anything a stranger should know”.</li>
+          <li><strong>The doctor and the pharmacy,</strong> each with a phone number.</li>
+        </ol>
+        <p>If your parent has signed <a href="../health-care-proxy-molst-living-will/">a health care proxy</a>, make sure the person it names is one of the first two.</p>
+        <p>Put one on the fridge and one in your parent’s wallet. Give one to everyone named on it, and one to anyone paid to come in. Then call each number once, to be sure it’s right.</p>
+
         <h2 id="how">How to fill it in</h2>
         <ol>
           <li>Put every bottle on the table: prescriptions, over-the-counter medicines, vitamins and supplements. They all go on the list.<sup><a href="#src-1">[1]</a></sup></li>
@@ -334,21 +348,50 @@
         </ol>
         <p>Your parent just came home from a hospital stay? Match the bottles against the hospital’s new list first. Here is <a href="../coming-home-from-the-hospital/">what else to do that week</a>.</p>
 
-        <h2 id="abbreviations">What the letters on the label mean</h2>
-        <table>
-          <thead><tr><th scope="col">On the label</th><th scope="col">In plain words<sup><a href="#src-1">[1]</a></sup></th></tr></thead>
+        <h2 id="abbreviations">What the letters on a prescription mean</h2>
+        <div id="nl-rx" hidden>
+          <div class="nl-field">
+            <label class="nl-label" for="nl-rx-in">Type what’s on the label or the discharge sheet</label>
+            <input class="nl-input" type="text" id="nl-rx-in" aria-describedby="nl-rx-h" value="1 tab PO BID PRN" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+            <p class="nl-field-help" id="nl-rx-h">It isn’t saved or sent.</p>
+          </div>
+          <ul id="nl-rx-out" aria-live="polite"></ul>
+        </div>
+        <p><strong>Not sure? Call the pharmacy and read it to them.</strong> Don’t give the dose on a guess.</p>
+        <p>These get mixed up, even by people who read them all day. A Pennsylvania patient safety report lists each one:<sup><a href="#src-8">[8]</a></sup></p>
+        <ul>
+          <li><strong>QD</strong> (every day) read as <strong>QID</strong> (four times a day)</li>
+          <li><strong>QOD</strong> (every other day) given every day</li>
+          <li><strong>U</strong> (units) read as a zero or a 4. Insulin is measured in units, so ask.</li>
+        </ul>
+        <table id="letters-table">
+          <thead><tr><th scope="col">Letters</th><th scope="col">In plain words<sup><a href="#src-9">[9]</a></sup></th></tr></thead><!-- claim-ok: meanings from the linked glossary -->
           <tbody>
-            <tr><th scope="row">prn</th><td>as needed</td></tr>
-            <tr><th scope="row">qd</th><td>every day</td></tr>
-            <tr><th scope="row">bid</th><td>twice a day</td></tr>
-            <tr><th scope="row">tid</th><td>three times a day</td></tr>
-            <tr><th scope="row">qid</th><td>four times a day</td></tr>
-            <tr><th scope="row">ac</th><td>before meals</td></tr>
-            <tr><th scope="row">pc</th><td>after meals</td></tr>
-            <tr><th scope="row">hs</th><td>at bedtime</td></tr>
-            <tr><th scope="row">po</th><td>by mouth</td></tr>
+            <tr><th scope="row">QD</th><td>every day</td></tr>
+            <tr><th scope="row">BID</th><td>twice a day</td></tr>
+            <tr><th scope="row">TID</th><td>three times a day</td></tr>
+            <tr><th scope="row">QID</th><td>four times a day</td></tr>
+            <tr><th scope="row">QOD</th><td>every other day</td></tr>
+            <tr><th scope="row">QH, Q2H</th><td>every hour, every 2 hours</td></tr>
+            <tr><th scope="row">PRN</th><td>as needed</td></tr>
+            <tr><th scope="row">AC</th><td>before meals</td></tr>
+            <tr><th scope="row">PC</th><td>after meals</td></tr>
+            <tr><th scope="row">HS</th><td>at bedtime</td></tr>
+            <tr><th scope="row">STAT</th><td>immediately</td></tr>
+            <tr><th scope="row">PO</th><td>by mouth</td></tr>
+            <tr><th scope="row">SL</th><td>under the tongue</td></tr>
+            <tr><th scope="row">PR</th><td>in the rectum</td></tr>
+            <tr><th scope="row">SC, SQ, SUBQ</th><td>under the skin</td></tr>
+            <tr><th scope="row">IM</th><td>into a muscle</td></tr>
+            <tr><th scope="row">IV</th><td>into a vein</td></tr>
+            <tr><th scope="row">CAP, TAB</th><td>capsule, tablet</td></tr>
+            <tr><th scope="row">ELIX, SYR</th><td>liquid, syrup</td></tr>
+            <tr><th scope="row">UNG</th><td>ointment</td></tr>
+            <tr><th scope="row">GTT</th><td>drops</td></tr>
+            <tr><th scope="row">OD, OS, OU</th><td>right eye, left eye, both eyes</td></tr>
           </tbody>
         </table>
+        <p>The meanings come from <a href="https://www.reginfo.gov/public/do/DownloadDocument?objectID=30972401">a glossary on a federal website</a>.<sup><a href="#src-9">[9]</a></sup></p>
 
         <h2 id="where">Where to keep it</h2>
         <p>Put the full sheet on the refrigerator door. Concord’s Council on Aging says emergency crews know to look there for a File of Life, a red magnetic holder with a medical history, a medicine list and contacts inside.<sup><a href="#src-5">[5]</a></sup> These Councils on Aging say they give out the File of Life. Anywhere else in Massachusetts, call the town’s Council on Aging and ask.</p>
@@ -414,6 +457,8 @@
           <li id="src-5"><a href="https://www.concordma.gov/933/File-of-Life">Town of Concord, "File of Life", concordma.gov</a>, read December 23, 2026.</li>
           <li id="src-6"><a href="https://www.bedfordma.gov/558/Home-Safety">Town of Bedford, "Home Safety", bedfordma.gov</a>, read December 23, 2026.</li>
           <li id="src-7"><a href="https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/outreach_and_social_services.php">Town of Hopkinton, "Outreach and Social Services", hopkintonma.gov</a>, read December 23, 2026.</li>
+          <li id="src-8"><a href="https://collections.nlm.nih.gov/master/borndig/101723859/200503_19.pdf">Pennsylvania Patient Safety Authority, Patient Safety Advisory on error-prone abbreviations, March 2005 (PDF), collections.nlm.nih.gov</a>, read December 25, 2026.</li>
+          <li id="src-9"><a href="https://www.reginfo.gov/public/do/DownloadDocument?objectID=30972401">“Glossary of Prescribed Medicine Abbreviations”, August 4, 2005 (PDF), posted on reginfo.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-medication-list" aria-label="Start a free plan">
@@ -602,6 +647,59 @@
       var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 40); };
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+  <script id="nl-rx-js">
+    // Reads the letters on a prescription. Looks only at its own field and sends nothing.
+    (function () {
+      var box = document.getElementById('nl-rx'), field = document.getElementById('nl-rx-in'), out = document.getElementById('nl-rx-out');
+      if (!box || !field || !out) return;
+      var ASK = 'ask the pharmacist', CHECK = '. Easy to misread, check it.';
+      var MEANS = {
+        QD: 'every day', BID: 'twice a day', TID: 'three times a day', QID: 'four times a day', QOD: 'every other day',
+        QH: 'every hour', PRN: 'as needed', AC: 'before meals', PC: 'after meals', HS: 'at bedtime', STAT: 'immediately',
+        PO: 'by mouth', SL: 'under the tongue', PR: 'in the rectum', SC: 'under the skin', SQ: 'under the skin',
+        SUBQ: 'under the skin', IM: 'into a muscle', IV: 'into a vein', ELIX: 'liquid', SYR: 'syrup', UNG: 'ointment',
+        GTT: 'drops', OD: 'right eye', OS: 'left eye', OU: 'both eyes', U: 'units'
+      };
+      var RISKY = { QD: 1, QOD: 1, QID: 1, U: 1 }, FORMS = { CAP: 'capsule', CAPS: 'capsule', TAB: 'tablet', TABS: 'tablet' };
+      var has = Object.prototype.hasOwnProperty;
+      function form(n, key) {
+        var one = !n || n === '1' || /^(0?\.\d+|1\/\d+)$/.test(n);
+        return (n ? n + ' ' : '') + FORMS[key] + (one && !/S$/.test(key) || n === '1' ? '' : 's');
+      }
+      function read(text) {
+        // A period inside a number stays: 0.5 must never turn into 05.
+        var parts = text.split(/[\s,;]+/).map(function (p) { return p.replace(/\.(?!\d)/g, ''); }).filter(Boolean);
+        var lines = [], unknown = [];
+        function flush() { if (unknown.length) lines.push([unknown.join(' '), ASK]); unknown = []; }
+        function add(said, means) { flush(); lines.push([said, means]); }
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i], key = p.toUpperCase(), next = (parts[i + 1] || '').toUpperCase(), h;
+          if (/^(\d+\/\d+|\d*\.?\d+)$/.test(p) && has.call(FORMS, next)) { add(p + ' ' + parts[++i], form(p, next)); continue; }
+          if (key === 'Q' && /^\d+H$/.test(next)) { p += ' ' + parts[++i]; key += next; }
+          h = /^Q(\d+)H$/.exec(key);
+          if (h && +h[1] > 0) add(p, +h[1] === 1 ? 'every hour' : 'every ' + h[1] + ' hours');
+          else if (has.call(FORMS, key)) add(p, form('', key));
+          else if (has.call(MEANS, key)) add(p, MEANS[key] + (RISKY[key] ? CHECK : ''));
+          else unknown.push(p);
+        }
+        flush();
+        return lines;
+      }
+      function show() {
+        out.textContent = '';
+        read(field.value).forEach(function (line) {
+          var li = document.createElement('li'), b = document.createElement('strong');
+          b.textContent = line[0] + ':';
+          li.appendChild(b);
+          li.appendChild(document.createTextNode(' ' + line[1]));
+          out.appendChild(li);
+        });
+      }
+      field.addEventListener('input', show);
+      show();
+      box.hidden = false;
     })();
   </script>
   <script id="nl-src">
