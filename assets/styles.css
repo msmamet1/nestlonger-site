@@ -2380,6 +2380,24 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   .nl-gbp-print .nl-gbp-url { display: block; }
 }
 
+/* ===== READINESS CHECKLIST ON PAPER =====
+   readiness/: "Print the checklist" prints the twelve questions blank, on one Letter page. */
+.nl-rd-print-go { margin: 0 0 var(--nl-space-m); }
+.nl-rd-sheet-end { display: none; }
+@media print {
+  .nl-rd-paper .nl-blog-inner > :not(.nl-blog-h1):not(.nl-post-body), .nl-rd-paper .nl-post-body > :not(#nl-rd-form), .nl-rd-paper .nl-qc-nojs-note { display: none !important; }
+  .nl-rd-paper .nl-blog, .nl-rd-paper .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
+  .nl-rd-paper .nl-blog-h1 { margin: 0 0 8pt; font-size: 15pt; line-height: 1.2; }
+  .nl-rd-paper .nl-post-body #nl-rd-form { display: block !important; margin: 0; padding: 0; border: 0; background: white; font-size: 9pt; line-height: 1.3; }
+  .nl-rd-paper .nl-post-body #nl-rd-form > * + * { margin-top: 4pt; }
+  .nl-rd-paper .nl-post-body #nl-rd-form h2 { margin: 5pt 0 2pt; font-size: 11pt; break-after: avoid; }
+  .nl-rd-paper #nl-rd-form fieldset { padding: 0 0 12pt; border-bottom: 0.5pt solid black; break-inside: avoid; }
+  .nl-rd-paper #nl-rd-form legend { margin: 0 0 2pt; }
+  .nl-rd-paper #nl-rd-form label { min-height: 0; margin: 0 16pt 0 0; padding: 0; }
+  .nl-rd-paper #nl-rd-form input { appearance: none; -webkit-appearance: none; width: 9pt; height: 9pt; margin: 0; border: 0.75pt solid black; border-radius: 0; background: white; }
+  .nl-rd-paper .nl-post-body #nl-rd-form .nl-rd-sheet-end { display: block; margin: 8pt 0 0; }
+}
+
 /* ===== PRINT =====
    Paper gets the page itself: no menus, buttons or bands. A plan prints with every step
    open and each guide's address written out. */

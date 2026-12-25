@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=76312d5bb0" />
+  <link rel="stylesheet" href="../assets/styles.css?v=0d343195a6" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -85,6 +85,8 @@
       <div class="nl-eyebrow">Free tool · Readiness check</div>
       <h1 class="nl-blog-h1">Aging in place checklist for aging parents: what to look at first</h1>
       <p class="nl-blog-lede">Twelve questions about your parent's house, money and care, one at a time. Answer what you know and pick "Not sure" for the rest. You get a list of what to look at first, in order, and each step links to a guide with its sources. Free, and no email needed.</p>
+
+      <p class="nl-rd-print-go" id="nl-rd-print-go" hidden><button type="button" class="nl-link-btn" id="nl-rd-print">Print the checklist</button></p>
 
       <div class="nl-post-body">
         <div class="nl-rd-app" id="nl-rd-app" hidden></div>
@@ -179,6 +181,7 @@
             <p class="nl-qc-nojs-note">If no or not sure: <a href="../in-home-care.html#questions">questions to ask a home care agency</a>.</p>
           </fieldset>
 
+          <p class="nl-rd-sheet-end">Whose house: ____________________ Date: ____________ Answer online for a list of what to do first: www.nestlonger.com/readiness/</p>
         </form>
 
         <h2 id="caring-for-aging-parents">Caring for aging parents: where to start</h2>
@@ -474,6 +477,14 @@
         }
       }
       s.i >= Q.length ? result() : ask();
+      // The paper copy is the form this hides, blank, with none of the answers on it.
+      document.getElementById('nl-rd-print-go').hidden = false;
+      document.getElementById('nl-rd-print').addEventListener('click', function () {
+        document.body.classList.add('nl-rd-paper');
+        if (window.gtag) gtag('event', 'readiness_print', {});
+        window.print();
+      });
+      window.addEventListener('afterprint', function () { document.body.classList.remove('nl-rd-paper'); });
     })();
   </script>
 
