@@ -51,6 +51,7 @@
     "guides/is-caregiver-pay-taxable/index.html": ["afc", "hire", "benefits"],
     "guides/credit-for-the-elderly-or-disabled/index.html": ["benefits", "hire", "papers"],
     "guides/cremation-cost-massachusetts/index.html": ["papers", {"to": "estate", "why": "If your parent had MassHealth."}, {"to": "benefits", "why": "If your other parent is still at home."}],
+    "guides/medicare-home-equipment/index.html": [{"to": "bathcheck", "why": "Tap what’s there, see what to change first."}, "benefits", "home"],
     "guides/masshealth-phone-numbers/index.html": ["estate", "papers", "afc"],
     "guides/dementia-and-legal-papers/index.html": ["guard", {"to": "care", "why": "What help at home looks like, and who gives it."}, "estate"],
     "guides/making-a-will-massachusetts/index.html": ["estate", "readiness", "benefits"],
