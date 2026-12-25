@@ -36,6 +36,10 @@ sources:
     title: "Home Modification Loan Program"
     url: "https://cedac.org/hmlp/"
     retrieved: 2026-12-01
+  - name: "Harmar, a stair lift maker"
+    title: "What Should I Do if My Stairlift Needs Servicing?"
+    url: "https://harmar.com/blog/what-should-i-do-if-my-stairlift-needs-servicing"
+    retrieved: 2026-12-24
 faq:
   - q: "Does a stair lift in a Massachusetts home need a state elevator permit?"
     a: "No. Massachusetts General Laws chapter 143, sections 62 and 71E, define what counts as an elevator and leave out stair lifts located and installed in residential homes. Ask your parent's town building department whether it wants a local permit for the install."
@@ -190,6 +194,25 @@ Say your mom lives in a Cape in Marshfield and the only full bathroom is upstair
 <p class="nl-checklist-count" data-for="installer-visit" aria-live="polite"></p>
 
 The contract question is not optional in Massachusetts. [Chapter 142A, section 2](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2) says every residential contracting agreement "in an amount in excess of one thousand dollars shall be in writing", and lists what it must include: the contractor's registration number, the start and completion dates, a detailed description of the work, the total price and the payment schedule. Our guide to [hiring someone to install grab bars](grab-bar-installation-for-a-parent-massachusetts.html) covers the deposit and payment rules in the same law.
+
+## The stair lift stopped: what to check first {#stopped}
+
+**If your parent is on it,** they stay seated with the belt on. They shouldn't climb off onto the stairs. If they're in trouble and nobody can reach them, or there's smoke or sparks, call 911.
+
+If the chair is empty, go down this list. It comes from [a stair lift maker's own service page](https://harmar.com/blog/what-should-i-do-if-my-stairlift-needs-servicing), so your manual wins where it differs.
+
+1. Is it switched on? Look for a power switch or a key.
+2. Does the outlet work? Plug in a lamp. If the breaker tripped, reset it once, not twice.
+3. Is the seat turned all the way and locked?
+4. Is anything on the rail, the steps or the footrest? A shoe is enough to stop it.
+5. Is it parked where it charges? Some lifts charge only at the ends of the rail.
+6. Does the button on the chair work when the remote doesn't? Change the remote's battery.
+
+**Stop and call the dealer** if it smells hot, sparks, grinds, jerks, got wet, or stops again after you've been through the list. Don't open a cover or change the batteries inside the chair.
+
+Before you ring, write down the model and serial number, where on the stairs it stopped, and any light or beeps. A short video helps. The dealer's number may be on a sticker on the lift.
+
+**Plan for next time.** Decide where your parent sleeps if it's out for two days, and keep a phone upstairs. The same maker suggests a service visit once a year.
 
 ## Paying for it: two programs to check {#paying}
 
