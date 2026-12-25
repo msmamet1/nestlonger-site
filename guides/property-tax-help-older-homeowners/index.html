@@ -98,6 +98,19 @@
   ]
 }
   </script>
+  <style>
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-post-body .nl-tl h3 { margin: var(--nl-space-l) 0 var(--nl-space-s); font-family: var(--nl-font-sans); font-size: var(--nl-type-body); font-weight: 600; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    @media (min-width: 601px) { .nl-tl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--nl-space-m); align-items: end; } }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -139,6 +152,22 @@
       <p><a href="../../start/?src=guide-property-tax-help-older-homeowners" class="nl-btn nl-btn-primary">Get a free plan</a></p>
 
       <div class="nl-post-body">
+        <!-- nl-on-page -->
+        <nav class="nl-on-page" aria-label="On this page">
+          <details>
+            <summary>On this page</summary>
+            <ul>
+              <li><a href="#four">The four kinds of help</a></li>
+              <li><a href="#when">When and where to apply</a></li>
+              <li><a href="#circuit-breaker">The Circuit Breaker limits</a></li>
+              <li><a href="#estimate">Estimate the credit</a></li>
+              <li><a href="#your-town">What your parent’s town reports</a></li>
+              <li><a href="#common-questions">Questions</a></li>
+            </ul>
+          </details>
+          <script>if (innerWidth > 880) document.currentScript.previousElementSibling.open = true;</script>
+        </nav>
+        <!-- /nl-on-page -->
         <h2 id="four">The four, side by side</h2>
         <table>
           <thead><tr><th scope="col">What it is</th><th scope="col">How it works</th></tr></thead>
@@ -170,7 +199,50 @@
         </ol>
 
         <h2 id="circuit-breaker">The Circuit Breaker limits</h2>
-        <p>For tax year 2026, total income can’t be more than $77,000 for a single person, $96,000 for a head of household or $115,000 for a couple filing jointly, and the home can’t be assessed at more than $1,371,000.<sup><a href="#src-3">[3]</a></sup> The credit starts when the property tax plus half the water and sewer bills comes to more than 10 percent of your parent’s total income.<sup><a href="#src-3">[3]</a></sup> Social Security counts as income here.<sup><a href="#src-3">[3]</a></sup></p>
+        <p>For tax year 2026, total income can’t be more than $77,000 for a single person, $96,000 for a head of household or $115,000 for a couple filing jointly, and the home can’t be assessed at more than $1,371,000.<sup><a href="#src-3">[3]</a></sup> The credit starts when the property tax plus half the water and sewer bills comes to more than 10 percent of your parent’s total income.<sup><a href="#src-3">[3]</a></sup> Social Security counts as income here.<sup><a href="#src-3">[3]</a></sup> <a href="#estimate">Estimate the credit below</a>.</p>
+
+        <h2 id="estimate">Estimate the Circuit Breaker credit</h2>
+        <p>For tax year 2026, using <a href="https://www.mass.gov/info-details/massachusetts-senior-circuit-breaker-tax-credit">the state’s rules</a>. Have the year’s income, the property tax bills and the water bills to hand.</p>
+        <section class="nl-form-card nl-tl" id="cb" aria-label="Estimate the Circuit Breaker credit" hidden>
+          <div class="nl-tl-pair">
+          <div class="nl-field">
+            <label class="nl-label" for="cb-home">Does your parent own or rent?</label>
+            <select class="nl-select" id="cb-home"><option value="own">Own</option><option value="rent">Rent</option></select>
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="cb-status">How will they file?</label>
+            <select class="nl-select" id="cb-status"><option value="0">Single</option><option value="1">Head of household</option><option value="2">Married, filing jointly</option></select>
+          </div>
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="cb-income">Total income for the year</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="cb-income" aria-describedby="cb-income-h" />
+            <p class="nl-field-help" id="cb-income-h">All of it: Social Security, pensions, interest, and money from an IRA.</p>
+          </div>
+          <div id="cb-own">
+          <div class="nl-field">
+            <label class="nl-label" for="cb-tax">Property tax paid in the year, after any abatement or exemption</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="cb-tax" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="cb-water">Water and sewer bills for the year</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="cb-water" aria-describedby="cb-water-h" />
+            <p class="nl-field-help" id="cb-water-h">Put 0 if they’re part of the tax bill.</p>
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="cb-value">Assessed value of the home</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="cb-value" />
+          </div>
+          </div>
+          <div id="cb-rent" hidden>
+          <div class="nl-field">
+            <label class="nl-label" for="cb-rentpaid">Rent for the year</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="cb-rentpaid" />
+          </div>
+          </div>
+          <div class="nl-tl-answer" id="cb-answer" aria-live="polite"></div>
+        </section>
+        <p>It’s an estimate, not a decision. The state takes the exemptions for age, dependents and blindness off income first, so the real credit can come out higher. To claim it, file Schedule CB with the Massachusetts return, even if your parent owes no tax.</p>
 
         <h2 id="your-town">What your parent’s town reports</h2>
         <p>Every town below has adopted clause 41C. The age and amount are what the town told the state’s Division of Local Services.<sup><a href="#src-6">[6]</a></sup> “Ask the assessors” means the report has a gap or a figure we couldn’t confirm. Towns set income and savings limits too, so check those on the same call.</p>
@@ -223,7 +295,7 @@
       </div>
 
       <section class="nl-post-faq">
-        <h2>Common questions</h2>
+        <h2 id="common-questions">Common questions</h2>
         <div class="nl-faq-list">
           <details class="nl-faq-item" id="faq-can-my-parent-get-more-than-one-of-these">
             <summary><h3 class="nl-faq-q">Can my parent get more than one of these?</h3></summary>
@@ -268,7 +340,7 @@
         <ol>
           <li id="src-1"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section5">Massachusetts General Laws chapter 59, section 5, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-2"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section5K">Massachusetts General Laws chapter 59, section 5K, malegislature.gov</a>, read December 23, 2026.</li>
-          <li id="src-3"><a href="https://www.mass.gov/info-details/massachusetts-senior-circuit-breaker-tax-credit">Department of Revenue, "Senior Circuit Breaker Tax Credit", mass.gov</a>, read December 23, 2026.</li>
+          <li id="src-3"><a href="https://www.mass.gov/info-details/massachusetts-senior-circuit-breaker-tax-credit">Department of Revenue, "Senior Circuit Breaker Tax Credit", mass.gov</a>, read December 25, 2026.</li>
           <li id="src-4"><a href="https://www.mass.gov/info-details/ask-dls-property-tax-deferrals-for-qualifying-seniors">Division of Local Services, "Property Tax Deferrals for Qualifying Seniors", mass.gov</a>, read December 23, 2026.</li>
           <li id="src-5"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section59">Massachusetts General Laws chapter 59, section 59, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-6"><a href="https://dls-gw.dor.state.ma.us/reports/rdpage.aspx?rdreport=localoptions.propertytax">Division of Local Services, "Property Tax Exemption Clauses Adopted", dor.state.ma.us</a>, read December 23, 2026.</li>
@@ -287,6 +359,85 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Circuit Breaker estimate. Nothing typed here is stored or sent.
+    (function () {
+      // Department of Revenue, Senior Circuit Breaker Tax Credit, read December 25, 2026. Update this block each year.
+      var YEAR = 2026, CAP = 2890, HOME_LIMIT = 1371000;
+      var INCOME = [[77000, 'a single person'], [96000, 'a head of household'], [115000, 'a couple filing jointly']];
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text) e.textContent = text;
+        return e;
+      }
+      // Each line is [bold part, plain part, link text, link address]. Text only, never markup.
+      function say(box, lines) {
+        var text = lines.map(function (l) { return l.join(''); }).join('|');
+        if (box.dataset.said === text) return;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l) {
+          var p = el('p');
+          if (l[0]) p.appendChild(el('strong', '', l[0]));
+          if (l[1]) p.appendChild(document.createTextNode(l[1]));
+          if (l[2]) { var a = el('a', '', l[2]); a.href = l[3]; p.appendChild(a); p.appendChild(document.createTextNode('.')); }
+          box.appendChild(p);
+        });
+      }
+      // An empty box is null, anything that isn't a plain amount is NaN.
+      function num(input) {
+        var t = input.value.replace(/[$,\s]/g, ''), n = t === '' ? null : /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+        if (n !== n) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+        return n;
+      }
+      function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      var NOT_NUMBERS = ['Numbers only, please.', ' Type an amount such as 12,000.'];
+      var card = $('cb');
+      var ALSO = ['', 'It also has to be your parent’s main home, and they have to be 65 by December 31. It isn’t open to someone who is another person’s dependent, files separately from a husband or wife, gets a rent subsidy, or rents from a landlord who doesn’t pay property tax.'];
+      function show() {
+        var own = $('cb-home').value === 'own', limit = INCOME[+$('cb-status').value], box = $('cb-answer');
+        $('cb-own').hidden = !own; $('cb-rent').hidden = own;
+        var income = num($('cb-income')), v = (own ? ['cb-tax', 'cb-water', 'cb-value'] : ['cb-rentpaid']).map(function (id) { return num($(id)); });
+        if (v.concat(income).some(function (n) { return n !== n; })) { say(box, [NOT_NUMBERS]); return; }
+        if (income !== null && income > limit[0]) {
+          say(box, [['Over the limit.', ' For ' + limit[1] + ', the state stops the credit at ' + usd(limit[0]) + ' of total income.'], ALSO]);
+          return 'over';
+        }
+        if (own && v[2] !== null && v[2] > HOME_LIMIT) {
+          say(box, [['Over the limit.', ' The state stops the credit when the home is assessed at more than ' + usd(HOME_LIMIT) + '.'], ALSO]);
+          return 'over';
+        }
+        if (income === null || v.indexOf(null) > -1) { say(box, [['', 'Fill in every box and the estimate shows here.']]); return; }
+        var bills = own ? v[0] + v[1] / 2 : v[0] / 4, tenth = income / 10, credit = Math.round(bills - tenth);
+        if (credit < 1) {
+          say(box, [['Nothing on these numbers.', (own ? ' The bills have' : ' A quarter of the rent has') + ' to come to more than 10% of income, which is ' + usd(tenth) + '.'], ALSO]);
+          return 'zero';
+        }
+        if (credit >= CAP) {
+          say(box, [[usd(CAP) + ',', ' the most the credit can be for ' + YEAR + '.'], ALSO]);
+          return 'cap';
+        }
+        say(box, [['About ' + usd(credit) + '.', ' ' + usd(bills) + (own ? ' in property tax and half the water and sewer' : ', which is 25% of the rent') + ', less ' + usd(tenth) + ', which is 10% of income.'], ALSO]);
+        return 'some';
+      }
+      var timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      function settle() {
+        clearTimeout(timer);
+        var result = show();
+        if (!result || result === sent) return;
+        sent = result;
+        if (window.gtag) gtag('event', 'cb_estimate', { result: result });
+      }
+      card.addEventListener('input', later);
+      card.addEventListener('change', settle);
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 

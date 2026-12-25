@@ -103,6 +103,49 @@
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
   </style>
+  <style>
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-post-body .nl-tl h3 { margin: var(--nl-space-l) 0 var(--nl-space-s); font-family: var(--nl-font-sans); font-size: var(--nl-type-body); font-weight: 600; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    @media (min-width: 601px) { .nl-tl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--nl-space-m); align-items: end; } }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+    .nl-tl-paper { display: none; }
+    .nl-dl-row { border: 0; margin: 0; padding: 10px 0 4px; min-width: 0; border-top: 1px solid var(--nl-border); }
+    .nl-dl-row legend { float: left; width: 100%; padding: 0; font-size: var(--nl-type-body); }
+    .nl-dl-opts { clear: both; display: flex; gap: 4px 20px; }
+    .nl-dl-opts label { display: flex; gap: 8px; align-items: center; min-height: 44px; font-size: var(--nl-type-small); white-space: nowrap; cursor: pointer; }
+    .nl-dl-opts input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--nl-sage); }
+    .nl-dl-opts input:focus-visible { outline: 2px solid var(--nl-sage); outline-offset: 2px; }
+    .nl-post-body .nl-tl.nl-tl .nl-dl-note { margin: var(--nl-space-m) 0; }
+    .nl-post-body .nl-dl-answer { margin: var(--nl-space-m) 0; overflow-wrap: anywhere; }
+    @media (min-width: 601px) {
+      .nl-dl-row { display: flex; justify-content: space-between; align-items: center; padding: 2px 0; }
+      .nl-dl-row legend { width: auto; }
+    }
+    @media (max-width: 380px) { .nl-dl-opts { gap: 4px 12px; } }
+    @media print {
+      @page { margin: 0.6in; }
+      .nl-tl .nl-tl-screen { display: none; }
+      .nl-tl .nl-tl-paper { display: block; }
+      .nl-post-body .nl-tl-paper h3 { margin: 0 0 6pt; font-family: var(--nl-font-serif); font-size: 16pt; font-weight: 400; }
+      .nl-post-body .nl-tl-paper table { table-layout: fixed; width: 100%; margin: 6pt 0; }
+      .nl-post-body .nl-tl-paper th, .nl-post-body .nl-tl-paper td { border: 1px solid #777; padding: 4pt 5pt; font-size: 11pt; line-height: 1.3; vertical-align: middle; overflow-wrap: anywhere; }
+      .nl-tl-paper tr { break-inside: avoid; }
+      .nl-post-body .nl-tl-paper p { margin: 0 0 4pt; font-size: 11pt; line-height: 1.35; overflow-wrap: anywhere; }
+      .nl-hc-print { background: white; }
+      .nl-hc-print .nl-eyebrow, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
+      .nl-hc-print .nl-post-body > :not(.is-printing) { display: none !important; }
+      .nl-hc-print .nl-blog, .nl-hc-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
+      .nl-hc-print .nl-tl { margin: 0; border: 0; padding: 0; background: white; }
+    }
+    @media print { .nl-post-body .nl-tl-paper tr > :not(:first-child) { width: 1.05in; text-align: center; } .nl-post-body .nl-tl-paper th, .nl-post-body .nl-tl-paper td { padding: 3pt 5pt; } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -154,6 +197,7 @@
               <li><a href="#questions">Eight questions to ask</a></li>
               <li><a href="#check">How to check them</a></li>
               <li><a href="#first-visit">Before the first visit</a></li>
+              <li><a href="#daily-checklist">A daily living checklist</a></li>
               <li><a href="#towns">Who to call in your town</a></li>
               <li><a href="#common-questions">Questions</a></li>
             </ul>
@@ -222,9 +266,31 @@
           <li>A <a href="../medication-list/">list of every medicine</a>, with doses</li>
           <li>Names and numbers for the doctors, and dates of any hospital stay this year</li>
           <li>The health care proxy and power of attorney, or a note that <a href="../../paperwork.html">they aren’t done yet</a></li>
+          <li>The <a href="#daily-checklist">daily living checklist</a> below, filled in and printed</li>
           <li>What worries you, in three lines. What your parent wants, in their own words.</li>
         </ul>
         <p>Before they leave, ask when the plan will arrive and what you should do first.</p>
+
+        <h2 id="daily-checklist">What they need a hand with: a checklist</h2>
+        <p>Whoever you call will ask this first. Answer for an ordinary day, not a good one. If you aren’t there to see it, ask someone who is.</p>
+        <section class="nl-form-card nl-tl" id="dl" aria-label="Daily living checklist" hidden>
+          <div class="nl-tl-screen">
+            <p class="nl-field-help">“With a hand” means help or a reminder. “Can’t” means someone does it for them.</p>
+            <div id="dl-rows"></div>
+            <div class="nl-field nl-dl-note">
+              <label class="nl-label" for="dl-note">Anything that happened lately?</label>
+              <input class="nl-input" type="text" id="dl-note" maxlength="200" autocomplete="off" aria-describedby="dl-note-h" />
+              <p class="nl-field-help" id="dl-note-h">A fall, a missed medicine, a pot left on. Put the date.</p>
+            </div>
+            <div class="nl-tl-answer nl-dl-answer" id="dl-answer" aria-live="polite"></div>
+            <div class="nl-plan-cta-btns">
+              <button type="button" class="nl-btn nl-btn-primary" id="dl-print">Print the checklist</button>
+              <button type="button" class="nl-btn nl-btn-ghost" id="dl-clear">Clear it</button>
+            </div>
+          </div>
+          <div class="nl-tl-paper" id="dl-paper"></div>
+        </section>
+        <p>Care people call the first group “activities of daily living”, or ADLs, and the second “instrumental” ones, or IADLs. This isn’t a score, and it doesn’t decide what help your parent can get. The office or the care manager does their own assessment. What you tick stays on this page, so print it before you close it.</p>
 
         <h2 id="towns">Who to call in your town</h2>
         <p>This is the Aging Services Access Point for each town we cover.<sup><a href="#src-4">[4]</a></sup> For any other Massachusetts town, call MassOptions at <a style="white-space:nowrap" href="tel:+18002434636">800-243-4636</a>.<sup><a href="#src-5">[5]</a></sup></p>
@@ -303,6 +369,112 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Daily living checklist. Nothing ticked or typed here is stored or sent; the note goes in as text, never as markup.
+    (function () {
+      var GROUPS = [
+        ['Getting through the day', ['Bathing or showering', 'Getting dressed', 'Using the toilet', 'Getting in and out of bed or a chair', 'Walking around the house', 'Eating', 'Taking medicines']],
+        ['Running the house', ['Making meals', 'Shopping', 'Housework', 'Laundry', 'Paying bills', 'Using the phone', 'Getting to appointments']]
+      ];
+      var FIRST = ['Using the toilet', 'Getting in and out of bed or a chair', 'Eating']; // can't wait for the next visit
+      var ANSWERS = ['Alone', 'With a hand', 'Can’t'];
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text) e.textContent = text;
+        return e;
+      }
+      // Each line is [bold part, plain part, link text, link address]. Text only, never markup.
+      function say(box, lines) {
+        var text = lines.map(function (l) { return l.join(''); }).join('|');
+        if (box.dataset.said === text) return;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l) {
+          var p = el('p');
+          if (l[0]) p.appendChild(el('strong', '', l[0]));
+          if (l[1]) p.appendChild(document.createTextNode(l[1]));
+          if (l[2]) { var a = el('a', '', l[2]); a.href = l[3]; p.appendChild(a); p.appendChild(document.createTextNode('.')); }
+          box.appendChild(p);
+        });
+      }
+      var card = $('dl'), rows = [], timer;
+      GROUPS.forEach(function (g, gi) {
+        $('dl-rows').appendChild(el('h3', '', g[0]));
+        g[1].forEach(function (name, i) {
+          var set = el('fieldset', 'nl-dl-row'), opts = el('div', 'nl-dl-opts');
+          set.appendChild(el('legend', '', name));
+          var radios = ANSWERS.map(function (a, v) {
+            var label = el('label'), r = el('input');
+            r.type = 'radio'; r.name = 'dl-' + gi + '-' + i; r.value = v;
+            label.appendChild(r); label.appendChild(document.createTextNode(a)); opts.appendChild(label);
+            return r;
+          });
+          set.appendChild(opts); $('dl-rows').appendChild(set);
+          rows.push({ name: name, group: gi, radios: radios });
+        });
+      });
+      function answer(r) { for (var v = 0; v < 3; v++) if (r.radios[v].checked) return v; return -1; }
+      function low(name) { return name.charAt(0).toLowerCase() + name.slice(1); }
+      function show() {
+        clearTimeout(timer);
+        var by = function (v) { return rows.filter(function (r) { return answer(r) === v; }).map(function (r) { return low(r.name); }).join(', '); };
+        var lines = [], note = $('dl-note').value.trim();
+        if (rows.some(function (r) { return answer(r) > -1; })) {
+          [['Someone else does:', 2], ['Needs a hand or a reminder with:', 1], ['Manages alone:', 0], ['Not answered:', -1]].forEach(function (g) {
+            var names = by(g[1]);
+            if (names) lines.push([g[0], ' ' + names + '.']);
+          });
+          var first = rows.filter(function (r) { return FIRST.indexOf(r.name) > -1 && answer(r) > 0; }).map(function (r) { return low(r.name); });
+          if (first.length === 1) lines.push(['Say this one first:', ' ' + first[0] + '. It can’t wait for the next visit.']);
+          if (first.length > 1) lines.push(['Say these first:', ' ' + first.join(', ') + '. They can’t wait for the next visit.']);
+        }
+        if (note) lines.push(['Lately:', ' ' + note]);
+        say($('dl-answer'), lines.length ? lines : [['', 'Answer a few and the summary writes itself here.']]);
+        paper(lines);
+      }
+      function paper(lines) {
+        var box = $('dl-paper'), table = el('table'), body = table.createTBody();
+        box.textContent = '';
+        box.appendChild(el('h3', '', 'What they need a hand with'));
+        lines.forEach(function (l) { var p = el('p'); p.appendChild(el('strong', '', l[0])); p.appendChild(document.createTextNode(l[1])); box.appendChild(p); });
+        GROUPS.forEach(function (g, gi) {
+          var head = body.insertRow(); head.appendChild(el('th', '', g[0]));
+          ANSWERS.forEach(function (a) { head.appendChild(el('th', '', a)); });
+          rows.forEach(function (r) {
+            if (r.group !== gi) return;
+            var tr = body.insertRow(), v = answer(r); tr.appendChild(el('td', '', r.name));
+            ANSWERS.forEach(function (a, i) { tr.appendChild(el('td', '', v === i ? '●' : '○')); });
+          });
+        });
+        box.appendChild(table);
+        if (!$('dl-note').value.trim()) box.appendChild(el('p', '', 'Anything that happened lately, with the date:'));
+      }
+      card.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(show, 500); }); // so a screen reader hears the summary, not each letter
+      card.addEventListener('change', show);
+      $('dl-clear').addEventListener('click', function () {
+        rows.forEach(function (r) { r.radios.forEach(function (x) { x.checked = false; }); });
+        $('dl-note').value = '';
+        show();
+      });
+      function clearPrint() { document.body.classList.remove('nl-hc-print'); card.classList.remove('is-printing'); }
+      $('dl-print').addEventListener('click', function () {
+        show();
+        card.classList.add('is-printing');
+        document.body.classList.add('nl-hc-print');
+        if (window.gtag) gtag('event', 'sheet_print', { sheet: 'daily-living' });
+        window.print();
+      });
+      // Off again at the next touch or key, not at afterprint: a phone can send that before
+      // its print preview is drawn, and the preview would show the page instead.
+      document.addEventListener('pointerdown', clearPrint);
+      document.addEventListener('keydown', clearPrint);
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 

@@ -68,7 +68,8 @@
         "https://www.mass.gov/doc/505-cmr-4-cremation-fees/download",
         "https://www.mass.gov/info-details/funeral-directors-consumer-fact-sheet",
         "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter114/Section44",
-        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVI/Chapter38/Section14"
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVI/Chapter38/Section14",
+        "https://consumer.ftc.gov/articles/funeral-costs-pricing-checklist"
       ],
       "inLanguage": "en-US"
     },
@@ -89,6 +90,51 @@
   ]
 }
   </script>
+  <style>
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-post-body .nl-tl h3 { margin: var(--nl-space-l) 0 var(--nl-space-s); font-family: var(--nl-font-sans); font-size: var(--nl-type-body); font-weight: 600; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    @media (min-width: 601px) { .nl-tl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--nl-space-m); align-items: end; } }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+    .nl-tl-paper { display: none; }
+    .nl-post-body .nl-fp-grid { table-layout: fixed; width: 100%; margin: 0; }
+    .nl-post-body .nl-fp-grid th, .nl-post-body .nl-fp-grid td { padding: 6px 3px; vertical-align: middle; font-size: var(--nl-type-small); }
+    .nl-post-body .nl-fp-grid tr > :first-child { width: 34%; padding-left: 0; font-weight: 500; }
+    .nl-fp-grid .nl-input { padding: 8px 10px; }
+    .nl-fp-grid small { display: block; font-size: var(--nl-type-fine); font-weight: 400; color: var(--nl-mid); }
+    .nl-fp-grid tfoot td { font-weight: 600; }
+    .nl-post-body .nl-fp-answer { margin: var(--nl-space-m) 0; }
+    @media (max-width: 600px) {
+      .nl-fp-grid, .nl-fp-grid tbody, .nl-fp-grid thead, .nl-fp-grid tfoot { display: block; }
+      .nl-fp-grid tr:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--nl-border); }
+      .nl-post-body .nl-fp-grid th, .nl-post-body .nl-fp-grid td { display: block; border: 0; padding: 0; }
+      .nl-post-body .nl-fp-grid tr > :first-child { width: auto; grid-column: 1 / -1; }
+      .nl-post-body .nl-fp-grid thead tr > :first-child { display: none; }
+      .nl-fp-grid .nl-input { padding: 8px 6px; }
+    }
+    @media print {
+      @page { margin: 0.6in; }
+      .nl-tl .nl-tl-screen { display: none; }
+      .nl-tl .nl-tl-paper { display: block; }
+      .nl-post-body .nl-tl-paper h3 { margin: 0 0 6pt; font-family: var(--nl-font-serif); font-size: 16pt; font-weight: 400; }
+      .nl-post-body .nl-tl-paper table { table-layout: fixed; width: 100%; margin: 6pt 0; }
+      .nl-post-body .nl-tl-paper th, .nl-post-body .nl-tl-paper td { border: 1px solid #777; padding: 4pt 5pt; font-size: 11pt; line-height: 1.3; vertical-align: middle; overflow-wrap: anywhere; }
+      .nl-tl-paper tr { break-inside: avoid; }
+      .nl-post-body .nl-tl-paper p { margin: 0 0 4pt; font-size: 11pt; line-height: 1.35; overflow-wrap: anywhere; }
+      .nl-hc-print { background: white; }
+      .nl-hc-print .nl-eyebrow, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
+      .nl-hc-print .nl-post-body > :not(.is-printing) { display: none !important; }
+      .nl-hc-print .nl-blog, .nl-hc-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
+      .nl-hc-print .nl-tl { margin: 0; border: 0; padding: 0; background: white; }
+    }
+    @media print { .nl-tl-paper td { height: 0.36in; } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -137,6 +183,7 @@
               <li><a href="#left-out">What the price leaves out</a></li>
               <li><a href="#prices">Where the prices come from</a></li>
               <li><a href="#phone">What to ask on the phone</a></li>
+              <li><a href="#price-sheet">A price sheet for three homes</a></li>
               <li><a href="#signed">What has to be signed</a></li>
               <li><a href="#dont-need">What you don’t have to buy</a></li>
               <li><a href="#common-questions">Questions</a></li>
@@ -181,6 +228,37 @@
           <li>Does it include the medical examiner’s $200 fee?</li>
           <li>What else would be on the bill: death certificates, mileage, a container?</li>
         </ol>
+        <p><a href="#price-sheet">Write the answers on this sheet</a>.</p>
+
+        <h2 id="price-sheet">A price sheet for three homes</h2>
+        <p>Ask each home for the same thing, and write down the price of every line. The lines come from <a href="https://consumer.ftc.gov/articles/funeral-costs-pricing-checklist">the FTC’s checklist</a>, with the two cremation fees added.</p>
+        <section class="nl-form-card nl-tl" id="fp" aria-label="A price sheet for three homes" hidden>
+          <div class="nl-tl-screen">
+          <div class="nl-field">
+            <label class="nl-label" for="fp-kind">What are you asking for?</label>
+            <select class="nl-select" id="fp-kind"><option value="cremation">Direct cremation</option><option value="cremation service">Cremation with a service</option><option value="burial service">Burial with a service</option><option value="burial">Immediate burial</option></select>
+          </div>
+            <table class="nl-fp-grid" id="fp-grid">
+              <thead><tr><td></td></tr></thead>
+              <tbody></tbody>
+              <tfoot><tr><th scope="row">Total</th></tr></tfoot>
+            </table>
+            <p class="nl-field-help">Put 0 when it’s included in the price.</p>
+            <div class="nl-tl-answer nl-fp-answer" id="fp-answer" aria-live="polite"></div>
+            <div class="nl-plan-cta-btns">
+              <button type="button" class="nl-btn nl-btn-primary" id="fp-print">Print the sheet</button>
+              <button type="button" class="nl-btn nl-btn-ghost" id="fp-clear">Clear it</button>
+            </div>
+          </div>
+          <div class="nl-tl-paper" id="fp-paper"></div>
+        </section>
+        <p><strong>Know this before you go in:</strong></p>
+        <ul>
+          <li>They have to give you an itemized statement of what you choose. That’s the FTC’s rule.</li>
+          <li>You can buy the casket or urn somewhere else. They <a href="https://consumer.ftc.gov/articles/funeral-costs-pricing-checklist">can’t refuse it, or charge you for it</a>.</li>
+          <li>No one may tell you that a direct cremation needs a casket.</li>
+        </ul>
+        <p>What you type stays on this page. Print it, and take it with you.</p>
 
         <h2 id="signed">What has to be signed, and how long it takes</h2>
         <ul>
@@ -235,6 +313,7 @@
           <li id="src-5"><a href="https://www.mass.gov/info-details/funeral-directors-consumer-fact-sheet">Division of Occupational Licensure, "Funeral Directors Consumer Fact Sheet", mass.gov</a>, read December 24, 2026.</li>
           <li id="src-6"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter114/Section44">M.G.L. c. 114, s. 44, malegislature.gov</a>, read December 24, 2026.</li>
           <li id="src-7"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVI/Chapter38/Section14">M.G.L. c. 38, s. 14, malegislature.gov</a>, read December 24, 2026.</li>
+          <li id="src-8"><a href="https://consumer.ftc.gov/articles/funeral-costs-pricing-checklist">Federal Trade Commission, "Funeral Costs and Pricing Checklist", consumer.ftc.gov</a>, updated March 4, 2024, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-cremation-cost" aria-label="Start a free plan">
@@ -250,6 +329,157 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Price sheet for three funeral homes. Nothing typed here is stored or sent; names go in as text, never as markup.
+    (function () {
+      // [line, name inside a sentence, the choices it shows for (empty is all), help]
+      var LINES = [
+        ['Basic services, or the package price', 'basic services'],
+        ['Bringing them in', 'bringing them in'],
+        ['Container, casket or urn', 'the container, casket or urn'],
+        ['Viewing and service', 'the viewing and service', 'service'],
+        ['Hearse and cars', 'the hearse and cars', 'service'],
+        ['The crematory’s charge', 'the crematory’s charge', 'cremation'],
+        ['Medical examiner’s fee', 'the medical examiner’s fee', 'cremation', '$200 in Massachusetts. Ask if it’s in the price.'],
+        ['Cemetery charges', 'the cemetery charges', 'burial'],
+        ['Death certificates', 'death certificates'],
+        ['Anything else', 'anything else']
+      ];
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text) e.textContent = text;
+        return e;
+      }
+      // Each line is [bold part, plain part, link text, link address]. Text only, never markup.
+      function say(box, lines) {
+        var text = lines.map(function (l) { return l.join(''); }).join('|');
+        if (box.dataset.said === text) return;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l) {
+          var p = el('p');
+          if (l[0]) p.appendChild(el('strong', '', l[0]));
+          if (l[1]) p.appendChild(document.createTextNode(l[1]));
+          if (l[2]) { var a = el('a', '', l[2]); a.href = l[3]; p.appendChild(a); p.appendChild(document.createTextNode('.')); }
+          box.appendChild(p);
+        });
+      }
+      // An empty box is null, anything that isn't a plain amount is NaN.
+      function num(input) {
+        var t = input.value.replace(/[$,\s]/g, ''), n = t === '' ? null : /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+        if (n !== n) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+        return n;
+      }
+      function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      var NOT_NUMBERS = ['Numbers only, please.', ' Type an amount such as 12,000.'];
+      var card = $('fp'), grid = $('fp-grid'), names = [], totals = [], timer;
+      function home(i) { return names[i].value.trim() || 'Home ' + (i + 1); }
+      [0, 1, 2].forEach(function (i) {
+        var td = el('td'), input = el('input', 'nl-input');
+        input.type = 'text'; input.maxLength = 40; input.autocomplete = 'off';
+        input.placeholder = 'Home ' + (i + 1);
+        input.setAttribute('aria-label', 'Name of home ' + (i + 1));
+        td.appendChild(input); grid.tHead.rows[0].appendChild(td); names.push(input);
+        var sum = el('td'); grid.tFoot.rows[0].appendChild(sum); totals.push(sum);
+      });
+      var rows = LINES.map(function (line, r) {
+        var tr = el('tr'), th = el('th', '', line[0]);
+        th.scope = 'row';
+        if (line[3]) { var help = el('small', '', line[3]); help.id = 'fp-help-' + r; th.appendChild(help); }
+        tr.appendChild(th);
+        var boxes = [0, 1, 2].map(function () {
+          var td = el('td'), input = el('input', 'nl-input');
+          input.type = 'text'; input.inputMode = 'decimal'; input.autocomplete = 'off'; input.maxLength = 12;
+          if (line[3]) input.setAttribute('aria-describedby', 'fp-help-' + r);
+          td.appendChild(input); tr.appendChild(td);
+          return input;
+        });
+        grid.tBodies[0].appendChild(tr);
+        return { tr: tr, boxes: boxes, line: line };
+      });
+
+      function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+      function compare(open) {
+        var gaps = open.filter(function (c) { return c.missing.length; });
+        if (gaps.length) return ['Don’t compare yet.', gaps.map(function (c) {
+          return ' ' + c.name + ' has ' + c.missing.length + (c.missing.length === 1 ? ' line' : ' lines') + ' still to ask about.';
+        }).join('')];
+        var low = Math.min.apply(null, open.map(function (c) { return c.sum; }));
+        var best = open.filter(function (c) { return c.sum === low; }), rest = open.filter(function (c) { return c.sum > low; });
+        if (!rest.length) return [list(best.map(function (c) { return c.name; })), ' come to the same: ' + usd(low) + '.'];
+        return [list(best.map(function (c) { return c.name; })), (best.length > 1 ? ' tie, at ' : ' is ') + list(rest.map(function (c) { return usd(c.sum - low) + ' less than ' + c.name; })) + '.'];
+      }
+      function show() {
+        clearTimeout(timer);
+        var kind = $('fp-kind').value.split(' '), bad = false;
+        rows.forEach(function (r) { r.tr.hidden = !!r.line[2] && kind.indexOf(r.line[2]) < 0; });
+        var on = rows.filter(function (r) { return !r.tr.hidden; });
+        var cols = [0, 1, 2].map(function (i) {
+          var c = { name: home(i), sum: 0, missing: [], filled: 0 };
+          on.forEach(function (r) {
+            r.boxes[i].setAttribute('aria-label', r.line[0] + ', ' + c.name);
+            var n = num(r.boxes[i]);
+            if (n !== n) { bad = true; c.missing.push(r.line[1]); }
+            else if (n === null) c.missing.push(r.line[1]);
+            else { c.sum += Math.round(n); c.filled++; }
+          });
+          totals[i].textContent = c.filled ? usd(c.sum) : '';
+          return c;
+        });
+        var open = cols.filter(function (c) { return c.filled; }), lines = [];
+        if (bad) lines.push(NOT_NUMBERS);
+        if (open.length > 1) lines.push(compare(open));
+        open.forEach(function (c) {
+          if (c.missing.length) lines.push([c.name + ', ' + usd(c.sum) + ' so far.', ' Still to ask: ' + c.missing.join(', ') + '.']);
+          else if (open.length === 1) lines.push([c.name + ', ' + usd(c.sum) + '.', ' Every line has an answer.']);
+        });
+        if (!lines.length) lines.push(['', 'Type a price and the total shows here, with what is still to ask.']);
+        say($('fp-answer'), lines);
+        paper(on, cols, open.length ? lines : []);
+      }
+      function paper(on, cols, lines) {
+        var box = $('fp-paper'), table = el('table'), head = table.createTHead().insertRow(), body = table.createTBody();
+        box.textContent = '';
+        box.appendChild(el('h3', '', 'Funeral home prices: ' + $('fp-kind').selectedOptions[0].text.toLowerCase()));
+        head.appendChild(el('td'));
+        cols.forEach(function (c) { head.appendChild(el('th', '', c.name)); });
+        on.forEach(function (r) {
+          var tr = body.insertRow(); tr.appendChild(el('th', '', r.line[0]));
+          r.boxes.forEach(function (b) { var n = num(b); tr.appendChild(el('td', '', n === null || n !== n ? '' : usd(n))); });
+        });
+        var last = body.insertRow(); last.appendChild(el('th', '', 'Total'));
+        cols.forEach(function (c) { last.appendChild(el('td', '', c.filled ? usd(c.sum) : '')); });
+        box.appendChild(table);
+        box.appendChild(el('p', '', 'Put 0 when it’s included in the price.' + (on.some(function (r) { return r.line[3]; }) ? ' The medical examiner’s fee is $200 in Massachusetts. Ask if it’s in the price.' : '')));
+        lines.forEach(function (l) { var p = el('p'); p.appendChild(el('strong', '', l[0])); p.appendChild(document.createTextNode(l[1])); box.appendChild(p); });
+        box.appendChild(el('p', '', 'From www.nestlonger.com/guides/cremation-cost-massachusetts/'));
+      }
+      card.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(show, 500); }); // so a screen reader hears the answer, not each digit
+      card.addEventListener('change', show);
+      $('fp-clear').addEventListener('click', function () {
+        names.forEach(function (n) { n.value = ''; });
+        rows.forEach(function (r) { r.boxes.forEach(function (b) { b.value = ''; }); });
+        show();
+      });
+      function clearPrint() { document.body.classList.remove('nl-hc-print'); card.classList.remove('is-printing'); }
+      $('fp-print').addEventListener('click', function () {
+        show();
+        card.classList.add('is-printing');
+        document.body.classList.add('nl-hc-print');
+        if (window.gtag) gtag('event', 'sheet_print', { sheet: 'funeral-prices' });
+        window.print();
+      });
+      // Off again at the next touch or key, not at afterprint: a phone can send that before
+      // its print preview is drawn, and the preview would show the page instead.
+      document.addEventListener('pointerdown', clearPrint);
+      document.addEventListener('keydown', clearPrint);
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 

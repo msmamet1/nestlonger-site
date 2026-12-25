@@ -62,7 +62,8 @@
         "@id": "https://www.nestlonger.com/#organization"
       },
       "citation": [
-        "https://www.irs.gov/instructions/i1040sr"
+        "https://www.irs.gov/instructions/i1040sr",
+        "https://www.irs.gov/pub/irs-pdf/f1040sr.pdf"
       ],
       "inLanguage": "en-US"
     },
@@ -91,6 +92,19 @@
   ]
 }
   </script>
+  <style>
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-post-body .nl-tl h3 { margin: var(--nl-space-l) 0 var(--nl-space-s); font-family: var(--nl-font-sans); font-size: var(--nl-type-body); font-weight: 600; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    @media (min-width: 601px) { .nl-tl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--nl-space-m); align-items: end; } }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -140,6 +154,7 @@
               <li><a href="#limits">Two limits to check first</a></li>
               <li><a href="#second-limit">What the second limit means</a></li>
               <li><a href="#worked-out">How it is worked out</a></li>
+              <li><a href="#check">Check your numbers</a></li>
               <li><a href="#irs-figures">Ask the IRS to figure it</a></li>
               <li><a href="#whose">For you or for them</a></li>
               <li><a href="#common-questions">Questions</a></li>
@@ -183,6 +198,26 @@
           <li><strong>Take 15%</strong> of what is left.<sup><a href="#src-1">[1]</a></sup></li>
         </ol>
         <p>The credit is generally limited to the tax owed, so with no tax due there is no credit.<sup><a href="#src-1">[1]</a></sup> It can be small. The IRS’s own example is a single person with $16,270 of income and $500 of untaxed Social Security. Their credit comes to $16.<sup><a href="#src-1">[1]</a></sup></p>
+
+        <h2 id="check">Check your numbers</h2>
+        <p>For a 2026 return, and for someone who was 65 by the end of the year. Under 65 and disabled, the IRS’s sum has <a href="https://www.irs.gov/instructions/i1040sr">an extra step</a>, so let the IRS or a preparer do it.</p>
+        <section class="nl-form-card nl-tl" id="rc" aria-label="Check your numbers" hidden>
+          <div class="nl-field">
+            <label class="nl-label" for="rc-status">How will they file?</label>
+            <select class="nl-select" id="rc-status"><option value="0">Single, head of household, or qualifying surviving spouse</option><option value="1">Married filing jointly, one of us is 65</option><option value="2">Married filing jointly, both are 65</option><option value="3">Married filing separately, lived apart all year</option></select>
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="rc-income">Income on Form 1040, line 11b</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="rc-income" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="rc-untaxed">Untaxed Social Security, pensions and annuities, for the year</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="rc-untaxed" aria-describedby="rc-untaxed-h" />
+            <p class="nl-field-help" id="rc-untaxed-h">Add Social Security that isn’t taxed, and untaxed veterans’ pensions. Leave out military disability pensions.</p>
+          </div>
+          <div class="nl-tl-answer" id="rc-answer" aria-live="polite"></div>
+        </section>
+        <p>The credit can’t be more than the tax they owe. With no tax due, there’s nothing to take it off. What you type stays on this page.</p>
 
         <h2 id="irs-figures">Ask the IRS to figure it</h2>
         <p>If the two limits don’t rule it out, you don’t have to do the sums. Check the box in Part I of Schedule R, and fill in Part II and lines 11 and 13 if they apply. Write “CFE” next to line 6d on Schedule 3, attach Schedule R, and the IRS works out the amount.<sup><a href="#src-1">[1]</a></sup></p>
@@ -229,7 +264,8 @@
       <div class="nl-post-sources">
         <h2>Sources</h2>
         <ol>
-          <li id="src-1"><a href="https://www.irs.gov/instructions/i1040sr">Internal Revenue Service, "Instructions for Schedule R (Form 1040)" (2026), irs.gov</a>, read December 24, 2026.</li>
+          <li id="src-1"><a href="https://www.irs.gov/instructions/i1040sr">Internal Revenue Service, "Instructions for Schedule R (Form 1040)" (2026), irs.gov</a>, read December 25, 2026.</li>
+          <li id="src-2"><a href="https://www.irs.gov/pub/irs-pdf/f1040sr.pdf">Internal Revenue Service, "Schedule R (Form 1040) 2026", lines 10 to 18 (PDF), irs.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-elderly-tax-credit" aria-label="Start a free plan">
@@ -245,6 +281,79 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Schedule R check. Nothing typed here is stored or sent.
+    (function () {
+      // IRS, Instructions for Schedule R (Form 1040), 2026, read December 25, 2026. Update these together each year.
+      // In menu order: income limit, untaxed benefits limit (also the starting amount), income line 15, who.
+      var RULES = [
+        [17500, 5000, 7500, 'a single person'],
+        [20000, 5000, 10000, 'a couple filing jointly when one is 65'],
+        [25000, 7500, 10000, 'a couple filing jointly when both are 65'],
+        [12500, 3750, 5000, 'someone filing separately']
+      ];
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text) e.textContent = text;
+        return e;
+      }
+      // Each line is [bold part, plain part, link text, link address]. Text only, never markup.
+      function say(box, lines) {
+        var text = lines.map(function (l) { return l.join(''); }).join('|');
+        if (box.dataset.said === text) return;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l) {
+          var p = el('p');
+          if (l[0]) p.appendChild(el('strong', '', l[0]));
+          if (l[1]) p.appendChild(document.createTextNode(l[1]));
+          if (l[2]) { var a = el('a', '', l[2]); a.href = l[3]; p.appendChild(a); p.appendChild(document.createTextNode('.')); }
+          box.appendChild(p);
+        });
+      }
+      // An empty box is null, anything that isn't a plain amount is NaN.
+      function num(input) {
+        var t = input.value.replace(/[$,\s]/g, ''), n = t === '' ? null : /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+        if (n !== n) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+        return n;
+      }
+      function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      var NOT_NUMBERS = ['Numbers only, please.', ' Type an amount such as 12,000.'];
+      var card = $('rc');
+      function over(n, limit) { return n > limit ? ' is over the ' : ' reaches the '; }
+      function show() {
+        var r = RULES[+$('rc-status').value], income = num($('rc-income')), untaxed = num($('rc-untaxed')), no;
+        if (income !== income || untaxed !== untaxed) { say($('rc-answer'), [NOT_NUMBERS]); return; }
+        if (untaxed !== null && untaxed >= r[1]) no = ' ' + usd(untaxed) + ' of untaxed Social Security and pensions' + over(untaxed, r[1]) + usd(r[1]) + ' limit for ' + r[3] + '.';
+        else if (income !== null && income >= r[0]) no = ' ' + usd(income) + ' of income' + over(income, r[0]) + usd(r[0]) + ' limit for ' + r[3] + '.';
+        else if (income === null || untaxed === null) { say($('rc-answer'), [['', 'Fill in both amounts and the answer shows here.']]); return; }
+        var left = r[1] - (untaxed || 0) - Math.max(0, (income || 0) - r[2]) / 2, credit = Math.round(left * 15 / 100);
+        if (!no && credit < 1) no = ' Nothing is left after the two amounts come off.';
+        if (no) {
+          say($('rc-answer'), [['Probably no.', no], ['', 'Paying for a parent’s care yourself? ', 'See if you can claim them', '../claiming-a-parent-as-a-dependent/']]);
+          return 'no';
+        }
+        say($('rc-answer'), [['At most ' + usd(credit) + ',', ' if they owe at least that much tax. Fill in Schedule R, or ', 'ask the IRS to figure it', '#irs-figures']]);
+        return 'some';
+      }
+      var timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      function settle() {
+        clearTimeout(timer);
+        var result = show();
+        if (!result || result === sent) return;
+        sent = result;
+        if (window.gtag) gtag('event', 'schedule_r_check', { result: result });
+      }
+      card.addEventListener('input', later);
+      card.addEventListener('change', settle);
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 

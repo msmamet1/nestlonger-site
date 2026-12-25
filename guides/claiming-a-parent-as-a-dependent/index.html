@@ -56,7 +56,8 @@
         "https://www.mass.gov/info-details/massachusetts-child-and-family-tax-credit",
         "https://www.irs.gov/publications/p502",
         "https://www.congress.gov/bill/119th-congress/house-bill/2036/all-actions",
-        "https://www.congress.gov/bill/119th-congress/senate-bill/925/all-actions"
+        "https://www.congress.gov/bill/119th-congress/senate-bill/925/all-actions",
+        "https://www.irs.gov/pub/irs-pdf/p501.pdf"
       ],
       "inLanguage": "en-US"
     },
@@ -95,6 +96,20 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+  </style>
+  <style>
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-post-body .nl-tl h3 { margin: var(--nl-space-l) 0 var(--nl-space-s); font-family: var(--nl-font-sans); font-size: var(--nl-type-body); font-weight: 600; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    @media (min-width: 601px) { .nl-tl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--nl-space-m); align-items: end; } }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+    .nl-post-body .nl-tl #ws-hother-h { margin: 0 0 6px; }
   </style>
 </head>
 <body id="top">
@@ -144,6 +159,7 @@
             <ul>
               <li><a href="#four-questions">The four questions</a></li>
               <li><a href="#support">Working out who paid for half</a></li>
+              <li><a href="#worksheet">The worksheet</a></li>
               <li><a href="#siblings">If you share the cost</a></li>
               <li><a href="#what-it-gets-you">What it gets you</a></li>
               <li><a href="#medical-bills">Medical bills you paid</a></li>
@@ -188,7 +204,76 @@
           <li><strong>You:</strong> bills, food, and the rental value of their room if they live with you.</li>
           <li><strong>Everyone else:</strong> brothers and sisters, and any program that helped with living costs.</li>
         </ol>
-        <p>If your total is more than half of all three, question 2 is a yes. IRS Publication 501 has a full worksheet.<sup><a href="#src-3">[3]</a></sup></p>
+        <p>If your total is more than half of all three, question 2 is a yes. <a href="#worksheet">The IRS worksheet, worked out as you type</a>, is next.<sup><a href="#src-3">[3]</a></sup></p>
+
+        <h2 id="worksheet">Work it out: who paid more than half?</h2>
+        <p>This follows <a href="https://www.irs.gov/pub/irs-pdf/p501.pdf">the IRS’s own worksheet</a>. Use figures for the whole year. A good guess is fine for a first look.</p>
+        <section class="nl-form-card nl-tl" id="ws" aria-label="Who paid more than half" hidden>
+          <div class="nl-field">
+            <label class="nl-label" for="ws-where">Where does your parent live?</label>
+            <select class="nl-select" id="ws-where"><option value="me">With me, in my home or rental</option><option value="own">In a home they own</option><option value="rent">Somewhere they rent</option></select>
+          </div>
+          <div class="nl-tl-pair">
+          <div class="nl-field">
+            <label class="nl-label" for="ws-home"><span id="ws-home-l">What it would rent for, for the year</span></label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="ws-home" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="ws-people">How many people live there, your parent included?</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="ws-people" />
+          </div>
+          </div>
+          <h3>The whole household, for the year</h3>
+          <div class="nl-tl-pair">
+          <div class="nl-field">
+            <label class="nl-label" for="ws-food">Food</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="ws-food" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="ws-util">Heat, light, water and other utilities</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="ws-util" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="ws-repairs">Repairs</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="ws-repairs" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="ws-hother">Other</label>
+            <p class="nl-field-help" id="ws-hother-h">Leave out mortgage interest, property tax and insurance.</p>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="ws-hother" aria-describedby="ws-hother-h" />
+          </div>
+          </div>
+          <h3>Only your parent’s, for the year</h3>
+          <div class="nl-tl-pair">
+          <div class="nl-field">
+            <label class="nl-label" for="ws-clothes">Clothing</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="ws-clothes" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="ws-medical">Medical and dental not covered by insurance, Medicare premiums included</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="ws-medical" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="ws-fun">Travel and fun</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="ws-fun" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="ws-pother">Other</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="ws-pother" />
+          </div>
+          </div>
+          <h3>Who paid</h3>
+          <div class="nl-field">
+            <label class="nl-label" for="ws-parent">What your parent spent on all of this from their own money, Social Security included</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="ws-parent" />
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="ws-others">What others paid, such as a brother or sister, or a state program</label>
+            <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="ws-others" />
+          </div>
+          <div class="nl-tl-answer" id="ws-answer" aria-live="polite"></div>
+        </section>
+        <p>This covers question 2 only. The other three still have to be yes. Keep the figures with your tax papers, and show them to whoever does your return. What you type stays on this page.</p>
 
         <h2 id="siblings">If you split the cost with brothers and sisters</h2>
         <p>If nobody paid more than half but together you did, one of you can claim your parent. The IRS calls it a multiple support agreement.<sup><a href="#src-3">[3]</a></sup></p>
@@ -261,6 +346,7 @@
           <li id="src-5"><a href="https://www.irs.gov/publications/p502">IRS Publication 502, “Medical and Dental Expenses”, for 2025 returns, irs.gov</a>, read December 23, 2026.</li>
           <li id="src-6"><a href="https://www.congress.gov/bill/119th-congress/house-bill/2036/all-actions">Congress.gov, all actions on H.R. 2036</a>, read December 23, 2026.</li>
           <li id="src-7"><a href="https://www.congress.gov/bill/119th-congress/senate-bill/925/all-actions">Congress.gov, all actions on S. 925</a>, read December 23, 2026.</li>
+          <li id="src-8"><a href="https://www.irs.gov/pub/irs-pdf/p501.pdf">IRS Publication 501, Worksheet 2, “Worksheet for Determining Support”, page 16, for 2025 returns (PDF), irs.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-claiming-a-parent" aria-label="Start a free plan">
@@ -276,6 +362,87 @@
       </aside>
     </div>
   </article>
+
+  <script>
+    // Who paid more than half. IRS Publication 501, Worksheet 2, read December 25, 2026.
+    // Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text) e.textContent = text;
+        return e;
+      }
+      // Each line is [bold part, plain part, link text, link address]. Text only, never markup.
+      function say(box, lines) {
+        var text = lines.map(function (l) { return l.join(''); }).join('|');
+        if (box.dataset.said === text) return;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l) {
+          var p = el('p');
+          if (l[0]) p.appendChild(el('strong', '', l[0]));
+          if (l[1]) p.appendChild(document.createTextNode(l[1]));
+          if (l[2]) { var a = el('a', '', l[2]); a.href = l[3]; p.appendChild(a); p.appendChild(document.createTextNode('.')); }
+          box.appendChild(p);
+        });
+      }
+      // An empty box is null, anything that isn't a plain amount is NaN.
+      function num(input) {
+        var t = input.value.replace(/[$,\s]/g, ''), n = t === '' ? null : /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+        if (n !== n) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+        return n;
+      }
+      function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      var NOT_NUMBERS = ['Numbers only, please.', ' Type an amount such as 12,000.'];
+      var card = $('ws');
+      function show() {
+        var where = $('ws-where').value, box = $('ws-answer');
+        $('ws-home-l').textContent = where === 'rent' ? 'Rent paid for the year' : 'What it would rent for, for the year';
+        var v = {}, bad = false;
+        ['home', 'people', 'food', 'util', 'repairs', 'hother', 'clothes', 'medical', 'fun', 'pother', 'parent', 'others'].forEach(function (k) {
+          v[k] = num($('ws-' + k));
+          if (v[k] !== v[k]) bad = true;
+        });
+        if (bad) { say(box, [NOT_NUMBERS]); return; }
+        if (v.home === null || v.people === null || v.parent === null || v.others === null) {
+          say(box, [['', 'Fill in the home, how many live there, and who paid. The answer shows here. A cost left empty counts as 0.']]); return;
+        }
+        if (v.people < 1 || v.people % 1) { say(box, [['Check the number of people.', ' It has to be 1 or more, your parent included.']]); return; }
+        var total = (v.home + v.food + v.util + v.repairs + v.hother) / v.people + v.clothes + v.medical + v.fun + v.pother; // line 19
+        var parent = v.parent + (where === 'own' ? v.home : 0), yours = total - parent - v.others, half = total / 2; // lines 21, 25, 20
+        var cent = 0.005; // exactly half is not more than half
+        if (!total) { say(box, [['', 'Add what things cost and the answer shows here.']]); return; }
+        var shares = ['', 'Your parent paid ' + usd(parent) + (where === 'own' ? ', what the home would rent for included,' : '') + ' and others paid ' + usd(v.others) + '.'];
+        var wrong = [['These don’t add up yet.', ' Your parent and the others paid more than the total cost.']];
+        if (v.parent + v.others > total + cent) { say(box, wrong); return; }
+        if (parent > half + cent) {
+          say(box, [['No.', ' On these numbers your parent paid more than half of their own support.'], [shares[0], shares[1] + ' The total cost was ' + usd(total) + '.']]);
+          return 'no';
+        }
+        if (yours < -cent) { say(box, wrong); return; }
+        var of = usd(yours) + ' of ' + usd(total);
+        if (yours > half + cent) { say(box, [['Yes.', ' On these numbers you paid ' + of + ', which is more than half.'], shares]); return 'yes'; }
+        say(box, [['Not on your own.', ' On these numbers you paid ' + of + ', and it has to be more than half.'], shares,
+          ['', 'If the family together paid more than half, ', 'one of you may still be able to claim them', '#siblings']]);
+        return 'shared';
+      }
+      var timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      function settle() {
+        clearTimeout(timer);
+        var result = show();
+        if (!result || result === sent) return;
+        sent = result;
+        if (window.gtag) gtag('event', 'support_check', { result: result });
+      }
+      card.addEventListener('input', later);
+      card.addEventListener('change', settle);
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 
