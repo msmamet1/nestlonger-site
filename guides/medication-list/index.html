@@ -56,7 +56,10 @@
         "https://www.bedfordma.gov/558/Home-Safety",
         "https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/outreach_and_social_services.php",
         "https://collections.nlm.nih.gov/master/borndig/101723859/200503_19.pdf",
-        "https://www.reginfo.gov/public/do/DownloadDocument?objectID=30972401"
+        "https://www.reginfo.gov/public/do/DownloadDocument?objectID=30972401",
+        "https://www.nia.nih.gov/health/medical-care-and-appointments/how-prepare-doctors-appointment",
+        "https://www.nia.nih.gov/health/medical-care-and-appointments/what-do-i-need-tell-doctor",
+        "https://www.cdc.gov/family-health-history/about/index.html"
       ],
       "inLanguage": "en-US"
     },
@@ -119,6 +122,15 @@
     .nl-ml-box span { white-space: pre-line; }
     .nl-ml-on .nl-ml-sheet { display: none; }
     .nl-ml-card { display: none; }
+    .nl-hc-sheet { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    @media (max-width: 600px) { .nl-hc-sheet { padding: var(--nl-space-m); } }
+    .nl-post-body .nl-hc-sheet h3 { margin: 0 0 var(--nl-space-s); font-family: var(--nl-font-serif); font-size: var(--nl-type-h3); }
+    .nl-post-body .nl-hc-sheet p, .nl-post-body .nl-hc-sheet li { font-size: var(--nl-type-small); line-height: 1.55; }
+    .nl-post-body .nl-hc-sheet ul { margin: var(--nl-space-s) 0 0; }
+    .nl-hc-sheet .nl-plan-cta-btns { margin-top: var(--nl-space-m); }
+    .nl-hc-sheet .nl-plan-cta-btns[hidden] { display: none; }
+    .nl-hc-line, .nl-hc-week { display: none; }
+    .nl-post-body .nl-hc-sheet .nl-hc-only { display: none; }
     @media print {
       @page { margin: 0.5in; }
       .nl-email-cta, .nl-eyebrow, .nl-blog-h1, .nl-blog-lede, .nl-post-body > :not(.nl-ml-sheet):not(.nl-ml-card), .nl-post-faq, .nl-post-sources { display: none !important; }
@@ -141,6 +153,22 @@
       .nl-post-body .nl-ml-card p { margin: 0 0 2pt; }
       .nl-post-body .nl-ml-card ul { margin: 0; padding: 0; list-style: none; }
       .nl-post-body .nl-ml-card li + li { margin-top: 1pt; }
+      /* The history form and the week chart print alone, on their own buttons. */
+      .nl-hc-print .nl-post-body > .nl-ml-sheet, .nl-hc-print .nl-post-body > .nl-ml-card, .nl-hc-print .nl-post-related { display: none !important; }
+      .nl-hc-print .nl-post-body > .nl-hc-sheet.is-printing { display: block !important; margin: 0; border: 0; padding: 0; background: white; }
+      .nl-hc-sheet .nl-plan-cta-btns { display: none; }
+      .nl-post-body .nl-hc-sheet h3 { font-size: 16pt; }
+      .nl-post-body .nl-hc-sheet p, .nl-post-body .nl-hc-sheet li { font-size: 10.5pt; line-height: 1.35; }
+      .nl-post-body .nl-hc-sheet .nl-hc-only { display: block; margin: 8pt 0; }
+      .nl-post-body .nl-hc-sheet .nl-hc-foot { margin: 8pt 0 0; font-size: 8.5pt; }
+      .nl-hc-sheet li { break-inside: avoid; }
+      .nl-hc-line { display: block; height: 0.27in; border-bottom: 1px solid #777; }
+      .nl-post-body .nl-hc-week { display: table; width: 100%; table-layout: fixed; margin: 0; }
+      .nl-post-body .nl-hc-week th, .nl-post-body .nl-hc-week td { border: 1px solid #777; padding: 3pt 4pt; font-size: 10pt; }
+      .nl-hc-week th { width: 7%; }
+      .nl-hc-week th:first-child { width: 36%; }
+      .nl-hc-week th:nth-child(2) { width: 15%; }
+      .nl-hc-week tbody tr { height: 0.48in; break-inside: avoid; }
     }
   </style>
 </head>
@@ -270,17 +298,6 @@
         </div>
 
         <div class="nl-ml-sheet" id="nl-ml-sheet">
-        <aside class="nl-post-cta nl-plan-start" data-plan="mid" data-src="guide-medication-list" aria-label="Start a free plan">
-          <div class="nl-post-cta-h">Who are you asking about?</div>
-          <div class="nl-start-tiles">
-            <a class="nl-start-tile" href="../../start/?src=guide-medication-list&amp;who=mom">My mom</a>
-            <a class="nl-start-tile" href="../../start/?src=guide-medication-list&amp;who=dad">My dad</a>
-            <a class="nl-start-tile" href="../../start/?src=guide-medication-list&amp;who=both">Both my parents</a>
-            <a class="nl-start-tile" href="../../start/?src=guide-medication-list&amp;who=self">Myself</a>
-            <a class="nl-start-tile" href="../../start/?src=guide-medication-list&amp;who=other">Someone else in my family</a>
-          </div>
-          <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
-        </aside>
           <h2>Medicine list and emergency sheet</h2>
           <div class="nl-ml-boxes">
             <div class="nl-ml-box" data-out="name"><b>Name</b><span></span></div>
@@ -337,6 +354,69 @@
         </ol>
         <p>If your parent has signed <a href="../health-care-proxy-molst-living-will/">a health care proxy</a>, make sure the person it names is one of the first two.</p>
         <p>Put one on the fridge and one in your parent’s wallet. Give one to everyone named on it, and one to anyone paid to come in. Then call each number once, to be sure it’s right.</p>
+
+        <h2 id="history">Two more sheets: a medical history and a daily chart</h2>
+        <section class="nl-form-card nl-hc-sheet" id="sheet-history">
+          <h3>Medical history, for a new doctor</h3>
+          <p>Fill it in once and take a copy to each new office. Bring the medicine list, the insurance cards and any records the doctor doesn’t have.</p>
+          <p class="nl-hc-only">Name: __________________________ Date of birth: ______________ Filled in on: ______________</p>
+          <ul>
+            <li>What I’m here about today, in order of importance<span class="nl-hc-line"></span><span class="nl-hc-line"></span><span class="nl-hc-line"></span></li>
+            <li>Health conditions, and the year each started<span class="nl-hc-line"></span><span class="nl-hc-line"></span><span class="nl-hc-line"></span></li>
+            <li>Operations and hospital stays, with the year<span class="nl-hc-line"></span><span class="nl-hc-line"></span><span class="nl-hc-line"></span></li>
+            <li>Allergies and bad reactions to a medicine, and what happened<span class="nl-hc-line"></span><span class="nl-hc-line"></span></li>
+            <li>Emergency room visits or falls since my last visit<span class="nl-hc-line"></span></li>
+            <li>Changes in appetite, weight, sleep or energy<span class="nl-hc-line"></span></li>
+            <li>Glasses, hearing aids, a cane or walker, a pacemaker<span class="nl-hc-line"></span></li>
+            <li>Illnesses in my family: who, what, and how old they were<span class="nl-hc-line"></span><span class="nl-hc-line"></span><span class="nl-hc-line"></span></li>
+            <li>My other doctors and my pharmacy, with phone numbers<span class="nl-hc-line"></span><span class="nl-hc-line"></span><span class="nl-hc-line"></span></li>
+          </ul>
+          <p class="nl-hc-only nl-hc-foot">www.nestlonger.com/guides/medication-list/</p>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-ghost" data-print="history">Print the history form</button>
+          </div>
+        </section>
+        <section class="nl-form-card nl-hc-sheet" id="sheet-doses">
+          <h3>Daily medicine chart, one week</h3>
+          <p>Copy each medicine from the list above. One row for each time of day it is taken. Tick the box when it is done, not before.</p>
+          <p class="nl-hc-only">Name: ______________________________ Week of: ________________</p>
+          <table class="nl-hc-week">
+            <thead><tr><th scope="col">Medicine and dose</th><th scope="col">Time</th><th scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th></tr></thead>
+            <tbody>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <p class="nl-hc-only nl-hc-foot">www.nestlonger.com/guides/medication-list/</p>
+          <div class="nl-plan-cta-btns" hidden>
+            <button type="button" class="nl-btn nl-btn-ghost" data-print="doses">Print the week</button>
+          </div>
+        </section>
+        <p>The questions come from the National Institute on Aging’s pages on <a href="https://www.nia.nih.gov/health/medical-care-and-appointments/how-prepare-doctors-appointment">getting ready for a visit</a><sup><a href="#src-10">[10]</a></sup> and <a href="https://www.nia.nih.gov/health/medical-care-and-appointments/what-do-i-need-tell-doctor">what to tell the doctor</a>,<sup><a href="#src-11">[11]</a></sup> and from the CDC on <a href="https://www.cdc.gov/family-health-history/about/index.html">family health history</a>.<sup><a href="#src-12">[12]</a></sup></p>
+        <aside class="nl-post-cta nl-plan-start" data-plan="mid" data-src="guide-medication-list" aria-label="Start a free plan">
+          <div class="nl-post-cta-h">Who are you asking about?</div>
+          <div class="nl-start-tiles">
+            <a class="nl-start-tile" href="../../start/?src=guide-medication-list&amp;who=mom">My mom</a>
+            <a class="nl-start-tile" href="../../start/?src=guide-medication-list&amp;who=dad">My dad</a>
+            <a class="nl-start-tile" href="../../start/?src=guide-medication-list&amp;who=both">Both my parents</a>
+            <a class="nl-start-tile" href="../../start/?src=guide-medication-list&amp;who=self">Myself</a>
+            <a class="nl-start-tile" href="../../start/?src=guide-medication-list&amp;who=other">Someone else in my family</a>
+          </div>
+          <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
+        </aside>
 
         <h2 id="how">How to fill it in</h2>
         <ol>
@@ -459,6 +539,9 @@
           <li id="src-7"><a href="https://www.hopkintonma.gov/departments/senior_services_(coa__senior_center)/outreach_and_social_services.php">Town of Hopkinton, "Outreach and Social Services", hopkintonma.gov</a>, read December 23, 2026.</li>
           <li id="src-8"><a href="https://collections.nlm.nih.gov/master/borndig/101723859/200503_19.pdf">Pennsylvania Patient Safety Authority, Patient Safety Advisory on error-prone abbreviations, March 2005 (PDF), collections.nlm.nih.gov</a>, read December 25, 2026.</li>
           <li id="src-9"><a href="https://www.reginfo.gov/public/do/DownloadDocument?objectID=30972401">“Glossary of Prescribed Medicine Abbreviations”, August 4, 2005 (PDF), posted on reginfo.gov</a>, read December 25, 2026.</li>
+          <li id="src-10"><a href="https://www.nia.nih.gov/health/medical-care-and-appointments/how-prepare-doctors-appointment">National Institute on Aging, "How To Prepare for a Doctor's Appointment", nia.nih.gov</a>, content reviewed February 3, 2020, read December 25, 2026.</li>
+          <li id="src-11"><a href="https://www.nia.nih.gov/health/medical-care-and-appointments/what-do-i-need-tell-doctor">National Institute on Aging, "What Do I Need to Tell the Doctor?", nia.nih.gov</a>, content reviewed February 3, 2020, read December 25, 2026.</li>
+          <li id="src-12"><a href="https://www.cdc.gov/family-health-history/about/index.html">Centers for Disease Control and Prevention, "About Family Health History", cdc.gov</a>, September 24, 2024, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-medication-list" aria-label="Start a free plan">
@@ -548,6 +631,8 @@
         return s.meds.length;
       }
       function print(kind) {
+        each(document, '.is-printing', function (s) { s.classList.remove('is-printing'); });
+        body.classList.remove('nl-hc-print');
         body.classList.toggle('nl-ml-wallet', kind === 'wallet');
         var n = lay();
         if (window.gtag) gtag('event', 'medicine_list_print', { kind: kind, medicines: n });
@@ -579,6 +664,27 @@
       fill(kept);
       body.classList.add('nl-ml-on');
       form.hidden = false;
+    })();
+
+    // The history form and the week chart: blank sheets, one printed at a time.
+    (function () {
+      var body = document.body;
+      function clear() {
+        body.classList.remove('nl-hc-print', 'nl-ml-wallet');
+        [].forEach.call(document.querySelectorAll('.is-printing'), function (s) { s.classList.remove('is-printing'); });
+      }
+      [].forEach.call(document.querySelectorAll('[data-print]'), function (b) {
+        b.parentNode.hidden = false;
+        b.addEventListener('click', function () {
+          var name = b.getAttribute('data-print');
+          clear();
+          document.getElementById('sheet-' + name).classList.add('is-printing');
+          body.classList.add('nl-hc-print');
+          if (window.gtag) gtag('event', 'sheet_print', { sheet: name });
+          window.print();
+        });
+      });
+      window.addEventListener('afterprint', clear);
     })();
   </script>
 
