@@ -146,6 +146,7 @@
     var look = null;                    // the look back that is open: nothing in it is sent before Save
 
     var demo = null;                    // the example page, when it is open: who was signed in before it, and how it was opened
+    var round = null;                   // going through the list: the to-dos it started with, where it is, and what changed
     var me = null, F = null;            // what the server last said, and the page open now
     var tab = 'todo', open = 0, form = ''; // the tab, the to-do that is open, the form that is open
 
@@ -355,6 +356,7 @@
     function show(r) {
       me = r; F = r.family || null;
       if (look && (!F || F.id !== look.family)) look = null;
+      if (round && (!F || F.id !== round.family)) round = null;
       if (F) draw(); else start();
     }
 
@@ -533,9 +535,11 @@
     // ---------- to do ----------
     function todoTab() {
       if (look) return look.step === 1 ? lookChanges() : lookMoves();
+      if (round) return roundScreen();
       var out = [newsBox(), remindBox(), waitBox()];
       if (form === 'task') out.push(taskForm());
       else out.push(el('p', { 'class': 'nl-fam-add' }, [button('Add a to-do', function () { openForm('task'); }, 'nl-btn nl-btn-primary')]));
+      if (form !== 'task' && canGo()) out.push(el('p', { 'class': 'nl-fam-add' }, [button(TOGETHER, startRound, 'nl-link-btn')]));
       var todo = F.tasks.filter(function (t) { return !t.done_at; });
       if (!todo.length) out.push(el('p', { 'class': 'nl-form-lede', text: F.tasks.length ? 'Everything here is done.' : 'Nothing here yet. Add the first thing that needs doing, or pick from the ideas below.' }));
       PHASES.forEach(function (p) {
@@ -680,6 +684,7 @@
         t.detail ? el('p', { 'class': 'nl-fam-text', text: t.detail }) : null,
         isLook(t) ? (t.done_at ? null : el('p', {}, [button('Start the look back', function () { startLook(t); }, 'nl-btn nl-btn-ghost')]))
           : t.href ? el('p', {}, [el('a', { 'class': 'nl-plan-step-link', href: t.href, target: '_blank', rel: 'noopener', text: 'Read the guide' })]) : null,
+        !t.done_at && t.title === AGREE && canGo() ? el('p', {}, [button(TOGETHER, startRound, 'nl-btn nl-btn-ghost')]) : null,
         t.done_at ? null : el('div', { 'class': 'nl-field-row' }, [field('Who has it?', owner), field('When?', phase)]),
         t.done_at ? null : field('Date', due),
         // The look back sets its own next one, a year on.
@@ -690,6 +695,110 @@
         el('div', { 'class': 'nl-fam-btns' }, [button('Change the words', function () { openForm('edit'); }, 'nl-link-btn'),
           twoTap('Remove', 'Yes, remove it and its notes', function (b) { act('task', { id: t.id, remove: true }, b, function () { open = 0; }); })])
       ].filter(Boolean);
+    }
+
+    // ---------- going through the list together ----------
+    var TOGETHER = 'Go through the list together', AGREE = 'Agree who does what';
+    // Nobody has it, then late, then the rest under Now, each in the page's own order.
+    function toSettle() {
+      var all = [];
+      PHASES.forEach(function (p) { all = all.concat(todos().filter(function (t) { return t.phase === p[0] && !isLook(t); }).sort(byDate)); });
+      function late(t) { return t.due && t.due < today(); }
+      return all.filter(function (t) { return !t.owner_id; })
+        .concat(all.filter(function (t) { return t.owner_id && late(t); }), all.filter(function (t) { return t.owner_id && !late(t) && t.phase === 'now'; }));
+    }
+    function canGo() { return !demo && toSettle().length > 1; }
+    function startRound() {
+      round = { family: F.id, ids: toSettle().map(function (t) { return t.id; }), at: 0, typed: {}, did: [] };
+      open = 0; roundDraw();
+    }
+    function roundDraw() {
+      form = ''; draw();
+      var h = document.getElementById('nl-fam-round');
+      if (h) { h.focus({ preventScroll: true }); scrollTo(0, 0); }
+    }
+    // The page is read again before each to-do. When that fails, what is here already will do.
+    function roundOn(to, then) {
+      return call('me?family=' + round.family).catch(function () { return {}; }).then(function (r) {
+        if (r.signed_out) return signIn(r.error);
+        round.at = to; round.typed = {};
+        if (r.families) { me = r; F = r.family || null; if (!F || F.id !== round.family) return show(r); }
+        roundDraw(); if (then) then();
+      });
+    }
+    function roundScreen() {
+      var t;
+      // Passed over: removed or ticked off since the start.
+      while (round.at < round.ids.length && !(t = todos().filter(function (x) { return x.id === round.ids[round.at]; })[0])) { round.at++; round.typed = {}; }
+      if (!t) return roundEnd();
+      var typed = round.typed, had = { owner_id: t.owner_id ? String(t.owner_id) : '', phase: t.phase, due: t.due || '' };
+      function keep(name, box) {
+        box.value = name in typed ? typed[name] : had[name];
+        ['input', 'change'].forEach(function (e) { box.addEventListener(e, function () { typed[name] = box.value; }); });
+        return box;
+      }
+      var owner = keep('owner_id', select(owners(), '')), phase = keep('phase', select(PHASES, 'now')), due = keep('due', input({ type: 'date' }));
+      function next() { btns.forEach(function (b) { b.disabled = true; }); return roundOn(round.at + 1); }
+      function send(body, note) {
+        btns.forEach(function (b) { b.disabled = true; }); tell('');
+        function stay(text) { btns.forEach(function (b) { b.disabled = false; }); tell(text, true); }
+        return call('task', Object.assign({ id: t.id, family: round.family }, body)).then(function (r) {
+          if (r.signed_out) return signIn(r.error);
+          if (r.error) return stay(r.error);
+          if (!r.said) round.did.push(note);
+          return roundOn(round.at + 1, function () { if (r.said) tell(r.said, true); });
+        }).catch(function () { stay(OOPS); });
+      }
+      var save = submit('Save and go on'), btns = [save,
+        button('It’s done', function () { send({ done: true, seen: t.due }, { title: t.title, done: true }); }),
+        button('Skip', function () { tell(''); next(); }, 'nl-link-btn'),
+        button('Stop here', function () { tell(''); round.at = round.ids.length; roundDraw(); }, 'nl-link-btn')];
+      var why = !t.owner_id ? 'Nobody has this yet' : t.due && t.due < today() ? 'Was due ' + day(t.due) : t.owner_id === F.me ? 'You have this' : whose(t.owner_id) + ' has this';
+      return [el('h2', { 'class': 'nl-fam-h', id: 'nl-fam-round', tabindex: '-1', text: TOGETHER }),
+        el('p', { 'class': 'nl-fam-meta', text: (round.at + 1) + ' of ' + round.ids.length + ' · ' + why }),
+        el('h3', { 'class': 'nl-fam-h3 nl-fam-one', text: t.title }),
+        t.detail ? el('p', { 'class': 'nl-fam-text', text: t.detail }) : null,
+        t.href ? el('p', { 'class': 'nl-fam-text' }, [el('a', { 'class': 'nl-plan-step-link', href: t.href, target: '_blank', rel: 'noopener', text: 'Read the guide' })]) : null,
+        formOf([field('Who has it?', owner), field('When?', phase), field('Date (optional)', due), el('div', { 'class': 'nl-fam-btns' }, btns)], function () {
+          var b = {}, now = { owner_id: owner.value, phase: phase.value, due: due.value };
+          Object.keys(now).forEach(function (k) { if (now[k] !== had[k]) b[k] = now[k]; });
+          if (!Object.keys(b).length) { tell(''); return next(); }
+          send(b, { title: t.title, owner: b.owner_id, due: b.due });
+        })];
+    }
+    function roundNote() {
+      function named(id) { var m = member(Number(id)); return m ? m.name : ''; }
+      var parts = [], did = round.did, given = did.filter(function (d) { return d.owner; });
+      F.members.forEach(function (m) { parts.push([m.name + ' has', given.filter(function (d) { return Number(d.owner) === m.id; })]); });
+      parts.push(['Nobody has', did.filter(function (d) { return d.owner === ''; })], ['New date', did.filter(function (d) { return d.due; }), true], ['Done', did.filter(function (d) { return d.done; })]);
+      var text = 'Went through the list together.', any = false;
+      // Cut at the last whole to-do that fits in a note.
+      parts.every(function (p) {
+        return p[1].every(function (d, i) {
+          var more = (i ? text.replace(/\.$/, '') + '; ' : text + ' ' + p[0] + ': ') + (p[2] ? d.title + ', ' + day(d.due) : d.title.replace(/\.$/, '')) + '.';
+          if (more.length > 2000) return false;
+          text = more; any = true;
+          return true;
+        });
+      });
+      return any ? text : '';
+    }
+    function roundEnd() {
+      function out() { round = null; tell(''); draw(); scrollTo(0, 0); }
+      var all = todos(), counts = F.members.map(function (m) { return [m.id === F.me ? 'you have' : m.name + ' has', all.filter(function (t) { return t.owner_id === m.id; }).length]; })
+        .sort(function (a, b) { return (b[0] === 'you have') - (a[0] === 'you have'); })
+        .concat([['nobody has', all.filter(function (t) { return !t.owner_id; }).length]]).filter(function (c) { return c[1]; }).map(function (c) { return c.join(' '); }).join(', ');
+      if (round.note === undefined) round.note = roundNote();
+      var head = [el('h2', { 'class': 'nl-fam-h', id: 'nl-fam-round', tabindex: '-1', text: 'That’s the list.' }),
+        el('p', { 'class': 'nl-form-lede', text: counts ? counts.charAt(0).toUpperCase() + counts.slice(1) + '.' : 'Everything here is done.' })];
+      if (!round.did.length || !roundNote()) return head.concat(el('p', {}, [button('Back to the page', out, 'nl-btn nl-btn-primary')]));
+      var note = area(round.note, 2000, 4);
+      note.addEventListener('input', function () { round.note = note.value; });
+      return head.concat(el('h2', { 'class': 'nl-fam-h', text: 'The note for your family' }), formOf([field('Change it if you like.', note),
+        el('div', { 'class': 'nl-fam-btns' }, [submit('Post the note'), button('No note', out, 'nl-link-btn')])], function (btn) {
+        if (!note.value.trim()) return out();
+        act('note', { body: note.value }, btn, function () { round = null; }).then(function () { if (!round) scrollTo(0, 0); });
+      }));
     }
 
     // ---------- the yearly look back ----------
