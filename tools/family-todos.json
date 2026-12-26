@@ -2,6 +2,7 @@
   "about": "One to-do a page offers for the family page (tools/build-family-todos.py). phase: now, next or later. pro: one of the family page's experts, or empty. href only where the job has its own tool.",
   "none": ["guides/coming-home-from-the-hospital/index.html"],
   "pages": {
+    "guides/adult-day-programs-massachusetts/index.html": {"name": "the adult day guide", "title": "Visit an adult day program near us", "phase": "next", "pro": ""},
     "guides/adult-foster-care-massachusetts/index.html": {"name": "the adult foster care guide", "title": "Ask if adult foster care fits", "phase": "next", "pro": "benefits specialist"},
     "guides/assisted-living-cost-massachusetts/index.html": {"name": "the assisted living cost guide", "title": "Price assisted living near us", "phase": "next", "pro": ""},
     "guides/assisted-living-or-care-at-home/index.html": {"name": "the assisted living or care at home guide", "title": "Compare assisted living with care at home", "phase": "next", "pro": "care manager"},
