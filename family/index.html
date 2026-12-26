@@ -9,8 +9,9 @@
   <link rel="canonical" href="https://www.nestlonger.com/family/" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="preload" href="/assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/styles.css?v=1ab2b1898b" />
+  <link rel="stylesheet" href="/assets/styles.css?v=58d539426f" />
 
+  <style>@page { size: letter; margin: 0.5in; }</style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -60,6 +61,7 @@
     <div class="nl-form-inner">
       <div id="nl-fam-app"><p class="nl-form-lede">Loading...</p></div>
       <p class="nl-start-err nl-fam-say" id="nl-fam-say" role="status"></p>
+      <div class="nl-fam-sheet" id="nl-fam-sheet"></div>
       <noscript><p class="nl-form-lede">Your family page needs JavaScript. Turn it on in your browser, then open this page again.</p></noscript>
     </div>
   </section>
@@ -69,6 +71,7 @@
   (function () {
     var app = document.getElementById('nl-fam-app');
     var say = document.getElementById('nl-fam-say');
+    var paper = document.getElementById('nl-fam-sheet'); // what prints: never on the screen
     var OOPS = 'Something went wrong. Please try again.';
     var token = window.nlFamilyLink;
     var TABS = [['todo', 'To do'], ['people', 'People'], ['notes', 'Notes'], ['family', 'Family']];
@@ -159,7 +162,7 @@
       var s = el('select', { 'class': 'nl-select' }, options.map(function (o) { return el('option', { value: o[0], text: o[1] }); }));
       s.value = value; return s;
     }
-    function put(kids) { app.textContent = ''; kids.forEach(function (k) { if (k) app.appendChild(k); }); }
+    function put(kids) { noSheet(); app.textContent = ''; kids.forEach(function (k) { if (k) app.appendChild(k); }); }
     function day(iso, year) {
       var d = new Date(iso.length === 10 ? iso + 'T12:00:00' : iso);
       return d.toLocaleDateString('en-US', year || d.getFullYear() !== new Date().getFullYear() ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' });
@@ -332,11 +335,56 @@
       put([
         el('h1', { 'class': 'nl-form-h1', text: F.title }),
         el('p', { 'class': 'nl-start-note nl-fam-who' }, [list, others.length === 1 && tab !== 'family' ? ' ' : null,
-          others.length === 1 && tab !== 'family' ? button('Invite someone', function () { tab = 'family'; openForm('invite'); }, 'nl-link-btn') : null]),
+          others.length === 1 && tab !== 'family' ? button('Invite someone', function () { tab = 'family'; openForm('invite'); }, 'nl-link-btn') : null,
+          printable().length ? ' ' : null, printable().length ? button('Print this page', function () { openForm('print'); }, 'nl-link-btn') : null]),
+        form === 'print' ? printForm() : null,
         el('nav', { 'class': 'nl-fam-tabs', 'aria-label': 'Parts of this page' }, TABS.map(function (t) {
           return el('button', { type: 'button', 'aria-current': t[0] === tab ? 'page' : null, text: t[1], on: { click: function () { tab = t[0]; form = ''; tell(''); draw(); } } });
         }))
       ].concat(body));
+      sheet(['people', 'todo']);
+    }
+
+    // ---------- on paper ----------
+    function todos() { return F.tasks.filter(function (t) { return !t.done_at; }); }
+    // The parts with something in them.
+    function printable() {
+      return [['people', 'People', F.people], ['todo', 'To-dos', todos()], ['notes', 'Notes', F.notes]].filter(function (p) { return p[2].length; });
+    }
+    function printForm() {
+      var parts = printable(), boxes = parts.map(function () { var b = el('input', { type: 'checkbox' }); b.checked = true; return b; });
+      return formOf([
+        el('fieldset', { 'class': 'nl-ch-asks' }, [el('legend', { 'class': 'nl-label', text: 'What goes on the sheet?' })]
+          .concat(parts.map(function (p, i) { return el('label', { 'class': 'nl-check' }, [boxes[i], el('span', { text: p[1] })]); }),
+            F.notes.length ? el('p', { 'class': 'nl-field-help', text: 'Notes can be private. Leave them off if the sheet goes on the fridge.' }) : null)),
+        el('div', { 'class': 'nl-fam-btns' }, [submit('Print'), cancel()])
+      ], function () {
+        var on = parts.filter(function (p, i) { return boxes[i].checked; }).map(function (p) { return p[0]; });
+        if (!on.length) { tell('Tick at least one.', true); return; }
+        tell(''); sheet(on); window.print();
+      });
+    }
+    // The browser's own Print never asked about the notes, so it gets the sheet without them.
+    // Put back at the next touch or key, not at afterprint: a phone can send that before its preview is drawn.
+    ['pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, function () { if (F && paper.firstChild) sheet(['people', 'todo']); }, true); });
+    function noSheet() { paper.textContent = ''; document.body.classList.remove('nl-fam-paper'); }
+    function sheet(on) {
+      noSheet();
+      if (!printable().length) return;
+      function rows(list) { return el('table', {}, [el('tbody', {}, list.map(function (r) { return el('tr', {}, r.map(function (c) { return el('td', c.box ? { 'class': 'nl-fam-box' } : c.tel ? { 'class': 'nl-fam-tel' } : {}, [c.box || c.tel || c]); })); }))]); }
+      function part(title, list) { if (list.length) { paper.appendChild(el('h2', { text: title })); paper.appendChild(rows(list)); } }
+      function named(id) { var m = member(id); return m ? m.name : 'Nobody yet'; }
+      paper.appendChild(el('h1', { text: F.title }));
+      paper.appendChild(el('p', { text: 'Printed ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + ', by ' + named(F.me) + '. The newest copy is at www.nestlonger.com/family/' }));
+      if (on.indexOf('people') > -1) part('Who to call', F.people.map(function (p) { return [el('strong', { text: p.name }), roleName(p.role), { tel: p.phone || ' ' }, p.about || '']; }));
+      if (on.indexOf('todo') > -1) PHASES.forEach(function (ph) {
+        part(ph[0] === 'now' ? 'To do now' : ph[1], todos().filter(function (t) { return t.phase === ph[0]; }).sort(byDate).map(function (t) { return [{ box: el('span') }, t.title, named(t.owner_id), { tel: t.due ? day(t.due) : ' ' }]; }));
+      });
+      if (on.indexOf('notes') > -1) part('Latest notes', F.notes.slice().sort(function (a, b) { return a.created_at < b.created_at ? 1 : -1; }).slice(0, 10).map(function (n) {
+        var t = F.tasks.filter(function (x) { return x.id === n.task_id; })[0];
+        return [{ tel: day(n.created_at) }, n.author, el('div', { 'class': 'nl-fam-words', text: (t ? 'On “' + t.title + '”: ' : '') + n.body })];
+      }));
+      document.body.classList.add('nl-fam-paper');
     }
 
     // ---------- to do ----------
@@ -348,7 +396,7 @@
       if (!todo.length) out.push(el('p', { 'class': 'nl-form-lede', text: F.tasks.length ? 'Everything here is done.' : 'Nothing here yet. Add the first thing that needs doing, or pick from the ideas below.' }));
       PHASES.forEach(function (p) {
         var some = todo.filter(function (t) { return t.phase === p[0]; });
-        some.sort(function (a, b) { return (a.due || '9999') < (b.due || '9999') ? -1 : (a.due || '9999') > (b.due || '9999') ? 1 : a.id - b.id; });
+        some.sort(byDate);
         if (some.length) out.push(el('h2', { 'class': 'nl-fam-h', text: p[1] }), el('ul', { 'class': 'nl-plan-steps nl-plan-steps--tick' }, some.map(taskItem)));
       });
       var done = F.tasks.filter(function (t) { return t.done_at; }).sort(function (a, b) { return a.done_at < b.done_at ? 1 : -1; });
@@ -357,6 +405,7 @@
       if (left.length) out.push(fold('Ideas for the long run', 'ideas', [el('p', { 'class': 'nl-start-note', text: 'Ready-made to-dos. Add the ones that fit; you can change them after.' })].concat(ideas(left))));
       return out;
     }
+    function byDate(a, b) { return (a.due || '9999') < (b.due || '9999') ? -1 : (a.due || '9999') > (b.due || '9999') ? 1 : a.id - b.id; }
     var folds = {};
     function fold(title, key, kids) {
       var d = el('details', { 'class': 'nl-fam-fold', open: !!folds[key] }, [el('summary', { text: title })].concat(kids));

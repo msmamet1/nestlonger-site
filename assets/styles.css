@@ -2352,6 +2352,22 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-fam-end .nl-link-btn { margin: 0; padding: 10px 0; }
 
 .nl-ch-asks[hidden] { display: none; }
+/* The sheet for the fridge: "Print this page", or the browser's own Print. */
+.nl-fam-sheet { display: none; }
+@media print {
+  .nl-fam-paper .nl-form-inner > :not(.nl-fam-sheet) { display: none !important; }
+  .nl-fam-paper .nl-fam-sheet { display: block; font-size: 10.5pt; line-height: 1.35; }
+  .nl-fam-sheet h1 { margin: 0; font-size: 19pt; line-height: 1.2; }
+  .nl-fam-sheet p { margin: 3pt 0 0; font-size: 9pt; }
+  .nl-fam-sheet h2 { margin: 13pt 0 3pt; padding-bottom: 3pt; border-bottom: 1pt solid black; font-size: 12.5pt; break-after: avoid; }
+  .nl-fam-sheet table { width: 100%; border-collapse: collapse; }
+  .nl-fam-sheet tr { break-inside: avoid; }
+  .nl-fam-sheet td { padding: 4pt 12pt 4pt 0; border-bottom: 0.5pt solid #999; vertical-align: top; overflow-wrap: anywhere; }
+  .nl-fam-sheet .nl-fam-tel { white-space: nowrap; overflow-wrap: normal; }
+  .nl-fam-sheet .nl-fam-box { width: 20pt; padding-right: 0; }
+  .nl-fam-box span { display: block; width: 10pt; height: 10pt; margin-top: 1.5pt; border: 0.75pt solid black; }
+  .nl-fam-words { white-space: pre-wrap; }
+}
 
 /* ===== COMING HOME LIST ===== */
 .nl-ch-form { margin: 0 0 var(--nl-space-xl); }
