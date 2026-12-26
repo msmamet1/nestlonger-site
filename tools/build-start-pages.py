@@ -74,7 +74,7 @@ NOINDEX = re.compile(r'<meta[^>]+name="robots"[^>]*content="[^"]*noindex', re.I)
 
 def plain(fragment):
     t = re.sub(r"<!--.*?-->", "", fragment, flags=re.S)
-    t = re.sub(r"<sup>.*?</sup>", "", t, flags=re.S)  # footnote numbers
+    t = re.sub(r"<sup[^>]*>.*?</sup>", "", t, flags=re.S)  # footnote numbers
     t = re.sub(r"</?(?:a|strong|em|b|i|span)\b[^>]*>", "", t)
     t = re.sub(r"<[^>]+>", " ", t)
     return html.unescape(re.sub(r"\s+", " ", t)).strip()

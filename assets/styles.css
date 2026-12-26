@@ -134,9 +134,8 @@ a { color: var(--nl-sage); text-decoration: none; }
 }
 /* The number after a fact is small, so it takes room to press without moving its line. */
 main sup > a[href^="#"] { padding: 7px 6px; margin: 0 -6px; }
-main sup + sup { margin-left: 11px; }
+main .nl-mark-next { margin-left: 11px; }
 :where(main) :is(td, th) > a:where(:not(.nl-btn)) { padding: 4px; margin: 0 -4px; }
-main :is(td, th) > a + sup { margin-left: 9px; }
 /* Words for a screen reader only. */
 .nl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 img { display: block; max-width: 100%; }
@@ -1129,6 +1128,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-row-h { margin: 0 0 12px; font-size: var(--nl-type-h4); font-weight: 600; line-height: 1.35; }
 .nl-row-p { max-width: 640px; margin: 0 0 16px; line-height: 1.7; color: var(--nl-mid); }
 .nl-row-a > :last-child { margin-bottom: 0; }
+/* A topic of questions: each question in it is a step smaller than the topic. */
+.nl-faq-group > .nl-row-a { padding: 0 0 20px; }
+.nl-faq-group .nl-faq-item:last-child { border-bottom: 0; }
+.nl-faq-group .nl-faq-q { font-family: var(--nl-font-sans); font-size: var(--nl-type-body); font-weight: 500; letter-spacing: 0; }
+.nl-post-body :is(.nl-faq-q, .nl-row-q) { margin: 0; } /* or a guide's heading space pushes the question under its button */
+.nl-post-body .nl-row-q { font-family: var(--nl-font-serif); }
 .nl-row-a .nl-post-body { margin: 24px 0 32px; }
 .nl-row-a .nl-steps { margin-top: 28px; }
 /* Each question is a native <details>, closed on load, so a long list reads as

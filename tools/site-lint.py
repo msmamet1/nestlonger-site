@@ -26,6 +26,9 @@ SKIP_DIRS = {'.git', '.github', 'tools', 'worker', 'node_modules'}
 LD = re.compile(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', re.S | re.I)
 REF = re.compile(r'''<(?:a|link|img|script|source|iframe)\b[^>]*?\b(?:href|src)\s*=\s*["']([^"']+)["']''', re.I)
 EXTERNAL = re.compile(r'^(?:[a-z][a-z0-9+.-]*:|//)', re.I)  # http:, mailto:, tel:, data:, //host
+GROUP = re.compile(r'<details class="nl-row nl-faq-group">.*?<h3 class="nl-row-q">(.*?)</h3> <span class="nl-row-line">(\d+) questions</span>'
+                   r'(.*?)(?=<details class="nl-row nl-faq-group">|</section>|\Z)', re.S)
+MAX_LOOSE_QUESTIONS = 15  # a longer list is sorted into topics a reader can pick from
 SERVED_ELSEWHERE = ('api/',)  # the forms Worker answers /api/*
 
 
@@ -65,6 +68,15 @@ def main():
             except json.JSONDecodeError as e:
                 line = text.count('\n', 0, m.start(1)) + e.lineno
                 problems.append(f'{page}:{line}: JSON-LD block {i} does not parse: {e.msg}')
+        questions = text.count('<details class="nl-faq-item" id=')
+        if questions > MAX_LOOSE_QUESTIONS and 'nl-faq-group' not in text:
+            problems.append(f'{page}: {questions} questions in one list; over {MAX_LOOSE_QUESTIONS} they go under topic '
+                            'names (<details class="nl-row nl-faq-group">, as on paperwork.html)')
+        for name, said, body in GROUP.findall(text):
+            if body.count('<details class="nl-faq-item" id=') != int(said):
+                problems.append(f'{page}: topic "{name}" says {said} questions and holds another number')
+        if 'nl-faq-group' in text and questions != text.count('"@type": "Question"'):
+            problems.append(f'{page}: {questions} questions on the page, another number in its JSON-LD')
         seen = set()
         for m in REF.finditer(text):
             ref = m.group(1).strip()

@@ -448,6 +448,17 @@ def fix_sources(html):
     return LIST_RE.sub(fold, html, count=1)
 
 
+MARK_NEXT = '<sup class="nl-mark-next">'
+
+
+def fix_marks(html):
+    """A source mark that touches the mark before it, or a link in a table cell, is named so the
+    stylesheet can part the two. CSS alone can't tell: it skips the words between two marks. Retry-safe."""
+    html = html.replace(MARK_NEXT, "<sup>")
+    html = re.sub(r"</sup>(\s*)<sup>", lambda m: "</sup>" + m.group(1) + MARK_NEXT, html)
+    return re.sub(r"<t[dh]\b.*?</t[dh]>", lambda m: re.sub(r"</a><sup>", "</a>" + MARK_NEXT, m.group(0)), html, flags=re.S)
+
+
 def fix_track(html):
     """MENU and one TRACK block, just before </body>, after SOURCES on a page with numbered marks. Retry-safe."""
     html = MENU_RE.sub("", SOURCES_RE.sub("", TRACK_RE.sub("", html)))
@@ -480,7 +491,7 @@ def main():
             print(f"  skip (no Grab bars link): {path.relative_to(ROOT)}")
             continue
         page = path.relative_to(ROOT).as_posix()
-        new = fix_track(fix_sources(fix_end(fix_plan(fix_landmarks(fix_nav(fix_footer(html, page, prefix), page, prefix)), prefix), prefix)))
+        new = fix_track(fix_marks(fix_sources(fix_end(fix_plan(fix_landmarks(fix_nav(fix_footer(html, page, prefix), page, prefix)), prefix), prefix))))
         if new != html:
             path.write_text(new, encoding="utf-8")
             changed += 1
