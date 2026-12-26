@@ -2075,8 +2075,12 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-start-tile:focus-visible { outline: 2px solid var(--nl-sage); outline-offset: 2px; }
 /* The same tiles as links: the plan's first question inside another page. */
 .nl-plan-start { max-width: 720px; }
-.nl-plan-start .nl-start-tiles { margin: var(--nl-space-m) 0; }
-.nl-plan-start a.nl-start-tile { display: flex; align-items: center; color: var(--nl-charcoal); text-decoration: none; }
+.nl-plan-start .nl-start-tiles { display: flex; flex-wrap: wrap; margin: var(--nl-space-m) 0; }
+.nl-plan-start a.nl-start-tile { display: flex; align-items: center; min-height: 44px; padding: var(--nl-space-s) var(--nl-space-m); color: var(--nl-charcoal); text-decoration: none; }
+/* The end of a page that has asked already (tools/sync-shared-links.py): the plan button, and a to-do for the family page. */
+.nl-next-step { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-s) var(--nl-space-l); max-width: 720px; margin: var(--nl-space-xl) 0 0; }
+.nl-next-step .nl-link-btn { min-height: 44px; margin: 0; text-align: left; }
+.nl-section-inner > .nl-next-step { margin-top: 0; }
 .nl-plan-start p { margin: 0; }
 .nl-section-inner > .nl-plan-start:first-child { margin-top: 0; }
 .nl-start-tile.is-picked { border-color: var(--nl-sage); background: var(--nl-sage-light); }
@@ -2339,13 +2343,12 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-plan-cta-btns .nl-fam-offer .nl-btn { width: 100%; }
 .nl-plan-family .nl-plan-cta-btns { margin-bottom: var(--nl-space-m); }
 .nl-ch-tools + .nl-fam-offer { margin: calc(-1 * var(--nl-space-s)) 0 var(--nl-space-l); }
-/* One to-do at the end of a guide (tools/build-family-todos.py), and "Save" beside a town page's numbers. */
-.nl-fam-ask { max-width: 720px; margin: var(--nl-space-xl) 0 0; }
-.nl-fam-ask p { margin: 0; }
-.nl-section-inner > .nl-fam-ask { margin-top: 0; }
+/* "Save" beside a town page's numbers. */
 .nl-fam-save { margin: -12px 0 -12px 12px; }
 .nl-post-body .nl-inshort > .nl-fam-save { display: block; margin: -4px 0 -12px; padding: 10px 0; font-size: var(--nl-type-small); text-align: left; }
-@media print { .nl-fam-offer, .nl-fam-ask, .nl-fam-save { display: none; } }
+@media print { .nl-fam-offer, .nl-next-step, .nl-fam-save { display: none; } }
+/* A closed list of sources still prints. */
+@media print { .nl-post-sources .nl-steps-fold::details-content { display: block; content-visibility: visible; } }
 .nl-fam-note > p { margin: 0; }
 .nl-fam-say .nl-link-btn { margin: 0 0 0 var(--nl-space-s); }
 .nl-fam-repeat .nl-field-help { margin: -10px 0 var(--nl-space-m); }

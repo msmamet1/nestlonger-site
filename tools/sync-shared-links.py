@@ -371,6 +371,47 @@ def fix_plan(html, prefix):
     return PLAN_RE.sub(fill, html)
 
 
+# The end of a page that has the plan block partway down: one button, and the family page's link where
+# tools/build-family-todos.py adds it. A page with the block only at its end keeps the block.
+NEXT_START, NEXT_END = "<!-- nl-next-step -->", "<!-- /nl-next-step -->"
+END_PLAN = re.compile(r'(?P<ind>[ \t]*)<aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="(?P<src>[^"]*)"[^>]*>.*?</aside>\n?', re.S)
+NEXT_BEFORE = re.compile(r'^([ \t]*)(?:<!-- nl-family-todo -->|<!-- nl-read-next -->|<(?:div|section)[^>]*class="nl-post-sources")', re.M)
+
+
+def fix_end(html, prefix):
+    """The one line in place of the second plan block, after the questions. Retry-safe."""
+    m = END_PLAN.search(html)
+    if not m or 'data-plan="mid"' not in html:
+        return html
+    rest = html[: m.start()] + html[m.end():]
+    if NEXT_START in rest:
+        return rest
+    spot = NEXT_BEFORE.search(rest)
+    at, i = (spot.start(), spot.group(1)) if spot else (m.start(), m.group("ind"))
+    block = (f'{i}{NEXT_START}\n{i}<div class="nl-next-step" data-plan="end">\n'
+             f'{i}  <a class="nl-btn nl-btn-primary" href="{prefix}start/?src={m.group("src")}">Get a free plan</a>\n'
+             f'{i}</div>\n{i}{NEXT_END}\n')
+    return rest[:at] + block + rest[at:]
+
+
+LIST_RE = re.compile(
+    r'(?P<head><(?:div|section)[^>]*class="nl-post-sources"[^>]*>\s*<h2[^>]*>[^<]*</h2>\n)(?P<between>(?:(?!</?(?:ol|details|section|div)\b).)*?)'
+    r'(?:[ \t]*<details class="nl-steps-fold">\s*<summary.*?</summary>\n)?'
+    r'(?P<ind>[ \t]*)(?P<list><ol[^>]*>.*?</ol>)(?:\s*</details>)?', re.S)
+
+
+def fix_sources(html):
+    """The list of sources closed behind a button that says how many. A mark still opens its own. Retry-safe."""
+    def fold(m):
+        i, n = m.group("ind"), m.group("list").count("<li")
+        name = "source" if n == 1 else f"{n} sources"
+        return (f'{m.group("head")}{m.group("between")}{i}<details class="nl-steps-fold">\n'
+                f'{i}  <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the {name}</span>'
+                f'<span class="nl-steps-fold-hide">Hide the {name}</span></summary>\n'
+                f'{i}{m.group("list")}\n{i}</details>')
+    return LIST_RE.sub(fold, html, count=1)
+
+
 def fix_track(html):
     """One TRACK block, just before </body>, after SOURCES on a page with numbered marks. Retry-safe."""
     html = SOURCES_RE.sub("", TRACK_RE.sub("", html))
@@ -403,7 +444,7 @@ def main():
             print(f"  skip (no Grab bars link): {path.relative_to(ROOT)}")
             continue
         page = path.relative_to(ROOT).as_posix()
-        new = fix_track(fix_plan(fix_landmarks(fix_nav(fix_footer(html, prefix), page, prefix)), prefix))
+        new = fix_track(fix_sources(fix_end(fix_plan(fix_landmarks(fix_nav(fix_footer(html, prefix), page, prefix)), prefix), prefix)))
         if new != html:
             path.write_text(new, encoding="utf-8")
             changed += 1

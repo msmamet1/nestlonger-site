@@ -4,7 +4,7 @@
 //     return { tasks: [{ title: 'Call', detail: '', href: '../grab-bars.html', pro: 'handyman' }], people: [] }; } })
 // gives a button to put on the page, or null where the browser keeps nothing. A to-do can carry
 // phase ('now', 'next', 'later') and due ('2027-01-04'); without a phase the first two are now.
-// Two kinds of page need no script of their own: the box tools/build-family-todos.py writes
+// Two kinds of page need no script of their own: the to-do tools/build-family-todos.py writes
 // (data-family-todo) and the phone numbers on the town pages (data-family-town, data-family-list).
 (function () {
   var KEY = 'nl_family_add', DAY = 864e5, store = null;
@@ -51,12 +51,14 @@
     }
     return box;
   }
-  // One to-do at the end of a guide or a main page. The box stays hidden where the browser keeps nothing.
+  // One to-do at the end of a guide or a main page. No link where the browser keeps nothing.
   function todo(box) {
-    var d = box.dataset, b = offer({ from: d.from, name: d.name, text: 'Add it to our family page', note: false, items: function () {
-      return { tasks: [{ title: d.familyTodo, href: d.href || location.pathname, phase: d.phase, pro: d.pro }] };
-    } });
-    if (b) { box.appendChild(b); box.hidden = false; }
+    var d = box.dataset, b = document.createElement('button');
+    b.type = 'button'; b.className = 'nl-link-btn'; b.textContent = 'Save this for later on our family page';
+    b.addEventListener('click', function () {
+      hand({ from: d.from, name: d.name, items: function () { return { tasks: [{ title: d.familyTodo, href: d.href || location.pathname, phase: d.phase, pro: d.pro }] }; } });
+    });
+    box.appendChild(b);
   }
   // A town page's numbers: one button for the two offices to call first, one for each agency in a list.
   function town(box) {

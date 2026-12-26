@@ -31,6 +31,8 @@ STAGED = re.compile(r'<meta[^>]+name="nl-release"[^>]*content="staged"', re.I)
 BLOCK = re.compile(r"[ \t]*<!-- nl-read-next -->.*?<!-- /nl-read-next -->\n", re.S)
 # Where the block goes: ahead of the first of these.
 BEFORE = re.compile(r'^([ \t]*)(?:<(?:div|section)[^>]*class="nl-post-sources"|<aside class="nl-post-cta nl-plan-start" data-plan="end")', re.M)
+# The one line that ends a page with the plan block partway down (tools/sync-shared-links.py) comes first.
+NEXT_STEP = "<!-- /nl-next-step -->\n"
 CRUMB = re.compile(r'<div class="nl-eyebrow"><a href="([^"]+)"')
 
 
@@ -122,6 +124,9 @@ def last_block(page, raw):
 def place(raw, block):
     """The page with this block and no other, or None when it has nowhere to go."""
     raw = BLOCK.sub("", raw)
+    if NEXT_STEP in raw:
+        at = raw.index(NEXT_STEP) + len(NEXT_STEP)
+        return raw[:at] + block + raw[at:]
     spot = BEFORE.search(raw)
     if spot:
         return raw[: spot.start()] + block + raw[spot.start():]

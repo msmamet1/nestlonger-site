@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Write the "Not today? Give it a name and a date." box: one to-do a reader can put on their family page.
+"""Write the to-do behind "Save this for later on our family page", one for each page in the list.
 
-The to-dos are in tools/family-todos.json, by page. This script puts the box in the page right before
-"Read next" and rewrites the one it finds, so nobody edits it by hand. A second run changes no byte.
-assets/family-add.js adds the button and shows the box; without JavaScript it stays hidden.
+The to-dos are in tools/family-todos.json, by page. This script puts them on the line that ends the page
+(nl-next-step, written by tools/sync-shared-links.py), so nobody edits it by hand. A second run changes
+no byte. assets/family-add.js adds the link; without JavaScript there is only the plan button.
 
 The same to-dos also go under "Ideas for the long run" in family/index.html, between two markers:
 one for each page that is live and whose title the family page's own list doesn't have. "same" in
 the file names two titles for one job; the family page's own stays.
 
-A page in the list that does not exist, or has no "Read next" to go before, is an error, and the
+A page in the list that does not exist, or has no such line, is an error, and the
 script exits 1 after writing the others. A live guide with no line, other than the ones under
-"none", is a warning. A page taken off the list loses its box.
+"none", is a warning. A page taken off the list loses its to-do.
 
 Run by tools/build-sitemap.py after tools/build-read-next.py.
 """
@@ -26,30 +26,33 @@ ROOT = Path(__file__).resolve().parent.parent
 LIST = ROOT / "tools" / "family-todos.json"
 SCRIPT = ROOT / "assets" / "family-add.js"
 NOINDEX = re.compile(r'<meta[^>]+name="robots"[^>]*content="[^"]*noindex', re.I)
-BLOCK = re.compile(r"[ \t]*<!-- nl-family-todo -->.*?<!-- /nl-family-todo -->\n", re.S)
-BEFORE = re.compile(r"^([ \t]*)<!-- nl-read-next -->", re.M)
+BLOCK = re.compile(r"[ \t]*<!-- nl-family-todo -->.*?<!-- /nl-family-todo -->\n", re.S)  # the box this used to be
+STEP = re.compile(r'(?P<ind>[ \t]*)<div class="nl-next-step"[^>]*>(?P<body>.*?</div>\n)(?:[ \t]*<script[^>]*></script>\n)?(?P<end>[ \t]*<!-- /nl-next-step -->)', re.S)
 PHASES = {"now", "next", "later"}
 FAMILY = ROOT / "family" / "index.html"
 IDEAS = re.compile(r"([ \t]*)// nl-family-ideas \(tools/build-family-todos\.py\)\n.*?// /nl-family-ideas\n", re.S)
 PARTS = ("The home", "The money", "The care", "The paperwork")
 
 
-def write_block(page, item, version, indent):
+def attributes(page, item):
     def attr(value):
         return html.escape(value, quote=True)
     # The name GA4 gets: the guide's folder, or the page's file name.
     path = Path(page)
     source = path.parent.name if path.name == "index.html" else path.stem
     href = f' data-href="{attr(item["href"])}"' if item.get("href") else ""
-    return (f"{indent}<!-- nl-family-todo -->\n"
-            f'{indent}<aside class="nl-start-carried nl-fam-ask" aria-label="Add this to your family page" hidden\n'
-            f'{indent}  data-family-todo="{attr(item["title"])}" data-phase="{item["phase"]}" data-pro="{attr(item.get("pro", ""))}"\n'
-            f'{indent}  data-from="{attr(source)}" data-name="{attr(item["name"])}"{href}>\n'
-            f"{indent}  <p><strong>Not today? Give it a name and a date.</strong></p>\n"
-            f"{indent}  <p>It goes on your private family page as “{html.escape(item['title'], quote=False)}”, where a brother or sister can take it.</p>\n"
-            f"{indent}</aside>\n"
-            f'{indent}<script src="{"../" * page.count("/")}assets/family-add.js?v={version}" defer></script>\n'
-            f"{indent}<!-- /nl-family-todo -->\n")
+    return (f' data-family-todo="{attr(item["title"])}" data-phase="{item["phase"]}" data-pro="{attr(item.get("pro", ""))}"'
+            f' data-from="{attr(source)}" data-name="{attr(item["name"])}"{href}')
+
+
+def with_todo(raw, page, item, version):
+    """The page's next step line with this to-do on it, or with none. None when the page has no such line."""
+    m = STEP.search(raw)
+    if not m:
+        return None if item else raw
+    script = f'{m.group("ind")}<script src="{"../" * page.count("/")}assets/family-add.js?v={version}" defer></script>\n' if item else ""
+    return (raw[: m.start()] + m.group("ind") + '<div class="nl-next-step" data-plan="end"' + (attributes(page, item) if item else "") + ">"
+            + m.group("body") + script + m.group("end") + raw[m.end():])
 
 
 def write_ideas(data):
@@ -101,15 +104,12 @@ def main():
             print(f"::error::family to-dos: {page} is in tools/family-todos.json and does not exist")
             continue
         raw = path.read_text(encoding="utf-8")
-        new = BLOCK.sub("", raw)
-        if item:
-            spot = BEFORE.search(new)
-            if not spot or item["phase"] not in PHASES:
-                errors += 1
-                print(f"::error::family to-dos: {page} has no Read next to go before, or an unknown phase")
-                continue
-            new = new[: spot.start()] + write_block(page, item, version, spot.group(1)) + new[spot.start():]
-        elif re.fullmatch(r"guides/[^/]+/index\.html", page) and page not in data["none"] and not NOINDEX.search(raw):
+        new = with_todo(BLOCK.sub("", raw), page, item, version)
+        if new is None or item and item["phase"] not in PHASES:
+            errors += 1
+            print(f"::error::family to-dos: {page} has no next step line, or an unknown phase")
+            continue
+        if not item and re.fullmatch(r"guides/[^/]+/index\.html", page) and page not in data["none"] and not NOINDEX.search(raw):
             print(f"::warning::family to-dos: {page} is live and has no line in tools/family-todos.json")
         if new != raw:
             path.write_text(new, encoding="utf-8")
