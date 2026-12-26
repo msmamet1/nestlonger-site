@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://www.nestlonger.com/family/" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="preload" href="/assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/styles.css?v=d05ec9db13" />
+  <link rel="stylesheet" href="/assets/styles.css?v=7c2bacdfde" />
 
   <style>@page { size: letter; margin: 0.5in; }</style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
@@ -68,7 +68,7 @@
   </main>
 
   <script src="/assets/calendar-file.js?v=142e1e548d"></script>
-  <script src="/assets/family-add.js?v=241692a1b9"></script>
+  <script src="/assets/family-add.js?v=0ee10b5be4"></script>
   <script>
   (function () {
     var app = document.getElementById('nl-fam-app');
@@ -246,9 +246,14 @@
       return [t ? t + (t === 1 ? ' to-do' : ' to-dos') : '', p ? p + (p === 1 ? ' person' : ' people') : ''].filter(Boolean).join(' and ');
     }
     function items(w) { return w.tasks.map(function (x) { return ['task', x]; }).concat(w.people.map(function (x) { return ['person', x]; })); }
+    function bare(name) { return name.replace(/, Inc\.?$/, ''); }
+    // A US number's ten digits, however it was typed and whatever extension follows.
+    function digits(phone) { return (phone || '').replace(/\D/g, '').replace(/^1/, '').slice(0, 10); }
+    // A name and a number that never breaks across two lines.
+    function called(name, phone) { return [name + (phone ? ', ' : ''), phone ? el('span', { style: 'white-space:nowrap', text: phone }) : null]; }
     function onPage(x) {
       return x[0] === 'task' ? F.tasks.some(function (t) { return !t.done_at && t.title === x[1].title; })
-        : F.people.some(function (p) { return p.name === x[1].name && (p.phone || '') === (x[1].phone || ''); });
+        : F.people.some(function (p) { return bare(p.name) === bare(x[1].name) && digits(p.phone) === digits(x[1].phone); });
     }
     function waitBox() {
       var w = waiting();
@@ -284,7 +289,7 @@
       ].concat(fresh.map(function (x) {
         var box = el('input', { type: 'checkbox', on: { change: function () { x[1].off = !box.checked; nlFamilyAdd.save(w); count(); } } });
         box.checked = !x[1].off;
-        return el('label', { 'class': 'nl-check' }, [box, el('span', { text: x[0] === 'task' ? x[1].title : x[1].name + (x[1].phone ? ', ' + x[1].phone : '') })]);
+        return el('label', { 'class': 'nl-check' }, [box, el('span', {}, x[0] === 'task' ? [x[1].title] : called(x[1].name, x[1].phone))]);
       }), [
         had ? el('p', { 'class': 'nl-fam-meta', text: !fresh.length ? 'These are already on your page.' : had === 1 ? '1 is already on your page.' : had + ' are already on your page.' }) : null,
         el('div', { 'class': 'nl-fam-btns' }, fresh.length ? [go, button('No thanks', drop, 'nl-link-btn')] : [button('OK', drop)])
@@ -685,8 +690,56 @@
     }
 
     // ---------- people ----------
+    // The town's own numbers, from the files the plan screen uses. Both are read whole, so the request doesn't name the town.
+    var lists = null, unticked = {}, hidden = {}, NO = 'nl_family_town_no';
+    function readLists() {
+      lists = {};
+      Promise.all(['zips', 'near'].map(function (f) { return fetch('/who-helps/' + f + '.json').then(function (r) { if (!r.ok) throw r; return r.json(); }); }))
+        .then(function (r) { lists = { zips: r[0], near: r[1] }; if (F && tab === 'people' && !form) draw(); }).catch(function () {});
+    }
+    function said() { try { return JSON.parse(localStorage.getItem(NO)) || []; } catch (e) { return []; } }
+    function townBox() {
+      if (!F.zip) return null;
+      if (!lists) readLists();
+      var town = lists.zips && lists.zips[F.zip], near = town && lists.near[town[0]], id = F.id;
+      if (!near || hidden[id] || said().indexOf(id) > -1) return null;
+      var have = F.people.map(function (p) { return digits(p.phone); }), off = unticked[id] = unticked[id] || {};
+      var offices = [['coa', 'Council on Aging, for what the town runs'], ['asap', 'Aging Services Access Point, for help at home'], ['shine', 'SHINE, for Medicare questions']].map(function (o) {
+        var n = near[o[0]], d = n && digits(n[1]);
+        if (!d || have.indexOf(d) > -1) return null;
+        have.push(d);
+        return { name: n[0], phone: n[1] + (n[2] ? ' ext. ' + n[2] : ''), what: o[1], key: d };
+      }).filter(Boolean);
+      if (!offices.length) return null;
+      function picked() { return offices.filter(function (o) { return !off[o.key]; }); }
+      var go = button('', function () {
+        var list = picked();
+        go.disabled = true; tell('');
+        sendAll(id, list.map(function (o) {
+          return ['person', { name: o.name, role: 'other', phone: o.phone, about: o.what + '. From NestLonger’s list for ' + town[1] + '.' }];
+        })).then(function (sent) {
+          if (sent.signed_out) return signIn(sent.error);
+          if (sent.error) tell(/^This page is full/.test(sent.error) ? sent.error : 'Added ' + sent.n + ' of ' + list.length + '. Please try the rest again.', true);
+          else tell('Added ' + list.length + (list.length === 1 ? ' person.' : ' people.'));
+          if (sent.last) show(sent.last); else draw();
+        });
+      }, 'nl-btn nl-btn-primary');
+      function count() { var n = picked().length; go.disabled = !n; go.textContent = n ? 'Add ' + n + (n === 1 ? ' person' : ' people') : 'Add'; }
+      count();
+      return el('section', { 'class': 'nl-start-carried nl-fam-wait', 'aria-label': 'Numbers for ' + town[1] }, [
+        el('h2', { 'class': 'nl-fam-h3', text: 'Numbers for ' + town[1] })
+      ].concat(offices.map(function (o) {
+        var box = el('input', { type: 'checkbox', on: { change: function () { off[o.key] = !box.checked; count(); } } });
+        box.checked = !off[o.key];
+        return el('label', { 'class': 'nl-check' }, [box, el('span', {}, called(o.name, o.phone).concat(el('span', { 'class': 'nl-fam-meta', style: 'display:block', text: o.what })))]);
+      }), [el('div', { 'class': 'nl-fam-btns' }, [go, button('No thanks', function () {
+        hidden[id] = true;
+        try { localStorage.setItem(NO, JSON.stringify(said().concat(id))); } catch (e) {}
+        draw();
+      }, 'nl-link-btn')])]));
+    }
     function peopleTab() {
-      var out = [];
+      var out = [townBox()];
       if (form === 'person') out.push(personForm());
       else out.push(el('p', { 'class': 'nl-fam-add' }, [button('Add a person', function () { openForm('person'); }, 'nl-btn nl-btn-primary')]));
       out.push(F.people.length ? el('ul', { 'class': 'nl-fam-list' }, F.people.map(function (p) {

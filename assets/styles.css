@@ -2361,7 +2361,13 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-plan-cta-btns .nl-fam-offer .nl-btn { width: 100%; }
 .nl-plan-family .nl-plan-cta-btns { margin-bottom: var(--nl-space-m); }
 .nl-ch-tools + .nl-fam-offer { margin: calc(-1 * var(--nl-space-s)) 0 var(--nl-space-l); }
-@media print { .nl-fam-offer { display: none; } }
+/* One to-do at the end of a guide (tools/build-family-todos.py), and "Save" beside a town page's numbers. */
+.nl-fam-ask { max-width: 720px; margin: var(--nl-space-xl) 0 0; }
+.nl-fam-ask p { margin: 0; }
+.nl-section-inner > .nl-fam-ask { margin-top: 0; }
+.nl-fam-save { margin: -12px 0 -12px 12px; }
+.nl-post-body .nl-inshort > .nl-fam-save { display: block; margin: -4px 0 -12px; padding: 10px 0; font-size: var(--nl-type-small); text-align: left; }
+@media print { .nl-fam-offer, .nl-fam-ask, .nl-fam-save { display: none; } }
 .nl-fam-cal { margin: -10px 0 var(--nl-space-l); }
 .nl-fam-cal .nl-link-btn { margin: 0; padding: 10px 0; }
 .nl-fam-cal .nl-field-help { margin: 0; }

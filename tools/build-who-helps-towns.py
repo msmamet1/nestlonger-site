@@ -27,6 +27,8 @@ Where the facts come from:
   (tools/fetch-state-care-lists.py). Residences follow the COO's terms of
   2026-12-22: last among the listings, only where the town has one, and never
   in a title or meta description.
+- who-helps/near.json and zips.json have two readers: the plan screen (/start/) and the People tab
+  of /family/, which offers a town's numbers. Change their format in both.
 - Housing authority and transit authority: the state's own lists
   (tools/fetch-housing-transit.py). The apartment count is old, so its date is
   printed beside it, and it is never called a vacancy.
@@ -61,6 +63,7 @@ who-helps/near.json holds the office names and phones the plan lists for that to
 Uses the shared page shell from tools/build-towns.py. Standard library only.
 """
 
+import hashlib
 import html
 import importlib.util
 import json
@@ -77,6 +80,9 @@ TRADE_LABEL = {"contractor": "Contractor", "handyman": "Handyman", "other": "Oth
 SITE = "https://www.nestlonger.com"
 ZIPS = OUT / "zips.json"
 NEAR = OUT / "near.json"
+# Stamped the way tools/fingerprint-css.py stamps it, so a rebuild changes nothing.
+FAMILY_SCRIPT = ('  <script src="../assets/family-add.js?v='
+                 + hashlib.sha256((ROOT / "assets/family-add.js").read_bytes()).hexdigest()[:10] + '"></script>')
 LIST_START = "<!-- WHO-HELPS-TOWNS:START -->"
 LIST_END = "<!-- WHO-HELPS-TOWNS:END -->"
 
@@ -183,7 +189,7 @@ ASK = [
     ("Ask the Council on Aging about local help",
      "Rides, meals, outreach visits and health insurance counseling differ by town, so ask how to sign up."),
     ("Ask the ASAP about help at home",
-     "Its home care program and Options Counseling are where to start when your parent needs help with daily tasks at home."),
+     "Its home care program and Options Counseling are where to start when your parent needs help with daily tasks."),
 ]
 
 
@@ -255,7 +261,7 @@ def home_health(t, cite):
     out.append(f'        <p>NestLonger has not checked or referred these agencies. Confirm an agency on Medicare\'s '
                f'<a href="{CARE_COMPARE}">Care Compare</a>, ask your parent\'s doctor or discharge planner which agencies the order can go to, '
                f'and use the <a href="../in-home-care.html#questions">Questions to ask an agency</a>.</p>')
-    rows = ['        <table>', '          <thead><tr><th scope="col">Agency and phone</th><th scope="col">CMS star rating</th></tr></thead>', '          <tbody>']
+    rows = ['        <table data-family-list="Home health agency" data-family-role="home care agency">', '          <thead><tr><th scope="col">Agency and phone</th><th scope="col">CMS star rating</th></tr></thead>', '          <tbody>']
     for a in ag:
         city = a["city"] + ("" if a.get("state", "MA") == "MA" else f", {a['state']}")
         ph = f'<a href="tel:{tel(a["phone"])}" style="white-space:nowrap">{e(a["phone"])}</a>' if a["phone"] else "Phone not listed"
@@ -292,8 +298,8 @@ def hospice(t, cite):
                f'{"none has" if not local else ("one has" if local == 1 else f"{local} have")} an office in {e(name)}.{cite(["cms-hospice-zip", "cms-hospice"])}</p>')
     out.append(f'        <p>NestLonger has not checked or referred these hospices. Compare them on Medicare\'s '
                f'<a href="{CARE_COMPARE_HOSPICE}">Care Compare</a>, and read '
-               f'<a href="../in-home-care.html#faq-what-is-the-difference-between-hospice-and-palliative-care">how hospice differs from palliative care</a> before you call.</p>')
-    rows = ['        <table>', '          <thead><tr><th scope="col">Hospice</th><th scope="col">Phone</th></tr></thead>', '          <tbody>']
+               f'<a href="../in-home-care.html#faq-what-is-the-difference-between-hospice-and-palliative-care">how hospice differs from palliative care</a>.</p>')
+    rows = ['        <table data-family-list="Hospice">', '          <thead><tr><th scope="col">Hospice</th><th scope="col">Phone</th></tr></thead>', '          <tbody>']
     for a in hp:
         city = a["city"] + ("" if a.get("state", "MA") == "MA" else f", {a['state']}")
         ph = f'<a href="tel:{tel(a["phone"])}" style="white-space:nowrap">{e(a["phone"])}</a>' if a["phone"] else "Not listed"
@@ -481,7 +487,7 @@ def adult_day(t, cite):
     out = [f'        <h2 id="adult-day">Adult day health programs near {e(name)}</h2>']
     out.append(f'        <p>Nursing care and company for the hours nobody can be home. '
                f'<a href="../in-home-care.html#faq-what-is-adult-day-health-in-massachusetts">How adult day health works</a>. {e(lead)}{cite(["dph-list"])} {ok}</p>')
-    rows = ['        <table>', '          <thead><tr><th scope="col">Program and phone</th><th scope="col">Licensed for</th><th scope="col">Miles away</th></tr></thead>', '          <tbody>']
+    rows = ['        <table data-family-list="Adult day health program">', '          <thead><tr><th scope="col">Program and phone</th><th scope="col">Licensed for</th><th scope="col">Miles away</th></tr></thead>', '          <tbody>']
     for p in programs:
         away = p["miles"] or "In town"
         rows.append(f'            <tr><td><strong>{e(p["name"])}</strong><br>{phone_link(p["phone"])}<br><span class="nl-post-note">{e(p["town"])}</span></td>'
@@ -648,8 +654,9 @@ def page(t, all_listings=()):
     out.append(f'      <div class="nl-post-meta">Checked against the state and town sources <time datetime="{t["checked"]}">{bt.human(t["checked"])}</time></div>')
     out.append('      <div class="nl-post-body">')
     out.append(f'        <p>{e(t["summary"])}</p>')
-    out.append('        <div class="nl-inshort">')
-    out.append(f'          <p><strong>Call first:</strong> the {e(coa["name"])}, <a href="tel:{tel(coa["phone"])}">{e(coa["phone"])}</a>, for what the town runs. Then {e(asap["name"])}, <a href="tel:{tel(asap["phone"])}">{e(asap["phone"])}</a>, for help at home.</p>')
+    # assets/family-add.js reads these attributes and adds the "Save" buttons, so no button text is in the page.
+    out.append(f'        <div class="nl-inshort" data-family-town="{e(name, quote=True)}">')
+    out.append(f'          <p><strong>Call first:</strong> the {e(coa["name"])}, <a href="tel:{tel(coa["phone"])}" data-family-name="{e(coa["name"], quote=True)}" data-family-about="Council on Aging, for what the town runs">{e(coa["phone"])}</a>, for what the town runs. Then {e(asap["name"])}, <a href="tel:{tel(asap["phone"])}" data-family-name="{e(asap["name"], quote=True)}" data-family-about="Aging Services Access Point, for help at home">{e(asap["phone"])}</a>, for help at home.</p>')
     out.append('        </div>')
 
     out.append(f'        <h2 id="council">{e(name)} Council on Aging</h2>')
@@ -723,7 +730,7 @@ def page(t, all_listings=()):
     # End block only: several of these pages are near the 15,000 px limit on a phone.
     out.append(bt.plan("end", src))
     out.append('    </div>\n  </article>\n  </main>\n')
-    out += [bt.FOOTER, "", bt.NAV_SCRIPT, "</body>", "</html>", ""]
+    out += [bt.FOOTER, "", bt.NAV_SCRIPT, FAMILY_SCRIPT, "</body>", "</html>", ""]
     return path, "\n".join(out)
 
 
