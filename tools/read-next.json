@@ -30,6 +30,8 @@
     "planner": ["adu-planner/", "Plan the small home", "Size, cost and rules for your parent’s town."],
     "towns": ["towns/", "Look up your town’s ADU rules", "What each town allows, with the bylaw linked."],
     "permits": ["adu-permits/", "See how many ADUs your town has approved", "The state’s own count."],
+    "proptax": ["guides/property-tax-help-older-homeowners/", "Look for help with the property tax", "What the town and the state take off."],
+    "settle": ["guides/settling-a-small-estate/", "Settle a small estate", "The one-page form, and when it’s enough."],
     "finance": ["blog/how-to-finance-an-adu-massachusetts-2026.html", "See how families pay for an ADU", "The loans, and what each one asks for."]
   },
   "pages": {
@@ -65,6 +67,11 @@
     "guides/chair-exercises/index.html": ["bathcheck", "assess", "rails"],
     "guides/bedside-commode/index.html": ["bathcheck", "care", "grab"],
     "guides/transport-chair-or-wheelchair/index.html": ["doors", "ramp", "care"],
+    "guides/form-ssa-44-medicare-premium/index.html": ["benefits", {"to": "who", "why": "The offices in your parent’s town, with phones."}, "meds"],
+    "guides/writing-an-obituary/index.html": [{"to": "who", "why": "The offices in your parent’s town, with phones."}, "estate", "settle"],
+    "guides/writing-a-eulogy/index.html": [{"to": "who", "why": "The offices in your parent’s town, with phones."}, "estate", "settle"],
+    "guides/conservatorship-massachusetts/index.html": ["guard", {"to": "who", "why": "The offices in your parent’s town, with phones."}, "care"],
+    "guides/mass-save-for-a-parents-house/index.html": ["benefits", "proptax", "contractors"],
     "guides/dementia-and-legal-papers/index.html": ["guard", {"to": "care", "why": "What help at home looks like, and who gives it."}, "estate"],
     "guides/making-a-will-massachusetts/index.html": ["estate", "readiness", "benefits"],
     "guides/probate-massachusetts/index.html": ["estate", {"to": "benefits", "why": "If your other parent is still at home."}, "readiness"],
