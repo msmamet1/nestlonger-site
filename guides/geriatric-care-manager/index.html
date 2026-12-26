@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=b1b121a1c7" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=50cf8d4e98" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -139,7 +139,7 @@
       .nl-tl-paper tr { break-inside: avoid; }
       .nl-post-body .nl-tl-paper p { margin: 0 0 4pt; font-size: 11pt; line-height: 1.35; overflow-wrap: anywhere; }
       .nl-hc-print { background: white; }
-      .nl-hc-print .nl-eyebrow, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
+      .nl-hc-print .nl-trail, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
       .nl-hc-print .nl-post-body > :not(.is-printing) { display: none !important; }
       .nl-hc-print .nl-blog, .nl-hc-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
       .nl-hc-print .nl-tl { margin: 0; border: 0; padding: 0; background: white; }
@@ -373,7 +373,7 @@
   <main id="main">
   <article class="nl-blog">
     <div class="nl-blog-inner">
-      <div class="nl-eyebrow"><a href="../../who-helps/">Who helps</a> · Guide</div>
+      <nav class="nl-trail" aria-label="Breadcrumb"><a href="../../in-home-care.html">Care</a> <span aria-hidden="true">/</span> <a href="../../guides/#help">Help at home</a></nav>
       <h1 class="nl-blog-h1">What does a geriatric care manager do?</h1>
       <p class="nl-blog-lede">They work out what your parent needs, write a plan, and line up the people to carry it out. The National Institute on Aging says it is usually a licensed nurse or social worker.<sup><a href="#src-1">[1]</a></sup><!-- claim-ok: "usually" restated from the linked NIA page --></p>
       <p><a href="../../start/?src=guide-geriatric-care-manager" class="nl-btn nl-btn-primary">Get a free plan</a></p>
@@ -529,9 +529,9 @@
       <section class="nl-post-related nl-read-next">
         <h2>Read next</h2>
         <div class="nl-blog-list">
-          <a class="nl-blog-item" href="../../in-home-care.html">
-            <h3 class="nl-blog-item-h">Arrange help at home</h3>
-            <p class="nl-blog-item-body">Who does what, and what to ask them.</p>
+          <a class="nl-blog-item" href="../../who-helps/">
+            <h3 class="nl-blog-item-h">Find who to call in your town</h3>
+            <p class="nl-blog-item-body">The offices, with phone numbers.</p>
           </a>
           <a class="nl-blog-item" href="../../guides/medication-list/">
             <h3 class="nl-blog-item-h">Write down every medicine</h3>
@@ -839,7 +839,7 @@
         } else if (u.pathname === '/family/' && location.pathname !== '/family/') {
           send('family_door', { from: a.closest('.nl-nav') ? 'menu' : a.closest('.nl-footer') ? 'footer' : a.closest('.nl-fam-strip') ? 'home' : 'page' });
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
-          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
+          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-trail') ? 'trail' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
         }
       });

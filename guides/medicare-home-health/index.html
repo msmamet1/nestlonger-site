@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=b1b121a1c7" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=50cf8d4e98" />
 
   <style>
     .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
@@ -319,7 +319,7 @@
   <main id="main">
   <article class="nl-blog">
     <div class="nl-blog-inner">
-      <div class="nl-eyebrow"><a href="../../in-home-care.html">In-home care</a> · Guide</div>
+      <nav class="nl-trail" aria-label="Breadcrumb"><a href="../../paying-for-it.html">Money</a> <span aria-hidden="true">/</span> <a href="../../guides/#medicare">Medicare and Social Security</a></nav>
       <h1 class="nl-blog-h1">Does Medicare pay for home health care?</h1>
       <p class="nl-blog-lede">Medicare pays a Medicare-certified agency, not a family, and not by the hour. Its page covers part-time nursing, therapy and some aide care at home, and says “You pay nothing for covered services (other costs may apply).”<sup><a href="#src-1">[1]</a></sup> <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --></p>
       <p><a href="../../start/?src=guide-medicare-home-health" class="nl-btn nl-btn-primary">Get a free plan</a></p>
@@ -470,9 +470,9 @@
             <h3 class="nl-blog-item-h">Hire a caregiver yourself</h3>
             <p class="nl-blog-item-body">The pay, the taxes and the papers.</p>
           </a>
-          <a class="nl-blog-item" href="../../paying-for-it.html">
-            <h3 class="nl-blog-item-h">See who helps pay</h3>
-            <p class="nl-blog-item-body">Programs, loans and tax credits compared.</p>
+          <a class="nl-blog-item" href="../../guides/medication-list/">
+            <h3 class="nl-blog-item-h">Write down every medicine</h3>
+            <p class="nl-blog-item-body">One list for the hospital and the pharmacy.</p>
           </a>
         </div>
       </section>
@@ -666,7 +666,7 @@
         } else if (u.pathname === '/family/' && location.pathname !== '/family/') {
           send('family_door', { from: a.closest('.nl-nav') ? 'menu' : a.closest('.nl-footer') ? 'footer' : a.closest('.nl-fam-strip') ? 'home' : 'page' });
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
-          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
+          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-trail') ? 'trail' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
         }
       });

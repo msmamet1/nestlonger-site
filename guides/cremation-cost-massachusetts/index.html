@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=b1b121a1c7" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=50cf8d4e98" />
 
   <style>
     .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
@@ -132,7 +132,7 @@
       .nl-tl-paper tr { break-inside: avoid; }
       .nl-post-body .nl-tl-paper p { margin: 0 0 4pt; font-size: 11pt; line-height: 1.35; overflow-wrap: anywhere; }
       .nl-hc-print { background: white; }
-      .nl-hc-print .nl-eyebrow, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
+      .nl-hc-print .nl-trail, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
       .nl-hc-print .nl-post-body > :not(.is-printing) { display: none !important; }
       .nl-hc-print .nl-blog, .nl-hc-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
       .nl-hc-print .nl-tl { margin: 0; border: 0; padding: 0; background: white; }
@@ -366,7 +366,7 @@
   <main id="main">
   <article class="nl-blog">
     <div class="nl-blog-inner">
-      <div class="nl-eyebrow"><a href="../../paying-for-it.html">Paying for it</a> · Guide</div>
+      <nav class="nl-trail" aria-label="Breadcrumb"><a href="../../paying-for-it.html">Money</a> <span aria-hidden="true">/</span> <a href="../../guides/#bills">Bills and the house</a></nav>
       <h1 class="nl-blog-h1">What cremation costs in Massachusetts, and what has to be signed</h1>
       <p class="nl-blog-lede">In a 2026 survey of western Massachusetts funeral homes, a direct cremation ran from $1,495 to $5,245.<sup><a href="#src-1">[1]</a></sup> Some of those prices leave out two fees, and some come from older price lists. Ask for today’s price, with both fees in it.</p>
 
@@ -900,7 +900,7 @@
         } else if (u.pathname === '/family/' && location.pathname !== '/family/') {
           send('family_door', { from: a.closest('.nl-nav') ? 'menu' : a.closest('.nl-footer') ? 'footer' : a.closest('.nl-fam-strip') ? 'home' : 'page' });
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
-          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
+          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-trail') ? 'trail' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
         }
       });

@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=b1b121a1c7" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=50cf8d4e98" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -104,7 +104,7 @@
     @media print {
       @page { size: letter; margin: 0.6in; }
       .nl-hc-print { background: white; }
-      .nl-hc-print .nl-eyebrow, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
+      .nl-hc-print .nl-trail, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
       .nl-hc-print .nl-post-body > :not(.is-printing), .nl-hc-print .is-printing > :not(.nl-pp) { display: none !important; }
       .nl-hc-print .nl-blog, .nl-hc-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
       .nl-hc-print .nl-hc-sheet { margin: 0; border: 0; padding: 0; background: white; }
@@ -346,7 +346,7 @@
   <main id="main">
   <article class="nl-blog">
     <div class="nl-blog-inner">
-      <div class="nl-eyebrow"><a href="../../paperwork.html">The paperwork</a> · Guide</div>
+      <nav class="nl-trail" aria-label="Breadcrumb"><a href="../../paperwork.html">Paperwork</a> <span aria-hidden="true">/</span> <a href="../../guides/#keep">Papers to keep</a></nav>
       <h1 class="nl-blog-h1">How do we pay a relative to care for our parent?</h1>
       <p class="nl-blog-lede">Write it down before the care starts, at a rate you can show is fair, and have both sides sign. A MassHealth rule counts some promises of future care as giving money away when there’s no valid contract behind them.<sup><a href="#src-1">[1]</a></sup></p>
       <p><a href="../../start/?src=guide-family-caregiver-agreement" class="nl-btn nl-btn-primary">Get a free plan</a></p>
@@ -760,7 +760,7 @@
         } else if (u.pathname === '/family/' && location.pathname !== '/family/') {
           send('family_door', { from: a.closest('.nl-nav') ? 'menu' : a.closest('.nl-footer') ? 'footer' : a.closest('.nl-fam-strip') ? 'home' : 'page' });
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
-          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
+          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-trail') ? 'trail' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
         }
       });

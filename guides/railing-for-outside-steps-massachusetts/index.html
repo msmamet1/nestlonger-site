@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=b1b121a1c7" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=50cf8d4e98" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -319,7 +319,7 @@
   <main id="main">
   <article class="nl-blog">
     <div class="nl-blog-inner">
-      <div class="nl-eyebrow"><a href="../../grab-bars.html">Preventing falls</a> · Guide</div>
+      <nav class="nl-trail" aria-label="Breadcrumb"><a href="../../aging-in-place-modifications/">House</a> <span aria-hidden="true">/</span> <a href="../../guides/#stairs">Stairs, ramps and doors</a></nav>
       <h1 class="nl-blog-h1">A railing for your parent’s outside steps</h1>
       <p class="nl-blog-lede">The code calls for a handrail at four or more risers, 34 to 38 inches above the edge of the steps.<sup><a href="#src-1">[1]</a></sup> For an older parent, put one on two or three steps too.</p>
       <p><a href="../../start/?src=guide-outside-railing" class="nl-btn nl-btn-primary">Get a free plan</a></p>
@@ -420,9 +420,9 @@
             <h3 class="nl-blog-item-h">Check the contractor</h3>
             <p class="nl-blog-item-body">Look up the license before anyone starts.</p>
           </a>
-          <a class="nl-blog-item" href="../../aging-in-place-modifications/">
-            <h3 class="nl-blog-item-h">Go through the house, room by room</h3>
-            <p class="nl-blog-item-body">What else to change while you’re at it.</p>
+          <a class="nl-blog-item" href="../../grab-bars.html">
+            <h3 class="nl-blog-item-h">Put in grab bars</h3>
+            <p class="nl-blog-item-body">Pick the place, and see each bar drawn.</p>
           </a>
         </div>
       </section>
@@ -614,7 +614,7 @@
         } else if (u.pathname === '/family/' && location.pathname !== '/family/') {
           send('family_door', { from: a.closest('.nl-nav') ? 'menu' : a.closest('.nl-footer') ? 'footer' : a.closest('.nl-fam-strip') ? 'home' : 'page' });
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
-          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
+          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-trail') ? 'trail' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
         }
       });

@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=b1b121a1c7" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=50cf8d4e98" />
 
   <style>
     .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
@@ -334,7 +334,7 @@
   <main id="main">
   <article class="nl-blog">
     <div class="nl-blog-inner">
-      <div class="nl-eyebrow"><a href="../../paying-for-it.html">Paying for it</a> · Guide</div>
+      <nav class="nl-trail" aria-label="Breadcrumb"><a href="../../paying-for-it.html">Money</a> <span aria-hidden="true">/</span> <a href="../../guides/#medicare">Medicare and Social Security</a></nav>
       <h1 class="nl-blog-h1">Does Medicare cover a lift chair or a shower chair?</h1>
       <p class="nl-blog-lede">Medicare’s rule is about a seat lift, prescribed by a physician for named conditions, and not a lift chair as a whole.<sup><a href="#src-1">[1]</a></sup> Its list doesn’t name shower chairs; the nearest thing it names, bathtub seats, is marked “Deny.”<sup><a href="#src-2">[2]</a></sup> <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --></p>
       <p><a href="../../start/?src=guide-medicare-equipment" class="nl-btn nl-btn-primary">Get a free plan</a></p>
@@ -762,7 +762,7 @@
         } else if (u.pathname === '/family/' && location.pathname !== '/family/') {
           send('family_door', { from: a.closest('.nl-nav') ? 'menu' : a.closest('.nl-footer') ? 'footer' : a.closest('.nl-fam-strip') ? 'home' : 'page' });
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
-          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
+          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-trail') ? 'trail' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
         }
       });

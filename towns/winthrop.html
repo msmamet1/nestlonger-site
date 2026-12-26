@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=b1b121a1c7" />
+  <link rel="stylesheet" href="../assets/styles.css?v=50cf8d4e98" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -83,12 +83,18 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Town ADU rules",
-          "item": "https://www.nestlonger.com/towns/"
+          "name": "House",
+          "item": "https://www.nestlonger.com/aging-in-place-modifications/"
         },
         {
           "@type": "ListItem",
           "position": 3,
+          "name": "ADU rules, town by town",
+          "item": "https://www.nestlonger.com/towns/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
           "name": "Winthrop"
         }
       ]
@@ -374,7 +380,7 @@
 
   <article class="nl-blog">
     <div class="nl-blog-inner">
-      <div class="nl-eyebrow"><a href="index.html">Town ADU rules</a> · Greater Boston</div>
+      <nav class="nl-trail" aria-label="Breadcrumb"><a href="../aging-in-place-modifications/">House</a> <span aria-hidden="true">/</span> <a href="../towns/">ADU rules, town by town</a></nav>
       <h1 class="nl-blog-h1">Accessory dwelling units in Winthrop, MA</h1>
       <div class="nl-post-meta">Last checked against the town and state sources <time datetime="2026-12-10">December 10, 2026</time></div>
       <div class="nl-post-body">
@@ -695,7 +701,7 @@
         } else if (u.pathname === '/family/' && location.pathname !== '/family/') {
           send('family_door', { from: a.closest('.nl-nav') ? 'menu' : a.closest('.nl-footer') ? 'footer' : a.closest('.nl-fam-strip') ? 'home' : 'page' });
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
-          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
+          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-trail') ? 'trail' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
         }
       });

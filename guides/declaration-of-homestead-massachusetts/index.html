@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=b1b121a1c7" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=50cf8d4e98" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -348,7 +348,7 @@
   <main id="main">
   <article class="nl-blog">
     <div class="nl-blog-inner">
-      <div class="nl-eyebrow"><a href="../../paperwork.html">The paperwork</a> · Guide</div>
+      <nav class="nl-trail" aria-label="Breadcrumb"><a href="../../paperwork.html">Paperwork</a> <span aria-hidden="true">/</span> <a href="../../guides/#house-papers">The house</a></nav>
       <h1 class="nl-blog-h1">Should a parent file a declaration of homestead in Massachusetts?</h1>
       <p class="nl-blog-lede">A homestead keeps creditors from taking the home your parent lives in. Massachusetts guards $125,000 of its value with nothing filed, and up to $1,000,000 once a declaration is recorded.<sup><a href="#src-1">[1]</a></sup> The state fee to record it is $35.<sup><a href="#src-6">[6]</a></sup></p>
       <p><a href="../../start/?src=guide-homestead" class="nl-btn nl-btn-primary">Get a free plan</a></p>
@@ -756,7 +756,7 @@
         } else if (u.pathname === '/family/' && location.pathname !== '/family/') {
           send('family_door', { from: a.closest('.nl-nav') ? 'menu' : a.closest('.nl-footer') ? 'footer' : a.closest('.nl-fam-strip') ? 'home' : 'page' });
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
-          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
+          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-trail') ? 'trail' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
         }
       });

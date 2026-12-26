@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=b1b121a1c7" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=50cf8d4e98" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -327,7 +327,7 @@
   <main id="main">
   <article class="nl-blog">
     <div class="nl-blog-inner">
-      <div class="nl-eyebrow"><a href="../../in-home-care.html">In-home care</a> · Guide</div>
+      <nav class="nl-trail" aria-label="Breadcrumb"><a href="../../in-home-care.html">Care</a> <span aria-hidden="true">/</span> <a href="../../guides/#you">You and your family</a></nav>
       <h1 class="nl-blog-h1">How do you share a parent’s care with your brothers and sisters?</h1>
       <p class="nl-blog-lede">Name one person to lead, then give everyone else a job that suits them.<sup><a href="#src-1">[1]</a></sup> Living far away doesn’t let anyone off. Bills, insurance claims, orders and paperwork can all be done from another state.<sup><a href="#src-2">[2]</a></sup></p>
       <p><a href="../../start/?src=guide-sharing-care-with-siblings" class="nl-btn nl-btn-primary">Get a free plan</a></p>
@@ -646,7 +646,7 @@
         } else if (u.pathname === '/family/' && location.pathname !== '/family/') {
           send('family_door', { from: a.closest('.nl-nav') ? 'menu' : a.closest('.nl-footer') ? 'footer' : a.closest('.nl-fam-strip') ? 'home' : 'page' });
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
-          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
+          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-trail') ? 'trail' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
         }
       });

@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=b1b121a1c7" />
+  <link rel="stylesheet" href="../assets/styles.css?v=50cf8d4e98" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -196,9 +196,23 @@
       "@type": "BreadcrumbList",
       "@id": "https://www.nestlonger.com/bathroom-measurements/#breadcrumb",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.nestlonger.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Bathroom safety", "item": "https://www.nestlonger.com/bathroom-safety.html" },
-        { "@type": "ListItem", "position": 3, "name": "Bathroom measurements" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.nestlonger.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://www.nestlonger.com/readiness/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bathroom measurements"
+        }
       ]
     }
   ]
@@ -436,7 +450,7 @@
   <main id="main">
   <article class="nl-blog">
     <div class="nl-blog-inner">
-      <div class="nl-eyebrow"><a href="../bathroom-safety.html">Bathroom safety</a> · Free tool</div>
+      <nav class="nl-trail" aria-label="Breadcrumb"><a href="../readiness/">Tools</a> <span aria-hidden="true">/</span> <a href="../guides/#measure">Measurements</a></nav>
       <h1 class="nl-blog-h1">ADA bathroom measurements: toilet, grab bars, tub, shower and sink</h1>
       <p class="nl-blog-lede">The ADA puts grab bars 33 to 36 inches above the floor, to the top of the bar (609.4), and a toilet seat at 17 to 19 inches (604.4), or 15 to 19 in a home. Check your parent's bathroom below, free, with no email. Planning a wheelchair accessible bathroom? Start with <a href="#shower">the roll-in shower and the space outside it</a> and <a href="#sink">the knee and toe space under the sink</a>. For which bathroom change fits your parent, see <a href="../bathroom-safety.html">bathroom safety</a>.</p>
 
@@ -943,7 +957,7 @@
         } else if (u.pathname === '/family/' && location.pathname !== '/family/') {
           send('family_door', { from: a.closest('.nl-nav') ? 'menu' : a.closest('.nl-footer') ? 'footer' : a.closest('.nl-fam-strip') ? 'home' : 'page' });
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
-          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
+          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-trail') ? 'trail' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
         }
       });

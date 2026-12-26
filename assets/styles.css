@@ -2455,12 +2455,12 @@ h1, h2, h3 { text-wrap: balance; }
 /* A guide, post, town or tool page is one column, so its title and first paragraph
    paint the band themselves, edge to edge. */
 .nl-blog { padding-top: 0; }
-.nl-blog-inner > .nl-eyebrow, .nl-blog-inner > .nl-blog-h1, .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede, .nl-blog-inner > .nl-blog-h1 + .nl-post-meta {
+.nl-blog-inner > .nl-eyebrow, .nl-blog-inner > .nl-trail, .nl-blog-inner > .nl-blog-h1, .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede, .nl-blog-inner > .nl-blog-h1 + .nl-post-meta {
   border-image: conic-gradient(var(--nl-sage) 0 0) fill 0 / 0 / 1px 100vmax 0 100vmax;
   background: var(--nl-sage); /* the same green under the text, for a browser or a checker that skips border-image */
   margin: 0; color: var(--nl-sage-light);
 }
-.nl-blog-inner > .nl-eyebrow:first-child { padding: 40px 0 12px; }
+.nl-blog-inner > .nl-eyebrow:first-child, .nl-blog-inner > .nl-trail:first-child { padding: 40px 0 12px; }
 .nl-blog-inner > .nl-blog-h1:first-child { padding-top: 40px; }
 .nl-blog-inner > .nl-blog-h1 { color: white; padding-bottom: 18px; line-height: 1.1; }
 .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede, .nl-blog-inner > .nl-blog-h1 + .nl-post-meta { padding-bottom: 48px; margin-bottom: 40px; }
@@ -2504,7 +2504,7 @@ h1, h2, h3 { text-wrap: balance; }
 
   .nl-hero { padding-top: 32px; }
   .nl-blog { padding-top: 0; }
-  .nl-blog-inner > .nl-eyebrow:first-child { padding-top: 28px; }
+  .nl-blog-inner > .nl-eyebrow:first-child, .nl-blog-inner > .nl-trail:first-child { padding-top: 28px; }
   .nl-blog-inner > .nl-blog-h1:first-child { padding-top: 28px; }
   .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede, .nl-blog-inner > .nl-blog-h1 + .nl-post-meta { padding-bottom: 36px; margin-bottom: 32px; }
 }
@@ -2582,7 +2582,7 @@ h1, h2, h3 { text-wrap: balance; }
 }
 @media print {
   .nl-hero, .nl-home-hero, .nl-partner-hero, .nl-about-hero { background: none; color: black; }
-  .nl-blog-inner > .nl-eyebrow, .nl-blog-inner > .nl-blog-h1, .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede, .nl-blog-inner > .nl-blog-h1 + .nl-post-meta,
+  .nl-blog-inner > .nl-eyebrow, .nl-blog-inner > .nl-trail, .nl-blog-inner > .nl-blog-h1, .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede, .nl-blog-inner > .nl-blog-h1 + .nl-post-meta,
   .nl-blog-inner > .nl-eyebrow a, .nl-blog-inner > .nl-blog-h1 + * a, .nl-hero-h1, .nl-home-h1, .nl-partner-h1, .nl-about-h1, .nl-hero-copy *, .nl-about-lede { border-image: none; color: black !important; }
 }
 
@@ -2697,6 +2697,15 @@ h1, h2, h3 { text-wrap: balance; }
 }
 @media (max-width: 359px) { .nl-nav-links .nl-btn-sm { padding: 8px 9px; font-size: var(--nl-type-fine); } }
 
+/* ===== PAGE TRAIL =====
+   "Care / Help at home" above a title, on the green band, written by tools/build-trail.py.
+   The padding makes each link 44px to press and the negative margin keeps the title where it was. */
+.nl-trail { margin-bottom: 12px; font-size: var(--nl-type-small); line-height: 20px; color: var(--nl-sage-light); }
+.nl-trail a { display: inline-block; margin: -12px -8px; padding: 12px 8px; color: white; text-decoration: underline; text-underline-offset: 3px; }
+.nl-trail > span { margin: 0 6px; }
+/* Kept as an empty line on paper: the house and the name sit level with it. */
+@media print { .nl-trail { visibility: hidden; } }
+
 /* ===== PRINT =====
    Paper gets the page itself: no menus, buttons or bands. A plan prints with every step
    open and each guide's address written out. */
@@ -2740,7 +2749,7 @@ h1, h2, h3 { text-wrap: balance; }
 .nl-sheet-more { background: none; border: 0; padding: 12px 0; min-height: 44px; color: var(--nl-sage-dark); font: inherit; font-size: var(--nl-type-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 @media print {
   .nl-sheet-more { display: none; }
-  .nl-sheet-print .nl-email-cta, .nl-sheet-print .nl-eyebrow, .nl-sheet-print .nl-blog-h1, .nl-sheet-print .nl-blog-lede, .nl-sheet-print .nl-blog-inner > p,
+  .nl-sheet-print .nl-email-cta, .nl-sheet-print .nl-trail, .nl-sheet-print .nl-blog-h1, .nl-sheet-print .nl-blog-lede, .nl-sheet-print .nl-blog-inner > p,
   .nl-sheet-print .nl-post-body > :not(.is-printing), .nl-sheet-print .nl-post-faq, .nl-sheet-print .nl-post-sources { display: none !important; }
   .nl-sheet-print .nl-blog, .nl-sheet-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
   .nl-sheet { border: 0; padding: 0; background: white; }

@@ -24,7 +24,7 @@ This script does that one job and nothing else:
    get-matched.html or /start/, and a form_start (src, page) on the first focus
    in a lead form, so a page added later is measured without anyone adding it.
    It also sends read_25, read_50 and read_75 as a visitor reads down <main>, and
-   one next_nav, next_footer, next_answer, next_block or next_body event when a
+   one next_nav, next_trail, next_footer, next_answer, next_block or next_body event when a
    link opens another page of the site, named for where the link was. A new card
    or related-links component goes in BLOCK inside the script.
    A link to the family page sends family_door instead, with from: menu, home, footer or page.
@@ -130,7 +130,7 @@ TRACK = """  <script id="nl-cta-track">
         } else if (u.pathname === '/family/' && location.pathname !== '/family/') {
           send('family_door', { from: a.closest('.nl-nav') ? 'menu' : a.closest('.nl-footer') ? 'footer' : a.closest('.nl-fam-strip') ? 'home' : 'page' });
         } else if (u.pathname !== location.pathname && /(\\/|\\.html)$/.test(u.pathname)) {
-          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
+          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-trail') ? 'trail' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
         }
       });

@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=b1b121a1c7" />
+  <link rel="stylesheet" href="../assets/styles.css?v=50cf8d4e98" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -144,7 +144,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Who helps",
+          "name": "Local help",
           "item": "https://www.nestlonger.com/who-helps/"
         },
         {
@@ -384,7 +384,7 @@
   <main id="main">
   <article class="nl-blog">
     <div class="nl-blog-inner">
-      <div class="nl-eyebrow"><a href="index.html">Who helps</a> · Greater Boston</div>
+      <nav class="nl-trail" aria-label="Breadcrumb"><a href="../who-helps/">Local help</a></nav>
       <h1 class="nl-blog-h1">Who helps older adults in Wakefield, MA</h1>
       <div class="nl-post-meta">Checked against the state and town sources <time datetime="2026-12-14">December 14, 2026</time></div>
       <div class="nl-post-body">
@@ -841,7 +841,7 @@
         } else if (u.pathname === '/family/' && location.pathname !== '/family/') {
           send('family_door', { from: a.closest('.nl-nav') ? 'menu' : a.closest('.nl-footer') ? 'footer' : a.closest('.nl-fam-strip') ? 'home' : 'page' });
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
-          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
+          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-trail') ? 'trail' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
         }
       });

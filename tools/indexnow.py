@@ -44,7 +44,10 @@ def sitemap_urls():
 
 
 SHARED = re.compile(r'<header class="nl-nav">.*?</header>|<footer class="nl-footer">.*?</footer>'
-                    r'|<script id="nl-(?:menu|cta-track|src)">.*?</script>|(?<=styles\.css)\?v=[0-9a-f]+', re.S)
+                    r'|<script id="nl-(?:menu|cta-track|src)">.*?</script>|(?<=styles\.css)\?v=[0-9a-f]+'
+                    # the trail above the title, the label it replaced, and the same steps in the breadcrumb data
+                    r'|<nav class="nl-trail".*?</nav>|<div class="nl-eyebrow">.*?</div>'
+                    r'|"itemListElement": \[[^\[\]]*"ListItem"[^\[\]]*\]', re.S)
 
 
 def only_shared(path, since):

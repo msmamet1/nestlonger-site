@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=b1b121a1c7" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=50cf8d4e98" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -347,7 +347,7 @@
   <main id="main">
   <article class="nl-blog">
     <div class="nl-blog-inner">
-      <div class="nl-eyebrow"><a href="../../stairlifts-ramps.html">Getting around the house</a> · Guide</div>
+      <nav class="nl-trail" aria-label="Breadcrumb"><a href="../../aging-in-place-modifications/">House</a> <span aria-hidden="true">/</span> <a href="../../guides/#equipment">Beds, walkers and chairs</a></nav>
       <h1 class="nl-blog-h1">Cane, walker or rollator: which one does my parent need?</h1>
       <p class="nl-blog-lede">A cane is for a little help with balance. A walker is for someone who needs to lean, and a rollator is for someone who walks well but needs to rest.<sup><a href="#src-1">[1]</a></sup></p>
       <p><a href="../../start/?src=guide-cane-walker-or-rollator" class="nl-btn nl-btn-primary">Get a free plan</a></p>
@@ -744,7 +744,7 @@
         } else if (u.pathname === '/family/' && location.pathname !== '/family/') {
           send('family_door', { from: a.closest('.nl-nav') ? 'menu' : a.closest('.nl-footer') ? 'footer' : a.closest('.nl-fam-strip') ? 'home' : 'page' });
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
-          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
+          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-trail') ? 'trail' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
         }
       });

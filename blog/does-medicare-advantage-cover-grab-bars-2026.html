@@ -31,7 +31,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=b1b121a1c7" />
+  <link rel="stylesheet" href="../assets/styles.css?v=50cf8d4e98" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -119,8 +119,8 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Blog",
-          "item": "https://www.nestlonger.com/blog/"
+          "name": "Money",
+          "item": "https://www.nestlonger.com/paying-for-it.html"
         },
         {
           "@type": "ListItem",
@@ -360,7 +360,7 @@
 
   <article class="nl-blog">
     <div class="nl-blog-inner">
-      <div class="nl-eyebrow">Grab bars</div>
+      <nav class="nl-trail" aria-label="Breadcrumb"><a href="../paying-for-it.html">Money</a> <span aria-hidden="true">/</span> <a href="../guides/#medicare">Medicare and Social Security</a></nav>
       <h1 class="nl-blog-h1">Does Medicare Advantage Cover Grab Bar Installation in 2027?</h1>
       <div class="nl-post-meta">
         <time datetime="2026-08-29">August 29, 2026</time> · Grab bars
@@ -455,9 +455,9 @@
             <h3 class="nl-blog-item-h">Check the contractor</h3>
             <p class="nl-blog-item-body">Look up the license before anyone starts.</p>
           </a>
-          <a class="nl-blog-item" href="../paying-for-it.html">
-            <h3 class="nl-blog-item-h">See who helps pay</h3>
-            <p class="nl-blog-item-body">Programs, loans and tax credits compared.</p>
+          <a class="nl-blog-item" href="../benefits-check/">
+            <h3 class="nl-blog-item-h">Check which programs to look at</h3>
+            <p class="nl-blog-item-body">A few questions about your parent, and no email.</p>
           </a>
         </div>
       </section>
@@ -723,7 +723,7 @@
         } else if (u.pathname === '/family/' && location.pathname !== '/family/') {
           send('family_door', { from: a.closest('.nl-nav') ? 'menu' : a.closest('.nl-footer') ? 'footer' : a.closest('.nl-fam-strip') ? 'home' : 'page' });
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
-          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
+          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-trail') ? 'trail' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
         }
       });

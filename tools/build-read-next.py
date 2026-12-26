@@ -33,7 +33,7 @@ BLOCK = re.compile(r"[ \t]*<!-- nl-read-next -->.*?<!-- /nl-read-next -->\n", re
 BEFORE = re.compile(r'^([ \t]*)(?:<(?:div|section)[^>]*class="nl-post-sources"|<aside class="nl-post-cta nl-plan-start" data-plan="end")', re.M)
 # The one line that ends a page with the plan block partway down (tools/sync-shared-links.py) comes first.
 NEXT_STEP = "<!-- /nl-next-step -->\n"
-CRUMB = re.compile(r'<div class="nl-eyebrow"><a href="([^"]+)"')
+CRUMB = re.compile(r'<nav class="nl-trail"[^>]*><a href="([^"]+)"')
 
 
 def file_of(address):
@@ -92,7 +92,7 @@ def check(page, raw, links):
         parent = ((ROOT / page).parent / crumb.group(1)).resolve()
         parent = parent / "index.html" if crumb.group(1).endswith("/") else parent
         if parent in files:
-            out.append(f"{crumb.group(1)} is already in its breadcrumb")
+            out.append(f"{crumb.group(1)} is already in its trail")
     return out
 
 
