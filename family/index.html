@@ -68,6 +68,7 @@
   </main>
 
   <script src="/assets/calendar-file.js?v=142e1e548d"></script>
+  <script src="/assets/contact-file.js?v=7aade0ad35"></script>
   <script src="/assets/family-add.js?v=0ee10b5be4"></script>
   <script>
   (function () {
@@ -1012,6 +1013,15 @@
         draw();
       }, 'nl-link-btn')])]));
     }
+    // "Good to know" stays out of the file: contacts are copied to other services.
+    var savedOne = false;
+    function contactButton(p) {
+      return (p.phone || p.email) && window.nlContact ? button('Save to my contacts', function () {
+        nlContact({ name: p.name, title: p.role === 'other' ? '' : roleName(p.role), phone: p.phone, email: p.email });
+        if (!savedOne) tell('Saved as a file. If your phone asks, choose to add the contact. Changes here won’t change it there.');
+        savedOne = true;
+      }, 'nl-link-btn') : null;
+    }
     function peopleTab() {
       var out = [townBox()];
       if (form === 'person') out.push(personForm());
@@ -1024,7 +1034,7 @@
             p.phone && demo ? p.phone : p.phone ? el('a', { href: 'tel:' + p.phone.replace(/[^\d+]/g, ''), text: p.phone }) : null,
             p.email ? el('a', { href: 'mailto:' + p.email, text: p.email }) : null]) : null,
           p.about ? el('p', { 'class': 'nl-fam-text', text: p.about }) : null,
-          el('div', { 'class': 'nl-fam-btns' }, [button('Change', function () { openForm('person' + p.id); }, 'nl-link-btn'),
+          el('div', { 'class': 'nl-fam-btns' }, [contactButton(p), button('Change', function () { openForm('person' + p.id); }, 'nl-link-btn'),
             twoTap('Remove', 'Yes, remove them', function (b) { act('person', { id: p.id, remove: true }, b); })])
         ]);
       })) : el('p', { 'class': 'nl-form-lede', text: 'Add everyone who helps: the aide, the plumber you trust, the neighbor with a key. Then anyone in the family can call them.' }));
