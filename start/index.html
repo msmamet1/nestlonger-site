@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://www.nestlonger.com/start/" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=50cf8d4e98" />
+  <link rel="stylesheet" href="../assets/styles.css?v=d67f18c16b" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -447,6 +447,7 @@
     }
     function back() {
       if (!s.history.length) return;
+      newest++; planFails = 0;
       var prev = s.history.pop();
       if (s.screen === 'answer') { s.answer = null; s.brief = null; }
       // Answers read from their own words were never a screen, so Back passes them.
@@ -503,6 +504,7 @@
     // to the first question.
     function startOver() {
       clearTimeout(waitTimer);
+      newest++; planFails = 0;
       try { sessionStorage.removeItem(KEY); } catch (e) {}
       window.nlEntryZip = '';
       s = fresh(); s.zip = ''; s.zipFromEntry = false;
@@ -561,6 +563,46 @@
       return fetch('/api/start/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' },
         credentials: 'same-origin', body: JSON.stringify(body) })
         .then(function (r) { return r.json().then(function (j) { j._status = r.status; return j; }); });
+    }
+    // The next question and the plan. An error reply, a reply that can't be read, a dropped
+    // connection and no reply in time all come back the same way: a failure. Only the newest
+    // request counts; a late reply to an earlier one, or to a screen left with Back, is dropped.
+    // The limits are longer than the server's own, which gives up first and sends a fixed answer.
+    var LIMIT = { next: 20000, answer: 90000 }, newest = 0;
+    function ask(path, body, good, bad) {
+      var mine = ++newest, late;
+      function settle(f) { return function (x) { clearTimeout(late); if (mine === newest) { newest++; f(x); } }; }
+      late = setTimeout(settle(bad), LIMIT[path]);
+      api(path, body).then(function (r) {
+        if (r._status < 200 || r._status > 299 || r.error) throw r;
+        return r;
+      }).then(settle(good), settle(bad));
+    }
+    function tryAgain(step) {
+      return el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Try again',
+        on: { click: function () { gtagEv('flow_retry', { step: step }); render(); } } });
+    }
+    var planFails = 0;
+    function planFailed() {
+      planFails++;
+      var lede = el('p', { 'class': 'nl-form-lede' });
+      var box = el('div', { 'class': 'nl-plan-cta', hidden: '' });
+      function numbers() {
+        var local = localBlock();
+        lede.textContent = local ? 'Your answers are still here. Try again, or call one of these when they open.'
+          : 'Your answers are still here. Try again in a minute.';
+        box.hidden = !local;
+        box.replaceChildren.apply(box, local ? [local] : []);
+      }
+      numbers();
+      screen('Your plan didn\u2019t load', [lede, tryAgain('answer'),
+        planFails > 2 ? el('p', { 'class': 'nl-start-hint', text: 'Still not loading. Your answers stay in this tab until you close it, so you can come back to it.' }) : null, box]);
+      if (!nearOffices) loadNear().then(function () { if (box.isConnected) numbers(); });
+    }
+    function questionFailed() {
+      screen('The next question didn\u2019t load', [tryAgain('next'),
+        el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Skip to my plan',
+          on: { click: function () { s.pending = null; go('answer', { replace: true }); } } })]);
     }
 
     // ---------- screens ----------
@@ -646,25 +688,34 @@
         if (s.pending && s.pending.question) return showQuestion(s.pending);
         // Most questions come back at once; the waiting screen shows only for a slow one.
         var slow = setTimeout(function () {
-          if (s.screen !== 'intake') return;
+          if (s.screen !== 'intake' || s.pending) return;
           waitScreen('One moment...', s.topic_text && !s.intake.length
             ? [['Reading what you wrote', 2000], ['Picking a question to understand it better', 0]]
             : [['Reading your answer', 1500], ['Picking the next question', 0]], 'intake');
         }, 350);
+        // The numbers to call are read now: a connection that drops later would lose them with the plan.
+        loadNear();
         // v 2: this page can show the basics and the open question.
-        api('next', { v: 2, profile: profile() }).then(function (r) {
+        function got(r) {
           clearTimeout(slow);
-          if (s.screen !== 'intake') return;
           if (r.topic && s.topic === 'other') s.topic = r.topic;
           if (r.known && !s.intake.length) s.intake = r.known;
           if (r.done || !r.question) { s.pending = null; go('answer', { replace: true }); return; }
           s.pending = { q: r.question.text, question: r.question, a: '' };
           persist();
           showQuestion(s.pending);
-        }).catch(function () { clearTimeout(slow); s.pending = null; go('answer', { replace: true }); });
+        }
+        function send(bad) { ask('next', { v: 2, profile: profile() }, got, bad); }
+        // Asked for once more by itself after 2 seconds, then the person is told.
+        send(function () {
+          var mine = newest;
+          setTimeout(function () {
+            if (mine === newest) send(function () { clearTimeout(slow); questionFailed(); });
+          }, 2000);
+        });
       },
       answer: function () {
-        if (s.answer) return showAnswer();
+        if (s.answer && (s.answer.steps || []).length) return showAnswer();
         waitScreen('Putting your answer together...', [
           ['Reading your answers', 1500],
           ['Finding the NestLonger guides that fit', 2500],
@@ -675,15 +726,13 @@
           ['Almost done. Thanks for waiting.', 0]
         ], 'answer');
         loadNear();
-        api('answer', { profile: profile() }).then(function (r) {
-          if (s.screen !== 'answer') return;
+        ask('answer', { profile: profile() }, function (r) {
+          if (!r.answer || !(r.answer.steps || []).length) return planFailed();
+          planFails = 0;
           s.answer = r.answer; s.brief = r.brief || null; s.share = null; persist();
-          gtagEv('flow_answer', { topics: 1, steps: (r.answer && r.answer.steps || []).length, source: r.source || '' });
+          gtagEv('flow_answer', { topics: 1, steps: r.answer.steps.length, source: r.source || '' });
           showAnswer();
-        }).catch(function () {
-          app.innerHTML = '';
-          app.appendChild(el('p', { 'class': 'nl-start-err', text: 'Something went wrong on our end. Please try again.' }));
-        });
+        }, planFailed);
       },
       path: function () {
         screen('Want help with the first step?', [tiles([['help', 'Yes, help me get it done'], ['plan', "No, I'll take it from here"]], s.path, function (v) {
@@ -978,8 +1027,8 @@
         if (!whoZips || !whoZips[(s.zip || '').slice(0, 5)]) return;
         nearAsked = nearAsked || fetch('../who-helps/near.json')
           .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (j) { nearOffices = j; })
-          .catch(function () {});
+          .then(function (j) { nearOffices = j; if (!j) nearAsked = null; })
+          .catch(function () { nearAsked = null; });
         return nearAsked;
       });
     }

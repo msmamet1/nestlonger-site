@@ -2099,6 +2099,8 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   .nl-start-summary.is-folded { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin-bottom: var(--nl-space-xs); }
   .nl-plan-more:not([hidden]) { display: block; }
 }
+/* The numbers under "Your plan didn't load" stand clear of its button. */
+.nl-start-continue ~ .nl-plan-cta { margin-top: var(--nl-space-l); }
 .nl-plan-cta-local { margin: 0 0 var(--nl-space-m); font-size: var(--nl-type-small); line-height: 1.4; }
 .nl-plan-cta-local ul { list-style: none; margin: 0 0 var(--nl-space-xs); padding: 0; }
 .nl-plan-cta-local li { padding: 6px 0; border-top: 1px solid var(--nl-sage); }
