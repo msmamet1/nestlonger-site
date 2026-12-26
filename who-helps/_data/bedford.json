@@ -19,24 +19,16 @@
   },
   "services": [
     {
-      "text": "The Council on Aging's social work team takes calls Monday to Friday at 781-275-6825, or meets in person by appointment, to look at an older resident's situation and give information, referrals and coordination of services; it serves families and caregivers as well.",
-      "src": [
-        "town-social"
-      ]
-    },
-    {
-      "text": "The social work team can come to the home for a walkthrough that looks for things to change to lower the risk of falls, and the Council on Aging gives out a free File of Life magnet that holds medications, allergies and emergency contacts for first responders.",
-      "src": [
-        "town-safety"
-      ]
-    },
-    {
+      "label": "Rides in town",
+      "how": "Call 781-275-2255. Seniors pay $1.00 each way",
       "text": "Bedford Local Transit (BLT) is a door-to-door, wheelchair-accessible town van within Bedford, with same-day rides booked between 7:30 and 8:30 a.m., in-town medical rides on three days' notice, and a weekly Market Basket trip to Billerica; seniors pay $1.00 each way in town. Call 781-275-2255.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Taxi rides, Memory Cafe",
+      "how": "Call 781-275-6825. Taxis: 60 and over with no other way",
       "text": "For residents 60 and over with no other way to get there who can get in and out of a car on their own, the Council on Aging's Wheels of Life program gives a limited number of taxi rides funded by Carleton-Willard Village (781-275-6825). For family caregivers, the Council on Aging runs a monthly virtual Memory Cafe with Bedford's Right at Home, where caregivers and the people they care for meet and socialize; call or email the Council on Aging to join.",
       "src": [
         "town-rides-other",
@@ -44,27 +36,51 @@
       ]
     },
     {
+      "label": "Meals",
+      "how": "Meals on Wheels: call 781-272-7177. Homebound, within its guidelines",
       "text": "Minuteman Senior Services delivers Meals on Wheels lunches to homebound seniors who meet its guidelines (781-272-7177), the Bedford Food Bank delivers to homebound residents on Thursday afternoons with no application, and the Council on Aging is a SNAP outreach partner that helps with applications and recertifications.",
       "src": [
         "town-food"
       ]
     },
     {
+      "label": "A home visit",
+      "how": "A walkthrough to lower the risk of falls",
+      "text": "The social work team can come to the home for a walkthrough that looks for things to change to lower the risk of falls, and the Council on Aging gives out a free File of Life magnet that holds medications, allergies and emergency contacts for first responders.",
+      "src": [
+        "town-safety"
+      ]
+    },
+    {
+      "label": "Help finding services",
+      "how": "Call 781-275-6825, Monday to Friday",
+      "text": "The Council on Aging's social work team takes calls Monday to Friday at 781-275-6825, or meets in person by appointment, to look at an older resident's situation and give information, referrals and coordination of services; it serves families and caregivers as well.",
+      "src": [
+        "town-social"
+      ]
+    },
+    {
+      "label": "Medicare questions",
+      "how": "Call 781-275-6825. By appointment",
       "text": "SHINE counselors advise on Medicare, Medicare Advantage, Part D, Medigap and MassHealth by appointment at the Council on Aging; call 781-275-6825.",
       "src": [
         "town-insurance"
       ]
     },
     {
-      "text": "The Council on Aging and the Board of Health lend donated medical equipment; call the Council on Aging or the Board of Health at 781-275-6507 to check what is in stock. The Fix It Shop repairs small appliances and rewires lamps on Tuesday and Wednesday mornings for the cost of parts and a small labor charge.",
-      "src": [
-        "town-services"
-      ]
-    },
-    {
+      "label": "Emergency help, property tax",
+      "how": "Property tax: call 781-275-0046",
       "text": "As a Salvation Army outreach volunteer, the Council on Aging can arrange emergency help with utilities, food and clothing, and the Assessors' Office at 781-275-0046 handles personal exemptions and tax abatements.",
       "src": [
         "town-money"
+      ]
+    },
+    {
+      "label": "Equipment loans, small repairs",
+      "how": "Call 781-275-6507 to check what is in stock",
+      "text": "The Council on Aging and the Board of Health lend donated medical equipment; call the Council on Aging or the Board of Health at 781-275-6507 to check what is in stock. The Fix It Shop repairs small appliances and rewires lamps on Tuesday and Wednesday mornings for the cost of parts and a small labor charge.",
+      "src": [
+        "town-services"
       ]
     }
   ],

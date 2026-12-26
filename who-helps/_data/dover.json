@@ -19,57 +19,75 @@
   },
   "services": [
     {
+      "label": "Rides to the doctor",
+      "how": "On vouchers, $40 local and $30 one way to Boston from January 1, 2027",
       "text": "Rides to local medical and other stops, and to medical appointments in Boston, run on vouchers bought at the Council on Aging. From January 1, 2027 a local ride voucher costs $40, up from $30, and a one-way Boston ride voucher $30, up from $20.",
       "src": [
         "town-news"
       ]
     },
     {
+      "label": "Booking a ride",
+      "how": "Monday to Friday, 48 hours' notice",
       "text": "JFK Transportation drives the rides Monday to Friday from 7 a.m. to 5 p.m., and the town asks for 48 hours' notice.",
       "src": [
         "town-rides"
       ]
     },
     {
-      "text": "The Council lends commodes, crutches, tub seats, walkers and wheelchairs; call to ask what is in stock.",
-      "src": [
-        "town-faq"
-      ]
-    },
-    {
-      "text": "Volunteers shovel walkways, steps, the front of the garage and the path to the oil tank for older residents.",
-      "src": [
-        "town-snow"
-      ]
-    },
-    {
-      "text": "Coordinators help with fuel assistance applications to the South Middlesex Opportunity Council and Salvation Army food voucher forms, and go over public benefit and Social Security paperwork. The town says the help is confidential.",
-      "src": [
-        "town-energy"
-      ]
-    },
-    {
-      "text": "SHINE counselors give free one-hour Medicare appointments in person, on January 21 and February 17, 2027 in the current newsletter, and the town's public health nurse runs a blood pressure clinic on January 7 and February 4.",
-      "src": [
-        "town-news"
-      ]
-    },
-    {
+      "label": "Lunch and fresh food",
+      "how": "Lunch is $5. Food on alternate Thursdays",
       "text": "Lunches at the center cost $5. On alternate Thursdays the Council hands out bread and farm stand produce from 12:00 to 12:30 p.m., with curbside pickup or home delivery on request.",
       "src": [
         "town-news"
       ]
     },
     {
-      "text": "Springwell gives a talk at the center on making a plan for aging in place on February 24, 2027, 10:30 a.m. to noon.",
+      "label": "Help with benefits",
+      "how": "Fuel, food vouchers and Social Security papers",
+      "text": "Coordinators help with fuel assistance applications to the South Middlesex Opportunity Council and Salvation Army food voucher forms, and go over public benefit and Social Security paperwork. The town says the help is confidential.",
+      "src": [
+        "town-energy"
+      ]
+    },
+    {
+      "label": "Property tax help",
+      "how": "Call (508) 785-0032. Work-off: homeowners 60 and older",
+      "text": "The Council runs the property tax work-off program for homeowners 60 and older, with a credit of up to $2,000 per household in the town's fiscal year 2026 sheet. The Assessor, (508) 785-0032 extension 241, handles exemptions.",
+      "src": [
+        "town-tax"
+      ]
+    },
+    {
+      "label": "Snow shoveling",
+      "how": "By volunteers, for older residents",
+      "text": "Volunteers shovel walkways, steps, the front of the garage and the path to the oil tank for older residents.",
+      "src": [
+        "town-snow"
+      ]
+    },
+    {
+      "label": "Equipment loans",
+      "how": "Call to ask what is in stock",
+      "text": "The Council lends commodes, crutches, tub seats, walkers and wheelchairs; call to ask what is in stock.",
+      "src": [
+        "town-faq"
+      ]
+    },
+    {
+      "label": "Medicare help, blood pressure",
+      "how": "Medicare: January 21 and February 17, 2027, free",
+      "text": "SHINE counselors give free one-hour Medicare appointments in person, on January 21 and February 17, 2027 in the current newsletter, and the town's public health nurse runs a blood pressure clinic on January 7 and February 4.",
       "src": [
         "town-news"
       ]
     },
     {
-      "text": "The Council runs the property tax work-off program for homeowners 60 and older, with a credit of up to $2,000 per household in the town's fiscal year 2026 sheet. The Assessor, (508) 785-0032 extension 241, handles exemptions.",
+      "label": "Talk on planning ahead",
+      "how": "February 24, 2027, 10:30 a.m. to noon",
+      "text": "Springwell gives a talk at the center on making a plan for aging in place on February 24, 2027, 10:30 a.m. to noon.",
       "src": [
-        "town-tax"
+        "town-news"
       ]
     }
   ],

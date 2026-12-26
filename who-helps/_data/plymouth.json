@@ -18,75 +18,99 @@
   },
   "services": [
     {
-      "text": "The Center for Active Living, which the town calls CAL, is Plymouth's senior center and a division of the town's Health and Human Services Department.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "Its Social Outreach Workers help residents age 59 and a half and older find and apply for supportive services, including SNAP food assistance and fuel assistance.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "CAL provides Meals on Wheels, AARP tax preparation, and consultations on legal services and on health insurance through SHINE, the state's health insurance counseling program.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "Through its CAL Express program, CAL sponsors GATRA Dial-A-Ride trips: Plymouth residents age 60 and older who are CAL members ride free anywhere in Plymouth, including to medical appointments and grocery stores.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "Membership is free. The membership form is on the town's page; bring it to the front desk at 44 Nook Road to get a member card.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "The town's page also links its pages on fuel assistance, Medicare information, subsidized senior housing inquiries and transportation, and a monthly newsletter.",
-      "src": [
-        "town"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Dial-A-Ride: call (978) 795-4404. 60 and over or with a disability",
       "text": "For medical appointments, CAL runs local medical rides through its volunteer program; call the main number to ask. GATRA's Dial-A-Ride, a curb-to-curb service for residents 60 and over or people with a disability who cannot use public transportation, is booked by Plymouth residents at (978) 795-4404, the same number the town gives for CAL Express.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Free rides in town",
+      "how": "Residents 60 and older who are CAL members",
+      "text": "Through its CAL Express program, CAL sponsors GATRA Dial-A-Ride trips: Plymouth residents age 60 and older who are CAL members ride free anywhere in Plymouth, including to medical appointments and grocery stores.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "Meals",
+      "how": "Call 1-800-242-0246. A social worker checks each request",
       "text": "Meals on Wheels is delivered year-round, Monday to Friday, under the authorization of Old Colony Elder Services, and the town's page says a social worker must evaluate each request; the number it gives is 1-800-242-0246. The CAL Cafe inside the center is open to the public Tuesday, Thursday and Friday, with breakfast from 8:30 to 10:30 a.m. and lunch from 11:00 a.m. to 12:30 p.m.",
       "src": [
         "town-food"
       ]
     },
     {
-      "text": "Winter fuel assistance comes from South Shore Community Action Council, and CAL staff help residents fill out the application by appointment at (508) 830-4230. The town's page lists what to bring: a driver's license for every adult in the home, proof of residency, income records for every adult and the household's utility and fuel bills.",
-      "src": [
-        "town-fuel"
-      ]
-    },
-    {
+      "label": "A home visit",
+      "how": "Or by phone or at the office",
       "text": "CAL's social work staff work by phone, office visit and home visit. The town's page lists help for long-distance family caregivers, caregiver and bereavement support groups, long-term care planning (in-home options, assisted living and nursing homes), help applying for MassHealth, SNAP and fuel assistance, and referrals for personal emergency response systems and housing.",
       "src": [
         "town-social"
       ]
     },
     {
+      "label": "Fuel assistance",
+      "how": "Call (508) 830-4230. By appointment",
+      "text": "Winter fuel assistance comes from South Shore Community Action Council, and CAL staff help residents fill out the application by appointment at (508) 830-4230. The town's page lists what to bring: a driver's license for every adult in the home, proof of residency, income records for every adult and the household's utility and fuel bills.",
+      "src": [
+        "town-fuel"
+      ]
+    },
+    {
+      "label": "Help with benefits",
+      "how": "SNAP and fuel help, from age 59 and a half",
+      "text": "Its Social Outreach Workers help residents age 59 and a half and older find and apply for supportive services, including SNAP food assistance and fuel assistance.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "Legal, money, Medicare advice",
+      "how": "By appointment. Lawyers come once a month, free",
       "text": "Elder law attorneys and a financial planner give free consultations at CAL once a month, by appointment. SHINE health insurance counseling is also by appointment only.",
       "src": [
         "town-social"
       ]
     },
     {
+      "label": "What CAL provides",
+      "how": "Meals, tax returns, legal and Medicare advice",
+      "text": "CAL provides Meals on Wheels, AARP tax preparation, and consultations on legal services and on health insurance through SHINE, the state's health insurance counseling program.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "Clinics and tax returns",
+      "how": "By appointment. Taxes February to April 15",
       "text": "Clinics at CAL, by appointment, include foot care and a hearing aid service on the second Tuesday of the month (screenings, cleanings and a video ear exam). AARP Tax-Aide volunteers prepare income tax returns from February to April 15.",
       "src": [
         "town-health"
+      ]
+    },
+    {
+      "label": "How to join",
+      "how": "Free. Bring the form to 44 Nook Road",
+      "text": "Membership is free. The membership form is on the town's page; bring it to the front desk at 44 Nook Road to get a member card.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "The center",
+      "how": "A division of the town's health department",
+      "text": "The Center for Active Living, which the town calls CAL, is Plymouth's senior center and a division of the town's Health and Human Services Department.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "More from the town",
+      "how": "Housing, Medicare, rides and a monthly newsletter",
+      "text": "The town's page also links its pages on fuel assistance, Medicare information, subsidized senior housing inquiries and transportation, and a monthly newsletter.",
+      "src": [
+        "town"
       ]
     }
   ],

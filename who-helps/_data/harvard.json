@@ -19,46 +19,60 @@
   },
   "services": [
     {
-      "text": "A licensed social worker and two outreach coordinators help Harvard residents and their families with health and aging questions, make home visits on a regular basis and refer them to other services; call 978-456-4120.",
-      "src": [
-        "town-outreach"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Older residents or with a disability. Medical trips come first",
       "text": "The MART and Council on Aging vans carry older residents and people with a permanent or temporary disability. Medical appointments come first, and groceries, haircuts and other errands may be possible; the fee depends on the distance.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Volunteer drivers",
+      "how": "When the vans are not available",
       "text": "Harvard Help, a volunteer group, drives when the vans are not available; the Council on Aging schedules it. Its drivers and the van drivers cannot come into a doctor's office, so a parent having sedation or eye dilation needs someone to escort them home.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Meals",
+      "how": "Call 888-222-6171. Homebound residents over 60",
       "text": "Meals on Wheels reaches homebound residents over 60 on Tuesdays and Thursdays around noon, with a suggested donation of $2 a meal. Arrange it with the Council on Aging or with Minuteman Senior Services at 888-222-6171.",
       "src": [
         "town-meals"
       ]
     },
     {
-      "text": "The town nurse holds drop-in hours on the third Thursday of the month, 11:30 a.m. to 12:30 p.m., for blood pressure checks, diet information, medication review and help finding community resources.",
+      "label": "A home visit",
+      "how": "Call 978-456-4120. For residents and their families",
+      "text": "A licensed social worker and two outreach coordinators help Harvard residents and their families with health and aging questions, make home visits on a regular basis and refer them to other services; call 978-456-4120.",
       "src": [
-        "town"
+        "town-outreach"
       ]
     },
     {
+      "label": "Help with heating bills",
+      "how": "Low-income residents, November 1, 2026 to March 31, 2027",
       "text": "The Harvard Energy Assistance Team, a local fund for low-income residents, pays the gas, oil or electric company directly. It takes applications from November 1, 2026 through March 31, 2027.",
       "src": [
         "town-heat"
       ]
     },
     {
+      "label": "Tax work-off",
+      "how": "Homeowners over 60, up to $1,500, reapply every year",
       "text": "Homeowners over 60 can work for the town to earn up to $1,500 off a property tax bill, and must reapply every year. A separate Elderly and Disabled Taxation Aid Fund, paid for by donations, helps with property taxes; its committee includes the Council on Aging director.",
       "src": [
         "town-tax",
         "town-aid"
+      ]
+    },
+    {
+      "label": "Nurse hours",
+      "how": "Third Thursday, 11:30 a.m. to 12:30 p.m.",
+      "text": "The town nurse holds drop-in hours on the third Thursday of the month, 11:30 a.m. to 12:30 p.m., for blood pressure checks, diet information, medication review and help finding community resources.",
+      "src": [
+        "town"
       ]
     }
   ],

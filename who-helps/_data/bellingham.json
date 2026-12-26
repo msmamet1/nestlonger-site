@@ -19,57 +19,75 @@
   },
   "services": [
     {
-      "text": "The Supportive Day Program is for people with memory loss or physical limitations, or who are isolated at home, and gives their caregivers a break. It is open Monday, Wednesday and Friday, 9 a.m. to 3 p.m., with breakfast, lunch and a snack, and the ride is included for Bellingham residents; call 508-657-2711.",
-      "src": [
-        "town-day"
-      ]
-    },
-    {
+      "label": "The van",
+      "how": "Call 508-657-2709, 24 hours ahead. Older residents or medical disability",
       "text": "The GATRA van takes Bellingham's older residents, and residents with a medical disability, to abutting towns up to 10 miles away, Monday to Thursday 8 a.m. to 4 p.m. and Friday 8 a.m. to 3 p.m. Call 508-657-2709 at least 24 hours ahead; there is no fare, and donations are accepted.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Rides to Boston and Worcester",
+      "how": "Medical only. Ask three weeks ahead, $15 to $25 requested",
       "text": "Limited long-distance medical rides go to the Boston area, Worcester, the Framingham area and Providence. Ask at least three weeks ahead; $15 to $25 a round trip is requested, and someone may ride along at no charge.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Shopping trips",
+      "how": "Monday and Thursday mornings, 24 hours' notice",
       "text": "Shopping trips to Market Basket or Walmart run on Monday and Thursday mornings with 24 hours' notice, and the vans can take wheelchairs.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Help finding services",
+      "how": "Call 508-657-2714. For older residents",
       "text": "The Social Services Coordinator assesses what an older resident needs, shares benefits and services, and advocates for help that keeps them safely at home; call 508-657-2714.",
       "src": [
         "town-outreach"
       ]
     },
     {
+      "label": "Medicare questions",
+      "how": "Call 508-966-0398. By phone appointment",
       "text": "SHINE counselors give Medicare counseling by phone appointment, for people on Medicare, those about to join and their caregivers; call 508-966-0398.",
       "src": [
         "town-shine"
       ]
     },
     {
+      "label": "Tax work-off",
+      "how": "Homeowners 60 and older, at most $1,500 a year",
       "text": "The Senior Tax Workoff program credits homeowners 60 and older $15 an hour for up to 100 hours of town work a year, at most $1,500 off property taxes.",
       "src": [
         "town-tax"
       ]
     },
     {
+      "label": "Help for veterans",
+      "how": "Veterans and surviving spouses who need help",
       "text": "The town's Veterans Services office asks veterans and surviving spouses who need help with groceries, holiday dinners or medical bills to call.",
       "src": [
         "town-vets"
       ]
     },
     {
+      "label": "Help with heating bills",
+      "how": "From the friends group, for residents in need",
       "text": "The Bellingham Elder Service Group, the senior center's friends group, pays for programs and equipment the town and state cannot, and gives each year toward heating bills, electric bills and food certificates for residents in need.",
       "src": [
         "town-friends"
+      ]
+    },
+    {
+      "label": "Day program",
+      "how": "Call 508-657-2711. Monday, Wednesday and Friday",
+      "text": "The Supportive Day Program is for people with memory loss or physical limitations, or who are isolated at home, and gives their caregivers a break. It is open Monday, Wednesday and Friday, 9 a.m. to 3 p.m., with breakfast, lunch and a snack, and the ride is included for Bellingham residents; call 508-657-2711.",
+      "src": [
+        "town-day"
       ]
     }
   ],

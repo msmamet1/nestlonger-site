@@ -19,45 +19,59 @@
   },
   "services": [
     {
-      "text": "Prime Time is the Council on Aging's supportive adult day program, open Tuesday, Wednesday and Thursday from 8 a.m. to 3 p.m. behind Town Hall. It offers supervision, breakfast, a hot lunch, afternoon refreshments and activities; call 508-669-6272.",
-      "src": [
-        "town-day"
-      ]
-    },
-    {
+      "label": "Rides in town and nearby",
+      "how": "Weekdays, $1.75 each way. New riders apply first",
       "text": "GATRA Dial-A-Ride covers trips within Dighton, Raynham, Taunton and Berkley on weekdays from 6:00 a.m. to 6:30 p.m., at $1.75 each way or $15 for a 10-ride pass. Someone who has never used GATRA fills out an application with the Council on Aging first.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Rides to the doctor",
+      "how": "Outside the four towns, ask 72 hours ahead",
       "text": "Med Wheels takes riders to medical appointments outside those four towns. Ask at least 72 hours and at most one month before the appointment; there is no direct cost, and a donation is suggested.",
       "src": [
         "town-rides"
       ]
     },
     {
-      "text": "The Home Handyman Program sends a volunteer for light repairs and installations, such as installing safety equipment, assembling furniture or light yard work. The home must be reasonably safe, clean and accessible; call 508-823-0095.",
-      "src": [
-        "town-news"
-      ]
-    },
-    {
+      "label": "Lunch at the center",
+      "how": "Call 508-823-0095, 48 hours ahead. Tuesday to Thursday",
       "text": "Lunch is served at the Council on Aging every Tuesday, Wednesday and Thursday at 11:30 a.m.; reserve a seat 48 hours ahead at 508-823-0095.",
       "src": [
         "town-news"
       ]
     },
     {
-      "text": "A monthly Caregiver Support Group, one-on-one legal consultations by appointment and technology help by appointment are held at the Council on Aging.",
+      "label": "Fuel, Medicare and home care",
+      "how": "Listed among the Council's services",
+      "text": "The town also lists fuel and energy assistance, SHINE assistance, podiatry and blood pressure clinics, tax information help, and referrals for home care and Meals on Wheels among the Council on Aging's services.",
       "src": [
-        "town-news",
         "town-about"
       ]
     },
     {
-      "text": "The town also lists fuel and energy assistance, SHINE assistance, podiatry and blood pressure clinics, tax information help, and referrals for home care and Meals on Wheels among the Council on Aging's services.",
+      "label": "Home repairs",
+      "how": "Call 508-823-0095. Light jobs, by a volunteer",
+      "text": "The Home Handyman Program sends a volunteer for light repairs and installations, such as installing safety equipment, assembling furniture or light yard work. The home must be reasonably safe, clean and accessible; call 508-823-0095.",
       "src": [
+        "town-news"
+      ]
+    },
+    {
+      "label": "Day program",
+      "how": "Call 508-669-6272. Tuesday, Wednesday and Thursday",
+      "text": "Prime Time is the Council on Aging's supportive adult day program, open Tuesday, Wednesday and Thursday from 8 a.m. to 3 p.m. behind Town Hall. It offers supervision, breakfast, a hot lunch, afternoon refreshments and activities; call 508-669-6272.",
+      "src": [
+        "town-day"
+      ]
+    },
+    {
+      "label": "Caregiver group, legal help",
+      "how": "Group is monthly. Legal and tech help by appointment",
+      "text": "A monthly Caregiver Support Group, one-on-one legal consultations by appointment and technology help by appointment are held at the Council on Aging.",
+      "src": [
+        "town-news",
         "town-about"
       ]
     }

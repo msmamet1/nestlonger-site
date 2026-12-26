@@ -19,39 +19,51 @@
   },
   "services": [
     {
-      "text": "The Council on Aging lists transportation to medical appointments, legal aid and health insurance help among the services it provides or hosts at the DeLeo Senior Center.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "Tell the Senior Center about a homebound older resident and its outreach program will arrange a home visit and refer them to services that help them keep living on their own; call 617-846-8538.",
-      "src": [
-        "town-outreach"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Call 617-846-8538, two weekdays ahead. A fee out of town",
       "text": "The senior van runs Monday to Friday, booked first come, first served at least two weekdays ahead at 617-846-8538. Local rides in the Winthrop area are free; rides to hospitals and clinics outside town carry a fee by destination, from $5 to Revere MGH at Revere Beach to $8 to Chelsea MGH. Riders need emergency contact information on file.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Meals",
+      "how": "Order by 11 a.m. the day before, $2 suggested",
       "text": "Lunch, $2 suggested donation, is served in person on Thursdays from noon to 12:30 p.m., with grab-and-go hot or cold lunches Monday to Friday from 11 a.m. to 1 p.m.; order by 11 a.m. the day before.",
       "src": [
         "town-meals"
       ]
     },
     {
+      "label": "A home visit",
+      "how": "Call 617-846-8538. For homebound older residents",
+      "text": "Tell the Senior Center about a homebound older resident and its outreach program will arrange a home visit and refer them to services that help them keep living on their own; call 617-846-8538.",
+      "src": [
+        "town-outreach"
+      ]
+    },
+    {
+      "label": "Medicare questions",
+      "how": "Call 617-846-8538. By appointment",
       "text": "Two SHINE counselors at the DeLeo Senior Center help with Medicare enrollment by appointment at 617-846-8538.",
       "src": [
         "town-shine"
       ]
     },
     {
+      "label": "Tax work-off",
+      "how": "Homeowners 60 and older. Next application March 2027",
       "text": "Homeowners 60 and older can work off up to $750 a fiscal year of their property tax by volunteering for the town; the 2026 program needed 50 hours by November 13, 2026, and the next application opens in March 2027.",
       "src": [
         "town-workoff"
+      ]
+    },
+    {
+      "label": "What the center offers",
+      "how": "Rides, legal aid and health insurance help",
+      "text": "The Council on Aging lists transportation to medical appointments, legal aid and health insurance help among the services it provides or hosts at the DeLeo Senior Center.",
+      "src": [
+        "town"
       ]
     }
   ],

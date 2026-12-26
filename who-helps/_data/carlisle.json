@@ -19,47 +19,61 @@
   },
   "services": [
     {
-      "text": "The Social Services Manager gives information and referrals on housing (assisted living, independent living, long-term care), food insecurity, fuel assistance, a financial crisis and aging in place; call 978-759-7621.",
-      "src": [
-        "town-social"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Call 978-371-6690. Seniors, and any age with a disability",
       "text": "The transportation program gives rides Monday to Friday, 9:00 a.m. to 3:00 p.m., to medical appointments, Council on Aging events, grocery shopping and errands for Carlisle seniors and residents of any age with a disability; rides need advance notice, and rides within Carlisle are free. Call 978-371-6690.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Shopping trips",
+      "how": "Fridays at 9 a.m. Call by noon on Wednesday",
       "text": "A weekly van trip to Market Basket in Westford leaves on Fridays at 9 a.m.; call the transportation line by noon on Wednesday to get a seat. A Lyft discount is offered for residents 50 and older, or 18 and older with a disability, who have a Lyft account.",
       "src": [
         "town-rides"
       ]
     },
     {
-      "text": "The medical equipment loan program lends walkers, raised toilet seats, shower chairs, wheelchairs and other home medical equipment free to Carlisle residents, first come, first served; call 978-371-2895.",
-      "src": [
-        "town-equip"
-      ]
-    },
-    {
-      "text": "SHINE counselors explain how the parts of Medicare work, review a parent's current plan and options, and help those with limited resources enroll in programs; call 978-254-3825 for an appointment.",
-      "src": [
-        "town-shine"
-      ]
-    },
-    {
+      "label": "Meals",
+      "how": "Free, with registration. Residents 60 and older",
       "text": "Breakfasts, monthly lunches, intergenerational meals and ice cream socials are offered at no cost to Carlisle residents 60 and older, with registration.",
       "src": [
         "town-meals"
       ]
     },
     {
+      "label": "Help finding services",
+      "how": "Call 978-759-7621",
+      "text": "The Social Services Manager gives information and referrals on housing (assisted living, independent living, long-term care), food insecurity, fuel assistance, a financial crisis and aging in place; call 978-759-7621.",
+      "src": [
+        "town-social"
+      ]
+    },
+    {
+      "label": "Medicare questions",
+      "how": "Call 978-254-3825 for an appointment",
+      "text": "SHINE counselors explain how the parts of Medicare work, review a parent's current plan and options, and help those with limited resources enroll in programs; call 978-254-3825 for an appointment.",
+      "src": [
+        "town-shine"
+      ]
+    },
+    {
+      "label": "Tax work-off, veterans' help",
+      "how": "Veterans: call 781-698-4848. Work-off: owners 60 or older",
       "text": "The Senior Tax Worker program lets Carlisle property owners 60 or older work for a town department in exchange for a property tax reduction, and the Veterans' Service Officer keeps office hours at Town Hall on Tuesdays from 9 a.m. to 12 p.m. and by appointment (781-698-4848). To report suspected abuse, neglect or exploitation of someone 60 or older, call the Elder Abuse Hotline at 800-922-2275.",
       "src": [
         "town-tax",
         "town-vets",
         "town-social"
+      ]
+    },
+    {
+      "label": "Equipment loans",
+      "how": "Call 978-371-2895. Free to residents, first come, first served",
+      "text": "The medical equipment loan program lends walkers, raised toilet seats, shower chairs, wheelchairs and other home medical equipment free to Carlisle residents, first come, first served; call 978-371-2895.",
+      "src": [
+        "town-equip"
       ]
     }
   ],

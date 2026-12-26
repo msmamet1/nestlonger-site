@@ -18,12 +18,8 @@
   },
   "services": [
     {
-      "text": "The town's page says programs are open to all seniors 60 and older, with Weymouth residents registered first, and that transportation and outreach are offered only to Weymouth residents.",
-      "src": [
-        "town"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Call (781) 682-3824. Weymouth residents 60 and older",
       "text": "Rides to local medical appointments in Weymouth and nearby towns are for Weymouth residents 60 and older, given as the schedule allows, with a $3 donation each way sought. Book them by calling (781) 682-3824 as soon as the appointment is made. Wheelchair transport is available, and shopping trips run Tuesdays and Thursdays.",
       "src": [
         "town-rides",
@@ -31,6 +27,8 @@
       ]
     },
     {
+      "label": "Rides to Boston",
+      "how": "Medical only, when funded. Residents 60 and older with no other way",
       "text": "For residents 60 and older who have no other way to get to appointments in and around Boston, Elder Services schedules a contracted medical ride, funded in part by an Older Americans Act grant; the page says it depends on funding.",
       "src": [
         "town-rides",
@@ -38,30 +36,40 @@
       ]
     },
     {
+      "label": "Rides to the center",
+      "how": "Call (781) 682-3813. $1 each way, up to two trips a week",
       "text": "Two vans take riders who can get in and out on their own between home and the senior center for classes, a SHINE appointment or an outreach meeting, for $1 each way, up to two trips a week, booked at (781) 682-3813.",
       "src": [
         "town-rides"
       ]
     },
     {
-      "text": "Outreach workers answer calls in confidence from residents over 60: a needs assessment, home visits, referrals, help filling out applications, and guidance on a move to assisted living or a nursing home. The center also lists SHINE health insurance counseling, legal and tax help, blood pressure clinics twice a month, foot care, hearing checks, smoke detector and house number installation, and a medical equipment loan.",
-      "src": [
-        "town-services"
-      ]
-    },
-    {
+      "label": "Meals",
+      "how": "Call (781) 848-3910. Homebound residents 60 and older",
       "text": "The town's services page says Meals on Wheels brings a main meal to homebound residents 60 and older who cannot prepare meals, with a suggested donation of $2.25 a meal, and gives (781) 848-3910 to sign up and (339) 499-6419 for the group meal site.",
       "src": [
         "town-services"
       ]
     },
     {
+      "label": "A home visit",
+      "how": "Residents over 60, in confidence",
+      "text": "Outreach workers answer calls in confidence from residents over 60: a needs assessment, home visits, referrals, help filling out applications, and guidance on a move to assisted living or a nursing home. The center also lists SHINE health insurance counseling, legal and tax help, blood pressure clinics twice a month, foot care, hearing checks, smoke detector and house number installation, and a medical equipment loan.",
+      "src": [
+        "town-services"
+      ]
+    },
+    {
+      "label": "Home repairs, legal help",
+      "how": "Call 781-682-6140. The handyman sets the price",
       "text": "Elder Services refers residents to a handyman for home repairs such as securing railings, installing accessible door handles, minor electrical work and fixing steps, at the handyman's own rate, and books free 30-minute legal consultations on the first Friday of the month and free hearing screenings and minor hearing aid repairs on the third Thursday, all at 781-682-6140.",
       "src": [
         "town-experts"
       ]
     },
     {
+      "label": "Hearing, foot care, lawyer",
+      "how": "Call 781-682-6140. By appointment",
       "text": "Elder Services offers free hearing screenings and minor hearing aid repairs on the third Thursday of each month from 1 to 3 p.m., a free 30-minute consultation with an attorney on the first Friday of the month, and foot care twice a month for $29, each by appointment at 781-682-6140. Its program list also includes smoke detector and house number installation.",
       "src": [
         "town-experts",
@@ -69,6 +77,16 @@
       ]
     },
     {
+      "label": "Who can use it",
+      "how": "60 and older. Rides and outreach for residents only",
+      "text": "The town's page says programs are open to all seniors 60 and older, with Weymouth residents registered first, and that transportation and outreach are offered only to Weymouth residents.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "Outreach line, newsletter",
+      "how": "Call (781) 682-3817",
       "text": "The outreach line is (781) 682-3817, and the monthly newsletter, Elder Horizons, can be mailed to a resident's home or picked up at the library, Town Hall, pharmacies and grocery stores.",
       "src": [
         "town",

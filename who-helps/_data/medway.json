@@ -19,18 +19,16 @@
   },
   "services": [
     {
-      "text": "The Council on Aging's outreach team gives information and referrals to seniors and their families, and with Tri-Valley arranges Meals on Wheels, homemaker services, help paying bills, chore help, personal care, fuel assistance and SNAP benefits; call 508-533-3210.",
-      "src": [
-        "town-outreach"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Call 508-533-3210. Monday to Thursday, $1.50 a ride",
       "text": "The center's wheelchair-accessible van and volunteer drivers take seniors to medical appointments, errands and the center Monday to Thursday 8:00 a.m. to 12:30 p.m., at $1.50 a ride. It is curb to curb: drivers cannot help a rider into a building. Book at 508-533-3210.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Shopping trips, train shuttle",
+      "how": "Groceries Monday and Wednesday mornings",
       "text": "Grocery trips run Monday mornings to Star Market and Roche Brothers and Wednesday mornings to Market Basket and Walmart, and the center's newsletter lists outings to the mall, Patriot Place and early-bird dinners. A GATRA shuttle, $1.50 each way, connects Medway to the Norfolk commuter rail station on weekday mornings and evenings.",
       "src": [
         "town-rides",
@@ -38,33 +36,51 @@
       ]
     },
     {
-      "text": "A SHINE volunteer helps with health care and prescription coverage questions every Wednesday from 9:00 a.m. to noon, by appointment at the center or at 508-533-3210.",
+      "label": "Meals",
+      "how": "Lunch Tuesday and Thursday, sign up first",
+      "text": "The Oakland Cafe inside the center serves home-cooked lunches Tuesday and Thursday from 11:30 a.m. to 12:45 p.m., with sign-up by phone or in person, and a made-to-order breakfast Wednesday from 8:00 to 9:15 a.m., walk-ins welcome. Adults of any age can use the center.",
       "src": [
-        "town-shine"
+        "town"
       ]
     },
     {
+      "label": "Help at home",
+      "how": "Call 508-533-3210. For seniors and their families",
+      "text": "The Council on Aging's outreach team gives information and referrals to seniors and their families, and with Tri-Valley arranges Meals on Wheels, homemaker services, help paying bills, chore help, personal care, fuel assistance and SNAP benefits; call 508-533-3210.",
+      "src": [
+        "town-outreach"
+      ]
+    },
+    {
+      "label": "Fuel assistance",
+      "how": "Call 508-533-3210. Income-eligible, any age",
       "text": "Fuel assistance through S.M.O.C. is taken at the Senior Center for income-eligible residents of any age; call the Council on Aging at 508-533-3210.",
       "src": [
         "town-fuel"
       ]
     },
     {
+      "label": "Property tax help",
+      "how": "Call 508-533-3203. For owners 65 or older, with income limits",
       "text": "The Board of Assessors lists fiscal 2027 exemptions for older homeowners: Clause 41C, $1,000, for an owner 65 or older with gross receipts up to $35,944 single or $54,486 married, and Clause 41A, which defers all or part of the tax with a lien until the home is sold. Call the assessors at 508-533-3203.",
       "src": [
         "town-tax"
       ]
     },
     {
+      "label": "Tax help for veterans",
+      "how": "And for blind owners, set as of July 1 each year",
       "text": "The same assessors' sheet lists exemptions for veterans with a VA disability rating (Clauses 22 to 22E, from $845 for a 10 to 90 percent rating) and for their surviving spouses, and Clause 37, $462, for a blind owner with a certificate from the Massachusetts Commission for the Blind. Eligibility is set as of July 1 each year.",
       "src": [
         "town-tax"
       ]
     },
     {
-      "text": "The Oakland Cafe inside the center serves home-cooked lunches Tuesday and Thursday from 11:30 a.m. to 12:45 p.m., with sign-up by phone or in person, and a made-to-order breakfast Wednesday from 8:00 to 9:15 a.m., walk-ins welcome. Adults of any age can use the center.",
+      "label": "Medicare questions",
+      "how": "Call 508-533-3210. Wednesdays, by appointment",
+      "text": "A SHINE volunteer helps with health care and prescription coverage questions every Wednesday from 9:00 a.m. to noon, by appointment at the center or at 508-533-3210.",
       "src": [
-        "town"
+        "town-shine"
       ]
     }
   ],

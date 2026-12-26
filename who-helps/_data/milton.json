@@ -24,72 +24,96 @@
   },
   "services": [
     {
-      "text": "The Milton Council on Aging is a town department with a board appointed by the Select Board, set up in 1980 to respond to the needs of Milton's older adults.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "It provides programs and services for residents 60 and over, and helps family members with information and referrals on elder issues, so an adult child can call on a parent's behalf.",
-      "src": [
-        "town"
-      ]
-    },
-    {
+      "label": "Rides",
+      "how": "Transportation has its own phone line",
       "text": "Transportation has its own phone line, listed above, and the town's page links a transportation services guide.",
       "src": [
         "town"
       ]
     },
     {
-      "text": "The town's page lists outreach, financial and legal services, SHINE health insurance counseling, housing resources and a senior tax work-off program.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "It also links the Milton Police Silver Alert Program and names a police Elder Affairs Officer among the Council's contacts.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "Interest groups at the center include coffee hours, cards, knitting, sketching, tech support and watercolor; health and wellness classes include chair yoga, strength training, tai chi and walking.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "The Outreach Team connects Milton's older adults and their families with community and in-home service options and helps them find their way through the aging services network, in confidence. The town's page is plain that the Council does not itself provide direct care, in-home services, or medical or mental health referrals; for those it points to the person's primary care provider.",
-      "src": [
-        "town-outreach"
-      ]
-    },
-    {
+      "label": "Meals",
+      "how": "Call (781) 848-3910",
       "text": "For Meals on Wheels, the Council's page says to call South Shore Elder Services at (781) 848-3910.",
       "src": [
         "town-outreach"
       ]
     },
     {
-      "text": "Free, private SHINE counseling on Medicare and other health insurance is held by appointment on Tuesday mornings with volunteer counselors certified by the state; book through the Council's main number.",
+      "label": "Help finding services",
+      "how": "In confidence. The Council gives no direct care",
+      "text": "The Outreach Team connects Milton's older adults and their families with community and in-home service options and helps them find their way through the aging services network, in confidence. The town's page is plain that the Council does not itself provide direct care, in-home services, or medical or mental health referrals; for those it points to the person's primary care provider.",
       "src": [
-        "town-shine"
+        "town-outreach"
       ]
     },
     {
+      "label": "Medicare, legal, housing help",
+      "how": "And a senior tax work-off program",
+      "text": "The town's page lists outreach, financial and legal services, SHINE health insurance counseling, housing resources and a senior tax work-off program.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "Legal and money advice",
+      "how": "Residents 60 and older, one free visit each",
       "text": "Milton residents 60 and older can book a free one-time consultation with a volunteer elder law attorney and a free one-time consultation with a volunteer financial advisor, and get the application for the town's Senior Tax Work-off Program and information on fuel and nutrition assistance.",
       "src": [
         "town-legal"
       ]
     },
     {
+      "label": "Medicare questions",
+      "how": "Tuesday mornings, free, by appointment",
+      "text": "Free, private SHINE counseling on Medicare and other health insurance is held by appointment on Tuesday mornings with volunteer counselors certified by the state; book through the Council's main number.",
+      "src": [
+        "town-shine"
+      ]
+    },
+    {
+      "label": "If a parent may wander",
+      "how": "Register ahead with the police or the Council",
       "text": "Through the Silver Alert Program, run by the Milton Police Department with the Council on Aging, a family caring for someone with dementia or Alzheimer's who may wander can register them ahead of time, with a form and a current photo, in a confidential police database used to find them faster if they go missing; forms are at the police station or the Council on Aging at 10 Walnut Street.",
       "src": [
         "town-silver"
       ]
     },
     {
+      "label": "Police contact",
+      "how": "An Elder Affairs Officer",
+      "text": "It also links the Milton Police Silver Alert Program and names a police Elder Affairs Officer among the Council's contacts.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "Classes and groups",
+      "how": "Chair yoga, tai chi, cards and more",
+      "text": "Interest groups at the center include coffee hours, cards, knitting, sketching, tech support and watercolor; health and wellness classes include chair yoga, strength training, tai chi and walking.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "Who can use it",
+      "how": "Residents 60 and over, and family members",
+      "text": "It provides programs and services for residents 60 and over, and helps family members with information and referrals on elder issues, so an adult child can call on a parent's behalf.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "About the Council",
+      "how": "A town department, set up in 1980",
+      "text": "The Milton Council on Aging is a town department with a board appointed by the Select Board, set up in 1980 to respond to the needs of Milton's older adults.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "The friends group",
+      "how": "Raises money for vehicles and programs",
       "text": "The Friends of the Milton Council on Aging, a nonprofit, raise money for what the Council offers, including its vehicles, fitness and wellness programs and day trips.",
       "src": [
         "town-friends"

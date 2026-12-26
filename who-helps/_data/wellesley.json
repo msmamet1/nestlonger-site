@@ -19,57 +19,75 @@
   },
   "services": [
     {
+      "label": "Rides to the doctor",
+      "how": "Monday to Friday, on the Council's bus",
       "text": "The Council on Aging's own bus, a 12-passenger bus with room for two wheelchairs on its lift, runs Monday to Friday from a first pickup at 8:45 a.m. to 3:30 p.m., for medical appointments, weekly Roche Bros. shopping on Wednesdays and Fridays, shopping trips on the first and third Monday, and food pantry rides on Tuesday afternoons.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Volunteer drivers",
+      "how": "For the doctor, shopping and visits",
       "text": "Council volunteers also drive residents in their own cars to medical appointments, shopping and social visits.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Rides in town",
+      "how": "Call 508-283-5083, 72 hours ahead. Register first",
       "text": "For rides within Wellesley, the MetroWest Regional Transit Authority's Catch Connect service is curb to curb, needs registration first and takes reservations 72 hours ahead at 508-283-5083; registration forms are at the Council on Aging. The page also lists Springwell's Medical Escort Program for residents 60 and older.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Rides to Boston hospitals",
+      "how": "A shuttle run by the regional transit authority",
+      "text": "The MetroWest Regional Transit Authority also runs a Boston area hospital shuttle that the Council's page lists, to Beth Israel, Brigham and Women's, Dana-Farber, Joslin, New England Baptist and the VA hospitals in Jamaica Plain and West Roxbury.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "label": "A home visit",
+      "how": "Or at the office, with family if the parent agrees",
       "text": "The Health and Social Services Administrator meets older residents at home or at the office to assess the situation, explain programs and benefits, help with applications and act as an advocate, and includes family members in meetings when the older person agrees.",
       "src": [
         "town-social"
       ]
     },
     {
+      "label": "How to ask for help",
+      "how": "Call 781-235-3961. A resident can refuse",
       "text": "Referrals come from family members, police and fire, doctors, hospitals and nursing homes as well as from older residents themselves, by calling 781-235-3961. The town's page notes that a resident has the right to refuse service.",
       "src": [
         "town-social"
       ]
     },
     {
+      "label": "Help finding services",
+      "how": "Answers by phone, email or mail",
       "text": "Staff answer questions about transportation, home care, adult day care and nursing homes, research what they cannot answer right away, and send the information by phone, email or mail.",
       "src": [
         "town-ir"
       ]
     },
     {
+      "label": "Medicare questions",
+      "how": "Free, in person, by appointment",
       "text": "SHINE counselors, community volunteers certified by the state, give free in-person appointments at the center on Medicare, Medigap, Medicare Advantage, drug plans and MassHealth, and review eligibility for Prescription Advantage, Extra Help and other help with health costs.",
       "src": [
         "town-shine"
       ]
     },
     {
+      "label": "Money for urgent needs",
+      "how": "Residents 60 and older in need. The fund decides",
       "text": "The Almira N. Simons Fund, a private fund for Wellesley residents 60 and older in need, can help with home repair, adaptive equipment, medical bills and limited home care. The application is filled in with the Council's Health and Social Services Administrator, larger requests such as home repair may need two estimates from different companies, and the Friends of the Wellesley Council on Aging decide whether and how much to help, paying the company that bills the resident.",
       "src": [
         "town-simons"
-      ]
-    },
-    {
-      "text": "The MetroWest Regional Transit Authority also runs a Boston area hospital shuttle that the Council's page lists, to Beth Israel, Brigham and Women's, Dana-Farber, Joslin, New England Baptist and the VA hospitals in Jamaica Plain and West Roxbury.",
-      "src": [
-        "town-rides"
       ]
     }
   ],

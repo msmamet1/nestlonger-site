@@ -19,48 +19,64 @@
   },
   "services": [
     {
-      "text": "The center's outreach coordinator answers questions on housing options, nursing homes and assisted living, health care, transportation and fuel assistance, free and by appointment at 781-245-3312.",
-      "src": [
-        "town-resources"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Call 781-245-3312, 48 hours ahead. Residents 60 and older",
       "text": "Senior center rides are free to residents 60 and older from September 1, 2026, for one year: curb-to-curb rides to medical appointments Monday to Thursday 8:30 a.m. to 3:30 p.m., Tuesday morning Quick Stops in town, and Market Basket trips on Tuesdays and Thursdays. Book at least 48 hours ahead at 781-245-3312.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Shuttle, paid friend rides",
+      "how": "Friends who drive: call (781) 388-4819 to see who qualifies",
       "text": "The Link, a free on-demand electric shuttle within Wakefield and Reading, runs Monday to Friday 7 a.m. to 7 p.m. and Saturday 9 a.m. to 5 p.m. For a resident who no longer drives, Mystic Valley's TRIP program pays mileage money to friends, neighbors and some family members who give rides; call (781) 388-4819 to see who qualifies.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Lunch at the center",
+      "how": "Monday, Tuesday and Thursday, two business days ahead",
       "text": "Lunch is served at the center on Mondays and Tuesdays at noon and Thursdays at 11:30 a.m., prepared by Mystic Valley Elder Services and ordered at least two business days ahead; a small food pantry closet stocked by the Wakefield Food Pantry is open to anyone at the center who needs it.",
       "src": [
         "town-resources"
       ]
     },
     {
+      "label": "Help finding services",
+      "how": "Call 781-245-3312. Free, by appointment",
+      "text": "The center's outreach coordinator answers questions on housing options, nursing homes and assisted living, health care, transportation and fuel assistance, free and by appointment at 781-245-3312.",
+      "src": [
+        "town-resources"
+      ]
+    },
+    {
+      "label": "Fuel assistance",
+      "how": "Every other Wednesday, 9:30 to 11:30 a.m.",
       "text": "LEO, Inc., the local Home Energy Assistance Program agency, holds walk-in hours at the center every other Wednesday from 9:30 to 11:30 a.m.; residents who do not qualify for state or federal help can apply to the Salvation Army Good Neighbor Energy Fund at 339-502-5900.",
       "src": [
         "town-resources"
       ]
     },
     {
-      "text": "SHINE counselors meet residents by appointment, free, to review Medicare plans at open enrollment and to sign up for Medicare around a 65th birthday; call 781-245-3312.",
-      "src": [
-        "town-resources"
-      ]
-    },
-    {
+      "label": "Property tax, urgent needs",
+      "how": "Urgent need: call 781-324-7705. Tax: owners 60 and older",
       "text": "Through the town's tax exemption program, owners 60 and older who meet its residency rules can earn an exemption of $750 on their real estate tax bill for 50 hours of service to the town; the 2026 window closed June 22, 2026. Mystic Valley's Elizabeth E Boit Fund helps Wakefield elders with an urgent need and nowhere else to turn (781-324-7705).",
       "src": [
         "town-money"
       ]
     },
     {
+      "label": "Medicare questions",
+      "how": "Call 781-245-3312. Free, by appointment",
+      "text": "SHINE counselors meet residents by appointment, free, to review Medicare plans at open enrollment and to sign up for Medicare around a 65th birthday; call 781-245-3312.",
+      "src": [
+        "town-resources"
+      ]
+    },
+    {
+      "label": "If a parent may wander",
+      "how": "Register with the Police Department",
       "text": "The Police Department keeps a Silver Alert and wanderer registration form for residents who may wander, and its Family Services Officer is the department's link to older residents, with talks on home security and scams.",
       "src": [
         "town-police"

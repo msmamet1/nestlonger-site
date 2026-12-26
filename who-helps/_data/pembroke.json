@@ -18,24 +18,24 @@
   },
   "services": [
     {
-      "text": "The town's page says the Pembroke Council on Aging was set up by a Town Meeting vote on May 6, 1975, under Chapter 40, Section 8B of the state's General Laws, and that its board works with the director of Pembroke Senior Services.",
-      "src": [
-        "town-board"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Call (781) 294-8220, 48 business hours ahead. Free for older residents",
       "text": "The town gives older residents free rides to appointments and the grocery store, Monday to Friday. Rides are booked at least 48 business hours ahead, for appointments between 10:00 a.m. and 2:00 p.m., by calling (781) 294-8220 and asking for the dispatch coordinator. Medical rides come first, and for an out-of-area medical appointment the page asks you to call as early as possible because volunteer medical drivers are limited.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Same-day rides",
+      "how": "Monday to Friday, in Pembroke or to Hanover Crossing, $2",
       "text": "Separately, GATRA on Demand gives same-day rides from home to anywhere in Pembroke or to Hanover Crossing, Monday to Friday, 7:00 a.m. to 6:00 p.m., for $2 each way, booked in the GATRA GO app or by calling GATRA.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Meals",
+      "how": "Call (781) 294-4645. Lunch is booked a week ahead",
       "text": "The senior center serves a hot congregate lunch, reserved a week ahead, and arranges Meals on Wheels; both are booked through the nutrition line, (781) 294-4645. The town's food resources page lists the Pembroke Firehouse Food Pantry, open Tuesdays 11:30 a.m. to 2:00 p.m. and Thursdays 3:00 p.m. to 7:00 p.m.",
       "src": [
         "town",
@@ -43,12 +43,24 @@
       ]
     },
     {
+      "label": "Help with benefits",
+      "how": "SNAP at any age, fuel help at 60 and older",
       "text": "Pembroke Senior Services is the town's SNAP partner: staff help residents of any age apply for SNAP food benefits, and help residents 60 and older fill out and send in fuel assistance applications through South Shore Community Action Council. Appointments are made at the main number.",
       "src": [
         "town-benefits"
       ]
     },
     {
+      "label": "Property tax help",
+      "how": "Fiscal 2027 forms due April 1, 2027",
+      "text": "Property tax exemption applications for fiscal 2027 are due April 1, 2027, by email, by mail or at the assessors' office, 100 Center Street, Room 14. The town sends a receipt for each one and says an application without a receipt is not filed. The form for a blind homeowner, the senior forms and the surviving spouse form are on the town's page.",
+      "src": [
+        "town-exempt"
+      ]
+    },
+    {
+      "label": "Outreach, Medicare, clinics",
+      "how": "Confidential. Blood pressure checks are monthly",
       "text": "Staff also offer confidential outreach for health, isolation, food or daily living concerns, referrals to SHINE for Medicare counseling, and support for caregivers. Blood pressure checks are held monthly, hearing checks quarterly and vaccine clinics in the fall, with dates in the newsletter calendar.",
       "src": [
         "town-services",
@@ -56,6 +68,8 @@
       ]
     },
     {
+      "label": "Support groups",
+      "how": "Call 781-294-8220. Grief, hearing, vision, Parkinson's, dementia",
       "text": "The Council runs support groups at the center for grief (Wednesday mornings), hearing loss (first Friday of the month, 11 a.m.), people with impaired vision (second Tuesday, 10 a.m.) and Parkinson's (fourth Thursday, 11 a.m.), plus a dementia support and music cafe program; the outreach coordinator at 781-294-8220 takes RSVPs and also helps residents protect themselves from scams.",
       "src": [
         "town-groups",
@@ -63,9 +77,11 @@
       ]
     },
     {
-      "text": "Property tax exemption applications for fiscal 2027 are due April 1, 2027, by email, by mail or at the assessors' office, 100 Center Street, Room 14. The town sends a receipt for each one and says an application without a receipt is not filed. The form for a blind homeowner, the senior forms and the surviving spouse form are on the town's page.",
+      "label": "About the Council",
+      "how": "Set up by a Town Meeting vote in 1975",
+      "text": "The town's page says the Pembroke Council on Aging was set up by a Town Meeting vote on May 6, 1975, under Chapter 40, Section 8B of the state's General Laws, and that its board works with the director of Pembroke Senior Services.",
       "src": [
-        "town-exempt"
+        "town-board"
       ]
     }
   ],

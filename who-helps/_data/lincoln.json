@@ -19,51 +19,67 @@
   },
   "services": [
     {
-      "text": "The Council on Aging & Human Services gives one-to-one help to residents 60 and over and their caregivers to stay safely at home: information and referral, care management, transportation, medical equipment loan, friendly visiting and Meals on Wheels. Free home safety evaluations come through a grant from the Ogden Codman Trust.",
-      "src": [
-        "town"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Call 781-259-8811. Lincoln residents 60 and older",
       "text": "Rides go to Lincoln residents 60 and older for local stops, including medical appointments and grocery shopping, and riders found ineligible for the MBTA's RIDE get priority. To ask for a ride, or for help applying for the RIDE, call the transportation coordinator at 781-259-8811.",
       "src": [
         "town"
       ]
     },
     {
-      "text": "The medical equipment loan program lends items such as canes, walkers, rollators, wheelchairs, shower benches and seats, commodes, bed rails, grab bars and automated pill dispensers.",
+      "label": "Help at home",
+      "how": "Residents 60 and over and their caregivers",
+      "text": "The Council on Aging & Human Services gives one-to-one help to residents 60 and over and their caregivers to stay safely at home: information and referral, care management, transportation, medical equipment loan, friendly visiting and Meals on Wheels. Free home safety evaluations come through a grant from the Ogden Codman Trust.",
       "src": [
         "town"
       ]
     },
     {
-      "text": "Trained volunteers offer health benefits counseling and tax preparation, and the town's social workers help residents of all ages with benefits, information and referral, and family issues.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "The Public Health Nurse, who works with the Council on Aging & Human Services and the Board of Health, runs wellness clinics at Lincoln Woods and Bemis Hall and makes home visits for nursing evaluations; podiatry clinics are held at Bemis Hall twice a month by appointment. The Council credits about 150 volunteers for its work, and says those under 60 are welcome at almost all of its programs.",
-      "src": [
-        "town"
-      ]
-    },
-    {
+      "label": "Emergency money help",
+      "how": "Call 781-259-8811 or 781-899-2611. If you can't afford essentials",
       "text": "A household that cannot afford food, medication, health insurance or other essential costs can call the Council on Aging & Human Services at 781-259-8811 or the Society of St. Vincent de Paul at St. Julia Parish at 781-899-2611; the two work together on the Emergency Assistance Fund, the St. Vincent de Paul food pantry and help with bills, in confidence.",
       "src": [
         "town"
       ]
     },
     {
+      "label": "Tax work-off",
+      "how": "Call 781-259-8811. Homeowners 60 or over, and veterans",
       "text": "The Senior Tax Work-Off Program, for homeowners 60 or over who live in Lincoln, and the Veterans Tax Work-Off Program place residents in town jobs in exchange for an abatement of part of their property tax; the Council on Aging & Human Services coordinates both (781-259-8811).",
       "src": [
         "town-tax"
       ]
     },
     {
+      "label": "Property tax help",
+      "how": "Fiscal 2027 forms due December 31, 2026, with exceptions",
       "text": "Lincoln's assessors list the town's property tax relief programs on one page: an exemption from the Community Preservation Act tax, a deferral that starts at age 60, a temporary hardship deferral and others. For fiscal 2027 the page gives a filing deadline of December 31, 2026, with exceptions, and the town takes the forms down once the deadline has passed. A deferral is recorded as a lien on the house, with interest, and is repaid when the property changes hands or the homeowner dies.",
       "src": [
         "town-exempt"
+      ]
+    },
+    {
+      "label": "Medicare help, tax returns",
+      "how": "From trained volunteers. Social workers see all ages",
+      "text": "Trained volunteers offer health benefits counseling and tax preparation, and the town's social workers help residents of all ages with benefits, information and referral, and family issues.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "Equipment loans",
+      "how": "Canes, walkers, wheelchairs, bed rails and more",
+      "text": "The medical equipment loan program lends items such as canes, walkers, rollators, wheelchairs, shower benches and seats, commodes, bed rails, grab bars and automated pill dispensers.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "Nurse visits, foot care",
+      "how": "Foot care twice a month, by appointment",
+      "text": "The Public Health Nurse, who works with the Council on Aging & Human Services and the Board of Health, runs wellness clinics at Lincoln Woods and Bemis Hall and makes home visits for nursing evaluations; podiatry clinics are held at Bemis Hall twice a month by appointment. The Council credits about 150 volunteers for its work, and says those under 60 are welcome at almost all of its programs.",
+      "src": [
+        "town"
       ]
     }
   ],

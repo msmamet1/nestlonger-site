@@ -19,37 +19,8 @@
   },
   "services": [
     {
-      "text": "Lunch is served in the Tiffany Room at 11:30 a.m. Monday to Friday for $5; reserve 24 hours ahead at (781) 581-7557.",
-      "src": [
-        "town-news"
-      ]
-    },
-    {
-      "text": "Caregiver Connections, for people caring for someone with memory loss, meets every third Tuesday at 11 a.m. at Nahant Village Church, 27 Cliff Street.",
-      "src": [
-        "town-news"
-      ]
-    },
-    {
-      "text": "Staff help renters and homeowners apply for fuel assistance through LEO, with a sign-up day at the center on December 17, 2026.",
-      "src": [
-        "town-news"
-      ]
-    },
-    {
-      "text": "A blood pressure clinic runs one Wednesday a month with no appointment. The Council lists hearing and foot clinics as bi-monthly; call for a time.",
-      "src": [
-        "town-news",
-        "coa-services"
-      ]
-    },
-    {
-      "text": "An estate attorney gives a free first consultation on wills, trusts and probate; book through the Council.",
-      "src": [
-        "coa-services"
-      ]
-    },
-    {
+      "label": "Rides",
+      "how": "The RIDE, for a disability: call (617) 337-2727",
       "text": "The Council's contact form takes ride requests. Its every-other-Monday trips to Market Basket were paused in the December 2026 newsletter, and it points residents with a disability to the MBTA's door-to-door service, The RIDE, (617) 337-2727.",
       "src": [
         "coa-contact",
@@ -57,18 +28,65 @@
       ]
     },
     {
-      "text": "For Medicare questions the newsletter sends residents to SHINE counselors at Mystic Valley Elder Services in Malden, (781) 324-7705.",
+      "label": "Lunch at the center",
+      "how": "Call (781) 581-7557, 24 hours ahead. Monday to Friday, $5",
+      "text": "Lunch is served in the Tiffany Room at 11:30 a.m. Monday to Friday for $5; reserve 24 hours ahead at (781) 581-7557.",
       "src": [
         "town-news"
       ]
     },
     {
+      "label": "Library books at home",
+      "how": "Call (781) 581-0306. For people who cannot get there",
       "text": "Navigate Nahant brings library books and other items to people who cannot get to the library, free, for a short or long stretch. Call the library at (781) 581-0306.",
       "src": [
         "coa-services"
       ]
     },
     {
+      "label": "Fuel assistance",
+      "how": "Renters and homeowners, through LEO",
+      "text": "Staff help renters and homeowners apply for fuel assistance through LEO, with a sign-up day at the center on December 17, 2026.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "label": "Legal help",
+      "how": "First consultation free, booked through the Council",
+      "text": "An estate attorney gives a free first consultation on wills, trusts and probate; book through the Council.",
+      "src": [
+        "coa-services"
+      ]
+    },
+    {
+      "label": "Medicare questions",
+      "how": "Call (781) 324-7705",
+      "text": "For Medicare questions the newsletter sends residents to SHINE counselors at Mystic Valley Elder Services in Malden, (781) 324-7705.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "label": "Clinics",
+      "how": "Blood pressure one Wednesday a month",
+      "text": "A blood pressure clinic runs one Wednesday a month with no appointment. The Council lists hearing and foot clinics as bi-monthly; call for a time.",
+      "src": [
+        "town-news",
+        "coa-services"
+      ]
+    },
+    {
+      "label": "Caregiver group",
+      "how": "Third Tuesday, 11 a.m. For memory loss",
+      "text": "Caregiver Connections, for people caring for someone with memory loss, meets every third Tuesday at 11 a.m. at Nahant Village Church, 27 Cliff Street.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "label": "Exercise classes",
+      "how": "Free in the Tiffany Room, $3 on Valley Road",
       "text": "Balance and chair exercise classes in the Tiffany Room are free. Strength, yoga and chair yoga at the Community Center on Valley Road cost $3.",
       "src": [
         "coa-classes"

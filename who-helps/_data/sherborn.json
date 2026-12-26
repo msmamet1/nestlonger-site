@@ -19,42 +19,16 @@
   },
   "services": [
     {
-      "text": "The Council on Aging lends medical equipment and connects older adults and their families with meal delivery, home care, caregiving, downsizing and other resources; call 508-651-7858.",
-      "src": [
-        "town-news"
-      ]
-    },
-    {
+      "label": "Rides",
+      "how": "Dial-A-Ride is free for now. Call for an application",
       "text": "Two ride options run through the office: JFK Transportation, a taxi program the town subsidizes, with ride coupons sold at the Council on Aging, and Dial-A-Ride, a shared ride serving MetroWest communities. Dial-A-Ride is currently free because of grant funding; call for an application.",
       "src": [
         "town-news"
       ]
     },
     {
-      "text": "Residents can ask to be on the Storm Emergency Check-In List. During storm power outages, Sherborn Fire and Rescue may check on the people on it.",
-      "src": [
-        "town-news"
-      ]
-    },
-    {
-      "text": "The outreach coordinator can talk through help with shoveling a walking path or having smoke and carbon monoxide detectors checked.",
-      "src": [
-        "town-news"
-      ]
-    },
-    {
-      "text": "Trained SHINE volunteers give free, confidential Medicare counseling all year; call the office for an appointment. A blood pressure clinic runs on the fourth Thursday of each month, 2:00 to 3:00 p.m., at the Public Health Department in Town Hall.",
-      "src": [
-        "town-news"
-      ]
-    },
-    {
-      "text": "Dementia-friendly programs are free: a Lunch & Learn at Town Hall, and a monthly expressive arts therapy group in Holliston for adults with cognitive decline and their care partners.",
-      "src": [
-        "town-news"
-      ]
-    },
-    {
+      "label": "Thursday lunch, tax aid",
+      "how": "Lunch: $5, reserve. Tax aid: apply by noon, March 1, 2027",
       "text": "Thursday Cafes serve a $5 lunch at Town Hall at noon, with a reservation. The town's Tax Aid Fund, paid for by residents' donations, takes applications for the spring 2027 tax bill until noon on March 1, 2027.",
       "src": [
         "town-news",
@@ -62,6 +36,48 @@
       ]
     },
     {
+      "label": "Help finding services",
+      "how": "Call 508-651-7858. Equipment loans too",
+      "text": "The Council on Aging lends medical equipment and connects older adults and their families with meal delivery, home care, caregiving, downsizing and other resources; call 508-651-7858.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "label": "Storm check-in list",
+      "how": "Residents can ask to be on it",
+      "text": "Residents can ask to be on the Storm Emergency Check-In List. During storm power outages, Sherborn Fire and Rescue may check on the people on it.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "label": "Medicare help, blood pressure",
+      "how": "Medicare by appointment. Clinic on the fourth Thursday",
+      "text": "Trained SHINE volunteers give free, confidential Medicare counseling all year; call the office for an appointment. A blood pressure clinic runs on the fourth Thursday of each month, 2:00 to 3:00 p.m., at the Public Health Department in Town Hall.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "label": "Snow and smoke alarms",
+      "how": "Ask the outreach coordinator",
+      "text": "The outreach coordinator can talk through help with shoveling a walking path or having smoke and carbon monoxide detectors checked.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "label": "Memory loss programs",
+      "how": "Free, for adults and their care partners",
+      "text": "Dementia-friendly programs are free: a Lunch & Learn at Town Hall, and a monthly expressive arts therapy group in Holliston for adults with cognitive decline and their care partners.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "label": "Classes and tax aid form",
+      "how": "A shorter form if you applied in the fall",
       "text": "The Council's page has the winter and spring 2027 Lifetime Learning schedule, with registration open, a list of fitness classes, and Aging in Sherborn, the needs assessment the town published in October 2022. For tax aid, someone who applied for the fall bill files a shorter Spring Addendum with the Assessor's Office.",
       "src": [
         "town",

@@ -20,18 +20,32 @@
   },
   "services": [
     {
+      "label": "Rides to the doctor",
+      "how": "Call 508-529-4558, 48 hours ahead. 60 and older or disabled",
       "text": "Rides for Upton residents 60 and older or with a disability run Monday to Friday, 9:30 a.m. to 3:00 p.m., booked at least 48 hours ahead at 508-529-4558. The fare each way is $1 in Upton, $2 to nearby towns such as Milford, Grafton and Westborough, and $3 to Worcester and Franklin.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Who needs a companion",
+      "how": "Anyone who cannot walk without help",
       "text": "The vans have wheelchair lifts and the service is curb to curb. Someone who cannot walk without help, uses a manual wheelchair or has a cognitive impairment must bring a companion.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Food pantry",
+      "how": "Mondays, Wednesdays and Fridays. Once a week, residents",
+      "text": "The Upton Community Center Food Pantry is open Mondays 9:30 to 11:30 a.m., Wednesdays 12 to 3 p.m. and Fridays 10 a.m. to 1 p.m.; residents may use it once a week.",
+      "src": [
+        "town-food"
+      ]
+    },
+    {
+      "label": "A home visit",
+      "how": "And help with fuel, SNAP and MassHealth forms",
       "text": "The Social Services Coordinator makes home visits and sees people at the office, and helps with fuel assistance, SNAP and MassHealth applications.",
       "src": [
         "town-social",
@@ -39,27 +53,27 @@
       ]
     },
     {
+      "label": "Medicare questions",
+      "how": "Call 508-529-4558, Monday through Friday",
       "text": "A certified SHINE counselor is on staff Monday through Friday for Medicare questions; call 508-529-4558. The regional SHINE office is at 508-422-9931.",
       "src": [
         "town-shine"
       ]
     },
     {
-      "text": "The Upton Community Center Food Pantry is open Mondays 9:30 to 11:30 a.m., Wednesdays 12 to 3 p.m. and Fridays 10 a.m. to 1 p.m.; residents may use it once a week.",
-      "src": [
-        "town-food"
-      ]
-    },
-    {
-      "text": "The center lists podiatry clinics every other month by appointment, a monthly blood pressure clinic, yearly flu shot clinics and income tax help through the AARP tax program.",
-      "src": [
-        "town-social"
-      ]
-    },
-    {
+      "label": "Tax work-off",
+      "how": "Homeowners 60 or older, or veterans of any age",
       "text": "The Senior and Veterans' Property Tax Work-Off Abatement lets a homeowner 60 or older, or a veteran of any age, work for the town toward the real estate tax bill; the Council on Aging handles the paperwork.",
       "src": [
         "town-tax"
+      ]
+    },
+    {
+      "label": "Clinics and tax returns",
+      "how": "Foot care every other month, by appointment",
+      "text": "The center lists podiatry clinics every other month by appointment, a monthly blood pressure clinic, yearly flu shot clinics and income tax help through the AARP tax program.",
+      "src": [
+        "town-social"
       ]
     }
   ],

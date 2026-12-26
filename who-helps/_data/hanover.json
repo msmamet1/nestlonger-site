@@ -19,39 +19,51 @@
   },
   "services": [
     {
-      "text": "The town's page gives the Council's mission as providing services, educational programs and activities for older residents, people with disabilities, their families and caregivers, and lists an after-hours number, (339) 309-9062. It has published the results of a needs assessment of residents 55 and older, with a presentation of them by UMass Boston.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "The Council's van is free for Hanover residents: it brings people to the senior center Monday to Friday, to appointments when available, and on afternoon shopping trips (Market Basket on Mondays, Ocean State Job Lot or Walmart on alternate Thursdays, Shaw's on Fridays). Book a week ahead; there are no same-day rides, rides may be shared, and the van does not run when schools close for weather.",
-      "src": [
-        "town-rides"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Appointments between 9 a.m. and 2 p.m., in set towns",
       "text": "Medical rides take priority and go to Hanover, South Norwell (South Shore Medical Center), North Pembroke (Harbor Medical Associates), South Weymouth (South Shore Hospital) and the Derby Street area of Hingham, and the town asks that medical appointments be made between 9 a.m. and 2 p.m. Volunteers drive residents to medical appointments outside that area or those hours; call two weeks ahead.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "The van",
+      "how": "Free for residents. Book a week ahead",
+      "text": "The Council's van is free for Hanover residents: it brings people to the senior center Monday to Friday, to appointments when available, and on afternoon shopping trips (Market Basket on Mondays, Ocean State Job Lot or Walmart on alternate Thursdays, Shaw's on Fridays). Book a week ahead; there are no same-day rides, rides may be shared, and the van does not run when schools close for weather.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "label": "Meals",
+      "how": "Meals on Wheels: call (508) 584-1561",
       "text": "The Council's café serves breakfast and lunch items every day it is open, with no reservation. Meals on Wheels lunches are delivered to homes on weekdays through Old Colony Elder Services, (508) 584-1561, which asks participants for a donation. The Council also hands out the Greater Boston Food Bank's monthly Brown Bag food bag, and as a state SNAP partner since 2019 it files SNAP applications directly and follows up on them.",
       "src": [
         "town-food"
       ]
     },
     {
+      "label": "Fuel assistance",
+      "how": "By appointment, November 1 to April 30",
       "text": "Staff help residents complete and submit fuel assistance applications by appointment at the senior center; the state's Home Energy Assistance Program runs from November 1 to April 30, and applications go to South Shore Community Action Council.",
       "src": [
         "town-fuel"
       ]
     },
     {
+      "label": "Tax work-off",
+      "how": "Residents 60 and older and veterans, 20 places",
       "text": "Through the Senior and Veteran Tax Work-Off Program, residents 60 and older and veterans work in town departments for up to 125 hours at the minimum wage, credited against their real estate tax bill; the town offers 20 places, the year runs October to September, and applications come from the Council on Aging at extension 1102.",
       "src": [
         "town-tax"
+      ]
+    },
+    {
+      "label": "Who can use it",
+      "how": "Older residents, people with disabilities, families",
+      "text": "The town's page gives the Council's mission as providing services, educational programs and activities for older residents, people with disabilities, their families and caregivers, and lists an after-hours number, (339) 309-9062. It has published the results of a needs assessment of residents 55 and older, with a presentation of them by UMass Boston.",
+      "src": [
+        "town"
       ]
     }
   ],

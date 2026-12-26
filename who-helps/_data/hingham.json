@@ -18,63 +18,83 @@
   },
   "services": [
     {
-      "text": "The Hingham Center for Active Living, which the town calls HCAL, serves Hingham residents 60 and older from a senior center next to Town Hall, with fitness, education, arts, support groups, wellness programs and day trips.",
-      "src": [
-        "town"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Monday to Thursday, a week ahead, no guarantee of a seat",
       "text": "HCAL's volunteer drivers take residents to local and nearby medical appointments Monday to Thursday, 8:00 a.m. to 2:00 p.m., and its shuttle van runs local errands such as shopping, the pharmacy and the library. Rides are booked by phone at least one week ahead, first come, first served, with no guarantee of a seat.",
       "src": [
         "town"
       ]
     },
     {
-      "text": "The town's page describes the Medical Access Program: door-to-door, wheelchair-accessible rides to Boston and South Shore medical appointments, free of charge and funded under Title III-B of the Older Americans Act. HCAL's Outreach Coordinator checks who is eligible.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "From July 1, 2026, Old Colony Elder Services is the area provider of Meals on Wheels for Hingham residents in need, delivered five days a week; the town's page says to call Old Colony to ask. HCAL also serves a group lunch on Mondays and Wednesdays at noon and Tuesdays at 12:30.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "The town keeps an Exceptional Needs Registry so first responders called to a home know about a resident's particular circumstances, and its page lists the Plymouth County Sheriff's free Safety Assurance Program, which places a daily phone call to a participant at a time agreed in advance.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "The page also lists a property tax work-off program, help with SNAP, the state's common housing application and the senior circuit breaker tax credit, and a monthly newsletter, Central Times.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "Joining HCAL is free, though some programs charge a registration fee. There is no age limit and non-residents may join, but Hingham residents 60 and older register first; call (781) 741-1458 for a membership application.",
-      "src": [
-        "town-faq"
-      ]
-    },
-    {
+      "label": "How medical rides work",
+      "how": "Free, in Hingham and next door, for registered members",
       "text": "The town's FAQ says medical rides are door to door and free, to appointments in Hingham and the towns that border it. Requests go through HCAL's Transportation Coordinator, the rider must be a registered member, and a rider may first need to meet with Outreach or the Center Director.",
       "src": [
         "town-faq"
       ]
     },
     {
+      "label": "Rides to Boston",
+      "how": "Medical only and free. The coordinator checks who is eligible",
+      "text": "The town's page describes the Medical Access Program: door-to-door, wheelchair-accessible rides to Boston and South Shore medical appointments, free of charge and funded under Title III-B of the Older Americans Act. HCAL's Outreach Coordinator checks who is eligible.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "Rides in town",
+      "how": "Free to members, as drivers and vans allow",
       "text": "HCAL runs two shuttle vans, driven by volunteers, to the grocery store, post office, library, hair salons, banks and a friend's house in town, by reservation and as drivers and vans allow. Rides are free to members, paid for by the town budget and a MassDOT Community Transit grant.",
       "src": [
         "town-faq"
       ]
     },
     {
+      "label": "Meals",
+      "how": "Residents in need. Lunch Monday to Wednesday",
+      "text": "From July 1, 2026, Old Colony Elder Services is the area provider of Meals on Wheels for Hingham residents in need, delivered five days a week; the town's page says to call Old Colony to ask. HCAL also serves a group lunch on Mondays and Wednesdays at noon and Tuesdays at 12:30.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "Help with benefits",
+      "how": "SNAP, housing and tax credit help",
+      "text": "The page also lists a property tax work-off program, help with SNAP, the state's common housing application and the senior circuit breaker tax credit, and a monthly newsletter, Central Times.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "Tax work-off",
+      "how": "Homeowners 60 and older who live in the home",
       "text": "In the Property Tax Work-Off Program, homeowners 60 and older who live in the home work in a town department (offices, the library, schools, the fire department, public works or HCAL) for a reduction in their property tax bill, up to 125 hours a calendar year. A representative may be able to work for an owner who physically cannot, and hours worked are due by October 1. The town's page notes the IRS counts the reduction as income.",
       "src": [
         "town-tax"
+      ]
+    },
+    {
+      "label": "Emergency registry, daily call",
+      "how": "So first responders know. The call is free",
+      "text": "The town keeps an Exceptional Needs Registry so first responders called to a home know about a resident's particular circumstances, and its page lists the Plymouth County Sheriff's free Safety Assurance Program, which places a daily phone call to a participant at a time agreed in advance.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "Joining the center",
+      "how": "Call (781) 741-1458. Free, residents 60 and older register first",
+      "text": "Joining HCAL is free, though some programs charge a registration fee. There is no age limit and non-residents may join, but Hingham residents 60 and older register first; call (781) 741-1458 for a membership application.",
+      "src": [
+        "town-faq"
+      ]
+    },
+    {
+      "label": "Who can use it",
+      "how": "Hingham residents 60 and older",
+      "text": "The Hingham Center for Active Living, which the town calls HCAL, serves Hingham residents 60 and older from a senior center next to Town Hall, with fitness, education, arts, support groups, wellness programs and day trips.",
+      "src": [
+        "town"
       ]
     }
   ],
