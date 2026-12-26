@@ -19,42 +19,40 @@
   },
   "services": [
     {
-      "text": "Natick's Human Services staff offer case management to any resident who needs help and refer to health care, disability services, food programs, home care, hoarding support, legal help and mental health services; the information and referral line is 508-647-6519. The center runs a monthly caregiver support group and a bereavement group.",
-      "src": [
-        "town-hs"
-      ]
-    },
-    {
-      "text": "The Natick Connector van gives seniors and residents with disabilities door-to-door rides to appointments, shopping and errands in Natick, Framingham, Wellesley, Wayland and Sherborn, Monday to Friday 8:30 a.m. to 3:30 p.m., for $2 each way. Riders set up an account and book 2 weeks to 2 days ahead through the MetroWest Regional Transit Authority at 508-820-4650.",
-      "src": [
-        "town-connector"
-      ]
-    },
-    {
+      "label": "Rides to Boston and Worcester",
+      "how": "Medical only and free, 5 business days ahead. 60 and older or disabled",
       "text": "For medical appointments outside MetroWest, such as Boston or Worcester, Human Services books free taxi rides for residents 60 and older and residents with disabilities, requested at least 5 business days ahead; the number of rides each month is limited.",
       "src": [
         "town-medrides"
       ]
     },
     {
+      "label": "The van",
+      "how": "Call 508-820-4650, 2 days ahead. Seniors or with a disability, $2",
+      "text": "The Natick Connector van gives seniors and residents with disabilities door-to-door rides to appointments, shopping and errands in Natick, Framingham, Wellesley, Wayland and Sherborn, Monday to Friday 8:30 a.m. to 3:30 p.m., for $2 each way. Riders set up an account and book 2 weeks to 2 days ahead through the MetroWest Regional Transit Authority at 508-820-4650.",
+      "src": [
+        "town-connector"
+      ]
+    },
+    {
+      "label": "Meals",
+      "how": "Call 508-573-7200. Homebound residents, $3 asked per meal",
       "text": "Home-delivered meals reach homebound Natick residents Monday to Friday through the center, with a $3 donation asked per meal; Springwell provides the food and the center schedules the volunteer drivers. Call Springwell at 508-573-7200.",
       "src": [
         "town-services"
       ]
     },
     {
-      "text": "Through the CHORE program, community volunteers do minor electrical, plumbing and carpentry repairs and small chores such as storm windows and smoke detector batteries for older residents and residents with disabilities, so they can stay in their homes.",
+      "label": "Help finding services",
+      "how": "Call 508-647-6519. Any resident who needs help",
+      "text": "Natick's Human Services staff offer case management to any resident who needs help and refer to health care, disability services, food programs, home care, hoarding support, legal help and mental health services; the information and referral line is 508-647-6519. The center runs a monthly caregiver support group and a bereavement group.",
       "src": [
-        "town-services"
+        "town-hs"
       ]
     },
     {
-      "text": "Residents of any age can borrow donated medical equipment, including bed rails, rollators, shower chairs, transport chairs, tub benches, walkers and wheelchairs, for as long as needed; the page says commodes, hospital beds and toilet risers are not stocked.",
-      "src": [
-        "town-dme"
-      ]
-    },
-    {
+      "label": "Help with taxes, memory cafe",
+      "how": "Taxes: February to April 15, by appointment",
       "text": "IRS-certified volunteers help with income tax returns from February to April 15 by appointment, including the Circuit Breaker credit, and visit residents too ill or disabled to come in. A memory cafe for people living with memory loss and their care partners meets on the third Thursday of each month.",
       "src": [
         "town-services",
@@ -62,9 +60,27 @@
       ]
     },
     {
+      "label": "Medicare questions, programs",
+      "how": "Medicare by appointment. Programs open to nearby towns",
       "text": "SHINE appointments on Medicare questions are held at the center or by phone. Programs such as dance, exercise, games, movies, wellness lectures and discussion groups are open to Natick and surrounding towns, with no age or residency limit unless stated, and a weather hotline, 508-647-6540 ext. 1930, says when classes are off.",
       "src": [
         "town"
+      ]
+    },
+    {
+      "label": "Home repairs",
+      "how": "By volunteers, for older or disabled residents",
+      "text": "Through the CHORE program, community volunteers do minor electrical, plumbing and carpentry repairs and small chores such as storm windows and smoke detector batteries for older residents and residents with disabilities, so they can stay in their homes.",
+      "src": [
+        "town-services"
+      ]
+    },
+    {
+      "label": "Equipment loans",
+      "how": "Residents of any age, as long as needed",
+      "text": "Residents of any age can borrow donated medical equipment, including bed rails, rollators, shower chairs, transport chairs, tub benches, walkers and wheelchairs, for as long as needed; the page says commodes, hospital beds and toilet risers are not stocked.",
+      "src": [
+        "town-dme"
       ]
     }
   ],

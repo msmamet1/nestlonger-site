@@ -19,42 +19,57 @@
   },
   "services": [
     {
-      "text": "The Council on Aging is a division of the town government; every Concord resident 60 or older is eligible for its programs and services, and there is no fee to join. Parking is behind the building, off Church Street.",
-      "src": [
-        "town-about"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Call 978-318-3020. Residents, Monday to Friday, $2 suggested",
       "text": "Its vans take Concord residents around town to medical appointments, the bank, haircuts and visits, Monday to Friday from a first pickup at 8:40 a.m.; the last ride home is 3:30 p.m. Monday to Thursday and 2:00 p.m. on Friday. The suggested donation is $2 round trip, riders must manage the steps on their own or bring a helper, and rides are booked at 978-318-3020.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Shopping trips",
+      "how": "Book at least 48 hours ahead",
       "text": "Shopping trips go to Market Basket in Maynard, Crosby's Marketplace in Concord and, once a month, Trader Joe's in Acton, booked at least 48 hours ahead; the driver can carry bags to the door.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "A home visit",
+      "how": "Free and confidential, from the outreach team",
       "text": "The outreach and social services team helps with public benefits, housing applications, home safety, food and meals, mental health support, caregiving and home care, and will visit at home. Its page invites adult children helping an aging parent to call, and says outreach is free and confidential.",
       "src": [
         "town-outreach"
       ]
     },
     {
+      "label": "Help with benefits",
+      "how": "SNAP, fuel, Medicaid and tax exemption applications",
       "text": "The team helps with SNAP and fuel assistance applications, guidance on Medicaid and the Medicare Savings Program, real estate tax exemption applications, and requests to local charities such as St. Vincent de Paul and the Hugh Cargill Trust.",
       "src": [
         "town-money"
       ]
     },
     {
+      "label": "Help for adult children",
+      "how": "Call (978) 318-3020. Free, in confidence",
+      "text": "The outreach team also talks with adult children who are helping a parent stay safe and independent at home, free and in confidence, at (978) 318-3020, and helps low-income residents apply to local charitable funds such as St. Vincent de Paul and the town's Hugh Cargill Trust.",
+      "src": [
+        "town-outreach",
+        "town-money"
+      ]
+    },
+    {
+      "label": "Equipment loans",
+      "how": "Free, first come, first served",
       "text": "A lending closet lends canes, commodes, raised toilet seats, shower chairs, tub transfer benches, walkers, rollators and wheelchairs free of charge, first come, first served.",
       "src": [
         "town-equip"
       ]
     },
     {
+      "label": "Legal help, Wednesday lunch",
+      "how": "Lawyer: free, one visit a year. Lunch: $3, reserve by Monday noon",
       "text": "An elder law attorney volunteers at the center several times a year for free 30-minute consultations, one a year for each person, and a hot lunch is served on Wednesdays for $3 with a reservation by Monday noon.",
       "src": [
         "town-special",
@@ -62,10 +77,11 @@
       ]
     },
     {
-      "text": "The outreach team also talks with adult children who are helping a parent stay safe and independent at home, free and in confidence, at (978) 318-3020, and helps low-income residents apply to local charitable funds such as St. Vincent de Paul and the town's Hugh Cargill Trust.",
+      "label": "Who can use it",
+      "how": "Concord residents 60 or older, no fee",
+      "text": "The Council on Aging is a division of the town government; every Concord resident 60 or older is eligible for its programs and services, and there is no fee to join. Parking is behind the building, off Church Street.",
       "src": [
-        "town-outreach",
-        "town-money"
+        "town-about"
       ]
     }
   ],

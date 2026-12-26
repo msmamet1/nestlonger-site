@@ -19,12 +19,8 @@
   },
   "services": [
     {
-      "text": "The Council on Aging offers residents 60 and older, and families with a parent living in Boxborough, referral information, monthly lunches, exercise classes, a Medicare SHINE counselor, referrals for fuel assistance and the Senior Tax Work-Off Program.",
-      "src": [
-        "town"
-      ]
-    },
-    {
+      "label": "The van",
+      "how": "Call 978-264-1730, two business days ahead. 60 and older or disabled",
       "text": "The Council on Aging van, run with the Montachusett Regional Transit Authority, goes door to door on Tuesdays, Wednesdays and Thursdays from 9:30 a.m. to 3:30 p.m. for residents 60 and older and adults 18 and older with a disability, to Boxborough, Acton, Harvard, Littleton and Stow, and to Concord for medical appointments. Book at least two business days ahead on the van line, 978-264-1730.",
       "src": [
         "town-van",
@@ -32,6 +28,8 @@
       ]
     },
     {
+      "label": "Rides to Boston and Worcester",
+      "how": "Medical only. Call 978-264-1730, 48 hours ahead",
       "text": "Go Boxborough! books rides to medical appointments outside the van's area, days or hours, Monday to Friday from 8:30 a.m. to 3:30 p.m., including to Boston and Worcester, with a wheelchair van partner for riders who need one; book at least 48 hours ahead, at 978-264-1730. The January 2027 newsletter says medical rides can be reserved a month in advance and local rides a week in advance, and that van rides are free until further notice.",
       "src": [
         "town-rides",
@@ -39,33 +37,51 @@
       ]
     },
     {
-      "text": "The Nashoba Associated Boards of Health runs a Well Adult Clinic for blood pressure checks and health questions at the Community Center on the second Wednesday of the month, 1 to 2 p.m., straight after the Council's free noon lunch for residents 60 and over.",
+      "label": "Property tax help",
+      "how": "At Town Hall, Monday to Friday",
+      "text": "The Principal Assessor's office at Town Hall answers questions about property tax exemptions, tax deferrals, the Community Preservation Act exemption and the Senior Tax Work-Off Abatement Program. It keeps hours Monday to Friday, 8:00 a.m. to 4:00 p.m., remote on Fridays. Property tax bills come four times a year, due the first of February, May, August and November.",
       "src": [
-        "town-news"
+        "town-exempt"
       ]
     },
     {
+      "label": "Legal help, foot care",
+      "how": "Lawyer: first Wednesday, free, by appointment",
       "text": "A lawyer gives free 15-minute sessions at Town Hall on the first Wednesday of the month, 11 a.m. to 1 p.m., by appointment with the Council on Aging. A podiatrist comes to the Community Center every six to eight weeks; the fee is $45.",
       "src": [
         "town-news"
       ]
     },
     {
-      "text": "A grief support group meets at the library at 3 p.m. on the first Tuesday of the month, and residents can call the Council for free help with phones and computers.",
-      "src": [
-        "town-news"
-      ]
-    },
-    {
+      "label": "Home safety sheet",
+      "how": "And a list of local discounts for seniors",
       "text": "The Council on Aging also posts a home safety sheet for older adults and a list of local discounts for seniors.",
       "src": [
         "town"
       ]
     },
     {
-      "text": "The Principal Assessor's office at Town Hall answers questions about property tax exemptions, tax deferrals, the Community Preservation Act exemption and the Senior Tax Work-Off Abatement Program. It keeps hours Monday to Friday, 8:00 a.m. to 4:00 p.m., remote on Fridays. Property tax bills come four times a year, due the first of February, May, August and November.",
+      "label": "Blood pressure and lunch",
+      "how": "Second Wednesday of the month. Lunch for residents 60 and over",
+      "text": "The Nashoba Associated Boards of Health runs a Well Adult Clinic for blood pressure checks and health questions at the Community Center on the second Wednesday of the month, 1 to 2 p.m., straight after the Council's free noon lunch for residents 60 and over.",
       "src": [
-        "town-exempt"
+        "town-news"
+      ]
+    },
+    {
+      "label": "Grief group, tech help",
+      "how": "Group: first Tuesday, 3 p.m., at the library",
+      "text": "A grief support group meets at the library at 3 p.m. on the first Tuesday of the month, and residents can call the Council for free help with phones and computers.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "label": "Who can use it",
+      "how": "Residents 60 and older, and their families",
+      "text": "The Council on Aging offers residents 60 and older, and families with a parent living in Boxborough, referral information, monthly lunches, exercise classes, a Medicare SHINE counselor, referrals for fuel assistance and the Senior Tax Work-Off Program.",
+      "src": [
+        "town"
       ]
     }
   ],

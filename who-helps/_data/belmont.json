@@ -17,70 +17,92 @@
   },
   "services": [
     {
-      "text": "The \"BelderBus\" gives pre-booked rides for grocery shopping, the daily lunch and Council programs, and the \"Medi-Van\" gives pre-booked rides to medical appointments in Belmont and some surrounding towns.",
-      "src": [
-        "town-svc"
-      ]
-    },
-    {
-      "text": "Social services listed by the town include case management, social work evaluations, referrals to home care, a caregivers' support group, memory cafes for people with memory loss and their caregivers, and groups on living alone, de-cluttering and grief.",
-      "src": [
-        "town-svc"
-      ]
-    },
-    {
-      "text": "SHINE health insurance counseling is by appointment, and the town also lists fuel assistance, tax preparation help, yard work and snow shoveling, and medical equipment loans.",
-      "src": [
-        "town-svc"
-      ]
-    },
-    {
-      "text": "A weekday lunch is served at the Beech Street Center for a suggested donation, with transportation available, and the town lists Springwell Meals on Wheels for meals at home.",
-      "src": [
-        "town-svc"
-      ]
-    },
-    {
-      "text": "The state's Council on Aging data lists the main number as (617) 993-2975; the town's own page gives (617) 993-2970, which is shown above.",
-      "src": [
-        "state-coa",
-        "town"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Belmont residents over 60 or with a disability, a business day ahead",
       "text": "The BelderBus takes Belmont residents over 60, and adults with disabilities, to medical appointments in Belmont and some nearby towns, to the Beech Street Center and on set supermarket trips, Monday to Friday 8:30 a.m. to 3:00 p.m. Rides are booked at least one business day ahead, on the hour or half hour, and medical rides come first.",
       "src": [
         "town-rides"
       ]
     },
     {
-      "text": "The Council's social worker helps, by appointment, with applications for SNAP, fuel assistance, MassHealth, CHAMP senior housing and the food pantry, and with MBTA reduced fare Senior CharlieCards; one-to-one counseling is offered in the office or at home.",
+      "label": "Two buses, by booking",
+      "how": "BelderBus and Medi-Van, booked ahead",
+      "text": "The \"BelderBus\" gives pre-booked rides for grocery shopping, the daily lunch and Council programs, and the \"Medi-Van\" gives pre-booked rides to medical appointments in Belmont and some surrounding towns.",
       "src": [
-        "town-social"
+        "town-svc"
       ]
     },
     {
-      "text": "On request, a Belmont Fire Department captain makes in-home fire safety visits to check alarms, with the Council's social worker along; the Council also runs a bereavement group and a Parkinson's caregiver support group.",
-      "src": [
-        "town-social"
-      ]
-    },
-    {
-      "text": "The Council's medical equipment loan program lends donated equipment for short or long-term use to anyone who needs it, when in stock; call (617) 993-2989.",
-      "src": [
-        "town-social"
-      ]
-    },
-    {
+      "label": "Lunch at the center",
+      "how": "Meals at home: call 617-926-4100. Lunch: two business days ahead",
       "text": "Lunch at the Beech Street Center is arranged with Springwell, a hot or cold meal at noon, with a suggested donation of $2.50; reservations close at 11:00 a.m. two business days ahead. Home-delivered meals are arranged directly with Springwell at 617-926-4100.",
       "src": [
         "town-lunch"
       ]
     },
     {
+      "label": "Meals",
+      "how": "Weekday lunch, with rides available",
+      "text": "A weekday lunch is served at the Beech Street Center for a suggested donation, with transportation available, and the town lists Springwell Meals on Wheels for meals at home.",
+      "src": [
+        "town-svc"
+      ]
+    },
+    {
+      "label": "A home safety visit",
+      "how": "A fire captain, on request",
+      "text": "On request, a Belmont Fire Department captain makes in-home fire safety visits to check alarms, with the Council's social worker along; the Council also runs a bereavement group and a Parkinson's caregiver support group.",
+      "src": [
+        "town-social"
+      ]
+    },
+    {
+      "label": "Help with benefits",
+      "how": "With the social worker, by appointment",
+      "text": "The Council's social worker helps, by appointment, with applications for SNAP, fuel assistance, MassHealth, CHAMP senior housing and the food pantry, and with MBTA reduced fare Senior CharlieCards; one-to-one counseling is offered in the office or at home.",
+      "src": [
+        "town-social"
+      ]
+    },
+    {
+      "label": "Medicare questions",
+      "how": "Call (617) 993-2970. By appointment, free",
       "text": "SHINE counselors, certified by the state, review Medicare coverage and give written plan comparisons free of charge; appointments are made at (617) 993-2970.",
       "src": [
         "town-shine"
+      ]
+    },
+    {
+      "label": "Fuel, tax and yard help",
+      "how": "Medicare counseling is by appointment",
+      "text": "SHINE health insurance counseling is by appointment, and the town also lists fuel assistance, tax preparation help, yard work and snow shoveling, and medical equipment loans.",
+      "src": [
+        "town-svc"
+      ]
+    },
+    {
+      "label": "Equipment loans",
+      "how": "Call (617) 993-2989. When in stock",
+      "text": "The Council's medical equipment loan program lends donated equipment for short or long-term use to anyone who needs it, when in stock; call (617) 993-2989.",
+      "src": [
+        "town-social"
+      ]
+    },
+    {
+      "label": "Care and support groups",
+      "how": "For caregivers, memory loss, grief and living alone",
+      "text": "Social services listed by the town include case management, social work evaluations, referrals to home care, a caregivers' support group, memory cafes for people with memory loss and their caregivers, and groups on living alone, de-cluttering and grief.",
+      "src": [
+        "town-svc"
+      ]
+    },
+    {
+      "label": "The phone number",
+      "how": "Why the state lists a different one",
+      "text": "The state's Council on Aging data lists the main number as (617) 993-2975; the town's own page gives (617) 993-2970, which is shown above.",
+      "src": [
+        "state-coa",
+        "town"
       ]
     }
   ],

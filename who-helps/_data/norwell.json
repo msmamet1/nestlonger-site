@@ -18,30 +18,24 @@
   },
   "services": [
     {
-      "text": "The Council on Aging is a town department with a seven-member board of town-appointed residents, and the town's page says it has been in existence since 1966.",
-      "src": [
-        "town"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "60 and older or disabled, three business days ahead",
       "text": "Its van takes Norwell residents 60 and older, and adults of any age with documented disabilities, to medical appointments, center programs and errands, Monday to Thursday for appointments starting between 9:00 a.m. and 2:00 p.m. Rides are booked at least three business days ahead; there is no fee, and donations are accepted.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "What the van can't do",
+      "how": "No rides home from a hospital or after sedation",
       "text": "The van does not take riders home from a hospital, nursing home or rehab discharge, or to procedures involving sedation; the page says to call the Council, which may point you to South Shore Community Action Council.",
       "src": [
         "town-rides"
       ]
     },
     {
-      "text": "Outreach staff visit older residents at home to assess needs and connect them with services, can perform in-home safety checks for problems like scatter rugs or missing bathroom grab bars, and run a telephone reassurance program that calls a family member if a resident cannot be reached.",
-      "src": [
-        "town-outreach"
-      ]
-    },
-    {
+      "label": "Meals",
+      "how": "Recovering, or trouble cooking. Through Old Colony Elder Services",
       "text": "Home-delivered meals for residents recovering from an illness or who have trouble cooking are requested through Old Colony Elder Services, and the Council offers Medicare counseling and help with applications by appointment.",
       "src": [
         "town-outreach",
@@ -49,27 +43,51 @@
       ]
     },
     {
+      "label": "Meals and errands by volunteers",
+      "how": "Meals are for homebound residents",
+      "text": "Council volunteers deliver a noontime meal to homebound Norwell residents, run an on-demand program for shopping and other local errands, and pick up prescriptions.",
+      "src": [
+        "town-vol"
+      ]
+    },
+    {
+      "label": "A home visit",
+      "how": "A safety check, and a regular check-in call",
+      "text": "Outreach staff visit older residents at home to assess needs and connect them with services, can perform in-home safety checks for problems like scatter rugs or missing bathroom grab bars, and run a telephone reassurance program that calls a family member if a resident cannot be reached.",
+      "src": [
+        "town-outreach"
+      ]
+    },
+    {
+      "label": "Fuel assistance",
+      "how": "Call (781) 659-7878. November 1, 2026 to April 30, 2027",
       "text": "The Council on Aging is the town's agent for the fuel assistance program that South Shore Community Action Council runs, for the season from November 1, 2026 to April 30, 2027. First-time applicants go through an intake appointment, started online through the Community Action Council's portal; residents who would rather apply in person can call the Council at (781) 659-7878. The town's page says the same application also covers the heating system repair and replacement program.",
       "src": [
         "town-fuel"
       ]
     },
     {
+      "label": "Tax work-off",
+      "how": "Residents 60 and older, March to early November",
       "text": "Through the town's Senior Work Program, residents 60 and older can work up to 100 hours for a reduction in their real estate taxes; the town's page gives its season as March to early November, and applications are at the Human Resources office in Town Hall. Council staff will help with the forms for the Assessor's exemptions.",
       "src": [
         "town-tax"
       ]
     },
     {
+      "label": "Referrals and health care proxy",
+      "how": "A notary by appointment",
       "text": "When someone calls for help, the town's page says the Council can make the referral itself and follow up to make sure the help arrived. It can also help with a health care proxy form or refer you to a local attorney, and a notary public is available at the senior center by appointment.",
       "src": [
         "town-ir"
       ]
     },
     {
-      "text": "Council volunteers deliver a noontime meal to homebound Norwell residents, run an on-demand program for shopping and other local errands, and pick up prescriptions.",
+      "label": "About the Council",
+      "how": "A town department with a seven-member board",
+      "text": "The Council on Aging is a town department with a seven-member board of town-appointed residents, and the town's page says it has been in existence since 1966.",
       "src": [
-        "town-vol"
+        "town"
       ]
     }
   ],

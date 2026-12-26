@@ -19,39 +19,51 @@
   },
   "services": [
     {
-      "text": "The town's page gives the Senior Center's mission as promoting the physical, intellectual and emotional wellness of Scituate's older adults, and says lunch and other programs need signing up in advance. Calling the main number, (781) 545-8870, plays a message that routes you to the right staff member, or press 0 for the front desk.",
-      "src": [
-        "town"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Call (781) 545-8872. 60 and older or ADA, 2 to 5 days ahead",
       "text": "The Council gives rides to Scituate adults 60 and older and to people who meet ADA requirements: general rides within Scituate as it is able, and rides to medical appointments in the area, out of town as far as Boston. Call the transportation coordinator at (781) 545-8872; rides within town need at least 2 days' notice and out-of-town medical rides at least 5. New riders first ask for and sign a brochure. There is a scheduled market trip to Shaw's on Wednesdays.",
       "src": [
         "town"
       ]
     },
     {
+      "label": "Rides by app or phone",
+      "how": "Call 800-698-7676. $2 each way, every day",
       "text": "GATRA GO On Demand Seacoast has replaced the SLOOP route: call 800-698-7676 or use the GATRA GO app to book a pickup at home along the former SLOOP route, Monday to Friday 7:30 a.m. to 5:30 p.m., Saturday 9 a.m. to 5 p.m. and Sunday noon to 5 p.m. The town lists rides at $2 each way, and the Senior Center will help with the app or the call.",
       "src": [
         "town"
       ]
     },
     {
+      "label": "Lunch at the center",
+      "how": "Reserve at least 2 days ahead",
+      "text": "Lunch at the Senior Center is by reservation, made at least 2 days ahead and no more than two weeks ahead, for yourself and one other person and up to two dates at a time; cancel a day ahead so someone on the wait list can come.",
+      "src": [
+        "town-lunch"
+      ]
+    },
+    {
+      "label": "Help with benefits",
+      "how": "60 and older and disabled adults",
       "text": "Outreach staff help residents 60 and older and disabled adults apply for financial, housing and benefit help, including SNAP, fuel assistance, public housing and medical insurance, and refer to South Shore Elder Services' Meals on Wheels and the Scituate Food Pantry, as the town's page names them.",
       "src": [
         "town"
       ]
     },
     {
+      "label": "Medicare, legal help, nurse",
+      "how": "Lawyers once a month, nurse on the second Friday",
       "text": "A SHINE volunteer counselor helps people turning 65 or older with Medicare and health insurance questions; local attorneys give complimentary appointments once a month; and the Town Nurse comes on the second Friday of each month for blood pressure checks and other questions, including B-12 shots for those eligible.",
       "src": [
         "town"
       ]
     },
     {
-      "text": "Lunch at the Senior Center is by reservation, made at least 2 days ahead and no more than two weeks ahead, for yourself and one other person and up to two dates at a time; cancel a day ahead so someone on the wait list can come.",
+      "label": "Who to call",
+      "how": "Call (781) 545-8870, press 0 for the front desk",
+      "text": "The town's page gives the Senior Center's mission as promoting the physical, intellectual and emotional wellness of Scituate's older adults, and says lunch and other programs need signing up in advance. Calling the main number, (781) 545-8870, plays a message that routes you to the right staff member, or press 0 for the front desk.",
       "src": [
-        "town-lunch"
+        "town"
       ]
     }
   ],

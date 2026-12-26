@@ -18,69 +18,91 @@
   },
   "services": [
     {
-      "text": "The Acton Council on Aging is a town department offering programs, services and events at the Senior Center to Acton residents 60 and over.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "Its outreach coordinator handles information and referrals to area agencies, caregiver support, housing referrals, support groups, friendly visitors and drivers, and an \"Are you Okay?\" program.",
-      "src": [
-        "town-svc"
-      ]
-    },
-    {
-      "text": "The Council also points residents to fuel assistance through SMOC, financial and SNAP food assistance, and veterans' service assistance.",
-      "src": [
-        "town-svc"
-      ]
-    },
-    {
-      "text": "It hosts the AARP Tax-Aide program from February to April, and the page says the town assessors can explain the state's Senior Circuit Breaker tax credit.",
-      "src": [
-        "town-svc"
-      ]
-    },
-    {
-      "text": "The center's cafe serves lunch on Wednesdays from 11:30 a.m. to 1:00 p.m., no reservation needed.",
-      "src": [
-        "town"
-      ]
-    },
-    {
+      "label": "The van",
+      "how": "Call (978) 844-6809. Monday to Friday, up to two weeks ahead",
       "text": "The van takes residents to medical, shopping, social and other trips within Acton, Concord, Maynard, Littleton, Westford and Boxborough, Monday to Friday 8:15 a.m. to 4:00 p.m.; rides are booked up to two weeks ahead at (978) 844-6809 and the page says they are currently free.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Rides to Boston hospitals",
+      "how": "MART van from the Littleton train station",
       "text": "For Boston hospitals, the page lists MART van service from the Littleton train station to Emerson Hospital, the Bedford and West Roxbury VA hospitals and Boston hospitals, and the American Cancer Society's volunteer Road to Recovery rides for cancer patients.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Lunch at the center",
+      "how": "Call 781-221-7098, 24 hours ahead. Monday to Thursday",
       "text": "Minuteman Senior Services runs the lunch site in the Senior Center dining room, Monday to Thursday at noon, with a suggested donation of about $3; lunch is booked at least 24 hours ahead at 781-221-7098, and a hot breakfast is served on the third Friday of the month, with a break in summer.",
       "src": [
         "town-meals"
       ]
     },
     {
-      "text": "A registered nurse from the Acton Public Health Nursing Service runs a free wellness and blood pressure clinic at the center on the first and third Tuesday morning, with dates confirmed in the center's newsletter and no appointment needed, and the Nursing Service (978-929-6650) lends medical equipment and holds a podiatry clinic.",
+      "label": "The cafe",
+      "how": "Wednesdays, 11:30 a.m. to 1:00 p.m.",
+      "text": "The center's cafe serves lunch on Wednesdays from 11:30 a.m. to 1:00 p.m., no reservation needed.",
       "src": [
-        "town-clinics"
+        "town"
       ]
     },
     {
+      "label": "Help finding services",
+      "how": "Through the outreach coordinator",
+      "text": "Its outreach coordinator handles information and referrals to area agencies, caregiver support, housing referrals, support groups, friendly visitors and drivers, and an \"Are you Okay?\" program.",
+      "src": [
+        "town-svc"
+      ]
+    },
+    {
+      "label": "Help with benefits",
+      "how": "Fuel, food and veterans' help",
+      "text": "The Council also points residents to fuel assistance through SMOC, financial and SNAP food assistance, and veterans' service assistance.",
+      "src": [
+        "town-svc"
+      ]
+    },
+    {
+      "label": "Help with taxes",
+      "how": "AARP Tax-Aide, February to April",
+      "text": "It hosts the AARP Tax-Aide program from February to April, and the page says the town assessors can explain the state's Senior Circuit Breaker tax credit.",
+      "src": [
+        "town-svc"
+      ]
+    },
+    {
+      "label": "Legal and Medicare help",
+      "how": "Lawyer every other month, free. Small repairs too",
       "text": "An elder law attorney gives free consultations at the center every other month, SHINE counselors help with Medicare and other health insurance, and Handy Helper volunteers do small repairs and household jobs such as replacing light bulbs and gluing chair legs.",
       "src": [
         "town-offered"
       ]
     },
     {
+      "label": "Tax work-off, emergency card",
+      "how": "Work-off: call 978-929-6613. Older residents",
       "text": "The Council gives out File of Life cards, wallet and refrigerator sized, that tell first responders about medicines and conditions. Through the town's Senior Work Program, older residents work for town departments to offset their taxes; Human Resources, 978-929-6613, runs it.",
       "src": [
         "town-offered"
+      ]
+    },
+    {
+      "label": "Clinics and equipment loans",
+      "how": "Equipment: call 978-929-6650. Clinic first and third Tuesday",
+      "text": "A registered nurse from the Acton Public Health Nursing Service runs a free wellness and blood pressure clinic at the center on the first and third Tuesday morning, with dates confirmed in the center's newsletter and no appointment needed, and the Nursing Service (978-929-6650) lends medical equipment and holds a podiatry clinic.",
+      "src": [
+        "town-clinics"
+      ]
+    },
+    {
+      "label": "Who can use it",
+      "how": "Acton residents 60 and over",
+      "text": "The Acton Council on Aging is a town department offering programs, services and events at the Senior Center to Acton residents 60 and over.",
+      "src": [
+        "town"
       ]
     }
   ],

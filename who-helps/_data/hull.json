@@ -18,36 +18,48 @@
   },
   "services": [
     {
-      "text": "The Council on Aging's van program is open to Hull residents 60 and older, and new riders are asked for some extra personal details the first time. Rides for shopping, to the senior center or to another activity need 3 business days' notice, with a confirmation call within one business day.",
-      "src": [
-        "town-rides"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "5 business days' notice. Office closed Fridays",
       "text": "Medical rides need at least 5 business days' notice, with a confirmation call within two business days. The request should give the date, time and place, the doctor's name and office phone, and how long the appointment should take. The office is closed Fridays, and messages left after 4:00 p.m. on Thursday wait until the next business day.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "The van",
+      "how": "Residents 60 and older, 3 business days' notice",
+      "text": "The Council on Aging's van program is open to Hull residents 60 and older, and new riders are asked for some extra personal details the first time. Rides for shopping, to the senior center or to another activity need 3 business days' notice, with a confirmation call within one business day.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "label": "Lunch at the center",
+      "how": "Wednesdays and Thursdays, 11:00 a.m. to 1:00 p.m., $5",
       "text": "The Surf Café at the senior center is open Wednesdays and Thursdays, 11:00 a.m. to 1:00 p.m., with sandwiches, soups and salads for $5; specials are pre-ordered by 3:00 p.m. Monday.",
       "src": [
         "town-coa"
       ]
     },
     {
-      "text": "The outreach page lists help with fuel assistance applications, a SHINE counselor for health insurance questions, an outreach coordinator who helps with benefit applications, and outreach appointments at the senior center Monday to Thursday. It also lists a volunteer handyperson program for small chores around the home.",
-      "src": [
-        "town-outreach"
-      ]
-    },
-    {
+      "label": "Storm calls, memory loss help",
+      "how": "A family member can call to add a parent",
       "text": "Under Safer at Home, the senior center keeps a list of older residents who get a phone call before winter storms and other emergencies; a family member can call the center to add a parent. The same page describes the Silver Alert Program for adults with serious memory loss who are at risk of wandering, and In the Moment Café, a music and movement hour for caregivers and the people they care for, led by therapists from the South Shore Conservatory.",
       "src": [
         "town-outreach"
       ]
     },
     {
+      "label": "Help with benefits",
+      "how": "Appointments Monday to Thursday. Small chores too",
+      "text": "The outreach page lists help with fuel assistance applications, a SHINE counselor for health insurance questions, an outreach coordinator who helps with benefit applications, and outreach appointments at the senior center Monday to Thursday. It also lists a volunteer handyperson program for small chores around the home.",
+      "src": [
+        "town-outreach"
+      ]
+    },
+    {
+      "label": "Tax work-off",
+      "how": "Residents 60 and older",
       "text": "Through the Senior Tax Work Off Program, residents 60 and older do volunteer work for a reduction in their real estate taxes; applications are at the senior center, and the town lists a 2026 senior tax exemption on the same page.",
       "src": [
         "town-tax"

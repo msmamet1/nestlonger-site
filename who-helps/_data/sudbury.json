@@ -19,60 +19,80 @@
   },
   "services": [
     {
-      "text": "The assistant director and outreach coordinator gives older residents and their families information and referrals for home care, assisted living and nursing homes, support groups and adult day health; call the center at 978-443-3055.",
-      "src": [
-        "town-consult"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Call 508-820-4650, once approved. 60 and older or disabled",
       "text": "The Sudbury Connection van, wheelchair accessible, takes residents 60 and older or with a disability around Sudbury and to health care in Wayland, Framingham, Marlborough, Maynard and Concord, Monday to Friday, booked 48 business hours ahead at 508-820-4650 once an application is approved. Catch Connect gives same-day rides within Sudbury, Monday to Friday, 8 a.m. to 6 p.m., by app or at 508-283-5083. The town says both are free for now.",
       "src": [
         "town-ride-options"
       ]
     },
     {
-      "text": "An elder law attorney gives free private 20-minute consultations once a month, AARP-trained volunteers help with income taxes in the spring, and SHINE volunteers advise on Medicare coverage, claims and plan changes, each by appointment through the center.",
-      "src": [
-        "town-consult"
-      ]
-    },
-    {
-      "text": "The center's page says more than 200 volunteers provide in-home help: friendly visitors, a weekly volunteer shopper who buys and delivers groceries at cost, and Goodnow to Go, which brings library books and DVDs to residents who cannot get out.",
-      "src": [
-        "town-inhome"
-      ]
-    },
-    {
-      "text": "Through Fix-it, volunteers do small repairs for seniors for free, including stuck windows, light bulbs, wall switches and lamp cords, tacking down carpets and installing grab bars and handrails; the resident pays only for parts and materials.",
-      "src": [
-        "town-fixit"
-      ]
-    },
-    {
+      "label": "Meals",
+      "how": "Call 508-573-7200. For those eligible, $3 suggested",
       "text": "Springwell delivers a hot lunch to eligible older residents Monday to Friday, with a suggested donation of $3; eligibility is checked by Springwell at 508-573-7200.",
       "src": [
         "town-meals"
       ]
     },
     {
+      "label": "Visitors and grocery help",
+      "how": "From volunteers, at home",
+      "text": "The center's page says more than 200 volunteers provide in-home help: friendly visitors, a weekly volunteer shopper who buys and delivers groceries at cost, and Goodnow to Go, which brings library books and DVDs to residents who cannot get out.",
+      "src": [
+        "town-inhome"
+      ]
+    },
+    {
+      "label": "Help finding services",
+      "how": "Call 978-443-3055",
+      "text": "The assistant director and outreach coordinator gives older residents and their families information and referrals for home care, assisted living and nursing homes, support groups and adult day health; call the center at 978-443-3055.",
+      "src": [
+        "town-consult"
+      ]
+    },
+    {
+      "label": "Legal, tax, Medicare help",
+      "how": "By appointment. Lawyer once a month, free",
+      "text": "An elder law attorney gives free private 20-minute consultations once a month, AARP-trained volunteers help with income taxes in the spring, and SHINE volunteers advise on Medicare coverage, claims and plan changes, each by appointment through the center.",
+      "src": [
+        "town-consult"
+      ]
+    },
+    {
+      "label": "Property tax and fuel help",
+      "how": "And help filing returns",
       "text": "The center points residents to property tax help, the state Circuit Breaker credit, fuel assistance and SNAP, and its volunteer tax aides help file returns, including amended returns for earlier years.",
       "src": [
         "town-money"
       ]
     },
     {
+      "label": "Home repairs",
+      "how": "Free for seniors, you pay for parts",
+      "text": "Through Fix-it, volunteers do small repairs for seniors for free, including stuck windows, light bulbs, wall switches and lamp cords, tacking down carpets and installing grab bars and handrails; the resident pays only for parts and materials.",
+      "src": [
+        "town-fixit"
+      ]
+    },
+    {
+      "label": "Equipment loans",
+      "how": "By appointment",
       "text": "A medical equipment loan closet lends wheelchairs, walkers, knee scooters, rollators, crutches, canes, shower chairs, toilet frames and bed rails by appointment; the page says equipment must not be left at the center.",
       "src": [
         "town-equip"
       ]
     },
     {
+      "label": "A bucket of sand",
+      "how": "Free before winter, on request",
       "text": "Volunteers deliver a free bucket of sand from the town's public works yard to a resident's walkway or steps before winter, on request through the center.",
       "src": [
         "town-inhome"
       ]
     },
     {
+      "label": "A lock box for emergencies",
+      "how": "$60 asked, waived if you can't afford it",
       "text": "The Sudbury Fire Department and the Senior Center install lock boxes, small safes holding a house key that only the Fire Department can open, so responders can get in during an emergency; a $60 donation is requested to cover the box and can be waived for anyone who cannot afford it.",
       "src": [
         "town-inhome"

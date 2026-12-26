@@ -201,7 +201,7 @@ def is_staged(t):
 
 
 def tel(phone):
-    d = re.sub(r"\D", "", phone)
+    d = re.sub(r"^1(?=\d{10}$)", "", re.sub(r"\D", "", phone))
     if len(d) != 10:
         sys.exit(f"bad phone {phone!r}")
     return f"+1{d}"
@@ -347,6 +347,25 @@ def housing(t, cite):
     return out
 
 
+def offers(t, cite):
+    """What the town says it offers. An entry with a label and a line on how to get it is a row that opens to the full text; a number in that line is a link."""
+    e = html.escape
+    out = [f'        <h3 id="offers">What {e(t["name"])} says it offers</h3>']
+    if not all(s.get("label") and s.get("how") for s in t["services"]):
+        return out + ['        <ul>'] + [f'          <li>{e(s["text"])}{cite(s["src"])}</li>' for s in t["services"]] + ['        </ul>']
+    out.append('        <div class="nl-faq-list">')
+    for s in t["services"]:
+        for number in PHONE.findall(s["how"]):
+            if number not in s["text"]:
+                sys.exit(f'{t["slug"]}: {number} is in the line for "{s["label"]}" and not in its text')
+        # The padding makes the number a 44px target without moving the line.
+        how = PHONE.sub(lambda m: f'<a href="tel:{tel(m[0])}" style="white-space:nowrap;display:inline-block;padding:6px 0 18px;margin:-6px 0 -18px">{m[0]}</a>', e(s["how"]))
+        out.append(f'          <details class="nl-faq-item"><summary><span><span class="nl-faq-q" style="display:block">{e(s["label"])}</span>'
+                   f' <span class="nl-post-note" style="display:block;line-height:1.5;margin-top:2px">{how}</span></span></summary>')
+        out.append(f'            <div class="nl-faq-a">{e(s["text"])}{cite(s["src"])}</div></details>')
+    return out + ['        </div>']
+
+
 def rides(t, cite):
     """The transit authority the state lists for the town, the council's own rides and Ride Match."""
     e = html.escape
@@ -463,6 +482,9 @@ def nursing(t, cite):
 
 
 WORDS = {2: "Two", 3: "Three", 4: "Four", 5: "Five"}
+
+
+PHONE = re.compile(r"(?:\b1-)?(?:\(\d{3}\) ?|\b\d{3}-)\d{3}-\d{4}")
 
 
 def phone_link(number):
@@ -673,10 +695,7 @@ def page(t, all_listings=()):
     out.append('          </tbody>\n        </table>')
     state_page = f'<a href="{e(STATE_SOURCES[0]["url"], quote=True)}">mass.gov, Find Your Local Council on Aging</a> and ' if coa.get("listed_as") else ""
     out.append(f'        <p class="nl-post-meta">Source: {state_page}<a href="{e(coa["url"], quote=True)}">the town\'s page</a>, read {bt.human(t["checked"])}.</p>')
-    out.append(f'        <h3 id="offers">What {e(name)} says it offers</h3>\n        <ul>')
-    for s in t["services"]:
-        out.append(f'          <li>{e(s["text"])}{cite(s["src"])}</li>')
-    out.append('        </ul>')
+    out += offers(t, cite)
     out.append(f'        <p>{e(COA_ABOUT)}{cite(["state-coa"])}</p>')
 
     out.append('        <h2 id="aging-services">The regional Aging Services Access Point</h2>')

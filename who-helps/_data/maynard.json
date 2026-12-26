@@ -19,13 +19,8 @@
   },
   "services": [
     {
-      "text": "The Council on Aging's social services give information and referrals for home care, health insurance counseling, caregiver resources, fuel assistance, food resources, housing, legal issues, public assistance programs and transportation, for residents 60 and over and their caregivers; call 978-897-1009.",
-      "src": [
-        "town-center",
-        "town-news"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Call 978-897-1009, 48 hours ahead. Over 60, or any age with a disability",
       "text": "The Council on Aging van runs five days a week from 7:00 a.m. to 3:00 p.m. for residents over 60 and people with disabilities of any age, curb to curb, to health care providers, dentists, pharmacies, banks and grocery stores within Maynard, Concord and Acton, with Acton for medical appointments only. Book at least 48 hours ahead at 978-897-1009 and cancel at least 24 hours ahead; riders must be able to travel on their own.",
       "src": [
         "town-van",
@@ -33,18 +28,25 @@
       ]
     },
     {
-      "text": "The Council on Aging runs a durable medical equipment program that takes donations and lends medical equipment; call the Council on Aging to ask what is available.",
-      "src": [
-        "town-center"
-      ]
-    },
-    {
+      "label": "Meals and food pantries",
+      "how": "Meals on Wheels: call 888-222-6171",
       "text": "For food, the town's Council on Aging newsletter lists the Maynard Food Pantry (978-764-5279), the Open Table food pantry (978-369-2275), SNAP, and Minuteman Senior Services for Meals on Wheels, in-home care and caregiver support (888-222-6171).",
       "src": [
         "town-news"
       ]
     },
     {
+      "label": "Help finding services",
+      "how": "Call 978-897-1009. Residents 60 and over and their caregivers",
+      "text": "The Council on Aging's social services give information and referrals for home care, health insurance counseling, caregiver resources, fuel assistance, food resources, housing, legal issues, public assistance programs and transportation, for residents 60 and over and their caregivers; call 978-897-1009.",
+      "src": [
+        "town-center",
+        "town-news"
+      ]
+    },
+    {
+      "label": "Fuel assistance",
+      "how": "Call 508-872-4853",
       "text": "For heating bills the newsletter lists SMOC for the Home Energy Assistance Program (508-872-4853), and the Council on Aging helps residents with information and support when they apply for fuel assistance.",
       "src": [
         "town-news",
@@ -52,16 +54,28 @@
       ]
     },
     {
+      "label": "Housing and legal help",
+      "how": "Legal: call 800-342-5297. Housing: call 508-872-4853",
       "text": "For housing and legal questions it lists the SMOC Housing Services Center (508-872-4853), the Maynard Housing Authority (978-897-8738), the Massachusetts Senior Legal Helpline (800-342-5297) and Greater Boston Legal Services (617-603-1804).",
       "src": [
         "town-news"
       ]
     },
     {
+      "label": "Property tax, home safety",
+      "how": "Assessor: call 978-897-1304",
       "text": "At Town Hall, the Assessor's Office (978-897-1304) and the Treasurer-Collector (978-897-1305) handle property tax questions, and the Council on Aging's caregiver resources include a home safety and fall prevention sheet and a home safety checklist.",
       "src": [
         "town-news",
         "town"
+      ]
+    },
+    {
+      "label": "Equipment loans",
+      "how": "Call to ask what is available",
+      "text": "The Council on Aging runs a durable medical equipment program that takes donations and lends medical equipment; call the Council on Aging to ask what is available.",
+      "src": [
+        "town-center"
       ]
     }
   ],

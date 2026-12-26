@@ -19,57 +19,75 @@
   },
   "services": [
     {
-      "text": "The town's page says Hopkinton Senior Services works to enrich the lives of residents 60 and older with activities and services that support independence, healthy living and staying in their homes for as long as they choose. Lunch is served at the center, and reservations are required by phone.",
-      "src": [
-        "town"
-      ]
-    },
-    {
-      "text": "The senior center bus and van runs Monday to Friday to center programs and set shopping trips; riders call the main line at least 24 hours ahead, the suggested donation is $1 round trip within Hopkinton and $3 outside it, and riders who need help must bring an escort.",
-      "src": [
-        "town-rides"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Residents 60 and older, weekdays, free, if a driver can",
       "text": "A volunteer driver program takes residents 60 and older to medical appointments in the MetroWest area on weekdays, curb to curb and free. Riders must be able to get into a private car on their own, and trips are booked through the Outreach Department, subject to driver availability.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "The van",
+      "how": "Call 24 hours ahead. Monday to Friday, $1 suggested in town",
+      "text": "The senior center bus and van runs Monday to Friday to center programs and set shopping trips; riders call the main line at least 24 hours ahead, the suggested donation is $1 round trip within Hopkinton and $3 outside it, and riders who need help must bring an escort.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "label": "Food pantry and housing",
+      "how": "Pantry: call 508-435-6511. Housing: call 508-435-6022",
+      "text": "For food, the town's FAQ points to the pantry at Project Just Because, 77 South Street, 508-435-6511; for subsidized housing, to the Hopkinton Housing Authority, 100 Davis Road, 508-435-6022. The same page puts a SHINE counselor at the center every Tuesday from 9 a.m. to noon.",
+      "src": [
+        "town-faq"
+      ]
+    },
+    {
+      "label": "Help with benefits",
+      "how": "Confidential, from the outreach coordinators",
       "text": "Outreach coordinators give confidential help with heating, utility and tax relief, SNAP, the food pantry and Meals on Wheels, housing options, home care and long-term care choices, caregiver support, MassHealth applications and elder law referrals, and refer residents to Springwell for light housekeeping, meal preparation, shopping and laundry.",
       "src": [
         "town-outreach"
       ]
     },
     {
+      "label": "Fuel assistance",
+      "how": "Applicants of any age, at the center",
       "text": "The senior center is the town's intake site for fuel assistance, for applicants of any age. Its outreach coordinators also give out the File of Life, a medical information card for an emergency, and help with technology.",
       "src": [
         "town-outreach"
       ]
     },
     {
-      "text": "The center lends shower chairs, shower benches, wheelchairs, transport chairs, walkers and rollators; wheelchairs and transport chairs take a $25 refundable deposit, and the page asks you to call ahead to check what is available.",
-      "src": [
-        "town-outreach"
-      ]
-    },
-    {
+      "label": "Medicare questions",
+      "how": "By phone or in person, by appointment",
       "text": "Volunteer SHINE counselors, trained and certified by the state, review Medicare coverage, prepare written benefit comparisons and help with claims, appeals and plan enrollment, by phone or in person; appointments are made through the center.",
       "src": [
         "town-shine"
       ]
     },
     {
+      "label": "Equipment loans",
+      "how": "Call ahead. Wheelchairs take a $25 refundable deposit",
+      "text": "The center lends shower chairs, shower benches, wheelchairs, transport chairs, walkers and rollators; wheelchairs and transport chairs take a $25 refundable deposit, and the page asks you to call ahead to check what is available.",
+      "src": [
+        "town-outreach"
+      ]
+    },
+    {
+      "label": "If a parent needs help",
+      "how": "Come with an aide or family member",
       "text": "The town's FAQ says the center is not staffed to supervise one person, so a parent who needs help should come with an aide or family member, and the outreach coordinators can advise on home care or adult day programs and help assess a parent's needs. AARP tax volunteers help low and moderate income households in February and March by appointment.",
       "src": [
         "town-faq"
       ]
     },
     {
-      "text": "For food, the town's FAQ points to the pantry at Project Just Because, 77 South Street, 508-435-6511; for subsidized housing, to the Hopkinton Housing Authority, 100 Davis Road, 508-435-6022. The same page puts a SHINE counselor at the center every Tuesday from 9 a.m. to noon.",
+      "label": "Who can use it",
+      "how": "Residents 60 and older. Lunch by reservation",
+      "text": "The town's page says Hopkinton Senior Services works to enrich the lives of residents 60 and older with activities and services that support independence, healthy living and staying in their homes for as long as they choose. Lunch is served at the center, and reservations are required by phone.",
       "src": [
-        "town-faq"
+        "town"
       ]
     }
   ],

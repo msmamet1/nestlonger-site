@@ -19,6 +19,56 @@
   },
   "services": [
     {
+      "label": "Rides to the doctor",
+      "how": "Call (781) 293-2683. Tuesday to Thursday, if the driver can",
+      "text": "Rides to doctors' appointments run on Tuesdays, Wednesdays and Thursdays, depending on the driver's schedule. Call (781) 293-2683, extension 3.",
+      "src": [
+        "town-rides"
+      ]
+    },
+    {
+      "label": "Food pantry",
+      "how": "Tuesdays, 10 a.m. to noon and 6 to 8 p.m.",
+      "text": "The Hanson Food Pantry at 228 High Street opens on Tuesdays from 10 a.m. to noon and 6 to 8 p.m.",
+      "src": [
+        "town-outreach"
+      ]
+    },
+    {
+      "label": "Fuel assistance",
+      "how": "Call (508) 588-5440. November 1 to April 30",
+      "text": "Fuel assistance applications are taken from November 1 to April 30 at the center or at Self-Help in Brockton, (508) 588-5440, and the Salvation Army's Good Neighbor Fund, 1-800-334-3047, gives one-time help with a utility bill.",
+      "src": [
+        "town-outreach"
+      ]
+    },
+    {
+      "label": "Medicare help, check-in call",
+      "how": "Check-in program: call 1-800-622-4300. Medicare by appointment",
+      "text": "SHINE counselors see people at the center by appointment about Medicare, and the outreach page lists the Safety Assurance Program, formerly Are You OK, at 1-800-622-4300.",
+      "src": [
+        "town-outreach"
+      ]
+    },
+    {
+      "label": "Legal help",
+      "how": "Call 1-800-244-8393",
+      "text": "For legal questions about benefits, housing, health insurance, estate planning or elder abuse, the outreach page gives the Senior Law Project of South Eastern Massachusetts Legal Assistance, 1-800-244-8393.",
+      "src": [
+        "town-outreach"
+      ]
+    },
+    {
+      "label": "Equipment loans",
+      "how": "Call first. Lent to anyone in need",
+      "text": "Donated wheelchairs, walkers and bath chairs are lent to anyone in need. Call first and the staff will set the item aside for pickup.",
+      "src": [
+        "town-equip"
+      ]
+    },
+    {
+      "label": "Day program",
+      "how": "For people with dementia, weekday mornings",
       "text": "Leah's Club is a supportive day program for people with dementia that gives their families a break. The town's December 2026 calendar has it at 9:00 a.m. on weekdays.",
       "src": [
         "express",
@@ -26,54 +76,24 @@
       ]
     },
     {
+      "label": "Support groups and classes",
+      "how": "For caregivers and for grief",
       "text": "A caregivers' support group and a bereavement support group meet at the center, and the December 2026 calendar also lists a blood pressure clinic, tech help, chair yoga and tai chi.",
       "src": [
         "town-cal"
       ]
     },
     {
+      "label": "What the center does",
+      "how": "As a local paper reported in March 2025",
       "text": "The Whitman-Hanson Express reported in March 2025 that the center delivered more than 4,500 meals in 2024, helped 398 people with Medicare enrollment, filled in SNAP and housing assistance referral paperwork, and has a small free food store in its lobby stocked by the Hanson Food Pantry.",
       "src": [
         "express"
       ]
     },
     {
-      "text": "Rides to doctors' appointments run on Tuesdays, Wednesdays and Thursdays, depending on the driver's schedule. Call (781) 293-2683, extension 3.",
-      "src": [
-        "town-rides"
-      ]
-    },
-    {
-      "text": "Donated wheelchairs, walkers and bath chairs are lent to anyone in need. Call first and the staff will set the item aside for pickup.",
-      "src": [
-        "town-equip"
-      ]
-    },
-    {
-      "text": "Fuel assistance applications are taken from November 1 to April 30 at the center or at Self-Help in Brockton, (508) 588-5440, and the Salvation Army's Good Neighbor Fund, 1-800-334-3047, gives one-time help with a utility bill.",
-      "src": [
-        "town-outreach"
-      ]
-    },
-    {
-      "text": "The Hanson Food Pantry at 228 High Street opens on Tuesdays from 10 a.m. to noon and 6 to 8 p.m.",
-      "src": [
-        "town-outreach"
-      ]
-    },
-    {
-      "text": "SHINE counselors see people at the center by appointment about Medicare, and the outreach page lists the Safety Assurance Program, formerly Are You OK, at 1-800-622-4300.",
-      "src": [
-        "town-outreach"
-      ]
-    },
-    {
-      "text": "For legal questions about benefits, housing, health insurance, estate planning or elder abuse, the outreach page gives the Senior Law Project of South Eastern Massachusetts Legal Assistance, 1-800-244-8393.",
-      "src": [
-        "town-outreach"
-      ]
-    },
-    {
+      "label": "Who can use it",
+      "how": "Every Hanson resident, any age",
       "text": "Center programs are open to every Hanson resident, whatever their age. The December calendar adds line dancing, mahjong, a knitting group, American Sign Language, Scrabble and separate men's and women's groups.",
       "src": [
         "town-open",
@@ -81,6 +101,8 @@
       ]
     },
     {
+      "label": "The newsletter",
+      "how": "Monthly, by mail if you ask",
       "text": "The Hansonian newsletter comes out monthly and is mailed to residents who ask, at extension 6.",
       "src": [
         "town-news"

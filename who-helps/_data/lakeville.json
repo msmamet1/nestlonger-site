@@ -19,24 +19,24 @@
   },
   "services": [
     {
-      "text": "An outreach counselor and social worker is available by appointment on Tuesdays and Wednesdays, 9 a.m. to 3 p.m., for referrals and for applications for fuel assistance, the food bank, SNAP, caregiver services and housing; call 508-947-7224 and press 4.",
-      "src": [
-        "town-news"
-      ]
-    },
-    {
-      "text": "The center's GATRA van runs Monday through Friday, about 9 a.m. to 2 p.m., between Lakeville and Middleborough for residents 60 and older or with a disability GATRA has approved. Book 24 hours ahead; a ride is $1.75 one way, or $15 for a 10-ride pass.",
-      "src": [
-        "town-news"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Out of town, call a week ahead",
       "text": "For a medical ride out of town, call at least a week ahead and ask about the center's volunteers.",
       "src": [
         "town-news"
       ]
     },
     {
+      "label": "The van",
+      "how": "Book 24 hours ahead, $1.75 one way. 60 and older or approved",
+      "text": "The center's GATRA van runs Monday through Friday, about 9 a.m. to 2 p.m., between Lakeville and Middleborough for residents 60 and older or with a disability GATRA has approved. Book 24 hours ahead; a ride is $1.75 one way, or $15 for a 10-ride pass.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "label": "Shopping trips",
+      "how": "Tuesdays, Wednesdays and Thursdays",
       "text": "The van also goes grocery shopping on Tuesdays and Thursdays, and on Wednesdays makes shopping trips to plazas that include Walmart in Raynham and Target in Taunton.",
       "src": [
         "town",
@@ -44,18 +44,16 @@
       ]
     },
     {
-      "text": "A Caregiver Support Group, led by the center's social worker, meets monthly on dates the group sets, and a grief and loss support group also meets at the center; call 508-947-7224 for dates.",
+      "label": "Rides to a day program",
+      "how": "To the one in Middleborough",
+      "text": "The van can also take a parent to and from the adult day program at the Middleborough Council on Aging.",
       "src": [
-        "town-news"
+        "town"
       ]
     },
     {
-      "text": "A foot care nurse visits every other month by appointment, for $50 paid to the nurse, and makes home visits for $100. A nurse also holds blood pressure hours at the center.",
-      "src": [
-        "town-news"
-      ]
-    },
-    {
+      "label": "Meals and Medicare questions",
+      "how": "Meals: call 508-584-1561. Medicare: call 1-800-633-4227",
       "text": "As of December 2026 the center has no SHINE counselor of its own and refers Medicare questions to 1-800-633-4227, and its weekly community lunch is suspended. For Meals on Wheels, call Old Colony Elder Services at 508-584-1561.",
       "src": [
         "town-news",
@@ -63,28 +61,52 @@
       ]
     },
     {
+      "label": "Friday cafe, veterans' help",
+      "how": "Cafe Fridays, 9 a.m. to noon, no sign-up",
+      "text": "The Friday morning cafe, 9 a.m. to noon, needs no sign-up and is open to people from other towns. The town's Veterans Service Officer keeps walk-in hours in the same building Monday to Thursday, 9 a.m. to 3 p.m., and Friday, 9 a.m. to noon.",
+      "src": [
+        "town-news",
+        "town-vets"
+      ]
+    },
+    {
+      "label": "Help with benefits",
+      "how": "Call 508-947-7224, press 4. Tuesdays and Wednesdays, by appointment",
+      "text": "An outreach counselor and social worker is available by appointment on Tuesdays and Wednesdays, 9 a.m. to 3 p.m., for referrals and for applications for fuel assistance, the food bank, SNAP, caregiver services and housing; call 508-947-7224 and press 4.",
+      "src": [
+        "town-news"
+      ]
+    },
+    {
+      "label": "A warm place in winter",
+      "how": "Call 508-947-4121. In an emergency, call 911",
       "text": "In cold weather the center opens as a warming center when a resident asks for one, at 508-947-4121; Lakeville firefighters and center staff open the building together. In an emergency, call 911.",
       "src": [
         "town-news"
       ]
     },
     {
-      "text": "A Police Department elder affairs liaison meets residents over coffee at the center, starting in January 2027.",
+      "label": "Foot care, blood pressure",
+      "how": "$50 at the center or $100 at home, by appointment",
+      "text": "A foot care nurse visits every other month by appointment, for $50 paid to the nurse, and makes home visits for $100. A nurse also holds blood pressure hours at the center.",
       "src": [
         "town-news"
       ]
     },
     {
-      "text": "The van can also take a parent to and from the adult day program at the Middleborough Council on Aging.",
+      "label": "Caregiver and grief groups",
+      "how": "Call 508-947-7224 for dates",
+      "text": "A Caregiver Support Group, led by the center's social worker, meets monthly on dates the group sets, and a grief and loss support group also meets at the center; call 508-947-7224 for dates.",
       "src": [
-        "town"
+        "town-news"
       ]
     },
     {
-      "text": "The Friday morning cafe, 9 a.m. to noon, needs no sign-up and is open to people from other towns. The town's Veterans Service Officer keeps walk-in hours in the same building Monday to Thursday, 9 a.m. to 3 p.m., and Friday, 9 a.m. to noon.",
+      "label": "Police contact",
+      "how": "Over coffee, from January 2027",
+      "text": "A Police Department elder affairs liaison meets residents over coffee at the center, starting in January 2027.",
       "src": [
-        "town-news",
-        "town-vets"
+        "town-news"
       ]
     }
   ],

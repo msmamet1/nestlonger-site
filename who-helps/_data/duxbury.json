@@ -19,45 +19,59 @@
   },
   "services": [
     {
-      "text": "The town's senior center address now opens The Center's own site, which describes The Center as Duxbury's gathering place for older adults, powered by the Duxbury Council on Aging, at 10 Mayflower Street.",
-      "src": [
-        "town"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Call (781) 934-5774, 48 business hours ahead. Residents 60 and older",
       "text": "Rides are free for Duxbury residents 60 and older, paid for by the Friends of the Duxbury Council on Aging: errands and local trips within Duxbury, Kingston, Marshfield, Pembroke and Plymouth, and medical appointments in Duxbury or nearby towns, including Beth Israel Deaconess Hospital-Plymouth. Book at (781) 934-5774 extension 5741 with at least 48 business hours' notice; medical rides must be requested by noon. The line is staffed Monday to Thursday 8:15 a.m. to 4:30 p.m. and Friday 8:15 to 11:30 a.m.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Meals",
+      "how": "Call (508) 584-1561. For the homebound",
       "text": "Home Plates delivers meals on weekdays to Duxbury residents who are homebound or find it hard to prepare meals, with frozen meals available for weekends and holidays. The Center says the first step to sign up is to call Old Colony Elder Services at (508) 584-1561 and ask about Home Delivered Meals; for an urgent need, call The Center's home delivery manager at extension 5710.",
       "src": [
         "town-meals"
       ]
     },
     {
+      "label": "Breakfast and lunch",
+      "how": "Breakfast Monday to Friday, lunch Monday to Thursday",
       "text": "The Center Café serves breakfast Monday to Friday from 8:30 to 10:30 a.m. and lunch Monday to Thursday from 11:30 a.m. to 1:00 p.m., with the day's menu posted on the town's Schedules Plus calendar.",
       "src": [
         "town-cafe"
       ]
     },
     {
-      "text": "The Social Day Program, Monday to Thursday from 9:00 a.m. to 3:00 p.m. in Monday and Wednesday or Tuesday and Thursday sessions, is for people living with early-stage Alzheimer's disease or a related dementia and gives their caregivers time off. The Center lists the cost as $80 a day, and staff hold a short interview before someone starts; call extension 5732.",
-      "src": [
-        "town-social"
-      ]
-    },
-    {
+      "label": "Medicare, legal help, clinics",
+      "how": "Call (781) 934-5774. Foot care is $40",
       "text": "Through The Center, residents can book free SHINE appointments for Medicare questions, complimentary 15-minute consultations with local attorneys on Fridays (call to confirm the week), free hearing screenings and hearing aid cleaning, foot care on the second Thursday of the month for $40, and a drop-in blood pressure clinic on Wednesdays from 11:00 a.m. to 1:00 p.m., all through the front desk at (781) 934-5774.",
       "src": [
         "town-health"
       ]
     },
     {
+      "label": "Day program",
+      "how": "Early-stage dementia, $80 a day, Monday to Thursday",
+      "text": "The Social Day Program, Monday to Thursday from 9:00 a.m. to 3:00 p.m. in Monday and Wednesday or Tuesday and Thursday sessions, is for people living with early-stage Alzheimer's disease or a related dementia and gives their caregivers time off. The Center lists the cost as $80 a day, and staff hold a short interview before someone starts; call extension 5732.",
+      "src": [
+        "town-social"
+      ]
+    },
+    {
+      "label": "Grief support group",
+      "how": "Thursdays, 10:00 to 11:30 a.m., free",
       "text": "Cranberry Hospice runs a grief support group at The Center on Thursdays from 10:00 to 11:30 a.m., at no cost and open to anyone who has had a loss.",
       "src": [
         "town-health"
+      ]
+    },
+    {
+      "label": "The Center",
+      "how": "10 Mayflower Street, with its own site",
+      "text": "The town's senior center address now opens The Center's own site, which describes The Center as Duxbury's gathering place for older adults, powered by the Duxbury Council on Aging, at 10 Mayflower Street.",
+      "src": [
+        "town"
       ]
     }
   ],

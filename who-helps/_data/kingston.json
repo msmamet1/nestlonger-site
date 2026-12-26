@@ -18,51 +18,67 @@
   },
   "services": [
     {
-      "text": "The town's page says Council on Aging programs are open to Kingston residents 60 and older, that its transportation is open to residents with disabilities of any age, and that the Council was set up by Town Meeting votes in March 1972.",
-      "src": [
-        "town"
-      ]
-    },
-    {
+      "label": "Rides to the doctor",
+      "how": "Call (781) 831-6040, weekdays. Free for residents 60 and older",
       "text": "The Council runs the Dial-A-Ride service for GATRA, the regional transit authority: door-to-door rides, sometimes shared, at no cost for residents 60 and older, with Kingston, Duxbury and Plymouth listed as the places it goes. Rides are booked by calling (781) 831-6040 on weekdays from 9:00 a.m. to 4:00 p.m., with 24 to 48 hours' notice; same-day trips may be possible if there is room.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "How medical rides work",
+      "how": "Medical trips come first. A companion may ride along",
       "text": "Medical rides take priority. Return trips are booked with the outbound trip, and a medical trip needs an approximate return time. Every GATRA vehicle is wheelchair accessible, the driver uses the lift for a rider with a mobility aid or who cannot manage the stairs, and a rider who needs help may bring a companion or personal care attendant, booked at the same time.",
       "src": [
         "town-rides"
       ]
     },
     {
+      "label": "Meals",
+      "how": "60 and older, Tuesday to Thursday, cash only",
       "text": "Café Evergreen at the senior center serves meals cooked on site by Council staff, open to the public aged 60 and older, at what the food costs. It is open Tuesday and Wednesday 9:30 a.m. to 1:00 p.m. and Thursday 9:30 a.m. to noon, takes cash only, needs no reservation, and posts its weekly menu in the monthly newsletter.",
       "src": [
         "town-cafe"
       ]
     },
     {
-      "text": "Through the town's Senior Tax Work-Off Abatement Program, Kingston homeowners 60 and older volunteer for town departments and the hours are credited to their property tax bill. The 2026-2027 application asks for a copy of the tax bill, a CORI form and a photo ID.",
-      "src": [
-        "town-tax"
-      ]
-    },
-    {
+      "label": "Help finding services",
+      "how": "Outreach line: extension 6044",
       "text": "The Council's Network of Partners sheet, revised March 3, 2026, gives its outreach line (extension 6044) and transportation line (extension 6040) at the main number, and points residents to SHINE for Medicare questions, South Shore Community Action Council for fuel and heating help, the Plymouth Area Coalition food pantry on Bishop's Highway and St. Joseph's on Main Street in Kingston, and the Scituate Etrusco Association for durable medical equipment rental.",
       "src": [
         "town-partners"
       ]
     },
     {
-      "text": "An advisory board of three to seven residents appointed by the Board of Selectmen oversees the Council, and meets on the second Tuesday of each month at 11:30 a.m. at the senior center unless otherwise posted.",
-      "src": [
-        "town-board"
-      ]
-    },
-    {
+      "label": "Property tax help",
+      "how": "Apply July 1 to April 1. No extensions",
       "text": "The assessors take property tax exemption applications from July 1 to April 1 of each fiscal year and say that deadline cannot be extended or waived. The town's page has the fiscal 2027 forms, among them the senior exemption, the surviving spouse exemption and the senior deferral. The office is open until 6:00 p.m. on Tuesdays and closed on Fridays.",
       "src": [
         "town-exempt"
+      ]
+    },
+    {
+      "label": "Tax work-off",
+      "how": "Homeowners 60 and older",
+      "text": "Through the town's Senior Tax Work-Off Abatement Program, Kingston homeowners 60 and older volunteer for town departments and the hours are credited to their property tax bill. The 2026-2027 application asks for a copy of the tax bill, a CORI form and a photo ID.",
+      "src": [
+        "town-tax"
+      ]
+    },
+    {
+      "label": "Who can use it",
+      "how": "Residents 60 and older. Rides also for any age with a disability",
+      "text": "The town's page says Council on Aging programs are open to Kingston residents 60 and older, that its transportation is open to residents with disabilities of any age, and that the Council was set up by Town Meeting votes in March 1972.",
+      "src": [
+        "town"
+      ]
+    },
+    {
+      "label": "The advisory board",
+      "how": "Second Tuesday of the month, 11:30 a.m.",
+      "text": "An advisory board of three to seven residents appointed by the Board of Selectmen oversees the Council, and meets on the second Tuesday of each month at 11:30 a.m. at the senior center unless otherwise posted.",
+      "src": [
+        "town-board"
       ]
     }
   ],
