@@ -145,6 +145,7 @@
     ];
     var look = null;                    // the look back that is open: nothing in it is sent before Save
 
+    var demo = null;                    // the example page, when it is open: who was signed in before it, and how it was opened
     var me = null, F = null;            // what the server last said, and the page open now
     var tab = 'todo', open = 0, form = ''; // the tab, the to-do that is open, the form that is open
 
@@ -162,6 +163,7 @@
     function button(text, click, kind) { return el('button', { type: 'button', 'class': kind || 'nl-btn nl-btn-ghost', text: text, on: { click: click } }); }
     // Removing takes two taps, so a slip never loses anything.
     function twoTap(text, sure, act) {
+      if (demo) return null;
       var b = button(text, function () {
         if (b.textContent === sure) return act(b);
         b.textContent = sure;
@@ -193,7 +195,9 @@
     function whose(id) { var m = member(id); return !m ? '' : m.id === F.me ? 'You' : m.name; }
     function lower(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
 
+    // The example page draws a made-up family. Nothing may be sent from it, and this is the one place that sends.
     function call(route, body) {
+      if (demo) return Promise.resolve({ example: true, error: 'This is an example, so that isn’t saved.' });
       return fetch('/api/family/' + route, body === undefined ? { credentials: 'same-origin' }
         : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
         .then(function (r) { return r.json(); });
@@ -214,6 +218,8 @@
       tell('');
       return call(route, body).then(function (r) {
         if (r.signed_out) return signIn(r.error);
+        // Drawn again, so a box that was changed shows what it had.
+        if (r.example) { tell(r.error); return draw(); }
         if (r.error) { if (btn) btn.disabled = false; tell(r.error, true); return; }
         // done can answer with a later promise, when more is sent before the page is shown.
         return Promise.resolve(done && done(r)).then(function (later) {
@@ -245,7 +251,7 @@
 
     // ---------- waiting from a tool ----------
     // What another page of ours handed over (assets/family-add.js). It is only in this browser until it is added here.
-    function waiting() { return window.nlFamilyAdd ? nlFamilyAdd.read() : null; }
+    function waiting() { return demo ? null : window.nlFamilyAdd ? nlFamilyAdd.read() : null; }
     function amount(list) {
       var t = list.filter(function (x) { return x[0] === 'task'; }).length, p = list.length - t;
       return [t ? t + (t === 1 ? ' to-do' : ' to-dos') : '', p ? p + (p === 1 ? ' person' : ' people') : ''].filter(Boolean).join(' and ');
@@ -323,6 +329,7 @@
             ]);
           });
         }),
+        el('p', { 'class': 'nl-fam-add' }, [button('See an example page', function () { history.pushState(null, '', EXAMPLE); example(true); })]),
         el('p', { 'class': 'nl-start-note' }, ['Only the people you invite can see your page. ', el('a', { href: '/privacy.html#family-page', text: 'What we keep' }), '.']),
         el('p', { 'class': 'nl-start-note' }, ['No plan yet? ', el('a', { href: '/start/?src=family', text: 'Get a free plan' }), ' first, and its steps become your first to-dos.'])
       ]);
@@ -341,14 +348,60 @@
     }
     function load(family) {
       return call('me' + (family ? '?family=' + family : '')).then(function (r) {
-        if (r.error) return signIn(r.signed_out ? '' : r.error);
-        show(r);
+        if (r.error) signIn(r.signed_out ? '' : r.error); else show(r);
+        fromHash();
       }).catch(function () { signIn(OOPS); });
     }
     function show(r) {
       me = r; F = r.family || null;
       if (look && (!F || F.id !== look.family)) look = null;
       if (F) draw(); else start();
+    }
+
+    // ---------- the example ----------
+    var EXAMPLE = '#example';
+    function ahead(n) { var d = new Date(); d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+    // Dates count from today, so it never looks old.
+    function madeUp() {
+      function idea(title) { return IDEAS.filter(function (i) { return i[1] === title; })[0]; }
+      function task(id, title, detail, href, phase, due, owner) { return { id: id, title: title, detail: detail, href: href, pro: '', phase: phase, due: due, owner_id: owner, done_at: null, done_by: null, every: null }; }
+      function ready(id, title) { var i = idea(title); return task(id, i[1], i[2], i[3], i[4], null, null); }
+      var done = task(6, 'Fill in the medicine list', 'One clean copy for the hospital, the pharmacy and the fridge.', '/guides/medication-list/', 'now', null, 2);
+      done.done_at = ahead(-3); done.done_by = 2;
+      return { id: 0, title: 'Mom’s plan', zip: '', me: 1, starter: true, news: null, remind: false, requests: [], invites: [],
+        members: [{ id: 1, name: 'Ana', email: 'ana@example.com', starter: 1 }, { id: 2, name: 'Dan', email: 'dan@example.com', starter: 0 }],
+        tasks: [
+          task(1, 'Fill the pill box', 'Sunday evening, for the week.', '', 'now', ahead(1), 1),
+          task(2, 'Call the Council on Aging about rides', 'Ask about Tuesday and Thursday mornings.', '/who-helps/', 'now', ahead(4), 1),
+          task(3, 'Get grab bars put in by the shower', 'Two bars. Ask for blocking behind the tile.', '/grab-bars.html', 'now', ahead(9), 2),
+          ready(4, 'See which programs to ask about'), ready(5, 'Decide what happens with the stairs'), done],
+        people: [
+          { id: 1, role: 'home health aide', name: 'Rosa', phone: '617-555-0142', about: 'Tuesday and Thursday mornings.' },
+          { id: 2, role: 'doctor or nurse', name: 'Dr. Lee’s office', phone: '617-555-0118', about: 'Ask for the nurse line.' },
+          { id: 3, role: 'neighbor or friend', name: 'Pat next door', phone: '617-555-0177', about: 'Has a key.' }],
+        notes: [
+          { id: 2, member_id: 2, author: 'Dan', task_id: 3, body: 'The handyman can come that morning. He’ll bring both bars.', created_at: ahead(-1) },
+          { id: 1, member_id: 1, author: 'Ana', task_id: null, body: 'Saw Dr. Lee. Blood pressure is fine. Next visit is in three months.', created_at: ahead(-5) }] };
+    }
+    function example(pushed) {
+      demo = { me: me, pushed: pushed };
+      F = madeUp(); me = { email: 'ana@example.com', plan: null, families: [{ id: 0, title: F.title }] };
+      fresh();
+    }
+    function fresh() { tab = 'todo'; open = 0; form = ''; look = null; folds = {}; tell(''); if (F) draw(); scrollTo(0, 0); }
+    // Back to the screen it was opened from. What a tool left waiting is untouched.
+    function closeExample(own) {
+      var was = demo;
+      demo = null; me = was.me; F = null; fresh();
+      if (location.hash === EXAMPLE) { if (was.pushed) history.back(); else history.replaceState(null, '', location.pathname); }
+      if (me) start(); else signIn();
+      if (own) app.querySelector('input').focus();
+    }
+    // A sign-in link, a page of one's own and something waiting from a tool all come before the example.
+    function fromHash() {
+      if (location.hash !== EXAMPLE) { if (demo) closeExample(); return; }
+      if (demo) return;
+      if (token || F || waiting()) history.replaceState(null, '', location.pathname); else example();
     }
 
     // ---------- a new page ----------
@@ -418,10 +471,14 @@
       var others = F.members.map(function (m) { return m.id === F.me ? 'you' : m.name; });
       var list = others.length === 1 ? 'Only you can see this page.' : 'Shared by ' + others.slice(0, -1).join(', ') + ' and ' + others[others.length - 1] + '.';
       put([
+        demo ? el('section', { 'class': 'nl-start-carried nl-fam-note', 'aria-label': 'Example' }, [
+          el('p', { text: 'This is an example. The family is made up, and nothing you press is saved.' }),
+          el('div', { 'class': 'nl-fam-btns' }, [button('Start our own page', function () { closeExample(true); }, 'nl-btn nl-btn-primary'), button('Close the example', function () { closeExample(); }, 'nl-link-btn')])
+        ]) : null,
         el('h1', { 'class': 'nl-form-h1', text: F.title }),
         el('p', { 'class': 'nl-start-note nl-fam-who' }, [list, others.length === 1 && tab !== 'family' ? ' ' : null,
           others.length === 1 && tab !== 'family' ? button('Invite someone', function () { tab = 'family'; openForm('invite'); }, 'nl-link-btn') : null,
-          printable().length ? (others.length === 1 && tab !== 'family' ? ' · ' : ' ') : null, printable().length ? button('Print this page', function () { openForm('print'); }, 'nl-link-btn') : null]),
+          canPrint() ? (others.length === 1 && tab !== 'family' ? ' · ' : ' ') : null, canPrint() ? button('Print this page', function () { openForm('print'); }, 'nl-link-btn') : null]),
         form === 'print' ? printForm() : null,
         el('nav', { 'class': 'nl-fam-tabs', 'aria-label': 'Parts of this page' }, TABS.map(function (t) {
           return el('button', { type: 'button', 'aria-current': t[0] === tab ? 'page' : null, text: t[1], on: { click: function () { tab = t[0]; form = ''; tell(''); draw(); } } });
@@ -436,6 +493,7 @@
     function printable() {
       return [['people', 'People', F.people], ['todo', 'To-dos', todos()], ['notes', 'Notes', F.notes]].filter(function (p) { return p[2].length; });
     }
+    function canPrint() { return !demo && printable().length > 0; }
     function printForm() {
       var parts = printable(), boxes = parts.map(function () { var b = el('input', { type: 'checkbox' }); b.checked = true; return b; });
       return formOf([
@@ -455,7 +513,7 @@
     function noSheet() { paper.textContent = ''; document.body.classList.remove('nl-fam-paper'); }
     function sheet(on) {
       noSheet();
-      if (!printable().length) return;
+      if (!canPrint()) return;
       function rows(list, kind) { return el('table', { 'class': 'is-' + kind }, [el('tbody', {}, list.map(function (r) { return el('tr', {}, r.map(function (c) { return el('td', c.box ? { 'class': 'nl-fam-box' } : c.tel && c.tel.length < 21 ? { 'class': 'nl-fam-tel' } : {}, [c.box || c.tel || c]); })); }))]); }
       function part(title, list, kind) { if (list.length) { paper.appendChild(el('h2', { text: title })); paper.appendChild(rows(list, kind)); } }
       function named(id) { var m = member(id); return m ? m.name : 'Nobody yet'; }
@@ -610,7 +668,7 @@
       repeat.addEventListener('change', function () { act('task', { id: t.id, repeat: repeat.value }); });
       phase.addEventListener('change', function () { act('task', { id: t.id, phase: phase.value }); });
       // The calendar gets the saved date, so the link is off while a new one is being typed or saved.
-      var cal = t.due && !t.done_at && window.nlCalendar ? button('Add to my calendar', function () {
+      var cal = t.due && !t.done_at && !demo && window.nlCalendar ? button('Add to my calendar', function () {
         var d = t.due.split('-');
         nlCalendar('to-do.ics', 'Family page', [{ uid: 'to-do-' + t.id, day: new Date(+d[0], d[1] - 1, +d[2]), title: t.title,
           note: (t.detail ? t.detail + '\n\n' : '') + 'From ' + F.title + '\nhttps://www.nestlonger.com/family/' }]);
@@ -807,13 +865,14 @@
         return el('li', {}, [
           el('strong', { text: p.name }), el('span', { 'class': 'nl-fam-meta', text: roleName(p.role) }),
           p.phone || p.email ? el('p', { 'class': 'nl-fam-reach' }, [
-            p.phone ? el('a', { href: 'tel:' + p.phone.replace(/[^\d+]/g, ''), text: p.phone }) : null,
+            p.phone && demo ? p.phone : p.phone ? el('a', { href: 'tel:' + p.phone.replace(/[^\d+]/g, ''), text: p.phone }) : null,
             p.email ? el('a', { href: 'mailto:' + p.email, text: p.email }) : null]) : null,
           p.about ? el('p', { 'class': 'nl-fam-text', text: p.about }) : null,
           el('div', { 'class': 'nl-fam-btns' }, [button('Change', function () { openForm('person' + p.id); }, 'nl-link-btn'),
             twoTap('Remove', 'Yes, remove them', function (b) { act('person', { id: p.id, remove: true }, b); })])
         ]);
       })) : el('p', { 'class': 'nl-form-lede', text: 'Add everyone who helps: the aide, the plumber you trust, the neighbor with a key. Then anyone in the family can call them.' }));
+      if (demo) return out;
       out.push(el('h2', { 'class': 'nl-fam-h', text: 'Find one for us' }));
       out.push(el('p', { 'class': 'nl-start-note' }, ['Tell us who you need. We read every request and answer by email. Free, with no obligation. ', el('a', { href: '/who-helps/', target: '_blank', rel: 'noopener', text: 'What each one does' }), '.']));
       if (F.requests.length) out.push(el('ul', { 'class': 'nl-fam-list' }, F.requests.map(function (r) {
@@ -887,6 +946,7 @@
             F.starter ? twoTap('Take back the invitation', 'Yes, take it back', function (b) { act('uninvite', { email: i.email }, b); }) : null]);
         })))
       ];
+      if (demo) return out;
       if (form !== 'invite' && form !== 'rename') out.push(remindTick());
       if (F.starter) {
         if (form === 'invite') {
@@ -924,11 +984,11 @@
 
     // Someone else may have changed the page while this one sat open.
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState !== 'visible' || !F || form) return;
+      if (document.visibilityState !== 'visible' || !F || form || demo) return;
       if ([].some.call(app.querySelectorAll('textarea'), function (x) { return x.value; })) return;
       call('me?family=' + F.id).then(function (r) { if (r.families) show(r); }).catch(function () {});
     });
-    window.addEventListener('hashchange', function () { if (/^#k=/.test(location.hash)) location.reload(); });
+    window.addEventListener('hashchange', function () { if (/^#k=/.test(location.hash)) location.reload(); else fromHash(); });
     if (token) openLink(); else load();
   })();
   </script>
