@@ -110,6 +110,7 @@
       ['The care', 'Agree who talks with your parent about driving', 'One person, one calm talk, not everyone at once.', '', 'now', ''],
       ['The care', 'Work through the coming home list', 'Put in the day, and it dates each step.', '/guides/coming-home-from-the-hospital/', 'now', 'care manager'],
       ['The care', 'Be ready for a hospital stay', 'Read the coming home list once, so you know what to ask before anyone is sent home.', '/guides/coming-home-from-the-hospital/', 'later', 'care manager'],
+      ['The care', 'Look back over the year', 'Tick what changed, and see what to move up. Do it sooner if something happens.', '/family/#look-back', 'later', ''],
       ['The paperwork', 'Get the health care proxy and power of attorney signed', 'Your parent has to sign these while they can still decide for themselves.', '/paperwork.html', 'now', 'elder law attorney'],
       ['The paperwork', 'Put the important papers in one place', 'Find them, list them, and tell one other person where they are.', '/guides/important-papers/', 'next', ''],
       ['The paperwork', 'Talk about the house', 'Keep it, rent it, sell it, or build behind it. Ask what your parent wants first.', '/adus.html', 'later', 'elder law attorney']
@@ -127,6 +128,20 @@
       ['Working out how to pay for help', ['See which programs to ask about', 'Work out what help at home would cost']],
       ['Nothing yet, we’re planning ahead', ['Agree who does what', 'Put the important papers in one place'], 'next']
     ];
+    // The yearly look back: [what changed, the to-dos to bring forward].
+    var PAPERS = 'Get the health care proxy and power of attorney signed';
+    var NEW_PAPERS = ['The paperwork', 'Ask a lawyer to update the proxy and power of attorney', 'The person named can’t do it any more, so someone else has to be. Your parent has to sign while they can still decide.', '/paperwork.html', 'now', 'elder law attorney'];
+    var CHANGES = [
+      ['A fall, or more trouble getting around', ['Check the bathroom', 'Decide what happens with the stairs']],
+      ['A hospital stay', ['Fill in the medicine list', 'Be ready for a hospital stay']],
+      ['Needs a hand with bathing, dressing or meals', ['Know who you would call for help at home', 'Work out what help at home would cost']],
+      ['Memory is worse', [PAPERS, 'Talk to one care manager']],
+      ['Driving worries us', ['Find out about rides in town']],
+      ['Money is tighter, or a bill went up', ['See which programs to ask about']],
+      ['Someone named in the papers can’t do it any more', [NEW_PAPERS[1]]],
+      ['Someone in the family can do less than before', ['Agree who does what']]
+    ];
+    var look = null;                    // the look back that is open: nothing in it is sent before Save
 
     var me = null, F = null;            // what the server last said, and the page open now
     var tab = 'todo', open = 0, form = ''; // the tab, the to-do that is open, the form that is open
@@ -170,6 +185,7 @@
       return d.toLocaleDateString('en-US', year || d.getFullYear() !== new Date().getFullYear() ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' });
     }
     function today() { var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+    function inAYear() { var d = new Date(); d = new Date(d.getFullYear() + 1, d.getMonth(), d.getDate(), 12); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
     function roleName(r) { var x = ROLES.filter(function (o) { return o[0] === r; })[0]; return x ? x[1] : r; }
     function member(id) { return F.members.filter(function (m) { return m.id === id; })[0]; }
     function whose(id) { var m = member(id); return !m ? '' : m.id === F.me ? 'You' : m.name; }
@@ -321,6 +337,7 @@
     }
     function show(r) {
       me = r; F = r.family || null;
+      if (look && (!F || F.id !== look.family)) look = null;
       if (F) draw(); else start();
     }
 
@@ -447,6 +464,7 @@
 
     // ---------- to do ----------
     function todoTab() {
+      if (look) return look.step === 1 ? lookChanges() : lookMoves();
       var out = [waitBox()];
       if (form === 'task') out.push(taskForm());
       else out.push(el('p', { 'class': 'nl-fam-add' }, [button('Add a to-do', function () { openForm('task'); }, 'nl-btn nl-btn-primary')]));
@@ -459,7 +477,7 @@
       });
       var done = F.tasks.filter(function (t) { return t.done_at; }).sort(function (a, b) { return a.done_at < b.done_at ? 1 : -1; });
       if (done.length) out.push(fold('Done (' + done.length + ')', 'done', [el('ul', { 'class': 'nl-plan-steps nl-plan-steps--tick' }, done.map(taskItem))]));
-      var left = IDEAS.filter(function (i) { return !F.tasks.some(function (t) { return t.title === i[1]; }) && (i[1] !== HOME_LIST || missed.indexOf(HOME_LIST) > -1); });
+      var left = IDEAS.filter(function (i) { return !F.tasks.some(function (t) { return isLook(i) ? isLook(t) && !t.done_at : t.title === i[1]; }) && (i[1] !== HOME_LIST || missed.indexOf(HOME_LIST) > -1); });
       if (left.length) out.push(fold('Ideas for the long run', 'ideas', [el('p', { 'class': 'nl-start-note', text: 'Ready-made to-dos. Add the ones that fit; you can change them after.' })].concat(ideas(left))));
       return out;
     }
@@ -477,7 +495,7 @@
         out.push(el('div', { 'class': 'nl-fam-idea' }, [
           el('div', {}, [el('strong', { text: i[1] }), el('p', { text: i[2] })]),
           el('button', { type: 'button', 'class': 'nl-btn nl-btn-ghost', 'aria-label': 'Add: ' + i[1], text: 'Add', on: { click: function (e) {
-            act('task', { title: i[1], detail: i[2], href: i[3], phase: i[4], pro: i[5] }, e.target, function () { tell('Added under ' + PHASES.filter(function (p) { return p[0] === i[4]; })[0][1] + '.'); });
+            act('task', { title: i[1], detail: i[2], href: i[3], phase: i[4], pro: i[5], due: isLook(i) ? inAYear() : '' }, e.target, function () { tell('Added under ' + PHASES.filter(function (p) { return p[0] === i[4]; })[0][1] + '.'); });
           } } })
         ]));
       });
@@ -539,7 +557,8 @@
       due.addEventListener('blur', function () { if (due.value !== (t.due || '')) act('task', { id: t.id, due: due.value }); });
       return [
         t.detail ? el('p', { 'class': 'nl-fam-text', text: t.detail }) : null,
-        t.href ? el('p', {}, [el('a', { 'class': 'nl-plan-step-link', href: t.href, target: '_blank', rel: 'noopener', text: 'Read the guide' })]) : null,
+        isLook(t) ? (t.done_at ? null : el('p', {}, [button('Start the look back', function () { startLook(t); }, 'nl-btn nl-btn-ghost')]))
+          : t.href ? el('p', {}, [el('a', { 'class': 'nl-plan-step-link', href: t.href, target: '_blank', rel: 'noopener', text: 'Read the guide' })]) : null,
         t.done_at ? null : el('div', { 'class': 'nl-field-row' }, [field('Who has it?', owner), field('When?', phase)]),
         t.done_at ? null : field('Date', due),
         cal ? el('div', { 'class': 'nl-fam-cal' }, [cal, el('p', { 'class': 'nl-field-help', text: 'If the date changes here, add it again and delete the old one if it’s still there.' })]) : null,
@@ -548,6 +567,121 @@
         el('div', { 'class': 'nl-fam-btns' }, [button('Change the words', function () { openForm('edit'); }, 'nl-link-btn'),
           twoTap('Remove', 'Yes, remove it and its notes', function (b) { act('task', { id: t.id, remove: true }, b, function () { open = 0; }); })])
       ].filter(Boolean);
+    }
+
+    // ---------- the yearly look back ----------
+    // Known by its link, so changing the words keeps its button. x is a to-do or a row of IDEAS.
+    function isLook(x) { return (x.href || x[3]) === '/family/#look-back'; }
+    function startLook(t) {
+      look = { family: F.id, id: t.id, owner: t.owner_id, step: 1, ticks: CHANGES.map(function () { return false; }), off: {}, later: {}, seen: {},
+        last: F.notes.reduce(function (n, x) { return Math.max(n, x.id); }, 0) };
+      lookTo(1);
+    }
+    function lookTo(step) {
+      look.step = step; form = ''; tell(''); draw();
+      var h = document.getElementById('nl-fam-look'); h.focus({ preventScroll: true }); scrollTo(0, 0);
+    }
+    function lookHead(text, kids) { return el('div', {}, [el('h2', { 'class': 'nl-fam-h', id: 'nl-fam-look', tabindex: '-1', text: text })].concat(kids || [])); }
+    function lookChanges() {
+      return [lookHead('Look back over the year', [el('p', { 'class': 'nl-form-lede', text: 'Tick what changed since last year. The next screen shows what that brings forward.' })]),
+        formOf([
+          el('fieldset', { 'class': 'nl-ch-asks', 'aria-labelledby': 'nl-fam-look' }, CHANGES.map(function (c, i) {
+            var b = el('input', { type: 'checkbox', on: { change: function () { look.ticks[i] = b.checked; } } });
+            b.checked = look.ticks[i];
+            return el('label', { 'class': 'nl-check' }, [b, el('span', { text: c[0] })]);
+          })),
+          el('div', { 'class': 'nl-fam-btns' }, [submit('See what to move up'), button('Not now', function () { look = null; draw(); }, 'nl-link-btn')])
+        ], function () {
+          var said = CHANGES.filter(function (c, i) { return look.ticks[i]; }).map(function (c) { return lower(c[0]); });
+          var words = 'Looked back over the year. ' + (said.length ? 'What changed: ' + said.join('; ') + '.' : 'Nothing big changed.');
+          // Words the person changed stay, unless the ticks they were about changed too.
+          if (look.words !== words) look.words = look.note = words;
+          lookTo(2);
+        })];
+    }
+    // What the ticks bring forward, as the page stands now: [title, what the tick does, the to-do or the ready-made one].
+    function lookOffers() {
+      var out = [], had = {};
+      CHANGES.forEach(function (c, i) {
+        if (look.ticks[i]) c[1].forEach(function (title) {
+          if (had[title]) return;
+          had[title] = true;
+          var same = F.tasks.filter(function (t) { return t.title === title; }), now = same.filter(function (t) { return !t.done_at; });
+          if (now.some(function (t) { return t.phase === 'now'; })) return;
+          if (now.length) out.push([title, 'Move up', now[0]]);
+          else if (!same.length || title !== PAPERS) out.push([title, same.length ? 'Do it again' : 'Add', IDEAS.concat([NEW_PAPERS]).filter(function (x) { return x[1] === title; })[0]]);
+        });
+      });
+      return out;
+    }
+    function lookLater(offers) {
+      return F.tasks.filter(function (t) { return !t.done_at && t.phase === 'later' && !isLook(t) && !offers.some(function (o) { return o[2] === t; }); }).sort(byDate);
+    }
+    function lookMoves() {
+      var offers = lookOffers(), later = lookLater(offers), ticked = look.ticks.indexOf(true) > -1;
+      look.seen = {};
+      var note = area(look.note, 2000, 4);
+      note.addEventListener('input', function () { look.note = note.value; });
+      return [lookHead(offers.length || ticked ? 'Move up to Now' : 'Look back over the year'), formOf([
+        offers.length ? el('fieldset', { 'class': 'nl-ch-asks', 'aria-labelledby': 'nl-fam-look' }, offers.map(function (o) {
+          var b = el('input', { type: 'checkbox', on: { change: function () { look.off[o[0]] = !b.checked; } } });
+          b.checked = !look.off[o[0]];
+          look.seen[o[0]] = o[1];
+          return el('label', { 'class': 'nl-check' }, [b, el('span', {}, [o[0], el('span', { 'class': 'nl-fam-meta', text: o[1] })])]);
+        })) : ticked ? el('p', { 'class': 'nl-start-note', text: 'What goes with these is already on your page.' }) : null
+      ].concat(later.length ? [el('h2', { 'class': 'nl-fam-h', text: 'Still right for later?' })].concat(later.map(function (t) {
+        var notes = F.notes.some(function (n) { return n.task_id === t.id; });
+        var s = select([['', 'Keep for later'], ['now', 'Move up to Now'], ['remove', notes ? 'Remove it and its notes' : 'Remove']], look.later[t.id] || '');
+        s.addEventListener('change', function () { look.later[t.id] = s.value; });
+        return field(t.title, s);
+      })) : [], [
+        el('h2', { 'class': 'nl-fam-h', text: 'The note for your family' }),
+        field('Change it, or empty the box to post none.', note),
+        el('div', { 'class': 'nl-fam-btns' }, [submit('Save the look back'), button('Back', function () { lookTo(1); }, 'nl-link-btn')])
+      ]), saveLook)];
+    }
+    // Worked out from the page as the server has it, so a second press sends only what is left.
+    function lookSends() {
+      var offers = lookOffers(), out = [], gone = [], words = look.note.trim();
+      function flat(s) { return s.replace(/\s+/g, ' ').trim(); }
+      offers.forEach(function (o) {
+        var x = o[2];
+        // Someone else may have changed it since this screen was drawn: leave theirs alone.
+        if (look.off[o[0]] || look.seen[o[0]] !== o[1]) return;
+        out.push(['task', o[1] === 'Move up' ? { id: x.id, phase: 'now' } : { title: x[1], detail: x[2], href: x[3], phase: 'now', pro: x[5] }]);
+      });
+      lookLater([]).forEach(function (t) {
+        if (look.later[t.id] === 'now' && !offers.some(function (o) { return o[2] === t; })) out.push(['task', { id: t.id, phase: 'now' }]);
+        if (look.later[t.id] === 'remove' && !offers.some(function (o) { return o[2] === t; })) gone.push(['task', { id: t.id, remove: true }]);
+      });
+      out = out.concat(gone);
+      if (words && !F.notes.some(function (n) { return n.id > look.last && flat(n.body) === flat(words); })) out.push(['note', { body: words }]);
+      var idea = IDEAS.filter(isLook)[0];
+      if (F.tasks.some(function (t) { return t.id === look.id && !t.done_at; })) out.push(['task', { id: look.id, done: true }]);
+      if (!F.tasks.some(function (t) { return isLook(t) && !t.done_at && t.id !== look.id; }))
+        out.push(['task', { title: idea[1], detail: idea[2], href: idea[3], phase: idea[4], due: inAYear(), owner_id: member(look.owner) ? look.owner : '' }]);
+      return out;
+    }
+    function saveLook(btn) {
+      var at = look.family;
+      btn.disabled = true; tell('');
+      function fresh() { return call('me?family=' + at); }
+      function stop(text) { btn.disabled = false; tell(text, true); }
+      fresh().then(function (r) {
+        if (r.signed_out) return signIn(r.error);
+        if (r.error || !r.family || r.family.id !== at) return stop(r.error || OOPS);
+        F = r.family;
+        return sendAll(at, lookSends()).then(function (sent) {
+          if (sent.signed_out) return signIn(sent.error);
+          if (!sent.error) { look = null; open = 0; tab = 'todo'; tell('Done. The next one is a year from now.'); show(sent.last); return scrollTo(0, 0); }
+          // An answer can be lost on the way back, so ask what was saved before the next try.
+          return fresh().catch(function () { return null; }).then(function (now) {
+            if (now && now.signed_out) return signIn(now.error);
+            if (now && now.family) show(now); else if (sent.last) show(sent.last); else btn.disabled = false;
+            tell(/^This page is full/.test(sent.error) || !sent.n ? sent.error : 'Saved part of it. Press Save again for the rest.', true);
+          });
+        });
+      }).catch(function () { stop(OOPS); });
     }
 
     // ---------- people ----------
