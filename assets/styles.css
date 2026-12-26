@@ -2614,9 +2614,6 @@ h1, h2, h3 { text-wrap: balance; }
 .nl-tools-all > summary::-webkit-details-marker { display: none; }
 .nl-tools-all[open] > summary { display: none; }
 .nl-tools-all .nl-q-list { margin-top: 0; }
-.nl-home-quote { display: grid; grid-template-columns: 1fr 1fr; gap: var(--nl-space-xl); align-items: center; }
-.nl-home-quote img { display: block; width: 100%; height: auto; border-radius: 20px; }
-@media (max-width: 880px) { .nl-home-quote { grid-template-columns: 1fr; gap: var(--nl-space-l); } }
 .nl-home-quote blockquote { max-width: 18ch; font-family: var(--nl-font-serif); font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem); line-height: 1.12; letter-spacing: var(--nl-track-h2); text-wrap: balance; }
 .nl-home-quote p { margin-top: 18px; font-size: var(--nl-type-body); }
 .nl-home-quote a { text-decoration: underline; text-underline-offset: 3px; }
