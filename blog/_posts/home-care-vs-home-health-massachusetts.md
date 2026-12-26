@@ -105,6 +105,8 @@ So the first question for your family is not which agency, but which kind of hel
   <figcaption>Home health runs on a doctor's order and federal rules today; home care's rules are being written now. Sources: M.G.L. c. 111, s. 51K and Acts of 2026, c. 180 (malegislature.gov), DPH (mass.gov), 42 CFR 409.42, 484.50 and 484.80 (ecfr.gov), Care Compare (medicare.gov), all retrieved 2026-12-08.</figcaption>
 </figure>
 
+Weighing up a brand you saw advertised? Our [BrightStar Care review](brightstar-care-review.html) looks at one that sends aides and nurses.
+
 If nobody in the family can keep track of it all, [a care manager can](../guides/geriatric-care-manager/). Call the state's office first, because it's free.
 
 ## What Medicare's home health rules ask for {#medicare}
