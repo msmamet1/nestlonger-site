@@ -52,7 +52,10 @@
         "https://www.mass.gov/info-details/find-out-when-its-necessary-to-probate-an-estate",
         "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleIII/Section3-1201",
         "https://www.mass.gov/info-details/file-a-voluntary-administration-for-an-estate",
-        "https://www.mass.gov/orgs/probate-and-family-court/locations"
+        "https://www.mass.gov/orgs/probate-and-family-court/locations",
+        "https://www.irs.gov/publications/p559",
+        "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+        "https://www.irs.gov/instructions/iss4"
       ],
       "inLanguage": "en-US"
     },
@@ -120,6 +123,15 @@
       .nl-sheet-table tr { height: 0.25in; }
       .nl-sheet-table thead th:first-child { width: 36%; }
       .nl-post-body .nl-sheet .nl-sheet-end { margin: 5pt 0 0; font-size: 8pt; }
+    }
+    .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
+    .nl-eq-stack td { vertical-align: top; }
+    @media (max-width: 600px) {
+      .nl-eq-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .nl-eq-stack tr { display: block; padding: var(--nl-space-m) 0; border-bottom: 1px solid var(--nl-border); }
+      .nl-post-body .nl-eq-stack th[scope="row"], .nl-post-body .nl-eq-stack td { display: block; border: 0; padding: 2px 0; font-size: var(--nl-type-small); }
+      .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
+      .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
   </style>
 </head>
@@ -301,7 +313,30 @@
             <button type="button" class="nl-btn nl-btn-primary" data-print="estate-account">Print the sheet</button>
           </div>
         </section>
-        <p>Pay from one account, and keep every receipt with the sheet. Don’t share out what’s left until the bills are paid and, if your parent had MassHealth, until you’ve heard from the state. When it’s done, give each person who gets a share a copy.</p>
+        <p>Pay from one account, and keep every receipt with the sheet. If the bank wants a tax number to open it, <a href="#ein">get one free from the IRS</a>. Don’t share out what’s left until the bills are paid and, if your parent had MassHealth, until you’ve heard from the state. When it’s done, give each person who gets a share a copy.</p>
+
+        <h2 id="ein">If the bank asks for a tax number for the estate</h2>
+        <p>It’s called an EIN, an employer identification number. An estate can have one with no employees. After a death, <a href="https://www.irs.gov/publications/p559">interest and dividends paid to the estate are reported under the estate’s number</a>, not your parent’s Social Security number.<sup><a href="#src-8">[8]</a></sup> The IRS tells the person settling an estate, which it calls the personal representative, to <a href="https://www.irs.gov/publications/p559">apply for it first</a>.<sup><a href="#src-8">[8]</a></sup></p>
+        <p>Ask the bank before you apply: “I have the court’s attested copy for a small estate. Do you need an EIN to pay me, or only to open an estate account?”</p>
+        <h3 id="ein-free">Get it from the IRS, free</h3>
+        <p>Apply on <a href="https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number">the IRS’s own page</a>. You get the number in minutes, and <a href="https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number">you never have to pay a fee</a>.<sup><a href="#src-9">[9]</a></sup> Sites that charge are not the IRS.</p>
+        <table class="nl-eq-stack" id="ein-answers">
+          <thead><tr><th scope="col">What it asks</th><th scope="col">What to answer</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">What kind of entity</th><td data-l="What to answer"><a href="https://www.irs.gov/instructions/iss4">Estate</a>, of someone who has died<sup><a href="#src-10">[10]</a></sup></td></tr>
+            <tr><th scope="row">Name</th><td data-l="What to answer">Your parent’s name, <a href="https://www.irs.gov/instructions/iss4">followed by “Estate”</a></td></tr>
+            <tr><th scope="row">Whose Social Security number, for the estate</th><td data-l="What to answer"><a href="https://www.irs.gov/instructions/iss4">Your parent’s</a></td></tr>
+            <tr><th scope="row">Who is responsible</th><td data-l="What to answer"><a href="https://www.irs.gov/instructions/iss4">You, as the person handling the estate</a>, with your own number</td></tr>
+            <tr><th scope="row">When it started</th><td data-l="What to answer"><a href="https://www.irs.gov/instructions/iss4">The date of death</a></td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li><strong>Have it all in front of you.</strong> You have to <a href="https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number">finish in one sitting</a>, and it closes after 15 minutes idle.</li>
+          <li><strong>Check the hours.</strong> Monday to Friday from 6 a.m. to 1 a.m., Saturday from 6 a.m. to 9 p.m., <a href="https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number">Sunday from 6 p.m. to midnight</a>, Eastern time.<sup><a href="#src-9">[9]</a></sup> The IRS says the online form is <a href="https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number">closed from 2 p.m. on December 29, 2026 to 6 a.m. on January 4, 2027</a>.</li>
+          <li><strong>Print the letter at the end.</strong> The bank will want it.</li>
+          <li><strong>Rather not go online?</strong> Send Form SS-4. By fax it takes <a href="https://www.irs.gov/instructions/iss4">about 4 business days</a>, by mail <a href="https://www.irs.gov/instructions/iss4">about 4 weeks</a>.<sup><a href="#src-10">[10]</a></sup></li>
+        </ul>
+        <p><strong>Taxes:</strong> an estate with <a href="https://www.irs.gov/publications/p559">$600 or more of income in a tax year</a> files its own return, Form 1041.<sup><a href="#src-8">[8]</a></sup> That’s what the estate earned after the death, such as interest or rent, not what it’s worth.</p>
 
         <h2 id="bigger">If it isn’t a small estate</h2>
         <p>Informal probate is handled by a magistrate with no hearing, and an order can come as early as seven days after the death. Formal probate goes before a judge, for example when the will is a copy or someone objects.<sup><a href="#src-1">[1]</a></sup> The court’s page <a href="https://www.mass.gov/info-details/learn-about-the-types-of-probate-for-an-estate">compares the types</a>.</p>
@@ -389,6 +424,9 @@
           <li id="src-5"><a href="https://www.mass.gov/orgs/probate-and-family-court/locations">Probate and Family Court, "Probate and Family Court Locations", mass.gov</a>, read December 23, 2026.</li>
           <li id="src-6"><a href="https://www.mass.gov/orgs/unclaimed-property-division">Office of the State Treasurer, Unclaimed Property Division, mass.gov</a>, read December 24, 2026.</li>
           <li id="src-7"><a href="https://www.mass.gov/how-to/find-unclaimed-property">Office of the State Treasurer, "Find unclaimed property", mass.gov</a>, read December 24, 2026.</li>
+          <li id="src-8"><a href="https://www.irs.gov/publications/p559">IRS, Publication 559, “Survivors, Executors, and Administrators”, irs.gov</a>, read December 26, 2026.</li>
+          <li id="src-9"><a href="https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number">IRS, “Get an employer identification number”, irs.gov</a>, read December 26, 2026.</li>
+          <li id="src-10"><a href="https://www.irs.gov/instructions/iss4">IRS, “Instructions for Form SS-4”, irs.gov</a>, read December 26, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-settling-a-small-estate" aria-label="Start a free plan">

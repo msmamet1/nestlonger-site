@@ -52,7 +52,10 @@
         "https://www.nia.nih.gov/sites/default/files/2023-04/worksheet-important-documents-and-paperwork.pdf",
         "https://consumer.ftc.gov/consumer-alerts/2025/06/protecting-your-personal-information-which-documents-keep-which-shred",
         "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
-        "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleII/Section2-502"
+        "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleII/Section2-502",
+        "https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate",
+        "https://www.mass.gov/info-details/vital-records-service-fees",
+        "https://www.mass.gov/info-details/learn-about-conducting-genealogical-research"
       ],
       "breadcrumb": {
         "@id": "https://www.nestlonger.com/guides/important-papers/#breadcrumb"
@@ -118,6 +121,15 @@
       .nl-ch-list:not(.is-boxes) li { display: flex; gap: 8pt; align-items: center; margin: 0; padding: 4pt 0; }
       .nl-ch-list:not(.is-boxes) li::before { content: ''; flex: none; width: 10pt; height: 10pt; border: 1px solid #777; }
       .nl-ch-list:not(.is-boxes) li::after { content: ''; flex: 1; height: 12pt; border-bottom: 1px solid #777; }
+    }
+    .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
+    .nl-eq-stack td { vertical-align: top; }
+    @media (max-width: 600px) {
+      .nl-eq-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .nl-eq-stack tr { display: block; padding: var(--nl-space-m) 0; border-bottom: 1px solid var(--nl-border); }
+      .nl-post-body .nl-eq-stack th[scope="row"], .nl-post-body .nl-eq-stack td { display: block; border: 0; padding: 2px 0; font-size: var(--nl-type-small); }
+      .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
+      .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
   </style>
 </head>
@@ -296,7 +308,27 @@
         <ul>
           <li><strong>The proxy or the power of attorney:</strong> ask the doctor’s office and the lawyer for a copy. If there isn’t one, your parent can sign a new one while they are able to. <a href="../../paperwork.html#faq-how-do-i-get-power-of-attorney-for-my-parent">How to get a power of attorney signed</a></li>
           <li><strong>The homestead declaration:</strong> it is recorded at the registry of deeds, so ask the registry for the county. <a href="../../paperwork.html#faq-what-is-a-declaration-of-homestead-in-massachusetts">What the declaration does</a></li>
+          <li><strong>A birth or marriage certificate:</strong> <a href="#birth-marriage">order one from the state</a>.</li>
           <li><strong>Your parent can no longer sign:</strong> a court may have to name someone. Read <a href="../guardianship-massachusetts/">what to look at before guardianship</a>.</li>
+        </ul>
+
+        <h2 id="birth-marriage">How to replace a birth or marriage certificate</h2>
+        <p>Start with where it happened, and when. Massachusetts can only copy a birth or a marriage that took place here. For another state or country, ask there. For 1935 or earlier, see the State Archives line below before you pay. If your parent is able to, let them do the asking. It’s their own record.</p>
+        <table class="nl-eq-stack" id="birth-marriage-ways">
+          <thead><tr><th scope="col">How you ask</th><th scope="col">What a copy costs</th><th scope="col">How long</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">In person, at 150 Mt. Vernon Street, 1st floor, Dorchester</th><td data-l="What a copy costs"><a href="https://www.mass.gov/info-details/vital-records-service-fees">$20</a></td><td data-l="How long">The same visit, <a href="https://www.mass.gov/info-details/vital-records-service-fees">in most cases</a>. Monday to Friday, <a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">8:45 a.m. to 4:45 p.m.</a> <!-- claim-ok: the Registry’s own words, linked --></td></tr>
+            <tr><th scope="row">By mail, with the state’s <a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">order form</a></th><td data-l="What a copy costs"><a href="https://www.mass.gov/info-details/vital-records-service-fees">$32, or $42 expedited</a></td><td data-l="How long"><a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">Up to 30 business days</a>, or about <a href="https://www.mass.gov/info-details/vital-records-service-fees">10 expedited</a></td></tr>
+            <tr><th scope="row">Online or by phone, through VitalChek, <a style="white-space:nowrap" href="tel:+18663008535">(866) 300-8535</a></th><td data-l="What a copy costs"><a href="https://www.mass.gov/info-details/vital-records-service-fees">$54 for the first, $42 for each one more</a></td><td data-l="How long"><a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">7 to 10 business days</a></td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li><strong>Have ready</strong> the full name, the date and the place, and <a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">your own ID</a>. For a mother’s birth certificate, that means her name at birth.</li>
+          <li><strong>Bring proof of how you’re related.</strong> The Registry <a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">may ask for it</a>. A power of attorney or guardianship paper is worth bringing too.</li>
+          <li><strong>Born or married in 1935 or earlier?</strong> The State Archives has <a href="https://www.mass.gov/info-details/learn-about-conducting-genealogical-research">records from 1841 to 1935</a>. The ones from 1931 to 1935 <a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">moved there recently</a>. Call <a style="white-space:nowrap" href="tel:+16177272816">617-727-2816</a>.</li>
+          <li><strong>The city or town clerk</strong> <a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">may have those older ones too</a>. For a marriage, ask where the couple filed their intentions.</li>
+          <li><strong>If they can’t find it,</strong> they send a <a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">Negative Statement</a>. Keep it: you need it to ask for a delayed record.</li>
+          <li><strong>Questions?</strong> Call the Registry at <a style="white-space:nowrap" href="tel:+16177402600">(617) 740-2600</a>.</li>
         </ul>
 
         <h2 id="shred">What to keep, and what to shred</h2>
@@ -353,6 +385,9 @@
           <li id="src-6"><a href="https://consumer.ftc.gov/consumer-alerts/2025/06/protecting-your-personal-information-which-documents-keep-which-shred">Federal Trade Commission, "Protecting your personal information: Which documents to keep and which to shred", consumer.ftc.gov</a>, June 10, 2025, read December 25, 2026.</li>
           <li id="src-7"><a href="https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records">Internal Revenue Service, "How long should I keep records?", irs.gov</a>, read December 25, 2026.</li>
           <li id="src-8"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleII/Section2-502">Massachusetts General Laws chapter 190B, section 2-502, signing a will, malegislature.gov</a>, read December 25, 2026.</li>
+          <li id="src-9"><a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">Registry of Vital Records and Statistics, “Order a birth, marriage, or death certificate”, mass.gov</a>, read December 26, 2026.</li>
+          <li id="src-10"><a href="https://www.mass.gov/info-details/vital-records-service-fees">Registry of Vital Records and Statistics, “Vital records service fees”, mass.gov</a>, read December 26, 2026.</li>
+          <li id="src-11"><a href="https://www.mass.gov/info-details/learn-about-conducting-genealogical-research">Registry of Vital Records and Statistics, “Learn about conducting genealogical research”, mass.gov</a>, read December 26, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-important-papers" aria-label="Start a free plan">

@@ -54,7 +54,9 @@
         "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D/Section2",
         "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-501",
         "https://www.mass.gov/lists/molst-and-comfort-care-dnr-verification",
-        "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D/Section5"
+        "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D/Section5",
+        "https://www.nia.nih.gov/health/advance-care-planning/advance-care-planning-advance-directives-health-care",
+        "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D"
       ],
       "inLanguage": "en-US"
     },
@@ -105,6 +107,15 @@
       .nl-sheet-screen { display: none; }
       .nl-post-body .nl-sheet .nl-sheet-table tbody tr { height: 0.3in; }
       .nl-post-body .nl-sheet .nl-sheet-end { margin-top: 10pt; font-size: 8.5pt; color: #555; }
+    }
+    .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
+    .nl-eq-stack td { vertical-align: top; }
+    @media (max-width: 600px) {
+      .nl-eq-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .nl-eq-stack tr { display: block; padding: var(--nl-space-m) 0; border-bottom: 1px solid var(--nl-border); }
+      .nl-post-body .nl-eq-stack th[scope="row"], .nl-post-body .nl-eq-stack td { display: block; border: 0; padding: 2px 0; font-size: var(--nl-type-small); }
+      .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
+      .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
   </style>
 </head>
@@ -171,6 +182,19 @@
           </div>
           <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
         </aside>
+        <h2 id="advance-directive">When a form asks for an “advance directive”</h2>
+        <p>It’s the national name for <a href="https://www.nia.nih.gov/health/advance-care-planning/advance-care-planning-advance-directives-health-care">papers that say how you want to be cared for if you can’t speak for yourself</a>.<sup><a href="#src-9">[9]</a></sup> The two usual ones have other names or weight here:</p>
+        <table class="nl-eq-stack" id="advance-directive-names">
+          <thead><tr><th scope="col">On the form</th><th scope="col">In Massachusetts</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Durable power of attorney for health care</th><td data-l="In Massachusetts">It’s the <a href="#five">health care proxy</a>. Our law is <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D">chapter 201D</a><sup><a href="#src-10">[10]</a></sup></td></tr>
+            <tr><th scope="row">Living will</th><td data-l="In Massachusetts">You can write one, but it’s <a href="https://www.mass.gov/info-details/massachusetts-law-about-health-care-proxies-and-living-wills">not legally binding on doctors</a> here<sup><a href="#src-2">[2]</a></sup></td></tr>
+          </tbody>
+        </table>
+        <p>So if your parent has signed a proxy, the answer is yes. Hand over a copy, and ask them to put it in the record. If there’s a living will, hand that over too: it’s clear evidence of what they want.</p>
+        <p><strong>Don’t hand over the other power of attorney.</strong> In Massachusetts a durable power of attorney is for money and property. It doesn’t answer this question. A MOLST isn’t an advance directive. It’s a medical order, so hand it over as well if there is one.</p>
+        <p>Nothing signed yet? The next part has the order to do it in.</p>
+
         <h2 id="order">What to do, in order</h2>
         <ol>
           <li><strong>Sign the health care proxy now,</strong> while your parent can. <a href="../../paperwork.html#health-care-proxy-form">Here is the state’s form</a>, and it needs no notary.</li>
@@ -288,13 +312,15 @@
         <h2>Sources</h2>
         <ol>
           <li id="src-1"><a href="https://www.mass.gov/info-details/molst-transition-to-polst">Executive Office of Aging and Independence, "MOLST Transition to POLST", mass.gov</a>, read December 24, 2026.</li>
-          <li id="src-2"><a href="https://www.mass.gov/info-details/massachusetts-law-about-health-care-proxies-and-living-wills">Trial Court Law Libraries, "Massachusetts law about health care proxies and living wills", mass.gov</a>, read December 23, 2026.</li>
+          <li id="src-2"><a href="https://www.mass.gov/info-details/massachusetts-law-about-health-care-proxies-and-living-wills">Trial Court Law Libraries, "Massachusetts law about health care proxies and living wills", mass.gov</a>, read December 26, 2026.</li>
           <li id="src-3"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D/Section6">Massachusetts General Laws chapter 201D, section 6, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-4"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D/Section2">Massachusetts General Laws chapter 201D, section 2, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-5"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-501">Massachusetts General Laws chapter 190B, section 5-501, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-6"><a href="https://www.mass.gov/lists/molst-and-comfort-care-dnr-verification">Department of Public Health, "MOLST and Comfort Care DNR Verification", mass.gov</a>, read December 24, 2026.</li>
           <li id="src-7"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D/Section5">Massachusetts General Laws chapter 201D, section 5, malegislature.gov</a>, read December 25, 2026.</li>
           <li id="src-8"><a href="https://www.nia.nih.gov/health/advance-care-planning/preparing-living-will">National Institute on Aging, “Preparing a Living Will,” nia.nih.gov</a>, read December 25, 2026.</li>
+          <li id="src-9"><a href="https://www.nia.nih.gov/health/advance-care-planning/advance-care-planning-advance-directives-health-care">National Institute on Aging, “Advance Care Planning: Advance Directives for Health Care”, nia.nih.gov</a>, read December 26, 2026.</li>
+          <li id="src-10"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D">Massachusetts General Laws chapter 201D, health care proxies, malegislature.gov</a>, read December 26, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-health-care-proxy-molst-living-will" aria-label="Start a free plan">
