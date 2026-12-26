@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://www.nestlonger.com/family/" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="preload" href="/assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/styles.css?v=7c2bacdfde" />
+  <link rel="stylesheet" href="/assets/styles.css?v=87bbc66d37" />
 
   <style>@page { size: letter; margin: 0.5in; }</style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
@@ -78,6 +78,8 @@
     var token = window.nlFamilyLink;
     var TABS = [['todo', 'To do'], ['people', 'People'], ['notes', 'Notes'], ['family', 'Family']];
     var PHASES = [['now', 'Now'], ['next', 'In the next few months'], ['later', 'Later on']];
+    // How often a to-do comes back.
+    var REPEATS = [['', 'No'], ['week', 'Every week'], ['2weeks', 'Every 2 weeks'], ['month', 'Every month'], ['3months', 'Every 3 months'], ['year', 'Every year']];
     // The six kinds NestLonger refers: what they do, and their section on /who-helps/.
     var EXPERTS = [
       ['care manager', 'A care manager', 'Plans care and helps you talk with doctors', 'care-manager'],
@@ -198,9 +200,11 @@
     }
     var hush;
     // Good news clears itself, so it never sits on top of the page. A problem stays.
-    function tell(text, bad) {
+    function tell(text, bad, btn) {
       clearTimeout(hush); say.textContent = text || ''; say.classList.toggle('is-good', !bad);
-      if (text && !bad) hush = setTimeout(function () { say.textContent = ''; }, 6000);
+      if (btn) { say.appendChild(document.createTextNode(' ')); say.appendChild(btn); }
+      // With a button in it, it stays long enough to read and press.
+      if (text && !bad) hush = setTimeout(function () { say.textContent = ''; }, btn ? 15000 : 6000);
     }
     // Every change: send it, then show what the server has, which includes what others did.
     function act(route, body, btn, done) {
@@ -215,6 +219,7 @@
         return Promise.resolve(done && done(r)).then(function (later) {
           if (btn) btn.disabled = false;
           if (r.families) show(later || r);
+          if (r.said) tell(r.said, true);
         });
       }).catch(function () { if (btn) btn.disabled = false; tell(OOPS, true); });
     }
@@ -458,7 +463,7 @@
       paper.appendChild(el('p', { text: 'Printed ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + ', by ' + named(F.me) + '. The newest copy is at www.nestlonger.com/family/' }));
       if (on.indexOf('people') > -1) part('Who to call', F.people.map(function (p) { return [el('strong', { text: p.name }), roleName(p.role), { tel: p.phone || ' ' }, p.about || '']; }), 'people');
       if (on.indexOf('todo') > -1) PHASES.forEach(function (ph) {
-        part(ph[0] === 'now' ? 'To do now' : ph[1], todos().filter(function (t) { return t.phase === ph[0]; }).sort(byDate).map(function (t) { return [{ box: el('span') }, t.title, named(t.owner_id), { tel: t.due ? day(t.due) : ' ' }]; }), 'todo');
+        part(ph[0] === 'now' ? 'To do now' : ph[1], todos().filter(function (t) { return t.phase === ph[0]; }).sort(byDate).map(function (t) { return [{ box: el('span') }, t.title, named(t.owner_id), el('span', {}, [t.due ? day(t.due) : ' ', t.every ? el('span', { 'class': 'nl-fam-meta', text: often(t) }) : null])]; }), 'todo');
       });
       if (on.indexOf('notes') > -1) part('Latest notes', F.notes.slice().sort(function (a, b) { return a.created_at < b.created_at ? 1 : -1; }).slice(0, 10).map(function (n) {
         var t = F.tasks.filter(function (x) { return x.id === n.task_id; })[0];
@@ -470,7 +475,7 @@
     // ---------- to do ----------
     function todoTab() {
       if (look) return look.step === 1 ? lookChanges() : lookMoves();
-      var out = [waitBox()];
+      var out = [newsBox(), remindBox(), waitBox()];
       if (form === 'task') out.push(taskForm());
       else out.push(el('p', { 'class': 'nl-fam-add' }, [button('Add a to-do', function () { openForm('task'); }, 'nl-btn nl-btn-primary')]));
       var todo = F.tasks.filter(function (t) { return !t.done_at; });
@@ -485,6 +490,36 @@
       var left = IDEAS.filter(function (i) { return !F.tasks.some(function (t) { return isLook(i) ? isLook(t) && !t.done_at : t.title === i[1]; }) && (i[1] !== HOME_LIST || missed.indexOf(HOME_LIST) > -1); });
       if (left.length) out.push(fold('Ideas for the long run', 'ideas', [el('p', { 'class': 'nl-start-note', text: 'Ready-made to-dos. Add the ones that fit; you can change them after.' })].concat(ideas(left))));
       return out;
+    }
+    // ---------- what's new, and reminder emails ----------
+    function and(list) { return list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]; }
+    function many(n, one, more) { return n + ' ' + (n === 1 ? one : more); }
+    function newsBox() {
+      var w = F.news;
+      if (!w) return null;
+      var named = w.who.filter(function (x) { return x.name; }), lines = named.slice(0, 3).map(function (x) {
+        return x.name + ' ' + and([x.done ? 'finished ' + many(x.done, 'to-do', 'to-dos') : '',
+          x.tasks || x.people ? 'added ' + and([x.tasks ? many(x.tasks, 'to-do', 'to-dos') : '', x.people ? many(x.people, 'person', 'people') : ''].filter(Boolean)) : '',
+          x.notes ? 'wrote ' + many(x.notes, 'note', 'notes') : ''].filter(Boolean)) + '.';
+      });
+      var rest = named.slice(3).reduce(function (n, x) { return n + x.done + x.tasks + x.people + x.notes; }, 0);
+      if (rest) lines[lines.length - 1] = lines[lines.length - 1].replace(/\.$/, ', and others made ' + many(rest, 'change', 'changes') + '.');
+      w.who.filter(function (x) { return !x.name; }).forEach(function (x) {
+        lines.push(and([x.tasks ? many(x.tasks, 'new to-do', 'new to-dos') : '', x.people ? many(x.people, 'new person', 'new people') : '', x.done ? many(x.done, 'to-do', 'to-dos') + ' finished' : ''].filter(Boolean)) + '.');
+      });
+      return el('section', { 'class': 'nl-start-carried nl-fam-note', 'aria-label': 'What’s new' }, [
+        el('p', { text: 'Since you last looked, on ' + day(w.since) + ': ' + lines.join(' ') }),
+        el('div', { 'class': 'nl-fam-btns' }, [button('Got it', function (e) { act('seen', {}, e.target); }, 'nl-link-btn')])
+      ]);
+    }
+    function isNew(kind, id) { return !!F.news && F.news[kind].indexOf(id) > -1; }
+    function remindBox() {
+      if (F.remind !== null || !todos().length) return null;
+      function pick(yes) { return function (e) { act('remind', { yes: yes }, e.target, function () { tell(yes ? 'Okay. They’ll go to ' + me.email + '.' : 'Okay, no emails. You can change that on the Family tab.'); }); }; }
+      return el('section', { 'class': 'nl-start-carried nl-fam-note', 'aria-label': 'Reminder emails' }, [
+        el('p', { text: 'Want an email when a to-do is given to you, or yours is due within a week? One a day at most, and none on quiet days.' }),
+        el('div', { 'class': 'nl-fam-btns' }, [button('Email me', pick(true), 'nl-btn nl-btn-primary'), button('No thanks', pick(false), 'nl-link-btn')])
+      ]);
     }
     function byDate(a, b) { return (a.due || '9999') < (b.due || '9999') ? -1 : (a.due || '9999') > (b.due || '9999') ? 1 : a.id - b.id; }
     var folds = {};
@@ -511,16 +546,35 @@
       var title = input({ type: 'text', maxlength: 160, required: true }); title.value = t ? t.title : '';
       var detail = area(t && t.detail, 1000);
       var phase = select(PHASES, 'now'), owner = select(owners(), ''), due = input({ type: 'date' });
+      var repeat = select(REPEATS, ''), box = repeatField(repeat), hint = box.lastChild;
+      repeat.addEventListener('change', function () { hint.hidden = !repeat.value; if (repeat.value && !due.value) due.value = today(); });
+      due.addEventListener('blur', function () { if (!due.value) { repeat.value = ''; hint.hidden = true; } });
       return formOf([
         field('What needs doing?', title), field('Details (optional)', detail),
         t ? null : el('div', { 'class': 'nl-field-row' }, [field('Who has it?', owner), field('When?', phase)]),
-        t ? null : field('Date (optional)', due),
+        t ? null : field('Date (optional)', due), t ? null : box,
         el('div', { 'class': 'nl-fam-btns' }, [submit(t ? 'Save the to-do' : 'Add the to-do'), cancel()])
       ], function (btn) {
         var b = { title: title.value, detail: detail.value };
-        if (t) b.id = t.id; else { b.phase = phase.value; b.owner_id = owner.value; b.due = due.value; }
+        if (t) b.id = t.id; else { b.phase = phase.value; b.owner_id = owner.value; b.due = due.value; if (repeat.value) b.repeat = repeat.value; }
         act('task', b, btn, function () { form = ''; });
       });
+    }
+    function repeatField(s) {
+      return el('div', { 'class': 'nl-fam-repeat' }, [field('Does it repeat?', s),
+        el('p', { 'class': 'nl-field-help', hidden: !s.value, text: 'For jobs, not for doses. Don’t count on this page to remind anyone to take a medicine.' })]);
+    }
+    function often(t) { return lower(REPEATS.filter(function (x) { return x[0] === t.every; })[0][1]); }
+    // Done for now: it stays on the list with its next date, and one press takes the tick back.
+    function cameBack(k) {
+      tell('Done. Back on ' + day(k.due) + '.', false, button('Undo', function (e) {
+        act('task', { id: k.id, undo: k.times, was: k.was }, e.target);
+      }, 'nl-link-btn'));
+    }
+    // The page keeps only a first name for the last time, so it is "you" when the name is yours alone.
+    function byWhom(name) {
+      var same = F.members.filter(function (m) { return m.name === name; });
+      return same.length === 1 && same[0].id === F.me ? 'you' : name;
     }
     function taskItem(t) {
       var notes = F.notes.filter(function (n) { return n.task_id === t.id; });
@@ -528,12 +582,15 @@
       var bits = [];
       if (t.done_at) bits.push('Done ' + day(t.done_at) + (whose(t.done_by) ? ' by ' + lowerYou(whose(t.done_by)) : ''));
       else {
+        if (isNew('tasks', t.id)) bits.push('New');
         bits.push(t.owner_id ? whose(t.owner_id) : 'Nobody has this yet');
         if (t.due) bits.push(t.due < today() ? 'was due ' + day(t.due) : 'by ' + day(t.due));
+        if (t.every) bits.push(often(t));
+        if (t.every && t.last_done) bits.push('last done ' + day(t.last_done) + ' by ' + byWhom(t.last_by));
       }
       if (notes.length) bits.push(notes.length + (notes.length === 1 ? ' note' : ' notes'));
       if (asked.length) bits.push('asked for ' + expert(asked[0].role));
-      var tick = el('input', { type: 'checkbox', 'aria-label': 'Done: ' + t.title, on: { change: function () { act('task', { id: t.id, done: tick.checked }, null).then(function () { if (say.textContent) draw(); }); } } });
+      var tick = el('input', { type: 'checkbox', 'aria-label': 'Done: ' + t.title, on: { change: function () { act('task', { id: t.id, done: tick.checked, seen: t.due }, null, function (r) { if (r.tick) cameBack(r.tick); }).then(function () { if (say.textContent) draw(); }); } } });
       tick.checked = !!t.done_at;
       var d = el('details', { open: open === t.id }, [
         el('summary', {}, [el('span', { 'class': 'nl-fam-t' }, [el('span', { 'class': 'nl-fam-title', text: t.title }), el('span', { 'class': 'nl-fam-meta', text: bits.join(' · ') })])]),
@@ -547,9 +604,10 @@
     function expert(role) { var x = EXPERTS.filter(function (e) { return e[0] === role; })[0]; return x ? lower(x[1]) : 'help'; }
     function taskBody(t, notes) {
       if (form === 'edit') return [taskForm(t)];
-      var owner = select(owners(), t.owner_id ? String(t.owner_id) : ''), phase = select(PHASES, t.phase), due = input({ type: 'date' });
+      var owner = select(owners(), t.owner_id ? String(t.owner_id) : ''), phase = select(PHASES, t.phase), due = input({ type: 'date' }), repeat = select(REPEATS, t.every || '');
       due.value = t.due || '';
       owner.addEventListener('change', function () { act('task', { id: t.id, owner_id: owner.value }); });
+      repeat.addEventListener('change', function () { act('task', { id: t.id, repeat: repeat.value }); });
       phase.addEventListener('change', function () { act('task', { id: t.id, phase: phase.value }); });
       // The calendar gets the saved date, so the link is off while a new one is being typed or saved.
       var cal = t.due && !t.done_at && window.nlCalendar ? button('Add to my calendar', function () {
@@ -566,6 +624,8 @@
           : t.href ? el('p', {}, [el('a', { 'class': 'nl-plan-step-link', href: t.href, target: '_blank', rel: 'noopener', text: 'Read the guide' })]) : null,
         t.done_at ? null : el('div', { 'class': 'nl-field-row' }, [field('Who has it?', owner), field('When?', phase)]),
         t.done_at ? null : field('Date', due),
+        // The look back sets its own next one, a year on.
+        t.done_at || isLook(t) ? null : repeatField(repeat),
         cal ? el('div', { 'class': 'nl-fam-cal' }, [cal, el('p', { 'class': 'nl-field-help', text: 'If the date changes here, add it again and delete the old one if it’s still there.' })]) : null,
         noteList(notes, true), noteForm(t.id),
         t.pro && !t.done_at ? (form === 'ask' ? askForm(t.pro, t) : el('p', {}, [button('Help us find ' + expert(t.pro), function () { openForm('ask'); }, 'nl-btn nl-btn-ghost')])) : null,
@@ -807,7 +867,7 @@
       return notes.length ? el('ul', { 'class': 'nl-fam-list nl-fam-notes' }, notes.map(function (n) {
         var t = !inTask && n.task_id ? F.tasks.filter(function (x) { return x.id === n.task_id; })[0] : null;
         return el('li', {}, [
-          el('span', { 'class': 'nl-fam-meta' }, [el('strong', { text: n.member_id === F.me ? 'You' : n.author }), ' · ' + day(n.created_at)]),
+          el('span', { 'class': 'nl-fam-meta' }, [isNew('notes', n.id) ? 'New · ' : null, el('strong', { text: n.member_id === F.me ? 'You' : n.author }), ' · ' + day(n.created_at)]),
           t ? el('span', { 'class': 'nl-fam-meta', text: 'On: ' + t.title }) : null,
           el('p', { 'class': 'nl-fam-text', text: n.body }),
           n.member_id === F.me || F.starter ? twoTap('Remove', 'Yes, remove it', function (b) { act('note', { id: n.id, remove: true }, b); }) : null
@@ -827,6 +887,7 @@
             F.starter ? twoTap('Take back the invitation', 'Yes, take it back', function (b) { act('uninvite', { email: i.email }, b); }) : null]);
         })))
       ];
+      if (form !== 'invite' && form !== 'rename') out.push(remindTick());
       if (F.starter) {
         if (form === 'invite') {
           var name = input({ type: 'text', maxlength: 60, required: true }), email = input({ type: 'email', maxlength: 200, required: true });
@@ -853,6 +914,11 @@
         el('a', { href: '/privacy.html#family-page', text: 'What we keep' })
       ]));
       return out;
+    }
+    function remindTick() {
+      var b = el('input', { type: 'checkbox', on: { change: function () { act('remind', { yes: b.checked }, b).then(function () { if (say.textContent) draw(); }); } } });
+      b.checked = F.remind === true;
+      return el('label', { 'class': 'nl-check nl-fam-remind' }, [b, el('span', { text: 'Email me when a to-do is mine or comes due' })]);
     }
     function gone() { tab = 'todo'; open = 0; form = ''; load(); }
 

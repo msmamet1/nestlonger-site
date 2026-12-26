@@ -267,3 +267,18 @@ CREATE TABLE IF NOT EXISTS family_links (
 CREATE INDEX IF NOT EXISTS idx_family_links ON family_links (email, created_at);
 CREATE TABLE IF NOT EXISTS family_sessions (
   token_hash TEXT PRIMARY KEY, email TEXT NOT NULL, created_at TEXT NOT NULL, expires_at TEXT NOT NULL);
+-- Added 2026-12-26: to-dos that come back (only the last time is kept), who asked for
+-- reminder emails and what each was told about, and when each person last opened the page.
+CREATE TABLE IF NOT EXISTS family_repeats (
+  task_id INTEGER PRIMARY KEY, family_id INTEGER NOT NULL, every TEXT NOT NULL, month_day INTEGER NOT NULL,
+  last_done TEXT, last_by TEXT, times INTEGER NOT NULL DEFAULT 0, due_before TEXT);
+CREATE TABLE IF NOT EXISTS family_reminders (
+  member_id INTEGER PRIMARY KEY, family_id INTEGER NOT NULL, yes INTEGER NOT NULL, at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS family_told (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, family_id INTEGER NOT NULL, member_id INTEGER NOT NULL, task_id INTEGER NOT NULL,
+  kind TEXT NOT NULL, due TEXT, given_at TEXT, sent_at TEXT);
+CREATE INDEX IF NOT EXISTS idx_family_told ON family_told (task_id, member_id);
+CREATE TABLE IF NOT EXISTS family_seen (
+  member_id INTEGER PRIMARY KEY, family_id INTEGER NOT NULL, first_seen TEXT NOT NULL, last_seen TEXT NOT NULL, prev_seen TEXT);
+CREATE TABLE IF NOT EXISTS family_added (
+  kind TEXT NOT NULL, item_id INTEGER NOT NULL, family_id INTEGER NOT NULL, member_id INTEGER NOT NULL, PRIMARY KEY (kind, item_id));

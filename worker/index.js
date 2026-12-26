@@ -104,9 +104,11 @@ async function handlePage(request) {
 }
 
 export default {
-  // Once a day (cron trigger, 14:00 UTC): the check-in emails families asked for.
+  // Once a day (cron trigger, 14:00 UTC): the check-in emails families asked for, then the
+  // family page's reminders. Trouble in one never stops the other.
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(sendCheckins(env));
+    ctx.waitUntil(sendCheckins(env).catch((err) => console.error('check-ins failed', String(err)))
+      .then(() => sendReminders(env, new Date(event.scheduledTime))).catch((err) => console.error('reminders failed', String(err))));
   },
 
   async fetch(request, env, ctx) {
@@ -2041,6 +2043,8 @@ async function startReset(request, env, body) {
 //   POST /api/family/note      adds or removes a note
 //   POST /api/family/ask       asks NestLonger to find an expert -> leads and case_briefs
 //   POST /api/family/invite    emails an invitation; uninvite takes it back
+//   POST /api/family/remind    says yes or no to reminder emails; seen puts away what is new
+//   GET  /api/family/stop      the stop link in a reminder (GET shows a button, POST stops)
 //   POST /api/family/rename, member-remove, leave, delete, logout
 //
 // Only an emailed link opens a session here. The password a visitor can set at the end of
@@ -2087,6 +2091,19 @@ const FAMILY_TABLES = [
   'CREATE INDEX IF NOT EXISTS idx_family_links ON family_links (email, created_at)',
   `CREATE TABLE IF NOT EXISTS family_sessions (
     token_hash TEXT PRIMARY KEY, email TEXT NOT NULL, created_at TEXT NOT NULL, expires_at TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS family_repeats (
+    task_id INTEGER PRIMARY KEY, family_id INTEGER NOT NULL, every TEXT NOT NULL, month_day INTEGER NOT NULL,
+    last_done TEXT, last_by TEXT, times INTEGER NOT NULL DEFAULT 0, due_before TEXT)`,
+  `CREATE TABLE IF NOT EXISTS family_reminders (
+    member_id INTEGER PRIMARY KEY, family_id INTEGER NOT NULL, yes INTEGER NOT NULL, at TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS family_told (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, family_id INTEGER NOT NULL, member_id INTEGER NOT NULL, task_id INTEGER NOT NULL,
+    kind TEXT NOT NULL, due TEXT, given_at TEXT, sent_at TEXT)`,
+  'CREATE INDEX IF NOT EXISTS idx_family_told ON family_told (task_id, member_id)',
+  `CREATE TABLE IF NOT EXISTS family_seen (
+    member_id INTEGER PRIMARY KEY, family_id INTEGER NOT NULL, first_seen TEXT NOT NULL, last_seen TEXT NOT NULL, prev_seen TEXT)`,
+  `CREATE TABLE IF NOT EXISTS family_added (
+    kind TEXT NOT NULL, item_id INTEGER NOT NULL, family_id INTEGER NOT NULL, member_id INTEGER NOT NULL, PRIMARY KEY (kind, item_id))`,
 ];
 
 let familyTablesReady = false;
@@ -2105,6 +2122,7 @@ const NOT_YOURS = 'This page isn’t open to you. The person who started it can 
 async function handleFamily(request, env, url) {
   const route = url.pathname.slice(FAMILY_PREFIX.length).replace(/\/$/, '');
   try {
+    if (route === 'stop') return await familyStop(request, env, url);
     if (route !== 'me' && request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
     // A page on another site can't send JSON here with the visitor's cookie.
     const origin = request.headers.get('Origin');
@@ -2121,7 +2139,7 @@ async function handleFamily(request, env, url) {
     if (route === 'logout') return await familyLogout(request, env);
     const email = await familyEmail(request, env);
     if (!email) return json({ error: 'You’re signed out. Sign in to go on.', signed_out: true }, 401);
-    if (route === 'me') return json(await familyMe(env, email, Number(url.searchParams.get('family')) || 0));
+    if (route === 'me') return json(await familyMe(env, email, Number(url.searchParams.get('family')) || 0, true));
     if (route === 'create') return json(await familyCreate(env, email, body));
     const act = Object.hasOwn(FAMILY_ACTIONS, route) ? FAMILY_ACTIONS[route] : null;
     if (!act) return json({ error: 'Not found' }, 404);
@@ -2140,7 +2158,7 @@ async function handleFamily(request, env, url) {
 
 const FAMILY_ACTIONS = {
   task: familyTask, person: familyPerson, note: familyNote, ask: familyAsk, invite: familyInvite, uninvite: familyUninvite,
-  rename: familyRename, 'member-remove': familyMemberRemove, leave: familyLeave, delete: familyDelete,
+  remind: familyRemind, seen: familyGotIt, rename: familyRename, 'member-remove': familyMemberRemove, leave: familyLeave, delete: familyDelete,
 };
 
 // ---------- what comes in ----------
@@ -2256,25 +2274,88 @@ async function familyLogout(request, env) {
 
 // ---------- the page ----------
 
-async function familyMe(env, email, wanted) {
+async function familyMe(env, email, wanted, opening = false) {
   const mine = (await env.DB.prepare(
     `SELECT f.id, f.title, f.zip, m.id AS me, m.starter FROM family_members m JOIN families f ON f.id = m.family_id WHERE m.email = ? ORDER BY m.joined_at`
   ).bind(email).all()).results;
   const f = mine.find((x) => x.id === wanted) || mine[0];
   if (!f) return { ok: true, email, families: [], plan: await planToStartFrom(env, email) };
   const now = new Date().toISOString();
-  const [members, tasks, people, notes, requests, invites] = (await env.DB.batch([
+  const since = await familySeen(env, f, opening);
+  const [members, tasks, people, notes, requests, invites, added, remind] = (await env.DB.batch([
     env.DB.prepare('SELECT id, name, email, starter FROM family_members WHERE family_id = ? ORDER BY starter DESC, joined_at').bind(f.id),
-    env.DB.prepare('SELECT id, title, detail, href, pro, phase, due, owner_id, done_at, done_by FROM family_tasks WHERE family_id = ? ORDER BY id').bind(f.id),
-    env.DB.prepare('SELECT id, role, name, phone, email, about FROM family_people WHERE family_id = ? ORDER BY name').bind(f.id),
+    env.DB.prepare(`SELECT t.id, t.title, t.detail, t.href, t.pro, t.phase, t.due, t.owner_id, t.done_at, t.done_by, t.created_at, r.every, r.last_done, r.last_by
+      FROM family_tasks t LEFT JOIN family_repeats r ON r.task_id = t.id WHERE t.family_id = ? ORDER BY t.id`).bind(f.id),
+    env.DB.prepare('SELECT id, role, name, phone, email, about, created_at FROM family_people WHERE family_id = ? ORDER BY name').bind(f.id),
     env.DB.prepare('SELECT id, member_id, author, task_id, body, created_at FROM family_notes WHERE family_id = ? ORDER BY id DESC').bind(f.id),
     env.DB.prepare('SELECT id, role, task_id, asked_by, created_at FROM family_requests WHERE family_id = ? ORDER BY id DESC').bind(f.id),
     env.DB.prepare("SELECT email, name, expires_at FROM family_links WHERE family_id = ? AND kind = 'invite' AND used_at IS NULL AND expires_at > ? ORDER BY created_at").bind(f.id, now),
+    env.DB.prepare('SELECT kind, item_id, member_id FROM family_added WHERE family_id = ?').bind(f.id),
+    env.DB.prepare('SELECT yes FROM family_reminders WHERE member_id = ?').bind(f.me),
   ])).map((r) => r.results);
+  const news = since ? familyNews({ since, me: f.me, members, tasks, people, notes, added }) : null;
+  for (const x of [...tasks, ...people]) delete x.created_at;
   return {
     ok: true, email, families: mine.map((x) => ({ id: x.id, title: x.title })),
-    family: { id: f.id, title: f.title, zip: f.zip, me: f.me, starter: !!f.starter, members, tasks, people, notes, requests, invites },
+    family: { id: f.id, title: f.title, zip: f.zip, me: f.me, starter: !!f.starter, members, tasks, people, notes, requests, invites, news, remind: remind[0] ? !!remind[0].yes : null },
   };
+}
+
+// ---------- what's new ----------
+
+const VISIT_GAP = 30 * 60_000;
+const eastern = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+
+// When the visit before this one ended, or null on a first visit. Only opening the page can
+// start a new visit. A change sent from a page that sat open longer than the gap leaves the
+// dates alone, so what others did meanwhile still shows at the next opening.
+async function familySeen(env, f, opening) {
+  const now = new Date();
+  const row = await env.DB.prepare('SELECT last_seen, prev_seen FROM family_seen WHERE member_id = ?').bind(f.me).first();
+  if (!row) {
+    await env.DB.prepare('INSERT INTO family_seen (member_id, family_id, first_seen, last_seen) VALUES (?, ?, ?, ?) ON CONFLICT (member_id) DO NOTHING')
+      .bind(f.me, f.id, now.toISOString(), now.toISOString()).run();
+    return null;
+  }
+  const away = now - Date.parse(row.last_seen) > VISIT_GAP;
+  if (away && !opening) return row.prev_seen;
+  const prev = away ? row.last_seen : row.prev_seen;
+  await env.DB.prepare('UPDATE family_seen SET last_seen = ?, prev_seen = ? WHERE member_id = ?').bind(now.toISOString(), prev, f.me).run();
+  return prev;
+}
+
+async function familyGotIt(env, me) {
+  const now = new Date().toISOString();
+  await env.DB.prepare('UPDATE family_seen SET last_seen = ?, prev_seen = ? WHERE member_id = ?').bind(now, now, me.id).run();
+}
+
+// What the others did since then, counted for each person. Someone without a name is one we
+// can't name: they left, or it was added before we kept who adds things.
+function familyNews({ since, me, members, tasks, people, notes, added }) {
+  const who = new Map();
+  const nameOf = (id) => (members.find((m) => m.id === id) || {}).name || null;
+  const idOf = (name) => (members.find((m) => m.name === name) || {}).id;
+  const adder = new Map(added.map((a) => [a.kind + a.item_id, a.member_id]));
+  function count(id, name, what) {
+    if (id === me) return false;
+    const key = name ? id || name : 0;
+    if (!who.has(key)) who.set(key, { name: name || null, done: 0, tasks: 0, people: 0, notes: 0 });
+    who.get(key)[what]++;
+    return true;
+  }
+  const fresh = { tasks: [], notes: [] };
+  for (const t of tasks) {
+    const by = adder.get('task' + t.id);
+    if (t.created_at > since && count(by, nameOf(by), 'tasks') && !t.done_at) fresh.tasks.push(t.id);
+    if (t.done_at > since) count(t.done_by, nameOf(t.done_by), 'done');
+    else if (t.every && t.last_done > since) count(idOf(t.last_by), t.last_by, 'done');
+  }
+  for (const p of people) if (p.created_at > since) { const by = adder.get('person' + p.id); count(by, nameOf(by), 'people'); }
+  for (const n of notes) if (n.created_at > since && count(n.member_id, n.author, 'notes')) fresh.notes.push(n.id);
+  const all = (w) => w.done + w.tasks + w.people + w.notes;
+  // Named people first, the busiest first.
+  const list = [...who.values()].sort((a, b) => (a.name ? 0 : 1) - (b.name ? 0 : 1) || all(b) - all(a));
+  return list.length ? { since: eastern(new Date(since)), who: list, ...fresh } : null;
 }
 
 // The newest plan made at /start/ with this email. The email is proven by the link.
@@ -2301,6 +2382,8 @@ async function familyCreate(env, email, body) {
     ...(plan ? plan.steps : []).map((s, i) => env.DB.prepare(
       'INSERT INTO family_tasks (family_id, title, detail, href, pro, phase, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
     ).bind(id, s.title, s.text, s.href, s.pro, i ? 'next' : 'now', now)),
+    env.DB.prepare(`INSERT INTO family_added (kind, item_id, family_id, member_id)
+      SELECT 'task', t.id, t.family_id, m.id FROM family_tasks t JOIN family_members m ON m.family_id = t.family_id WHERE t.family_id = ?`).bind(id),
   ]);
   return familyMe(env, email, id);
 }
@@ -2319,10 +2402,17 @@ async function familyTask(env, me, body) {
     const t = await familyRow(env, 'family_tasks', body.id, fid);
     await env.DB.batch([
       env.DB.prepare('DELETE FROM family_notes WHERE task_id = ? AND family_id = ?').bind(t.id, fid),
+      env.DB.prepare('DELETE FROM family_repeats WHERE task_id = ?').bind(t.id),
+      env.DB.prepare('DELETE FROM family_told WHERE task_id = ?').bind(t.id),
+      env.DB.prepare("DELETE FROM family_added WHERE kind = 'task' AND item_id = ?").bind(t.id),
       env.DB.prepare('DELETE FROM family_tasks WHERE id = ?').bind(t.id),
     ]);
     return;
   }
+  const was = body.id ? await familyRow(env, 'family_tasks', body.id, fid) : null;
+  const rep = was ? await env.DB.prepare('SELECT * FROM family_repeats WHERE task_id = ?').bind(was.id).first() : null;
+  if ('undo' in body) return undoRepeat(env, was, rep, body);
+  if (rep && body.done && !was.done_at) return tickRepeat(env, me, was, rep, body.seen);
   const set = {};
   if ('title' in body || !body.id) set.title = needed(body.title, 160, 'Say what needs doing.');
   if ('detail' in body) set.detail = words(body.detail, 1000) || null;
@@ -2332,6 +2422,12 @@ async function familyTask(env, me, body) {
     if (d && !(/^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d)))) throw new FamilyError('That date does not look right.');
     set.due = d || null;
   }
+  let every = rep ? rep.every : '';
+  if ('repeat' in body) {
+    every = String(body.repeat || '');
+    if (every && !Object.hasOwn(REPEATS, every)) throw new FamilyError('Pick how often from the list.');
+  } else if ('due' in body && !set.due) every = ''; // no date, nothing to come back on
+  if (every && !('due' in body ? set.due : was && was.due)) set.due = eastern(new Date());
   if ('owner_id' in body) {
     const o = Number(body.owner_id) || 0;
     if (o && !(await env.DB.prepare('SELECT id FROM family_members WHERE id = ? AND family_id = ?').bind(o, fid).first())) throw new FamilyError('That person is no longer on this page.');
@@ -2341,34 +2437,186 @@ async function familyTask(env, me, body) {
   // A guide link comes only from our own ready-made to-dos, and only to this site.
   if (!body.id && /^\/[a-z0-9][a-z0-9/._#-]*$/i.test(String(body.href || ''))) set.href = String(body.href).slice(0, 200);
   if (!body.id && PRO_NAMES.includes(body.pro)) set.pro = body.pro;
-  await familySave(env, 'family_tasks', fid, body.id, set, FAMILY_MAX.tasks, 'to-dos');
+  const id = await familySave(env, 'family_tasks', fid, body.id, set, FAMILY_MAX.tasks, 'to-dos', me);
+  const due = 'due' in set ? set.due : was && was.due;
+  if (!every && rep) await env.DB.prepare('DELETE FROM family_repeats WHERE task_id = ?').bind(id).run();
+  else if (every && (!rep || rep.every !== every || was.due !== due)) {
+    await env.DB.prepare(`INSERT INTO family_repeats (task_id, family_id, every, month_day) VALUES (?, ?, ?, ?)
+      ON CONFLICT (task_id) DO UPDATE SET every = excluded.every, month_day = excluded.month_day, due_before = NULL`).bind(id, fid, every, Number(due.slice(8))).run();
+  }
+  if ('owner_id' in set && set.owner_id !== (was ? was.owner_id : null)) await given(env, me, id, set.owner_id);
+}
+
+// ---------- to-dos that come back ----------
+
+// Days, or months, from one date to the next.
+const REPEATS = { week: [7, 0], '2weeks': [14, 0], month: [0, 1], '3months': [0, 3], year: [0, 12] };
+
+// The next date after today, stepping from the one it had. Months keep the day the to-do
+// started on, or take the month's last day.
+function nextDue(due, every, monthDay, today) {
+  const [days, months] = REPEATS[every];
+  let [y, m, d] = due.split('-').map(Number);
+  let next;
+  do {
+    let at;
+    if (days) at = new Date(Date.UTC(y, m - 1, d + days));
+    else at = new Date(Date.UTC(y, m - 1 + months, Math.min(monthDay, new Date(Date.UTC(y, m + months, 0)).getUTCDate())));
+    [y, m, d] = [at.getUTCFullYear(), at.getUTCMonth() + 1, at.getUTCDate()];
+    next = at.toISOString().slice(0, 10);
+  } while (next <= today);
+  return next;
+}
+const shortDay = (day) => new Date(`${day}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' });
+
+// Two people can tick the same one at once, so the date only moves from the one that was read.
+async function tickRepeat(env, me, t, rep, seen) {
+  const twice = (r, due) => ({ said: `${r.last_by} already did this one. It’s back on ${shortDay(due)}.` });
+  if (seen && seen !== t.due && seen === rep.due_before) return twice(rep, t.due);
+  const due = nextDue(t.due, rep.every, rep.month_day, eastern(new Date()));
+  const [took] = await env.DB.batch([
+    env.DB.prepare('UPDATE family_tasks SET due = ? WHERE id = ? AND due = ? AND EXISTS (SELECT 1 FROM family_repeats WHERE task_id = ? AND times = ?)').bind(due, t.id, t.due, t.id, rep.times),
+    env.DB.prepare('UPDATE family_repeats SET last_done = ?, last_by = ?, times = times + 1, due_before = ? WHERE task_id = ? AND times = ?').bind(new Date().toISOString(), me.name, t.due, t.id, rep.times),
+  ]);
+  if (!took.meta.changes) {
+    const [task, now] = [await familyRow(env, 'family_tasks', t.id, t.family_id), await env.DB.prepare('SELECT * FROM family_repeats WHERE task_id = ?').bind(t.id).first()];
+    return now && task.due ? twice(now, task.due) : null;
+  }
+  return { tick: { id: t.id, due, times: rep.times + 1, was: { done: rep.last_done, by: rep.last_by } } };
+}
+
+// Takes back the newest tick only. The page that sent it says what "last done" read before,
+// so no history has to be kept here.
+async function undoRepeat(env, t, rep, body) {
+  const times = Number(body.undo);
+  if (!rep || !rep.due_before || rep.times !== times) {
+    return { said: rep && rep.times > times ? `${rep.last_by} has done it since.` : 'This changed since, so it stays as it is.' };
+  }
+  const was = body.was || {};
+  const done = /^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(String(was.done)) && was.done < rep.last_done ? was.done : null;
+  await env.DB.batch([
+    env.DB.prepare('UPDATE family_tasks SET due = ? WHERE id = ? AND EXISTS (SELECT 1 FROM family_repeats WHERE task_id = ? AND times = ?)').bind(rep.due_before, t.id, t.id, times),
+    env.DB.prepare('UPDATE family_repeats SET last_done = ?, last_by = ?, times = times - 1, due_before = NULL WHERE task_id = ? AND times = ?')
+      .bind(done, done ? oneLine(was.by, 60) || null : null, t.id, times),
+  ]);
+}
+
+// ---------- reminder emails ----------
+// At most one a day, only to someone who said yes, only about their own to-dos.
+
+// Kept only for a person who gets the emails, and only when someone else put their name on it.
+async function given(env, me, taskId, owner) {
+  const stmts = [env.DB.prepare("DELETE FROM family_told WHERE task_id = ? AND kind = 'given'").bind(taskId)];
+  if (owner && owner !== me.id) {
+    stmts.push(env.DB.prepare("INSERT INTO family_told (family_id, member_id, task_id, kind, given_at) SELECT family_id, member_id, ?, 'given', ? FROM family_reminders WHERE member_id = ? AND yes = 1")
+      .bind(taskId, new Date().toISOString(), owner));
+  }
+  await env.DB.batch(stmts);
+}
+
+async function familyRemind(env, me, body) {
+  await env.DB.prepare(`INSERT INTO family_reminders (member_id, family_id, yes, at) VALUES (?, ?, ?, ?)
+    ON CONFLICT (member_id) DO UPDATE SET yes = excluded.yes, at = excluded.at WHERE yes <> excluded.yes`).bind(me.id, me.family_id, body.yes === true ? 1 : 0, new Date().toISOString()).run();
+}
+
+function reminderEmail({ name, title, mine, soon, stop, postal }) {
+  const n = mine.length + soon.length;
+  const line = (t) => t.title + (t.due ? `, by ${shortDay(t.due)}` : '');
+  const parts = [['Given to you', mine.slice(0, 10)], ['Due this week', soon.slice(0, Math.max(0, 10 - mine.length))]].filter((p) => p[1].length);
+  const more = n > 10 ? `and ${n - 10} more` : '';
+  const text = [`Hi ${name},`, ...parts.flatMap(([h, list]) => ['', `${h}:`, ...list.map((t) => `- ${line(t)}`)]), ...(more ? [more] : []), '',
+    `Open ${title}: ${SITE}/family/`, '', `You asked for these emails. One a day at most. Stop these emails: ${stop}`, '', postal, `${SITE}/privacy.html`].join('\n');
+  const html = `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#2C2C2A;max-width:560px">
+<p>Hi ${escapeHtml(name)},</p>${parts.map(([h, list]) => `<p><strong>${h}</strong><br>${list.map((t) => escapeHtml(line(t))).join('<br>')}</p>`).join('')}${more ? `<p>${more}</p>` : ''}
+<p><a href="${SITE}/family/" style="color:#3C5535;font-weight:600">Open ${escapeHtml(title)}</a></p>
+<p style="color:#6B6860;font-size:13px">You asked for these emails. One a day at most. <a href="${stop}" style="color:#6B6860">Stop these emails</a>.<br>${escapeHtml(postal)}. <a href="${SITE}/privacy.html" style="color:#6B6860">Privacy</a></p></div>`;
+  return { subject: `${n} ${n === 1 ? 'to-do' : 'to-dos'} for you on ${title}`, text, html };
+}
+
+async function sendReminders(env, now) {
+  if (!env.POSTAL_ADDRESS) return;
+  await ensureFamilyTables(env);
+  const today = eastern(now);
+  const ahead = (n) => new Date(Date.parse(today) + n * 86400_000).toISOString().slice(0, 10);
+  // Every open to-do of someone who said yes that was given to them, or comes due, and that
+  // they haven't been told about. One that comes back every week or two waits for the day before.
+  const rows = (await env.DB.prepare(
+    `SELECT m.id AS member, m.name, m.email, m.family_id, f.title AS page, t.id, t.title, t.due,
+       EXISTS (SELECT 1 FROM family_told g WHERE g.task_id = t.id AND g.member_id = m.id AND g.kind = 'given' AND g.sent_at IS NULL AND g.given_at >= y.at) AS given,
+       (t.due >= ?1 AND t.due <= CASE WHEN r.every IN ('week', '2weeks') THEN ?2 ELSE ?3 END
+         AND NOT EXISTS (SELECT 1 FROM family_told d WHERE d.task_id = t.id AND d.member_id = m.id AND d.kind = 'due' AND d.due = t.due)) AS soon,
+       (SELECT MAX(sent_at) FROM family_told l WHERE l.member_id = m.id) AS told
+     FROM family_reminders y JOIN family_members m ON m.id = y.member_id JOIN families f ON f.id = m.family_id
+       JOIN family_tasks t ON t.owner_id = m.id AND t.done_at IS NULL LEFT JOIN family_repeats r ON r.task_id = t.id
+     WHERE y.yes = 1 AND (given OR soon) ORDER BY told, m.id, t.due IS NULL, t.due, t.id`
+  ).bind(today, ahead(1), ahead(7)).all()).results;
+  const people = new Map();
+  for (const t of rows) people.set(t.member, [...(people.get(t.member) || []), t]);
+  for (const [member, list] of people) {
+    try {
+      const { name, email, page, family_id: fid, told } = list[0];
+      if (told && eastern(new Date(told)) === today) continue; // a second run on the same day
+      if (await emailsSentToday(env) >= EMAIL_DAILY_SOFT_CAP) return;
+      const stop = `${SITE}/api/family/stop?m=${member}.${await keyed(env, `reminders:${member}`)}`;
+      await sendEmail(env, {
+        to: email, ...reminderEmail({ name, title: page, mine: list.filter((t) => t.given), soon: list.filter((t) => !t.given), stop, postal: env.POSTAL_ADDRESS }),
+        headers: { 'List-Unsubscribe': `<${stop}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+      });
+      // Told only once it is sent, so one that failed is tried again tomorrow.
+      const at = now.toISOString();
+      await env.DB.batch(list.flatMap((t) => [
+        ...(t.given ? [env.DB.prepare("UPDATE family_told SET sent_at = ? WHERE task_id = ? AND member_id = ? AND kind = 'given'").bind(at, t.id, member)] : []),
+        ...(t.soon ? [env.DB.prepare("INSERT INTO family_told (family_id, member_id, task_id, kind, due, sent_at) VALUES (?, ?, ?, 'due', ?, ?)").bind(fid, member, t.id, t.due, at)] : []),
+      ]));
+    } catch (err) {
+      console.error('reminder not sent', member, String(err));
+    }
+  }
+}
+
+// Mail programs open links by themselves, so opening this one changes nothing until the button is pressed.
+async function familyStop(request, env, url) {
+  const m = /^(\d{1,12})\.([0-9a-f]{40})$/.exec(url.searchParams.get('m') || '');
+  if (!m || !timingSafeEqual(m[2], await keyed(env, `reminders:${Number(m[1])}`))) {
+    return stopHtml('This link doesn’t work', '<p class="nl-form-lede">Open the link from the email again, or stop the emails on the Family tab of <a href="/family/">your family page</a>.</p>');
+  }
+  if (request.method !== 'POST') return stopHtml('Stop the to-do emails?', `<form method="post" action="/api/family/stop?m=${m[0]}"><button type="submit" class="nl-btn nl-btn-primary">Stop these emails</button></form>`);
+  await ensureFamilyTables(env);
+  await env.DB.prepare('UPDATE family_reminders SET yes = 0, at = ? WHERE member_id = ? AND yes = 1').bind(new Date().toISOString(), Number(m[1])).run();
+  return stopHtml('Stopped', '<p class="nl-form-lede">Your family page is still there.</p>');
 }
 
 async function familyPerson(env, me, body) {
   const fid = me.family_id;
   if (body.remove) {
     const p = await familyRow(env, 'family_people', body.id, fid);
-    await env.DB.prepare('DELETE FROM family_people WHERE id = ?').bind(p.id).run();
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM family_added WHERE kind = 'person' AND item_id = ?").bind(p.id),
+      env.DB.prepare('DELETE FROM family_people WHERE id = ?').bind(p.id),
+    ]);
     return;
   }
   await familySave(env, 'family_people', fid, body.id, {
     role: PERSON_ROLES.includes(body.role) ? body.role : 'other',
     name: needed(body.name, 100, 'Add a name.'), phone: oneLine(body.phone, 40) || null,
     email: String(body.email || '').trim() ? emailIn(body.email) : null, about: words(body.about, 600) || null,
-  }, FAMILY_MAX.people, 'people');
+  }, FAMILY_MAX.people, 'people', me);
 }
 
-// Column names come from the two functions above, never from what was sent.
-async function familySave(env, table, familyId, id, set, max, what) {
+// Column names come from the two functions above, never from what was sent. Answers the row's id.
+async function familySave(env, table, familyId, id, set, max, what, me) {
   const cols = Object.keys(set);
   if (id) {
     const row = await familyRow(env, table, id, familyId);
     if (cols.length) await env.DB.prepare(`UPDATE ${table} SET ${cols.map((c) => `${c} = ?`).join(', ')} WHERE id = ?`).bind(...Object.values(set), row.id).run();
-    return;
+    return row.id;
   }
   await room(env, table, familyId, max, what);
-  await env.DB.prepare(`INSERT INTO ${table} (family_id, created_at, ${cols.join(', ')}) VALUES (?, ?, ${cols.map(() => '?').join(', ')})`)
-    .bind(familyId, new Date().toISOString(), ...Object.values(set)).run();
+  const row = await env.DB.prepare(`INSERT INTO ${table} (family_id, created_at, ${cols.join(', ')}) VALUES (?, ?, ${cols.map(() => '?').join(', ')}) RETURNING id`)
+    .bind(familyId, new Date().toISOString(), ...Object.values(set)).first();
+  await env.DB.prepare('INSERT INTO family_added (kind, item_id, family_id, member_id) VALUES (?, ?, ?, ?)')
+    .bind(table === 'family_tasks' ? 'task' : 'person', row.id, familyId, me.id).run();
+  return row.id;
 }
 
 async function familyNote(env, me, body) {
@@ -2458,6 +2706,7 @@ async function familyUninvite(env, me, body) {
 function takeOffPage(env, member) {
   return env.DB.batch([
     env.DB.prepare('UPDATE family_tasks SET owner_id = NULL WHERE family_id = ? AND owner_id = ?').bind(member.family_id, member.id),
+    ...['family_reminders', 'family_told', 'family_seen', 'family_added'].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE member_id = ?`).bind(member.id)),
     env.DB.prepare('DELETE FROM family_members WHERE id = ?').bind(member.id),
     env.DB.prepare('DELETE FROM family_links WHERE family_id = ? AND email = ?').bind(member.family_id, member.email),
   ]);
@@ -2482,7 +2731,8 @@ async function familyDelete(env, me) {
   const ids = (await env.DB.prepare('SELECT profile_id FROM family_requests WHERE family_id = ?').bind(fid).all()).results.map((r) => r.profile_id);
   await env.DB.batch([
     ...ids.flatMap((id) => forgetRequest(env, id)),
-    ...['family_notes', 'family_people', 'family_tasks', 'family_requests', 'family_links', 'family_members']
+    ...['family_notes', 'family_people', 'family_tasks', 'family_requests', 'family_links', 'family_members',
+      'family_repeats', 'family_reminders', 'family_told', 'family_seen', 'family_added']
       .map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE family_id = ?`).bind(fid)),
     env.DB.prepare('DELETE FROM families WHERE id = ?').bind(fid),
   ]);

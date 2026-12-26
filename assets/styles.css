@@ -2353,7 +2353,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 
 .nl-ch-asks[hidden], .nl-fam-offer[hidden] { display: none; }
 /* What a tool handed over, and the button on the tool that does it. */
-.nl-fam-wait { margin: 0 0 var(--nl-space-l); }
+.nl-fam-wait, .nl-fam-note { margin: 0 0 var(--nl-space-l); }
 .nl-fam-wait .nl-fam-h3 { margin: 0 0 var(--nl-space-xs); }
 .nl-fam-offer { margin-top: var(--nl-space-m); }
 .nl-fam-offer .nl-start-note { margin: var(--nl-space-s) 0 0; }
@@ -2368,6 +2368,11 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-fam-save { margin: -12px 0 -12px 12px; }
 .nl-post-body .nl-inshort > .nl-fam-save { display: block; margin: -4px 0 -12px; padding: 10px 0; font-size: var(--nl-type-small); text-align: left; }
 @media print { .nl-fam-offer, .nl-fam-ask, .nl-fam-save { display: none; } }
+.nl-fam-note > p { margin: 0; }
+.nl-fam-say .nl-link-btn { margin: 0 0 0 var(--nl-space-s); }
+.nl-fam-repeat .nl-field-help { margin: -10px 0 var(--nl-space-m); }
+.nl-fam-repeat .nl-field-help[hidden] { display: none; }
+.nl-fam-remind { margin: 0 0 var(--nl-space-l); }
 .nl-fam-cal { margin: -10px 0 var(--nl-space-l); }
 .nl-fam-cal .nl-link-btn { margin: 0; padding: 10px 0; }
 .nl-fam-cal .nl-field-help { margin: 0; }
