@@ -238,7 +238,7 @@ We judged it on four things: what it asks of the parent, what the family can fix
 - Your parent uses the apps built into the TV and is happy.
 - They do not want a camera in the room.
 - The internet at the house drops. The console needs a [stable connection](https://docs.getjubileetv.com/jubileetv-console-is-offline).
-- What worries you is a fall. We found no emergency call feature in JubileeTV’s help pages. This is a TV helper, not a medical alert. If the worry is your parent getting up at night, see [bed and chair alarms](bed-and-chair-alarms-for-a-parent.html).
+- What worries you is a fall. We found no emergency call feature in JubileeTV’s help pages. This is a TV helper, not a medical alert. If the worry is your parent getting up at night, see [bed and chair alarms](bed-and-chair-alarms-for-a-parent.html). If it is missed pills, see [automatic pill dispensers](automatic-pill-dispensers-for-a-parent.html).
 
 Say your father lives in Hingham and watches the Bruins on an Xfinity box. Twice a week he lands on the wrong input, and you drive over from Quincy. That is the job this product is built for. If he already gets along fine and you mostly want to see his face, try a tablet or phone he owns first.
 

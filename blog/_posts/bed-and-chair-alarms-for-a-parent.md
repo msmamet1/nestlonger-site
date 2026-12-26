@@ -212,6 +212,7 @@ You can borrow the idea at home. Write down when your parent gets up for a week.
 - **Your parent lives alone.** These pagers do not call a phone.
 - **They are steady and only going to the bathroom.** You would both lose sleep for nothing.
 - **You are already worn out.** An alarm adds to your nights. [Overnight care](../guides/overnight-and-live-in-care/) even twice a week may do more, and our page on [in-home care](../in-home-care.html) covers how to arrange it.
+- **The worry is medicine, not falls.** See our guide to [automatic pill dispensers](automatic-pill-dispensers-for-a-parent.html).
 - **You mostly want to look in.** A camera is a different tool with its own rules. Our [JubileeTV review](jubileetv-review.html#listening) explains the Massachusetts law on listening in.
 
 Say your mother lives with you in Weymouth and broke a hip in October. She forgets she needs the walker and stands up on her own. You sleep across the hall. A silent pad and a vibrating pager give you a chance to be beside her before she stands. That is the case for buying one.
