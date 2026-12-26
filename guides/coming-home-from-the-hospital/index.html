@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=9351c62029" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=d05ec9db13" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -289,7 +289,7 @@
         <!-- /nl-towns -->
 
         <h2>What this list is, and is not</h2>
-        <p>The questions for the hospital come from Medicare’s checklist, and the house items from the CDC’s. The dates are ours, to spread the work out. It is not medical advice, and the hospital’s written instructions come first. What you enter stays in this browser, so the list is here when you come back. It goes to us only if you start a free plan from here.</p>
+        <p>The questions for the hospital come from Medicare’s checklist, and the house items from the CDC’s. The dates are ours, to spread the work out. It is not medical advice, and the hospital’s written instructions come first. What you enter stays in this browser, so the list is here when you come back. It goes to us only if you start a free plan from here or add it to your family page.</p>
       </div>
 
       <!-- nl-read-next -->
@@ -342,6 +342,7 @@
   </article>
 
   <script src="../../assets/calendar-file.js?v=142e1e548d"></script>
+  <script src="../../assets/family-add.js?v=241692a1b9"></script>
   <script>
     // Dates for the list above. The list itself is plain HTML, so it reads and prints with
     // JavaScript off. The date, the ticks and the three answers stay in this browser.
@@ -391,10 +392,29 @@
       out.classList.add('is-live');
       form.hidden = false;
 
+      // What is not ticked yet in one part, as plain lines.
+      function left(g) {
+        return [].slice.call(g.querySelectorAll('li')).filter(function (li) { return !li.hidden && !li.classList.contains('is-done'); })
+          .map(function (li) { var c = li.querySelector('div').cloneNode(true); [].forEach.call(c.querySelectorAll('sup'), function (x) { x.remove(); }); return '- ' + c.textContent.trim(); });
+      }
+      function title(g) { return 'Coming home: ' + g.querySelector('h2').textContent.toLowerCase(); }
+      // One to-do a part, on that part's day, or today once it has gone by.
+      function todos() {
+        return groups.map(function (g) {
+          var d = day(s.date, +g.getAttribute('data-offset')), text = '';
+          if (d < today()) d = today();
+          left(g).every(function (line) { var more = text + (text ? '\n' : '') + line; if (more.length >= 1000) return false; text = more; return true; });
+          return { title: title(g), detail: text, href: '#' + g.id, phase: 'now', due: d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) };
+        }).filter(function (t) { return t.detail; });
+      }
+      var add = window.nlFamilyAdd && nlFamilyAdd.offer({ from: 'coming-home', name: 'the coming home list', items: function () { return { tasks: todos() }; } });
+      if (add) { add.hidden = true; document.getElementById('nl-ch-tools').insertAdjacentElement('afterend', add); }
+
       function shown() { return [].slice.call(out.querySelectorAll('.nl-ch-list li')).filter(function (li) { return !li.hidden; }); }
       function tally() {
         var all = shown(), n = all.filter(function (li) { return li.classList.contains('is-done'); }).length;
         count.textContent = 'Home on ' + words(day(s.date)) + '. ' + n + ' of ' + all.length + ' done.';
+        if (add) add.hidden = n === all.length;
       }
       // A part whose day has gone by is due now, except once everything in it is ticked.
       function render() {
@@ -433,10 +453,9 @@
         groups.forEach(function (g) {
           var d = day(s.date, +g.getAttribute('data-offset'));
           if (d < now) d = now;
-          var todo = [].slice.call(g.querySelectorAll('li')).filter(function (li) { return !li.hidden && !li.classList.contains('is-done'); })
-            .map(function (li) { var c = li.querySelector('div').cloneNode(true); [].forEach.call(c.querySelectorAll('sup'), function (x) { x.remove(); }); return '- ' + c.textContent.trim(); });
+          var todo = left(g);
           if (!todo.length) return;
-          entries.push({ uid: g.id + '-' + s.date, day: d, title: 'Coming home: ' + g.querySelector('h2').textContent.toLowerCase(),
+          entries.push({ uid: g.id + '-' + s.date, day: d, title: title(g),
             note: todo.join('\n') + '\n\nhttps://www.nestlonger.com' + location.pathname });
         });
         nlCalendar('coming-home.ics', 'Coming home', entries);

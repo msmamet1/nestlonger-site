@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://www.nestlonger.com/start/plan/" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="preload" href="/assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/styles.css?v=9351c62029" />
+  <link rel="stylesheet" href="/assets/styles.css?v=d05ec9db13" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -102,6 +102,7 @@
   </section>
   </main>
 
+  <script src="/assets/family-add.js?v=241692a1b9"></script>
   <script>
   (function () {
     'use strict';
@@ -215,9 +216,13 @@
       var a = me.answer || {};
       var done = me.done || [];
       var count = el('p', { 'class': 'nl-start-note nl-plan-count', role: 'status' });
+      var add = window.nlFamilyAdd && nlFamilyAdd.offer({ from: 'plan', name: 'your plan', text: 'Add these steps to our family page', note: false, items: function () {
+        return { tasks: steps.filter(function (_, i) { return done.indexOf(i + 1) < 0; }).map(function (st) { return { title: st.title, detail: st.text, href: st.href, pro: st.pro }; }) };
+      } });
       function counted() {
         count.textContent = !done.length ? 'Tick off each step as you finish it.'
           : done.length === steps.length ? 'Every step is done.' : done.length + ' of ' + steps.length + ' done.';
+        if (add) add.hidden = done.length >= steps.length;
       }
       counted();
       var next = steps.findIndex(function (_, i) { return done.indexOf(i + 1) < 0; });
@@ -324,7 +329,7 @@
         el('div', { 'class': 'nl-plan-family' }, [
           el('h2', { 'class': 'nl-fam-h', text: 'Do this together' }),
           el('p', { 'class': 'nl-form-lede', text: 'A family page turns these steps into shared to-dos, with room for who to call and what happened.' }),
-          el('a', { 'class': 'nl-btn nl-btn-ghost', href: '/family/', text: 'Open a family page' })]),
+          el('div', { 'class': 'nl-plan-cta-btns' }, [el('a', { 'class': 'nl-btn nl-btn-ghost', href: '/family/', text: 'Open a family page' }), add])]),
         el('p', {}, [el('a', { 'class': 'nl-btn nl-btn-ghost', href: '/start/', text: 'Start a new question' })]),
         el('div', { 'class': 'nl-start-acct' }, [out, del])
       ]);

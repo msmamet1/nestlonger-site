@@ -2351,7 +2351,17 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-fam-end { display: grid; justify-items: start; gap: var(--nl-space-s); margin-top: var(--nl-space-xl); font-size: var(--nl-type-small); }
 .nl-fam-end .nl-link-btn { margin: 0; padding: 10px 0; }
 
-.nl-ch-asks[hidden] { display: none; }
+.nl-ch-asks[hidden], .nl-fam-offer[hidden] { display: none; }
+/* What a tool handed over, and the button on the tool that does it. */
+.nl-fam-wait { margin: 0 0 var(--nl-space-l); }
+.nl-fam-wait .nl-fam-h3 { margin: 0 0 var(--nl-space-xs); }
+.nl-fam-offer { margin-top: var(--nl-space-m); }
+.nl-fam-offer .nl-start-note { margin: var(--nl-space-s) 0 0; }
+.nl-plan-cta-btns .nl-fam-offer { flex: 1 1 200px; margin-top: 0; }
+.nl-plan-cta-btns .nl-fam-offer .nl-btn { width: 100%; }
+.nl-plan-family .nl-plan-cta-btns { margin-bottom: var(--nl-space-m); }
+.nl-ch-tools + .nl-fam-offer { margin: calc(-1 * var(--nl-space-s)) 0 var(--nl-space-l); }
+@media print { .nl-fam-offer { display: none; } }
 .nl-fam-cal { margin: -10px 0 var(--nl-space-l); }
 .nl-fam-cal .nl-link-btn { margin: 0; padding: 10px 0; }
 .nl-fam-cal .nl-field-help { margin: 0; }
@@ -2364,11 +2374,14 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   .nl-fam-sheet h1 { margin: 0; font-size: 19pt; line-height: 1.2; }
   .nl-fam-sheet p { margin: 3pt 0 0; font-size: 9pt; }
   .nl-fam-sheet h2 { margin: 13pt 0 3pt; padding-bottom: 3pt; border-bottom: 1pt solid black; font-size: 12.5pt; break-after: avoid; }
-  .nl-fam-sheet table { width: 100%; border-collapse: collapse; }
+  .nl-fam-sheet table { width: 100%; table-layout: fixed; border-collapse: collapse; }
   .nl-fam-sheet tr { break-inside: avoid; }
   .nl-fam-sheet td { padding: 4pt 12pt 4pt 0; border-bottom: 0.5pt solid #999; vertical-align: top; overflow-wrap: anywhere; }
-  .nl-fam-sheet .nl-fam-tel { white-space: nowrap; overflow-wrap: normal; }
-  .nl-fam-sheet .nl-fam-box { width: 20pt; padding-right: 0; }
+  .nl-fam-sheet .nl-fam-tel { white-space: nowrap; }
+  .nl-fam-sheet .is-people td:nth-child(1) { width: 23%; }
+  .nl-fam-sheet .is-people td:nth-child(2), .nl-fam-sheet .is-people td:nth-child(3), .nl-fam-sheet .is-todo td:nth-child(3) { width: 20%; }
+  .nl-fam-sheet .is-todo td:nth-child(1) { width: 20pt; padding-right: 0; }
+  .nl-fam-sheet .is-todo td:nth-child(4), .nl-fam-sheet .is-notes td:nth-child(-n+2) { width: 14%; }
   .nl-fam-box span { display: block; width: 10pt; height: 10pt; margin-top: 1.5pt; border: 0.75pt solid black; }
   .nl-fam-words { white-space: pre-wrap; }
 }

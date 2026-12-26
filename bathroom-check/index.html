@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=9351c62029" />
+  <link rel="stylesheet" href="../assets/styles.css?v=d05ec9db13" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -89,7 +89,7 @@
       <div class="nl-post-body">
         <form class="nl-quickcheck" id="nl-rd-form" action="./" method="get">
           <h2>The way there</h2>
-          <fieldset data-step="1" data-when="no">
+          <fieldset data-step="1" data-when="no" data-todo="Put a night light on the way to the bathroom">
             <legend>1. At night, is there a light on the path from your parent's bed to the bathroom?</legend>
             <label><input type="radio" name="q1" value="yes"> Yes</label>
             <label><input type="radio" name="q1" value="no"> No</label>
@@ -97,7 +97,7 @@
             <p class="nl-qc-nojs-note">If no or not sure: <a href="../bathroom-safety.html#start">a nightlight on the way to the bathroom</a>.</p>
           </fieldset>
           <h2>The toilet</h2>
-          <fieldset data-step="2" data-when="no">
+          <fieldset data-step="2" data-when="no" data-todo="Get grab bars put in by the toilet" data-pro="handyman">
             <legend>2. Is there a grab bar next to the toilet?</legend>
             <label><input type="radio" name="q2" value="yes"> Yes</label>
             <label><input type="radio" name="q2" value="no"> No</label>
@@ -105,21 +105,21 @@
             <p class="nl-qc-nojs-note">If no or not sure: <a href="../grab-bars.html">grab bars: where they go and how they are installed</a>.</p>
           </fieldset>
           <h2>The tub or shower</h2>
-          <fieldset data-step="3" data-when="no">
+          <fieldset data-step="3" data-when="no" data-todo="Look at ways into the shower without a step" data-pro="contractor">
             <legend>3. Can your parent get into the shower without stepping over the side of a tub?</legend>
             <label><input type="radio" name="q3" value="yes"> Yes</label>
             <label><input type="radio" name="q3" value="no"> No</label>
             <label><input type="radio" name="q3" value="unsure"> Not sure</label>
             <p class="nl-qc-nojs-note">If no or not sure: <a href="../bathroom-safety.html#options">tub-to-shower conversion, walk-in tubs and roll-in showers</a>.</p>
           </fieldset>
-          <fieldset data-step="4" data-when="no">
+          <fieldset data-step="4" data-when="no" data-todo="Get grab bars put in by the tub or shower" data-pro="handyman">
             <legend>4. Are there grab bars next to and inside the tub or shower?</legend>
             <label><input type="radio" name="q4" value="yes"> Yes</label>
             <label><input type="radio" name="q4" value="no"> No</label>
             <label><input type="radio" name="q4" value="unsure"> Not sure</label>
             <p class="nl-qc-nojs-note">If no or not sure: <a href="../grab-bars.html">grab bars: where they go and how they are installed</a>.</p>
           </fieldset>
-          <fieldset data-step="5" data-when="no">
+          <fieldset data-step="5" data-when="no" data-todo="Put a non-slip mat in the tub or shower" data-pro="handyman">
             <legend>5. Is there a non-slip mat or self-stick strips on the floor of the tub or shower?</legend>
             <label><input type="radio" name="q5" value="yes"> Yes</label>
             <label><input type="radio" name="q5" value="no"> No</label>
@@ -127,21 +127,21 @@
             <p class="nl-qc-nojs-note">If no or not sure: <a href="../bathroom-safety.html#start">a non-slip floor in the tub, and the other simple changes</a>.</p>
           </fieldset>
           <h2>If the bathroom needs a bigger change</h2>
-          <fieldset data-step="6" data-when="no">
+          <fieldset data-step="6" data-when="no" data-todo="Decide which bigger bathroom change fits" data-pro="contractor">
             <legend>6. Do you know which bigger change fits the way your parent gets in and out today?</legend>
             <label><input type="radio" name="q6" value="yes"> Yes</label>
             <label><input type="radio" name="q6" value="no"> No</label>
             <label><input type="radio" name="q6" value="unsure"> Not sure</label>
             <p class="nl-qc-nojs-note">If no or not sure: <a href="../bathroom-safety.html#choose">four questions to answer before you choose</a>.</p>
           </fieldset>
-          <fieldset data-step="7" data-when="no">
+          <fieldset data-step="7" data-when="no" data-todo="Ask about the plumbing permit before any work" data-pro="contractor">
             <legend>7. If the tub or shower is changed, do you know what Massachusetts requires for the plumbing?</legend>
             <label><input type="radio" name="q7" value="yes"> Yes</label>
             <label><input type="radio" name="q7" value="no"> No</label>
             <label><input type="radio" name="q7" value="unsure"> Not sure</label>
             <p class="nl-qc-nojs-note">If no or not sure: <a href="../bathroom-safety.html#permits">the plumbing permit and the licensed plumber</a>.</p>
           </fieldset>
-          <fieldset data-step="8" data-when="no">
+          <fieldset data-step="8" data-when="no" data-todo="Check for help paying for the bathroom" data-pro="benefits specialist">
             <legend>8. Do you know where to check for help paying for a bathroom change?</legend>
             <label><input type="radio" name="q8" value="yes"> Yes</label>
             <label><input type="radio" name="q8" value="no"> No</label>
@@ -191,6 +191,7 @@
     </div>
   </article>
 
+  <script src="../assets/family-add.js?v=241692a1b9"></script>
   <script>
     (function () {
       var form = document.getElementById('nl-rd-form');
@@ -220,7 +221,7 @@
           var v = picked.value;
           if (v === fs.getAttribute('data-when') || v === 'unsure') {
             var a = fs.querySelector('.nl-qc-nojs-note a');
-            if (a) steps.push({href: a.getAttribute('href'), text: a.textContent, unsure: v === 'unsure'});
+            if (a) steps.push({href: a.getAttribute('href'), text: a.textContent, unsure: v === 'unsure', todo: fs.getAttribute('data-todo'), pro: fs.getAttribute('data-pro')});
           }
         }
         while (out.firstChild) out.removeChild(out.firstChild);
@@ -244,6 +245,11 @@
         var next = el('p', null, 'When you are ready to talk to a professional about the work, tell us what your parent needs. ');
         out.appendChild(next);
         out.appendChild(el('a', {href: '../start/?src=bathroom-check', 'class': 'nl-btn nl-btn-primary'}, 'Get a free plan'));
+        // Every question gives its own to-do, also where two share a guide.
+        var add = steps.length && window.nlFamilyAdd && nlFamilyAdd.offer({from: 'bathroom-check', name: 'the bathroom check', items: function () {
+          return {tasks: steps.map(function (s) { return {title: s.todo, detail: s.unsure ? 'We weren’t sure about this one.' : '', href: s.href, pro: s.pro}; })};
+        }});
+        if (add) out.appendChild(add);
         out.hidden = false;
         out.classList.add('is-match');
         out.focus();
