@@ -678,6 +678,8 @@
           note: (t.detail ? t.detail + '\n\n' : '') + 'From ' + F.title + '\nhttps://www.nestlonger.com/family/' }]);
       }, 'nl-link-btn') : null;
       if (cal) due.addEventListener('input', function () { cal.disabled = due.value !== t.due; });
+      var to = demo || t.done_at || t.owner_id === F.me || F.members.length < 2 ? null : button(t.owner_id ? 'Send this to ' + whose(t.owner_id) : 'Ask someone to take this', function () { sendTodo(t, to); }, 'nl-link-btn');
+      if (to) due.addEventListener('input', function () { to.disabled = due.value !== (t.due || ''); });
       // A typed date changes at every key, so it is saved when the person leaves the box.
       due.addEventListener('blur', function () { if (due.value !== (t.due || '')) act('task', { id: t.id, due: due.value }); });
       return [
@@ -689,7 +691,7 @@
         t.done_at ? null : field('Date', due),
         // The look back sets its own next one, a year on.
         t.done_at || isLook(t) ? null : repeatField(repeat),
-        cal ? el('div', { 'class': 'nl-fam-cal' }, [cal, el('p', { 'class': 'nl-field-help', text: 'If the date changes here, add it again and delete the old one if it’s still there.' })]) : null,
+        to || cal ? el('div', { 'class': 'nl-fam-cal' }, [to ? el('div', {}, [to]) : null, cal, cal ? el('p', { 'class': 'nl-field-help', text: 'If the date changes here, add it again and delete the old one if it’s still there.' }) : null]) : null,
         noteList(notes, true), noteForm(t.id),
         t.pro && !t.done_at ? (form === 'ask' ? askForm(t.pro, t) : el('p', {}, [button('Help us find ' + expert(t.pro), function () { openForm('ask'); }, 'nl-btn nl-btn-ghost')])) : null,
         el('div', { 'class': 'nl-fam-btns' }, [button('Change the words', function () { openForm('edit'); }, 'nl-link-btn'),
@@ -799,6 +801,25 @@
         if (!note.value.trim()) return out();
         act('note', { body: note.value }, btn, function () { round = null; }).then(function () { if (!round) scrollTo(0, 0); });
       }));
+    }
+
+    // Ready-made words the person sends themselves, through whatever they use. Nothing goes from here.
+    function sendTodo(t, btn) {
+      var what = t.due && t.due >= today() ? t.title.replace(/\.$/, '') + ', by ' + day(t.due) : t.title;
+      var words = (t.owner_id ? 'This one is yours: ' : 'Can you take this one? ') + what + (/[.?!]$/.test(what) ? '' : '.') + ' It’s on ' + F.title + ': https://www.nestlonger.com/family/';
+      function show() {
+        var box = area(words, 2000, 4), was = btn.parentNode.querySelector('.nl-field');
+        box.readOnly = true;
+        if (was) was.remove();
+        btn.parentNode.appendChild(field('Copy this into a message', box)); box.focus(); box.select();
+      }
+      function copy() {
+        if (!navigator.clipboard) return show();
+        navigator.clipboard.writeText(words).then(function () { tell('Copied. Paste it in a message' + (t.owner_id ? ' to ' + whose(t.owner_id) : '') + '.'); }, show);
+      }
+      tell('');
+      if (!navigator.share) return copy();
+      navigator.share({ text: words }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
     }
 
     // ---------- the yearly look back ----------
