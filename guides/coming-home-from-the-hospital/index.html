@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=58d539426f" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=9351c62029" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -341,6 +341,7 @@
     </div>
   </article>
 
+  <script src="../../assets/calendar-file.js?v=142e1e548d"></script>
   <script>
     // Dates for the list above. The list itself is plain HTML, so it reads and prints with
     // JavaScript off. The date, the ticks and the three answers stay in this browser.
@@ -427,36 +428,18 @@
       });
 
       // One all-day entry a part, in the standard calendar file every phone opens.
-      function two(n) { return (n < 10 ? '0' : '') + n; }
-      function stamp(d) { return d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()); }
-      function esc(t) { return t.replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n'); }
-      function fold(line) {
-        var parts = [], cut = '';
-        Array.from(line).forEach(function (ch) {
-          if (new Blob([cut + ch]).size > 73) { parts.push(cut); cut = ' '; }
-          cut += ch;
-        });
-        return parts.concat(cut).join('\r\n');
-      }
       document.getElementById('nl-ch-ics').addEventListener('click', function () {
-        var now = today(), lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NestLonger//Coming home//EN'];
+        var now = today(), entries = [];
         groups.forEach(function (g) {
           var d = day(s.date, +g.getAttribute('data-offset'));
           if (d < now) d = now;
           var todo = [].slice.call(g.querySelectorAll('li')).filter(function (li) { return !li.hidden && !li.classList.contains('is-done'); })
             .map(function (li) { var c = li.querySelector('div').cloneNode(true); [].forEach.call(c.querySelectorAll('sup'), function (x) { x.remove(); }); return '- ' + c.textContent.trim(); });
           if (!todo.length) return;
-          lines.push('BEGIN:VEVENT', 'UID:' + g.id + '-' + s.date + '@nestlonger.com', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''),
-            'DTSTART;VALUE=DATE:' + stamp(d), 'DTEND;VALUE=DATE:' + stamp(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)),
-            fold('SUMMARY:' + esc('Coming home: ' + g.querySelector('h2').textContent.toLowerCase())),
-            fold('DESCRIPTION:' + esc(todo.join('\n') + '\n\nhttps://www.nestlonger.com' + location.pathname)), 'TRANSP:TRANSPARENT', 'END:VEVENT');
+          entries.push({ uid: g.id + '-' + s.date, day: d, title: 'Coming home: ' + g.querySelector('h2').textContent.toLowerCase(),
+            note: todo.join('\n') + '\n\nhttps://www.nestlonger.com' + location.pathname });
         });
-        lines.push('END:VCALENDAR', '');
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar' }));
-        a.download = 'coming-home.ics';
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+        nlCalendar('coming-home.ics', 'Coming home', entries);
         track('coming_home_calendar');
       });
       document.getElementById('nl-ch-print').addEventListener('click', function () { track('coming_home_print'); window.print(); });
