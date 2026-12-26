@@ -59,7 +59,11 @@
         "https://www.mass.gov/orgs/probate-and-family-court/locations",
         "https://www.mass.gov/info-details/learn-how-to-get-help-with-filing-for-guardianship",
         "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-408",
-        "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-305"
+        "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-305",
+        "https://www.mass.gov/lists/probate-and-family-court-forms-for-guardianship-and-conservatorship",
+        "https://www.mass.gov/info-details/learn-about-rogers-guardianships",
+        "https://www.mass.gov/how-to/file-for-a-rogers-guardianship",
+        "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/Section5-306A"
       ],
       "inLanguage": "en-US"
     },
@@ -115,6 +119,17 @@
     .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
     .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
     @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+    .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
+    .nl-eq-stack td { vertical-align: top; }
+    @media (max-width: 600px) {
+      .nl-eq-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .nl-eq-stack tr { display: block; padding: var(--nl-space-m) 0; border-bottom: 1px solid var(--nl-border); }
+      .nl-post-body .nl-eq-stack th[scope="row"], .nl-post-body .nl-eq-stack td { display: block; border: 0; padding: 2px 0; font-size: var(--nl-type-small); }
+      .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
+      .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
+    }
+    .nl-post-body td.nl-tf { width: 100%; }
+    .nl-post-body table:has(td.nl-tf) td { vertical-align: top; }
   </style>
 </head>
 <body id="top">
@@ -238,11 +253,42 @@
         <p>If the doctor’s certificate will be too old on the day you file, ask for a new one before you go. The court takes it only if it’s <a href="https://www.mass.gov/how-to/file-for-guardianship-of-an-incapacitated-person">dated within 30 days of filing</a>.<sup><a href="#src-5">[5]</a></sup> If your parent has an intellectual disability, the court takes a Clinical Team Report in its place, and <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-303">that has 180 days</a>.<sup><a href="#src-13">[13]</a></sup></p>
         <p>The person who hands your parent the papers can’t have a stake in the case, so it can’t be you.<sup><a href="#src-5">[5]</a></sup> These are the court’s own counts. A judge can set other dates, and the court’s papers win. What you type stays on this page.</p>
 
+        <h2 id="forms">Guardianship forms, by number</h2>
+        <p>The names are from <a href="https://www.mass.gov/lists/probate-and-family-court-forms-for-guardianship-and-conservatorship">the court’s list</a>, which has each one to download.<sup><a href="#src-14">[14]</a></sup></p>
+        <table class="nl-eq-stack" id="form-list">
+          <thead><tr><th scope="col">Form</th><th scope="col">What it is</th><th scope="col">When it comes up</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">MPC 120</th><td data-l="What it is">Petition to appoint a guardian</td><td data-l="When it comes up">The start</td></tr>
+            <tr><th scope="row">MPC 400</th><td data-l="What it is">Medical certificate</td><td data-l="When it comes up">With the petition</td></tr>
+            <tr><th scope="row">MPC 402</th><td data-l="What it is">Clinical team report</td><td data-l="When it comes up">In place of the 400, for an intellectual disability</td></tr>
+            <tr><th scope="row">MPC 801</th><td data-l="What it is">Bond</td><td data-l="When it comes up">With the petition</td></tr>
+            <tr><th scope="row">MPC 720</th><td data-l="What it is">The court’s decree</td><td data-l="When it comes up">You bring a draft</td></tr>
+            <tr><th scope="row">MPC 320</th><td data-l="What it is">Motion for a temporary guardian</td><td data-l="When it comes up">In an emergency</td></tr>
+            <tr><th scope="row">MPC 505a</th><td data-l="What it is">Notice of appearance and objection</td><td data-l="When it comes up">Someone in the family disagrees</td></tr>
+            <tr><th scope="row">MPC 821</th><td data-l="What it is">Guardian’s care plan and report</td><td data-l="When it comes up">Within 60 days, then every year</td></tr>
+            <tr><th scope="row">MPC 829</th><td data-l="What it is">Notice of a short nursing home stay</td><td data-l="When it comes up">A stay of 60 days or less</td></tr>
+            <tr><th scope="row">MPC 203</th><td data-l="What it is">Petition to end the guardianship</td><td data-l="When it comes up">When it isn’t needed</td></tr>
+            <tr><th scope="row">MPC 800 and 825</th><td data-l="What it is">Clinician’s affidavit, and treatment plan</td><td data-l="When it comes up">Only for Rogers guardianship, below</td></tr>
+          </tbody>
+        </table>
+        <h3 id="rogers">Antipsychotic medicine: Rogers guardianship</h3>
+        <p>A guardian can’t agree to antipsychotic medicine alone. <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/Section5-306A">The court has to allow it</a>, after a hearing, and it has to find that your parent would say yes if they were able to decide. It also approves a written treatment plan.<sup><a href="#src-17">[17]</a></sup> That is called a <a href="https://www.mass.gov/info-details/learn-about-rogers-guardianships">Rogers guardianship</a>.<sup><a href="#src-15">[15]</a></sup></p>
+        <ol>
+          <li>If you’re filing for guardianship now, ask for it in the petition, <a href="https://www.mass.gov/how-to/file-for-a-rogers-guardianship">at box 14 of the MPC 120</a>. There’s no filing fee.<sup><a href="#src-16">[16]</a></sup> If you’re already the guardian, call the court that appointed you and ask which paper adds this to your case.</li>
+          <li>Have the clinician who treats your parent fill in the MPC 800.<sup><a href="#src-16">[16]</a></sup></li>
+          <li>Bring a proposed treatment plan, MPC 825, and proposed findings to the hearing. The plan names each medicine and its dose.<sup><a href="#src-16">[16]</a></sup></li>
+          <li>Expect a <a href="https://www.mass.gov/info-details/learn-about-rogers-guardianships">Rogers monitor</a>, who checks that the plan is followed. It can be you or someone else.<sup><a href="#src-15">[15]</a></sup></li>
+          <li>Come back every year. The court reviews the plan <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/Section5-306A">at least once a year, and it has an end date</a>.<sup><a href="#src-17">[17]</a></sup></li>
+        </ol>
+        <p>Your parent has <a href="https://www.mass.gov/info-details/learn-about-rogers-guardianships">the right to a lawyer</a>, and the court appoints one if they can’t afford it. That lawyer speaks for what your parent wants.<sup><a href="#src-15">[15]</a></sup></p>
+        <p><strong>If there’s a health care proxy,</strong> talk to a lawyer before you file. The agent may already be the one to ask.</p>
+
         <h2 id="limits">What a guardian can’t do alone</h2>
         <ul>
           <li>Cancel a health care proxy. If there is one, the agent’s decision comes before the guardian’s unless the court orders otherwise.<sup><a href="#src-8">[8]</a></sup></li>
           <li>Move your parent into a nursing home for the long term. The court has to find that it is in your parent’s best interest. There is a narrow exception for stays of up to 60 days.<sup><a href="#src-8">[8]</a></sup></li>
           <li>Manage the house and the savings. That is a conservator’s job, and a separate petition. Here is <a href="../../paperwork.html#faq-what-is-the-difference-between-a-conservator-and-a-guardian">how the two differ</a>. For one sale or one contract, the court can approve that single transaction without a conservator.<sup><a href="#src-11">[11]</a></sup></li>
+          <li>Agree to antipsychotic medicine. The court has to approve it first.<sup><a href="#src-17">[17]</a></sup> Here is <a href="#rogers">how that works</a>.</li>
         </ul>
         <h2 id="your-town">Who to call in your town</h2>
         <p>This is the Probate and Family Court for each town we cover.<sup><a href="#src-9">[9]</a></sup> Call the one for your parent’s town, not yours, and ask when its next lawyer for the day session is.</p>
@@ -322,6 +368,10 @@
           <li id="src-11"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-408">Massachusetts General Laws chapter 190B, section 5-408, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-12"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-305">Massachusetts General Laws chapter 190B, section 5-305, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-13"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-303">Massachusetts General Laws chapter 190B, section 5-303, malegislature.gov</a>, read December 25, 2026.</li>
+          <li id="src-14"><a href="https://www.mass.gov/lists/probate-and-family-court-forms-for-guardianship-and-conservatorship">Probate and Family Court, "Probate and Family Court forms for guardianship and conservatorship", mass.gov</a>, read December 26, 2026.</li>
+          <li id="src-15"><a href="https://www.mass.gov/info-details/learn-about-rogers-guardianships">Probate and Family Court, "Learn about Rogers guardianships", mass.gov</a>, read December 26, 2026.</li>
+          <li id="src-16"><a href="https://www.mass.gov/how-to/file-for-a-rogers-guardianship">Probate and Family Court, "File for a Rogers guardianship", mass.gov</a>, read December 26, 2026.</li>
+          <li id="src-17"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/Section5-306A">Massachusetts General Laws chapter 190B, section 5-306A, malegislature.gov</a>, read December 26, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-guardianship" aria-label="Start a free plan">
