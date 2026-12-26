@@ -110,6 +110,15 @@
     .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
     @media (min-width: 601px) { .nl-tl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--nl-space-m); align-items: end; } }
     @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+    .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
+    .nl-eq-stack td { vertical-align: top; }
+    @media (max-width: 600px) {
+      .nl-eq-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .nl-eq-stack tr { display: block; padding: var(--nl-space-m) 0; border-bottom: 1px solid var(--nl-border); }
+      .nl-post-body .nl-eq-stack th[scope="row"], .nl-post-body .nl-eq-stack td { display: block; border: 0; padding: 2px 0; font-size: var(--nl-type-small); }
+      .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
+      .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
+    }
   </style>
 </head>
 <body id="top">
@@ -271,6 +280,27 @@
         <p>The rate is <a href="https://www.mass.gov/info-details/ask-dls-property-tax-deferrals-for-qualifying-seniors">8 percent a year unless the town voted a lower one</a>,<sup><a href="#src-4">[4]</a></sup> so ask the assessor. We count <a href="https://www.edgartown-ma.us/departments/assessor/tax-assistance-deferral-programs">simple interest</a>, the way Edgartown describes it,<sup><a href="#src-7">[7]</a></sup> and the same tax each year. The town’s own figure is the one that counts.</p>
         <p>Once the house is sold or your parent dies, what’s still owed is charged at <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter60/Section62">the state’s rate for overdue property tax, 8 percent now</a>,<sup><a href="#src-4">[4]</a></sup><sup><a href="#src-8">[8]</a></sup> even where the town’s own rate was lower. An older state guide still says 16.<sup><a href="#src-9">[9]</a></sup> What you type stays on this page.</p>
 
+        <h2 id="income-tax">Does Massachusetts tax Social Security or a pension?</h2>
+        <table class="nl-eq-stack" id="retirement-income">
+          <thead><tr><th scope="col">What they get</th><th scope="col">Massachusetts income tax</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Social Security</th><td data-l="Massachusetts income tax"><a href="https://www.mass.gov/info-details/differences-between-ma-and-federal-tax-law-for-personal-income">No</a><sup><a href="#src-10">[10]</a></sup></td></tr>
+            <tr><th scope="row">A pension they paid into as a Massachusetts state, city or town worker</th><td data-l="Massachusetts income tax"><a href="https://www.mass.gov/info-details/tax-treatment-of-government-pensions">No</a><sup><a href="#src-11">[11]</a></sup></td></tr>
+            <tr><th scope="row">A pension they paid into as a federal worker, the Postal Service included</th><td data-l="Massachusetts income tax"><a href="https://www.mass.gov/info-details/tax-treatment-of-government-pensions">No</a><sup><a href="#src-11">[11]</a></sup></td></tr>
+            <tr><th scope="row">A U.S. military pension</th><td data-l="Massachusetts income tax"><a href="https://www.mass.gov/info-details/tax-treatment-of-government-pensions">No</a><sup><a href="#src-11">[11]</a></sup></td></tr>
+            <tr><th scope="row">A pension they paid into as another state’s worker</th><td data-l="Massachusetts income tax"><a href="https://www.mass.gov/info-details/tax-treatment-of-government-pensions">It depends on how that state treats a Massachusetts pension</a><sup><a href="#src-11">[11]</a></sup></td></tr>
+            <tr><th scope="row">A private company’s pension or an annuity</th><td data-l="Massachusetts income tax"><a href="https://www.mass.gov/info-details/tax-information-for-seniors-and-retirees">Expect tax</a>, and check the state’s page<sup><a href="#src-12">[12]</a></sup></td></tr>
+            <tr><th scope="row">Money taken out of a traditional IRA</th><td data-l="Massachusetts income tax"><a href="https://www.mass.gov/info-details/tax-information-for-seniors-and-retirees">Yes</a>, though the taxed amount can differ from the federal one<sup><a href="#src-12">[12]</a></sup></td></tr>
+          </tbody>
+        </table>
+
+        <p>The Massachusetts and federal workers’ pensions stay tax-free when they <a href="https://www.mass.gov/info-details/tax-treatment-of-government-pensions">pass to a surviving husband or wife</a>.<sup><a href="#src-11">[11]</a></sup></p>
+        <ul>
+          <li><strong>Tax-free isn’t the same as left out.</strong> Social Security and pensions count as income for the Circuit Breaker,<sup><a href="#src-3">[3]</a></sup> so put them in <a href="#estimate">the estimate above</a>.</li>
+          <li><strong>There’s a small break at 65.</strong> Each person who is 65 by December 31 gets <a href="https://www.mass.gov/info-details/tax-information-for-seniors-and-retirees">a $700 exemption</a> on the state return.<sup><a href="#src-12">[12]</a></sup></li>
+          <li><strong>The federal return is its own question.</strong> Social Security <a href="https://www.mass.gov/info-details/differences-between-ma-and-federal-tax-law-for-personal-income">can be taxed there</a>, depending on the rest of the income.<sup><a href="#src-10">[10]</a></sup></li>
+        </ul>
+
         <h2 id="your-town">What your parent’s town reports</h2>
         <p>Every town below has adopted clause 41C. The age and amount are what the town told the state’s Division of Local Services.<sup><a href="#src-6">[6]</a></sup> “Ask the assessors” means the report has a gap or a figure we couldn’t confirm. Towns set income and savings limits too, so check those on the same call.</p>
         <!-- nl-towns -->
@@ -367,13 +397,16 @@
         <ol>
           <li id="src-1"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section5">Massachusetts General Laws chapter 59, section 5, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-2"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section5K">Massachusetts General Laws chapter 59, section 5K, malegislature.gov</a>, read December 23, 2026.</li>
-          <li id="src-3"><a href="https://www.mass.gov/info-details/massachusetts-senior-circuit-breaker-tax-credit">Department of Revenue, "Senior Circuit Breaker Tax Credit", mass.gov</a>, read December 25, 2026.</li>
+          <li id="src-3"><a href="https://www.mass.gov/info-details/massachusetts-senior-circuit-breaker-tax-credit">Department of Revenue, "Senior Circuit Breaker Tax Credit", mass.gov</a>, read December 26, 2026.</li>
           <li id="src-4"><a href="https://www.mass.gov/info-details/ask-dls-property-tax-deferrals-for-qualifying-seniors">Division of Local Services, "Property Tax Deferrals for Qualifying Seniors", mass.gov</a>, read December 25, 2026.</li>
           <li id="src-5"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section59">Massachusetts General Laws chapter 59, section 59, malegislature.gov</a>, read December 23, 2026.</li>
           <li id="src-6"><a href="https://dls-gw.dor.state.ma.us/reports/rdpage.aspx?rdreport=localoptions.propertytax">Division of Local Services, "Property Tax Exemption Clauses Adopted", dor.state.ma.us</a>, read December 23, 2026.</li>
           <li id="src-7"><a href="https://www.edgartown-ma.us/departments/assessor/tax-assistance-deferral-programs">Town of Edgartown, "Tax Assistance &amp; Deferral Programs", edgartown-ma.us</a>, read December 25, 2026.</li>
           <li id="src-8"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter60/Section62">Massachusetts General Laws chapter 60, section 62, malegislature.gov</a>, read December 25, 2026.</li>
           <li id="src-9"><a href="https://www.mass.gov/files/documents/2018/01/02/dor-proptax-guide-deferrals.pdf">Department of Revenue, "Taxpayer’s Guide to Local Property Tax Deferrals", an older guide (PDF), mass.gov</a>, read December 25, 2026.</li>
+          <li id="src-10"><a href="https://www.mass.gov/info-details/differences-between-ma-and-federal-tax-law-for-personal-income">Department of Revenue, “Differences between the Massachusetts and federal tax systems for personal income”, mass.gov</a>, read December 26, 2026.</li>
+          <li id="src-11"><a href="https://www.mass.gov/info-details/tax-treatment-of-government-pensions">Department of Revenue, “Tax treatment of government pensions”, mass.gov</a>, read December 26, 2026.</li>
+          <li id="src-12"><a href="https://www.mass.gov/info-details/tax-information-for-seniors-and-retirees">Department of Revenue, “Tax information for seniors and retirees”, mass.gov</a>, read December 26, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-property-tax-help-older-homeowners" aria-label="Start a free plan">

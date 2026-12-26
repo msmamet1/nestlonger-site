@@ -197,7 +197,8 @@
           </div>
           <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
         </aside>
-        <h2 id="fees">What the court charges</h2>
+        <h2 id="fees">How much does probate cost in Massachusetts?</h2>
+        <p>The court charges $390 to file, and $115 for a small estate.<sup><a href="#src-1">[1]</a></sup></p>
         <table class="nl-eq-stack" id="court-fees">
           <thead><tr><th scope="col">What you file</th><th scope="col">Fee</th><th scope="col">Surcharge</th></tr></thead>
           <tbody>
@@ -207,10 +208,28 @@
             <tr><th scope="row">Citation, if the court issues one</th><td data-l="Fee">$15</td><td data-l="Surcharge">None</td></tr>
           </tbody>
         </table>
-        <p>These are from the <a href="https://www.mass.gov/info-details/probate-and-family-court-filing-fees">court’s fee page</a>.<sup><a href="#src-1">[1]</a></sup> You also pay for the newspaper notice, a certified death certificate, and a lawyer if you use one.</p>
+        <h3 id="court-total">Add up the court’s part</h3>
+        <section class="nl-form-card nl-tl" id="ct" aria-label="Add up the court’s part" hidden>
+          <div class="nl-field" id="ct-what-f">
+            <label class="nl-label" for="ct-what">What are you filing?</label>
+            <select class="nl-select" id="ct-what"><option value="0">Choose one</option><option value="1">Informal probate</option><option value="2">Formal probate</option><option value="3">Voluntary administration, for a small estate</option></select>
+          </div>
+          <div class="nl-field" id="ct-cites-f">
+            <label class="nl-label" for="ct-cites">How many citations will the court issue?</label>
+            <input class="nl-input" type="text" inputmode="numeric" autocomplete="off" maxlength="3" id="ct-cites" aria-describedby="ct-cites-h" />
+            <p class="nl-field-help" id="ct-cites-h">A citation is the court’s formal notice. Put 0 if you don’t know of one.</p>
+          </div>
+          <div class="nl-field" id="ct-finish-f">
+            <label class="nl-label" for="ct-finish">How will you finish?</label>
+            <select class="nl-select" id="ct-finish" aria-describedby="ct-finish-h"><option value="0">Choose one</option><option value="1">File a closing statement</option><option value="2">Ask a judge to approve the account</option><option value="3">Not sure yet</option></select>
+            <p class="nl-field-help" id="ct-finish-h">Skip this one for a small estate.</p>
+          </div>
+          <div class="nl-tl-answer" id="ct-answer" aria-live="polite"></div>
+        </section>
+        <p>Those are the charges on <a href="https://www.mass.gov/info-details/probate-and-family-court-filing-fees">the court’s list</a>.<sup><a href="#src-1">[1]</a></sup> Not in the total: the newspaper notice, certified death certificates, a surety on the bond if one is needed, and a lawyer. Ask for each price before you agree to it. What you type stays on this page.</p>
 
-        <h2 id="how-long">How long each part takes</h2>
-        <p>The state gives no typical total, so we don’t either. These are the parts that have a time set:</p>
+        <h2 id="how-long">How long does probate take in Massachusetts?</h2>
+        <p>The state gives no typical total, so we don’t either. Creditors have up to a year after the death to make a claim, so plan on an estate staying open at least that long.<sup><a href="#src-3">[3]</a></sup> These are the parts that have a time set:</p>
         <table class="nl-eq-stack" id="times">
           <thead><tr><th scope="col">Step</th><th scope="col">When</th></tr></thead>
           <tbody>
@@ -245,8 +264,8 @@
             <tr><th scope="row">MPC 160</th><td data-l="What it is">Petition for Formal Probate</td><td data-l="When">The start, when a judge is</td></tr>
             <tr><th scope="row">MPC 162</th><td data-l="What it is">Surviving Spouse, Children, Heirs at Law</td><td data-l="When">With either petition</td></tr>
             <tr><th scope="row">MPC 163</th><td data-l="What it is">Devisees, the people the will names</td><td data-l="When">With either petition, if there’s a will</td></tr>
-            <tr><th scope="row">MPC 801</th><td data-l="What it is">Bond</td><td data-l="When">Your promise to do the job properly</td></tr>
-            <tr><th scope="row">MPC 455</th><td data-l="What it is">Assent and Waiver of Notice</td><td data-l="When">A relative signs it to agree</td></tr>
+            <tr><th scope="row">MPC 801</th><td data-l="What it is">Bond</td><td data-l="When">Your promise to do the job properly. <a href="#bond">How the bond works</a></td></tr>
+            <tr><th scope="row">MPC 455</th><td data-l="What it is">Assent and Waiver of Notice</td><td data-l="When">A relative signs it to agree. <a href="#mpc-455">What each box does</a></td></tr>
             <tr><th scope="row">MPC 854</th><td data-l="What it is">Inventory</td><td data-l="When">A list of what the estate owned</td></tr>
             <tr><th scope="row">MPC 853</th><td data-l="What it is">Account</td><td data-l="When">What came in, what went out</td></tr>
             <tr><th scope="row">MPC 857</th><td data-l="What it is">Petition for Allowance of Account</td><td data-l="When">Asks a judge to approve the account</td></tr>
@@ -256,9 +275,33 @@
         <p>An “a” after the number, as in 853a or 854a, is the version without schedules.<sup><a href="#src-9">[9]</a></sup></p>
         <ul>
           <li><strong>Not sure where to start?</strong> The court has checklists: <a href="https://www.mass.gov/lists/probate-and-family-court-forms-for-wills-estates-and-trusts">MPC 966 for informal probate and MPC 967 for formal</a>.<sup><a href="#src-9">[9]</a></sup></li>
-          <li><strong>If a relative hands you an MPC 455,</strong> read what you’re agreeing to before you sign. You can ask a lawyer of your own.</li>
           <li><strong>Get the form fresh.</strong> Download it the week you file, not from an old folder.</li>
         </ul>
+
+        <h2 id="mpc-455">If you’re asked to sign an MPC 455</h2>
+        <p>It does up to three separate things, and <a href="https://www.mass.gov/info-details/instructions-for-completing-assent-and-waiver-of-noticerenunciationnominationwaiver-of-sureties-form-mpc-455">each has its own box</a>.<sup><a href="#src-10">[10]</a></sup> Check only the ones you mean.</p>
+        <table class="nl-eq-stack" id="mpc-455-parts">
+          <thead><tr><th scope="col">The part</th><th scope="col">What checking it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Section I, assent and waiver of notice</th><td data-l="What checking it does">You agree to the court paper it names, and give up your right to be told about it. The court can then rule without proof that you were.</td></tr>
+            <tr><th scope="row">Section II, renunciation or nomination</th><td data-l="What checking it does">You give up your own right to run the estate (box A), give it up and name someone else (box B), or, if you share the right, agree to the person named (box C).</td></tr>
+            <tr><th scope="row">Section III, waiver of sureties</th><td data-l="What checking it does">You agree that the person running the estate can post a bond with no surety behind it.</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li><strong>Read the paper it goes with.</strong> Section I has a blank for its name. Don’t sign while it’s empty.</li>
+          <li><strong>It’s hard to undo.</strong> Once it’s filed, <a href="https://www.mass.gov/info-details/instructions-for-completing-assent-and-waiver-of-noticerenunciationnominationwaiver-of-sureties-form-mpc-455">it can’t be withdrawn without the court’s approval</a>. If you don’t understand it, the court says, don’t sign, and ask a lawyer.<sup><a href="#src-10">[10]</a></sup></li>
+          <li><strong>A power of attorney won’t do.</strong> You can’t sign it for your parent <a href="https://www.mass.gov/info-details/instructions-for-completing-assent-and-waiver-of-noticerenunciationnominationwaiver-of-sureties-form-mpc-455">as their agent under a durable power of attorney</a>. A court-appointed guardian or conservator can, and so can a trustee.<sup><a href="#src-10">[10]</a></sup></li>
+        </ul>
+        <h3 id="bond">The bond, form MPC 801</h3>
+        <p>A bond is a promise to the court by the person running the estate. A surety stands behind it with money. The law <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/Section3-603">asks for sureties unless</a>:<sup><a href="#src-11">[11]</a></sup></p>
+        <ul>
+          <li>the will says there’s no need for a bond, or for sureties</li>
+          <li>everyone named in the will has waived them in writing, or all the heirs have if no will has been probated. That is Section III above</li>
+          <li>a qualified bank or trust company is running the estate</li>
+          <li>the court finds that sureties aren’t in the estate’s best interests</li>
+        </ul>
+        <p>In a formal case a judge can still ask for them. The amount is <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/Section3-604">the best estimate of the personal estate</a>, unless the will or the court sets another.<sup><a href="#src-11">[11]</a></sup> Someone with <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/Section3-605">more than $5,000 at stake, or owed more than $5,000</a>, can demand sureties in writing,<sup><a href="#src-11">[11]</a></sup> for <a href="https://www.mass.gov/info-details/probate-and-family-court-filing-fees">a $75 fee</a>.<sup><a href="#src-1">[1]</a></sup></p>
 
         <h2 id="file">File an informal probate</h2>
         <p>Informal probate goes to a magistrate, with no hearing. You need the original will if there is one, the death certificate, and to know who all the heirs are and where they live.<sup><a href="#src-5">[5]</a></sup> With no will, <a href="../making-a-will-massachusetts/#no-will">the law says who gets what</a>. For a form number that isn’t below, see <a href="#which-form">the numbers in plain words</a>.</p>
@@ -322,8 +365,8 @@
       <div class="nl-post-sources">
         <h2>Sources</h2>
         <ol>
-          <li id="src-1"><a href="https://www.mass.gov/info-details/probate-and-family-court-filing-fees">Probate and Family Court, “Probate and Family Court filing fees”, mass.gov</a>, read December 23, 2026.</li>
-          <li id="src-2"><a href="https://www.mass.gov/info-details/file-an-informal-probate-for-an-estate">Probate and Family Court, “File an informal probate for an estate”, mass.gov</a>, read December 25, 2026.</li>
+          <li id="src-1"><a href="https://www.mass.gov/info-details/probate-and-family-court-filing-fees">Probate and Family Court, “Probate and Family Court filing fees”, mass.gov</a>, read December 26, 2026.</li>
+          <li id="src-2"><a href="https://www.mass.gov/info-details/file-an-informal-probate-for-an-estate">Probate and Family Court, “File an informal probate for an estate”, mass.gov</a>, read December 26, 2026.</li>
           <li id="src-3"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleIII/Section3-803">Massachusetts General Laws, c. 190B, s. 3-803, claims by creditors, malegislature.gov</a>, read December 25, 2026.</li>
           <li id="src-4"><a href="https://www.mass.gov/info-details/find-out-when-its-necessary-to-probate-an-estate">Probate and Family Court, “Find out when it’s necessary to probate an estate”, mass.gov</a>, read December 23, 2026.</li>
           <li id="src-5"><a href="https://www.mass.gov/info-details/learn-about-the-types-of-probate-for-an-estate">Probate and Family Court, “Learn about the types of probate for an estate”, mass.gov</a>, read December 23, 2026.</li>
@@ -331,6 +374,8 @@
           <li id="src-7"><a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleIII/Section3-1201">Massachusetts General Laws, c. 190B, s. 3-1201, voluntary administration, malegislature.gov</a>, read December 25, 2026.</li>
           <li id="src-8"><a href="https://www.mass.gov/info-details/massachusetts-estate-tax-guide">Department of Revenue, “Massachusetts Estate Tax Guide”, mass.gov</a>, read December 25, 2026.</li>
           <li id="src-9"><a href="https://www.mass.gov/lists/probate-and-family-court-forms-for-wills-estates-and-trusts">Probate and Family Court, “Probate and Family Court forms for wills, estates, and trusts”, mass.gov</a>, read December 25, 2026.</li>
+          <li id="src-10"><a href="https://www.mass.gov/info-details/instructions-for-completing-assent-and-waiver-of-noticerenunciationnominationwaiver-of-sureties-form-mpc-455">Probate and Family Court, instructions for form MPC 455, mass.gov</a>, read December 26, 2026.</li>
+          <li id="src-11">Massachusetts General Laws, c. 190B, on the bond, malegislature.gov: <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/Section3-603">s. 3-603</a>, <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/Section3-604">s. 3-604</a> and <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/Section3-605">s. 3-605</a>, read December 26, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-probate" aria-label="Start a free plan">
@@ -408,6 +453,64 @@
         if (!show() || sent) return;
         sent = true;
         if (window.gtag) gtag('event', 'probate_dates');
+      });
+      show();
+      card.hidden = false;
+    })();
+  </script>
+
+  <script>
+    // The court’s own charges, added up. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      // The first line is the answer, in bold. Text only, never markup.
+      function say(box, lines) {
+        var text = lines.join('|');
+        if (box.dataset.said === text) return false;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l, i) { var p = el('p'); p.appendChild(i ? document.createTextNode(l) : el('strong', l)); box.appendChild(p); });
+        return true;
+      }
+      // From the court's fee page, mass.gov, read December 26, 2026.
+      var COURT = { probate: 375, small: 100, surcharge: 15, citation: 15, closing: 75, account: 75 };
+      function usd(n) { return '$' + n.toLocaleString('en-US'); }
+      function show() {
+        var box = $('ct-answer'), input = $('ct-cites'), what = +$('ct-what').value, finish = +$('ct-finish').value;
+        var typed = input.value.trim(), small = what === 3, ok = !what || /^\d*$/.test(typed);
+        if (ok) input.removeAttribute('aria-invalid'); else input.setAttribute('aria-invalid', 'true');
+        if (!what) { say(box, []); return false; }
+        if (!ok) { say(box, ['Use a whole number of citations, or 0.']); return false; }
+        var cites = +typed, with15 = ', with the ' + usd(COURT.surcharge) + ' surcharge';
+        var rows = [['Filing' + with15, (small ? COURT.small : COURT.probate) + COURT.surcharge]], lines = [];
+        if (cites) rows.push([cites + (cites === 1 ? ' citation at ' : ' citations at ') + usd(COURT.citation), cites * COURT.citation]);
+        if (!small && finish === 1) rows.push(['Closing statement', COURT.closing]);
+        if (!small && finish === 2) {
+          rows.push(['Petition to approve the account' + with15, COURT.account + COURT.surcharge]);
+          lines.push('The court also charges for the account itself, by its size and the years it covers. Ask for that figure.');
+        }
+        if (!small && (!finish || finish === 3)) lines.push('Finishing adds ' + usd(COURT.closing) + ' for a closing statement, or ' + usd(COURT.account + COURT.surcharge) + ' and up to have a judge approve the account.');
+        lines.unshift('The court’s charges come to ' + usd(rows.reduce(function (sum, r) { return sum + r[1]; }, 0)) + '.');
+        if (!say(box, lines)) return true; // the same words always come with the same table
+        var t = el('table'), head = t.appendChild(el('thead')).appendChild(el('tr')), body = t.appendChild(el('tbody'));
+        ['What', 'Amount'].forEach(function (h) { head.appendChild(el('th', h)).scope = 'col'; });
+        rows.forEach(function (r) {
+          var tr = body.appendChild(el('tr'));
+          tr.appendChild(el('th', r[0])).scope = 'row';
+          tr.appendChild(el('td', usd(r[1])));
+        });
+        box.appendChild(t);
+        return true;
+      }
+      var card = $('ct'), timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      card.addEventListener('input', later);
+      card.addEventListener('change', function () {
+        clearTimeout(timer);
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'probate_court_total');
       });
       show();
       card.hidden = false;
