@@ -71,6 +71,7 @@
     "guides/what-to-say-to-a-parent-with-dementia/index.html": ["papers", "assisted", "hire"],
     "guides/things-to-do-with-a-parent-with-dementia/index.html": [{"to": "who", "why": "The offices in your parent’s town, with phones."}, "hire", "papers"],
     "guides/which-doctor-for-memory-loss/index.html": ["meds", "papers", "guard"],
+    "guides/communication-board/index.html": ["meds", {"to": "home", "why": "What to ask before leaving the hospital."}, "hire"],
     "guides/bedside-commode/index.html": ["bathcheck", "care", "grab"],
     "guides/transport-chair-or-wheelchair/index.html": ["doors", "ramp", "care"],
     "guides/form-ssa-44-medicare-premium/index.html": ["benefits", {"to": "who", "why": "The offices in your parent’s town, with phones."}, "meds"],
