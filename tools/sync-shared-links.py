@@ -5,13 +5,16 @@ Every page carries its own copy of the nav and footer (see CLAUDE.md,
 "Architecture"), so a new product page used to mean editing every file by hand.
 This script does that one job and nothing else:
 
-1. Nav: rewrites the <nav class="nl-nav-links"> block to NAV_LINKS, in the
-   inline bar and in the mobile panel (the panel also carries MOBILE_ONLY),
-   keeps the page's own call-to-action button line exactly as it was, and sets
-   class="is-active" on the link that names the page. The search link follows the
-   links: an icon in the bar, and the first, labelled line of the mobile panel.
-2. Footer: rewrites the <div class="nl-footer-cols"> block to FOOTER_COLS, four
-   named columns, and the fine-print line under it.
+1. Nav: rewrites the <nav class="nl-nav-links"> block from tools/topics.json: five
+   topics, each a <details> with a panel of shelves, then Local help, search and the
+   family page, then the page's own call-to-action button line exactly as it was. The
+   phone menu lists the same topics with their shelves. The topic a page sits in is
+   marked (is-here; open on a phone), and the page's own link has aria-current.
+   Only live pages are linked, and no counts are shown, so the menu changes only when a
+   page in it is released. Such a change is on every page, and tools/indexnow.py leaves
+   it out. MENU, one inline script, closes the menu and counts what is opened.
+2. Footer: rewrites the <div class="nl-footer-cols"> block to the same topics and
+   shelves plus NestLonger, closed rows on a phone, and the fine-print line under it.
 3. Landmarks: makes sure every page has one <main id="main"> (wrapping
    everything between the nav's </header> and the <footer> where a page has
    none) and a "Skip to content" link to it as the first element in <body>.
@@ -44,71 +47,33 @@ changes no byte.
 
 tools/build-sitemap.py runs it after the page generators, so on every CI push it
 also covers the town pages, /towns/, /adu-planner/, /adu-permits/ and the blog
-pages that build-blog.py rendered. To add a product page to every footer, add it
-to FOOTER_COLS. To add it to the nav, extend NAV_LINKS.
+pages that build-blog.py rendered. To put a page in the menu, give it a shelf in
+tools/topics.json.
 
     python3 tools/sync-shared-links.py
 """
 
+import html as html_lib
 import re
 import sys
 from pathlib import Path
+
+import topics
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".git", "assets", "worker", "node_modules", ".github", "_posts"}
 EXTRA = [ROOT / "tools" / "blog-post.tmpl.html"]
 
-# Nav, in order: (href relative to the site root, label). "index.html#tools" is
-# written as "#tools" on the homepage itself.
-NAV_LINKS = [
-    ("grab-bars.html", "Grab bars"),
-    ("bathroom-safety.html", "Bathroom safety"),
-    ("in-home-care.html", "Care"),
-    ("paying-for-it.html", "Paying for it"),
-    ("index.html#tools", "Free tools"),
+# The five topics and their shelves come from tools/topics.json (tools/topics.py), live pages only.
+# A shelf longer than FULL shows its first FEW pages in the menu and a link to the rest.
+FULL, FEW = 5, 4
+COMPANY = [
+    ("who-helps/", "Local help"),
+    ("family/", "Your family page"),
     ("blog/", "Blog"),
-]
-# Added to the mobile panel only, after Blog. The bar on a wide screen is full.
-MOBILE_ONLY = [("family/", "Your family page")]
-
-# Footer columns, in order. Each column is a list of (heading, links).
-FOOTER_COLS = [
-    [("The home", [
-        ("grab-bars.html", "Grab bars"),
-        ("bathroom-safety.html", "Bathroom safety"),
-        ("stairlifts-ramps.html", "Stair lifts and ramps"),
-        ("aging-in-place-modifications/", "Changes room by room"),
-        ("adus.html", "ADUs"),
-        ("towns/", "Town ADU rules"),
-        ("adu-permits/", "ADU permit data"),
-        ("contractors/", "Check a contractor"),
-    ])],
-    [("The money", [("paying-for-it.html", "Paying for it")]),
-     ("The care", [
-         ("in-home-care.html", "In-home care"),
-         ("who-helps/", "Who helps your family"),
-     ]),
-     ("The paperwork", [("paperwork.html", "The paperwork")])],
-    [("Free tools", [
-        ("readiness/", "Readiness check"),
-        ("benefits-check/", "Benefits check"),
-        ("bathroom-check/", "Bathroom check"),
-        ("guides/coming-home-from-the-hospital/", "Coming home from the hospital"),
-        ("adu-planner/", "ADU planner"),
-        ("ramp-calculator/", "Ramp calculator"),
-        ("bathroom-measurements/", "Bathroom measurements"),
-        ("doorways/", "Doorway measurements"),
-        ("handrails/", "Handrail measurements"),
-        ("reach-and-counters/", "Counter and reach measurements"),
-        ("bed-rails/", "Bed rail safety"),
-    ])],
-    [("Company", [
-        ("family/", "Your family page"),
-        ("about.html", "About"),
-        ("blog/", "Blog"),
-        ("search/", "Search the site"),
-        ("privacy.html", "Privacy policy"),
-    ])],
+    ("about.html", "About"),
+    ("search/", "Search the site"),
+    ("privacy.html", "Privacy policy"),
 ]
 FINE = (
     '<div class="nl-footer-fine"><span>© 2026 NestLonger.</span>'
@@ -204,6 +169,39 @@ TRACK = """  <script id="nl-cta-track">
     })();
   </script>
 """
+# The menu opens without JavaScript. This closes it (a press outside, Escape, a link on this page, the
+# keyboard leaving it), closes the footer groups on a phone, and counts what is opened, by name only.
+MENU = """  <script id="nl-menu">
+    // Menu and footer groups (tools/sync-shared-links.py).
+    (function () {
+      var nav = document.querySelector('.nl-nav'), wide = window.matchMedia && matchMedia('(min-width: 621px)');
+      function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+      function groups() {
+        each(document.querySelectorAll('.nl-footer-col'), function (d) {
+          d.open = wide.matches; d.firstElementChild.tabIndex = wide.matches ? -1 : 0;
+        });
+      }
+      if (wide) { groups(); if (wide.addEventListener) wide.addEventListener('change', groups); }
+      if (!nav) return;
+      function send(name) { if (typeof gtag === 'function') gtag('event', name); }
+      function opened() { return nav.querySelectorAll('.nl-menu[open], .nl-nav-mobile[open]'); }
+      function shut() { each(opened(), function (d) { d.open = false; }); }
+      nav.addEventListener('click', function (ev) {
+        var s = ev.target.closest('summary'), a = ev.target.closest('a[href]'), d = s && s.parentNode;
+        if (a && a.pathname === location.pathname) shut();
+        if (!d || d.open) return;
+        each(d.parentNode.children, function (o) { if (o !== d && o.open) o.open = false; });
+        send('menu_' + (d.getAttribute('data-menu') || 'open'));
+      });
+      document.addEventListener('click', function (ev) { if (!nav.contains(ev.target)) shut(); });
+      nav.addEventListener('focusout', function (ev) { if (ev.relatedTarget && !nav.contains(ev.relatedTarget)) shut(); });
+      document.addEventListener('keydown', function (ev) {
+        var d = ev.key === 'Escape' && opened()[0];
+        if (d) { shut(); d.querySelector('summary').focus(); }
+      });
+    })();
+  </script>
+"""
 # A numbered source mark opens its source in place. Filled from the page's own list; without
 # popover support, or with JavaScript off, the mark stays the link it is.
 SOURCES = """  <script id="nl-src">
@@ -257,6 +255,7 @@ WHO = [("mom", "My mom"), ("dad", "My dad"), ("both", "Both my parents"),
 PLAN_RE = re.compile(
     r'(?P<ind>[ \t]*)<aside class="nl-post-cta nl-plan-start" data-plan="(?P<place>mid|end)" '
     r'data-src="(?P<src>[^"]*)"[^>]*>.*?</aside>', re.S)
+MENU_RE = re.compile(r'[ \t]*<script id="nl-menu">.*?</script>\n', re.S)
 TRACK_RE = re.compile(r'[ \t]*<script id="nl-cta-track">.*?</script>\n', re.S)
 SOURCES_RE = re.compile(r'[ \t]*<script id="nl-src">.*?</script>\n', re.S)
 BODY_END = re.compile(r'</body>')
@@ -267,30 +266,58 @@ def prefix_of(html):
     return m.group(1) if m else None
 
 
-def is_active(page, href):
-    """The nav link that names the page. Blog pages light up Blog."""
-    if href == "blog/":
-        return page.startswith("blog/") or page == "tools/blog-post.tmpl.html"
-    if href == SEARCH:
-        return page == "search/index.html"
-    return page in (href, href + "index.html")
+def esc(text):
+    return html_lib.escape(text, quote=False)
 
 
-def link(prefix, page, href, label, indent):
-    if href == "index.html#tools":
-        target = "#tools" if page == "index.html" else prefix + "index.html#tools"
-    else:
-        target = prefix + href
-    active = ' class="is-active"' if is_active(page, href) else ""
-    return f'{indent}<a href="{target}"{active}>{label}</a>\n'
+def link(prefix, page, href, label, indent, name="", plain=False):
+    """One link. plain: a link in the bar or a menu row, which names its section too."""
+    here = ' aria-current="page"' if page == href else ""
+    section = plain and href != "index.html" and page.startswith(href) and href.endswith("/")
+    names = " ".join(n for n in (name, "is-active" if plain and (here or section) else "") if n)
+    attr = f' class="{names}"' if names else ""
+    return f'{indent}<a href="{prefix}{href}"{attr}{here}>{label}</a>\n'
 
 
 def search_link(prefix, page, indent, in_bar):
-    active = " is-active" if is_active(page, SEARCH) else ""
+    here = ' aria-current="page"' if page == SEARCH else ""
+    active = " is-active" if here else ""
     if in_bar:
         return (f'{indent}<a href="{prefix}{SEARCH}" class="nl-nav-search{active}" '
-                f'aria-label="Search the site">{SEARCH_SVG}</a>\n')
-    return f'{indent}<a href="{prefix}{SEARCH}" class="nl-nav-search-row{active}">{SEARCH_SVG}Search</a>\n'
+                f'aria-label="Search the site"{here}>{SEARCH_SVG}</a>\n')
+    return f'{indent}<a href="{prefix}{SEARCH}" class="nl-nav-search-row{active}"{here}>{SEARCH_SVG}Search</a>\n'
+
+
+def topic_panel(prefix, page, topic, here, i):
+    """A topic in the bar on a wide screen, and the panel it opens."""
+    shelves = topics.live_shelves(topic)
+    start = topic["start"]
+    out = [f'{i}<details class="nl-menu{" is-here" if here else ""}" name="nl-menu" data-menu="{topic["key"]}">\n',
+           f'{i}  <summary>{topic["label"]}</summary>\n',
+           f'{i}  <div class="nl-menu-panel"><div class="nl-menu-inner">\n',
+           f'{i}    <div class="nl-menu-top">\n',
+           link(prefix, page, start["page"], esc(start["label"]), i + "      ", "nl-menu-start"),
+           link(prefix, "", f'guides/#{topic["anchor"]}', topic["all"], i + "      ", "nl-menu-all"),
+           f'{i}    </div>\n',
+           f'{i}    <div class="nl-menu-cols{" nl-menu-cols-3" if len(shelves) > 4 else ""}">\n']
+    for shelf, pages in shelves:
+        shown = pages if len(pages) <= FULL else pages[:FEW]
+        out.append(f'{i}      <div><div class="nl-menu-h">{esc(shelf["name"])}</div><ul>\n')
+        for p in shown:
+            out.append(f'{i}        <li>{link(prefix, page, p["page"], esc(p["label"]), "").strip()}</li>\n')
+        if shown is not pages:
+            more = f'See all<span class="nl-sr">: {esc(shelf["name"])}</span>'
+            out.append(f'{i}        <li>{link(prefix, "", "guides/#" + shelf["id"], more, "", "nl-menu-more").strip()}</li>\n')
+        out.append(f"{i}      </ul></div>\n")
+    out.append(f"{i}    </div>\n{i}  </div></div>\n{i}</details>\n")
+    return "".join(out)
+
+
+def topic_links(prefix, page, topic, i, first=""):
+    """The starting page and the shelves, as the phone menu and the footer list them."""
+    start = topic["start"]
+    return link(prefix, page, start["page"], esc(start["label"]), i, first) + "".join(
+        link(prefix, "", f'guides/#{shelf["id"]}', esc(shelf["name"]), i) for shelf, _ in topics.live_shelves(topic))
 
 
 def fix_nav(html, page, prefix):
@@ -301,40 +328,49 @@ def fix_nav(html, page, prefix):
     line_start = html.rfind("\n", 0, m.start()) + 1
     indent = html[line_start:m.start()]
     cta = NAV_CTA.search(block)
-    i1, i2 = indent + "  ", indent + "    "
+    i1, i2, i3 = indent + "  ", indent + "    ", indent + "      "
+    page = topics.address_of(page)
+    at = topics.place_of(page)[0]
+    data = topics.load()
     out = ['<nav class="nl-nav-links">\n']
-    for href, label in NAV_LINKS:
-        out.append(link(prefix, page, href, label, i1))
+    out += [topic_panel(prefix, page, t, at is t, i1) for t in data["topics"]]
+    out.append(link(prefix, page, "who-helps/", data["local"]["label"], i1, plain=True))
     out.append(search_link(prefix, page, i1, in_bar=True))
+    out.append(link(prefix, page, "family/", "Family page", i1, plain=True))
     if cta:
         out.append(i1 + cta.group(0).strip() + "\n")
     out.append(i1 + '<details class="nl-nav-mobile">\n')
     out.append(i2 + f'<summary aria-label="Menu">{MENU_SVG}</summary>\n')
     out.append(i2 + '<div class="nl-nav-mobile-panel">\n')
     out.append(search_link(prefix, page, i2, in_bar=False))
-    for href, label in NAV_LINKS + MOBILE_ONLY:
-        out.append(link(prefix, page, href, label, i2))
+    for t in data["topics"]:
+        here = " is-here" if at is t else ""
+        out.append(f'{i2}<details class="nl-menu-row{here}" name="nl-menu-row" data-menu="{t["key"]}"{" open" if here else ""}>\n'
+                   f'{i3}<summary>{t["label"]}</summary>\n')
+        out.append(topic_links(prefix, page, t, i3, "nl-menu-first"))
+        out.append(link(prefix, "", f'guides/#{t["anchor"]}', t["all"], i3))
+        out.append(f"{i2}</details>\n")
+    out.append(link(prefix, page, "who-helps/", data["local"]["label"], i2))
+    out.append(link(prefix, page, "blog/", "Blog", i2))
+    out.append(link(prefix, page, "family/", "Your family page", i2))
     out.append(i2 + "</div>\n")
     out.append(i1 + "</details>\n")
     out.append(indent + "</nav>")
     return html[: m.start()] + "".join(out) + html[m.end():]
 
 
-def fix_footer(html, prefix):
+def fix_footer(html, page, prefix):
     m = FOOTER_COLS_RE.search(html)
     if not m:
         return html
     opening = m.group("open")
     indent = opening[: len(opening) - len(opening.lstrip())]
     c, h = indent + "  ", indent + "    "
-    lines = []
-    for col in FOOTER_COLS:
-        lines.append(c + '<div class="nl-footer-col">\n')
-        for heading, links in col:
-            lines.append(h + f'<div class="nl-footer-col-h">{heading}</div>\n')
-            for href, label in links:
-                lines.append(h + f'<a href="{prefix}{href}">{label}</a>\n')
-        lines.append(c + "</div>\n")
+    page = topics.address_of(page)
+    groups = [(t["label"], topic_links(prefix, page, t, h)) for t in topics.load()["topics"]]
+    groups.append(("NestLonger", "".join(link(prefix, page, href, label, h) for href, label in COMPANY)))
+    lines = [f'{c}<details class="nl-footer-col" open>\n{h}<summary class="nl-footer-col-h">{label}</summary>\n{links}{c}</details>\n'
+             for label, links in groups]
     fine = m.group("fine")
     fine_indent = fine[: len(fine) - len(fine.lstrip())]
     new = opening + "".join(lines).rstrip("\n") + m.group("close") + fine_indent + FINE + "\n"
@@ -413,13 +449,13 @@ def fix_sources(html):
 
 
 def fix_track(html):
-    """One TRACK block, just before </body>, after SOURCES on a page with numbered marks. Retry-safe."""
-    html = SOURCES_RE.sub("", TRACK_RE.sub("", html))
+    """MENU and one TRACK block, just before </body>, after SOURCES on a page with numbered marks. Retry-safe."""
+    html = MENU_RE.sub("", SOURCES_RE.sub("", TRACK_RE.sub("", html)))
     ends = list(BODY_END.finditer(html))
     if not ends:
         return html
     i = ends[-1].start()
-    return html[:i] + (SOURCES if '<sup><a href="#src-' in html else "") + TRACK + html[i:]
+    return html[:i] + (SOURCES if '<sup><a href="#src-' in html else "") + MENU + TRACK + html[i:]
 
 
 def pages():
@@ -444,7 +480,7 @@ def main():
             print(f"  skip (no Grab bars link): {path.relative_to(ROOT)}")
             continue
         page = path.relative_to(ROOT).as_posix()
-        new = fix_track(fix_sources(fix_end(fix_plan(fix_landmarks(fix_nav(fix_footer(html, prefix), page, prefix)), prefix), prefix)))
+        new = fix_track(fix_sources(fix_end(fix_plan(fix_landmarks(fix_nav(fix_footer(html, page, prefix), page, prefix)), prefix), prefix)))
         if new != html:
             path.write_text(new, encoding="utf-8")
             changed += 1

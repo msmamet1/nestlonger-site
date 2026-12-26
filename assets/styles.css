@@ -182,61 +182,6 @@ img { display: block; max-width: 100%; }
 .nl-wordmark span { color: var(--nl-sage); }
 /* 28px kept raw: brand mark, see .nl-wordmark. */
 .nl-wordmark-footer { font-size: 28px; }
-.nl-nav-links { display: flex; gap: 28px; align-items: center; }
-.nl-nav-links > a:not(.nl-btn) { font-size: var(--nl-type-small); color: var(--nl-mid); }
-.nl-nav-links > a:not(.nl-btn):hover { color: var(--nl-charcoal); }
-.nl-nav-links .nl-btn { white-space: nowrap; }
-.nl-nav-links > a:not(.nl-btn).is-active {
-  color: var(--nl-charcoal);
-  position: relative;
-}
-.nl-nav-links > a:not(.nl-btn).is-active::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; bottom: -19px;
-  height: 2px; background: var(--nl-sage);
-}
-
-/* ===== MOBILE NAV =====
-   Native <details>/<summary> disclosure. No JavaScript.
-   Hidden above 880px, where .nl-nav-links carries the same links inline.
-   The panel mirrors each page's own nav links, including is-active, so
-   per-page variations survive. */
-.nl-nav-mobile { display: none; position: relative; }
-.nl-nav-mobile > summary {
-  list-style: none;
-  display: flex; align-items: center; justify-content: center;
-  width: 40px; height: 40px;
-  border: 1px solid var(--nl-border);
-  border-radius: var(--nl-radius-s);
-  background: var(--nl-cream);
-  cursor: pointer;
-  color: var(--nl-charcoal);
-}
-.nl-nav-mobile > summary::-webkit-details-marker { display: none; }
-.nl-nav-mobile > summary::marker { content: ""; }
-.nl-nav-mobile > summary:focus-visible {
-  border-color: var(--nl-sage);
-  box-shadow: 0 0 0 3px var(--nl-sage-light);
-}
-.nl-nav-mobile[open] > summary { border-color: var(--nl-sage); color: var(--nl-sage); }
-.nl-nav-mobile-panel {
-  position: absolute; right: 0; top: calc(100% + 10px);
-  min-width: 210px; z-index: 60;
-  display: flex; flex-direction: column;
-  padding: 8px;
-  background: var(--nl-cream);
-  border: 1px solid var(--nl-border);
-  border-radius: var(--nl-radius-m);
-  box-shadow: var(--nl-shadow-card);
-}
-.nl-nav-mobile-panel a {
-  padding: 11px 12px;
-  font-size: var(--nl-type-small); color: var(--nl-charcoal);
-  border-radius: var(--nl-radius-s);
-}
-.nl-nav-mobile-panel a:hover { background: var(--nl-sage-light); }
-.nl-nav-mobile-panel a.is-active { color: var(--nl-sage); font-weight: 500; }
 
 /* ===== SKIP LINK =====
    design-pass piece 3: the first focusable element on every page, inserted by
@@ -496,9 +441,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   font-size: var(--nl-type-fine); color: var(--nl-light); line-height: 1.6;
   margin-top: 18px; max-width: 320px;
 }
-.nl-footer-cols {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
-}
+
 .nl-footer-col-h {
   font-size: var(--nl-type-eyebrow); font-weight: 600;
   color: var(--nl-cream);
@@ -1490,12 +1433,9 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   .nl-hero-form { display: none; }
   .nl-stats, .nl-steps, .nl-ins-grid { grid-template-columns: 1fr 1fr; }
   .nl-footer-inner { grid-template-columns: 1fr; gap: 32px; }
-  .nl-nav-links { gap: 14px; }
-  /* Inline text links give way to the disclosure menu; the CTA stays in the bar. */
-  .nl-nav-links > a:not(.nl-btn) { display: none; }
-  .nl-nav-mobile { display: block; }
+
   .nl-nav-inner { padding: 12px 24px; gap: 12px; }
-  .nl-nav-links { gap: 10px; }
+
   .nl-btn-sm { padding: 9px 13px; }
 
   .nl-home-photo { height: 240px; }
@@ -1574,12 +1514,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   .nl-nav-inner { gap: 8px; }
   /* 22px kept raw: brand mark, sized to the narrowest nav bar; see .nl-wordmark. */
   .nl-nav .nl-wordmark { font-size: 22px; flex-shrink: 0; }
-  .nl-nav-links { gap: 8px; min-width: 0; }
-  .nl-nav-links .nl-btn {
-    white-space: normal; text-align: center; line-height: 1.25;
-    padding: 9px 10px;
-  }
-  .nl-nav-mobile { flex-shrink: 0; }
+
   .nl-post-body table { font-size: var(--nl-type-small); }
   .nl-post-body th, .nl-post-body td { padding: 10px 8px; }
   .nl-post-body td sup, .nl-post-body th sup { font-size: var(--nl-type-fine); }
@@ -1720,14 +1655,6 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 
 /* --- Nav --- */
 .nl-nav-inner { padding: 16px var(--nl-page-pad); }
-.nl-nav-links { gap: 32px; }
-.nl-nav-links > a:not(.nl-btn) {
-  font-size: var(--nl-type-small); font-weight: 500; color: var(--nl-charcoal);
-  padding: 6px 0;
-}
-.nl-nav-links > a:not(.nl-btn):hover { color: var(--nl-sage); }
-.nl-nav-links > a:not(.nl-btn).is-active::after { bottom: -22px; }
-.nl-nav-links .nl-btn-sm { padding: 10px 18px; font-size: var(--nl-type-small); }
 
 /* --- Buttons --- */
 .nl-btn {
@@ -2012,7 +1939,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 /* --- Footer --- */
 .nl-footer { padding: 72px var(--nl-page-pad) 32px; }
 .nl-footer-inner { grid-template-columns: 1.2fr 3fr; gap: 64px; }
-.nl-footer-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
+
 .nl-footer-col a { font-size: var(--nl-type-small); padding: 5px 0; }
 .nl-footer-blurb { font-size: var(--nl-type-small); }
 .nl-footer-fine {
@@ -2030,7 +1957,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-ins-card .nl-icon { width: 40px; height: 40px; border-radius: var(--nl-radius-m); margin-bottom: 16px; }
 .nl-ins-card .nl-icon svg { width: 20px; height: 20px; }
 .nl-ins-name { font-size: var(--nl-type-h4); margin-bottom: 10px; }
-.nl-footer-col a + .nl-footer-col-h { margin-top: 22px; }
+
 @media (max-width: 880px) {
   .nl-trust .nl-hero-proof { padding: 14px var(--nl-page-pad-mobile); justify-content: flex-start; }
   .nl-ins-grid { grid-template-columns: 1fr; }
@@ -2042,12 +1969,12 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   .nl-trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nl-home-hero-inner { gap: 40px; }
   .nl-hero-stat-card { right: 16px; bottom: -72px; }
-  .nl-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
 }
 @media (max-width: 880px) {
   .nl-nav-inner { padding: 12px var(--nl-page-pad-mobile); }
-  .nl-nav-links { gap: 10px; }
-  .nl-nav-links .nl-btn-sm { padding: 9px 13px; }
+
+
   .nl-section { padding: var(--nl-section-pad-mobile) var(--nl-page-pad-mobile); }
   .nl-home-hero { padding: 20px var(--nl-page-pad-mobile) 56px; }
   .nl-home-hero-inner { grid-template-columns: 1fr; gap: 28px; }
@@ -2081,11 +2008,8 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   .nl-parts-grid, .nl-tools-grid, .nl-trust-grid { grid-template-columns: 1fr; }
   .nl-hero-actions .nl-btn { width: 100%; }
 
-  .nl-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
   .nl-footer-col a { overflow-wrap: anywhere; }
-}
-@media (max-width: 399px) {
-  .nl-footer-cols { grid-template-columns: 1fr; }
 }
 
 /* ===== START FLOW (/start/ and /start/plan/) ===== */
@@ -2244,27 +2168,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-email-cta > .nl-email-cta-inner > .nl-btn-primary:hover { background: var(--nl-sage-light); border-color: var(--nl-sage-light); }
 
 /* ===== SEARCH =====
-   The nav's search link (tools/sync-shared-links.py) and the results page at
-   /search/. The bar icon gives way to the first line of the menu on phones,
-   where the wordmark, the CTA and the menu button already fill the bar. */
-.nl-nav-links > a.nl-nav-search:not(.nl-btn) { display: inline-flex; padding: 9px; margin: 0 -9px; }
-.nl-nav-links > a.nl-nav-search:not(.nl-btn).is-active { color: var(--nl-sage); }
-.nl-nav-links > a.nl-nav-search:not(.nl-btn).is-active::after { display: none; }
-.nl-nav-mobile-panel .nl-nav-search-row {
-  display: flex; align-items: center; gap: 10px;
-  margin-bottom: 4px; border-bottom: 1px solid var(--nl-border);
-  border-radius: var(--nl-radius-s) var(--nl-radius-s) 0 0;
-}
-@media (max-width: 880px) {
-  .nl-nav-links > a.nl-nav-search:not(.nl-btn) { display: none; }
-}
-/* Between the menu breakpoint and the full measure the links wrapped to two lines. */
-@media (min-width: 881px) and (max-width: 1060px) {
-  .nl-nav-links { gap: 13px; }
-  .nl-nav-links > a { white-space: nowrap; }
-  .nl-nav-links > a:not(.nl-btn) { font-size: 0.875rem; }
-  .nl-nav-links .nl-btn-sm { padding: 10px 14px; }
-}
+   The results page at /search/. The search link in the header is under MENU. */
 .nl-search { padding: 56px var(--nl-page-pad) 88px; }
 .nl-search-inner { max-width: 720px; margin: 0 auto; }
 .nl-search-row { display: flex; gap: 12px; }
@@ -2514,11 +2418,7 @@ h1, h2, h3 { text-wrap: balance; }
   content: ""; flex: none; width: 46px; height: 32px; margin-right: 9px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 50'%3E%3Cpath fill='%23fff' d='M3 47V21.500L20.500 3 38 16.700V47z'/%3E%3Cpath fill='%23F4D27A' d='M43 20.600L69 41v6H43z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.nl-nav-links > a:not(.nl-btn), .nl-nav-links > a:not(.nl-btn):hover, .nl-nav-links > a:not(.nl-btn).is-active { color: white; }
-.nl-nav-links > a:not(.nl-btn):hover { text-decoration: underline; text-underline-offset: 6px; }
-.nl-nav-links > a:not(.nl-btn).is-active::after { background: var(--nl-porch); height: 3px; bottom: -6px; }
-.nl-nav-mobile > summary { width: 44px; height: 44px; background: transparent; border-color: transparent; color: white; }
-.nl-nav-mobile[open] > summary { border-color: var(--nl-porch); color: var(--nl-porch); }
+
 .nl-nav > .nl-nav-inner > a:focus-visible, .nl-nav-links > a:focus-visible, .nl-nav-mobile > summary:focus-visible,
 .nl-footer :focus-visible, .nl-hero-copy :focus-visible, .nl-home-hero :focus-visible, .nl-section-dark :focus-visible { outline: 2px solid var(--nl-porch); outline-offset: 2px; box-shadow: none; }
 
@@ -2596,10 +2496,7 @@ h1, h2, h3 { text-wrap: balance; }
   .nl-nav-inner { min-height: 65px; padding: 0 20px; }
   .nl-wordmark { font-size: 19px; }
   .nl-wordmark::before { width: 38px; height: 27px; margin-right: 7px; }
-  .nl-nav-links { gap: 4px; }
-  .nl-nav-links .nl-btn-sm { padding: 8px 12px; }
-  .nl-nav-mobile { margin-right: -10px; }
-  .nl-nav-mobile-panel { right: 10px; }
+
   .nl-hero { padding-top: 32px; }
   .nl-blog { padding-top: 0; }
   .nl-blog-inner > .nl-eyebrow:first-child { padding-top: 28px; }
@@ -2608,12 +2505,12 @@ h1, h2, h3 { text-wrap: balance; }
 }
 @media (max-width: 399px) {
   .nl-nav .nl-wordmark { font-size: 19px; }
-  .nl-nav-links .nl-btn { white-space: nowrap; }
+
 }
 @media (max-width: 359px) {
   .nl-nav .nl-wordmark::before { width: 30px; margin-right: 5px; }
   .nl-nav .nl-wordmark { font-size: 17px; }
-  .nl-nav-links .nl-btn-sm { padding: 8px 9px; font-size: var(--nl-type-fine); }
+
 }
 
 /* --- Homepage --- */
@@ -2702,6 +2599,98 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .nl-shelf[open] > summary::after, .nl-menu[open] > summary::after, .nl-menu-row[open] > summary::after, .nl-footer-col[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
 .nl-post-body .nl-shelf ul { list-style: none; margin: 0; padding: 0 0 16px 16px; }
+
+/* ===== MENU AND FOOTER GROUPS =====
+   Written on every page by tools/sync-shared-links.py from tools/topics.json. Each topic is a
+   <details>, so it opens with JavaScript off; the nl-menu script closes it again. From 1100px a
+   topic opens a panel under the bar; below that the topics are rows in the phone menu. */
+.nl-nav-links { display: flex; gap: 20px; align-items: center; }
+.nl-nav-links > a:not(.nl-btn), .nl-menu > summary {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px;
+  font-size: var(--nl-type-small); font-weight: 500; color: white; white-space: nowrap;
+}
+.nl-menu > summary { padding: 0 2px; cursor: pointer; list-style: none; }
+.nl-menu > summary::-webkit-details-marker, .nl-menu-row > summary::-webkit-details-marker,
+.nl-nav-mobile > summary::-webkit-details-marker, .nl-footer-col > summary::-webkit-details-marker { display: none; }
+.nl-menu > summary::after { width: 7px; height: 7px; margin-left: 8px; }
+.nl-nav-links > a:not(.nl-btn):hover, .nl-menu > summary:hover { text-decoration: underline; text-underline-offset: 6px; }
+.nl-nav-links > a:not(.nl-btn).is-active::before, .nl-menu.is-here > summary::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 3px; background: var(--nl-porch);
+}
+.nl-menu[open] > summary { color: var(--nl-porch); }
+.nl-menu.is-here > summary, .nl-nav-links > a.is-active:not(.nl-btn) { text-decoration: none; }
+.nl-nav-links > a.nl-nav-search { width: 44px; justify-content: center; margin: 0 -10px; }
+.nl-nav-links .nl-btn { white-space: nowrap; }
+.nl-nav-links .nl-btn-sm { padding: 10px 18px; font-size: var(--nl-type-small); }
+.nl-menu > summary:focus-visible { outline: 2px solid var(--nl-porch); outline-offset: 2px; }
+.nl-menu-panel {
+  position: absolute; left: 0; right: 0; top: 100%;
+  max-height: calc(100vh - 75px); overflow: auto; overscroll-behavior: contain;
+  background: var(--nl-cream); border-bottom: 1px solid var(--nl-border); box-shadow: var(--nl-shadow-lift);
+}
+.nl-menu-inner { max-width: calc(var(--nl-content-max) + 2 * var(--nl-page-pad)); margin: 0 auto; padding: 24px var(--nl-page-pad) 28px; }
+.nl-menu-top { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--nl-border); }
+.nl-menu-panel a { font-size: var(--nl-type-small); line-height: 1.35; color: var(--nl-charcoal); }
+.nl-menu-panel a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.nl-menu-panel .nl-menu-start { font-family: var(--nl-font-serif); font-size: var(--nl-type-h4); font-weight: 600; }
+.nl-menu-start::after { content: " \2192"; font-family: var(--nl-font-sans); }
+.nl-menu-panel .nl-menu-all { flex: none; font-weight: 500; color: var(--nl-sage); }
+.nl-menu-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 32px; padding-top: 18px; }
+.nl-menu-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nl-menu-h { font-size: var(--nl-type-small); font-weight: 600; margin-bottom: 4px; }
+.nl-menu-cols ul { list-style: none; }
+.nl-menu-cols li a { display: block; padding: 6px 0; color: var(--nl-mid); }
+.nl-menu-cols li a.nl-menu-more { font-weight: 500; color: var(--nl-sage); }
+.nl-menu-panel a[aria-current], .nl-menu-cols li a[aria-current], .nl-nav-mobile-panel a[aria-current] { font-weight: 600; color: var(--nl-sage); }
+
+.nl-nav-mobile { display: none; }
+.nl-nav-mobile > summary {
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  border: 1px solid transparent; border-radius: var(--nl-radius-s); color: white; cursor: pointer; list-style: none;
+}
+.nl-nav-mobile[open] > summary { border-color: var(--nl-porch); color: var(--nl-porch); }
+.nl-nav-mobile-panel {
+  position: absolute; left: 0; right: 0; top: 100%; padding: 4px var(--nl-page-pad) 24px;
+  max-height: calc(100vh - 65px); max-height: calc(100dvh - 65px); overflow: auto; overscroll-behavior: contain;
+  background: var(--nl-cream); box-shadow: var(--nl-shadow-lift);
+}
+.nl-nav-mobile-panel > a, .nl-menu-row > summary {
+  display: flex; align-items: center; min-height: 50px;
+  border-bottom: 1px solid var(--nl-border); font-size: var(--nl-type-body); color: var(--nl-charcoal);
+}
+.nl-nav-mobile-panel > .nl-nav-search-row { gap: 10px; }
+.nl-menu-row > summary { justify-content: space-between; padding-right: 6px; cursor: pointer; list-style: none; }
+.nl-menu-row[open] { padding-bottom: 8px; border-bottom: 1px solid var(--nl-border); }
+.nl-menu-row[open] > summary { border-bottom: 0; }
+.nl-menu-row[open] > summary, .nl-menu-row.is-here > summary { font-weight: 600; color: var(--nl-sage); }
+.nl-menu-row > a { display: flex; align-items: center; min-height: 44px; padding-left: 16px; font-size: var(--nl-type-body); line-height: 1.35; color: var(--nl-mid); }
+.nl-menu-row > .nl-menu-first { font-weight: 500; color: var(--nl-charcoal); }
+
+.nl-footer-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+.nl-footer-col > summary { display: block; pointer-events: none; list-style: none; }
+.nl-footer-col > summary::after { display: none; }
+
+@media (max-width: 1099px) {
+  html:has(.nl-nav-mobile[open]) { overflow: hidden; } /* the menu scrolls, the page behind it does not */
+  .nl-nav-inner { min-height: 65px; }
+  .nl-nav-links { gap: 4px; }
+  .nl-nav-links > a:not(.nl-btn), .nl-menu { display: none; }
+  .nl-nav-mobile { display: block; margin-right: -10px; }
+  .nl-nav-links .nl-btn-sm { padding: 8px 12px; }
+}
+@media (min-width: 1100px) and (max-width: 1199px) { .nl-nav-links { gap: 13px; } .nl-menu > summary::after { margin-left: 6px; } }
+@media (min-width: 1240px) { .nl-nav-links { gap: 26px; } }
+@media (max-width: 880px) { .nl-nav-mobile-panel { padding-left: var(--nl-page-pad-mobile); padding-right: var(--nl-page-pad-mobile); } }
+@media (max-width: 620px) {
+  .nl-footer-inner { padding-bottom: 24px; }
+  .nl-footer-cols { display: block; }
+  .nl-footer-col { border-bottom: 1px solid rgba(220, 235, 216, 0.2); }
+  .nl-footer-col > summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin: 0; padding-right: 6px; cursor: pointer; pointer-events: auto; font-size: var(--nl-type-body); font-weight: 500; }
+  .nl-footer-col > summary::after { display: block; }
+  .nl-footer-col a { display: flex; align-items: center; min-height: 44px; padding: 4px 0 4px 16px; line-height: 1.35; }
+  .nl-footer-col[open] { padding-bottom: 8px; }
+}
+@media (max-width: 359px) { .nl-nav-links .nl-btn-sm { padding: 8px 9px; font-size: var(--nl-type-fine); } }
 
 /* ===== PRINT =====
    Paper gets the page itself: no menus, buttons or bands. A plan prints with every step

@@ -43,7 +43,7 @@ What it checks
 --------------
 - The homepage references the CSS fingerprint that is committed right now, which
   proves the HTML the pipeline produced is actually being served.
-- The homepage and every content page carry the "Blog" nav link.
+- The homepage and every content page carry the "Blog" link of the phone menu and the footer.
 - /blog/ returns 200, is not noindexed, and shows the Blog nav.
 - The live stylesheet at the committed ?v= hash returns 200 and contains the
   markers this version added, proving the new CSS deployed.
@@ -79,7 +79,7 @@ NOINDEX = re.compile(
 )
 CSSV = re.compile(r"styles\.css\?v=([0-9a-f]+)")
 
-# Top-level served pages that must carry the Blog nav link.
+# Top-level served pages that must carry the Blog link.
 CONTENT_PAGES = [
     "index.html", "grab-bars.html", "adus.html", "partners.html",
     "about.html", "privacy.html", "start/", "partner-apply.html",

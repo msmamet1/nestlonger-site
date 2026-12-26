@@ -90,17 +90,17 @@ Specs live in `msmamet1/nestlonger` at `product/specs/`, written by Donny (`prod
 
 **Site search.** `/search/` (noindex) searches `search/index.json` in the browser. `tools/build-search.py` writes that file, run last by `build-sitemap.py`: one entry per page, per closed question and per section with an id, staged pages included, so a new page is searchable with nothing to add. What a visitor types is kept after the `#` in the address and is never sent to GA4. `POST /api/search` stores each finished search in D1 `searches`: the words, whether anything was found, the result opened and the day, nothing about who searched. The search and privacy pages say so; change them together. When readers use another name for something the site covers, add it to the `SAME` list in `search/index.html`.
 
-**Shared links.** `tools/sync-shared-links.py` keeps the product links in the nav and the footer "Verticals" column the same on every page, including `tools/blog-post.tmpl.html` and the generated pages, keeping each page's path prefix. To add a product page to every footer, add it to `VERTICALS` in that script; to add it to the nav, extend `NAV_AFTER_GRAB_BARS`. Running a generator alone leaves its pages without the synced links until the next `build-sitemap.py`. Any other change to a shared block still means editing every page.
+**The menu, the footer and Browse by topic.** `tools/topics.json` gives every page one place: five topics (House, Care, Money, Paperwork, Tools) and their shelves, plus Local help. `tools/sync-shared-links.py` writes the header menu, the phone menu and the footer from it on every page, including `tools/blog-post.tmpl.html` and the generated pages, keeping each page's path prefix; `tools/build-guides.py` writes `/guides/`. To put a page in the menu, give it a shelf there; never edit a menu by hand. Only live pages are linked, and the menu shows no counts, because a changed menu rewrites every page (`tools/indexnow.py` leaves such pages out). A topic is a `<details>`, so it opens with JavaScript off; the `nl-menu` script closes it and sends `menu_<topic>` or `menu_open`. The bar shows from 1,100 px, the phone menu below that. Running a generator alone leaves its pages without the synced menu until the next `build-sitemap.py`. Any other change to a shared block still means editing every page.
 
 **Read next and On this page.** `tools/build-read-next.py` writes the three "Read next" links at the end of every page from `tools/read-next.json`, and `tools/build-on-this-page.py` writes the jump list on long pages from `tools/on-this-page.json`; `build-sitemap.py` runs both. A new page needs an entry in the first file (released pages only as targets) and, when it is long, in the second. A block added to every page is hidden in the `@media print` rule of `assets/styles.css`, or it prints with every sheet.
 
 **The shared blocks are not byte-identical**, so blind find-and-replace across pages will corrupt them. Per-page variations to preserve:
 
 - nav CTA target and label (`Get a free plan` → `start/?src=<page>`, with topic labels on service page body buttons; `get-matched.html` only redirects to `/start/` since 2026-12-04, except partners → `Apply to join` → `partner-apply.html`); form pages have no nav CTA at all
-- `class="is-active"` on the nav link matching the current page — **in two places**, the inline bar link and the mobile disclosure panel link
+- the marks for where the reader is: `is-here` on the topic, in the bar and in the phone menu, and `aria-current="page"` on the page's own link
 - `404.html` uses root-absolute paths (`/adus.html`, `/assets/styles.css`); all other pages use relative paths (`adus.html`); `blog/` uses `../`
 
-**Mobile nav** is a native `<details class="nl-nav-mobile">` disclosure inside `.nl-nav-links`, shown only below 880px. No JavaScript. Because the panel's links are nested inside `.nl-nav-links`, every rule targeting the inline bar links is scoped with `>` (`.nl-nav-links > a:not(.nl-btn)`). Dropping that combinator makes the mobile rule `display: none` hide the panel's own links, and the menu opens as an empty box.
+**Mobile nav** is a native `<details class="nl-nav-mobile">` disclosure inside `.nl-nav-links`, shown below 1,100px. Because its links are nested inside `.nl-nav-links`, every rule targeting the inline bar links is scoped with `>` (`.nl-nav-links > a:not(.nl-btn)`). Dropping that combinator makes the mobile rule `display: none` hide the panel's own links, and the menu opens as an empty box. All menu and footer group rules are in the `MENU AND FOOTER GROUPS` section of the stylesheet.
 
 **Lead capture uses no third-party form service.** Three native HTML forms post same-origin to `/api/*`, handled by a Cloudflare Worker (`nestlonger-forms`) that writes to a D1 database (`nestlonger-leads`) and answers with a 303 to `thanks.html`. No JS is needed to submit. Worker source is in `worker/`; see README "Lead capture → The backend" for the deploy and query commands.
 
@@ -167,11 +167,10 @@ This rule exists because three consecutive specs each removed the same class of 
 ## When adding or renaming a page
 
 1. Run `python3 tools/build-sitemap.py` — **never hand-edit `sitemap.xml`**. It discovers pages from the filesystem and skips anything with a `noindex` meta tag.
-2. Add the nav/footer link to every other page through `tools/sync-shared-links.py` (see Architecture), not by hand
+2. Put the page on one shelf in `tools/topics.json` (a blog post: the `shelf` line in its front matter). The menu, the footer and `/guides/` are written from it, and `site-lint.py` fails on a page that is missing, listed twice or gone
 3. Pick a `?src=` value for its CTAs
 4. Set canonical, OG, and Twitter meta to the `https://www.nestlonger.com/…` absolute URL
-5. Put the page on one shelf in `tools/topics.json` (a blog post: the `shelf` line in its front matter). `/guides/`, Browse by topic, is written from it, and `site-lint.py` fails on a page that is missing, listed twice or gone
-6. Reference the shared schema `@id`s rather than redeclaring the Organization
+5. Reference the shared schema `@id`s rather than redeclaring the Organization
 
 Blog posts are generated from markdown, not hand-authored HTML. Commit one file, `blog/_posts/<slug>.md` (YAML front matter plus a markdown body), and nothing else; on push, CI runs `tools/build-blog.py` to render `blog/<slug>.html` from `tools/blog-post.tmpl.html`, rewrite the post list and Blog JSON-LD on `blog/index.html`, and update the blog section of `llms.txt`, then the sitemap and fingerprint scripts run and the bot commits the result. The full field table and the validation rules are in README, "Adding a blog post". A future-dated post renders with `noindex` and stays out of the index, `llms.txt`, and the sitemap until its date passes, so drafts can be committed ahead of time. Preview locally with `pip install markdown` then `python3 tools/build-blog.py`.
 
