@@ -129,12 +129,12 @@ Those requirements take hold through the regulations, on a timeline the law sets
   <p class="nl-post-figure-title">When Massachusetts home care licensing arrives, under Chapter 180</p>
   <svg viewBox="0 0 340 462" role="img" aria-label="A timeline. Chapter 180 approved August 6, 2026. Within 60 days of the effective date, the oversight council is named. Within 180 days, temporary licenses for agencies under contract with an Aging Services Access Point or MassHealth. Within 1 year, the licensing regulations. No later than 1 year after the regulations, the date by which every home care agency must be licensed.">
     <style>
-      .hcx-b{fill:#FDFAF5;stroke:#DDD8CE;stroke-width:1}
-      .hcx-h{fill:#EAF0E8;stroke:#4A6741;stroke-width:1}
-      .hcx-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#2C2C2A}
-      .hcx-th{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#4A6741}
-      .hcx-l{stroke:#C4763A;stroke-width:2}
-      .hcx-d{fill:#C4763A}
+      .hcx-b{fill:#FFFFFF;stroke:#C9D6C9;stroke-width:1}
+      .hcx-h{fill:#DCEBD8;stroke:#123B2B;stroke-width:1}
+      .hcx-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#12291F}
+      .hcx-th{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#123B2B}
+      .hcx-l{stroke:#D9A52E;stroke-width:2}
+      .hcx-d{fill:#D9A52E}
     </style>
     <rect class="hcx-l" x="27" y="40" width="2" height="372"/>
     <circle class="hcx-d" cx="28" cy="40" r="7"/>

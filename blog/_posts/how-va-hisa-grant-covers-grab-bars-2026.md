@@ -290,23 +290,23 @@ The rules set four deadlines. Three are the VA’s. One is yours.
   <p class="nl-post-figure-title">The HISA clock, once the application is complete</p>
   <svg viewBox="0 0 296 372" role="img" aria-label="Four deadlines in order. The VA decides within 30 days of a complete application. If you asked for an advance, the VA pays half within 30 days of approval. You send the final payment request within 60 days of the advance, or of approval if there was no advance. The VA decides on the final payment within 30 days, or within 30 days of its inspection.">
     <style>
-      .hs-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#2C2C2A}
-      .hs-h{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;fill:#2C2C2A}
+      .hs-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#12291F}
+      .hs-h{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;fill:#12291F}
       .hs-n{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;fill:#FFFFFF}
     </style>
-    <line x1="26" y1="30" x2="26" y2="318" stroke="#D9D3C7" stroke-width="2"/>
-    <circle cx="26" cy="30" r="22" fill="#4A6741"/><text class="hs-n" x="26" y="35" text-anchor="middle">30</text>
+    <line x1="26" y1="30" x2="26" y2="318" stroke="#C9D6C9" stroke-width="2"/>
+    <circle cx="26" cy="30" r="22" fill="#123B2B"/><text class="hs-n" x="26" y="35" text-anchor="middle">30</text>
     <text class="hs-h" x="62" y="25">The VA decides</text>
     <text class="hs-t" x="62" y="44">Days from a complete application</text>
-    <circle cx="26" cy="126" r="22" fill="#4A6741"/><text class="hs-n" x="26" y="131" text-anchor="middle">30</text>
+    <circle cx="26" cy="126" r="22" fill="#123B2B"/><text class="hs-n" x="26" y="131" text-anchor="middle">30</text>
     <text class="hs-h" x="62" y="121">The VA sends the advance</text>
     <text class="hs-t" x="62" y="140">Days from approval, if you asked.</text>
     <text class="hs-t" x="62" y="158">Half of the approved amount</text>
-    <circle cx="26" cy="222" r="22" fill="#A85C28"/><text class="hs-n" x="26" y="227" text-anchor="middle">60</text>
+    <circle cx="26" cy="222" r="22" fill="#1D6B49"/><text class="hs-n" x="26" y="227" text-anchor="middle">60</text>
     <text class="hs-h" x="62" y="217">You ask for the final payment</text>
     <text class="hs-t" x="62" y="236">Days from the advance, or from</text>
     <text class="hs-t" x="62" y="254">approval if there was none</text>
-    <circle cx="26" cy="318" r="22" fill="#4A6741"/><text class="hs-n" x="26" y="323" text-anchor="middle">30</text>
+    <circle cx="26" cy="318" r="22" fill="#123B2B"/><text class="hs-n" x="26" y="323" text-anchor="middle">30</text>
     <text class="hs-h" x="62" y="313">The VA decides on final payment</text>
     <text class="hs-t" x="62" y="332">Days from your request, or from</text>
     <text class="hs-t" x="62" y="350">its inspection if it does one</text>

@@ -129,12 +129,12 @@ Jacuzzi says a price comes [only after a home visit](https://www.jacuzzi.com/en-
   <p class="nl-post-figure-title">The prices we could find</p>
   <svg viewBox="0 0 300 300" role="img" aria-label="Price ranges. A Jacuzzi dealer in the South and Midwest: walk-in shower 11,000 to 22,000 dollars and up, tub replacement 11,000 to 20,000 dollars and up. Two New England customers: about 19,000 and 22,000 dollars. Boston permits for similar showers by another installer: 12,454 to 19,981 dollars, middle value 15,177.">
     <style>
-      .jbr-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#2C2C2A}
-      .jbr-h{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#4A6741}
-      .jbr-r{fill:#EDE8DF}
-      .jbr-a{fill:#4A6741}
-      .jbr-b{fill:#C4763A}
-      .jbr-m{fill:#2C2C2A}
+      .jbr-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#12291F}
+      .jbr-h{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#123B2B}
+      .jbr-r{fill:#E3EBE2}
+      .jbr-a{fill:#123B2B}
+      .jbr-b{fill:#D9A52E}
+      .jbr-m{fill:#12291F}
     </style>
     <text class="jbr-h" x="4" y="16">Jacuzzi dealer, South and Midwest</text>
     <text class="jbr-t" x="4" y="38">Walk-in shower: $11,000 to $22,000+</text>

@@ -176,13 +176,13 @@ The MedReady machines and the MedSmart Voice hold 28 doses in a ring. You sort t
   <p class="nl-post-figure-title">How long 28 compartments last</p>
   <svg viewBox="0 0 300 216" role="img" aria-label="Bar chart. One dose time a day: refill every 28 days. Two: every 14 days. Three: every 9 days. Four: every 7 days.">
     <style>
-      .apd-t{font-family:'DM Sans',sans-serif;font-size:14px;fill:#2C2C2A}
-      .apd-v{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;fill:#2C2C2A}
+      .apd-t{font-family:'DM Sans',sans-serif;font-size:14px;fill:#12291F}
+      .apd-v{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;fill:#12291F}
     </style>
-    <text class="apd-t" x="2" y="16">1 dose time a day</text><rect x="2" y="23" width="224" height="16" rx="3" fill="#4A6741"/><text class="apd-v" x="234" y="36">28 days</text>
-    <text class="apd-t" x="2" y="70">2 dose times a day</text><rect x="2" y="77" width="112" height="16" rx="3" fill="#4A6741"/><text class="apd-v" x="122" y="90">14 days</text>
-    <text class="apd-t" x="2" y="124">3 dose times a day</text><rect x="2" y="131" width="72" height="16" rx="3" fill="#C4763A"/><text class="apd-v" x="82" y="144">9 days</text>
-    <text class="apd-t" x="2" y="178">4 dose times a day</text><rect x="2" y="185" width="56" height="16" rx="3" fill="#C4763A"/><text class="apd-v" x="66" y="198">7 days</text>
+    <text class="apd-t" x="2" y="16">1 dose time a day</text><rect x="2" y="23" width="224" height="16" rx="3" fill="#123B2B"/><text class="apd-v" x="234" y="36">28 days</text>
+    <text class="apd-t" x="2" y="70">2 dose times a day</text><rect x="2" y="77" width="112" height="16" rx="3" fill="#123B2B"/><text class="apd-v" x="122" y="90">14 days</text>
+    <text class="apd-t" x="2" y="124">3 dose times a day</text><rect x="2" y="131" width="72" height="16" rx="3" fill="#D9A52E"/><text class="apd-v" x="82" y="144">9 days</text>
+    <text class="apd-t" x="2" y="178">4 dose times a day</text><rect x="2" y="185" width="56" height="16" rx="3" fill="#D9A52E"/><text class="apd-v" x="66" y="198">7 days</text>
   </svg>
   <figcaption>Refill schedule from <a href="https://www.epill.com/medsmart-voice.html">e-pill’s MedSmart Voice page</a>, read December 26, 2026. MedReady’s tray also has 28 compartments.</figcaption>
 </figure>

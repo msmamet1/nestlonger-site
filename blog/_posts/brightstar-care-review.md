@@ -129,11 +129,11 @@ The Concord office says you get a price [at a free consultation](https://www.bri
   <p class="nl-post-figure-title">An aide’s hourly price, next to the state’s middle price</p>
   <svg viewBox="0 0 300 268" role="img" aria-label="Hourly prices for an aide. Pennsylvania: BrightStar customers 34 to 40 dollars, state median 34. Florida: 36 to 38 dollars, state median 32. Arizona: 39 to 43 dollars, state median 38. Massachusetts: no BrightStar price found, state median 40.">
     <style>
-      .bsc-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#2C2C2A}
-      .bsc-h{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#4A6741}
-      .bsc-r{fill:#EDE8DF}
-      .bsc-a{fill:#4A6741}
-      .bsc-m{fill:#C4763A}
+      .bsc-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#12291F}
+      .bsc-h{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#123B2B}
+      .bsc-r{fill:#E3EBE2}
+      .bsc-a{fill:#123B2B}
+      .bsc-m{fill:#D9A52E}
     </style>
     <text class="bsc-h" x="4" y="16">Pennsylvania</text>
     <text class="bsc-t" x="296" y="16" text-anchor="end">$34 to $40, middle $34</text>
