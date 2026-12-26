@@ -26,6 +26,8 @@
     .nl-fam-list > li:focus { outline: none; }
     .nl-fam-find .nl-fam-list { margin-bottom: var(--nl-space-m); }
     .nl-fam-hits > .nl-fam-h:first-child { margin-top: 0; }
+    /* Never display: none, or a screen reader misses the first words put in it. */
+    .nl-fam-say:empty { display: block; min-height: 0; margin: 0; }
     .nl-fam-find .nl-fam-list > li { padding: 0; }
     .nl-fam-hit { display: block; width: 100%; min-height: 44px; padding: var(--nl-space-m) 0; background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
     .nl-fam-hit > span { display: block; overflow-wrap: anywhere; }
@@ -201,9 +203,125 @@
     var round = null;                   // going through the list: the to-dos it started with, where it is, and what changed
     var me = null, F = null;            // what the server last said, and the page open now
     var tab = 'todo', open = 0, form = ''; // the tab, the to-do that is open, the form that is open
-    // What is typed and not saved yet, by page. Only in this tab: never stored, gone at sign-out.
+    // What is typed and not saved yet, by page. Only in this tab, and gone at sign-out.
     var drafts = {};
-    function draft() { return drafts[F.id] = drafts[F.id] || { note: '', kinds: {}, list: { words: '', phase: 'now', owner: '', off: {} }, find: '', older: 20 }; }
+    function draft() { return drafts[F.id] = drafts[F.id] || { note: '', kinds: {}, list: { words: '', phase: 'now', owner: '', off: {} }, find: '', older: 20, boxes: {} }; }
+    // The forms without a store of their own: each one's changed boxes by place, and where the form is.
+    function bag(name) { return name === 'start' ? drafts.start = drafts.start || {} : draft().boxes; }
+    function wipe(name) { if (F || name === 'start') delete bag(name)[name]; }
+    function remember(name, f) {
+      var d = bag(name), was = d[name], at = { tab: tab, form: name.indexOf('note to') ? form : '', open: open };
+      var boxes = [].filter.call(f.querySelectorAll('input, select, textarea'), function (x) { return x.type !== 'checkbox'; }), first = boxes.map(function (x) { return x.value; });
+      boxes.forEach(function (x, i) {
+        if (!was || !(i in was.v)) return;
+        x.value = was.v[i];
+        if (x.value !== was.v[i]) x.value = first[i]; // a choice that is gone
+      });
+      boxes.forEach(function (x) { if (x.tagName === 'SELECT' && was) x.dispatchEvent(new Event('change')); });
+      function keep() {
+        var v = {}, words = false;
+        boxes.forEach(function (x, i) {
+          if (x.value === first[i]) return;
+          v[i] = x.value;
+          if (x.tagName !== 'SELECT' && x.type !== 'date' && x.value.trim()) words = true;
+        });
+        if (Object.keys(v).length) d[name] = Object.assign({ v: v, words: words }, at); else delete d[name];
+      }
+      ['input', 'change'].forEach(function (e) { f.addEventListener(e, keep); });
+    }
+    // Where unsaved words are: [page, tab, form, the to-do that is open].
+    function unsaved() {
+      var out = [];
+      Object.keys(drafts).forEach(function (id) {
+        var d = drafts[id];
+        if (id === '0') return; // the example
+        if (id === 'start') { if (d.start && d.start.words) out.push([0]); return; }
+        id = Number(id);
+        if (d.note.trim()) out.push([id, 'notes', '']);
+        if (d.left) out.push([id, 'notes', 'left']);
+        Object.keys(d.kinds).forEach(function (k) { if (d.kinds[k].a.concat(d.kinds[k].next).some(function (x) { return x && x.trim(); })) out.push([id, 'notes', 'kind ' + k]); });
+        if (d.list.words.trim()) out.push([id, 'todo', 'list']);
+        Object.keys(d.boxes).forEach(function (k) {
+          var b = d.boxes[k], m = /(\d+)$/.exec(k), all = F && F.id === id && m && (/^person/.test(k) ? F.people : /^change/.test(k) ? F.notes : F.tasks);
+          if (all && !all.some(function (x) { return x.id === Number(m[1]); })) return void delete d.boxes[k]; // what it was about is gone
+          if (b.words) out.push([id, b.tab, b.form, b.open]);
+        });
+      });
+      if (look && look.note !== undefined && look.note !== look.words) out.push([look.family, 'todo', '']);
+      if (round && round.note !== undefined && F && F.id === round.family && round.note !== roundNote()) out.push([round.family, 'todo', '']);
+      return out;
+    }
+    // Back to a tab: its form is open again when it holds unsaved words.
+    function toTab(t) {
+      var d = draft(), had, all;
+      d.at = d.at || {}; d.at[tab] = form;
+      tab = t; form = '';
+      all = unsaved().filter(function (x) { return x[0] === F.id && x[1] === t; });
+      if (!all.length || t === 'todo' && (look || round)) return;
+      had = all.filter(function (x) { return x[2] === (d.at[t] || '') && (!x[3] || x[2] === 'task' || x[3] === open); })[0] || all[0];
+      form = had[2]; if (had[3]) open = had[3];
+    }
+    // Signed out by the clock, not by the button: the words wait in this browser tab for the same person.
+    var KEPT = 'nl_family_kept', talk = window.BroadcastChannel ? new BroadcastChannel('nl_family') : null, asking = false;
+    function kept() { try { return JSON.parse(sessionStorage.getItem(KEPT)); } catch (e) { return null; } }
+    function forget() { try { sessionStorage.removeItem(KEPT); } catch (e) {} }
+    function same(a, b) { return !!a && !!b && a.toLowerCase() === b.toLowerCase(); }
+    function keepAll() {
+      if (!me || demo || !unsaved().length) return;
+      try { sessionStorage.setItem(KEPT, JSON.stringify({ email: me.email, family: F ? F.id : 0, tab: tab, form: form, open: open, drafts: drafts, look: look, round: round })); } catch (e) {}
+    }
+    function giveBack(k) {
+      forget();
+      drafts = k.drafts; look = k.look; round = k.round;
+      if (!k.family || !me.families.some(function (x) { return x.id === k.family; })) return show(me);
+      tab = k.tab; form = k.form; open = k.open;
+      if (F && F.id === k.family) show(me); else load(k.family);
+    }
+    // The emailed link can open in another tab. That one asks, and the tab that holds the words answers the same person only.
+    if (talk) talk.onmessage = function (e) {
+      var m = e.data || {}, k = kept();
+      if (m.out && !me && k && same(k.email, m.out)) { forget(); if (!token) signIn(); }
+      if (m.ask && !me && k && same(k.email, m.ask)) talk.postMessage({ give: k });
+      if (m.give && asking && me && !demo && same(me.email, m.give.email) && !unsaved().length) { asking = false; talk.postMessage({ got: m.give.email }); giveBack(m.give); }
+      if (m.got && !me && k && same(k.email, m.got)) { forget(); if (!token) signIn(); }
+    };
+    // A phone number or an email address is not leaving the page.
+    var calling = 0;
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]')) calling = Date.now(); }, true);
+    window.addEventListener('beforeunload', function (e) {
+      if (demo || !me || Date.now() - calling < 1000 || !unsaved().length) return;
+      e.preventDefault(); e.returnValue = '';
+    });
+
+    // ---------- the keyboard's place ----------
+    // Drawing makes every control new. A place is found again by its item (a to-do, a person, a note) and its own words.
+    var place = null, opener = null;
+    var CONTROLS = 'a[href], button, input, select, textarea, summary';
+    function nameOf(x) { return x.tagName + '|' + (x.getAttribute('aria-label') || (x.labels && x.labels[0] ? x.labels[0].textContent : x.tagName === 'SUMMARY' ? (x.querySelector('.nl-fam-title') || x).textContent.replace(/\(\d+\)$/, '') : x.textContent)); }
+    function controls(root) { return [].slice.call(root.querySelectorAll(CONTROLS)); }
+    function spot(x) {
+      if (!x || !app.contains(x) || x === app) return null;
+      var at = [], n = x, name = nameOf(x), heads = [].filter.call(app.querySelectorAll('h2'), function (h) { return h.compareDocumentPosition(x) & 4; });
+      while ((n = n.parentNode.closest('[data-at]'))) at.push([n.getAttribute('data-at'), controls(n).indexOf(x)]);
+      var twins = controls(app).filter(function (c) { return nameOf(c) === name && (!at.length || c.closest('[data-at="' + at[0][0] + '"]')); });
+      return { at: at, name: name, nth: twins.indexOf(x), head: heads.length ? heads[heads.length - 1].textContent.replace(/ \(\d+\)$/, '') : '', form: !!x.closest('.nl-fam-form'), opener: opener };
+    }
+    function take(x) { if (!x) return false; x.focus({ preventScroll: true }); return document.activeElement === x; }
+    function find(p) {
+      var root = p.at.length ? app.querySelector('[data-at="' + p.at[0][0] + '"]') : app;
+      var twins = root ? controls(root).filter(function (c) { return nameOf(c) === p.name; }) : [];
+      return take(twins[Math.min(p.nth, twins.length - 1)]);
+    }
+    function putBack(p) {
+      if (find(p) || p.form && p.opener && find(p.opener)) return;
+      if (p.at.some(function (a) {
+        var root = app.querySelector('[data-at="' + a[0] + '"]'), all = root ? controls(root) : [];
+        return all.length && take(all[Math.min(a[1], all.length - 1)]);
+      })) return;
+      var h = [].filter.call(app.querySelectorAll('h2'), function (x) { return x.textContent.replace(/ \(\d+\)$/, '') === p.head; })[0] || app.querySelector('.nl-fam-tabs [aria-current]');
+      if (h && h.tagName === 'H2') h.setAttribute('tabindex', '-1');
+      take(h);
+    }
 
     function el(tag, attrs, kids) {
       var n = document.createElement(tag);
@@ -253,6 +371,8 @@
 
     // The example page draws a made-up family. Nothing may be sent from it, and this is the one place that sends.
     function call(route, body) {
+      // A button that is off while its request is out loses the keyboard, so its place is noted first.
+      place = spot(document.activeElement) || place;
       if (demo) return Promise.resolve({ example: true, error: 'This is an example, so that isn’t saved.' });
       return fetch('/api/family/' + route, body === undefined ? { credentials: 'same-origin' }
         : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -261,7 +381,9 @@
     var hush;
     // Good news clears itself, so it never sits on top of the page. A problem stays.
     function tell(text, bad, btn) {
-      clearTimeout(hush); say.textContent = text || ''; say.classList.toggle('is-good', !bad);
+      clearTimeout(hush); say.classList.toggle('is-good', !bad); say.textContent = '';
+      // A new piece each time, so the same words twice are read out twice.
+      if (text) say.appendChild(el('span', { text: text }));
       if (btn) { say.appendChild(document.createTextNode(' ')); say.appendChild(btn); }
       // With a button in it, it stays long enough to read and press.
       if (text && !bad) hush = setTimeout(function () { say.textContent = ''; }, btn ? 15000 : 6000);
@@ -276,7 +398,7 @@
         if (r.signed_out) return signIn(r.error);
         // Drawn again, so a box that was changed shows what it had.
         if (r.example) { tell(r.error); return draw(); }
-        if (r.error) { if (btn) btn.disabled = false; tell(r.error, true); return; }
+        if (r.error) { if (btn) { btn.disabled = false; if (document.activeElement === document.body && place) btn.focus({ preventScroll: true }); } place = null; tell(r.error, true); return; }
         // done can answer with a later promise, when more is sent before the page is shown.
         return Promise.resolve(done && done(r)).then(function (later) {
           if (btn) btn.disabled = false;
@@ -298,12 +420,15 @@
       }
       return Promise.resolve().then(next).catch(function () { return { n: n, last: last, error: OOPS }; });
     }
-    function formOf(kids, send) {
-      return el('form', { 'class': 'nl-fam-form', on: { submit: function (e) { e.preventDefault(); send(e.target.querySelector('[type=submit]')); } } }, kids);
+    // A form with a name keeps what is typed in it until it is saved or cancelled.
+    function formOf(kids, send, name) {
+      var f = el('form', { 'class': 'nl-fam-form', on: { submit: function (e) { e.preventDefault(); send(e.target.querySelector('[type=submit]')); } } }, kids);
+      if (name && !demo) remember(name, f);
+      return f;
     }
     function submit(text) { return el('button', { type: 'submit', 'class': 'nl-btn nl-btn-primary', text: text }); }
-    function cancel() { return button('Cancel', function () { form = ''; draw(); }, 'nl-link-btn'); }
-    function openForm(name) { form = name; draw(); var f = app.querySelector('.nl-fam-form input, .nl-fam-form textarea'); if (f) f.focus(); }
+    function cancel(name) { return button('Cancel', function () { if (name) wipe(name); form = ''; draw(); }, 'nl-link-btn'); }
+    function openForm(name) { opener = spot(document.activeElement); form = name; draw(); var f = app.querySelector('.nl-fam-form input, .nl-fam-form textarea'); if (f) f.focus(); }
 
     // ---------- waiting from a tool ----------
     // What another page of ours handed over (assets/family-add.js). It is only in this browser until it is added here.
@@ -366,8 +491,10 @@
 
     // ---------- signed out ----------
     function signIn(message) {
-      F = me = null; drafts = {}; tell('');
-      var w = waiting();
+      keepAll();
+      F = me = place = null; drafts = {}; tell('');
+      var w = waiting(), k = kept();
+      if (k) { look = round = null; message = (message && !/^You’re signed out/.test(message) ? message : 'You’re signed out.') + ' What you typed is still here. Sign in on this device and it will be waiting.'; }
       var box = input({ type: 'email', autocomplete: 'email', required: true });
       var trap = el('input', { name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', style: 'position:absolute;left:-9999px' });
       put([
@@ -384,7 +511,7 @@
               el('h1', { 'class': 'nl-form-h1', text: 'Check your email' }),
               el('p', { 'class': 'nl-form-lede', text: 'We sent a link and a 6-digit code to ' + to + '. Use either one, once, within the hour. If the email isn’t there in a few minutes, look in your spam folder for hello@nestlonger.com.' }),
               formOf([field('The 6-digit code', code), submit('Sign in'), el('p', { 'class': 'nl-start-note', style: 'margin-top:var(--nl-space-m)', text: 'On someone else’s computer? Sign out on the Family tab when you’re done.' })], function (btn) {
-                act('code', { email: to, code: code.value }, btn, function (r) { return load(r.family); });
+                act('code', { email: to, code: code.value }, btn, function (r) { asking = true; return load(r.family); });
               }),
               button('Use a different email', function () { signIn(); }, 'nl-link-btn')
             ]);
@@ -401,7 +528,7 @@
         el('h1', { 'class': 'nl-form-h1', text: 'Your family page' }),
         el('p', { 'class': 'nl-form-lede', text: 'You’re one tap away.' }),
         button('Open my family page', function (e) {
-          act('open', { token: token }, e.target, function (r) { token = ''; load(r.family); }).then(function () {
+          act('open', { token: token }, e.target, function (r) { token = ''; asking = true; load(r.family); }).then(function () {
             if (say.textContent && token) { var m = say.textContent; token = ''; signIn(m); }
           });
         }, 'nl-btn nl-btn-primary')
@@ -414,7 +541,14 @@
       }).catch(function () { signIn(OOPS); });
     }
     function show(r) {
+      if (!F) place = null; // from the sign-in or start screen, the page is read from its top
+      // Someone else signed in from another tab: nothing typed here is theirs.
+      if (me && !same(me.email, r.email)) { drafts = {}; look = round = null; form = ''; }
       me = r; F = r.family || null;
+      var k = kept();
+      if (k && same(k.email, r.email)) { asking = false; return giveBack(k); }
+      if (k) { forget(); look = round = null; }
+      if (asking && talk) { talk.postMessage({ ask: r.email }); setTimeout(function () { asking = false; }, 3000); }
       if (look && (!F || F.id !== look.family)) look = null;
       if (round && (!F || F.id !== round.family)) round = null;
       if (F) draw(); else start();
@@ -511,6 +645,7 @@
           F = null; missed = [];
           btn.textContent = 'Starting...';
           act('create', { title: title.value, name: name.value, zip: zip.value, plan: !!(use && use.checked) }, btn, function (r) {
+            wipe('start');
             tab = 'todo'; form = ''; open = 0;
             return sendAll(r.family.id, list).then(function (sent) {
               if (sent.error) {
@@ -520,15 +655,20 @@
               return sent.last;
             });
           }).then(function () { btn.textContent = 'Start the page'; });
-        }),
-        me.families.length ? button('Back to ' + me.families[0].title, function () { load(me.families[0].id); }, 'nl-link-btn') : signOut()
+        }, 'start'),
+        me.families.length ? button('Back to ' + me.families[0].title, function () { wipe('start'); load(me.families[0].id); }, 'nl-link-btn') : signOut()
       ]);
     }
-    function signOut() { return button('Sign out', function () { call('logout', {}).then(function () { signIn('You’re signed out.'); }); }, 'nl-link-btn'); }
+    function signOut() { return button('Sign out', function () {
+      if (talk && me) talk.postMessage({ out: me.email });
+      drafts = {}; look = round = null; forget();
+      call('logout', {}).then(function () { drafts = {}; signIn('You’re signed out.'); });
+    }, 'nl-link-btn'); }
 
     // ---------- the page ----------
     function draw() {
-      ids = 0;
+      var was = spot(document.activeElement) || (document.activeElement === document.body ? place : null);
+      place = null; ids = 0;
       var body = { todo: todoTab, people: peopleTab, notes: notesTab, family: familyTab }[tab]();
       var others = F.members.map(function (m) { return m.id === F.me ? 'you' : m.name; });
       var list = others.length === 1 ? 'Only you can see this page.' : 'Shared by ' + others.slice(0, -1).join(', ') + ' and ' + others[others.length - 1] + '.';
@@ -542,11 +682,12 @@
           others.length === 1 && tab !== 'family' ? button('Invite someone', function () { tab = 'family'; openForm('invite'); }, 'nl-link-btn') : null,
           canPrint() ? (others.length === 1 && tab !== 'family' ? ' · ' : ' ') : null, canPrint() ? button('Print this page', function () { openForm('print'); }, 'nl-link-btn') : null]),
         form === 'print' ? printForm() : null,
-        el('nav', { 'class': 'nl-fam-tabs', 'aria-label': 'Parts of this page' }, TABS.map(function (t) {
-          return el('button', { type: 'button', 'aria-current': t[0] === tab ? 'page' : null, text: t[1], on: { click: function () { tab = t[0]; form = ''; tell(''); draw(); } } });
+        el('nav', { 'class': 'nl-fam-tabs', 'data-at': 'tabs', 'aria-label': 'Parts of this page' }, TABS.map(function (t) {
+          return el('button', { type: 'button', 'aria-current': t[0] === tab ? 'page' : null, text: t[1], on: { click: function () { toTab(t[0]); tell(''); draw(); } } });
         }))
       ].concat(body));
       sheet(['people', 'todo']);
+      if (was) putBack(was);
     }
 
     // ---------- on paper ----------
@@ -704,6 +845,7 @@
     }
     function owners() { return [['', 'Nobody yet']].concat(F.members.map(function (m) { return [String(m.id), m.id === F.me ? 'Me' : m.name]; })); }
     function taskForm(t) {
+      var keep = t ? 'edit' + t.id : 'task';
       var title = input({ type: 'text', maxlength: 160, required: true }); title.value = t ? t.title : '';
       var detail = area(t && t.detail, 1000);
       var phase = select(PHASES, 'now'), owner = select(owners(), ''), due = input({ type: 'date' });
@@ -714,12 +856,12 @@
         field('What needs doing?', title), field('Details (optional)', detail),
         t ? null : el('div', { 'class': 'nl-field-row' }, [field('Who has it?', owner), field('When?', phase)]),
         t ? null : field('Date (optional)', due), t ? null : box,
-        el('div', { 'class': 'nl-fam-btns' }, [submit(t ? 'Save the to-do' : 'Add the to-do'), cancel()])
+        el('div', { 'class': 'nl-fam-btns' }, [submit(t ? 'Save the to-do' : 'Add the to-do'), cancel(keep)])
       ], function (btn) {
         var b = { title: title.value, detail: detail.value };
         if (t) b.id = t.id; else { b.phase = phase.value; b.owner_id = owner.value; b.due = due.value; if (repeat.value) b.repeat = repeat.value; }
-        act('task', b, btn, function () { form = ''; if (!t && !shown(b.owner_id)) only = ''; });
-      });
+        act('task', b, btn, function () { wipe(keep); form = ''; if (!t && !shown(b.owner_id)) only = ''; });
+      }, keep);
     }
     // The first words, cut at a word, for a title that holds less than was typed.
     function cut(words, max) {
@@ -753,7 +895,7 @@
           if (n > LIST_MAX) return tell('That’s ' + n + ' lines. Add up to ' + LIST_MAX + ' at a time.', true);
           tell(''); form = 'list check'; draw();
           var h = document.getElementById('nl-fam-list'); h.focus({ preventScroll: true }); scrollTo(0, 0);
-        }, 'nl-btn nl-btn-primary'), cancel()])
+        }, 'nl-btn nl-btn-primary'), button('Cancel', function () { delete draft().list; draft().list = { words: '', phase: 'now', owner: '', off: {} }; form = ''; draw(); }, 'nl-link-btn')])
       ])];
     }
     function listCheck() {
@@ -836,7 +978,7 @@
       ]);
       d.querySelector('summary').addEventListener('click', function (e) { e.preventDefault(); open = open === t.id ? 0 : t.id; form = ''; draw(); var s = document.getElementById('nl-fam-t' + t.id); if (s) s.focus({ preventScroll: true }); });
       d.querySelector('summary').id = 'nl-fam-t' + t.id;
-      return el('li', { 'class': t.done_at ? 'is-done' : null }, [el('label', { 'class': 'nl-plan-tick' }, [tick]), d]);
+      return el('li', { 'class': t.done_at ? 'is-done' : null, 'data-at': 't' + t.id }, [el('label', { 'class': 'nl-plan-tick' }, [tick]), d]);
     }
     function lowerYou(s) { return s === 'You' ? 'you' : s; }
     function expert(role) { var x = EXPERTS.filter(function (e) { return e[0] === role; })[0]; return x ? lower(x[1]) : 'help'; }
@@ -1186,8 +1328,8 @@
       if (form === 'person') out.push(personForm());
       else out.push(el('p', { 'class': 'nl-fam-add' }, [button('Add a person', function () { openForm('person'); }, 'nl-btn nl-btn-primary')]));
       out.push(F.people.length ? el('ul', { 'class': 'nl-fam-list' }, F.people.map(function (p) {
-        if (form === 'person' + p.id) return el('li', {}, [personForm(p)]);
-        return el('li', { id: 'nl-fam-p' + p.id, tabindex: '-1' }, [
+        if (form === 'person' + p.id) return el('li', { 'data-at': 'p' + p.id }, [personForm(p)]);
+        return el('li', { 'data-at': 'p' + p.id, id: 'nl-fam-p' + p.id, tabindex: '-1' }, [
           el('strong', { text: p.name }), el('span', { 'class': 'nl-fam-meta', text: roleName(p.role) }),
           p.phone || p.email ? el('p', { 'class': 'nl-fam-reach' }, [
             p.phone && demo ? p.phone : p.phone ? el('a', { href: 'tel:' + p.phone.replace(/[^\d+]/g, ''), text: p.phone }) : null,
@@ -1211,6 +1353,7 @@
     }
     function personForm(p) {
       p = p || {};
+      var keep = 'person' + (p.id || '');
       var name = input({ type: 'text', maxlength: 100, required: true }), role = select(ROLES, p.role || 'home health aide');
       var phone = input({ type: 'tel', maxlength: 40 }), email = input({ type: 'email', maxlength: 200 }), about = area(p.about, 600, 2);
       name.value = p.name || ''; phone.value = p.phone || ''; email.value = p.email || '';
@@ -1218,12 +1361,13 @@
         field('Name', name), field('What they do', role),
         el('div', { 'class': 'nl-field-row' }, [field('Phone (optional)', phone), field('Email (optional)', email)]),
         field('Good to know (optional)', about, 'Days they come, what they charge, who found them. No passwords, door codes or account numbers.'),
-        el('div', { 'class': 'nl-fam-btns' }, [submit(p.id ? 'Save the person' : 'Add the person'), cancel()])
+        el('div', { 'class': 'nl-fam-btns' }, [submit(p.id ? 'Save the person' : 'Add the person'), cancel(keep)])
       ], function (btn) {
-        act('person', { id: p.id, name: name.value, role: role.value, phone: phone.value, email: email.value, about: about.value }, btn, function () { form = ''; });
-      });
+        act('person', { id: p.id, name: name.value, role: role.value, phone: phone.value, email: email.value, about: about.value }, btn, function () { wipe(keep); form = ''; });
+      }, keep);
     }
     function askForm(role, t) {
+      var keep = 'ask ' + (t ? t.id : role);
       var need = area(t ? t.title + '. ' : '', 1000), zip = input({ type: 'text', inputmode: 'numeric', maxlength: 5, pattern: '[0-9]{5}', required: true }), phone = input({ type: 'tel', maxlength: 40 });
       zip.value = F.zip || '';
       return formOf([
@@ -1231,10 +1375,10 @@
         field('What do you need done?', need, 'A sentence or two. How soon helps too.'),
         el('div', { 'class': 'nl-field-row' }, [field('ZIP code of the home', zip), field('Your phone (optional)', phone)]),
         el('p', { 'class': 'nl-start-note', text: 'This sends NestLonger what you typed here' + (t ? ', this to-do’s title' : '') + ', your name and your email (' + me.email + '). Nothing else on this page.' }),
-        el('div', { 'class': 'nl-fam-btns' }, [submit('Send the request'), cancel()])
+        el('div', { 'class': 'nl-fam-btns' }, [submit('Send the request'), cancel(keep)])
       ], function (btn) {
-        act('ask', { role: role, need: need.value, zip: zip.value, phone: phone.value, task_id: t && t.id }, btn, function () { form = ''; tell('Sent. We’ll answer at ' + me.email + '.'); });
-      });
+        act('ask', { role: role, need: need.value, zip: zip.value, phone: phone.value, task_id: t && t.id }, btn, function () { wipe(keep); form = ''; tell('Sent. We’ll answer at ' + me.email + '.'); });
+      }, keep);
     }
 
     // ---------- notes ----------
@@ -1350,8 +1494,8 @@
           return button(KINDS[k][0], function () { tell(''); openForm('kind ' + k); }, 'nl-link-btn');
         })))
       ], function (btn) {
-        act('note', { body: t.value, task_id: task || null }, btn, function () { if (!task) d.note = ''; });
-      });
+        act('note', { body: t.value, task_id: task || null }, btn, function () { if (task) wipe('note to' + task); else d.note = ''; });
+      }, task ? 'note to' + task : '');
     }
     function kindForm(k) {
       var kind = KINDS[k], d = draft().kinds, v = d[k] = d[k] || { when: today(), a: [], next: '', due: '', owner: '', off: false };
@@ -1421,32 +1565,29 @@
       var x = draft().left, next = area(x.next, 900, 2), due = input({ type: 'date' }), owner = select(owners(), x.owner);
       due.value = x.due;
       return formOf([field('What’s next?', next), field('Date (optional)', due), field('Who has it?', owner),
-        el('div', { 'class': 'nl-fam-btns' }, [submit('Add the to-do'), button('Leave it', function () { tell(''); form = ''; draw(); }, 'nl-link-btn')])], function (btn) {
+        el('div', { 'class': 'nl-fam-btns' }, [submit('Add the to-do'), button('Leave it', function () { delete draft().left; wipe('left'); tell(''); form = ''; draw(); }, 'nl-link-btn')])], function (btn) {
         var y = { next: next.value.trim().replace(/\s+/g, ' '), due: due.value, owner: owner.value, from: x.from };
         if (!y.next) return tell('Write something first.', true);
         btn.disabled = true; tell('');
         sendNext(y).then(function (r) {
           if (r.signed_out) return signIn(r.error);
           if (r.error) { btn.disabled = false; return tell(r.error, true); }
-          form = ''; tell('It’s on the to-do list.'); show(r);
+          form = ''; delete draft().left; wipe('left'); tell('It’s on the to-do list.'); show(r);
         });
-      });
+      }, 'left');
     }
-    // What is typed is kept here, so a redraw of the page doesn't lose it.
-    var typed = '';
-    function openNote(n) { typed = n.body; form = 'note' + n.id; draw(); var b = app.querySelector('.nl-fam-notes textarea'); if (b) b.focus(); }
+    function openNote(n) { opener = spot(document.activeElement); form = 'note' + n.id; draw(); var b = app.querySelector('.nl-fam-notes textarea'); if (b) b.focus(); }
     function changeNote(n) {
-      var t = area(typed, 2000, 3);
-      t.addEventListener('input', function () { typed = t.value; });
-      return formOf([field('Change your note', t), el('div', { 'class': 'nl-fam-btns' }, [submit('Save the note'), cancel()])], function (btn) {
-        act('note', { id: n.id, body: t.value }, btn, function () { form = ''; });
-      });
+      var t = area(n.body, 2000, 3);
+      return formOf([field('Change your note', t), el('div', { 'class': 'nl-fam-btns' }, [submit('Save the note'), cancel('change' + n.id)])], function (btn) {
+        act('note', { id: n.id, body: t.value }, btn, function () { wipe('change' + n.id); form = ''; });
+      }, 'change' + n.id);
     }
     function noteList(notes, inTask) {
       return notes.length ? el('ul', { 'class': 'nl-fam-list nl-fam-notes' }, notes.map(function (n) {
         var t = !inTask && n.task_id ? F.tasks.filter(function (x) { return x.id === n.task_id; })[0] : null;
-        if (form === 'note' + n.id) return el('li', {}, [changeNote(n)]);
-        return el('li', { id: inTask ? null : 'nl-fam-n' + n.id, tabindex: inTask ? null : '-1' }, [
+        if (form === 'note' + n.id) return el('li', { 'data-at': 'n' + n.id }, [changeNote(n)]);
+        return el('li', { 'data-at': 'n' + n.id, id: inTask ? null : 'nl-fam-n' + n.id, tabindex: inTask ? null : '-1' }, [
           el('span', { 'class': 'nl-fam-meta' }, [isNew('notes', n.id) ? 'New · ' : null, el('strong', { text: n.member_id === F.me ? 'You' : n.author }), ' · ' + day(n.created_at) + (n.changed_at ? ' · changed ' + day(n.changed_at) : '')]),
           t ? el('span', { 'class': 'nl-fam-meta', text: 'On: ' + t.title }) : null,
           el('p', { 'class': 'nl-fam-text', text: n.body }),
@@ -1462,7 +1603,7 @@
       var starter = F.members.filter(function (m) { return m.starter; })[0];
       var out = [
         el('ul', { 'class': 'nl-fam-list' }, F.members.map(function (m) {
-          return el('li', {}, [el('strong', { text: m.name + (m.id === F.me ? ' (you)' : '') }), el('span', { 'class': 'nl-fam-meta', text: m.email + (m.starter ? ' · runs this page' : '') }),
+          return el('li', { 'data-at': 'm' + m.id }, [el('strong', { text: m.name + (m.id === F.me ? ' (you)' : '') }), el('span', { 'class': 'nl-fam-meta', text: m.email + (m.starter ? ' · runs this page' : '') }),
             F.starter && !m.starter ? el('div', { 'class': 'nl-fam-btns' }, [
               twoTap('Let ' + m.name + ' run this page', 'Yes, ' + m.name + ' runs it from now on', function (b) { act('hand-over', { id: m.id }, b, function () { form = ''; tell(m.name + ' runs this page now.'); }); }),
               twoTap('Remove', 'Yes, remove ' + m.name, function (b) { act('member-remove', { id: m.id }, b); })]) : null]);
@@ -1476,17 +1617,16 @@
       if (F.starter) {
         if (form === 'invite') {
           var name = input({ type: 'text', maxlength: 60, required: true }), email = input({ type: 'email', maxlength: 200, required: true });
-          if (invitee) { name.value = invitee.name; email.value = invitee.email; invitee = null; }
           out.push(formOf([
             field('Their first name', name), field('Their email', email),
             el('p', { 'class': 'nl-start-note', text: 'They’ll see everything on this page and can add to it, change it and tick things off. The invitation shows your name and email.' }),
             el('p', { 'class': 'nl-start-note', text: 'An invitation lasts 14 days. If it ran out, send a new one here.' }),
-            el('div', { 'class': 'nl-fam-btns' }, [submit('Send the invitation'), cancel()])
-          ], function (btn) { act('invite', { name: name.value, email: email.value }, btn, function () { form = ''; tell('Invitation sent to ' + email.value.trim() + '.'); }); }));
+            el('div', { 'class': 'nl-fam-btns' }, [submit('Send the invitation'), cancel('invite')])
+          ], function (btn) { act('invite', { name: name.value, email: email.value }, btn, function () { wipe('invite'); form = ''; tell('Invitation sent to ' + email.value.trim() + '.'); }); }, 'invite'));
         } else out.push(el('p', { 'class': 'nl-fam-add' }, [button('Invite someone', function () { openForm('invite'); }, 'nl-btn nl-btn-primary')]));
         if (form === 'rename') {
           var title = input({ type: 'text', maxlength: 60, required: true }); title.value = F.title;
-          out.push(formOf([field('Name of the page', title), el('div', { 'class': 'nl-fam-btns' }, [submit('Save the name'), cancel()])], function (btn) { act('rename', { title: title.value }, btn, function () { form = ''; }); }));
+          out.push(formOf([field('Name of the page', title), el('div', { 'class': 'nl-fam-btns' }, [submit('Save the name'), cancel('rename')])], function (btn) { act('rename', { title: title.value }, btn, function () { wipe('rename'); form = ''; }); }, 'rename'));
         }
       } else out.push(el('p', { 'class': 'nl-start-note', text: 'To add someone, ask ' + (starter ? starter.name : 'the person who runs this page') + '.' }));
       if (me.families.length > 1) {
@@ -1512,11 +1652,11 @@
       return b;
     }
     // Someone under People who could join: a person with an email, not a business, and not here yet.
-    var invitee = null, BUSINESS = ['care manager', 'home care agency', 'contractor', 'handyman', 'benefits specialist', 'elder law attorney', 'doctor or nurse'];
+    var BUSINESS = ['care manager', 'home care agency', 'contractor', 'handyman', 'benefits specialist', 'elder law attorney', 'doctor or nurse'];
     function inviteButton(p) {
       function same(x) { return x.email.toLowerCase() === p.email.toLowerCase(); }
       if (demo || !F.starter || !p.email || BUSINESS.indexOf(p.role) > -1 || F.members.some(same) || F.invites.some(same)) return null;
-      return button('Invite to this page', function () { invitee = { name: cut(p.name, 60), email: p.email }; tab = 'family'; tell(''); openForm('invite'); }, 'nl-link-btn');
+      return button('Invite to this page', function () { bag('invite').invite = { v: { 0: cut(p.name, 60), 1: p.email }, words: true, tab: 'family', form: 'invite', open: 0 }; tab = 'family'; tell(''); openForm('invite'); }, 'nl-link-btn');
     }
     function remindTick() {
       var b = el('input', { type: 'checkbox', on: { change: function () { act('remind', { yes: b.checked }, b).then(function () { if (say.textContent) draw(); }); } } });
@@ -1598,7 +1738,7 @@
         el('div', { 'class': 'nl-fam-btns' }, [button('Close', function () { form = ''; draw(); }, 'nl-link-btn')])
       ]);
     }
-    function gone() { tab = 'todo'; open = 0; form = ''; load(); }
+    function gone() { delete drafts[F.id]; tab = 'todo'; open = 0; form = ''; load(); }
 
     // Someone else may have changed the page while this one sat open.
     document.addEventListener('visibilitychange', function () {
