@@ -1163,6 +1163,31 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border-top: 1px solid var(--nl-border);
   max-width: 720px;
 }
+/* Named rows that open: the seven papers, the care programs. The question list one size
+   larger, with a line under each name. A link to a row, or to something in it, opens it. */
+.nl-rows { max-width: 760px; border-top: 1px solid var(--nl-border); }
+.nl-row { border-bottom: 1px solid var(--nl-border); scroll-margin-top: 80px; }
+.nl-row [id] { scroll-margin-top: 96px; }
+.nl-row > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; cursor: pointer; list-style: none; }
+.nl-row > summary::-webkit-details-marker { display: none; }
+.nl-row > summary::marker { content: ""; }
+.nl-row > summary::after {
+  content: "+"; flex: none; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--nl-border); border-radius: 50%; font-size: var(--nl-type-body); line-height: 1; color: var(--nl-sage);
+}
+.nl-row[open] > summary::after { content: "\2212"; border-color: var(--nl-sage); }
+.nl-row > summary:hover .nl-row-q { color: var(--nl-sage); }
+.nl-row > summary:focus-visible { outline: none; }
+.nl-row > summary:focus-visible::after { border-color: var(--nl-sage); box-shadow: 0 0 0 3px var(--nl-sage-light); }
+.nl-row > summary:focus-visible .nl-row-q { text-decoration: underline; text-underline-offset: 4px; }
+.nl-row-q { margin: 0; font-family: var(--nl-font-serif); font-size: var(--nl-type-h4); font-weight: 600; line-height: 1.3; color: var(--nl-charcoal); }
+.nl-row-line { display: block; margin-top: 2px; font-size: var(--nl-type-small); line-height: 1.45; color: var(--nl-mid); }
+.nl-row-a { padding: 4px 0 32px; }
+.nl-row-h { margin: 0 0 12px; font-size: var(--nl-type-h4); font-weight: 600; line-height: 1.35; }
+.nl-row-p { max-width: 640px; margin: 0 0 16px; line-height: 1.7; color: var(--nl-mid); }
+.nl-row-a > :last-child { margin-bottom: 0; }
+.nl-row-a .nl-post-body { margin: 24px 0 32px; }
+.nl-row-a .nl-steps { margin-top: 28px; }
 /* Each question is a native <details>, closed on load, so a long list reads as
    a list of questions on a phone. The answer stays in the HTML (and in the
    FAQPage JSON-LD); a link to the item's id opens it (inline script per page). */
@@ -2349,7 +2374,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-post-body .nl-inshort > .nl-fam-save { display: block; margin: -4px 0 -12px; padding: 10px 0; font-size: var(--nl-type-small); text-align: left; }
 @media print { .nl-fam-offer, .nl-next-step, .nl-fam-save { display: none; } }
 /* A closed list of sources still prints. */
-@media print { .nl-post-sources .nl-steps-fold::details-content { display: block; content-visibility: visible; } }
+@media print { .nl-post-sources .nl-steps-fold::details-content, .nl-row::details-content { display: block; content-visibility: visible; } }
 .nl-fam-note > p { margin: 0; }
 .nl-fam-say .nl-link-btn { margin: 0 0 0 var(--nl-space-s); }
 .nl-fam-repeat .nl-field-help { margin: -10px 0 var(--nl-space-m); }

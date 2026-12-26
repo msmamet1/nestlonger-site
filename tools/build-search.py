@@ -118,7 +118,7 @@ class Page(HTMLParser):
                 opened = ("section", self.section)
                 self.section = self.open_part(a["id"]) if a.get("id") and a["id"] not in ("hero", "faq") else self.top
                 self.h2_anchor = False
-            elif tag == "details" and "nl-faq-item" in classes and a.get("id"):
+            elif tag == "details" and classes & {"nl-faq-item", "nl-row"} and a.get("id"):
                 opened = ("faq", self.faq)
                 self.faq = self.open_part(a["id"])
             elif tag == "h2" and not self.faq:
