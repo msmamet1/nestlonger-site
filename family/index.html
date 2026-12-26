@@ -282,6 +282,7 @@
             : ['person', { name: i.name, role: i.role, phone: i.phone, email: i.email, about: i.about }];
         })).then(function (sent) {
           if (sent.signed_out) return signIn(sent.error);
+          if (!shown('')) only = '';
           if (sent.error) {
             var gone = list.slice(0, sent.n).map(function (x) { return x[1]; });
             function kept(x) { return gone.indexOf(x) < 0; }
@@ -541,12 +542,16 @@
       else out.push(el('p', { 'class': 'nl-fam-add' }, [button('Add a to-do', function () { openForm('task'); }, 'nl-btn nl-btn-primary')]));
       if (form !== 'task' && canGo()) out.push(el('p', { 'class': 'nl-fam-add' }, [button(TOGETHER, startRound, 'nl-link-btn')]));
       var todo = F.tasks.filter(function (t) { return !t.done_at; });
+      if (form !== 'task') out.push(showBox(todo));
+      var mine = todo.filter(function (t) { return shown(t.owner_id); });
+      if (only && !mine.length) out.push(el('p', { 'class': 'nl-form-lede', text: only === 'nobody' ? 'Every to-do has someone’s name on it.' : 'Nothing here for ' + lowerYou(whose(Number(only))) + '.' }));
       if (!todo.length) out.push(el('p', { 'class': 'nl-form-lede', text: F.tasks.length ? 'Everything here is done.' : 'Nothing here yet. Add the first thing that needs doing, or pick from the ideas below.' }));
       PHASES.forEach(function (p) {
-        var some = todo.filter(function (t) { return t.phase === p[0]; });
+        var some = mine.filter(function (t) { return t.phase === p[0]; });
         some.sort(byDate);
         if (some.length) out.push(el('h2', { 'class': 'nl-fam-h', text: p[1] }), el('ul', { 'class': 'nl-plan-steps nl-plan-steps--tick' }, some.map(taskItem)));
       });
+      if (only) return out;
       var done = F.tasks.filter(function (t) { return t.done_at; }).sort(function (a, b) { return a.done_at < b.done_at ? 1 : -1; });
       if (done.length) out.push(fold('Done (' + done.length + ')', 'done', [el('ul', { 'class': 'nl-plan-steps nl-plan-steps--tick' }, done.map(taskItem))]));
       var left = IDEAS.filter(function (i) { return !F.tasks.some(function (t) { return isLook(i) ? isLook(t) && !t.done_at : t.title === i[1]; }) && (i[1] !== HOME_LIST || missed.indexOf(HOME_LIST) > -1); });
@@ -584,6 +589,21 @@
       ]);
     }
     function byDate(a, b) { return (a.due || '9999') < (b.due || '9999') ? -1 : (a.due || '9999') > (b.due || '9999') ? 1 : a.id - b.id; }
+    // Whose to-dos show: '' for everything, a person's id, or 'nobody'. Never kept.
+    var only = '', onlyAt = 0;
+    function shown(owner) { return !only || (only === 'nobody' ? !owner : String(owner || '') === only); }
+    function showBox(todo) {
+      if (onlyAt !== F.id || F.members.length < 2 || todo.length < 5 || !(only === '' || only === 'nobody' || member(Number(only)))) only = '';
+      onlyAt = F.id;
+      if (F.members.length < 2 || todo.length < 5) return null;
+      function n(id) { return ' (' + todo.filter(function (t) { return (t.owner_id || 0) === id; }).length + ')'; }
+      var box = select([['', 'Everything (' + todo.length + ')'], [String(F.me), 'Mine' + n(F.me)]]
+        .concat(F.members.filter(function (m) { return m.id !== F.me; }).map(function (m) { return [String(m.id), m.name + '’s' + n(m.id)]; }), [['nobody', 'Nobody has it yet' + n(0)]]), only);
+      box.addEventListener('change', function () { only = box.value; open = 0; tell(''); draw(); var b = document.getElementById('nl-fam-show'); if (b) b.focus({ preventScroll: true }); });
+      var f = field('Show', box);
+      box.id = f.firstChild.htmlFor = 'nl-fam-show';
+      return f;
+    }
     var folds = {};
     function fold(title, key, kids) {
       var d = el('details', { 'class': 'nl-fam-fold', open: !!folds[key] }, [el('summary', { text: title })].concat(kids));
@@ -619,7 +639,7 @@
       ], function (btn) {
         var b = { title: title.value, detail: detail.value };
         if (t) b.id = t.id; else { b.phase = phase.value; b.owner_id = owner.value; b.due = due.value; if (repeat.value) b.repeat = repeat.value; }
-        act('task', b, btn, function () { form = ''; });
+        act('task', b, btn, function () { form = ''; if (!t && !shown(b.owner_id)) only = ''; });
       });
     }
     function repeatField(s) {
@@ -668,7 +688,13 @@
       if (form === 'edit') return [taskForm(t)];
       var owner = select(owners(), t.owner_id ? String(t.owner_id) : ''), phase = select(PHASES, t.phase), due = input({ type: 'date' }), repeat = select(REPEATS, t.every || '');
       due.value = t.due || '';
-      owner.addEventListener('change', function () { act('task', { id: t.id, owner_id: owner.value }); });
+      owner.addEventListener('change', function () {
+        act('task', { id: t.id, owner_id: owner.value }, null, function () {
+          if (shown(owner.value)) return;
+          var who = whose(Number(owner.value));
+          open = 0; tell((who || 'Nobody') + (who === 'You' ? ' have' : ' has') + ' it now.');
+        });
+      });
       repeat.addEventListener('change', function () { act('task', { id: t.id, repeat: repeat.value }); });
       phase.addEventListener('change', function () { act('task', { id: t.id, phase: phase.value }); });
       // The calendar gets the saved date, so the link is off while a new one is being typed or saved.
