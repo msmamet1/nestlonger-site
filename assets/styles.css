@@ -2316,6 +2316,41 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-plan-count { margin: var(--nl-space-m) 0; font-weight: 600; }
 .nl-plan-gone { margin: 0 0 var(--nl-space-l); padding: var(--nl-space-m); background: var(--nl-sage-light); border-radius: var(--nl-radius-m); }
 
+/* ===== FAMILY PAGE (/family/) ===== */
+.nl-fam-who { margin: 0 0 var(--nl-space-m); }
+.nl-fam-say.is-good { color: var(--nl-sage-dark); }
+.nl-fam-say:not(:empty) { position: sticky; bottom: var(--nl-space-m); padding: var(--nl-space-m); background: var(--nl-cream); border: 1px solid var(--nl-border); border-radius: var(--nl-radius-m); }
+.nl-fam-tabs { display: flex; gap: var(--nl-space-l); margin: 0 0 var(--nl-space-l); border-bottom: 1px solid var(--nl-border); }
+.nl-fam-tabs button { min-height: 48px; padding: 0 2px; margin-bottom: -1px; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--nl-mid); font: inherit; font-weight: 500; cursor: pointer; }
+.nl-fam-tabs button[aria-current] { color: var(--nl-charcoal); border-bottom-color: var(--nl-sage); }
+.nl-fam-add { margin: 0 0 var(--nl-space-l); }
+.nl-fam-h { font-family: var(--nl-font-serif); font-size: var(--nl-type-h4); margin: var(--nl-space-xl) 0 var(--nl-space-s); }
+.nl-fam-h3 { font-size: var(--nl-type-body); font-weight: 600; margin: var(--nl-space-l) 0 var(--nl-space-s); }
+.nl-fam-t { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.nl-fam-title { display: block; }
+.nl-fam-meta { display: block; margin-top: 2px; color: var(--nl-mid); font-size: var(--nl-type-small); font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
+.nl-plan-steps--tick .is-done .nl-fam-t { text-decoration: none; }
+.nl-plan-steps--tick .is-done .nl-fam-title { text-decoration: line-through; }
+.nl-fam-text, .nl-plan-step-body .nl-fam-text { margin: var(--nl-space-s) 0; font-size: var(--nl-type-small); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.nl-fam-form { margin: 0 0 var(--nl-space-l); }
+.nl-fam-form .nl-field:last-of-type { margin-bottom: 18px; }
+.nl-fam-btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-m) var(--nl-space-l); margin-top: var(--nl-space-m); }
+.nl-fam-list { list-style: none; margin: 0 0 var(--nl-space-l); padding: 0; border-top: 1px solid var(--nl-border); }
+/* A step list turns every li inside it into a two-column grid; notes under a to-do are plain rows. */
+.nl-plan-steps--tick .nl-fam-list > li { display: block; }
+.nl-fam-list > li { padding: var(--nl-space-m) 0; border-bottom: 1px solid var(--nl-border); }
+.nl-fam-list .nl-link-btn { margin: 0; padding: 10px 0; font-size: var(--nl-type-small); }
+.nl-fam-reach { display: flex; flex-wrap: wrap; gap: 0 var(--nl-space-l); margin: 0; }
+.nl-fam-reach a { padding: 10px 0; font-weight: 600; color: var(--nl-sage-dark); overflow-wrap: anywhere; }
+.nl-fam-tile { display: block; width: 100%; margin: 0 0 var(--nl-space-s); }
+.nl-start-note + .nl-fam-tile, .nl-start-note + .nl-fam-list, .nl-plan-step-body .nl-field-row { margin-top: var(--nl-space-m); }
+.nl-fam-fold { margin: var(--nl-space-l) 0; }
+.nl-fam-fold > summary { min-height: 44px; padding: 10px 0; font-weight: 600; cursor: pointer; }
+.nl-fam-idea { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--nl-space-m); padding: var(--nl-space-m) 0; border-top: 1px solid var(--nl-border); }
+.nl-fam-idea p { margin: 2px 0 0; color: var(--nl-mid); font-size: var(--nl-type-small); line-height: 1.5; }
+.nl-fam-end { display: grid; justify-items: start; gap: var(--nl-space-s); margin-top: var(--nl-space-xl); font-size: var(--nl-type-small); }
+.nl-fam-end .nl-link-btn { margin: 0; padding: 10px 0; }
+
 /* ===== COMING HOME LIST ===== */
 .nl-ch-form { margin: 0 0 var(--nl-space-xl); }
 .nl-ch-form[hidden], .nl-ch [hidden] { display: none; }
@@ -2403,7 +2438,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
    open and each guide's address written out. */
 @media print {
   .nl-nav, .nl-footer, .nl-skip, .nl-email-cta, .nl-start-bar, .nl-start-back, .nl-start-skip, .nl-start-acct,
-  .nl-btn, .nl-link-btn, .nl-plan-more, .nl-plan-share, .nl-plan-checkins, .nl-ch-form, .nl-rd-cta, .nl-plan-start, .nl-read-next, .nl-on-page, .nl-src-box { display: none !important; }
+  .nl-btn, .nl-link-btn, .nl-plan-more, .nl-plan-share, .nl-plan-checkins, .nl-plan-family, .nl-ch-form, .nl-rd-cta, .nl-plan-start, .nl-read-next, .nl-on-page, .nl-src-box { display: none !important; }
   body { background: white; color: black; }
   body > i[aria-hidden] { display: none !important; } /* reading marks: left in, they print blank pages */
   .nl-form-page, .nl-start .nl-form-inner { padding: 0; max-width: none; }

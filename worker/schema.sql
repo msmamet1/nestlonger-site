@@ -234,3 +234,36 @@ CREATE TABLE IF NOT EXISTS plan_followups (
   profile_id INTEGER PRIMARY KEY, done TEXT NOT NULL DEFAULT '[]', checkins INTEGER NOT NULL DEFAULT 0,
   next_send TEXT, sent INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL
 );
+
+-- The family page at /family/ (added 2026-12). The Worker also creates these tables on
+-- first use. Only an emailed link opens a session; token_hash is the SHA-256 of a random
+-- token. Links are deleted a day after they expire. Deleting a page removes every row that
+-- carries its family_id, and the leads made from it.
+-- Rollback: DROP TABLE families; and the same for each family_ table below.
+CREATE TABLE IF NOT EXISTS families (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, zip TEXT, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS family_members (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, family_id INTEGER NOT NULL, email TEXT NOT NULL, name TEXT NOT NULL,
+  starter INTEGER NOT NULL DEFAULT 0, joined_at TEXT NOT NULL, UNIQUE (family_id, email));
+CREATE INDEX IF NOT EXISTS idx_family_members_email ON family_members (email);
+CREATE TABLE IF NOT EXISTS family_tasks (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, family_id INTEGER NOT NULL, title TEXT NOT NULL, detail TEXT, href TEXT, pro TEXT,
+  phase TEXT NOT NULL, due TEXT, owner_id INTEGER, done_at TEXT, done_by INTEGER, created_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_family_tasks ON family_tasks (family_id);
+CREATE TABLE IF NOT EXISTS family_people (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, family_id INTEGER NOT NULL, role TEXT NOT NULL, name TEXT NOT NULL,
+  phone TEXT, email TEXT, about TEXT, created_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_family_people ON family_people (family_id);
+CREATE TABLE IF NOT EXISTS family_notes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, family_id INTEGER NOT NULL, member_id INTEGER NOT NULL, author TEXT NOT NULL,
+  task_id INTEGER, body TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_family_notes ON family_notes (family_id);
+CREATE TABLE IF NOT EXISTS family_requests (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, family_id INTEGER NOT NULL, role TEXT NOT NULL, task_id INTEGER,
+  profile_id INTEGER NOT NULL, asked_by TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS family_links (
+  token_hash TEXT PRIMARY KEY, kind TEXT NOT NULL, email TEXT NOT NULL, family_id INTEGER, name TEXT,
+  created_at TEXT NOT NULL, expires_at TEXT NOT NULL, used_at TEXT);
+CREATE INDEX IF NOT EXISTS idx_family_links ON family_links (email, created_at);
+CREATE TABLE IF NOT EXISTS family_sessions (
+  token_hash TEXT PRIMARY KEY, email TEXT NOT NULL, created_at TEXT NOT NULL, expires_at TEXT NOT NULL);

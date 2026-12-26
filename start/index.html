@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://www.nestlonger.com/start/" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=ab6a132787" />
+  <link rel="stylesheet" href="../assets/styles.css?v=4cc9a458e8" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -572,6 +572,7 @@
           : 'A copy of this answer is on its way to ' + s.email + '.' }));
         if (s.saved) kids.push(el('p', {}, ['Saved. Come back anytime: ', el('a', { href: 'plan/', text: 'your plan' }), '.']));
         kids.push(answerBlock(true), planTools());
+        kids.push(el('p', {}, ['Doing this with a brother or sister? ', el('a', { href: '../family/', text: 'Open a family page' }), ' and share the steps.']));
         kids.push(el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Start over',
           on: { click: startOver } }));
         screen('Thanks, ' + (s.name || 'and welcome') + '.', kids, { noBack: true });
@@ -913,6 +914,7 @@
         </div>
         <div class="nl-footer-col">
           <div class="nl-footer-col-h">Company</div>
+          <a href="../family/">Your family page</a>
           <a href="../about.html">About</a>
           <a href="../blog/">Blog</a>
           <a href="../search/">Search the site</a>

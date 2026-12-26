@@ -102,6 +102,7 @@ FOOTER_COLS = [
         ("bed-rails/", "Bed rail safety"),
     ])],
     [("Company", [
+        ("family/", "Your family page"),
         ("about.html", "About"),
         ("blog/", "Blog"),
         ("search/", "Search the site"),

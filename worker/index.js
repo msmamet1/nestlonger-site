@@ -15,6 +15,7 @@
  *   POST /api/subscribe  newsletter      -> subscribers
  *   POST /api/search     a site search -> searches (words, found or not, result opened, day)
  *   /api/start/*         the onboarding flow at /start/ (see the START section below)
+ *   /api/family/*        the page a family shares at /family/ (see THE FAMILY PAGE below)
  *   every other path     pages, passed through; GA4 turned off for cloud networks (handlePage)
  *
  * Bindings:  DB (D1: nestlonger-leads)
@@ -115,6 +116,7 @@ export default {
       return handlePage(request);
     }
     if (url.pathname.startsWith(START_PREFIX)) return handleStart(request, env, ctx, url);
+    if (url.pathname.startsWith(FAMILY_PREFIX)) return handleFamily(request, env, url);
     if (url.pathname === '/api/partner' || url.pathname === '/api/partner/confirm' || url.pathname === '/api/partner/remove') return handleListing(request, env, ctx, url);
     if (url.pathname === '/api/search') return handleSearch(request, env);
     const config = FORMS[url.pathname];
@@ -1544,15 +1546,22 @@ async function startDelete(request, env, body) {
     env.DB.prepare('DELETE FROM password_resets WHERE email = ?').bind(email),
   ];
   for (const id of ids) {
-    stmts.push(env.DB.prepare('DELETE FROM case_briefs WHERE profile_id = ?').bind(id));
-    stmts.push(env.DB.prepare(`UPDATE leads SET name = 'deleted', email = 'deleted', phone = NULL, zip = '00000', need = NULL, who = NULL, details = NULL, ip_hash = NULL, user_agent = NULL WHERE profile_id = ?`).bind(id));
+    stmts.push(...forgetRequest(env, id));
     stmts.push(env.DB.prepare('DELETE FROM subscribers WHERE profile_id = ?').bind(id));
     stmts.push(env.DB.prepare('DELETE FROM plan_shares WHERE profile_id = ?').bind(id));
     stmts.push(env.DB.prepare('DELETE FROM plan_followups WHERE profile_id = ?').bind(id));
-    stmts.push(env.DB.prepare('DELETE FROM profiles WHERE id = ?').bind(id));
   }
   await env.DB.batch(stmts);
   return json({ ok: true }, 200, { 'Set-Cookie': 'nl_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0' });
+}
+
+// The statements that delete a profile and its case briefs, and blank its lead.
+function forgetRequest(env, profileId) {
+  return [
+    env.DB.prepare('DELETE FROM case_briefs WHERE profile_id = ?').bind(profileId),
+    env.DB.prepare(`UPDATE leads SET name = 'deleted', email = 'deleted', phone = NULL, zip = '00000', need = NULL, who = NULL, details = NULL, ip_hash = NULL, user_agent = NULL WHERE profile_id = ?`).bind(profileId),
+    env.DB.prepare('DELETE FROM profiles WHERE id = ?').bind(profileId),
+  ];
 }
 
 async function newSession(env, email) {
@@ -2018,6 +2027,466 @@ async function startReset(request, env, body) {
     env.DB.prepare('DELETE FROM sessions WHERE email = ?').bind(row.email),
   ]);
   return json({ ok: true }, 200, { 'Set-Cookie': await newSession(env, row.email) });
+}
+
+// ======================================================== THE FAMILY PAGE
+// /family/: one private page a family shares. To-dos, the people who help, and notes.
+//
+//   POST /api/family/link      email -> a sign-in link by email, the same answer for any address
+//   POST /api/family/open      the token in a sign-in link or an invitation -> a session
+//   GET  /api/family/me        everything on the page, or what a new page could start from
+//   POST /api/family/create    names the page; a plan's steps can become the first to-dos
+//   POST /api/family/task      adds, changes or removes a to-do
+//   POST /api/family/person    adds, changes or removes someone who helps
+//   POST /api/family/note      adds or removes a note
+//   POST /api/family/ask       asks NestLonger to find an expert -> leads and case_briefs
+//   POST /api/family/invite    emails an invitation; uninvite takes it back
+//   POST /api/family/rename, member-remove, leave, delete, logout
+//
+// Only an emailed link opens a session here. The password a visitor can set at the end of
+// /start/ proves nothing about whose email it is, so its session (nl_session) never counts.
+// Every read and write checks that the session's email is on that family's page. Nothing on
+// the page goes to a model.
+
+const FAMILY_PREFIX = '/api/family/';
+const FAMILY_COOKIE = 'nl_family';
+const SIGNIN_MINUTES = 60;
+const INVITE_DAYS = 14;
+const LINKS_PER_EMAIL_HOUR = 3;
+const INVITES_PER_DAY = 12;
+const EMAIL_DAILY_HARD_CAP = 95; // the free plan stops at 100 a day
+const FAMILY_MAX = { pages: 5, members: 12, tasks: 200, people: 60, notes: 1000 };
+const PHASES = ['now', 'next', 'later'];
+const PERSON_ROLES = ['care manager', 'home health aide', 'home care agency', 'contractor', 'handyman', 'benefits specialist',
+  'elder law attorney', 'doctor or nurse', 'neighbor or friend', 'other'];
+const FAMILY_TABLES = [
+  `CREATE TABLE IF NOT EXISTS families (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, zip TEXT, created_at TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS family_members (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, family_id INTEGER NOT NULL, email TEXT NOT NULL, name TEXT NOT NULL,
+    starter INTEGER NOT NULL DEFAULT 0, joined_at TEXT NOT NULL, UNIQUE (family_id, email))`,
+  'CREATE INDEX IF NOT EXISTS idx_family_members_email ON family_members (email)',
+  `CREATE TABLE IF NOT EXISTS family_tasks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, family_id INTEGER NOT NULL, title TEXT NOT NULL, detail TEXT, href TEXT, pro TEXT,
+    phase TEXT NOT NULL, due TEXT, owner_id INTEGER, done_at TEXT, done_by INTEGER, created_at TEXT NOT NULL)`,
+  'CREATE INDEX IF NOT EXISTS idx_family_tasks ON family_tasks (family_id)',
+  `CREATE TABLE IF NOT EXISTS family_people (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, family_id INTEGER NOT NULL, role TEXT NOT NULL, name TEXT NOT NULL,
+    phone TEXT, email TEXT, about TEXT, created_at TEXT NOT NULL)`,
+  'CREATE INDEX IF NOT EXISTS idx_family_people ON family_people (family_id)',
+  `CREATE TABLE IF NOT EXISTS family_notes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, family_id INTEGER NOT NULL, member_id INTEGER NOT NULL, author TEXT NOT NULL,
+    task_id INTEGER, body TEXT NOT NULL, created_at TEXT NOT NULL)`,
+  'CREATE INDEX IF NOT EXISTS idx_family_notes ON family_notes (family_id)',
+  `CREATE TABLE IF NOT EXISTS family_requests (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, family_id INTEGER NOT NULL, role TEXT NOT NULL, task_id INTEGER,
+    profile_id INTEGER NOT NULL, asked_by TEXT NOT NULL, created_at TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS family_links (
+    token_hash TEXT PRIMARY KEY, kind TEXT NOT NULL, email TEXT NOT NULL, family_id INTEGER, name TEXT,
+    created_at TEXT NOT NULL, expires_at TEXT NOT NULL, used_at TEXT)`,
+  'CREATE INDEX IF NOT EXISTS idx_family_links ON family_links (email, created_at)',
+  `CREATE TABLE IF NOT EXISTS family_sessions (
+    token_hash TEXT PRIMARY KEY, email TEXT NOT NULL, created_at TEXT NOT NULL, expires_at TEXT NOT NULL)`,
+];
+
+let familyTablesReady = false;
+async function ensureFamilyTables(env) {
+  if (familyTablesReady) return;
+  await env.DB.batch(FAMILY_TABLES.map((sql) => env.DB.prepare(sql)));
+  familyTablesReady = true;
+}
+
+// An answer the page shows as it is. Thrown from anywhere below, turned into JSON in one place.
+class FamilyError extends Error {
+  constructor(message, status = 400) { super(message); this.status = status; }
+}
+const NOT_YOURS = 'This page isn’t open to you. The person who started it can invite you.';
+
+async function handleFamily(request, env, url) {
+  const route = url.pathname.slice(FAMILY_PREFIX.length).replace(/\/$/, '');
+  try {
+    if (route !== 'me' && request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+    // A page on another site can't send JSON here with the visitor's cookie.
+    const origin = request.headers.get('Origin');
+    if (request.method === 'POST' && ((origin && origin !== url.origin)
+      || !(request.headers.get('Content-Type') || '').includes('application/json'))) return json({ error: 'Bad request' }, 400);
+    await ensureFamilyTables(env);
+    let body = {};
+    if (request.method === 'POST') {
+      try { body = await request.json(); } catch { body = null; }
+      if (!body || typeof body !== 'object') return json({ error: 'Bad request' }, 400);
+    }
+    if (route === 'link') return await familyLink(request, env, body);
+    if (route === 'open') return await familyOpen(env, body);
+    if (route === 'logout') return await familyLogout(request, env);
+    const email = await familyEmail(request, env);
+    if (!email) return json({ error: 'You’re signed out. Sign in to go on.', signed_out: true }, 401);
+    if (route === 'me') return json(await familyMe(env, email, Number(url.searchParams.get('family')) || 0));
+    if (route === 'create') return json(await familyCreate(env, email, body));
+    const act = Object.hasOwn(FAMILY_ACTIONS, route) ? FAMILY_ACTIONS[route] : null;
+    if (!act) return json({ error: 'Not found' }, 404);
+    const me = await env.DB.prepare('SELECT id, family_id, name, email, starter FROM family_members WHERE family_id = ? AND email = ?')
+      .bind(Number(body.family) || 0, email).first();
+    if (!me) return json({ error: NOT_YOURS }, 403);
+    const extra = await act(env, me, body, request);
+    if (extra && extra.left) return json({ ok: true });
+    return json({ ...(await familyMe(env, email, me.family_id)), ...(extra || {}) });
+  } catch (err) {
+    if (err instanceof FamilyError) return json({ error: err.message }, err.status);
+    console.error('family route failed', route, String(err));
+    return json({ error: 'Something went wrong on our end. Please try again.' }, 500);
+  }
+}
+
+const FAMILY_ACTIONS = {
+  task: familyTask, person: familyPerson, note: familyNote, ask: familyAsk, invite: familyInvite, uninvite: familyUninvite,
+  rename: familyRename, 'member-remove': familyMemberRemove, leave: familyLeave, delete: familyDelete,
+};
+
+// ---------- what comes in ----------
+
+function words(x, max) { return String(x ?? '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, max); }
+function oneLine(x, max) { return words(String(x ?? '').replace(/\s+/g, ' '), max); }
+function needed(x, max, message) { const v = oneLine(x, max); if (!v) throw new FamilyError(message); return v; }
+function emailIn(x, message = 'That email address does not look right.') {
+  const v = String(x ?? '').trim().toLowerCase();
+  if (v.length > 200 || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(v)) throw new FamilyError(message);
+  return v;
+}
+function starterOnly(me) { if (!me.starter) throw new FamilyError('Only the person who started this page can do that.', 403); }
+async function room(env, table, familyId, max, what) {
+  const n = (await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE family_id = ?`).bind(familyId).first()).n;
+  if (n >= max) throw new FamilyError(`This page is full: it holds up to ${max} ${what}. Remove one first.`);
+}
+async function familyRow(env, table, id, familyId) {
+  const row = await env.DB.prepare(`SELECT * FROM ${table} WHERE id = ? AND family_id = ?`).bind(Number(id) || 0, familyId).first();
+  if (!row) throw new FamilyError('That was already removed. The page now shows what is there.', 404);
+  return row;
+}
+
+// ---------- signing in ----------
+
+async function familyLink(request, env, body) {
+  if (String(body.website || '').trim() !== '') return json({ ok: true });
+  const email = emailIn(body.email);
+  const ipHash = await hashIp('family:' + (request.headers.get('CF-Connecting-IP') || ''), env.IP_SALT);
+  if (await isRateLimited(env, ipHash)) throw new FamilyError('That is a lot of tries in a short time. Please wait an hour and try again.', 429);
+  const now = new Date().toISOString();
+  await recordSubmission(env, ipHash, now);
+  const hourAgo = new Date(Date.now() - 3600_000).toISOString();
+  const sent = (await env.DB.prepare("SELECT COUNT(*) AS n FROM family_links WHERE email = ? AND kind = 'signin' AND created_at > ?").bind(email, hourAgo).first()).n;
+  if (sent >= LINKS_PER_EMAIL_HOUR) throw new FamilyError('We already sent links to that address. Check your spam folder, or try again in an hour.', 429);
+  const token = await newFamilyLink(env, { kind: 'signin', email, minutes: SIGNIN_MINUTES });
+  const link = `${SITE}/family/#k=${token}`;
+  await familyMail(env, token, {
+    to: email, subject: 'Your sign-in link for NestLonger',
+    lines: ['Here is your link to your family page on NestLonger. It works once, for one hour.'],
+    button: 'Open my family page', link,
+    end: 'If you didn’t ask for this, ignore it. Nobody can sign in without this email.',
+  });
+  return json({ ok: true });
+}
+
+async function newFamilyLink(env, { kind, email, minutes, familyId = null, name = null }) {
+  const token = randomToken();
+  const now = Date.now();
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM family_links WHERE expires_at < ?').bind(new Date(now - 86400_000).toISOString()),
+    env.DB.prepare('INSERT INTO family_links (token_hash, kind, email, family_id, name, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind(await sha256(token), kind, email, familyId, name, new Date(now).toISOString(), new Date(now + minutes * 60_000).toISOString()),
+  ]);
+  return token;
+}
+
+// Sends one of this page's emails, or takes its link back and says so.
+async function familyMail(env, token, { to, subject, lines, button, link, end }) {
+  try {
+    if (await emailsSentToday(env) >= EMAIL_DAILY_HARD_CAP) throw new Error('daily email cap');
+    const text = [...lines, '', `${button}: ${link}`, '', end, '', 'NestLonger', `${SITE}/privacy.html`].join('\n');
+    const html = `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#2C2C2A;max-width:560px">
+${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join('')}<p><a href="${link}" style="color:#3C5535;font-weight:600">${escapeHtml(button)}</a></p>
+<p style="color:#6B6860;font-size:13px">${escapeHtml(end)}</p>
+<p style="color:#6B6860;font-size:13px">NestLonger. <a href="${SITE}/privacy.html" style="color:#6B6860">Privacy</a></p></div>`;
+    await sendEmail(env, { to, subject, text, html });
+  } catch (err) {
+    console.error('family email failed', String(err));
+    await env.DB.prepare('DELETE FROM family_links WHERE token_hash = ?').bind(await sha256(token)).run();
+    throw new FamilyError('We couldn’t send the email. Please try again in a little while.', 503);
+  }
+}
+
+async function familyOpen(env, body) {
+  const hash = await sha256(String(body.token || ''));
+  const now = new Date();
+  // Used up in the same step that checks it, so one link can never open two sessions.
+  const link = await env.DB.prepare(
+    'UPDATE family_links SET used_at = ? WHERE token_hash = ? AND used_at IS NULL AND expires_at > ? RETURNING kind, email, family_id, name'
+  ).bind(now.toISOString(), hash, now.toISOString()).first();
+  if (!link) throw new FamilyError('This link has been used or has run out. Enter your email and we’ll send a new one.', 410);
+  if (link.kind === 'invite') {
+    // Nothing is added if the page was deleted while the invitation was in the mail.
+    await env.DB.prepare(
+      `INSERT INTO family_members (family_id, email, name, starter, joined_at) SELECT id, ?, ?, 0, ? FROM families WHERE id = ?
+       ON CONFLICT (family_id, email) DO NOTHING`
+    ).bind(link.email, link.name, now.toISOString(), link.family_id).run();
+  }
+  const token = randomToken();
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO family_sessions (token_hash, email, created_at, expires_at) VALUES (?, ?, ?, ?)')
+      .bind(await sha256(token), link.email, now.toISOString(), daysFromNow(SESSION_DAYS)),
+    env.DB.prepare('DELETE FROM family_sessions WHERE expires_at < ?').bind(now.toISOString()),
+  ]);
+  return json({ ok: true, family: link.family_id || 0 }, 200, { 'Set-Cookie': familyCookie(token, SESSION_DAYS * 86400) });
+}
+
+function familyCookie(value, age) { return `${FAMILY_COOKIE}=${value}; Path=/api/family; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}`; }
+
+async function familyEmail(request, env) {
+  const token = readCookie(request, FAMILY_COOKIE);
+  if (!token) return null;
+  const row = await env.DB.prepare('SELECT email FROM family_sessions WHERE token_hash = ? AND expires_at > ?').bind(await sha256(token), new Date().toISOString()).first();
+  return row ? row.email : null;
+}
+
+async function familyLogout(request, env) {
+  const token = readCookie(request, FAMILY_COOKIE);
+  if (token) await env.DB.prepare('DELETE FROM family_sessions WHERE token_hash = ?').bind(await sha256(token)).run();
+  return json({ ok: true }, 200, { 'Set-Cookie': familyCookie('', 0) });
+}
+
+// ---------- the page ----------
+
+async function familyMe(env, email, wanted) {
+  const mine = (await env.DB.prepare(
+    `SELECT f.id, f.title, f.zip, m.id AS me, m.starter FROM family_members m JOIN families f ON f.id = m.family_id WHERE m.email = ? ORDER BY m.joined_at`
+  ).bind(email).all()).results;
+  const f = mine.find((x) => x.id === wanted) || mine[0];
+  if (!f) return { ok: true, email, families: [], plan: await planToStartFrom(env, email) };
+  const now = new Date().toISOString();
+  const [members, tasks, people, notes, requests, invites] = (await env.DB.batch([
+    env.DB.prepare('SELECT id, name, email, starter FROM family_members WHERE family_id = ? ORDER BY starter DESC, joined_at').bind(f.id),
+    env.DB.prepare('SELECT id, title, detail, href, pro, phase, due, owner_id, done_at, done_by FROM family_tasks WHERE family_id = ? ORDER BY id').bind(f.id),
+    env.DB.prepare('SELECT id, role, name, phone, email, about FROM family_people WHERE family_id = ? ORDER BY name').bind(f.id),
+    env.DB.prepare('SELECT id, member_id, author, task_id, body, created_at FROM family_notes WHERE family_id = ? ORDER BY id DESC').bind(f.id),
+    env.DB.prepare('SELECT id, role, task_id, asked_by, created_at FROM family_requests WHERE family_id = ? ORDER BY id DESC').bind(f.id),
+    env.DB.prepare("SELECT email, name, expires_at FROM family_links WHERE family_id = ? AND kind = 'invite' AND used_at IS NULL AND expires_at > ? ORDER BY created_at").bind(f.id, now),
+  ])).map((r) => r.results);
+  return {
+    ok: true, email, families: mine.map((x) => ({ id: x.id, title: x.title })),
+    family: { id: f.id, title: f.title, zip: f.zip, me: f.me, starter: !!f.starter, members, tasks, people, notes, requests, invites },
+  };
+}
+
+// The newest plan made at /start/ with this email. The email is proven by the link.
+async function planToStartFrom(env, email) {
+  const row = await env.DB.prepare(
+    "SELECT name, who, zip, answer, created_at FROM profiles WHERE email = ? AND COALESCE(src, '') <> 'family' ORDER BY id DESC LIMIT 1"
+  ).bind(email).first();
+  const answer = row && sanitizeAnswer(JSON.parse(row.answer || '{}'));
+  return answer ? { name: row.name, who: row.who, zip: row.zip, made: row.created_at, steps: answer.steps.map((s) => ({ title: s.title, text: s.text, href: s.href, pro: s.pro || null })) } : null;
+}
+
+async function familyCreate(env, email, body) {
+  const title = needed(body.title, 60, 'Give the page a name, such as Mom’s plan.');
+  const name = needed(body.name, 60, 'Add your first name, so your family knows who wrote what.');
+  const zip = String(body.zip || '').trim();
+  if (zip && !/^\d{5}$/.test(zip)) throw new FamilyError('Use a 5-digit ZIP code.');
+  const n = (await env.DB.prepare('SELECT COUNT(*) AS n FROM family_members WHERE email = ? AND starter = 1').bind(email).first()).n;
+  if (n >= FAMILY_MAX.pages) throw new FamilyError(`You can start up to ${FAMILY_MAX.pages} pages.`);
+  const plan = body.plan === true ? await planToStartFrom(env, email) : null;
+  const now = new Date().toISOString();
+  const { id } = await env.DB.prepare('INSERT INTO families (title, zip, created_at) VALUES (?, ?, ?) RETURNING id').bind(title, zip || null, now).first();
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO family_members (family_id, email, name, starter, joined_at) VALUES (?, ?, ?, 1, ?)').bind(id, email, name, now),
+    ...(plan ? plan.steps : []).map((s, i) => env.DB.prepare(
+      'INSERT INTO family_tasks (family_id, title, detail, href, pro, phase, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+    ).bind(id, s.title, s.text, s.href, s.pro, i ? 'next' : 'now', now)),
+  ]);
+  return familyMe(env, email, id);
+}
+
+async function familyRename(env, me, body) {
+  starterOnly(me);
+  await env.DB.prepare('UPDATE families SET title = ? WHERE id = ?').bind(needed(body.title, 60, 'Give the page a name.'), me.family_id).run();
+}
+
+// ---------- to-dos, people, notes ----------
+
+// Only the fields sent are changed, so two people changing different things keep both.
+async function familyTask(env, me, body) {
+  const fid = me.family_id;
+  if (body.remove) {
+    const t = await familyRow(env, 'family_tasks', body.id, fid);
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM family_notes WHERE task_id = ? AND family_id = ?').bind(t.id, fid),
+      env.DB.prepare('DELETE FROM family_tasks WHERE id = ?').bind(t.id),
+    ]);
+    return;
+  }
+  const set = {};
+  if ('title' in body || !body.id) set.title = needed(body.title, 160, 'Say what needs doing.');
+  if ('detail' in body) set.detail = words(body.detail, 1000) || null;
+  if ('phase' in body || !body.id) set.phase = PHASES.includes(body.phase) ? body.phase : 'now';
+  if ('due' in body) {
+    const d = String(body.due || '');
+    if (d && !(/^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d)))) throw new FamilyError('That date does not look right.');
+    set.due = d || null;
+  }
+  if ('owner_id' in body) {
+    const o = Number(body.owner_id) || 0;
+    if (o && !(await env.DB.prepare('SELECT id FROM family_members WHERE id = ? AND family_id = ?').bind(o, fid).first())) throw new FamilyError('That person is no longer on this page.');
+    set.owner_id = o || null;
+  }
+  if ('done' in body) { set.done_at = body.done ? new Date().toISOString() : null; set.done_by = body.done ? me.id : null; }
+  // A guide link comes only from our own ready-made to-dos, and only to this site.
+  if (!body.id && /^\/[a-z0-9][a-z0-9/._#-]*$/i.test(String(body.href || ''))) set.href = String(body.href).slice(0, 200);
+  if (!body.id && PRO_NAMES.includes(body.pro)) set.pro = body.pro;
+  await familySave(env, 'family_tasks', fid, body.id, set, FAMILY_MAX.tasks, 'to-dos');
+}
+
+async function familyPerson(env, me, body) {
+  const fid = me.family_id;
+  if (body.remove) {
+    const p = await familyRow(env, 'family_people', body.id, fid);
+    await env.DB.prepare('DELETE FROM family_people WHERE id = ?').bind(p.id).run();
+    return;
+  }
+  await familySave(env, 'family_people', fid, body.id, {
+    role: PERSON_ROLES.includes(body.role) ? body.role : 'other',
+    name: needed(body.name, 100, 'Add a name.'), phone: oneLine(body.phone, 40) || null,
+    email: String(body.email || '').trim() ? emailIn(body.email) : null, about: words(body.about, 600) || null,
+  }, FAMILY_MAX.people, 'people');
+}
+
+// Column names come from the two functions above, never from what was sent.
+async function familySave(env, table, familyId, id, set, max, what) {
+  const cols = Object.keys(set);
+  if (id) {
+    const row = await familyRow(env, table, id, familyId);
+    if (cols.length) await env.DB.prepare(`UPDATE ${table} SET ${cols.map((c) => `${c} = ?`).join(', ')} WHERE id = ?`).bind(...Object.values(set), row.id).run();
+    return;
+  }
+  await room(env, table, familyId, max, what);
+  await env.DB.prepare(`INSERT INTO ${table} (family_id, created_at, ${cols.join(', ')}) VALUES (?, ?, ${cols.map(() => '?').join(', ')})`)
+    .bind(familyId, new Date().toISOString(), ...Object.values(set)).run();
+}
+
+async function familyNote(env, me, body) {
+  const fid = me.family_id;
+  if (body.remove) {
+    const n = await familyRow(env, 'family_notes', body.id, fid);
+    if (n.member_id !== me.id && !me.starter) throw new FamilyError('Only the person who wrote a note, or who started the page, can remove it.', 403);
+    await env.DB.prepare('DELETE FROM family_notes WHERE id = ?').bind(n.id).run();
+    return;
+  }
+  const text = words(body.body, 2000);
+  if (!text) throw new FamilyError('Write something first.');
+  const task = body.task_id ? await familyRow(env, 'family_tasks', body.task_id, fid) : null;
+  await room(env, 'family_notes', fid, FAMILY_MAX.notes, 'notes');
+  await env.DB.prepare('INSERT INTO family_notes (family_id, member_id, author, task_id, body, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(fid, me.id, me.name, task ? task.id : null, text, new Date().toISOString()).run();
+}
+
+// ---------- find an expert ----------
+
+// The same records a request for help from /start/ makes, holding only what the page says
+// it sends: the name, email, phone and ZIP, the kind of expert, the to-do's title, and
+// what they wrote.
+async function familyAsk(env, me, body, request) {
+  if (!PRO_NAMES.includes(body.role)) throw new FamilyError('Pick who you need.');
+  const need = words(body.need, 1000);
+  if (!need) throw new FamilyError('Say in a sentence or two what you need done.');
+  const zip = String(body.zip || '').trim();
+  if (!/^\d{5}$/.test(zip)) throw new FamilyError('Add the 5-digit ZIP code of the home.');
+  const phone = oneLine(body.phone, 40) || null;
+  const task = body.task_id ? await familyRow(env, 'family_tasks', body.task_id, me.family_id) : null;
+  const ipHash = await hashIp(request.headers.get('CF-Connecting-IP') || '', env.IP_SALT);
+  if (await isRateLimited(env, ipHash)) throw new FamilyError('That is a lot of requests in a short time. Please try again later.', 429);
+  const now = new Date().toISOString();
+  const away = isMassachusettsZip(zip) ? 0 : 1;
+  const prof = await env.DB.prepare(
+    `INSERT INTO profiles (schema_version, created_at, updated_at, src, who, zip, out_of_area, topic, topic_text, intake, answer, path, name, email, phone)
+     VALUES (1, ?, ?, 'family', 'other', ?, ?, 'other', ?, '[]', '{}', 'help', ?, ?, ?) RETURNING id`
+  ).bind(now, now, zip, away, need, me.name, me.email, phone).first();
+  await env.DB.batch([
+    env.DB.prepare(`INSERT INTO leads (created_at, source, name, email, phone, zip, need, who, details, ip_hash, user_agent, profile_id) VALUES (?, 'family', ?, ?, ?, ?, 'other', 'other', NULL, ?, ?, ?)`)
+      .bind(now, me.name, me.email, phone, zip, ipHash, (request.headers.get('User-Agent') || '').slice(0, 300), prof.id),
+    env.DB.prepare('INSERT INTO case_briefs (profile_id, created_at, professional, brief) VALUES (?, ?, ?, ?)').bind(prof.id, now, body.role, JSON.stringify({
+      situation: { zip, out_of_area: away, topic: 'Asked from a family page', in_their_words: need, answers: [] },
+      help_with: { title: task ? task.title : `Find ${PRO_WORDS[body.role]}` }, first_step: null, next_steps: [], ask: need,
+    })),
+    env.DB.prepare('INSERT INTO family_requests (family_id, role, task_id, profile_id, asked_by, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+      .bind(me.family_id, body.role, task ? task.id : null, prof.id, me.name, now),
+    env.DB.prepare('UPDATE families SET zip = ? WHERE id = ? AND zip IS NULL').bind(zip, me.family_id),
+  ]);
+  await recordSubmission(env, ipHash, now);
+  await notifySlack(env, 'New family lead (family page)', { source: 'family', need: body.role, zip }, now);
+  if (env.CC_ROUTINE_TOKEN_DECISIONS && !isTestLead(me.email)) await fireDecisionsRoutine(env);
+}
+
+// ---------- who is on the page ----------
+
+async function familyInvite(env, me, body) {
+  starterOnly(me);
+  const fid = me.family_id;
+  const name = needed(body.name, 60, 'Add their first name.');
+  const email = emailIn(body.email);
+  if (await env.DB.prepare('SELECT id FROM family_members WHERE family_id = ? AND email = ?').bind(fid, email).first()) throw new FamilyError('They’re already on this page.');
+  await room(env, 'family_members', fid, FAMILY_MAX.members, 'family members');
+  const sent = (await env.DB.prepare(
+    `SELECT COUNT(*) AS n FROM family_links WHERE kind = 'invite' AND created_at > ? AND family_id IN (SELECT family_id FROM family_members WHERE email = ? AND starter = 1)`
+  ).bind(daysFromNow(-1), me.email).first()).n;
+  if (sent >= INVITES_PER_DAY) throw new FamilyError('That is the most invitations for one day. Try again tomorrow.', 429);
+  const token = await newFamilyLink(env, { kind: 'invite', email, minutes: INVITE_DAYS * 1440, familyId: fid, name });
+  // The inviter's name is the only thing in the email that a person typed, cut to letters
+  // so it can't carry a link or a message to a stranger.
+  const from = me.name.replace(/[^\p{L}\p{M}' -]/gu, '').trim().slice(0, 30) || 'Someone in your family';
+  await familyMail(env, token, {
+    to: email, subject: 'You’re invited to a family page on NestLonger',
+    lines: [`${from} (${me.email}) invited you to a private family page on NestLonger: one shared list of who is doing what to help a parent stay at home.`,
+      `NestLonger is free for families. The invitation works once, for ${INVITE_DAYS} days.`],
+    button: 'Join the family page', link: `${SITE}/family/#k=${token}`,
+    end: 'If you don’t know who sent this, ignore it. We won’t email you again about it.',
+  });
+}
+
+async function familyUninvite(env, me, body) {
+  starterOnly(me);
+  await env.DB.prepare("DELETE FROM family_links WHERE family_id = ? AND kind = 'invite' AND used_at IS NULL AND email = ?").bind(me.family_id, String(body.email || '')).run();
+}
+
+function takeOffPage(env, member) {
+  return env.DB.batch([
+    env.DB.prepare('UPDATE family_tasks SET owner_id = NULL WHERE family_id = ? AND owner_id = ?').bind(member.family_id, member.id),
+    env.DB.prepare('DELETE FROM family_members WHERE id = ?').bind(member.id),
+    env.DB.prepare('DELETE FROM family_links WHERE family_id = ? AND email = ?').bind(member.family_id, member.email),
+  ]);
+}
+
+async function familyMemberRemove(env, me, body) {
+  starterOnly(me);
+  const m = await familyRow(env, 'family_members', body.id, me.family_id);
+  if (m.id === me.id) throw new FamilyError('You started this page. To close it, delete the page.');
+  await takeOffPage(env, m);
+}
+
+async function familyLeave(env, me) {
+  if (me.starter) throw new FamilyError('You started this page. To close it, delete the page.');
+  await takeOffPage(env, me);
+  return { left: true };
+}
+
+async function familyDelete(env, me) {
+  starterOnly(me);
+  const fid = me.family_id;
+  const ids = (await env.DB.prepare('SELECT profile_id FROM family_requests WHERE family_id = ?').bind(fid).all()).results.map((r) => r.profile_id);
+  await env.DB.batch([
+    ...ids.flatMap((id) => forgetRequest(env, id)),
+    ...['family_notes', 'family_people', 'family_tasks', 'family_requests', 'family_links', 'family_members']
+      .map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE family_id = ?`).bind(fid)),
+    env.DB.prepare('DELETE FROM families WHERE id = ?').bind(fid),
+  ]);
+  return { left: true };
 }
 
 // ---------- provider self-listing (POST /api/partner, GET /api/partner/confirm) ----------
