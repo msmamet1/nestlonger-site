@@ -10,8 +10,8 @@ sources:
     retrieved: 2026-11-29
   - name: "Mass.gov (Executive Office of Housing and Livable Communities)"
     title: "760 CMR 71.00: Protected Use Accessory Dwelling Units"
-    url: "https://www.mass.gov/doc/760-cmr-7100/download"
-    retrieved: 2026-11-29
+    url: "https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units"
+    retrieved: 2026-12-26
   - name: "Mass.gov"
     title: "ADU applications surge statewide under Governor Healey's Affordable Homes Act (September 26, 2025)"
     url: "https://www.mass.gov/news/adu-applications-surge-statewide-under-governor-healeys-affordable-homes-act"
@@ -53,7 +53,7 @@ None of these is the right answer for every family. What matters is deciding bef
 
 The state's ADU regulations, 760 CMR 71.00, list what a town may not impose on a protected-use ADU. Two of those prohibitions bear directly on a unit for a parent.
 
-The first is any limit on who lives there. The regulation defines a prohibited use and occupancy restriction as one that <a href="https://www.mass.gov/doc/760-cmr-7100/download">limits the use or occupancy of the ADU "based upon the characteristics of, or relations between, the occupants, such as but not limited to, income, age, familial relationship"</a>. If your town's older bylaw allowed an accessory apartment only for relatives, that condition cannot be applied to a protected-use unit. You do not have to document that the person living there is your parent, and the unit is not locked to family use after your parent no longer needs it.
+The first is any limit on who lives there. The regulation defines a prohibited use and occupancy restriction as one that <a href="https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units">limits the use or occupancy of the ADU "based upon the characteristics of, or relations between, the occupants, such as but not limited to, income, age, familial relationship"</a>. If your town's older bylaw allowed an accessory apartment only for relatives, that condition cannot be applied to a protected-use unit. You do not have to document that the person living there is your parent, and the unit is not locked to family use after your parent no longer needs it.
 
 The second is owner occupancy. The state's summary says towns may not <a href="https://www.mass.gov/info-details/accessory-dwelling-units">"require owner occupancy nor family relationship for the ADU or the principal dwelling"</a>. That covers both buildings. Your parent can own the property, live in the ADU, and have someone else in the main house, without a zoning rule saying the owner must occupy one of them.
 
@@ -61,7 +61,7 @@ A town also cannot require a special permit or other discretionary zoning approv
 
 ## The size limit, and why it matters for a parent's unit {#size}
 
-A protected-use ADU can be <a href="https://www.mass.gov/doc/760-cmr-7100/download">no larger than "½ the Gross Floor Area of the Principal Dwelling or 900 square feet, whichever is smaller"</a>. For a large house the cap is 900 square feet. For a smaller one it is half the house: a 1,400-square-foot Cape sets a 700-square-foot ceiling.
+A protected-use ADU can be <a href="https://www.mass.gov/regulations/760-CMR-7100-protected-use-accessory-dwelling-units">no larger than "½ the Gross Floor Area of the Principal Dwelling or 900 square feet, whichever is smaller"</a>. For a large house the cap is 900 square feet. For a smaller one it is half the house: a 1,400-square-foot Cape sets a 700-square-foot ceiling.
 
 Everything your parent needs has to fit inside that number. A bathroom laid out for a walker or a wheelchair, a bedroom on the same floor, and clear paths between them all take space that a unit designed for a renter would spend elsewhere. Plan those rooms first and let the rest of the floor plan fit around them, not the reverse.
 

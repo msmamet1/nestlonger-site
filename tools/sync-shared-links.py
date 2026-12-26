@@ -363,7 +363,7 @@ def fix_plan(html, prefix):
             f'{i}    <a class="nl-start-tile" href="{prefix}start/?src={src}&amp;who={who}">{label}</a>\n'
             for who, label in WHO)
         return (f'{i}<aside class="nl-post-cta nl-plan-start" data-plan="{m.group("place")}" data-src="{src}" '
-                f'aria-label="Start a free plan">\n'
+                f'aria-label="Free plan">\n'
                 f'{i}  <div class="nl-post-cta-h">Who are you asking about?</div>\n'
                 f'{i}  <div class="nl-start-tiles">\n{tiles}{i}  </div>\n'
                 f'{i}  <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>\n'

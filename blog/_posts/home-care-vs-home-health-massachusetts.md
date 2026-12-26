@@ -91,7 +91,7 @@ So the first question for your family is not which agency, but which kind of hel
   <div class="nl-post-figure-scroll">
   <table>
     <thead>
-      <tr><th></th><th>Home health</th><th>Home care</th></tr>
+      <tr><th><span class="nl-sr">What to compare</span></th><th>Home health</th><th>Home care</th></tr>
     </thead>
     <tbody>
       <tr><td>What it is</td><td>Skilled nursing or other therapy at home, supervised by a physician or registered nurse (<a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter111/Section51K">c. 111, s. 51K</a>)</td><td>Help with daily activities, housekeeping, laundry and companionship (<a href="https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180">Acts 2026, c. 180</a>)</td></tr>

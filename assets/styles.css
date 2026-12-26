@@ -124,20 +124,21 @@ body {
 
 a { color: var(--nl-sage); text-decoration: none; }
 
-/* 1.6 Restore underlines in prose. The global rule above strips them, which left
-   the privacy link beside the conversion form distinguishable only by colour. */
-.nl-prose a,
-.nl-form-fine a,
-.nl-privacy-body a,
-.nl-about-body a,
-.nl-post-body a,
-.nl-faq-a a,
-.nl-hero-note a,
-.nl-ins-detail a {
+/* Links in a sentence are underlined, on every page, so color is never the only sign.
+   The rule carries no weight of its own: a tile, card or button that sets its own
+   text-decoration keeps it. */
+:where(main) :where(p, li, dd, td, th, figcaption, .nl-step-body, .nl-approach-body, .nl-form-fine, .nl-faq-a) a:where(:not(.nl-btn, .nl-tile h3 a, .nl-privacy-toc a)) {
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
+/* The number after a fact is small, so it takes room to press without moving its line. */
+main sup > a[href^="#"] { padding: 7px 6px; margin: 0 -6px; }
+main sup + sup { margin-left: 11px; }
+:where(main) :is(td, th) > a:where(:not(.nl-btn)) { padding: 4px; margin: 0 -4px; }
+main :is(td, th) > a + sup { margin-left: 9px; }
+/* Words for a screen reader only. */
+.nl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 img { display: block; max-width: 100%; }
 
 .nl-eyebrow {
@@ -2518,6 +2519,7 @@ h1, h2, h3 { text-wrap: balance; }
 .nl-blog { padding-top: 0; }
 .nl-blog-inner > .nl-eyebrow, .nl-blog-inner > .nl-blog-h1, .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede, .nl-blog-inner > .nl-blog-h1 + .nl-post-meta {
   border-image: conic-gradient(var(--nl-sage) 0 0) fill 0 / 0 / 1px 100vmax 0 100vmax;
+  background: var(--nl-sage); /* the same green under the text, for a browser or a checker that skips border-image */
   margin: 0; color: var(--nl-sage-light);
 }
 .nl-blog-inner > .nl-eyebrow:first-child { padding: 40px 0 12px; }
