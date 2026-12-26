@@ -90,6 +90,7 @@
     "guides/building-a-wheelchair-ramp-massachusetts/index.html": ["ramp", "contractors", "doors"],
     "guides/railing-for-outside-steps-massachusetts/index.html": ["rails", "contractors", {"to": "mods", "why": "What else to change while you’re at it."}],
     "guides/accessible-bathroom-remodel/index.html": ["bathmeas", "doors", "contractors"],
+    "guides/massachusetts-veterans-homes/index.html": ["vet", "assisted", "pay"],
     "guides/dementia-and-legal-papers/index.html": ["guard", {"to": "care", "why": "What help at home looks like, and who gives it."}, "estate"],
     "guides/making-a-will-massachusetts/index.html": ["estate", "readiness", "benefits"],
     "guides/probate-massachusetts/index.html": ["estate", {"to": "benefits", "why": "If your other parent is still at home."}, "readiness"],
