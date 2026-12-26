@@ -105,6 +105,18 @@
   ]
 }
   </script>
+  <style>
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -205,7 +217,7 @@
         <table class="nl-eq-stack">
           <thead><tr><th scope="col">Who</th><th scope="col">What to do</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Social Security</th><td>The funeral home generally reports it. If it doesn’t, call <a style="white-space:nowrap" href="tel:+18007721213">800-772-1213</a>.<sup><a href="#src-4">[4]</a></sup> The payment for the month of the death goes back: for a death in July, that is the one that arrives in August.<sup><a href="#src-5">[5]</a></sup></td></tr>
+            <tr><th scope="row">Social Security</th><td>The funeral home generally reports it. If it doesn’t, call <a style="white-space:nowrap" href="tel:+18007721213">800-772-1213</a>.<sup><a href="#src-4">[4]</a></sup> The payment for the month of the death goes back: for a death in July, that is the one that arrives in August.<sup><a href="#src-5">[5]</a></sup> <a href="#ssa-1724">An earlier one that never came can be claimed</a>.</td></tr>
             <tr><th scope="row">Medicare</th><td>Nothing separate. Social Security tells Medicare.<sup><a href="#src-6">[6]</a></sup></td></tr>
             <tr><th scope="row">The bank</th><td>Ask it to return the Social Security payment for the month of the death, and any that came after.<sup><a href="#src-5">[5]</a></sup></td></tr>
             <tr><th scope="row">A pension</th><td>Call whoever pays it. A state, city or town pension needs a copy of the certificate, and anything overpaid has to be paid back.<sup><a href="#src-7">[7]</a></sup> <a href="https://www.mass.gov/massachusetts-public-retirement-systems">Find the public retirement system</a>.</td></tr>
@@ -227,6 +239,26 @@
                   </div>
                   <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
                 </aside>
+        <h2 id="ssa-1724">If Social Security still owed your parent money</h2>
+        <p>The payment for the month of the death goes back. But an earlier one that never arrived, or a Medicare premium to be refunded, can be claimed. The form is <a href="https://www.ssa.gov/forms/ssa-1724.pdf">SSA-1724</a>. Social Security puts it at about 10 minutes.<sup><a href="#src-15">[15]</a></sup></p>
+        <section class="nl-form-card nl-tl" id="ssa1724" aria-label="Which part of the form to fill in" hidden>
+          <div class="nl-field" id="ssa1724-who-f">
+            <label class="nl-label" for="ssa1724-who">Who is there in the family?</label>
+            <select class="nl-select" id="ssa1724-who"><option value="0">Choose one</option><option value="1">A husband or wife who lived with them</option><option value="2">A husband or wife who lived apart</option><option value="3">No husband or wife, but children</option><option value="4">No husband, wife or children, but a living parent</option><option value="5">None of these</option></select>
+          </div>
+          <div class="nl-field" id="ssa1724-rec-f">
+            <label class="nl-label" for="ssa1724-rec">Was that husband or wife paid on the same earnings record?</label>
+            <select class="nl-select" id="ssa1724-rec" aria-describedby="ssa1724-rec-h"><option value="0">Choose one</option><option value="1">Yes</option><option value="2">No</option><option value="3">Not sure</option></select>
+            <p class="nl-field-help" id="ssa1724-rec-h">Such as a wife whose benefit came from her husband’s work.</p>
+          </div>
+          <div class="nl-tl-answer" id="ssa1724-answer" aria-live="polite"></div>
+        </section>
+        <ul>
+          <li><strong>Have ready</strong> your parent’s Social Security number and the date of death, and the names, addresses and Social Security numbers of the family you list.</li>
+          <li><strong>It asks for a bank’s routing number and account number,</strong> so the money can go by direct deposit.<sup><a href="#src-15">[15]</a></sup> Give those on the form, never to someone who calls you.</li>
+          <li><strong>Social Security decides who is paid.</strong> To ask whether anything is owed, call <a style="white-space:nowrap" href="tel:+18007721213">800-772-1213</a>.</li>
+        </ul>
+
         <h2 id="checklist">The checklist, to print</h2>
         <p>One page for the whole family. Put a name next to each job, so two people don’t make the same call.</p>
         <section class="nl-form-card nl-sheet" id="sheet-after-death">
@@ -241,6 +273,7 @@
           <h4>When the certificates come</h4>
           <ul class="nl-sheet-boxes">
             <li><span>Bank: ask it to return the Social Security payment for the month of the death. It arrives the month after.</span><span class="nl-sheet-line"></span></li>
+            <li><span>Social Security: ask whether a payment was still owed (SSA-1724).</span><span class="nl-sheet-line"></span></li>
             <li><span>Pension: call whoever pays it.</span><span class="nl-sheet-line"></span></li>
             <li><span>Life insurance: ask the company how to claim.</span><span class="nl-sheet-line"></span></li>
             <li><span>MassHealth, SNAP or other state help: tell each office.</span><span class="nl-sheet-line"></span></li>
@@ -323,6 +356,7 @@
           <li id="src-12"><a href="https://www.nia.nih.gov/health/grief-and-mourning/what-do-after-someone-dies">National Institute on Aging, "What To Do After Someone Dies", nia.nih.gov</a>, content reviewed November 17, 2022, read December 25, 2026.</li>
           <li id="src-13"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter46/Section9">M.G.L. c. 46, s. 9, malegislature.gov</a>, read December 25, 2026.</li>
           <li id="src-14"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVI/Chapter38/Section3">M.G.L. c. 38, s. 3, malegislature.gov</a>, read December 25, 2026.</li>
+          <li id="src-15"><a href="https://www.ssa.gov/forms/ssa-1724.pdf">Social Security Administration, form SSA-1724-F4 (October 2024), “Claim for Amounts Due in the Case of a Deceased Beneficiary”, ssa.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-when-a-parent-dies" aria-label="Start a free plan">
@@ -340,6 +374,48 @@
   </article>
 
   <script src="../../assets/print-sheets.js?v=4b63049f1e"></script>
+
+  <script>
+    // Which part of form SSA-1724 to fill in. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      // The first line is the answer, in bold. Text only, never markup.
+      function say(box, lines) {
+        var text = lines.join('|');
+        if (box.dataset.said === text) return false;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l, i) { var p = el('p'); p.appendChild(i ? document.createTextNode(l) : el('strong', l)); box.appendChild(p); });
+        return true;
+      }
+      var PHONE = '800\u2011772\u20111213'; // hyphens that don't break across lines
+      var FIRST = ['The husband or wife fills in part 1 and signs.', 'Parts 2 to 5 are skipped.'];
+      var ANSWERS = [, FIRST, null,
+        ['Write “None” in part 1, then list every living child in part 2.', 'Adopted children and stepchildren count. So do grandchildren whose own parent has died or is disabled.', 'If a child’s name has changed since birth, part 3 asks for a short note.'],
+        ['Write “None” in parts 1 and 2, then list the parents in part 4.', 'Adopting parents and stepparents count.'],
+        ['Part 5 is for the legal representative of the estate.', 'Send a certified copy of the letters of appointment with it.']];
+      var APART = [, FIRST, ['Fill in part 1, then go on to part 2, the children.'], ['Fill in part 1, and ask Social Security at ' + PHONE + ' whether to go on to part 2.']];
+      function show() {
+        var who = +$('ssa1724-who').value, lines;
+        $('ssa1724-rec-f').hidden = who !== 2;
+        lines = who === 2 ? APART[+$('ssa1724-rec').value] : ANSWERS[who];
+        say($('ssa1724-answer'), lines || []);
+        return !!lines;
+      }
+      var card = $('ssa1724'), timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      card.addEventListener('input', later);
+      card.addEventListener('change', function () {
+        clearTimeout(timer);
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'ssa1724_part');
+      });
+      show();
+      card.hidden = false;
+    })();
+  </script>
 
   </main>
 

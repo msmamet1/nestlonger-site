@@ -275,7 +275,7 @@
         <table class="nl-eq-stack" id="family-table">
           <thead><tr><th scope="col">Who gets the car</th><th scope="col">Sales tax</th><th scope="col">The form</th></tr></thead>
           <tbody>
-            <tr><th scope="row">A husband or wife, a parent or child, a brother or sister</th><td data-l="Sales tax">None<sup><a href="#src-2">[2]</a></sup></td><td data-l="The form"><a href="https://www.mass.gov/info-details/familygift-transfers">MVU-26</a>, filled in by the person giving the car<sup><a href="#src-2">[2]</a></sup></td></tr>
+            <tr><th scope="row">A husband or wife, a parent or child, a brother or sister</th><td data-l="Sales tax">None<sup><a href="#src-2">[2]</a></sup></td><td data-l="The form"><a href="https://www.mass.gov/info-details/familygift-transfers">MVU-26</a>. The new owner signs it, and so does the giver unless you share a last name or an address.<sup><a href="#src-10">[10]</a></sup> <a href="#mvu-26">How to fill it in</a></td></tr>
             <tr><th scope="row">Anyone else, as a gift</th><td data-l="Sales tax">None, but a $25 gift fee<sup><a href="#src-2">[2]</a></sup></td><td data-l="The form"><a href="https://www.mass.gov/info-details/familygift-transfers">MVU-24</a><sup><a href="#src-2">[2]</a></sup></td></tr>
           </tbody>
         </table>
@@ -298,6 +298,33 @@
           </div>
           <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>
         </aside>
+        <h2 id="mvu-26">Filling in the family form, MVU-26</h2>
+        <p>It’s <a href="https://www.mass.gov/doc/form-mvu-26-affidavit-in-support-of-a-claim-for-exemption-from-sales-or-use-tax-for-a-motor-vehicle-transferred-within-a-family/download">one page</a>, and it’s a sworn statement: you sign under the penalties of perjury. Fill in every blank, printed or typed.<sup><a href="#src-10">[10]</a></sup> A blank can send you home.</p>
+        <section class="nl-form-card nl-tl" id="mvu26" aria-label="Which box to check and who signs" hidden>
+          <div class="nl-field" id="mvu26-who-f">
+            <label class="nl-label" for="mvu26-who">Who is giving the car?</label>
+            <select class="nl-select" id="mvu26-who" aria-describedby="mvu26-who-h"><option value="0">Choose one</option><option value="1">My father</option><option value="2">My mother</option><option value="3">My husband or wife</option><option value="4">My son</option><option value="5">My daughter</option><option value="6">My sister</option><option value="7">My brother</option><option value="8">Someone else</option></select>
+            <p class="nl-field-help" id="mvu26-who-h">To you, or to whoever will be the new owner.</p>
+          </div>
+          <div class="nl-field" id="mvu26-name-f">
+            <label class="nl-label" for="mvu26-name">Do the two of you have the same last name?</label>
+            <select class="nl-select" id="mvu26-name"><option value="0">Choose one</option><option value="1">Yes</option><option value="2">No</option></select>
+          </div>
+          <div class="nl-field" id="mvu26-home-f">
+            <label class="nl-label" for="mvu26-home">Do you live at the same address?</label>
+            <select class="nl-select" id="mvu26-home"><option value="0">Choose one</option><option value="1">Yes</option><option value="2">No</option></select>
+          </div>
+          <div class="nl-tl-answer" id="mvu26-answer" aria-live="polite"></div>
+        </section>
+        <ol>
+          <li><strong>Copy the car’s details from the title:</strong> the year, make, model, vehicle identification number and title number. Don’t work from memory.</li>
+          <li><strong>Prior owner</strong> is whoever is on the title now. If there are two names on it, write both.</li>
+          <li><strong>New owner</strong> is whoever will be on the next title, with their address and the date the car changes hands.</li>
+          <li><strong>Check one box</strong> for the family tie. The next line on the form starts “transferred from,” so check what the giver is to the new owner.<sup><a href="#src-10">[10]</a></sup></li>
+          <li><strong>Sign, date it,</strong> and take it with the title to the RMV.</li>
+        </ol>
+        <p>A question about whether the state will accept it goes to the Department of Revenue, <a style="white-space:nowrap" href="tel:+16178876367">617-887-6367</a>.<sup><a href="#src-10">[10]</a></sup></p>
+
         <h2 id="selling">Selling it</h2>
         <p><strong>Tell the buyer what you know is wrong with it.</strong> The law covers any defect that makes the car unsafe or badly affects its use. A buyer who can prove the seller knew and said nothing may cancel the sale within 30 days.<sup><a href="#src-3">[3]</a></sup> Put it in writing and keep a copy.</p>
         <p>There is an <a href="https://www.mass.gov/info-details/buy-or-sell-a-vehicle-using-an-e-title-transfer">all-online sale</a>, called an E-Title transfer. Your parent and the buyer each need their own RMV account, and <strong>a power of attorney can’t be used</strong>.<sup><a href="#src-4">[4]</a></sup> If you sign for your parent, use the paper title, and ask the RMV what it needs to see with your power of attorney.</p>
@@ -380,6 +407,7 @@
           <li id="src-7"><a href="https://www.mass.gov/guides/motor-vehicle-excise">Department of Revenue, "Motor Vehicle Excise", mass.gov</a>, read December 25, 2026.</li>
           <li id="src-8"><a href="https://www.mass.gov/info-details/surviving-spouseheirshipinheritance">Registry of Motor Vehicles, "Surviving Spouse/Heirship/Inheritance", mass.gov</a>, read December 25, 2026.</li>
           <li id="src-9"><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter60A/Section1">Massachusetts General Laws, c. 60A, s. 1, the excise and the abatement, malegislature.gov</a>, read December 25, 2026.</li>
+          <li id="src-10"><a href="https://www.mass.gov/doc/form-mvu-26-affidavit-in-support-of-a-claim-for-exemption-from-sales-or-use-tax-for-a-motor-vehicle-transferred-within-a-family/download">Department of Revenue, form MVU-26, “Affidavit in Support of a Claim for Exemption from Sales or Use Tax for a Motor Vehicle Transferred Within a Family”, mass.gov</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-parents-car" aria-label="Start a free plan">
@@ -503,6 +531,53 @@
         if (!show() || sent) return;
         sent = true;
         if (window.gtag) gtag('event', 'car_tax_back');
+      });
+      show();
+      card.hidden = false;
+    })();
+  </script>
+
+  <script>
+    // Which box to check on form MVU-26, and who signs it. Nothing typed here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+      var BOX = [, 'Father', 'Mother', 'Spouse', 'Son', 'Daughter', 'Sister', 'Brother'];
+      // The first line is the answer, in bold. Text only, never markup.
+      function say(box, lines) {
+        var text = lines.join('|');
+        if (box.dataset.said === text) return false;
+        box.dataset.said = text;
+        box.textContent = '';
+        lines.forEach(function (l, i) { var p = el('p'); p.appendChild(i ? document.createTextNode(l) : el('strong', l)); box.appendChild(p); });
+        return true;
+      }
+      function show() {
+        var who = +$('mvu26-who').value, name = $('mvu26-name').value, home = $('mvu26-home').value, out = $('mvu26-answer');
+        if (!who) { say(out, []); return false; }
+        if (who === 8) {
+          if (say(out, ['This form isn’t the one.'])) {
+            var p = el('p'), link = el('a', 'which form goes with which gift');
+            link.href = '#family';
+            p.append('See ', link, '.');
+            out.appendChild(p);
+          }
+          return true;
+        }
+        var lines = ['Check the box marked “' + BOX[who] + '.”'];
+        if (name === '1' || home === '1') lines.push('Only the new owner has to sign.');
+        else if (name === '2' && home === '2') lines.push('Both of you sign, the prior owner and the new one.');
+        say(out, lines);
+        return true;
+      }
+      var card = $('mvu26'), timer, sent;
+      function later() { clearTimeout(timer); timer = setTimeout(show, 500); } // so a screen reader hears the answer, not each digit
+      card.addEventListener('input', later);
+      card.addEventListener('change', function () {
+        clearTimeout(timer);
+        if (!show() || sent) return;
+        sent = true;
+        if (window.gtag) gtag('event', 'mvu26_who_signs');
       });
       show();
       card.hidden = false;
