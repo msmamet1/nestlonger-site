@@ -170,7 +170,8 @@ This rule exists because three consecutive specs each removed the same class of 
 2. Add the nav/footer link to every other page through `tools/sync-shared-links.py` (see Architecture), not by hand
 3. Pick a `?src=` value for its CTAs
 4. Set canonical, OG, and Twitter meta to the `https://www.nestlonger.com/…` absolute URL
-5. Reference the shared schema `@id`s rather than redeclaring the Organization
+5. Put the page on one shelf in `tools/topics.json` (a blog post: the `shelf` line in its front matter). `/guides/`, Browse by topic, is written from it, and `site-lint.py` fails on a page that is missing, listed twice or gone
+6. Reference the shared schema `@id`s rather than redeclaring the Organization
 
 Blog posts are generated from markdown, not hand-authored HTML. Commit one file, `blog/_posts/<slug>.md` (YAML front matter plus a markdown body), and nothing else; on push, CI runs `tools/build-blog.py` to render `blog/<slug>.html` from `tools/blog-post.tmpl.html`, rewrite the post list and Blog JSON-LD on `blog/index.html`, and update the blog section of `llms.txt`, then the sitemap and fingerprint scripts run and the bot commits the result. The full field table and the validation rules are in README, "Adding a blog post". A future-dated post renders with `noindex` and stays out of the index, `llms.txt`, and the sitemap until its date passes, so drafts can be committed ahead of time. Preview locally with `pip install markdown` then `python3 tools/build-blog.py`.
 

@@ -4,10 +4,10 @@
 Each guide is written by hand at guides/<slug>/index.html. This script fills in only the
 parts that change when some other page goes live:
 
-- guides/index.html, between <!-- nl-guides --> and <!-- /nl-guides -->: one list per part,
-  of the guides that are live. A guide names its own entry in its head:
+- guides/index.html, between <!-- nl-guides --> and <!-- /nl-guides -->: Browse by topic. Five
+  topics and their shelves, from tools/topics.json, each shelf closed with the number of live pages
+  in it. A shelf with none is left out. The line under a guide is the sentence in its own head:
       <meta name="nl-guide" content="care|Link text|One sentence on what it answers" />
-  where the part is care, money, paperwork or home. A guide without the tag is not listed.
 - any guide, between <!-- nl-towns --> and <!-- /nl-towns -->: each town name in a table cell
   links its /who-helps/ page once that page is live, and is plain text until then. A cell that names no town is left alone.
 
@@ -18,10 +18,10 @@ import json
 import re
 from pathlib import Path
 
+import topics
+
 ROOT = Path(__file__).resolve().parent.parent
 STAGED = re.compile(r'name="nl-release"\s+content="staged"')
-ENTRY = re.compile(r'<meta name="nl-guide" content="([^"|]+)\|([^"|]+)\|([^"|]+)"')
-PARTS = [("care", "The care"), ("money", "The money"), ("paperwork", "The paperwork"), ("home", "The home")]
 
 
 def is_live(path):
@@ -32,20 +32,27 @@ def fill(text, name, body):
     return re.sub(rf"(<!-- {name} -->\n)[\s\S]*?([ \t]*<!-- /{name} -->)", lambda m: m.group(1) + body + m.group(2), text)
 
 
-def guide_list():
-    found = {key: [] for key, _ in PARTS}
-    for page in sorted((ROOT / "guides").glob("*/index.html")):
-        entry = ENTRY.search(page.read_text(encoding="utf-8"))
-        if not entry or not is_live(page):
-            continue
-        part, label, blurb = entry.groups()
-        if part not in found:
-            raise SystemExit(f"{page.relative_to(ROOT)}: unknown part {part!r} in nl-guide")
-        found[part].append(f'          <li><a href="{page.parent.name}/"><strong>{label}</strong></a>: {blurb}</li>\n')
-    return "".join(
-        f'        <h2 id="{key}">{title}</h2>\n        <ul>\n{"".join(found[key])}        </ul>\n'
-        for key, title in PARTS if found[key]
-    )
+def entry_line(entry, name="li"):
+    """A page and, under it, what it answers."""
+    return (f'<{name}><a href="../{entry["page"]}">{html.escape(entry["label"], quote=False)}</a>'
+            f'<span>{topics.why(entry)}</span></{name}>')
+
+
+def topic_list():
+    data, out = topics.load(), ['        <div class="nl-topics">\n']
+    for topic in data["topics"]:
+        out.append(f'          <h2 id="{topic["anchor"]}">{topic["label"]}</h2>\n')
+        out.append(f'          {entry_line(topic["start"], "p")}\n')
+        for shelf, pages in topics.live_shelves(topic):
+            count = f'{len(pages)}<span class="nl-sr"> {"page" if len(pages) == 1 else "pages"}</span>'
+            out.append(f'          <details class="nl-shelf" id="{shelf["id"]}">\n'
+                       f'            <summary>{shelf["name"]}<span class="nl-shelf-n">{count}</span></summary>\n'
+                       "            <ul>\n")
+            out += [f"              {entry_line(p)}\n" for p in pages]
+            out.append("            </ul>\n          </details>\n")
+    out.append(f'          <h2 id="local">{data["local"]["label"]}</h2>\n')
+    out.append(f'          {entry_line(dict(data["local"], label="Who helps, town by town"), "p")}\n        </div>\n')
+    return "".join(out)
 
 
 def link_towns(text, slugs):
@@ -72,7 +79,7 @@ def main():
     changed = 0
     for page in sorted((ROOT / "guides").glob("**/index.html")):
         old = page.read_text(encoding="utf-8")
-        new = link_towns(fill(old, "nl-guides", guide_list()), slugs)
+        new = link_towns(fill(old, "nl-guides", topic_list()), slugs)
         if new != old:
             page.write_text(new, encoding="utf-8")
             changed += 1

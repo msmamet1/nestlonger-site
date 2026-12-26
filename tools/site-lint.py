@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Structural check of the whole site: every JSON-LD block parses, and every
-internal link and asset reference resolves to a file in the repo.
+internal link and asset reference resolves to a file in the repo, and every page
+sits on one shelf in tools/topics.json, which the menu and /guides/ are written from.
 
 Run it after the generators (tools/build-blog.py, tools/build-sitemap.py), so pages
 CI renders from blog/_posts/*.md and towns/_data/*.json exist when links to them are
@@ -17,6 +18,8 @@ import os
 import re
 import sys
 from urllib.parse import unquote, urlsplit
+
+import topics
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {'.git', '.github', 'tools', 'worker', 'node_modules'}
@@ -71,6 +74,7 @@ def main():
             if not resolves(page, ref):
                 line = text.count('\n', 0, m.start()) + 1
                 problems.append(f'{page}:{line}: internal reference "{ref}" resolves to no file')
+    problems += topics.problems()
     for p in problems:
         print(p)
     print(f'site-lint: {len(problems)} problem(s) across {count} page(s).')

@@ -171,6 +171,7 @@ The slug is the filename. Fields are required unless marked optional.
 | `date` | `YYYY-MM-DD`. The published date, visible and in the schema. |
 | `updated` | `YYYY-MM-DD`, optional; defaults to `date`. Drives `dateModified` and the sitemap `<lastmod>`. |
 | `category` | Must be one of the `CATEGORIES` at the top of `tools/build-blog.py` (`Grab bars`, `ADUs`, `Bathroom safety`, `Stair lifts and ramps`, `Paying for it`, `In-home care`, `Home tech`, `The paperwork`, `Planning ahead`). An unknown value fails the build. |
+| `shelf` | Required for a new post. `shelf id \| label \| one line`, for example `shelf: bathroom \| Turning a tub into a shower \| Sizes, permits and inspections in Massachusetts.` The id is one of the shelves in `tools/topics.json`; the label is the words in the menu and on `/guides/`, the line is what the page answers. `tools/site-lint.py` fails without it. |
 | `image` | Optional. A filename under `assets/images/`, 1200×630 webp. Defaults to the site-wide OG image when absent. |
 | `image_alt` | Required **only** when `image` is set. The image's alt text. |
 | `sources` | Optional list of `{name, url, retrieved}`. Rendered as the Sources block and carried into the BlogPosting `citation`. |
@@ -185,6 +186,7 @@ title: What grab bar installation actually costs
 description: A plain-language walkthrough of what a bathroom grab bar job runs, what drives the price, and how to arrange it without guesswork or a sales pitch.
 date: 2026-09-15
 category: Grab bars
+shelf: bathroom | What installing grab bars costs | The price of the job, and what moves it.
 sources:
   - name: Cochrane systematic review, 2023
     url: https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD013258.pub2/full

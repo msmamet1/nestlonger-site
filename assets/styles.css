@@ -2659,6 +2659,25 @@ h1, h2, h3 { text-wrap: balance; }
   .nl-blog-inner > .nl-eyebrow a, .nl-blog-inner > .nl-blog-h1 + * a, .nl-hero-h1, .nl-home-h1, .nl-partner-h1, .nl-about-h1, .nl-hero-copy *, .nl-about-lede { border-image: none; color: black !important; }
 }
 
+/* ===== BROWSE BY TOPIC (/guides/) =====
+   Topics and their closed shelves, written by tools/build-guides.py. */
+.nl-topics h2 { font-size: var(--nl-type-h2s); font-weight: 600; margin: 40px 0 4px; }
+.nl-topics h2:first-child { margin-top: 0; }
+.nl-topics p { margin: 0; padding: 6px 0 10px; }
+.nl-topics p > a, .nl-shelf li > a { display: inline-block; padding: 4px 0; }
+.nl-topics p > span, .nl-shelf li > span { display: block; font-size: var(--nl-type-small); line-height: 1.5; color: var(--nl-mid); }
+.nl-shelf { border-bottom: 1px solid var(--nl-border); scroll-margin-top: 88px; }
+.nl-shelf > summary { display: flex; align-items: center; min-height: 52px; padding: 8px 6px 8px 0; font-weight: 500; line-height: 1.35; cursor: pointer; list-style: none; }
+.nl-shelf > summary::-webkit-details-marker { display: none; }
+.nl-shelf > summary:hover { color: var(--nl-sage); text-decoration: underline; text-underline-offset: 4px; }
+.nl-shelf-n { margin-left: auto; padding-left: 16px; font-size: var(--nl-type-small); font-weight: 400; color: var(--nl-mid); }
+.nl-shelf > summary::after, .nl-menu > summary::after, .nl-menu-row > summary::after, .nl-footer-col > summary::after {
+  content: ""; flex: none; width: 8px; height: 8px; margin: -4px 2px 0 14px;
+  border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg);
+}
+.nl-shelf[open] > summary::after, .nl-menu[open] > summary::after, .nl-menu-row[open] > summary::after, .nl-footer-col[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
+.nl-post-body .nl-shelf ul { list-style: none; margin: 0; padding: 0 0 16px 16px; }
+
 /* ===== PRINT =====
    Paper gets the page itself: no menus, buttons or bands. A plan prints with every step
    open and each guide's address written out. */

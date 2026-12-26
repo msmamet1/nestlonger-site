@@ -1,0 +1,782 @@
+{
+ "_doc": "Where every page sits. One entry a page. label: the words in the menu, the footer, the trail and /guides/. why: the line under it on /guides/; a guide without one uses the sentence in its own nl-guide tag. Order inside a shelf is the order shown, most needed first. The menu leaves out a page that is not released. families: pages made by a generator, by address.",
+ "topics": [
+  {
+   "key": "house",
+   "label": "House",
+   "anchor": "home",
+   "start": {
+    "page": "aging-in-place-modifications/",
+    "label": "Changes to make, room by room",
+    "why": "A checklist of changes for each room, to print."
+   },
+   "all": "All house pages",
+   "shelves": [
+    {
+     "id": "bathroom",
+     "name": "Bathroom",
+     "pages": [
+      {
+       "page": "bathroom-safety.html",
+       "label": "Showers, tubs and other changes",
+       "why": "Each change compared, and who it suits."
+      },
+      {
+       "page": "grab-bars.html",
+       "label": "Grab bars",
+       "why": "Where each bar goes, and who puts it in."
+      },
+      {
+       "page": "blog/tub-to-shower-conversion-massachusetts.html",
+       "label": "Turning a tub into a shower",
+       "why": "Sizes, permits and inspections in Massachusetts."
+      },
+      {
+       "page": "blog/grab-bar-installation-for-a-parent-massachusetts.html",
+       "label": "Who should install grab bars",
+       "why": "What to ask the installer, and what state law requires."
+      },
+      {
+       "page": "guides/accessible-bathroom-remodel/",
+       "label": "An accessible bathroom remodel"
+      },
+      {
+       "page": "guides/bedside-commode/",
+       "label": "A bedside commode"
+      },
+      {
+       "page": "blog/jacuzzi-bath-remodel-review.html",
+       "label": "Review: Jacuzzi Bath Remodel",
+       "why": "The price, the one-day claim and the warranty."
+      }
+     ]
+    },
+    {
+     "id": "stairs",
+     "name": "Stairs, ramps and doors",
+     "pages": [
+      {
+       "page": "stairlifts-ramps.html",
+       "label": "Stair lifts, ramps and elevators",
+       "why": "What fits which stairs, and what each one costs."
+      },
+      {
+       "page": "blog/stair-lift-installation-massachusetts.html",
+       "label": "Having a stair lift installed",
+       "why": "What happens on the day, and the state’s rules."
+      },
+      {
+       "page": "guides/building-a-wheelchair-ramp-massachusetts/",
+       "label": "Building a wheelchair ramp"
+      },
+      {
+       "page": "guides/porch-and-wheelchair-lifts/",
+       "label": "Porch lifts and wheelchair lifts"
+      },
+      {
+       "page": "guides/railing-for-outside-steps-massachusetts/",
+       "label": "A railing for outside steps"
+      },
+      {
+       "page": "guides/home-elevator-cost/",
+       "label": "What a home elevator costs"
+      },
+      {
+       "page": "equipment/",
+       "label": "Stair lift models, side by side",
+       "why": "The makers’ own numbers, model by model."
+      }
+     ]
+    },
+    {
+     "id": "equipment",
+     "name": "Beds, walkers and chairs",
+     "pages": [
+      {
+       "page": "guides/cane-walker-or-rollator/",
+       "label": "Cane, walker or rollator"
+      },
+      {
+       "page": "guides/hospital-bed-at-home/",
+       "label": "A hospital bed at home"
+      },
+      {
+       "page": "bed-rails/",
+       "label": "Bed rails",
+       "why": "How to choose one, and the federal safety rule."
+      },
+      {
+       "page": "guides/transport-chair-or-wheelchair/",
+       "label": "Transport chair or wheelchair"
+      },
+      {
+       "page": "blog/bed-and-chair-alarms-for-a-parent.html",
+       "label": "Review: bed and chair alarms",
+       "why": "Which to buy, and when to skip one."
+      }
+     ]
+    },
+    {
+     "id": "work",
+     "name": "Hiring and upkeep",
+     "pages": [
+      {
+       "page": "contractors/",
+       "label": "Check a contractor’s license",
+       "why": "The state lookups to run before anyone starts."
+      },
+      {
+       "page": "guides/home-safety-assessment/",
+       "label": "Have the house looked at"
+      },
+      {
+       "page": "guides/older-house-wiring/",
+       "label": "Wiring in an older house"
+      },
+      {
+       "page": "guides/house-through-the-year/",
+       "label": "The house through the year"
+      }
+     ]
+    },
+    {
+     "id": "adu",
+     "name": "A small home on the lot (ADU)",
+     "pages": [
+      {
+       "page": "adus.html",
+       "label": "ADUs and in-law suites",
+       "why": "What one is, what it costs and who it suits."
+      },
+      {
+       "page": "towns/",
+       "label": "ADU rules, town by town",
+       "why": "What each town allows, with the bylaw linked."
+      },
+      {
+       "page": "blog/how-to-finance-an-adu-massachusetts-2026.html",
+       "label": "How to finance an ADU",
+       "why": "Two state programs, and what each one asks for."
+      },
+      {
+       "page": "blog/massachusetts-adu-rules-2026.html",
+       "label": "What your town can still require",
+       "why": "The state law, and what it leaves to the town."
+      },
+      {
+       "page": "blog/adu-for-an-aging-parent-massachusetts.html",
+       "label": "Building one for a parent",
+       "why": "What the rules allow when it’s for a parent."
+      },
+      {
+       "page": "prefab-adus/",
+       "label": "Prefab and modular ADUs",
+       "why": "Who approves what, and in what order."
+      },
+      {
+       "page": "adu-permits/",
+       "label": "How many each town approved",
+       "why": "The state’s own count, by city and town."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "care",
+   "label": "Care",
+   "anchor": "care",
+   "start": {
+    "page": "in-home-care.html",
+    "label": "Care at home: how it works",
+    "why": "Who does what at home, and what to ask them."
+   },
+   "all": "All care pages",
+   "shelves": [
+    {
+     "id": "help",
+     "name": "Help at home",
+     "pages": [
+      {
+       "page": "guides/hiring-a-caregiver/",
+       "label": "Hiring a caregiver yourself"
+      },
+      {
+       "page": "guides/home-care-cost-massachusetts/",
+       "label": "What home care costs"
+      },
+      {
+       "page": "blog/home-care-vs-home-health-massachusetts.html",
+       "label": "Home care or home health",
+       "why": "What each one is, and how to choose an agency."
+      },
+      {
+       "page": "guides/overnight-and-live-in-care/",
+       "label": "Overnight and live-in care"
+      },
+      {
+       "page": "guides/adult-foster-care-massachusetts/",
+       "label": "Being your parent’s paid caregiver"
+      },
+      {
+       "page": "guides/adult-day-programs-massachusetts/",
+       "label": "Adult day programs"
+      },
+      {
+       "page": "guides/geriatric-care-manager/",
+       "label": "What a care manager does"
+      },
+      {
+       "page": "guides/companion-care/",
+       "label": "Companion care"
+      },
+      {
+       "page": "guides/kinds-of-care-for-a-parent/",
+       "label": "Kinds of care"
+      },
+      {
+       "page": "blog/brightstar-care-review.html",
+       "label": "Review: BrightStar Care",
+       "why": "The cost, the minimum hours and what the nurse does."
+      }
+     ]
+    },
+    {
+     "id": "hospital",
+     "name": "Hospital and health",
+     "pages": [
+      {
+       "page": "guides/coming-home-from-the-hospital/",
+       "label": "Coming home from the hospital"
+      },
+      {
+       "page": "guides/medication-list/",
+       "label": "Medicine list and emergency sheet"
+      },
+      {
+       "page": "guides/hospital-delirium/",
+       "label": "Sudden confusion in the hospital"
+      },
+      {
+       "page": "guides/hospice-and-palliative-care-at-home/",
+       "label": "Hospice and palliative care"
+      },
+      {
+       "page": "guides/blood-pressure-log/",
+       "label": "Blood pressure log"
+      },
+      {
+       "page": "guides/blood-sugar-log/",
+       "label": "Blood sugar log"
+      },
+      {
+       "page": "blog/automatic-pill-dispensers-for-a-parent.html",
+       "label": "Review: automatic pill dispensers",
+       "why": "Which to buy, and what each costs over time."
+      }
+     ]
+    },
+    {
+     "id": "memory",
+     "name": "Memory and dementia",
+     "pages": [
+      {
+       "page": "guides/dementia-care-at-home/",
+       "label": "Dementia care at home"
+      },
+      {
+       "page": "guides/which-doctor-for-memory-loss/",
+       "label": "Which doctor for memory loss"
+      },
+      {
+       "page": "guides/what-to-say-to-a-parent-with-dementia/",
+       "label": "What to say"
+      },
+      {
+       "page": "guides/things-to-do-with-a-parent-with-dementia/",
+       "label": "Things to do together"
+      }
+     ]
+    },
+    {
+     "id": "daily",
+     "name": "Day to day",
+     "pages": [
+      {
+       "page": "guides/helping-a-parent-bathe/",
+       "label": "Helping a parent bathe"
+      },
+      {
+       "page": "guides/parent-fell-cannot-get-up/",
+       "label": "When a parent is on the floor"
+      },
+      {
+       "page": "guides/parent-living-alone/",
+       "label": "A parent living alone"
+      },
+      {
+       "page": "guides/getting-around-without-driving/",
+       "label": "Getting around without driving"
+      },
+      {
+       "page": "guides/how-to-use-a-patient-lift/",
+       "label": "Using a patient lift"
+      },
+      {
+       "page": "guides/hands-with-arthritis/",
+       "label": "Hands with arthritis"
+      },
+      {
+       "page": "guides/hearing-aid-care/",
+       "label": "Hearing aid care"
+      },
+      {
+       "page": "guides/chair-exercises/",
+       "label": "Chair exercises to print"
+      },
+      {
+       "page": "guides/communication-board/",
+       "label": "Communication board"
+      },
+      {
+       "page": "guides/disability-placard-massachusetts/",
+       "label": "A disability parking placard"
+      }
+     ]
+    },
+    {
+     "id": "moving",
+     "name": "Living somewhere else",
+     "pages": [
+      {
+       "page": "guides/assisted-living-or-care-at-home/",
+       "label": "Assisted living or care at home"
+      },
+      {
+       "page": "guides/assisted-living-cost-massachusetts/",
+       "label": "What assisted living costs"
+      },
+      {
+       "page": "guides/finding-a-nursing-home-massachusetts/",
+       "label": "Finding a nursing home"
+      },
+      {
+       "page": "guides/massachusetts-veterans-homes/",
+       "label": "Massachusetts Veterans Homes"
+      },
+      {
+       "page": "guides/moving-a-parent-to-massachusetts/",
+       "label": "Moving a parent to Massachusetts"
+      }
+     ]
+    },
+    {
+     "id": "you",
+     "name": "You and your family",
+     "pages": [
+      {
+       "page": "blog/aging-in-place-first-year-arranging-parents-home.html",
+       "label": "The first year of arranging a home",
+       "why": "What gets arranged, and in what order."
+      },
+      {
+       "page": "blog/jubileetv-review.html",
+       "label": "Review: JubileeTV",
+       "why": "What it costs, and what your parent has to do."
+      },
+      {
+       "page": "guides/parent-refuses-help/",
+       "label": "When a parent refuses help"
+      },
+      {
+       "page": "guides/sharing-care-with-siblings/",
+       "label": "Sharing the care with siblings"
+      },
+      {
+       "page": "guides/when-caring-takes-over/",
+       "label": "When caring takes over your life"
+      },
+      {
+       "page": "guides/respite-care-massachusetts/",
+       "label": "Getting a break: respite care"
+      },
+      {
+       "page": "guides/reporting-elder-abuse-massachusetts/",
+       "label": "Reporting elder abuse"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "money",
+   "label": "Money",
+   "anchor": "money",
+   "start": {
+    "page": "paying-for-it.html",
+    "label": "Paying for it: every way, compared",
+    "why": "Programs, loans and tax credits, side by side."
+   },
+   "all": "All money pages",
+   "shelves": [
+    {
+     "id": "masshealth",
+     "name": "MassHealth",
+     "pages": [
+      {
+       "page": "guides/masshealth-or-medicare/",
+       "label": "MassHealth or Medicare"
+      },
+      {
+       "page": "guides/masshealth-for-seniors/",
+       "label": "MassHealth at 65 or older"
+      },
+      {
+       "page": "blog/frail-elder-waiver-massachusetts-2026.html",
+       "label": "The Frail Elder Waiver",
+       "why": "The state’s rules for it, and how to apply."
+      },
+      {
+       "page": "guides/masshealth-estate-recovery/",
+       "label": "Estate recovery and the house"
+      },
+      {
+       "page": "guides/masshealth-phone-numbers/",
+       "label": "MassHealth phone numbers"
+      }
+     ]
+    },
+    {
+     "id": "medicare",
+     "name": "Medicare and Social Security",
+     "pages": [
+      {
+       "page": "blog/does-medicare-advantage-cover-grab-bars-2026.html",
+       "label": "Medicare Advantage and grab bars",
+       "why": "What to ask the plan, and what changed."
+      },
+      {
+       "page": "guides/medicare-home-health/",
+       "label": "Medicare and home health care"
+      },
+      {
+       "page": "guides/medicare-rehab-after-hospital/",
+       "label": "Medicare and rehab"
+      },
+      {
+       "page": "guides/medicare-home-equipment/",
+       "label": "Medicare and equipment"
+      },
+      {
+       "page": "guides/form-ssa-44-medicare-premium/",
+       "label": "Form SSA-44, a higher premium"
+      },
+      {
+       "page": "guides/applying-for-disability-massachusetts/",
+       "label": "Applying for disability"
+      }
+     ]
+    },
+    {
+     "id": "veterans",
+     "name": "Veterans",
+     "pages": [
+      {
+       "page": "blog/how-va-hisa-grant-covers-grab-bars-2026.html",
+       "label": "The VA grant for home changes",
+       "why": "HISA: the limits, the list and how to apply."
+      },
+      {
+       "page": "guides/va-caregiver-programs/",
+       "label": "VA caregiver programs"
+      }
+     ]
+    },
+    {
+     "id": "taxes",
+     "name": "Taxes",
+     "pages": [
+      {
+       "page": "guides/property-tax-help-older-homeowners/",
+       "label": "Property tax help"
+      },
+      {
+       "page": "guides/massachusetts-estate-tax/",
+       "label": "Massachusetts estate tax"
+      },
+      {
+       "page": "guides/claiming-a-parent-as-a-dependent/",
+       "label": "Claiming a parent as a dependent"
+      },
+      {
+       "page": "guides/is-caregiver-pay-taxable/",
+       "label": "Is caregiver pay taxable?"
+      },
+      {
+       "page": "guides/credit-for-the-elderly-or-disabled/",
+       "label": "Credit for the elderly or disabled"
+      }
+     ]
+    },
+    {
+     "id": "bills",
+     "name": "Bills and the house",
+     "pages": [
+      {
+       "page": "guides/help-paying-a-parents-bills/",
+       "label": "Help paying a parent’s bills"
+      },
+      {
+       "page": "guides/reverse-mortgage-massachusetts/",
+       "label": "Reverse mortgages"
+      },
+      {
+       "page": "guides/mass-save-for-a-parents-house/",
+       "label": "Mass Save for a parent’s house"
+      },
+      {
+       "page": "guides/cremation-cost-massachusetts/",
+       "label": "What cremation costs"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "paperwork",
+   "label": "Paperwork",
+   "anchor": "paperwork",
+   "start": {
+    "page": "paperwork.html",
+    "label": "The papers to sign first",
+    "why": "The health care proxy and the power of attorney."
+   },
+   "all": "All paperwork pages",
+   "shelves": [
+    {
+     "id": "decides",
+     "name": "Who can decide",
+     "pages": [
+      {
+       "page": "blog/power-of-attorney-massachusetts-parent.html",
+       "label": "Power of attorney",
+       "why": "What it does, and where it stops."
+      },
+      {
+       "page": "guides/health-care-proxy-molst-living-will/",
+       "label": "Health care proxy, MOLST, living will"
+      },
+      {
+       "page": "guides/guardianship-massachusetts/",
+       "label": "Guardianship"
+      },
+      {
+       "page": "guides/conservatorship-massachusetts/",
+       "label": "Conservatorship"
+      },
+      {
+       "page": "guides/dementia-and-legal-papers/",
+       "label": "Dementia and signing papers"
+      }
+     ]
+    },
+    {
+     "id": "house-papers",
+     "name": "The house",
+     "pages": [
+      {
+       "page": "guides/declaration-of-homestead-massachusetts/",
+       "label": "Declaration of homestead"
+      },
+      {
+       "page": "guides/putting-a-child-on-the-deed/",
+       "label": "Putting a child on the deed"
+      },
+      {
+       "page": "guides/trusts-and-the-house/",
+       "label": "Trusts and the house"
+      }
+     ]
+    },
+    {
+     "id": "keep",
+     "name": "Papers to keep",
+     "pages": [
+      {
+       "page": "guides/important-papers/",
+       "label": "Important papers checklist"
+      },
+      {
+       "page": "guides/family-caregiver-agreement/",
+       "label": "Paying a relative to give care"
+      },
+      {
+       "page": "guides/home-inventory/",
+       "label": "Home inventory"
+      },
+      {
+       "page": "guides/a-parents-car-massachusetts/",
+       "label": "A parent’s car"
+      },
+      {
+       "page": "guides/changing-a-parents-address-massachusetts/",
+       "label": "Changing a parent’s address"
+      }
+     ]
+    },
+    {
+     "id": "after",
+     "name": "Wills, and after a death",
+     "pages": [
+      {
+       "page": "guides/settling-a-small-estate/",
+       "label": "Settling a small estate"
+      },
+      {
+       "page": "guides/making-a-will-massachusetts/",
+       "label": "Making a will"
+      },
+      {
+       "page": "guides/probate-massachusetts/",
+       "label": "Probate"
+      },
+      {
+       "page": "guides/when-a-parent-dies-massachusetts/",
+       "label": "When a parent dies"
+      },
+      {
+       "page": "guides/writing-an-obituary/",
+       "label": "Writing an obituary"
+      },
+      {
+       "page": "guides/writing-a-eulogy/",
+       "label": "Writing a eulogy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "tools",
+   "label": "Tools",
+   "anchor": "tools",
+   "start": {
+    "page": "readiness/",
+    "label": "Readiness check: what to look at first",
+    "why": "Questions about the house, the money and the care."
+   },
+   "all": "All tools",
+   "shelves": [
+    {
+     "id": "checks",
+     "name": "Quick checks",
+     "pages": [
+      {
+       "page": "benefits-check/",
+       "label": "Benefits check",
+       "why": "A few questions, then the programs to ask about."
+      },
+      {
+       "page": "bathroom-check/",
+       "label": "Bathroom check",
+       "why": "Tap what’s there, see what to change first."
+      }
+     ]
+    },
+    {
+     "id": "planners",
+     "name": "Planners",
+     "pages": [
+      {
+       "page": "ramp-calculator/",
+       "label": "Ramp calculator",
+       "why": "Measure the rise, get the length."
+      },
+      {
+       "page": "adu-planner/",
+       "label": "ADU planner",
+       "why": "Size, cost and rules for your parent’s town."
+      }
+     ]
+    },
+    {
+     "id": "measure",
+     "name": "Measurements",
+     "pages": [
+      {
+       "page": "bathroom-measurements/",
+       "label": "Bathroom",
+       "why": "Toilet, grab bars, tub, shower and sink."
+      },
+      {
+       "page": "doorways/",
+       "label": "Doorways",
+       "why": "If a walker or a wheelchair fits through."
+      },
+      {
+       "page": "handrails/",
+       "label": "Handrails",
+       "why": "How high, and how far past the last step."
+      },
+      {
+       "page": "reach-and-counters/",
+       "label": "Counters and reach",
+       "why": "Counters, shelves and switches your parent can reach."
+      }
+     ]
+    },
+    {
+     "id": "print",
+     "name": "To print",
+     "pages": [
+      {
+       "page": "printables/",
+       "label": "All the printable checklists",
+       "why": "Every checklist and sheet on the site."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "local": {
+  "label": "Local help",
+  "page": "who-helps/",
+  "why": "The offices and people for your parent’s town."
+ },
+ "families": {
+  "towns/": {
+   "topic": "house",
+   "shelf": "adu",
+   "parent": "towns/"
+  },
+  "equipment/": {
+   "topic": "house",
+   "shelf": "stairs",
+   "parent": "equipment/"
+  },
+  "who-helps/": {
+   "topic": "local",
+   "parent": "who-helps/"
+  },
+  "blog/": {
+   "note": "every post sits in a shelf by name"
+  }
+ },
+ "none": [
+  "index.html",
+  "404.html",
+  "about.html",
+  "privacy.html",
+  "blog/index.html",
+  "guides/index.html",
+  "search/index.html",
+  "family/index.html",
+  "start/index.html",
+  "start/plan/index.html",
+  "partners.html",
+  "partner-apply.html",
+  "get-matched.html",
+  "thanks.html"
+ ]
+}
