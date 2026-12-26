@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your family page - NestLonger</title>
+  <meta name="description" content="One private place for a family to share to-dos, people to call and notes while helping a parent stay at home." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://www.nestlonger.com/family/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preload" href="/assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/styles.css?v=4cc9a458e8" />
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse/i.test(navigator.userAgent) || !/AppleWebKit|Firefox/.test(navigator.userAgent)) window['ga-disable-G-D2CB1LRG5P'] = true;
+    // This page is a family's own, so nothing on it goes to GA4. A sign-in link is taken
+    // out of the address at once, so it isn't left in the browser's history.
+    window['ga-disable-G-D2CB1LRG5P'] = true;
+    window.nlFamilyLink = (/^#k=([0-9a-f]{64})$/.exec(location.hash) || [])[1] || '';
+    if (window.nlFamilyLink) history.replaceState(null, '', location.pathname);
+    gtag('config', 'G-D2CB1LRG5P');
+  </script>
+</head>
+<body id="top">
+  <a class="nl-skip" href="#main">Skip to content</a>
+
+  <header class="nl-nav">
+    <div class="nl-nav-inner">
+      <a href="/index.html" class="nl-wordmark" aria-label="NestLonger">Nest<span>Longer</span></a>
+      <nav class="nl-nav-links">
+        <a href="/grab-bars.html">Grab bars</a>
+        <a href="/bathroom-safety.html">Bathroom safety</a>
+        <a href="/in-home-care.html">Care</a>
+        <a href="/paying-for-it.html">Paying for it</a>
+        <a href="/index.html#tools">Free tools</a>
+        <a href="/blog/">Blog</a>
+        <a href="/search/" class="nl-nav-search" aria-label="Search the site"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M11.8 11.8 16.5 16.5"/></svg></a>
+        <details class="nl-nav-mobile">
+          <summary aria-label="Menu"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1h16M1 6h16M1 11h16"/></svg></summary>
+          <div class="nl-nav-mobile-panel">
+          <a href="/search/" class="nl-nav-search-row"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M11.8 11.8 16.5 16.5"/></svg>Search</a>
+          <a href="/grab-bars.html">Grab bars</a>
+          <a href="/bathroom-safety.html">Bathroom safety</a>
+          <a href="/in-home-care.html">Care</a>
+          <a href="/paying-for-it.html">Paying for it</a>
+          <a href="/index.html#tools">Free tools</a>
+          <a href="/blog/">Blog</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+  <section class="nl-form-page nl-start nl-fam">
+    <div class="nl-form-inner">
+      <div id="nl-fam-app"><p class="nl-form-lede">Loading...</p></div>
+      <p class="nl-start-err nl-fam-say" id="nl-fam-say" role="status"></p>
+      <noscript><p class="nl-form-lede">Your family page needs JavaScript. Turn it on in your browser, then open this page again.</p></noscript>
+    </div>
+  </section>
+  </main>
+
+  <script>
+  (function () {
+    var app = document.getElementById('nl-fam-app');
+    var say = document.getElementById('nl-fam-say');
+    var OOPS = 'Something went wrong. Please try again.';
+    var token = window.nlFamilyLink;
+    var TABS = [['todo', 'To do'], ['people', 'People'], ['notes', 'Notes'], ['family', 'Family']];
+    var PHASES = [['now', 'Now'], ['next', 'In the next few months'], ['later', 'Later on']];
+    // The six kinds NestLonger refers: what they do, and their section on /who-helps/.
+    var EXPERTS = [
+      ['care manager', 'A care manager', 'Plans care and helps you talk with doctors', 'care-manager'],
+      ['home care agency', 'A home care agency', 'Sends aides to help at home', 'home-care'],
+      ['contractor', 'A contractor', 'Makes changes to the house', 'contractor'],
+      ['handyman', 'A handyman', 'Grab bars, railings and smaller jobs', 'handyman'],
+      ['benefits specialist', 'A benefits or billing specialist', 'Programs, bills and forms', 'benefits'],
+      ['elder law attorney', 'An elder law attorney', 'Wills, proxies and trusts', 'attorney']
+    ];
+    var ROLES = [
+      ['care manager', 'Care manager'], ['home health aide', 'Home health aide'], ['home care agency', 'Home care agency'],
+      ['contractor', 'Contractor'], ['handyman', 'Handyman'], ['benefits specialist', 'Benefits or billing specialist'],
+      ['elder law attorney', 'Elder law attorney'], ['doctor or nurse', 'Doctor or nurse'],
+      ['neighbor or friend', 'Neighbor or friend'], ['other', 'Someone else']
+    ];
+    // Ready-made to-dos: [part, title, detail, page, when, who can help].
+    var IDEAS = [
+      ['The home', 'Check the bathroom', 'Walk through it with the bathroom check and write down what to change first.', '/bathroom-check/', 'now', 'handyman'],
+      ['The home', 'Decide what happens with the stairs', 'Look at lifts, ramps and moving the bedroom down, before the stairs are a problem.', '/stairlifts-ramps.html', 'later', 'contractor'],
+      ['The home', 'Plan for living on one floor', 'See which changes make the main floor work on its own: a bedroom, a full bathroom, a way in without steps.', '/aging-in-place-modifications/', 'later', 'contractor'],
+      ['The money', 'See which programs to ask about', 'Answer a few questions in the benefits check and list who to call.', '/benefits-check/', 'next', 'benefits specialist'],
+      ['The money', 'Work out what help at home would cost', 'Do the sums now, for a few hours a week and for every day.', '/guides/home-care-cost-massachusetts/', 'later', ''],
+      ['The care', 'Agree who does what', 'Hold one family call, with your parent on it. Put a name beside each job.', '', 'now', ''],
+      ['The care', 'Know who you would call for help at home', 'Learn the kinds of help and pick one agency to talk to before you need it.', '/in-home-care.html', 'next', 'home care agency'],
+      ['The care', 'Be ready for a hospital stay', 'Read the coming home list once, so you know what to ask before anyone is sent home.', '/guides/coming-home-from-the-hospital/', 'later', 'care manager'],
+      ['The paperwork', 'Get the health care proxy and power of attorney signed', 'Your parent has to sign these while they can still decide for themselves.', '/paperwork.html', 'now', 'elder law attorney'],
+      ['The paperwork', 'Put the important papers in one place', 'Find them, list them, and tell one other person where they are.', '/guides/important-papers/', 'next', ''],
+      ['The paperwork', 'Talk about the house', 'Keep it, rent it, sell it, or build behind it. Ask what your parent wants first.', '/adus.html', 'later', 'elder law attorney']
+    ];
+
+    var me = null, F = null;            // what the server last said, and the page open now
+    var tab = 'todo', open = 0, form = ''; // the tab, the to-do that is open, the form that is open
+
+    function el(tag, attrs, kids) {
+      var n = document.createElement(tag);
+      Object.keys(attrs || {}).forEach(function (k) {
+        if (k === 'text') n.textContent = attrs[k];
+        else if (k === 'on') Object.keys(attrs.on).forEach(function (e) { n.addEventListener(e, attrs.on[e]); });
+        else if (attrs[k] === true) n.setAttribute(k, '');
+        else if (attrs[k] !== null && attrs[k] !== undefined && attrs[k] !== false) n.setAttribute(k, attrs[k]);
+      });
+      (kids || []).forEach(function (k) { if (k) n.appendChild(typeof k === 'string' ? document.createTextNode(k) : k); });
+      return n;
+    }
+    function button(text, click, kind) { return el('button', { type: 'button', 'class': kind || 'nl-btn nl-btn-ghost', text: text, on: { click: click } }); }
+    // Removing takes two taps, so a slip never loses anything.
+    function twoTap(text, sure, act) {
+      var b = button(text, function () {
+        if (b.textContent === sure) return act(b);
+        b.textContent = sure;
+        setTimeout(function () { b.textContent = text; }, 5000);
+      }, 'nl-link-btn nl-start-danger');
+      return b;
+    }
+    var ids = 0;
+    function field(label, input, help) {
+      var id = 'nl-fam-' + (++ids);
+      input.id = id;
+      return el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': id, text: label }), input, help ? el('p', { 'class': 'nl-field-help', text: help }) : null]);
+    }
+    function input(attrs) { attrs['class'] = 'nl-input'; attrs.placeholder = attrs.placeholder || ' '; return el('input', attrs); }
+    function area(value, max, rows) { var t = el('textarea', { 'class': 'nl-textarea', maxlength: max, rows: rows || 3 }); t.value = value || ''; return t; }
+    function select(options, value) {
+      var s = el('select', { 'class': 'nl-select' }, options.map(function (o) { return el('option', { value: o[0], text: o[1] }); }));
+      s.value = value; return s;
+    }
+    function put(kids) { app.textContent = ''; kids.forEach(function (k) { if (k) app.appendChild(k); }); }
+    function day(iso, year) {
+      var d = new Date(iso.length === 10 ? iso + 'T12:00:00' : iso);
+      return d.toLocaleDateString('en-US', year || d.getFullYear() !== new Date().getFullYear() ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' });
+    }
+    function today() { var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+    function roleName(r) { var x = ROLES.filter(function (o) { return o[0] === r; })[0]; return x ? x[1] : r; }
+    function member(id) { return F.members.filter(function (m) { return m.id === id; })[0]; }
+    function whose(id) { var m = member(id); return !m ? '' : m.id === F.me ? 'You' : m.name; }
+    function lower(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+
+    function call(route, body) {
+      return fetch('/api/family/' + route, body === undefined ? { credentials: 'same-origin' }
+        : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json(); });
+    }
+    var hush;
+    // Good news clears itself, so it never sits on top of the page. A problem stays.
+    function tell(text, bad) {
+      clearTimeout(hush); say.textContent = text || ''; say.classList.toggle('is-good', !bad);
+      if (text && !bad) hush = setTimeout(function () { say.textContent = ''; }, 6000);
+    }
+    // Every change: send it, then show what the server has, which includes what others did.
+    function act(route, body, btn, done) {
+      body = body || {};
+      if (F) body.family = F.id;
+      if (btn) btn.disabled = true;
+      tell('');
+      return call(route, body).then(function (r) {
+        if (btn) btn.disabled = false;
+        if (r.signed_out) return signIn(r.error);
+        if (r.error) { tell(r.error, true); return; }
+        if (done) done(r);
+        if (r.families) show(r);
+      }).catch(function () { if (btn) btn.disabled = false; tell(OOPS, true); });
+    }
+    function formOf(kids, send) {
+      return el('form', { 'class': 'nl-fam-form', on: { submit: function (e) { e.preventDefault(); send(e.target.querySelector('[type=submit]')); } } }, kids);
+    }
+    function submit(text) { return el('button', { type: 'submit', 'class': 'nl-btn nl-btn-primary', text: text }); }
+    function cancel() { return button('Cancel', function () { form = ''; draw(); }, 'nl-link-btn'); }
+    function openForm(name) { form = name; draw(); var f = app.querySelector('.nl-fam-form input, .nl-fam-form textarea'); if (f) f.focus(); }
+
+    // ---------- signed out ----------
+    function signIn(message) {
+      F = me = null; tell('');
+      var box = input({ type: 'email', autocomplete: 'email', required: true });
+      var trap = el('input', { name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', style: 'position:absolute;left:-9999px' });
+      put([
+        el('h1', { 'class': 'nl-form-h1', text: 'Your family page' }),
+        message ? el('p', { 'class': 'nl-plan-gone', role: 'alert', text: message }) : null,
+        el('p', { 'class': 'nl-form-lede', text: 'One private place for your family to see who is doing what, who to call, and what happened. Free for families.' }),
+        formOf([
+          field('Your email', box, 'We’ll email you a link that signs you in. No password.'), trap, submit('Email me a link')
+        ], function (btn) {
+          act('link', { email: box.value, website: trap.value }, btn, function () {
+            put([
+              el('h1', { 'class': 'nl-form-h1', text: 'Check your email' }),
+              el('p', { 'class': 'nl-form-lede', text: 'We sent a link to ' + box.value.trim() + '. It works once, for one hour. If it isn’t there in a few minutes, look in your spam folder for hello@nestlonger.com.' }),
+              button('Use a different email', function () { signIn(); }, 'nl-link-btn')
+            ]);
+          });
+        }),
+        el('p', { 'class': 'nl-start-note' }, ['Only the people you invite can see your page. ', el('a', { href: '/privacy.html#family-page', text: 'What we keep' }), '.']),
+        el('p', { 'class': 'nl-start-note' }, ['No plan yet? ', el('a', { href: '/start/?src=family', text: 'Get a free plan' }), ' first, and its steps become your first to-dos.'])
+      ]);
+    }
+    // Mail programs open links to check them, so the link is only used when the button is pressed.
+    function openLink() {
+      put([
+        el('h1', { 'class': 'nl-form-h1', text: 'Your family page' }),
+        el('p', { 'class': 'nl-form-lede', text: 'You’re one tap away.' }),
+        button('Open my family page', function (e) {
+          act('open', { token: token }, e.target, function (r) { token = ''; load(r.family); }).then(function () {
+            if (say.textContent && token) { var m = say.textContent; token = ''; signIn(m); }
+          });
+        }, 'nl-btn nl-btn-primary')
+      ]);
+    }
+    function load(family) {
+      return call('me' + (family ? '?family=' + family : '')).then(function (r) {
+        if (r.error) return signIn(r.signed_out ? '' : r.error);
+        show(r);
+      }).catch(function () { signIn(OOPS); });
+    }
+    function show(r) {
+      me = r; F = r.family || null;
+      if (F) draw(); else start();
+    }
+
+    // ---------- a new page ----------
+    function start() {
+      var p = me.plan;
+      var guess = p ? { mom: 'Mom’s plan', dad: 'Dad’s plan', both: 'Mom and Dad’s plan', self: 'My plan' }[p.who] || '' : '';
+      var title = input({ type: 'text', maxlength: 60, required: true, placeholder: 'Mom’s plan' }); title.value = guess;
+      var name = input({ type: 'text', maxlength: 60, autocomplete: 'given-name', required: true }); name.value = p && !F ? p.name || '' : '';
+      var zip = input({ type: 'text', inputmode: 'numeric', maxlength: 5, pattern: '[0-9]{5}' }); zip.value = p ? p.zip || '' : '';
+      var use = p ? el('input', { type: 'checkbox', id: 'nl-fam-use' }) : null;
+      if (use) use.checked = true;
+      put([
+        el('h1', { 'class': 'nl-form-h1', text: 'Start your family page' }),
+        el('p', { 'class': 'nl-form-lede', text: 'It starts private to you. You choose who to invite.' }),
+        formOf([
+          field('Name of the page', title), field('Your first name', name, 'Your family sees this beside what you add.'),
+          field('ZIP code of the home (optional)', zip),
+          use ? el('label', { 'class': 'nl-check', 'for': 'nl-fam-use' }, [use, el('span', { text: 'Start with the ' + p.steps.length + ' steps from the plan you made on ' + day(p.made, true) + ': ' + p.steps.map(function (s) { return lower(s.title); }).join('; ') + '.' })]) : null,
+          submit('Start the page')
+        ], function (btn) {
+          F = null;
+          act('create', { title: title.value, name: name.value, zip: zip.value, plan: !!(use && use.checked) }, btn, function () { tab = 'todo'; form = ''; open = 0; });
+        }),
+        me.families.length ? button('Back to ' + me.families[0].title, function () { load(me.families[0].id); }, 'nl-link-btn') : signOut()
+      ]);
+    }
+    function signOut() { return button('Sign out', function () { call('logout', {}).then(function () { signIn('You’re signed out.'); }); }, 'nl-link-btn'); }
+
+    // ---------- the page ----------
+    function draw() {
+      ids = 0;
+      var body = { todo: todoTab, people: peopleTab, notes: notesTab, family: familyTab }[tab]();
+      var others = F.members.map(function (m) { return m.id === F.me ? 'you' : m.name; });
+      var list = others.length === 1 ? 'Only you can see this page.' : 'Shared by ' + others.slice(0, -1).join(', ') + ' and ' + others[others.length - 1] + '.';
+      put([
+        el('h1', { 'class': 'nl-form-h1', text: F.title }),
+        el('p', { 'class': 'nl-start-note nl-fam-who' }, [list, others.length === 1 && tab !== 'family' ? ' ' : null,
+          others.length === 1 && tab !== 'family' ? button('Invite someone', function () { tab = 'family'; openForm('invite'); }, 'nl-link-btn') : null]),
+        el('nav', { 'class': 'nl-fam-tabs', 'aria-label': 'Parts of this page' }, TABS.map(function (t) {
+          return el('button', { type: 'button', 'aria-current': t[0] === tab ? 'page' : null, text: t[1], on: { click: function () { tab = t[0]; form = ''; tell(''); draw(); } } });
+        }))
+      ].concat(body));
+    }
+
+    // ---------- to do ----------
+    function todoTab() {
+      var out = [];
+      if (form === 'task') out.push(taskForm());
+      else out.push(el('p', { 'class': 'nl-fam-add' }, [button('Add a to-do', function () { openForm('task'); }, 'nl-btn nl-btn-primary')]));
+      var todo = F.tasks.filter(function (t) { return !t.done_at; });
+      if (!todo.length) out.push(el('p', { 'class': 'nl-form-lede', text: F.tasks.length ? 'Everything here is done.' : 'Nothing here yet. Add the first thing that needs doing, or pick from the ideas below.' }));
+      PHASES.forEach(function (p) {
+        var some = todo.filter(function (t) { return t.phase === p[0]; });
+        some.sort(function (a, b) { return (a.due || '9999') < (b.due || '9999') ? -1 : (a.due || '9999') > (b.due || '9999') ? 1 : a.id - b.id; });
+        if (some.length) out.push(el('h2', { 'class': 'nl-fam-h', text: p[1] }), el('ul', { 'class': 'nl-plan-steps nl-plan-steps--tick' }, some.map(taskItem)));
+      });
+      var done = F.tasks.filter(function (t) { return t.done_at; }).sort(function (a, b) { return a.done_at < b.done_at ? 1 : -1; });
+      if (done.length) out.push(fold('Done (' + done.length + ')', 'done', [el('ul', { 'class': 'nl-plan-steps nl-plan-steps--tick' }, done.map(taskItem))]));
+      var left = IDEAS.filter(function (i) { return !F.tasks.some(function (t) { return t.title === i[1]; }); });
+      if (left.length) out.push(fold('Ideas for the long run', 'ideas', [el('p', { 'class': 'nl-start-note', text: 'Ready-made to-dos. Add the ones that fit; you can change them after.' })].concat(ideas(left))));
+      return out;
+    }
+    var folds = {};
+    function fold(title, key, kids) {
+      var d = el('details', { 'class': 'nl-fam-fold', open: !!folds[key] }, [el('summary', { text: title })].concat(kids));
+      d.addEventListener('toggle', function () { folds[key] = d.open; });
+      return d;
+    }
+    function ideas(left) {
+      var part = '', out = [];
+      left.forEach(function (i) {
+        if (i[0] !== part) { part = i[0]; out.push(el('h3', { 'class': 'nl-fam-h3', text: part })); }
+        out.push(el('div', { 'class': 'nl-fam-idea' }, [
+          el('div', {}, [el('strong', { text: i[1] }), el('p', { text: i[2] })]),
+          el('button', { type: 'button', 'class': 'nl-btn nl-btn-ghost', 'aria-label': 'Add: ' + i[1], text: 'Add', on: { click: function (e) {
+            act('task', { title: i[1], detail: i[2], href: i[3], phase: i[4], pro: i[5] }, e.target, function () { tell('Added under ' + PHASES.filter(function (p) { return p[0] === i[4]; })[0][1] + '.'); });
+          } } })
+        ]));
+      });
+      return out;
+    }
+    function owners() { return [['', 'Nobody yet']].concat(F.members.map(function (m) { return [String(m.id), m.id === F.me ? 'Me' : m.name]; })); }
+    function taskForm(t) {
+      var title = input({ type: 'text', maxlength: 160, required: true }); title.value = t ? t.title : '';
+      var detail = area(t && t.detail, 1000);
+      var phase = select(PHASES, 'now'), owner = select(owners(), ''), due = input({ type: 'date' });
+      return formOf([
+        field('What needs doing?', title), field('Details (optional)', detail),
+        t ? null : el('div', { 'class': 'nl-field-row' }, [field('Who has it?', owner), field('When?', phase)]),
+        t ? null : field('Date (optional)', due),
+        el('div', { 'class': 'nl-fam-btns' }, [submit(t ? 'Save the to-do' : 'Add the to-do'), cancel()])
+      ], function (btn) {
+        var b = { title: title.value, detail: detail.value };
+        if (t) b.id = t.id; else { b.phase = phase.value; b.owner_id = owner.value; b.due = due.value; }
+        act('task', b, btn, function () { form = ''; });
+      });
+    }
+    function taskItem(t) {
+      var notes = F.notes.filter(function (n) { return n.task_id === t.id; });
+      var asked = F.requests.filter(function (r) { return r.task_id === t.id; });
+      var bits = [];
+      if (t.done_at) bits.push('Done ' + day(t.done_at) + (whose(t.done_by) ? ' by ' + lowerYou(whose(t.done_by)) : ''));
+      else {
+        bits.push(t.owner_id ? whose(t.owner_id) : 'Nobody has this yet');
+        if (t.due) bits.push(t.due < today() ? 'was due ' + day(t.due) : 'by ' + day(t.due));
+      }
+      if (notes.length) bits.push(notes.length + (notes.length === 1 ? ' note' : ' notes'));
+      if (asked.length) bits.push('asked for ' + expert(asked[0].role));
+      var tick = el('input', { type: 'checkbox', 'aria-label': 'Done: ' + t.title, on: { change: function () { act('task', { id: t.id, done: tick.checked }, null).then(function () { if (say.textContent) draw(); }); } } });
+      tick.checked = !!t.done_at;
+      var d = el('details', { open: open === t.id }, [
+        el('summary', {}, [el('span', { 'class': 'nl-fam-t' }, [el('span', { 'class': 'nl-fam-title', text: t.title }), el('span', { 'class': 'nl-fam-meta', text: bits.join(' · ') })])]),
+        el('div', { 'class': 'nl-plan-step-body' }, open === t.id ? taskBody(t, notes) : [])
+      ]);
+      d.querySelector('summary').addEventListener('click', function (e) { e.preventDefault(); open = open === t.id ? 0 : t.id; form = ''; draw(); var s = document.getElementById('nl-fam-t' + t.id); if (s) s.focus({ preventScroll: true }); });
+      d.querySelector('summary').id = 'nl-fam-t' + t.id;
+      return el('li', { 'class': t.done_at ? 'is-done' : null }, [el('label', { 'class': 'nl-plan-tick' }, [tick]), d]);
+    }
+    function lowerYou(s) { return s === 'You' ? 'you' : s; }
+    function expert(role) { var x = EXPERTS.filter(function (e) { return e[0] === role; })[0]; return x ? lower(x[1]) : 'help'; }
+    function taskBody(t, notes) {
+      if (form === 'edit') return [taskForm(t)];
+      var owner = select(owners(), t.owner_id ? String(t.owner_id) : ''), phase = select(PHASES, t.phase), due = input({ type: 'date' });
+      due.value = t.due || '';
+      owner.addEventListener('change', function () { act('task', { id: t.id, owner_id: owner.value }); });
+      phase.addEventListener('change', function () { act('task', { id: t.id, phase: phase.value }); });
+      // A typed date changes at every key, so it is saved when the person leaves the box.
+      due.addEventListener('blur', function () { if (due.value !== (t.due || '')) act('task', { id: t.id, due: due.value }); });
+      return [
+        t.detail ? el('p', { 'class': 'nl-fam-text', text: t.detail }) : null,
+        t.href ? el('p', {}, [el('a', { 'class': 'nl-plan-step-link', href: t.href, target: '_blank', rel: 'noopener', text: 'Read the guide' })]) : null,
+        t.done_at ? null : el('div', { 'class': 'nl-field-row' }, [field('Who has it?', owner), field('When?', phase)]),
+        t.done_at ? null : field('Date', due),
+        noteList(notes, true), noteForm(t.id),
+        t.pro && !t.done_at ? (form === 'ask' ? askForm(t.pro, t) : el('p', {}, [button('Help us find ' + expert(t.pro), function () { openForm('ask'); }, 'nl-btn nl-btn-ghost')])) : null,
+        el('div', { 'class': 'nl-fam-btns' }, [button('Change the words', function () { openForm('edit'); }, 'nl-link-btn'),
+          twoTap('Remove', 'Yes, remove it and its notes', function (b) { act('task', { id: t.id, remove: true }, b, function () { open = 0; }); })])
+      ].filter(Boolean);
+    }
+
+    // ---------- people ----------
+    function peopleTab() {
+      var out = [];
+      if (form === 'person') out.push(personForm());
+      else out.push(el('p', { 'class': 'nl-fam-add' }, [button('Add a person', function () { openForm('person'); }, 'nl-btn nl-btn-primary')]));
+      out.push(F.people.length ? el('ul', { 'class': 'nl-fam-list' }, F.people.map(function (p) {
+        if (form === 'person' + p.id) return el('li', {}, [personForm(p)]);
+        return el('li', {}, [
+          el('strong', { text: p.name }), el('span', { 'class': 'nl-fam-meta', text: roleName(p.role) }),
+          p.phone || p.email ? el('p', { 'class': 'nl-fam-reach' }, [
+            p.phone ? el('a', { href: 'tel:' + p.phone.replace(/[^\d+]/g, ''), text: p.phone }) : null,
+            p.email ? el('a', { href: 'mailto:' + p.email, text: p.email }) : null]) : null,
+          p.about ? el('p', { 'class': 'nl-fam-text', text: p.about }) : null,
+          el('div', { 'class': 'nl-fam-btns' }, [button('Change', function () { openForm('person' + p.id); }, 'nl-link-btn'),
+            twoTap('Remove', 'Yes, remove them', function (b) { act('person', { id: p.id, remove: true }, b); })])
+        ]);
+      })) : el('p', { 'class': 'nl-form-lede', text: 'Add everyone who helps: the aide, the plumber you trust, the neighbor with a key. Then anyone in the family can call them.' }));
+      out.push(el('h2', { 'class': 'nl-fam-h', text: 'Find one for us' }));
+      out.push(el('p', { 'class': 'nl-start-note' }, ['Tell us who you need. We read every request and answer by email. Free, with no obligation. ', el('a', { href: '/who-helps/', target: '_blank', rel: 'noopener', text: 'What each one does' }), '.']));
+      if (F.requests.length) out.push(el('ul', { 'class': 'nl-fam-list' }, F.requests.map(function (r) {
+        return el('li', {}, [el('strong', { text: EXPERTS.filter(function (e) { return e[0] === r.role; })[0][1] }), el('span', { 'class': 'nl-fam-meta', text: 'Asked by ' + r.asked_by + ' on ' + day(r.created_at) + '. We’ll answer by email.' })]);
+      })));
+      EXPERTS.forEach(function (e) {
+        if (form === 'find ' + e[0]) out.push(askForm(e[0]));
+        else out.push(el('button', { type: 'button', 'class': 'nl-start-tile nl-fam-tile', on: { click: function () { openForm('find ' + e[0]); } } }, [el('strong', { text: e[1] }), el('span', { 'class': 'nl-fam-meta', text: e[2] })]));
+      });
+      return out;
+    }
+    function personForm(p) {
+      p = p || {};
+      var name = input({ type: 'text', maxlength: 100, required: true }), role = select(ROLES, p.role || 'home health aide');
+      var phone = input({ type: 'tel', maxlength: 40 }), email = input({ type: 'email', maxlength: 200 }), about = area(p.about, 600, 2);
+      name.value = p.name || ''; phone.value = p.phone || ''; email.value = p.email || '';
+      return formOf([
+        field('Name', name), field('What they do', role),
+        el('div', { 'class': 'nl-field-row' }, [field('Phone (optional)', phone), field('Email (optional)', email)]),
+        field('Good to know (optional)', about, 'Days they come, what they charge, who found them. No passwords, door codes or account numbers.'),
+        el('div', { 'class': 'nl-fam-btns' }, [submit(p.id ? 'Save the person' : 'Add the person'), cancel()])
+      ], function (btn) {
+        act('person', { id: p.id, name: name.value, role: role.value, phone: phone.value, email: email.value, about: about.value }, btn, function () { form = ''; });
+      });
+    }
+    function askForm(role, t) {
+      var need = area(t ? t.title + '. ' : '', 1000), zip = input({ type: 'text', inputmode: 'numeric', maxlength: 5, pattern: '[0-9]{5}', required: true }), phone = input({ type: 'tel', maxlength: 40 });
+      zip.value = F.zip || '';
+      return formOf([
+        el('h3', { 'class': 'nl-fam-h3', text: 'Find ' + expert(role) }),
+        field('What do you need done?', need, 'A sentence or two. How soon helps too.'),
+        el('div', { 'class': 'nl-field-row' }, [field('ZIP code of the home', zip), field('Your phone (optional)', phone)]),
+        el('p', { 'class': 'nl-start-note', text: 'This sends NestLonger what you typed here' + (t ? ', this to-do’s title' : '') + ', your name and your email (' + me.email + '). Nothing else on this page.' }),
+        el('div', { 'class': 'nl-fam-btns' }, [submit('Send the request'), cancel()])
+      ], function (btn) {
+        act('ask', { role: role, need: need.value, zip: zip.value, phone: phone.value, task_id: t && t.id }, btn, function () { form = ''; tell('Sent. We’ll answer at ' + me.email + '.'); });
+      });
+    }
+
+    // ---------- notes ----------
+    function notesTab() {
+      return [noteForm(0), F.notes.length ? noteList(F.notes) : el('p', { 'class': 'nl-form-lede', text: 'Nothing here yet. Write what the doctor said, how the week went, or what the plumber quoted, so nobody has to be told twice.' })];
+    }
+    function noteForm(task) {
+      var t = area('', 2000, 2);
+      return formOf([field(task ? 'Add a note' : 'Write a note for the family', t, task ? '' : 'Everyone on this page can read it.'), submit('Post the note')], function (btn) {
+        act('note', { body: t.value, task_id: task || null }, btn);
+      });
+    }
+    function noteList(notes, inTask) {
+      return notes.length ? el('ul', { 'class': 'nl-fam-list nl-fam-notes' }, notes.map(function (n) {
+        var t = !inTask && n.task_id ? F.tasks.filter(function (x) { return x.id === n.task_id; })[0] : null;
+        return el('li', {}, [
+          el('span', { 'class': 'nl-fam-meta' }, [el('strong', { text: n.member_id === F.me ? 'You' : n.author }), ' · ' + day(n.created_at)]),
+          t ? el('span', { 'class': 'nl-fam-meta', text: 'On: ' + t.title }) : null,
+          el('p', { 'class': 'nl-fam-text', text: n.body }),
+          n.member_id === F.me || F.starter ? twoTap('Remove', 'Yes, remove it', function (b) { act('note', { id: n.id, remove: true }, b); }) : null
+        ]);
+      })) : null;
+    }
+
+    // ---------- family ----------
+    function familyTab() {
+      var starter = F.members.filter(function (m) { return m.starter; })[0];
+      var out = [
+        el('ul', { 'class': 'nl-fam-list' }, F.members.map(function (m) {
+          return el('li', {}, [el('strong', { text: m.name + (m.id === F.me ? ' (you)' : '') }), el('span', { 'class': 'nl-fam-meta', text: m.email + (m.starter ? ' · started this page' : '') }),
+            F.starter && !m.starter ? twoTap('Remove', 'Yes, remove ' + m.name, function (b) { act('member-remove', { id: m.id }, b); }) : null]);
+        }).concat(F.invites.map(function (i) {
+          return el('li', {}, [el('strong', { text: i.name }), el('span', { 'class': 'nl-fam-meta', text: i.email + ' · invited, until ' + day(i.expires_at) }),
+            F.starter ? twoTap('Take back the invitation', 'Yes, take it back', function (b) { act('uninvite', { email: i.email }, b); }) : null]);
+        })))
+      ];
+      if (F.starter) {
+        if (form === 'invite') {
+          var name = input({ type: 'text', maxlength: 60, required: true }), email = input({ type: 'email', maxlength: 200, required: true });
+          out.push(formOf([
+            field('Their first name', name), field('Their email', email),
+            el('p', { 'class': 'nl-start-note', text: 'They’ll see everything on this page and can add to it, change it and tick things off. The invitation shows your name and email.' }),
+            el('div', { 'class': 'nl-fam-btns' }, [submit('Send the invitation'), cancel()])
+          ], function (btn) { act('invite', { name: name.value, email: email.value }, btn, function () { form = ''; tell('Invitation sent to ' + email.value.trim() + '.'); }); }));
+        } else out.push(el('p', { 'class': 'nl-fam-add' }, [button('Invite someone', function () { openForm('invite'); }, 'nl-btn nl-btn-primary')]));
+        if (form === 'rename') {
+          var title = input({ type: 'text', maxlength: 60, required: true }); title.value = F.title;
+          out.push(formOf([field('Name of the page', title), el('div', { 'class': 'nl-fam-btns' }, [submit('Save the name'), cancel()])], function (btn) { act('rename', { title: title.value }, btn, function () { form = ''; }); }));
+        }
+      } else out.push(el('p', { 'class': 'nl-start-note', text: 'To add someone, ask ' + (starter ? starter.name : 'the person who started this page') + '.' }));
+      if (me.families.length > 1) {
+        out.push(el('h2', { 'class': 'nl-fam-h', text: 'Your other pages' }));
+        me.families.forEach(function (x) { if (x.id !== F.id) out.push(el('p', {}, [button(x.title, function () { tab = 'todo'; open = 0; load(x.id); }, 'nl-link-btn')])); });
+      }
+      out.push(el('div', { 'class': 'nl-fam-end' }, [
+        F.starter && form !== 'rename' ? button('Rename this page', function () { openForm('rename'); }, 'nl-link-btn') : null,
+        button('Start another page', start, 'nl-link-btn'), signOut(),
+        F.starter ? twoTap('Delete this page', 'Yes, delete it for everyone, for good', function (b) { act('delete', {}, b, gone); })
+          : twoTap('Leave this page', 'Yes, leave', function (b) { act('leave', {}, b, gone); }),
+        el('a', { href: '/privacy.html#family-page', text: 'What we keep' })
+      ]));
+      return out;
+    }
+    function gone() { tab = 'todo'; open = 0; form = ''; load(); }
+
+    // Someone else may have changed the page while this one sat open.
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState !== 'visible' || !F || form) return;
+      if ([].some.call(app.querySelectorAll('textarea'), function (x) { return x.value; })) return;
+      call('me?family=' + F.id).then(function (r) { if (r.families) show(r); }).catch(function () {});
+    });
+    window.addEventListener('hashchange', function () { if (/^#k=/.test(location.hash)) location.reload(); });
+    if (token) openLink(); else load();
+  })();
+  </script>
+
+  <footer class="nl-footer">
+    <div class="nl-footer-inner">
+      <div class="nl-footer-brand">
+        <div class="nl-wordmark nl-wordmark-footer">Nest<span>Longer</span></div>
+        <div class="nl-footer-tag">Stay home, safely.</div>
+        <p class="nl-footer-blurb">
+          NestLonger helps adult children get ahead of the hard stuff, before the crisis forces their hand.
+        </p>
+      </div>
+      <div class="nl-footer-cols">
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">The home</div>
+          <a href="/grab-bars.html">Grab bars</a>
+          <a href="/bathroom-safety.html">Bathroom safety</a>
+          <a href="/stairlifts-ramps.html">Stair lifts and ramps</a>
+          <a href="/aging-in-place-modifications/">Changes room by room</a>
+          <a href="/adus.html">ADUs</a>
+          <a href="/towns/">Town ADU rules</a>
+          <a href="/adu-permits/">ADU permit data</a>
+          <a href="/contractors/">Check a contractor</a>
+        </div>
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">The money</div>
+          <a href="/paying-for-it.html">Paying for it</a>
+          <div class="nl-footer-col-h">The care</div>
+          <a href="/in-home-care.html">In-home care</a>
+          <a href="/who-helps/">Who helps your family</a>
+          <div class="nl-footer-col-h">The paperwork</div>
+          <a href="/paperwork.html">The paperwork</a>
+        </div>
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">Free tools</div>
+          <a href="/readiness/">Readiness check</a>
+          <a href="/benefits-check/">Benefits check</a>
+          <a href="/bathroom-check/">Bathroom check</a>
+          <a href="/guides/coming-home-from-the-hospital/">Coming home from the hospital</a>
+          <a href="/adu-planner/">ADU planner</a>
+          <a href="/ramp-calculator/">Ramp calculator</a>
+          <a href="/bathroom-measurements/">Bathroom measurements</a>
+          <a href="/doorways/">Doorway measurements</a>
+          <a href="/handrails/">Handrail measurements</a>
+          <a href="/reach-and-counters/">Counter and reach measurements</a>
+          <a href="/bed-rails/">Bed rail safety</a>
+        </div>
+        <div class="nl-footer-col">
+          <div class="nl-footer-col-h">Company</div>
+          <a href="/family/">Your family page</a>
+          <a href="/about.html">About</a>
+          <a href="/blog/">Blog</a>
+          <a href="/search/">Search the site</a>
+          <a href="/privacy.html">Privacy policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="nl-footer-fine"><span>© 2026 NestLonger.</span><span>The home you love, for as long as possible.</span></div>
+  </footer>
+  <script id="nl-cta-track">
+    // Clicks and reading depth (tools/sync-shared-links.py). Sends event names and
+    // this page's address, never words, numbers or places.
+    (function () {
+      if (!window.URL || !document.addEventListener) return;
+      function send(name, data) {
+        if (typeof gtag !== 'function') return;
+        data = data || {}; data.transport_type = 'beacon'; gtag('event', name, data);
+      }
+      var BLOCK = '.nl-post-related,.nl-part,.nl-blog-item,.nl-vert-card,.nl-fin-card,.nl-ins-card,.nl-q-link,.nl-orbit-tag';
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href]'), u;
+        if (!a) return;
+        try { u = new URL(a.href, location.href); } catch (e) { return; }
+        if (u.origin !== location.origin) return;
+        if (/\/get-matched\.html$/.test(u.pathname) || u.pathname.indexOf('/start/') === 0) {
+          send('cta_click', { src: u.searchParams.get('src') || 'none', page: location.pathname });
+          var at = a.closest('[data-plan]');
+          at = at ? at.getAttribute('data-plan') : a.closest('.nl-nav') ? 'nav' : a.closest('.nl-hero') ? 'hero' : a.closest('.nl-email-cta') ? 'end' : '';
+          if (at) send('plan_' + at);
+        } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
+          send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
+            : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
+        }
+      });
+      var started = false;
+      document.addEventListener('focusin', function (ev) {
+        var f = !started && ev.target.closest && ev.target.closest('form[action="/api/lead"]');
+        if (!f) return;
+        started = true;
+        var s = f.querySelector('input[name="source"]');
+        send('form_start', { src: (s && s.value) || 'none', page: location.pathname });
+      });
+      // read_25, 50, 75: once each, after a first scroll, tap or key.
+      var main = document.querySelector('main'), moved = false, seen = {}, marks = [];
+      if (!main || !window.IntersectionObserver || !window.ResizeObserver) return;
+      function flush() {
+        if (moved && main.offsetHeight >= innerHeight * 1.5) marks.forEach(function (m) {
+          if (seen[m.at] === 1) { seen[m.at] = 2; send('read_' + m.at); }
+        });
+      }
+      var io = new IntersectionObserver(function (list) {
+        list.forEach(function (e) { if (seen[e.target.at] !== 2) seen[e.target.at] = +e.isIntersecting; });
+        flush();
+      }, { rootMargin: '999999px 0px 0px 0px' });
+      [25, 50, 75].forEach(function (at) {
+        var m = document.createElement('i');
+        m.at = at; m.style.cssText = 'position:absolute;left:0;width:1px;height:1px;pointer-events:none';
+        m.setAttribute('aria-hidden', 'true'); marks.push(m); document.body.appendChild(m);
+      });
+      new ResizeObserver(function () {
+        var top = main.getBoundingClientRect().top + pageYOffset;
+        marks.forEach(function (m) { m.style.top = top + main.offsetHeight * m.at / 100 + 'px'; if (!m.on) { m.on = 1; io.observe(m); } });
+      }).observe(main);
+      ['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach(function (t) {
+        addEventListener(t, function () { if (!moved) { moved = true; flush(); } }, { passive: true });
+      });
+    })();
+  </script>
+</body>
+</html>

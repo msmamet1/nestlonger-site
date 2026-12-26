@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://www.nestlonger.com/start/plan/" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="preload" href="/assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/styles.css?v=ab6a132787" />
+  <link rel="stylesheet" href="/assets/styles.css?v=4cc9a458e8" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -307,7 +307,8 @@
         if (!confirm('Delete your plan, your account if you made one, and everything you told us? This cannot be undone.')) return;
         own('delete').then(function (r) {
           if (!r.ok) throw 0;
-          put([el('p', { 'class': 'nl-form-lede', text: 'Deleted. Everything you told us is gone.' })]);
+          put([el('p', { 'class': 'nl-form-lede', text: 'Deleted. This plan and everything you told us to make it are gone.' }),
+            el('p', { 'class': 'nl-start-note' }, ['A family page is kept apart from your plan. If you have one, ', el('a', { href: '/family/', text: 'delete it there' }), '.'])]);
         }).catch(function () { note.textContent = OOPS; });
       }, 'nl-start-skip nl-start-danger');
       var out = mine ? null : button('Log out', function () { post('logout').then(showLogin); }, 'nl-start-skip');
@@ -320,6 +321,10 @@
         el('div', { 'class': 'nl-plan-tools' }, [
           el('div', { 'class': 'nl-plan-cta-btns' }, [a.sig ? share : null, printButton()]), panel, offAll]),
         el('div', { 'class': 'nl-plan-checkins' }, [checkins, note]),
+        el('div', { 'class': 'nl-plan-family' }, [
+          el('h2', { 'class': 'nl-fam-h', text: 'Do this together' }),
+          el('p', { 'class': 'nl-form-lede', text: 'A family page turns these steps into shared to-dos, with room for who to call and what happened.' }),
+          el('a', { 'class': 'nl-btn nl-btn-ghost', href: '/family/', text: 'Open a family page' })]),
         el('p', {}, [el('a', { 'class': 'nl-btn nl-btn-ghost', href: '/start/', text: 'Start a new question' })]),
         el('div', { 'class': 'nl-start-acct' }, [out, del])
       ]);
@@ -411,6 +416,7 @@
         </div>
         <div class="nl-footer-col">
           <div class="nl-footer-col-h">Company</div>
+          <a href="/family/">Your family page</a>
           <a href="/about.html">About</a>
           <a href="/blog/">Blog</a>
           <a href="/search/">Search the site</a>
