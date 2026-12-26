@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://www.nestlonger.com/family/" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="preload" href="/assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/styles.css?v=4cc9a458e8" />
+  <link rel="stylesheet" href="/assets/styles.css?v=1ab2b1898b" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -91,16 +91,36 @@
     // Ready-made to-dos: [part, title, detail, page, when, who can help].
     var IDEAS = [
       ['The home', 'Check the bathroom', 'Walk through it with the bathroom check and write down what to change first.', '/bathroom-check/', 'now', 'handyman'],
+      ['The home', 'Get the right cane or walker', 'See which kind fits, then ask the doctor or a physical therapist to size it.', '/guides/cane-walker-or-rollator/', 'now', ''],
       ['The home', 'Decide what happens with the stairs', 'Look at lifts, ramps and moving the bedroom down, before the stairs are a problem.', '/stairlifts-ramps.html', 'later', 'contractor'],
       ['The home', 'Plan for living on one floor', 'See which changes make the main floor work on its own: a bedroom, a full bathroom, a way in without steps.', '/aging-in-place-modifications/', 'later', 'contractor'],
       ['The money', 'See which programs to ask about', 'Answer a few questions in the benefits check and list who to call.', '/benefits-check/', 'next', 'benefits specialist'],
       ['The money', 'Work out what help at home would cost', 'Do the sums now, for a few hours a week and for every day.', '/guides/home-care-cost-massachusetts/', 'later', ''],
       ['The care', 'Agree who does what', 'Hold one family call, with your parent on it. Put a name beside each job.', '', 'now', ''],
       ['The care', 'Know who you would call for help at home', 'Learn the kinds of help and pick one agency to talk to before you need it.', '/in-home-care.html', 'next', 'home care agency'],
+      ['The care', 'Talk to one care manager', 'They plan care and can tell you what comes next. The guide says what to ask.', '/guides/geriatric-care-manager/', 'next', 'care manager'],
+      ['The care', 'Fill in the medicine list', 'One clean copy for the hospital, the pharmacy and the fridge.', '/guides/medication-list/', 'now', ''],
+      ['The care', 'Call the Council on Aging in your parent’s town', 'Ask what the town runs: rides, meals, visits.', '/who-helps/', 'next', ''],
+      ['The care', 'Find out about rides in town', 'Know the other ways to get around before you talk about the keys.', '/who-helps/', 'next', ''],
+      ['The care', 'Agree who talks with your parent about driving', 'One person, one calm talk, not everyone at once.', '', 'now', ''],
+      ['The care', 'Work through the coming home list', 'Put in the day, and it dates each step.', '/guides/coming-home-from-the-hospital/', 'now', 'care manager'],
       ['The care', 'Be ready for a hospital stay', 'Read the coming home list once, so you know what to ask before anyone is sent home.', '/guides/coming-home-from-the-hospital/', 'later', 'care manager'],
       ['The paperwork', 'Get the health care proxy and power of attorney signed', 'Your parent has to sign these while they can still decide for themselves.', '/paperwork.html', 'now', 'elder law attorney'],
       ['The paperwork', 'Put the important papers in one place', 'Find them, list them, and tell one other person where they are.', '/guides/important-papers/', 'next', ''],
       ['The paperwork', 'Talk about the house', 'Keep it, rent it, sell it, or build behind it. Ask what your parent wants first.', '/adus.html', 'later', 'elder law attorney']
+    ];
+
+    // Offered only to a page just started for it, or when it didn't save there.
+    var HOME_LIST = 'Work through the coming home list', missed = [];
+    // What a page started without a plan can begin with: [what is going on, the to-dos for it].
+    var STARTS = [
+      ['A fall, or trouble getting around', ['Check the bathroom', 'Get the right cane or walker']],
+      ['Coming home from the hospital', [HOME_LIST, 'Fill in the medicine list']],
+      ['Memory is changing', ['Get the health care proxy and power of attorney signed', 'Talk to one care manager']],
+      ['Living alone, and we’re far away', ['Know who you would call for help at home', 'Call the Council on Aging in your parent’s town']],
+      ['Driving worries us', ['Find out about rides in town', 'Agree who talks with your parent about driving']],
+      ['Working out how to pay for help', ['See which programs to ask about', 'Work out what help at home would cost']],
+      ['Nothing yet, we’re planning ahead', ['Agree who does what', 'Put the important papers in one place'], 'next']
     ];
 
     var me = null, F = null;            // what the server last said, and the page open now
@@ -168,12 +188,27 @@
       if (btn) btn.disabled = true;
       tell('');
       return call(route, body).then(function (r) {
-        if (btn) btn.disabled = false;
         if (r.signed_out) return signIn(r.error);
-        if (r.error) { tell(r.error, true); return; }
-        if (done) done(r);
-        if (r.families) show(r);
+        if (r.error) { if (btn) btn.disabled = false; tell(r.error, true); return; }
+        // done can answer with a later promise, when more is sent before the page is shown.
+        return Promise.resolve(done && done(r)).then(function (later) {
+          if (btn) btn.disabled = false;
+          if (r.families) show(later || r);
+        });
       }).catch(function () { if (btn) btn.disabled = false; tell(OOPS, true); });
+    }
+    // Several new to-dos or people, one request each and in order, up to the first that fails.
+    function sendAll(family, list) {
+      var n = 0, last = null;
+      function next() {
+        if (n === list.length) return { n: n, last: last };
+        return call(list[n][0], Object.assign({}, list[n][1], { family: family })).then(function (r) {
+          if (r.error) return { n: n, last: last, error: r.error, signed_out: r.signed_out };
+          n++; last = r;
+          return next();
+        });
+      }
+      return Promise.resolve().then(next).catch(function () { return { n: n, last: last, error: OOPS }; });
     }
     function formOf(kids, send) {
       return el('form', { 'class': 'nl-fam-form', on: { submit: function (e) { e.preventDefault(); send(e.target.querySelector('[type=submit]')); } } }, kids);
@@ -238,6 +273,28 @@
       var zip = input({ type: 'text', inputmode: 'numeric', maxlength: 5, pattern: '[0-9]{5}' }); zip.value = p ? p.zip || '' : '';
       var use = p ? el('input', { type: 'checkbox', id: 'nl-fam-use' }) : null;
       if (use) use.checked = true;
+      var boxes = STARTS.map(function () { return el('input', { type: 'checkbox', on: { change: count } }); });
+      var will = el('p', { 'class': 'nl-field-help', role: 'status' });
+      var going = el('fieldset', { 'class': 'nl-ch-asks' }, [el('legend', { 'class': 'nl-label', text: 'What’s going on now? Tick any that fit (optional)' })]
+        .concat(STARTS.map(function (s, i) { return el('label', { 'class': 'nl-check' }, [boxes[i], el('span', { text: s[0] })]); }), will));
+      // The ticks stay on this screen. Only the to-dos they stand for are sent.
+      function first() {
+        var out = [];
+        if (!going.hidden) STARTS.forEach(function (s, i) {
+          if (boxes[i].checked) s[1].forEach(function (title) {
+            var d = IDEAS.filter(function (x) { return x[1] === title; })[0];
+            out.push(['task', { title: d[1], detail: d[2], href: d[3], phase: s[2] || 'now', pro: d[5] }]);
+          });
+        });
+        return out;
+      }
+      function count() {
+        var n = first().length;
+        will.textContent = n ? 'Your page starts with ' + n + ' to-dos for these. You can change or remove any of them.' : '';
+      }
+      function offer() { going.hidden = !!(use && use.checked); }
+      if (use) use.addEventListener('change', offer);
+      offer();
       put([
         el('h1', { 'class': 'nl-form-h1', text: 'Start your family page' }),
         el('p', { 'class': 'nl-form-lede', text: 'It starts private to you. You choose who to invite.' }),
@@ -245,10 +302,21 @@
           field('Name of the page', title), field('Your first name', name, 'Your family sees this beside what you add.'),
           field('ZIP code of the home (optional)', zip),
           use ? el('label', { 'class': 'nl-check', 'for': 'nl-fam-use' }, [use, el('span', { text: 'Start with the ' + p.steps.length + ' steps from the plan you made on ' + day(p.made, true) + ': ' + p.steps.map(function (s) { return lower(s.title); }).join('; ') + '.' })]) : null,
-          submit('Start the page')
+          going, submit('Start the page')
         ], function (btn) {
-          F = null;
-          act('create', { title: title.value, name: name.value, zip: zip.value, plan: !!(use && use.checked) }, btn, function () { tab = 'todo'; form = ''; open = 0; });
+          var list = first();
+          F = null; missed = [];
+          btn.textContent = 'Starting...';
+          act('create', { title: title.value, name: name.value, zip: zip.value, plan: !!(use && use.checked) }, btn, function (r) {
+            tab = 'todo'; form = ''; open = 0;
+            return sendAll(r.family.id, list).then(function (sent) {
+              if (sent.error) {
+                missed = list.slice(sent.n).map(function (x) { return x[1].title; });
+                tell('Some of the first to-dos didn’t save. They’re under Ideas for the long run.', true);
+              }
+              return sent.last;
+            });
+          }).then(function () { btn.textContent = 'Start the page'; });
         }),
         me.families.length ? button('Back to ' + me.families[0].title, function () { load(me.families[0].id); }, 'nl-link-btn') : signOut()
       ]);
@@ -285,7 +353,7 @@
       });
       var done = F.tasks.filter(function (t) { return t.done_at; }).sort(function (a, b) { return a.done_at < b.done_at ? 1 : -1; });
       if (done.length) out.push(fold('Done (' + done.length + ')', 'done', [el('ul', { 'class': 'nl-plan-steps nl-plan-steps--tick' }, done.map(taskItem))]));
-      var left = IDEAS.filter(function (i) { return !F.tasks.some(function (t) { return t.title === i[1]; }); });
+      var left = IDEAS.filter(function (i) { return !F.tasks.some(function (t) { return t.title === i[1]; }) && (i[1] !== HOME_LIST || missed.indexOf(HOME_LIST) > -1); });
       if (left.length) out.push(fold('Ideas for the long run', 'ideas', [el('p', { 'class': 'nl-start-note', text: 'Ready-made to-dos. Add the ones that fit; you can change them after.' })].concat(ideas(left))));
       return out;
     }

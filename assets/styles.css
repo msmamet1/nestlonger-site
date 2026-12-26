@@ -2351,6 +2351,8 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-fam-end { display: grid; justify-items: start; gap: var(--nl-space-s); margin-top: var(--nl-space-xl); font-size: var(--nl-type-small); }
 .nl-fam-end .nl-link-btn { margin: 0; padding: 10px 0; }
 
+.nl-ch-asks[hidden] { display: none; }
+
 /* ===== COMING HOME LIST ===== */
 .nl-ch-form { margin: 0 0 var(--nl-space-xl); }
 .nl-ch-form[hidden], .nl-ch [hidden] { display: none; }
