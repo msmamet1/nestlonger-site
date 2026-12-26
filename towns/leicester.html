@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=87bbc66d37" />
+  <link rel="stylesheet" href="../assets/styles.css?v=b40f35f0ed" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -175,6 +175,7 @@
           <a href="../paying-for-it.html">Paying for it</a>
           <a href="../index.html#tools">Free tools</a>
           <a href="../blog/">Blog</a>
+          <a href="../family/">Your family page</a>
           </div>
         </details>
       </nav>
@@ -470,6 +471,8 @@
           var at = a.closest('[data-plan]');
           at = at ? at.getAttribute('data-plan') : a.closest('.nl-nav') ? 'nav' : a.closest('.nl-hero') ? 'hero' : a.closest('.nl-email-cta') ? 'end' : '';
           if (at) send('plan_' + at);
+        } else if (u.pathname === '/family/' && location.pathname !== '/family/') {
+          send('family_door', { from: a.closest('.nl-nav') ? 'menu' : a.closest('.nl-footer') ? 'footer' : a.closest('.nl-fam-strip') ? 'home' : 'page' });
         } else if (u.pathname !== location.pathname && /(\/|\.html)$/.test(u.pathname)) {
           send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));

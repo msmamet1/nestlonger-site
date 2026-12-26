@@ -24,6 +24,7 @@ This script does that one job and nothing else:
    one next_nav, next_footer, next_answer, next_block or next_body event when a
    link opens another page of the site, named for where the link was. A new card
    or related-links component goes in BLOCK inside the script.
+   A link to the family page sends family_door instead, with from: menu, home, footer or page.
    A link to /start/ also sends plan_mid, plan_end, plan_nav or plan_hero, named
    for where it was.
    The older product_cta_click and post_product_click scripts are left alone.
@@ -67,8 +68,8 @@ NAV_LINKS = [
     ("index.html#tools", "Free tools"),
     ("blog/", "Blog"),
 ]
-# Added to the mobile panel only, before Blog.
-MOBILE_ONLY = []  # "For partners" removed 2026-12-03 under the supply pause
+# Added to the mobile panel only, after Blog. The bar on a wide screen is full.
+MOBILE_ONLY = [("family/", "Your family page")]
 
 # Footer columns, in order. Each column is a list of (heading, links).
 FOOTER_COLS = [
@@ -161,6 +162,8 @@ TRACK = """  <script id="nl-cta-track">
           var at = a.closest('[data-plan]');
           at = at ? at.getAttribute('data-plan') : a.closest('.nl-nav') ? 'nav' : a.closest('.nl-hero') ? 'hero' : a.closest('.nl-email-cta') ? 'end' : '';
           if (at) send('plan_' + at);
+        } else if (u.pathname === '/family/' && location.pathname !== '/family/') {
+          send('family_door', { from: a.closest('.nl-nav') ? 'menu' : a.closest('.nl-footer') ? 'footer' : a.closest('.nl-fam-strip') ? 'home' : 'page' });
         } else if (u.pathname !== location.pathname && /(\\/|\\.html)$/.test(u.pathname)) {
           send('next_' + (a.closest('.nl-nav') ? 'nav' : a.closest('.nl-footer') ? 'footer'
             : a.closest('[aria-live]:not(p),.nl-rd-app,.nl-search-hits') ? 'answer' : a.closest(BLOCK) ? 'block' : 'body'));
@@ -270,7 +273,7 @@ def is_active(page, href):
         return page.startswith("blog/") or page == "tools/blog-post.tmpl.html"
     if href == SEARCH:
         return page == "search/index.html"
-    return page == href
+    return page in (href, href + "index.html")
 
 
 def link(prefix, page, href, label, indent):
@@ -309,8 +312,7 @@ def fix_nav(html, page, prefix):
     out.append(i2 + f'<summary aria-label="Menu">{MENU_SVG}</summary>\n')
     out.append(i2 + '<div class="nl-nav-mobile-panel">\n')
     out.append(search_link(prefix, page, i2, in_bar=False))
-    mobile = NAV_LINKS[:-1] + MOBILE_ONLY + NAV_LINKS[-1:]
-    for href, label in mobile:
+    for href, label in NAV_LINKS + MOBILE_ONLY:
         out.append(link(prefix, page, href, label, i2))
     out.append(i2 + "</div>\n")
     out.append(i1 + "</details>\n")

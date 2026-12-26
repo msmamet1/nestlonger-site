@@ -2373,6 +2373,10 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-fam-repeat .nl-field-help { margin: -10px 0 var(--nl-space-m); }
 .nl-fam-repeat .nl-field-help[hidden] { display: none; }
 .nl-fam-remind { margin: 0 0 var(--nl-space-l); }
+/* The homepage's one mention of the family page, between two full sections. */
+.nl-section.nl-fam-strip { padding-top: var(--nl-space-xl); padding-bottom: var(--nl-space-xl); }
+.nl-fam-strip .nl-fam-h3, .nl-fam-strip p { margin: 0; }
+.nl-fam-strip p { margin-top: var(--nl-space-xs); }
 .nl-fam-cal { margin: -10px 0 var(--nl-space-l); }
 .nl-fam-cal .nl-link-btn { margin: 0; padding: 10px 0; }
 .nl-fam-cal .nl-field-help { margin: 0; }
