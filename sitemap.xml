@@ -206,6 +206,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/declaration-of-homestead-massachusetts/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/geriatric-care-manager/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -226,6 +231,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/home-care-cost-massachusetts/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/home-safety-assessment/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -237,6 +247,11 @@
   </url>
   <url>
     <loc>https://www.nestlonger.com/guides/important-papers/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/massachusetts-estate-tax/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -271,12 +286,22 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/putting-a-child-on-the-deed/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/reverse-mortgage-massachusetts/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.nestlonger.com/guides/settling-a-small-estate/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/trusts-and-the-house/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
