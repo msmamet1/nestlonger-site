@@ -151,7 +151,7 @@ TRACK = """  <script id="nl-cta-track">
         if (typeof gtag !== 'function') return;
         data = data || {}; data.transport_type = 'beacon'; gtag('event', name, data);
       }
-      var BLOCK = '.nl-post-related,.nl-part,.nl-blog-item,.nl-vert-card,.nl-fin-card,.nl-ins-card,.nl-q-link,.nl-orbit-tag';
+      var BLOCK = '.nl-post-related,.nl-part,.nl-tile,.nl-blog-item,.nl-vert-card,.nl-fin-card,.nl-ins-card,.nl-q-link,.nl-orbit-tag';
       document.addEventListener('click', function (ev) {
         var a = ev.target.closest && ev.target.closest('a[href]'), u;
         if (!a) return;

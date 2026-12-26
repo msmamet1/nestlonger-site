@@ -126,14 +126,14 @@ One gray zone is worth asking about in writing. Some quotes are for a platform t
   <p class="nl-post-figure-title">From quote to first ride, by type of lift</p>
   <svg viewBox="0 0 340 440" role="img" aria-label="Two paths. A stair lift in a home goes from a written contract to a question for the town, then install, with no state inspection. A wheelchair lift or home elevator goes from plans filed and state approval to install by a licensed elevator mechanic, an inspection and test, and a posted certificate.">
     <style>
-      .slx-b{fill:#FDFAF5;stroke:#DDD8CE;stroke-width:1}
-      .slx-h{fill:#EAF0E8;stroke:#4A6741;stroke-width:1}
-      .slx-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#2C2C2A}
-      .slx-th{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#4A6741}
-      .slx-a{stroke:#6B6860;stroke-width:1.5;fill:none}
-      .slx-tc{fill:#C4763A}
+      .slx-b{fill:#FFFFFF;stroke:#C9D6C9;stroke-width:1}
+      .slx-h{fill:#DCEBD8;stroke:#123B2B;stroke-width:1}
+      .slx-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#12291F}
+      .slx-th{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#123B2B}
+      .slx-a{stroke:#4A5F54;stroke-width:1.5;fill:none}
+      .slx-tc{fill:#D9A52E}
     </style>
-    <defs><marker id="slx-ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6B6860"/></marker></defs>
+    <defs><marker id="slx-ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4A5F54"/></marker></defs>
     <rect class="slx-h" x="4" y="4" width="164" height="48" rx="10"/>
     <text class="slx-th" x="86" y="24" text-anchor="middle">Stair lift</text>
     <text class="slx-t" x="86" y="42" text-anchor="middle">seat on a rail, in a home</text>

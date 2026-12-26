@@ -277,7 +277,7 @@ def head(title, description, path, jsonld, staged=False):
   <meta name="twitter:description" content="{e(description, quote=True)}" />
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
-  <link rel="preload" href="../assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="{css_href()}" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>

@@ -136,12 +136,12 @@ Beyond size, [248 CMR 10.10(4)](https://www.mass.gov/doc/248-cmr-10-uniform-stat
   <p class="nl-post-figure-title">A Massachusetts tub to shower job, from contract to final inspection</p>
   <svg viewBox="0 0 340 552" role="img" aria-label="A sequence of six steps. A written contract that names the permits. The licensed plumber applies for the permit before work starts. Rough inspection while the pipes are exposed, which the inspector may require. Walls closed only after the work is tested and approved. The plumber sets the valve limit to 120 degrees Fahrenheit. Final inspection.">
     <style>
-      .tsx-b{fill:#FDFAF5;stroke:#DDD8CE;stroke-width:1}
-      .tsx-h{fill:#EAF0E8;stroke:#4A6741;stroke-width:1}
-      .tsx-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#2C2C2A}
-      .tsx-th{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#4A6741}
-      .tsx-l{fill:#C4763A}
-      .tsx-d{fill:#C4763A}
+      .tsx-b{fill:#FFFFFF;stroke:#C9D6C9;stroke-width:1}
+      .tsx-h{fill:#DCEBD8;stroke:#123B2B;stroke-width:1}
+      .tsx-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#12291F}
+      .tsx-th{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#123B2B}
+      .tsx-l{fill:#D9A52E}
+      .tsx-d{fill:#D9A52E}
     </style>
     <rect class="tsx-l" x="27" y="40" width="2" height="450"/>
     <circle class="tsx-d" cx="28" cy="40" r="7"/>

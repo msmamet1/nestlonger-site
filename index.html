@@ -20,8 +20,8 @@
   <meta name="twitter:image" content="https://www.nestlonger.com/assets/images/hero-home-wide-1200.webp" />
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="preload" href="assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/styles.css?v=b40f35f0ed" />
+  <link rel="preload" href="assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/styles.css?v=94ce2f4b9e" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -126,21 +126,20 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" class="nl-home">
 
   <section class="nl-home-hero">
     <div class="nl-home-hero-inner">
       <div class="nl-home-hero-copy">
-        <h1 class="nl-home-h1">
-          Keep living <em>at home</em>, for as long as possible.
-        </h1>
+        <h1 class="nl-home-h1">Keep living at home, for as long as possible.</h1>
         <p class="nl-home-lede">
-          The house, the money, the care and the paperwork. NestLonger shows you what to decide, in what order, and who can do the work, starting on the South Shore of Massachusetts.
+          The house, the money, the care and the paperwork: what to decide, in what order, and who can do the work. Starting on the South Shore of Massachusetts.
         </p>
         <form class="nl-hero-zip" action="start/" method="get">
           <input type="hidden" name="src" value="homepage" />
+          <label for="nl-hero-zip">ZIP code of the home</label>
           <div class="nl-hero-zip-row">
-            <input class="nl-input" id="nl-hero-zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="ZIP code of the home" aria-label="ZIP code of the home" required />
+            <input class="nl-input" id="nl-hero-zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="02050" required />
             <button type="submit" class="nl-btn nl-btn-primary">Get a free plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           </div>
           <p class="nl-start-hint nl-hero-zip-hint" id="nl-hero-zip-hint" aria-live="polite"></p>
@@ -173,161 +172,113 @@
             });
           })();
         </script>
-        <p class="nl-hero-free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.3 2.3L15.5 10"/></svg> <span><strong>Free to families.</strong> You never pay NestLonger.</span></p>
+        <p class="nl-home-free">Free to families. You never pay NestLonger.</p>
       </div>
-      <div class="nl-hero-visual">
-        <picture>
-          <source media="(max-width: 880px)" srcset="assets/images/hero-home-wide-800.webp 800w, assets/images/hero-home-wide-1200.webp 1200w" sizes="calc(100vw - 48px)" width="1200" height="800" />
-          <img src="assets/images/hero-home-960.webp"
-               srcset="assets/images/hero-home-480.webp 480w, assets/images/hero-home-960.webp 960w, assets/images/hero-home-1440.webp 1440w"
-               sizes="460px"
-               width="960" height="768" alt="An adult daughter leans in to hug her mother, who sits in an armchair at home writing a note."
-               loading="eager" fetchpriority="high" decoding="async" />
-        </picture>
-        <div class="nl-hero-stat-card">
-          <div class="nl-hero-stat-num">1 in 4</div> <!-- claim-ok: live homepage line moved unchanged by the 2026-12 redesign; named source beside it as before -->
-          <div class="nl-hero-stat-label">older adults falls each year</div>
-          <span class="nl-hero-stat-src">CDC, National Council on Aging</span>
-        </div>
-      </div>
+      <picture class="nl-roof">
+        <source media="(max-width: 880px)" srcset="assets/images/hero-home-wide-800.webp 800w, assets/images/hero-home-wide-1200.webp 1200w" sizes="150vw" width="1200" height="800" />
+        <img src="assets/images/hero-home-960.webp"
+             srcset="assets/images/hero-home-480.webp 480w, assets/images/hero-home-960.webp 960w, assets/images/hero-home-1440.webp 1440w"
+             sizes="720px"
+             width="960" height="768" alt="An adult daughter leans in to hug her mother, who sits in an armchair at home writing a note."
+             loading="eager" fetchpriority="high" decoding="async" />
+      </picture>
     </div>
   </section>
 
-  <section class="nl-section nl-section-cream" id="domains">
+  <section class="nl-section" id="domains">
     <div class="nl-section-inner">
-      <div class="nl-section-head nl-section-head--wide">
-        <div class="nl-eyebrow">Everything in one place</div>
-        <h2 class="nl-h2">The four parts of staying <em>at home</em>.</h2>
-        <p class="nl-lede nl-prose">
-          Start with whichever one is pressing. Not sure where to begin? Read <a href="blog/aging-in-place-first-year-arranging-parents-home.html">what the first year of arranging a parent’s home involves</a>.
-        </p>
-      </div>
-      <div class="nl-parts-grid">
-        <div class="nl-part">
-          <span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg></span>
-          <h3 class="nl-part-h">The home</h3>
-          <p class="nl-part-body">Grab bars, bathroom safety, stairlifts and ramps, first-floor living and ADUs.</p>
-          <ul class="nl-part-links">
-            <li><a href="grab-bars.html" class="nl-part-primary">Grab bars</a></li>
-            <li><a href="bathroom-safety.html" class="nl-part-primary">Bathroom safety</a></li>
-            <li><a href="stairlifts-ramps.html" class="nl-part-primary">Stair lifts and ramps</a></li>
-            <li><a href="adus.html" class="nl-part-primary">ADUs</a></li>
-            <li><a href="aging-in-place-modifications/">Changes to the house, room by room</a></li>
+      <h2 class="nl-h2">Start with what’s pressing</h2>
+      <ul class="nl-tiles">
+        <li class="nl-tile nl-tile--home">
+          <svg viewBox="0 0 120 90" aria-hidden="true"><g stroke="#FFFFFF" stroke-width="2"><path d="M10 25h100M10 50h100M10 75h100M35 5v20M85 5v20M60 25v25M35 50v25M85 50v25" fill="none" opacity=".6"/></g><circle cx="26" cy="58" r="9" fill="#123B2B"/><circle cx="94" cy="32" r="9" fill="#123B2B"/><path d="M26 58q4 10 12 5l50-20q8-3 6-11" fill="none" stroke="#123B2B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3><a href="aging-in-place-modifications/">The house</a></h3>
+          <p>Bathroom, stairs, doorways, a first-floor bedroom, an ADU</p>
+          <ul class="nl-tile-links">
+            <li><a href="grab-bars.html">Grab bars</a></li>
+            <li><a href="bathroom-safety.html">Bathroom safety</a></li>
+            <li><a href="stairlifts-ramps.html">Stair lifts and ramps</a></li>
+            <li><a href="adus.html">ADUs</a></li>
             <li><a href="contractors/">How to check a contractor</a></li>
           </ul>
-        </div>
-        <div class="nl-part">
-          <span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5h.01M17.5 14.5h.01"/></svg></span>
-          <h3 class="nl-part-h">The money</h3>
-          <p class="nl-part-body">Benefit programs, state loans, home equity, and what each option costs.</p>
-          <ul class="nl-part-links">
-            <li><a href="paying-for-it.html" class="nl-part-primary">Paying for it: Massachusetts programs to check</a></li>
-            <li><a href="benefits-check/">Benefits check: which programs to look into</a></li>
+        </li>
+        <li class="nl-tile nl-tile--money">
+          <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M36 26q-8 5-8 15v34q0 9 9 9h46q9 0 9-9V41q0-10-8-15z" fill="#FFFFFF"/><path d="M28 55v20q0 9 9 9h46q9 0 9-9V55q-16 6-32 0t-32 0z" fill="#D9A52E"/><g fill="none" stroke="#123B2B" stroke-width="3"><circle cx="45" cy="70" r="7"/><circle cx="62" cy="66" r="7"/><circle cx="77" cy="73" r="7"/></g><rect x="33" y="10" width="54" height="15" rx="5" fill="#123B2B"/></svg>
+          <h3><a href="paying-for-it.html">The money</a></h3>
+          <p>Programs to check and what each option costs</p>
+          <ul class="nl-tile-links">
+            <li><a href="benefits-check/">Benefits check</a></li>
             <li><a href="blog/frail-elder-waiver-massachusetts-2026.html">The Frail Elder Waiver (2027)</a></li>
             <li><a href="blog/how-va-hisa-grant-covers-grab-bars-2026.html">The VA home modification grant</a></li>
             <li><a href="blog/does-medicare-advantage-cover-grab-bars-2026.html">Medicare Advantage and grab bars (2027)</a></li>
           </ul>
-        </div>
-        <div class="nl-part">
-          <span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span>
-          <h3 class="nl-part-h">The care</h3>
-          <p class="nl-part-body">In-home care, home health aides and care management: what each one involves, and when it is needed.</p>
-          <ul class="nl-part-links">
-            <li><a href="in-home-care.html" class="nl-part-primary">In-home care: what Massachusetts licenses, and what to ask an agency</a></li>
-            <li><a href="who-helps/">Who helps your family, and who to call in your town</a></li>
-            <li><a href="blog/home-care-vs-home-health-massachusetts.html">Home care or home health: which one a parent needs</a></li>
-            <li><a href="paying-for-it.html#care">Paying for care at home: state programs to check</a></li>
+        </li>
+        <li class="nl-tile nl-tile--care">
+          <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M82 38h8q15 0 15 14t-15 14h-9" fill="none" stroke="#123B2B" stroke-width="8"/><path d="M26 30h58v38q0 15-15 15H41q-15 0-15-15z" fill="#123B2B"/><path d="M55 70l-11-11q-5-6 0-11t11 1q6-6 11-1t0 11z" fill="#F4D27A"/><path d="M44 21q-5-6 0-10M62 21q-5-6 0-10" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></svg>
+          <h3><a href="in-home-care.html">The care</a></h3>
+          <p>Kinds of help at home, and who to call in your town</p>
+          <ul class="nl-tile-links">
+            <li><a href="who-helps/">Who helps your family</a></li>
+            <li><a href="blog/home-care-vs-home-health-massachusetts.html">Home care or home health</a></li>
+            <li><a href="paying-for-it.html#care">State programs to check for care</a></li>
           </ul>
-        </div>
-        <div class="nl-part">
-          <span class="nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9.5 13h5M9.5 16.5h5"/></svg></span>
-          <h3 class="nl-part-h">The paperwork</h3>
-          <p class="nl-part-body">Powers of attorney, health care proxies, and the decision about the house itself: keep it, rent it, sell it, or build behind it.</p>
-          <ul class="nl-part-links">
-            <li><a href="paperwork.html" class="nl-part-primary">The health care proxy and power of attorney in Massachusetts</a></li>
-            <li><a href="blog/power-of-attorney-massachusetts-parent.html">Power of attorney for a parent: what the statute requires</a></li>
+        </li>
+        <li class="nl-tile nl-tile--paper">
+          <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M28 6h42l18 18v60H28z" fill="#FFFFFF"/><path d="M70 6l18 18H70z" fill="#123B2B"/><path d="M38 34h38M38 45h38M38 56h22" stroke="#123B2B" stroke-width="3.5" stroke-linecap="round"/><path d="M38 73q6-10 9-2t8-2 9 1" fill="none" stroke="#2F7A55" stroke-width="3.5" stroke-linecap="round"/><path d="M67 71l27-31 7 6-27 31-9 3z" fill="#2F7A55"/></svg>
+          <h3><a href="paperwork.html">The paperwork</a></h3>
+          <p>Health care proxy, power of attorney, the house</p>
+          <ul class="nl-tile-links">
+            <li><a href="blog/power-of-attorney-massachusetts-parent.html">Power of attorney for a parent</a></li>
             <li><a href="paperwork.html#guardianship">When a court appoints a guardian</a></li>
+            <li><a href="blog/aging-in-place-first-year-arranging-parents-home.html">The first year, step by step</a></li>
           </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="nl-section">
-    <div class="nl-section-inner">
-      <div class="nl-section-head">
-        <div class="nl-eyebrow">Live now</div>
-        <h2 class="nl-h2">Two places to <em>start today</em>.</h2>
-      </div>
-
-      <div class="nl-vert-grid">
-        <a href="grab-bars.html" class="nl-vert-card">
-          <img class="nl-vert-card-img nl-vert-card-img--grab" src="assets/images/grab-bars-shower-960.webp"
-               srcset="assets/images/grab-bars-shower-480.webp 480w, assets/images/grab-bars-shower-960.webp 960w, assets/images/grab-bars-shower-1440.webp 1440w"
-               sizes="(max-width: 880px) calc(100vw - 48px), 540px"
-               width="960" height="720" alt="" loading="lazy" decoding="async" />
-          <div class="nl-vert-card-inner">
-            <div class="nl-eyebrow">Grab bars</div>
-            <h2 class="nl-vert-card-h">The simplest <em>safety upgrade</em> a bathroom can have.</h2>
-            <p class="nl-vert-card-body">
-              Grab bars are among the home modifications shown to reduce falls among older adults.
-            </p>
-            <span class="nl-vert-card-arrow">How grab bar installation works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </div>
-        </a>
-
-        <a href="in-home-care.html" class="nl-vert-card">
-          <img class="nl-vert-card-img" src="assets/images/in-home-care-960.webp"
-               srcset="assets/images/in-home-care-480.webp 480w, assets/images/in-home-care-960.webp 960w"
-               sizes="(max-width: 880px) calc(100vw - 48px), 540px"
-               width="960" height="720" alt="" loading="lazy" decoding="async" />
-          <div class="nl-vert-card-inner">
-            <div class="nl-eyebrow">In-home care</div>
-            <h2 class="nl-vert-card-h">Help at home, <em>before it is an emergency.</em></h2>
-            <p class="nl-vert-card-body">
-              Home care, home health and care management are three different jobs. See what each one does, what Massachusetts licenses, and what to ask an agency before anyone comes to the house.
-            </p>
-            <span class="nl-vert-card-arrow">How care at home works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </div>
-        </a>
-      </div>
+        </li>
+      </ul>
     </div>
   </section>
 
   <section class="nl-section nl-section-cream" id="tools">
     <div class="nl-section-inner">
-      <div class="nl-section-head nl-section-head--wide">
-        <div class="nl-eyebrow">Free tools</div>
-        <h2 class="nl-h2">Real answers <em>before</em> anyone asks for your email.</h2>
-      </div>
-      <div class="nl-tools-split">
-        <a href="readiness/" class="nl-tool-start">
-          <span class="nl-tool-start-tag">Start here</span>
-          <h3 class="nl-tool-start-h">Readiness check</h3>
-          <p class="nl-tool-start-body">Twelve questions about the house, the money and the care. You get a list of what to look at first.</p>
-          <span class="nl-btn nl-btn-light">Start the readiness check <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <div class="nl-tool-questions">
-          <h3 class="nl-tool-questions-h">Have a specific question?</h3>
+      <h2 class="nl-h2">Real answers before anyone asks for your email</h2>
+      <div class="nl-home-tools">
+        <ul class="nl-q-list">
+            <li><a href="readiness/" class="nl-q-link"><span class="nl-q-text">What should we look at first?</span><span class="nl-q-tool">Readiness check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="bathroom-check/" class="nl-q-link"><span class="nl-q-text">Is the bathroom safe enough?</span><span class="nl-q-tool">Bathroom safety check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="benefits-check/" class="nl-q-link"><span class="nl-q-text">Which programs could help pay?</span><span class="nl-q-tool">Benefits check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="guides/home-care-cost-massachusetts/" class="nl-q-link"><span class="nl-q-text">What would home care cost for our hours?</span><span class="nl-q-tool">Home care cost estimate</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="guides/coming-home-from-the-hospital/" class="nl-q-link"><span class="nl-q-text">What do we do before Mom comes home from the hospital?</span><span class="nl-q-tool">Coming home list</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        </ul>
+        <details class="nl-tools-all">
+          <summary>See all 16 free tools</summary>
           <ul class="nl-q-list">
-          <li><a href="bathroom-check/" class="nl-q-link"><span class="nl-q-text">Is the bathroom safe enough?</span><span class="nl-q-tool">Bathroom safety check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="benefits-check/" class="nl-q-link"><span class="nl-q-text">Which programs could help pay?</span><span class="nl-q-tool">Benefits check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="guides/home-care-cost-massachusetts/" class="nl-q-link"><span class="nl-q-text">What would home care cost for our hours?</span><span class="nl-q-tool">Home care cost estimate</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="guides/massachusetts-estate-tax/" class="nl-q-link"><span class="nl-q-text">Will Massachusetts tax the estate?</span><span class="nl-q-tool">Estate tax estimate</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="guides/coming-home-from-the-hospital/" class="nl-q-link"><span class="nl-q-text">What do we do before Mom comes home from the hospital?</span><span class="nl-q-tool">Coming home list</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="guides/medication-list/" class="nl-q-link"><span class="nl-q-text">What is Mom taking, and how much?</span><span class="nl-q-tool">Medication list</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="guides/important-papers/" class="nl-q-link"><span class="nl-q-text">Where are Mom’s important papers?</span><span class="nl-q-tool">Important papers list</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="adu-planner/" class="nl-q-link"><span class="nl-q-text">Can we build an ADU in this town?</span><span class="nl-q-tool">ADU planner</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="ramp-calculator/" class="nl-q-link"><span class="nl-q-text">How long does the ramp need to be?</span><span class="nl-q-tool">Ramp calculator</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="grab-bars.html#planner" class="nl-q-link"><span class="nl-q-text">Where do the grab bars go?</span><span class="nl-q-tool">Grab bar planner</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="bathroom-measurements/" class="nl-q-link"><span class="nl-q-text">Is the grab bar at the right height?</span><span class="nl-q-tool">Bathroom measurements</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="doorways/" class="nl-q-link"><span class="nl-q-text">Will a wheelchair fit through the door?</span><span class="nl-q-tool">Doorway measurements</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="handrails/" class="nl-q-link"><span class="nl-q-text">Is the handrail the right height and size?</span><span class="nl-q-tool">Handrail measurements</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="reach-and-counters/" class="nl-q-link"><span class="nl-q-text">Can counters and switches be reached?</span><span class="nl-q-tool">Counter and reach measurements</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="bed-rails/" class="nl-q-link"><span class="nl-q-text">Is the bed rail set up safely?</span><span class="nl-q-tool">Bed rail safety</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="guides/massachusetts-estate-tax/" class="nl-q-link"><span class="nl-q-text">Will Massachusetts tax the estate?</span><span class="nl-q-tool">Estate tax estimate</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="guides/medication-list/" class="nl-q-link"><span class="nl-q-text">What is Mom taking, and how much?</span><span class="nl-q-tool">Medication list</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="guides/important-papers/" class="nl-q-link"><span class="nl-q-text">Where are Mom’s important papers?</span><span class="nl-q-tool">Important papers list</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="adu-planner/" class="nl-q-link"><span class="nl-q-text">Can we build an ADU in this town?</span><span class="nl-q-tool">ADU planner</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="ramp-calculator/" class="nl-q-link"><span class="nl-q-text">How long does the ramp need to be?</span><span class="nl-q-tool">Ramp calculator</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="grab-bars.html#planner" class="nl-q-link"><span class="nl-q-text">Where do the grab bars go?</span><span class="nl-q-tool">Grab bar planner</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="bathroom-measurements/" class="nl-q-link"><span class="nl-q-text">Is the grab bar at the right height?</span><span class="nl-q-tool">Bathroom measurements</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="doorways/" class="nl-q-link"><span class="nl-q-text">Will a wheelchair fit through the door?</span><span class="nl-q-tool">Doorway measurements</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="handrails/" class="nl-q-link"><span class="nl-q-text">Is the handrail the right height and size?</span><span class="nl-q-tool">Handrail measurements</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="reach-and-counters/" class="nl-q-link"><span class="nl-q-text">Can counters and switches be reached?</span><span class="nl-q-tool">Counter and reach measurements</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="bed-rails/" class="nl-q-link"><span class="nl-q-text">Is the bed rail set up safely?</span><span class="nl-q-tool">Bed rail safety</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
           </ul>
-        </div>
+        </details>
       </div>
+    </div>
+  </section>
+
+  <section class="nl-section">
+    <div class="nl-section-inner nl-home-quote">
+      <blockquote>We help families get ahead of it, before a fall, not after.</blockquote>
+      <p><strong>Matthew Mamet</strong>, <a href="about.html">founder</a></p>
+    </div>
+  </section>
+
+  <section class="nl-section nl-section-dark">
+    <div class="nl-section-inner nl-home-stat">
+      <div class="nl-home-stat-num">1 in 4</div> <!-- claim-ok: live homepage line moved unchanged by the 2026-12 brand refresh; named source beside it as before -->
+      <p>older adults falls each year. The fix is almost never the hard part. The hard part is finding the right person, getting it scheduled, and figuring out who pays for it.</p> <!-- claim-ok: live homepage line moved unchanged by the 2026-12 brand refresh; named source beside it as before -->
+      <small>Source: CDC, National Council on Aging</small>
     </div>
   </section>
 
@@ -338,94 +289,6 @@
         <p>A family page keeps the to-dos, who has each one and the people to call in one private place. Free. You sign in with an email link.</p>
         <div class="nl-fam-btns"><a href="family/" class="nl-btn nl-btn-ghost">Open your family page</a><a href="family/#example" class="nl-link-btn">See an example</a></div>
       </div>
-    </div>
-  </section>
-
-  <section class="nl-section nl-section-dark">
-    <div class="nl-section-inner">
-      <div class="nl-prob-wrap">
-        <div class="nl-section-head">
-          <div class="nl-eyebrow">The problem</div>
-          <h2 class="nl-h2">It’s easy to <em>wait too long</em> to make the home safer.</h2>
-          <p class="nl-lede">
-            The fix is almost never the hard part. The hard part is finding the right person, getting it scheduled, and figuring out who pays for it, usually while juggling a full-time job and your own kids. <!-- claim-ok: live homepage line moved unchanged by the 2026-12 redesign; named source beside it as before -->
-          </p>
-          <blockquote class="nl-pull">
-            “We help families <em>get ahead of it</em>, before a fall, not after.”
-            <span class="nl-pull-attr">Matthew Mamet · Founder</span>
-          </blockquote>
-        </div>
-        <div class="nl-prob-grid">
-          <div class="nl-prob-cell">
-            <div class="nl-prob-num">1 in 4</div> <!-- claim-ok: live homepage line moved unchanged by the 2026-12 redesign; named source beside it as before -->
-            <div class="nl-prob-label">older adults falls each year</div>
-            <div class="nl-prob-source">CDC, National Council on Aging</div>
-          </div>
-          <div class="nl-prob-cell">
-            <div class="nl-prob-num">77%</div> <!-- claim-ok: live homepage line moved unchanged by the 2026-12 redesign; named source beside it as before -->
-            <div class="nl-prob-label">of adults 50+ want to stay in their current home</div>
-            <div class="nl-prob-source">AARP Home &amp; Community Preferences survey</div>
-          </div>
-          <div class="nl-prob-cell">
-            <div class="nl-prob-num">$50B</div>
-            <div class="nl-prob-label">in annual fall-related medical costs in the US</div>
-            <div class="nl-prob-source">CDC, fall prevention reporting</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="nl-section" id="how">
-    <div class="nl-section-inner">
-      <div class="nl-section-head">
-        <div class="nl-eyebrow">How it works</div>
-        <h2 class="nl-h2">Tell us. <em>We follow up by email.</em></h2>
-      </div>
-      <ol class="nl-steps">
-        <li class="nl-step">
-          <div class="nl-step-num">1</div>
-          <h3 class="nl-step-title">Tell us what your parent needs</h3>
-          <p class="nl-step-body">A grab bar, an ADU, or you’re not sure yet. ZIP code, a few details, takes a minute.</p>
-        </li>
-        <li class="nl-step">
-          <div class="nl-step-num">2</div>
-          <h3 class="nl-step-title">We read every request</h3>
-          <p class="nl-step-body">And reply with next steps.</p>
-        </li>
-      </ol>
-      <div class="nl-steps-cta">
-        <a href="start/?src=homepage" class="nl-btn nl-btn-primary">Get a free plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="nl-section">
-    <div class="nl-section-inner">
-      <div class="nl-callout">
-        <div class="nl-section-head">
-          <span class="nl-callout-tag">What comes next</span>
-          <h2 class="nl-h2">An advocate on your family’s side, <em>at no cost</em>.</h2>
-        </div>
-        <div class="nl-callout-body nl-prose">
-          <p>Next comes a free advocate that does what a care manager does. It learns your parent’s situation, builds a plan for the years ahead, helps with the applications and the calls, and brings in a professional when the job needs one. It explains and puts things in order. It does not replace a doctor, a lawyer or a financial advisor.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="nl-email-cta" id="subscribe">
-    <div class="nl-email-cta-inner">
-      <div class="nl-eyebrow">Not sure where to start?</div>
-      <h2 class="nl-email-cta-h">
-        A few questions, <em>then a clear first step.</em>
-      </h2>
-      <p class="nl-email-cta-lede">
-        Tell us what is going on with your parent: the house, the money, help at home, the paperwork. You get an answer for your situation, free.
-      </p>
-      <a href="start/?src=homepage" class="nl-btn nl-btn-primary">Get a free plan</a>
     </div>
   </section>
 
@@ -524,7 +387,7 @@
         if (typeof gtag !== 'function') return;
         data = data || {}; data.transport_type = 'beacon'; gtag('event', name, data);
       }
-      var BLOCK = '.nl-post-related,.nl-part,.nl-blog-item,.nl-vert-card,.nl-fin-card,.nl-ins-card,.nl-q-link,.nl-orbit-tag';
+      var BLOCK = '.nl-post-related,.nl-part,.nl-tile,.nl-blog-item,.nl-vert-card,.nl-fin-card,.nl-ins-card,.nl-q-link,.nl-orbit-tag';
       document.addEventListener('click', function (ev) {
         var a = ev.target.closest && ev.target.closest('a[href]'), u;
         if (!a) return;

@@ -110,11 +110,11 @@ The first works from the day it is signed. The second waits, which is why people
   <p class="nl-post-figure-title">When each kind of power of attorney works</p>
   <svg viewBox="0 0 340 330" role="img" aria-label="Three bars run from signing, past the day a parent loses capacity. A durable power of attorney that starts now works on both sides of that day. A springing one starts on that day. One with no durable wording stops there, except for someone acting in good faith who does not know.">
     <style>
-      .poa-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#2C2C2A}
-      .poa-h{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#4A6741}
-      .poa-r{fill:#FDFAF5;stroke:#DDD8CE;stroke-width:1}
-      .poa-on{fill:#4A6741}
-      .poa-l{stroke:#C4763A;stroke-width:2;stroke-dasharray:5 4}
+      .poa-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#12291F}
+      .poa-h{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#123B2B}
+      .poa-r{fill:#FFFFFF;stroke:#C9D6C9;stroke-width:1}
+      .poa-on{fill:#123B2B}
+      .poa-l{stroke:#D9A52E;stroke-width:2;stroke-dasharray:5 4}
     </style>
     <text class="poa-t" x="4" y="16">Signed</text>
     <text class="poa-t" x="170" y="16" text-anchor="middle">Loses capacity</text>

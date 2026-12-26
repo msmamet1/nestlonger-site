@@ -147,10 +147,10 @@ There are two ways to buy. Order [from the maker](https://docs.getjubileetv.com/
   <p class="nl-post-figure-title">Total paid after three years, before tax</p>
   <svg viewBox="0 0 340 392" role="img" aria-label="Bars of the total paid after three years. From the maker, rented: monthly 1,404 dollars, yearly 1,167 dollars, one payment 789 dollars. From a store, owned: monthly 1,243 dollars, yearly 1,066 dollars, one payment 799 dollars.">
     <style>
-      .jtv-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#2C2C2A}
-      .jtv-h{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#4A6741}
-      .jtv-a{fill:#4A6741}
-      .jtv-b{fill:#C4763A}
+      .jtv-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#12291F}
+      .jtv-h{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#123B2B}
+      .jtv-a{fill:#123B2B}
+      .jtv-b{fill:#D9A52E}
     </style>
     <text class="jtv-h" x="4" y="18">From the maker, rented</text>
     <text class="jtv-t" x="4" y="46">$39 a month</text><text class="jtv-t" x="336" y="46" text-anchor="end">$1,404</text>

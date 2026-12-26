@@ -1,7 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 120" width="600" height="120">
-  <defs>
-    
-  </defs>
-  <text x="0" y="92" class="nl-mark-text" fill="#FDFAF5">Nest</text>
-  <text x="222" y="92" class="nl-mark-text" fill="#AEBDA7">Longer</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 50" width="720" height="500">
+  <path fill="#FFFFFF" d="M3 47V21.5L20.5 3 38 16.7V47z"/>
+  <path fill="#F4D27A" d="M43 20.6L69 41v6H43z"/>
 </svg>
