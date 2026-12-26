@@ -1017,7 +1017,7 @@
     // "Good to know" stays out of the file: contacts are copied to other services.
     var savedOne = false;
     function contactButton(p) {
-      return (p.phone || p.email) && window.nlContact ? button('Save to my contacts', function () {
+      return !demo && (p.phone || p.email) && window.nlContact ? button('Save to my contacts', function () {
         nlContact({ name: p.name, title: p.role === 'other' ? '' : roleName(p.role), phone: p.phone, email: p.email });
         if (!savedOne) tell('Saved as a file. If your phone asks, choose to add the contact. Changes here won’t change it there.');
         savedOne = true;
