@@ -1661,6 +1661,11 @@ const EMAIL_FROM = 'NestLonger <hello@nestlonger.com>';
 const EMAIL_DAILY_SOFT_CAP = 80;
 const RESET_MINUTES = 60;
 
+// Every email opens with the green band: the house and the name. With pictures off, the name still shows.
+const EMAIL_TOP = `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#12291F;max-width:560px">
+<div style="background:#123B2B;border-radius:12px;padding:16px 20px;margin-bottom:20px"><img src="${SITE}/assets/images/email-mark.png" width="36" height="25" alt="" style="vertical-align:middle;margin-right:8px;border:0"><span style="font-family:Georgia,serif;font-size:20px;font-weight:700;color:#FFFFFF;vertical-align:middle">NestLonger</span></div>`;
+const EMAIL_BUTTON = 'display:inline-block;background:#123B2B;color:#FFFFFF;font-weight:600;text-decoration:none;padding:12px 22px;border-radius:12px';
+
 async function sendEmail(env, { to, subject, text, html, headers }) {
   if (!env.RESEND_API_KEY) throw new Error('no RESEND_API_KEY');
   const res = await fetch('https://api.resend.com/emails', {
@@ -1695,13 +1700,13 @@ function planEmail({ name, path, answer, helpStep = 1, link }) {
   if (path === 'help') lines.push(helpLine, '');
   lines.push(`See your plan, tick off steps or share it: ${link}`, 'This link opens your plan without a password. To send the plan to family, use Share on that page.', '', 'NestLonger', `${SITE}/privacy.html`);
   const text = lines.join('\n');
-  const li = steps.map((s) => `<li style="margin-bottom:14px"><a href="${escapeHtml(absHref(s.href))}" style="color:#3C5535;font-weight:600">${escapeHtml(s.title)}</a><br>${escapeHtml(s.text)}${s.rate ? `<br><span style="color:#6B6860">Published estimate: ${escapeHtml(s.rate.range)}, ${escapeHtml(s.rate.unit)} (<a href="${escapeHtml(s.rate.url)}" style="color:#6B6860">${escapeHtml(s.rate.source)}</a>). Not a quote.</span>` : ''}${s.pro ? `<br><span style="color:#6B6860">Who can help: ${escapeHtml(PRO_WORDS[s.pro])}</span>` : ''}</li>`).join('');
-  const html = `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#2C2C2A;max-width:560px">
+  const li = steps.map((s) => `<li style="margin-bottom:14px"><a href="${escapeHtml(absHref(s.href))}" style="color:#1D6B49;font-weight:600">${escapeHtml(s.title)}</a><br>${escapeHtml(s.text)}${s.rate ? `<br><span style="color:#4A5F54">Published estimate: ${escapeHtml(s.rate.range)}, ${escapeHtml(s.rate.unit)} (<a href="${escapeHtml(s.rate.url)}" style="color:#4A5F54">${escapeHtml(s.rate.source)}</a>). Not a quote.</span>` : ''}${s.pro ? `<br><span style="color:#4A5F54">Who can help: ${escapeHtml(PRO_WORDS[s.pro])}</span>` : ''}</li>`).join('');
+  const html = `${EMAIL_TOP}
 <p>Hi ${escapeHtml(name)},</p><p>Here is where to start, from what you told us on NestLonger.</p>
-${answer.summary ? `<p>${escapeHtml(answer.summary)}</p>` : ''}${answer.basis ? `<p style="color:#6B6860">${escapeHtml(answer.basis)}</p>` : ''}<ol style="padding-left:20px">${li}</ol>
+${answer.summary ? `<p>${escapeHtml(answer.summary)}</p>` : ''}${answer.basis ? `<p style="color:#4A5F54">${escapeHtml(answer.basis)}</p>` : ''}<ol style="padding-left:20px">${li}</ol>
 ${path === 'help' ? `<p>${helpLine}</p>` : ''}
-<p><a href="${link}" style="color:#3C5535;font-weight:600">See your plan, tick off steps or share it</a><br><span style="color:#6B6860;font-size:13px">This link opens your plan without a password. To send the plan to family, use Share on that page.</span></p>
-<p style="color:#6B6860;font-size:13px">NestLonger. <a href="${SITE}/privacy.html" style="color:#6B6860">Privacy</a></p></div>`;
+<p><a href="${link}" style="${EMAIL_BUTTON}">See your plan, tick off steps or share it</a><br><span style="color:#4A5F54;font-size:13px">This link opens your plan without a password. To send the plan to family, use Share on that page.</span></p>
+<p style="color:#4A5F54;font-size:13px">NestLonger. <a href="${SITE}/privacy.html" style="color:#4A5F54">Privacy</a></p></div>`;
   return { subject: 'Where to start, from NestLonger', text, html };
 }
 
@@ -1920,12 +1925,12 @@ function checkinEmail({ name, step, number, total, link, stop, last, postal }) {
   const end = last ? 'This is the last check-in. Your plan stays at the link above.' : 'You asked us to check in about once a month.';
   const text = [`Hi ${name},`, '', `The next step on your plan, ${number} of ${total}:`, '', step.title, step.text, absHref(step.href), ...(who ? ['', who] : []), '',
     `Done already, or need a hand? Open your plan: ${link}`, '', `${end} Stop these emails: ${stop}`, '', postal, `${SITE}/privacy.html`].join('\n');
-  const html = `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#2C2C2A;max-width:560px">
+  const html = `${EMAIL_TOP}
 <p>Hi ${escapeHtml(name)},</p><p>The next step on your plan, ${number} of ${total}:</p>
-<p><a href="${escapeHtml(absHref(step.href))}" style="color:#3C5535;font-weight:600">${escapeHtml(step.title)}</a><br>${escapeHtml(step.text)}</p>
-${who ? `<p style="color:#6B6860">${escapeHtml(who)}</p>` : ''}
-<p>Done already, or need a hand? <a href="${link}" style="color:#3C5535;font-weight:600">Open your plan</a></p>
-<p style="color:#6B6860;font-size:13px">${end} <a href="${stop}" style="color:#6B6860">Stop these emails</a>.<br>${escapeHtml(postal)}. <a href="${SITE}/privacy.html" style="color:#6B6860">Privacy</a></p></div>`;
+<p><a href="${escapeHtml(absHref(step.href))}" style="color:#1D6B49;font-weight:600">${escapeHtml(step.title)}</a><br>${escapeHtml(step.text)}</p>
+${who ? `<p style="color:#4A5F54">${escapeHtml(who)}</p>` : ''}
+<p>Done already, or need a hand?</p><p><a href="${link}" style="${EMAIL_BUTTON}">Open your plan</a></p>
+<p style="color:#4A5F54;font-size:13px">${end} <a href="${stop}" style="color:#4A5F54">Stop these emails</a>.<br>${escapeHtml(postal)}. <a href="${SITE}/privacy.html" style="color:#4A5F54">Privacy</a></p></div>`;
   return { subject: 'The next step on your plan', text, html };
 }
 
@@ -2005,7 +2010,7 @@ async function startResetRequest(request, env, ctx, body) {
     to: email,
     subject: 'Reset your NestLonger password',
     text: `Someone asked to reset the password for this email on NestLonger. To pick a new one, open this link within an hour:\n\n${link}\n\nIf it was not you, ignore this email and nothing changes.\n\nNestLonger`,
-    html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#2C2C2A;max-width:560px"><p>Someone asked to reset the password for this email on NestLonger. To pick a new one, open this link within an hour:</p><p><a href="${link}" style="color:#3C5535;font-weight:600">Reset my password</a></p><p>If it was not you, ignore this email and nothing changes.</p><p>NestLonger</p></div>`,
+    html: `${EMAIL_TOP}<p>Someone asked to reset the password for this email on NestLonger. To pick a new one, open this link within an hour:</p><p><a href="${link}" style="${EMAIL_BUTTON}">Reset my password</a></p><p>If it was not you, ignore this email and nothing changes.</p><p>NestLonger</p></div>`,
   }).catch((e) => console.error('reset email failed', String(e)));
   if (ctx && ctx.waitUntil) ctx.waitUntil(mail); else await mail;
   return done;
@@ -2297,10 +2302,10 @@ async function familyMail(env, token, { to, subject, lines, button, link, code, 
     if (await emailsSentToday(env) >= EMAIL_DAILY_HARD_CAP) throw new Error('daily email cap');
     const typed = 'Or type this code on the page where you asked for it:', spaced = code && `${code.slice(0, 3)} ${code.slice(3)}`;
     const text = [...lines, '', `${button}: ${link}`, '', ...(code ? [typed, spaced, ''] : []), end, '', 'NestLonger', `${SITE}/privacy.html`].join('\n');
-    const html = `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#2C2C2A;max-width:560px">
-${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join('')}<p><a href="${link}" style="color:#3C5535;font-weight:600">${escapeHtml(button)}</a></p>
-${code ? `<p>${typed}</p><p style="font-size:26px;font-weight:700;letter-spacing:3px">${spaced}</p>\n` : ''}<p style="color:#6B6860;font-size:13px">${escapeHtml(end)}</p>
-<p style="color:#6B6860;font-size:13px">NestLonger. <a href="${SITE}/privacy.html" style="color:#6B6860">Privacy</a></p></div>`;
+    const html = `${EMAIL_TOP}
+${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join('')}<p><a href="${link}" style="${EMAIL_BUTTON}">${escapeHtml(button)}</a></p>
+${code ? `<p>${typed}</p><p style="font-size:26px;font-weight:700;letter-spacing:3px">${spaced}</p>\n` : ''}<p style="color:#4A5F54;font-size:13px">${escapeHtml(end)}</p>
+<p style="color:#4A5F54;font-size:13px">NestLonger. <a href="${SITE}/privacy.html" style="color:#4A5F54">Privacy</a></p></div>`;
     await sendEmail(env, { to, subject, text, html });
   } catch (err) {
     console.error('family email failed', String(err));
@@ -2610,10 +2615,10 @@ function reminderEmail({ name, title, mine, soon, stop, postal }) {
   const more = n > 10 ? `and ${n - 10} more` : '';
   const text = [`Hi ${name},`, ...parts.flatMap(([h, list]) => ['', `${h}:`, ...list.map((t) => `- ${line(t)}`)]), ...(more ? [more] : []), '',
     `Open ${title}: ${SITE}/family/`, '', `You asked for these emails. One a day at most. Stop these emails: ${stop}`, '', postal, `${SITE}/privacy.html`].join('\n');
-  const html = `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#2C2C2A;max-width:560px">
+  const html = `${EMAIL_TOP}
 <p>Hi ${escapeHtml(name)},</p>${parts.map(([h, list]) => `<p><strong>${h}</strong><br>${list.map((t) => escapeHtml(line(t))).join('<br>')}</p>`).join('')}${more ? `<p>${more}</p>` : ''}
-<p><a href="${SITE}/family/" style="color:#3C5535;font-weight:600">Open ${escapeHtml(title)}</a></p>
-<p style="color:#6B6860;font-size:13px">You asked for these emails. One a day at most. <a href="${stop}" style="color:#6B6860">Stop these emails</a>.<br>${escapeHtml(postal)}. <a href="${SITE}/privacy.html" style="color:#6B6860">Privacy</a></p></div>`;
+<p><a href="${SITE}/family/" style="${EMAIL_BUTTON}">Open ${escapeHtml(title)}</a></p>
+<p style="color:#4A5F54;font-size:13px">You asked for these emails. One a day at most. <a href="${stop}" style="color:#4A5F54">Stop these emails</a>.<br>${escapeHtml(postal)}. <a href="${SITE}/privacy.html" style="color:#4A5F54">Privacy</a></p></div>`;
   return { subject: `${n} ${n === 1 ? 'to-do' : 'to-dos'} for you on ${title}`, text, html };
 }
 
@@ -3075,7 +3080,7 @@ async function handleListing(request, env, ctx, url) {
       to: v.email,
       subject: 'Confirm your NestLonger listing',
       text: `You (or someone using this email) asked to list ${v.business} on NestLonger for ${towns.map((t) => LISTING_TOWNS[t]).join(', ')}.\n\nThe state record for ${licenseNo} shows ${rec.name}, ${rec.type}, ${rec.status}, read ${now.slice(0, 10)}.\n\nTo confirm the listing, open this link:\n\n${link}\n\nIf it was not you, ignore this email and nothing is published.\n\nNestLonger\n${SITE}/privacy.html`,
-      html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#2C2C2A;max-width:560px"><p>You (or someone using this email) asked to list ${escapeHtml(v.business)} on NestLonger for ${escapeHtml(towns.map((t) => LISTING_TOWNS[t]).join(', '))}.</p><p>The state record for ${escapeHtml(licenseNo)} shows ${escapeHtml(rec.name)}, ${escapeHtml(rec.type)}, ${escapeHtml(rec.status)}, read ${now.slice(0, 10)}.</p><p><a href="${link}" style="color:#3C5535;font-weight:600">Confirm my listing</a></p><p>If it was not you, ignore this email and nothing is published.</p><p style="color:#6B6860;font-size:13px">NestLonger. <a href="${SITE}/privacy.html" style="color:#6B6860">Privacy</a></p></div>`,
+      html: `${EMAIL_TOP}<p>You (or someone using this email) asked to list ${escapeHtml(v.business)} on NestLonger for ${escapeHtml(towns.map((t) => LISTING_TOWNS[t]).join(', '))}.</p><p>The state record for ${escapeHtml(licenseNo)} shows ${escapeHtml(rec.name)}, ${escapeHtml(rec.type)}, ${escapeHtml(rec.status)}, read ${now.slice(0, 10)}.</p><p><a href="${link}" style="${EMAIL_BUTTON}">Confirm my listing</a></p><p>If it was not you, ignore this email and nothing is published.</p><p style="color:#4A5F54;font-size:13px">NestLonger. <a href="${SITE}/privacy.html" style="color:#4A5F54">Privacy</a></p></div>`,
     });
   } catch (err) {
     console.error('listing email failed', String(err));
@@ -3155,7 +3160,7 @@ async function removeListing(request, env, url) {
       to: row.email,
       subject: 'Remove your NestLonger listing',
       text: `Someone asked to remove ${row.business} from NestLonger.\n\nTo remove the listing, open this link and press Remove my listing:\n\n${link}\n\nIf you want to stay listed, ignore this email and nothing changes.\n\nNestLonger\n${SITE}/privacy.html`,
-      html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#2C2C2A;max-width:560px"><p>Someone asked to remove ${escapeHtml(row.business)} from NestLonger.</p><p><a href="${link}" style="color:#3C5535;font-weight:600">Remove my listing</a></p><p>If you want to stay listed, ignore this email and nothing changes.</p><p style="color:#6B6860;font-size:13px">NestLonger. <a href="${SITE}/privacy.html" style="color:#6B6860">Privacy</a></p></div>`,
+      html: `${EMAIL_TOP}<p>Someone asked to remove ${escapeHtml(row.business)} from NestLonger.</p><p><a href="${link}" style="${EMAIL_BUTTON}">Remove my listing</a></p><p>If you want to stay listed, ignore this email and nothing changes.</p><p style="color:#4A5F54;font-size:13px">NestLonger. <a href="${SITE}/privacy.html" style="color:#4A5F54">Privacy</a></p></div>`,
     });
   } catch (err) {
     console.error('removal email failed', String(err));
