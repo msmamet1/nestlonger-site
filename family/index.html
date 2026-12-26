@@ -11,7 +11,7 @@
   <link rel="manifest" href="/family/app.webmanifest" />
   <link rel="apple-touch-icon" href="/family/icon-192.png" />
   <link rel="preload" href="/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/styles.css?v=8c94ff01a3" />
+  <link rel="stylesheet" href="/assets/styles.css?v=96d276875e" />
 
   <style>
     @page { size: letter; margin: 0.5in; }
@@ -259,7 +259,7 @@
       all = unsaved().filter(function (x) { return x[0] === F.id && x[1] === t; });
       if (!all.length || t === 'todo' && (look || round)) return;
       had = all.filter(function (x) { return x[2] === (d.at[t] || '') && (!x[3] || x[2] === 'task' || x[3] === open); })[0] || all[0];
-      form = had[2]; if (had[3]) open = had[3];
+      form = had[2]; if (had[3]) { open = had[3]; week = false; }
     }
     // Signed out by the clock, not by the button: the words wait in this browser tab for the same person.
     var KEPT = 'nl_family_kept', talk = window.BroadcastChannel ? new BroadcastChannel('nl_family') : null, asking = false;
@@ -463,6 +463,7 @@
         })).then(function (sent) {
           if (sent.signed_out) return signIn(sent.error);
           if (!shown('')) only = '';
+          week = false;
           if (sent.error) {
             var gone = list.slice(0, sent.n).map(function (x) { return x[1]; });
             function kept(x) { return gone.indexOf(x) < 0; }
@@ -584,7 +585,7 @@
       F = madeUp(); me = { email: 'ana@example.com', plan: null, families: [{ id: 0, title: F.title }] };
       fresh();
     }
-    function fresh() { tab = 'todo'; open = 0; form = ''; look = null; folds = {}; delete drafts[0]; tell(''); if (F) draw(); scrollTo(0, 0); }
+    function fresh() { tab = 'todo'; week = false; open = 0; form = ''; look = null; folds = {}; delete drafts[0]; tell(''); if (F) draw(); scrollTo(0, 0); }
     // Back to the screen it was opened from. What a tool left waiting is untouched.
     function closeExample(own) {
       var was = demo;
@@ -713,7 +714,7 @@
     // The browser's own Print never asked about the notes, so it gets the sheet without them.
     // Put back at the next touch or key, not at afterprint: a phone can send that before its preview is drawn.
     ['pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, function () { if (F && paper.firstChild) sheet(['people', 'todo']); }, true); });
-    function noSheet() { paper.textContent = ''; document.body.classList.remove('nl-fam-paper'); }
+    function noSheet() { paper.textContent = ''; paper.classList.remove('is-week'); document.body.classList.remove('nl-fam-paper'); }
     function sheet(on) {
       noSheet();
       if (!canPrint()) return;
@@ -733,6 +734,22 @@
       document.body.classList.add('nl-fam-paper');
     }
 
+    // The week in large type, for a parent's fridge: what and who, and no notes.
+    function weekSheet(parts) {
+      noSheet();
+      function add(tag, kids, kind) { return el(tag, { 'class': kind || null }, kids); }
+      function name(t) { var m = member(t.owner_id); return m ? m.name : 'Nobody yet'; }
+      var calls = F.people.filter(function (p) { return p.phone; }).slice(0, 4);
+      [add('h1', [F.title]), add('p', ['The week of ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' })])]
+        .concat(parts.map(function (p) {
+          return add('section', [add('h2', [p[2] ? p[0] : weekday(p[0]) + ', ' + day(p[0])])].concat(p[1].map(function (t) {
+            return add('div', [el('span'), add('div', [t.title + (/[.?!]$/.test(t.title) ? ' ' : '. ') + name(t)])], 'nl-fam-box');
+          })));
+        }), calls.length ? add('section', [add('h2', ['Who to call'])].concat(calls.map(function (p) { return add('p', [p.name + ', ', el('span', { style: 'white-space:nowrap', text: p.phone })]); })), 'is-calls') : [])
+        .forEach(function (x) { paper.appendChild(x); });
+      paper.classList.add('is-week'); document.body.classList.add('nl-fam-paper');
+    }
+
     // ---------- to do ----------
     function todoTab() {
       if (look) return look.step === 1 ? lookChanges() : lookMoves();
@@ -744,8 +761,9 @@
       else out.push(el('div', { 'class': 'nl-fam-btns nl-fam-add' }, [button('Add a to-do', function () { openForm('task'); }, 'nl-btn nl-btn-primary'), button('Add a list', function () { openForm('list'); }, 'nl-link-btn')]));
       if (form !== 'task' && canGo()) out.push(el('p', { 'class': 'nl-fam-add' }, [button(TOGETHER, startRound, 'nl-link-btn')]));
       var todo = F.tasks.filter(function (t) { return !t.done_at; });
-      if (form !== 'task') out.push(showBox(todo));
+      if (form !== 'task') out.push(weekPick(todo), showBox(todo));
       var mine = todo.filter(function (t) { return shown(t.owner_id); });
+      if (week) return out.concat(weekView(mine));
       if (only && !mine.length) out.push(el('p', { 'class': 'nl-form-lede', text: only === 'nobody' ? 'Every to-do has someone’s name on it.' : 'Nothing here for ' + lowerYou(whose(Number(only))) + '.' }));
       if (!todo.length) out.push(el('p', { 'class': 'nl-form-lede', text: F.tasks.length ? 'Everything here is done.' : 'Nothing here yet. Add the first thing that needs doing, or pick from the ideas below.' }));
       PHASES.forEach(function (p) {
@@ -793,7 +811,37 @@
     function byDate(a, b) { return (a.due || '9999') < (b.due || '9999') ? -1 : (a.due || '9999') > (b.due || '9999') ? 1 : a.id - b.id; }
     // Whose to-dos show: '' for everything, a person's id, or 'nobody'. Never kept.
     var only = '', onlyAt = 0;
+    // The next seven days, by day: open or not. Never kept.
+    var week = false, weekAt = 0;
     function shown(owner) { return !only || (only === 'nobody' ? !owner : String(owner || '') === only); }
+    function inWeek(t) { return !!t.due && t.due <= ahead(6); }
+    // For something just added that the week would not show.
+    function leaveWeek(due) { if (!inWeek({ due: due })) week = false; }
+    function weekPick(todo) {
+      if (weekAt !== F.id || !todo.some(function (t) { return t.due; })) week = false;
+      weekAt = F.id;
+      if (!todo.some(function (t) { return t.due; })) return null;
+      return el('div', { 'class': 'nl-fam-tabs nl-fam-pick', role: 'group', 'data-at': 'week', 'aria-label': 'Which to-dos to show' }, [['All', false], ['This week', true]].map(function (x) {
+        return el('button', { type: 'button', 'aria-pressed': String(week === x[1]), text: x[0], on: { click: function () { week = x[1]; open = 0; tell(''); draw(); } } });
+      }));
+    }
+    // The to-dos of the week as [heading, list]: the late ones, then each day that has something.
+    function weekParts(list) {
+      var parts = [['Late', list.filter(function (t) { return t.due && t.due < today(); }).sort(byDate), true]];
+      for (var n = 0; n < 7; n++) parts.push([ahead(n), list.filter(function (t) { return t.due === ahead(n); }).sort(byDate)]);
+      return parts.filter(function (p) { return p[1].length; });
+    }
+    function weekday(iso) { return new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long' }); }
+    function weekHead(iso) { return (iso === ahead(0) ? 'Today' : iso === ahead(1) ? 'Tomorrow' : weekday(iso)) + ', ' + day(iso); }
+    function weekView(mine) {
+      var out = [], parts = weekParts(mine);
+      parts.forEach(function (p) {
+        out.push(el('h2', { 'class': 'nl-fam-h', text: p[2] ? p[0] : weekHead(p[0]) }), el('ul', { 'class': 'nl-plan-steps nl-plan-steps--tick' }, p[1].map(taskItem)));
+      });
+      if (!parts.length) out.push(el('p', { 'class': 'nl-form-lede', text: 'Nothing has a date in the next 7 days.' }), el('p', {}, [button('See everything', function () { week = false; only = ''; open = 0; tell(''); draw(); }, 'nl-link-btn')]));
+      else if (!demo) out.push(el('p', { 'class': 'nl-fam-add' }, [button('Print this week', function () { tell(''); weekSheet(parts); window.print(); }, 'nl-btn nl-btn-ghost')]));
+      return out;
+    }
     function showBox(todo) {
       if (onlyAt !== F.id || F.members.length < 2 || todo.length < 5 || !(only === '' || only === 'nobody' || member(Number(only)))) only = '';
       onlyAt = F.id;
@@ -860,7 +908,7 @@
       ], function (btn) {
         var b = { title: title.value, detail: detail.value };
         if (t) b.id = t.id; else { b.phase = phase.value; b.owner_id = owner.value; b.due = due.value; if (repeat.value) b.repeat = repeat.value; }
-        act('task', b, btn, function () { wipe(keep); form = ''; if (!t && !shown(b.owner_id)) only = ''; });
+        act('task', b, btn, function () { wipe(keep); form = ''; if (!t && !shown(b.owner_id)) only = ''; if (!t) leaveWeek(b.due); });
       }, keep);
     }
     // The first words, cut at a word, for a title that holds less than was typed.
@@ -925,6 +973,7 @@
           })).then(function (sent) {
             if (sent.signed_out) return signIn(sent.error);
             if (!shown(d.owner)) only = '';
+            week = false;
             if (!sent.error) {
               form = ''; tell('Added ' + many(sent.n, 'to-do', 'to-dos') + '.');
               delete draft().list; draft().list = { words: '', phase: 'now', owner: '', off: {} };
@@ -1448,7 +1497,7 @@
     }
     function leave(to) { draft().find = ''; form = ''; look = round = null; tab = to; tell(''); draw(); }
     function goTodo(t) {
-      open = t.id; only = '';
+      open = t.id; only = ''; week = false;
       if (t.done_at) folds.done = true;
       leave('todo'); goTo('nl-fam-t' + t.id);
     }
