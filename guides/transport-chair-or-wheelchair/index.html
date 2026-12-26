@@ -53,7 +53,8 @@
         "https://www.mskcc.org/cancer-care/patient-education/about-transport-wheelchairs",
         "https://shop.drivemedical.com/us/en/products/mobility/wheelchairs/transport-chairs/standard/lightweight-expedition-aluminum-transport-chair/p/EXP19LTRD/downloadPdf",
         "https://shop.drivemedical.com/us/en/products/mobility/wheelchairs/transport-chairs/transport-wheelchair-combination/poly-fly-high-strength-lightweight-wheelchairflyweight-transport-chair-combo/p/TR18/downloadPdf",
-        "https://www.mskcc.org/cancer-care/patient-education/video/how-to-adjust-and-use-parts-wheelchair"
+        "https://www.mskcc.org/cancer-care/patient-education/video/how-to-adjust-and-use-parts-wheelchair",
+        "https://msktc.org/sci/factsheets/preventing-pressure-sores"
       ],
       "inLanguage": "en-US"
     },
@@ -84,6 +85,13 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl[hidden] { display: none; }
+    .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
   </style>
 </head>
 <body id="top">
@@ -127,6 +135,22 @@
 
       <div class="nl-post-body">
         <!-- nl-on-page -->
+        <nav class="nl-on-page" aria-label="On this page">
+          <details>
+            <summary>On this page</summary>
+            <ul>
+              <li><a href="#compare">Side by side</a></li>
+              <li><a href="#not-sure">If you’re not sure</a></li>
+              <li><a href="#not-all-day">Not for the whole day</a></li>
+              <li><a href="#using">Locks, leg rests and folding</a></li>
+              <li><a href="#cushion">The cushion</a></li>
+              <li><a href="#buy">Check before you buy</a></li>
+              <li><a href="#borrow">Borrow one first</a></li>
+              <li><a href="#common-questions">Questions</a></li>
+            </ul>
+          </details>
+          <script>if (innerWidth > 880) document.currentScript.previousElementSibling.open = true;</script>
+        </nav>
         <!-- /nl-on-page -->
         <h2 id="compare">Side by side</h2>
         <p>The numbers are from two chairs by one maker, as an example. The second is sold as both: its big wheels come off.</p>
@@ -169,9 +193,36 @@
           <li><strong>Lock it.</strong> Push down the lever by each wheel until it clicks. Do this each time, before your parent sits down or stands up.<sup><a href="#src-4">[4]</a></sup></li>
           <li><strong>Swing the leg rests away</strong> before they get in or out. Push the lever on the inside of each one toward the front of the chair, then swing.<sup><a href="#src-4">[4]</a></sup></li>
           <li><strong>Put the leg rests back</strong> and their feet on them before you move.</li>
-          <li><strong>To fold it,</strong> lock it, take the leg rests and the cushion off, and pull up on both sides of the seat. Keep your fingers out from between the seat and the frame.<sup><a href="#src-4">[4]</a></sup></li>
+          <li><strong>To fold it,</strong> lock it, take the leg rests and <a href="#cushion">the cushion</a> off, and pull up on both sides of the seat. Keep your fingers out from between the seat and the frame.<sup><a href="#src-4">[4]</a></sup></li>
           <li><strong>Lift with your legs,</strong> and keep your back straight.<sup><a href="#src-4">[4]</a></sup></li>
         </ol>
+
+        <h2 id="cushion">The cushion, and who should pick it</h2>
+        <p>For the ride to an appointment, a cushion from a store that fits the seat is a fair place to start, unless they have a sore there or have had one. For a parent who sits for hours, the cushion is there to protect their skin, and somebody trained should choose it.</p>
+        <section class="nl-form-card nl-tl" id="cu" aria-label="Who should pick the cushion" hidden>
+          <div class="nl-field">
+            <label class="nl-label" for="cu-time">How long do they sit in the chair at a stretch?</label>
+            <select class="nl-select" id="cu-time"><option value="">Choose one</option><option value="short">Under an hour</option><option value="mid">An hour or two</option><option value="long">Longer</option></select>
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="cu-shift">Can they lift or shift their weight without help?</label>
+            <select class="nl-select" id="cu-shift"><option value="">Choose one</option><option value="yes">Yes</option><option value="no">No</option></select>
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="cu-sore">Any sore, red or dark patch where they sit, now or before?</label>
+            <select class="nl-select" id="cu-sore"><option value="">Choose one</option><option value="no">No</option><option value="yes">Yes</option></select>
+          </div>
+          <div class="nl-tl-answer" id="cu-answer" aria-live="polite"></div>
+        </section>
+        <p>Skin over bone is at the highest risk, such as <a href="https://msktc.org/sci/factsheets/preventing-pressure-sores">the tailbone and the seat bones</a>.<sup><a href="#src-5">[5]</a></sup> That source is written for people with a spinal cord injury. The habits below are worth borrowing for anyone who sits all day:</p>
+        <ul>
+          <li>Look at the cushion every day. A flat spot, a leak, a split cover or a cushion in backward is a problem to fix today.</li>
+          <li>Look at the skin morning and night, with good light.<sup><a href="#src-5">[5]</a></sup> If you see a red or dark patch, a blister or broken skin, get them off that spot and call the doctor or nurse. If they’re in bed for long stretches too, read <a href="../hospital-bed-at-home/">the hospital bed guide</a>.</li>
+          <li>Have them sit up straight. Slouching can damage skin.<sup><a href="#src-5">[5]</a></sup></li>
+          <li>Lift, don’t drag, when they move to the bed or the car.<sup><a href="#src-5">[5]</a></sup></li>
+          <li>Ask the therapist how often they should shift their weight, and set a timer for it.</li><!-- claim-ok: how often is a question for the therapist -->
+        </ul>
+        <p>Measure the seat before you buy, side to side and front to back. Then sit your parent on the new cushion and look again. A thick one raises them, so the leg rests may need to come up and the arms may be too low.</p>
 
         <h2 id="buy">Check before you buy</h2>
         <ol>
@@ -222,6 +273,7 @@
           <li id="src-2"><a href="https://shop.drivemedical.com/us/en/products/mobility/wheelchairs/transport-chairs/standard/lightweight-expedition-aluminum-transport-chair/p/EXP19LTRD/downloadPdf">Drive Medical, Lightweight Expedition Aluminum Transport Chair, product sheet (PDF), drivemedical.com</a>, read December 25, 2026.</li>
           <li id="src-3"><a href="https://shop.drivemedical.com/us/en/products/mobility/wheelchairs/transport-chairs/transport-wheelchair-combination/poly-fly-high-strength-lightweight-wheelchairflyweight-transport-chair-combo/p/TR18/downloadPdf">Drive Medical, Poly-Fly wheelchair and transport chair combination, product sheet (PDF), drivemedical.com</a>, read December 25, 2026.</li>
           <li id="src-4"><a href="https://www.mskcc.org/cancer-care/patient-education/video/how-to-adjust-and-use-parts-wheelchair">Memorial Sloan Kettering Cancer Center, "How To Adjust and Use Parts of a Wheelchair", mskcc.org</a>, read December 25, 2026.</li>
+          <li id="src-5"><a href="https://msktc.org/sci/factsheets/preventing-pressure-sores">Model Systems Knowledge Translation Center, “Preventing Pressure Sores”, msktc.org</a>, read December 25, 2026.</li>
         </ol>
       </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="end" data-src="guide-transport-chair" aria-label="Start a free plan">
@@ -303,6 +355,31 @@
       var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 40); };
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+  <script>
+    // Who should pick the cushion. Nothing chosen here is stored or sent.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); }, box = $('cu'), out = $('cu-answer'), sent = false, shown = '';
+      var SAY = {
+        sore: ['Call the doctor or nurse first.', 'A cushion comes after somebody has looked at the skin. Until then, keep them off that spot.'],
+        seat: ['Ask for a seating evaluation before you buy.', 'Their doctor or therapist can arrange one. It fits the cushion to your parent, and checks the chair too.'],
+        store: ['A cushion from a store is a fair place to start.', 'Match it to the seat, then check their skin after the first few rides. If they start sitting longer, come back to this.']
+      };
+      function show() {
+        var time = $('cu-time').value, shift = $('cu-shift').value, sore = $('cu-sore').value;
+        var key = sore === 'yes' ? 'sore' : !(time && shift && sore) ? '' : time === 'long' || shift === 'no' ? 'seat' : 'store';
+        if (key === shown) return;
+        shown = key; out.textContent = '';
+        if (!key) return;
+        var first = document.createElement('p'), bold = document.createElement('strong'), then = document.createElement('p');
+        bold.textContent = SAY[key][0]; first.appendChild(bold); then.textContent = SAY[key][1];
+        out.appendChild(first); out.appendChild(then);
+        if (!sent && window.gtag) { sent = true; gtag('event', 'cushion_check'); }
+      }
+      ['cu-time', 'cu-shift', 'cu-sore'].forEach(function (id) { $(id).addEventListener('change', show); });
+      box.hidden = false;
+      show();
     })();
   </script>
   <script id="nl-src">
