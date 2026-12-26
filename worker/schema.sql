@@ -236,7 +236,7 @@ CREATE TABLE IF NOT EXISTS plan_followups (
 );
 
 -- The family page at /family/ (added 2026-12). The Worker also creates these tables on
--- first use. Only an emailed link opens a session; token_hash is the SHA-256 of a random
+-- first use. Only an emailed link, or the code beside it, opens a session; token_hash is the SHA-256 of a random
 -- token. Links are deleted a day after they expire. Deleting a page removes every row that
 -- carries its family_id, and the leads made from it.
 -- Rollback: DROP TABLE families; and the same for each family_ table below.
@@ -282,3 +282,11 @@ CREATE TABLE IF NOT EXISTS family_seen (
   member_id INTEGER PRIMARY KEY, family_id INTEGER NOT NULL, first_seen TEXT NOT NULL, last_seen TEXT NOT NULL, prev_seen TEXT);
 CREATE TABLE IF NOT EXISTS family_added (
   kind TEXT NOT NULL, item_id INTEGER NOT NULL, family_id INTEGER NOT NULL, member_id INTEGER NOT NULL, PRIMARY KEY (kind, item_id));
+-- Added 2026-12-26: the 6-digit code beside a sign-in link (code_hash is keyed with the
+-- Worker's secret; rows go a day after the code runs out), and when a note was last changed.
+CREATE TABLE IF NOT EXISTS family_codes (
+  link_hash TEXT PRIMARY KEY, email TEXT NOT NULL, code_hash TEXT NOT NULL, expires_at TEXT NOT NULL,
+  tries INTEGER NOT NULL DEFAULT 0, used_at TEXT);
+CREATE INDEX IF NOT EXISTS idx_family_codes ON family_codes (email, expires_at);
+CREATE TABLE IF NOT EXISTS family_note_changes (
+  note_id INTEGER PRIMARY KEY, family_id INTEGER NOT NULL, at TEXT NOT NULL);

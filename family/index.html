@@ -321,14 +321,18 @@
         el('h1', { 'class': 'nl-form-h1', text: 'Your family page' }),
         message ? el('p', { 'class': 'nl-plan-gone', role: 'alert', text: message }) : null,
         el('p', { 'class': 'nl-form-lede', text: 'One private place for your family to see who is doing what, who to call, and what happened. Free for families.' }),
-        w ? el('p', { 'class': 'nl-start-carried nl-fam-wait', text: 'Sign in and your ' + amount(items(w)) + ' from ' + w.name + ' will be waiting. Open the link in this same browser.' }) : null,
+        w ? el('p', { 'class': 'nl-start-carried nl-fam-wait', text: 'Sign in and your ' + amount(items(w)) + ' from ' + w.name + ' will be waiting. Open the link in this same browser, or type the code here.' }) : null,
         formOf([
-          field('Your email', box, 'We’ll email you a link that signs you in. No password.'), trap, submit('Email me a link')
+          field('Your email', box, 'We’ll email you a link and a code. Either one signs you in. No password.'), trap, submit('Email me a link')
         ], function (btn) {
           act('link', { email: box.value, website: trap.value }, btn, function () {
+            var to = box.value.trim(), code = input({ type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 20, required: true });
             put([
               el('h1', { 'class': 'nl-form-h1', text: 'Check your email' }),
-              el('p', { 'class': 'nl-form-lede', text: 'We sent a link to ' + box.value.trim() + '. It works once, for one hour. If it isn’t there in a few minutes, look in your spam folder for hello@nestlonger.com.' }),
+              el('p', { 'class': 'nl-form-lede', text: 'We sent a link and a 6-digit code to ' + to + '. Use either one, once, within the hour. If the email isn’t there in a few minutes, look in your spam folder for hello@nestlonger.com.' }),
+              formOf([field('The 6-digit code', code), submit('Sign in'), el('p', { 'class': 'nl-start-note', style: 'margin-top:var(--nl-space-m)', text: 'On someone else’s computer? Sign out on the Family tab when you’re done.' })], function (btn) {
+                act('code', { email: to, code: code.value }, btn, function (r) { return load(r.family); });
+              }),
               button('Use a different email', function () { signIn(); }, 'nl-link-btn')
             ]);
           });
@@ -1089,14 +1093,27 @@
         act('note', { body: t.value, task_id: task || null }, btn);
       });
     }
+    // What is typed is kept here, so a redraw of the page doesn't lose it.
+    var typed = '';
+    function openNote(n) { typed = n.body; form = 'note' + n.id; draw(); var b = app.querySelector('.nl-fam-notes textarea'); if (b) b.focus(); }
+    function changeNote(n) {
+      var t = area(typed, 2000, 3);
+      t.addEventListener('input', function () { typed = t.value; });
+      return formOf([field('Change your note', t), el('div', { 'class': 'nl-fam-btns' }, [submit('Save the note'), cancel()])], function (btn) {
+        act('note', { id: n.id, body: t.value }, btn, function () { form = ''; });
+      });
+    }
     function noteList(notes, inTask) {
       return notes.length ? el('ul', { 'class': 'nl-fam-list nl-fam-notes' }, notes.map(function (n) {
         var t = !inTask && n.task_id ? F.tasks.filter(function (x) { return x.id === n.task_id; })[0] : null;
+        if (form === 'note' + n.id) return el('li', {}, [changeNote(n)]);
         return el('li', {}, [
-          el('span', { 'class': 'nl-fam-meta' }, [isNew('notes', n.id) ? 'New · ' : null, el('strong', { text: n.member_id === F.me ? 'You' : n.author }), ' · ' + day(n.created_at)]),
+          el('span', { 'class': 'nl-fam-meta' }, [isNew('notes', n.id) ? 'New · ' : null, el('strong', { text: n.member_id === F.me ? 'You' : n.author }), ' · ' + day(n.created_at) + (n.changed_at ? ' · changed ' + day(n.changed_at) : '')]),
           t ? el('span', { 'class': 'nl-fam-meta', text: 'On: ' + t.title }) : null,
           el('p', { 'class': 'nl-fam-text', text: n.body }),
-          n.member_id === F.me || F.starter ? twoTap('Remove', 'Yes, remove it', function (b) { act('note', { id: n.id, remove: true }, b); }) : null
+          n.member_id === F.me || F.starter ? el('div', { 'class': 'nl-fam-btns' }, [
+            n.member_id === F.me ? button('Change', function () { openNote(n); }, 'nl-link-btn') : null,
+            twoTap('Remove', 'Yes, remove it', function (b) { act('note', { id: n.id, remove: true }, b); })]) : null
         ]);
       })) : null;
     }
@@ -1106,8 +1123,10 @@
       var starter = F.members.filter(function (m) { return m.starter; })[0];
       var out = [
         el('ul', { 'class': 'nl-fam-list' }, F.members.map(function (m) {
-          return el('li', {}, [el('strong', { text: m.name + (m.id === F.me ? ' (you)' : '') }), el('span', { 'class': 'nl-fam-meta', text: m.email + (m.starter ? ' · started this page' : '') }),
-            F.starter && !m.starter ? twoTap('Remove', 'Yes, remove ' + m.name, function (b) { act('member-remove', { id: m.id }, b); }) : null]);
+          return el('li', {}, [el('strong', { text: m.name + (m.id === F.me ? ' (you)' : '') }), el('span', { 'class': 'nl-fam-meta', text: m.email + (m.starter ? ' · runs this page' : '') }),
+            F.starter && !m.starter ? el('div', { 'class': 'nl-fam-btns' }, [
+              twoTap('Let ' + m.name + ' run this page', 'Yes, ' + m.name + ' runs it from now on', function (b) { act('hand-over', { id: m.id }, b, function () { form = ''; tell(m.name + ' runs this page now.'); }); }),
+              twoTap('Remove', 'Yes, remove ' + m.name, function (b) { act('member-remove', { id: m.id }, b); })]) : null]);
         }).concat(F.invites.map(function (i) {
           return el('li', {}, [el('strong', { text: i.name }), el('span', { 'class': 'nl-fam-meta', text: i.email + ' · invited, until ' + day(i.expires_at) }),
             F.starter ? twoTap('Take back the invitation', 'Yes, take it back', function (b) { act('uninvite', { email: i.email }, b); }) : null]);
@@ -1128,7 +1147,7 @@
           var title = input({ type: 'text', maxlength: 60, required: true }); title.value = F.title;
           out.push(formOf([field('Name of the page', title), el('div', { 'class': 'nl-fam-btns' }, [submit('Save the name'), cancel()])], function (btn) { act('rename', { title: title.value }, btn, function () { form = ''; }); }));
         }
-      } else out.push(el('p', { 'class': 'nl-start-note', text: 'To add someone, ask ' + (starter ? starter.name : 'the person who started this page') + '.' }));
+      } else out.push(el('p', { 'class': 'nl-start-note', text: 'To add someone, ask ' + (starter ? starter.name : 'the person who runs this page') + '.' }));
       if (me.families.length > 1) {
         out.push(el('h2', { 'class': 'nl-fam-h', text: 'Your other pages' }));
         me.families.forEach(function (x) { if (x.id !== F.id) out.push(el('p', {}, [button(x.title, function () { tab = 'todo'; open = 0; load(x.id); }, 'nl-link-btn')])); });
