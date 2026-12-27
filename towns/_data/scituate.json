@@ -39,10 +39,12 @@
     },
     {
       "label": "Parking",
-      "value": "No space is required for an ADU within half a mile of a transit station. Otherwise the article text requires one off-street space for the ADU's occupants.",
+      "value": "No space is required for an ADU within half a mile of a commuter rail station, ferry terminal or bus station. Elsewhere the vote asked for \"at least one\" space, and the Attorney General struck that, because state law lets a town ask for one at most.",
       "src": [
         "town-faq",
-        "town-article"
+        "town-article",
+        "ag",
+        "state-adu"
       ]
     },
     {
@@ -62,9 +64,11 @@
     },
     {
       "label": "Placement",
-      "value": "Inside the house, attached to it, or in a separate building. A separate building has to meet the setbacks for a single-family home.",
+      "value": "Inside the house, attached to it, or in a separate building. The town's FAQ says a separate building has to meet the setbacks for a single-family home. The Attorney General struck that part of the vote: under the state's rules the least strict set applies, the main house's, a single-family house's or an accessory building's.",
       "src": [
-        "town-faq"
+        "town-faq",
+        "ag",
+        "state-adu"
       ]
     }
   ],
@@ -101,7 +105,14 @@
       ]
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    {
+      "text": "Attorney General review: on October 13, 2025 the Attorney General approved Article 16 except for four rules (Case 11733). The office struck main-house setbacks for a separate building, \"at least\" one parking space, words that kept a trailer from being an ADU, and the rule that the property must look like a single-family home. The town's own pages may still show them.",
+      "src": [
+        "ag"
+      ]
+    }
+  ],
   "town_page": "https://www.scituatema.gov/FAQ.aspx?QID=128",
   "sources": [
     {
@@ -113,6 +124,12 @@
       "id": "town-article",
       "name": "Town of Scituate, Article 16, Zoning Bylaw Amendment - Accessory Dwelling Units, as printed in the Advisory Committee report for the April 2025 Special and Annual Town Meetings (text before the vote)",
       "url": "https://www.scituatema.gov/DocumentCenter/View/1088/2025-Spring-Special-and-Annual-Town-Meeting-Advisory-Booklet-April-14-2025"
+    },
+    {
+      "id": "ag",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 16 of the April 14, 2025 Town Meeting, Case 11733, October 13, 2025. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {
@@ -127,3 +144,4 @@
     "checked": "2026-12-23"
   }
 }
+

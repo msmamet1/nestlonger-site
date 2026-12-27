@@ -4,8 +4,8 @@
   "region": "Central Massachusetts",
   "checked": "2026-12-14",
   "release": "staged",
-  "summary": "Shrewsbury's Town Meeting voted on May 19, 2025 to allow accessory dwelling units by right in all residential zoning districts. One ADU per lot is allowed, up to the smaller of 900 square feet or half the main house, and at least 300 square feet; more than one needs a Planning Board special permit. One parking space is required unless the lot is within half a mile of a transit station.",
-  "meta": "Shrewsbury, MA ADU rules, Zoning Bylaw as amended May 19, 2025: one ADU by right, 300 to 900 sq ft, one parking space.",
+  "summary": "Shrewsbury's Town Meeting voted on May 19, 2025 to allow accessory dwelling units by right in all residential zoning districts. One ADU per lot is allowed, up to the smaller of 900 square feet or half the main house; more than one needs a Planning Board special permit. One parking space is required unless the lot is within half a mile of a transit station.",
+  "meta": "Shrewsbury, MA ADU rules, Zoning Bylaw as amended May 19, 2025: one ADU by right, up to 900 sq ft or half the house.",
   "facts": [
     {
       "label": "Allowed by right",
@@ -17,10 +17,12 @@
     },
     {
       "label": "Size cap",
-      "value": "The ADU's gross floor area cannot exceed the smaller of 900 square feet or half the gross floor area of the main house, the state cap, and cannot be under 300 square feet.",
+      "value": "The ADU's gross floor area cannot exceed the smaller of 900 square feet or half the gross floor area of the main house, the state cap. There is no minimum: the Attorney General struck the vote's 300 square feet.",
       "src": [
         "town-presentation",
-        "town-adu"
+        "town-adu",
+        "ag",
+        "state-adu"
       ]
     },
     {
@@ -32,10 +34,11 @@
     },
     {
       "label": "Parking",
-      "value": "One parking space is required for the ADU, unless it is within half a mile of a transit station. Only one driveway or curb cut may serve the ADU, except for half circular or horseshoe driveways.",
+      "value": "One parking space for the ADU, and none within half a mile of a transit station. The Attorney General struck the words \"a minimum of\" before the one, because state law lets a town ask for one at most. Only one driveway or curb cut may serve the ADU, except for half circular or horseshoe driveways.",
       "src": [
         "town-adu",
-        "state-adu"
+        "state-adu",
+        "ag"
       ]
     },
     {
@@ -77,10 +80,9 @@
   ],
   "conflicts": [
     {
-      "text": "This page reads the bylaw language Shrewsbury quotes on its ADU page and the town's March 24, 2026 ADU presentation. The Attorney General's decision on the May 19, 2025 vote was not found, so check with the Planning Department whether any part of it was disapproved.",
+      "text": "Attorney General review: on October 30, 2025 the Attorney General approved the May 19, 2025 vote in part (Case 11884). The office struck the 300 square foot minimum and the words \"a minimum of\" in the parking rule. The town's ADU page may still show both.",
       "src": [
-        "town-adu",
-        "town-presentation"
+        "ag"
       ]
     }
   ],
@@ -95,6 +97,12 @@
       "id": "town-presentation",
       "name": "Town of Shrewsbury, \"Accessory Dwelling Unit - ADU\" presentation, March 24, 2026 (revised)",
       "url": "https://shrewsburyma.gov/DocumentCenter/View/21023/Revised-ADU-presentation-2026"
+    },
+    {
+      "id": "ag",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on the May 19, 2025 ADU vote, Case 11884, October 30, 2025. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {

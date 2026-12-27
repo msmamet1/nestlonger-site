@@ -28,8 +28,8 @@
     },
     {
       "label": "Parking",
-      "value": "One off-street space on the lot when the ADU is half a mile or more from a commuter rail station.",
-      "src": ["town-code"]
+      "value": "None that the town can enforce as written. The bylaw asks for one space when the ADU is half a mile or more from a commuter rail station, and the Attorney General struck that rule, Section III-M(5)(f). State law lets a town ask for one space at most, and none within 0.5 miles of a commuter rail, subway, ferry or bus station. Natick has buses, so ask the town.",
+      "src": ["town-code", "ag", "state-adu"]
     },
     {
       "label": "Detached ADU",
@@ -62,8 +62,8 @@
   ],
   "conflicts": [
     {
-      "text": "Parking near transit: the bylaw drops the parking space only within half a mile of a commuter rail station. State law says a town cannot require any parking for an ADU within 0.5 mile of a commuter rail, subway, ferry or bus station. Ask the town how it applies the rule near a bus stop.",
-      "src": ["town-code", "state-adu"]
+      "text": "Attorney General review: on August 20, 2025 the Attorney General approved Article 20 in part (Case 11706). The office struck the parking rule, the height limit for a detached ADU, and the words \"One-Family\" for the main house. It also struck a limit on the size of two ADUs together, and a rule that a detached building hold nothing but the ADU. The zoning book the town posted in 2026 still prints the parking rule.",
+      "src": ["ag"]
     }
   ],
   "town_page": "https://natickma.gov/DocumentCenter/View/20906/November-2025-Zoning-Bylaws",
@@ -72,6 +72,12 @@
       "id": "town-code",
       "name": "Town of Natick, Zoning Bylaws, Section III-M Accessory Dwelling Unit, edition of June 2026 including amendments through the 2025 Fall Annual Town Meeting",
       "url": "https://natickma.gov/DocumentCenter/View/20906/November-2025-Zoning-Bylaws"
+    },
+    {
+      "id": "ag",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 20 of the October 15, 2024 Fall Annual Town Meeting, Case 11706, August 20, 2025. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {

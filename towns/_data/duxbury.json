@@ -51,9 +51,10 @@
     },
     {
       "label": "Design",
-      "value": "An attached or detached ADU keeps the character of the main house, apart from an added entrance or exit.",
+      "value": "An attached or detached ADU keeps the character of the main house, apart from an added entrance or exit. The Attorney General struck the words \"single-family\" from that rule, so the main house can be any kind of home.",
       "src": [
-        "town-bylaw"
+        "town-bylaw",
+        "ag"
       ]
     }
   ],
@@ -83,13 +84,26 @@
       ]
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    {
+      "text": "Attorney General review: on November 12, 2025 the Attorney General approved Article 2 in part (Case 11967). The office struck all of Section 410.6(6), the setback and height rules for an ADU. Under the state's rules the least strict set applies: the main house's, a single-family house's or an accessory building's. Ask the town which it uses.",
+      "src": [
+        "ag"
+      ]
+    }
+  ],
   "town_page": "https://www.town.duxbury.ma.us/sites/g/files/vyhlif10506/f/uploads/zoning_bylaws_-_amended_through_2025_0.pdf",
   "sources": [
     {
       "id": "town-bylaw",
       "name": "Town of Duxbury, Zoning Bylaws, amended through the June 2025 Special Town Meeting, Section 410.6 Protected Use Accessory Dwelling Units",
       "url": "https://www.town.duxbury.ma.us/sites/g/files/vyhlif10506/f/uploads/zoning_bylaws_-_amended_through_2025_0.pdf"
+    },
+    {
+      "id": "ag",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 2 of the June 16, 2025 Town Meeting, Case 11967, November 12, 2025. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {

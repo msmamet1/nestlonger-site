@@ -8,10 +8,11 @@
   "facts": [
     {
       "label": "Allowed by right",
-      "value": "Yes, under state law. The bylaw lets a building permit be granted for one ADU in an existing or proposed single-family house or detached accessory building. The lot must be at least the district's minimum lot size; a special permit can give relief on a smaller lawful lot or for reduced setbacks on a detached ADU.",
+      "value": "Yes, under state law. The bylaw lets a building permit be granted for one ADU in an existing or proposed single-family house or detached accessory building. Its text also says the lot must be at least the district's minimum lot size. State rules don't let a town ask that of an ADU within the state size cap, as the Attorney General reminded Concord.",
       "src": [
         "town-code",
-        "state-adu"
+        "state-adu",
+        "ag"
       ]
     },
     {
@@ -44,9 +45,11 @@
     },
     {
       "label": "Detached ADU",
-      "value": "Allowed in a detached accessory building. It must meet the setbacks and location rules for the main building, the district's height limits and the lot's floor area ratio, and it may not be legally separated or sold apart from the house.",
+      "value": "Allowed in a detached accessory building. The bylaw asks it to meet the setbacks and location rules for the main building, the district's height limits and the lot's floor area ratio. The Attorney General reminded Concord that the floor area ratio can't be used to refuse an ADU within the state size cap. It may not be legally separated or sold apart from the house.",
       "src": [
-        "town-code"
+        "town-code",
+        "ag",
+        "state-adu"
       ]
     }
   ],
@@ -77,13 +80,26 @@
       ]
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    {
+      "text": "Attorney General review: on December 10, 2025 the Attorney General approved Concord's 2025 ADU changes (Case 11924) and reminded the town of three limits. It can't ask for a minimum lot size for an ADU within the state size cap. It can't allow one only with a single-family house. And its floor area ratio rule can't be used to refuse one of that size.",
+      "src": [
+        "ag"
+      ]
+    }
+  ],
   "town_page": "https://www.concordma.gov/592/Zoning-Bylaws",
   "sources": [
     {
       "id": "town-code",
       "name": "Town of Concord, Zoning Bylaw, Section 4.2.2.2, amended through the April 2026 Annual Town Meeting",
       "url": "https://www.concordma.gov/DocumentCenter/View/1394"
+    },
+    {
+      "id": "ag",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 39 of the June 2, 2025 Annual Town Meeting, Case 11924, December 10, 2025. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {

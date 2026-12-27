@@ -129,10 +129,11 @@
       ]
     },
     {
-      "text": "Attorney General review: on December 15, 2025 the Attorney General approved Dover's 2025 ADU vote except for one phrase (Case 11891). The office struck \"single-family\", so a detached ADU can go with any kind of main house. The office also wrote that Dover can't leave the basement out when it works out half the size of the main house, as its bylaw does. We found no decision on the 2026 vote (Article 19).",
+      "text": "Attorney General review: on December 15, 2025 the Attorney General approved Dover's 2025 ADU vote except for one phrase (Case 11891). The office struck \"single-family\", so a detached ADU can go with any kind of main house. The office also wrote that Dover can't leave the basement out when it works out half the size of the main house, as its bylaw does. The office approved the 2026 votes too (Case 12343): Article 18, which changed Section 185-43, on September 2, 2026, and Article 19, the use table, on October 30, 2026.",
       "src": [
         "ag-2025",
-        "town-2026"
+        "town-2026",
+        "ag"
       ]
     }
   ],
@@ -171,6 +172,12 @@
       "name": "Dover Board of Health, well regulations, Section 233-6, Well Yield, doverma.gov",
       "url": "https://doverma.gov/DocumentCenter/View/124",
       "read": "2026-12-26"
+    },
+    {
+      "id": "ag",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Articles 18 and 19 of the May 4, 2026 Annual Town Meeting, Case 12343, September 2, 2026 and October 30, 2026. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {

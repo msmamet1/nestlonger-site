@@ -75,9 +75,10 @@
   ],
   "conflicts": [
     {
-      "text": "Attorney General review: Section 9.5 was amended at the 2025 Annual Town Meeting and again under Article 28 of the May 5, 2026 Annual Town Meeting. The Attorney General's decisions on those votes were not found, so this page states Section 9.5 as the town posts it, amended May 5, 2026. If the Attorney General struck any part of the 2026 vote, the town's current bylaw will differ. Ask the Building Department for the current Section 9.5 before you plan.",
+      "text": "Attorney General review: on October 17, 2025 the Attorney General approved the 2025 vote except for the words \"single-family\" in Section 9.5.2 a and c (Case 11800). On October 23, 2026 the office approved the 2026 vote in full (Case 12454), so this page states Section 9.5 as amended May 5, 2026.",
       "src": [
-        "town-code"
+        "ag-2025",
+        "ag-2026"
       ]
     },
     {
@@ -95,6 +96,18 @@
       "id": "town-code",
       "name": "Town of Westport, Zoning By-Laws amended May 5, 2026, Section 9.5 Accessory Dwelling Unit (2015 ATM Article 42, 2025 ATM Article 28, 2026 ATM Article 28), Section 3 Definitions, Section 5.1 Table of Use Regulations and Section 8.3 Parking Regulations (PDF posted by the Planning Department)",
       "url": "https://cms2.revize.com/revize/westportma/Documents/Departments/Planning/Bylaws,%20Rules%20%20Regs/Zoning%20By-Laws%205.5.26%20ATM%20Approved.pdf"
+    },
+    {
+      "id": "ag-2025",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 28 of the May 6, 2025 Annual Town Meeting, Case 11800, October 17, 2025. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
+    },
+    {
+      "id": "ag-2026",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Articles 27 to 33 of the May 5, 2026 Annual Town Meeting, Case 12454, October 23, 2026. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {

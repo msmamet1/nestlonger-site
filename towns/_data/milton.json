@@ -2,8 +2,8 @@
   "slug": "milton",
   "name": "Milton",
   "checked": "2026-11-30",
-  "summary": "Milton added an ADU section, 275-3.23, to its Zoning Bylaw at the May 6, 2025 Special Town Meeting. One ADU per lot, by right, from 350 square feet up to the smaller of 900 square feet or half the main house. An ADU in an addition or a separate building needs site plan approval from the Planning Board. No rental shorter than 31 days. This page is read from the Town Clerk's certified copy of the vote; the Attorney General's review of the article was not read.",
-  "meta": "Milton, MA ADU rules, Zoning Bylaw Section 275-3.23: one ADU per lot by right, 350 to 900 square feet or half the house, no rental under 31 days.",
+  "summary": "Milton added an ADU section, 275-3.23, to its Zoning Bylaw at the May 6, 2025 Special Town Meeting. One ADU per lot, by right, up to the smaller of 900 square feet or half the main house. An ADU in an addition or a separate building needs site plan approval from the Planning Board. No rental shorter than 31 days. The Attorney General struck three of the vote's rules on October 20, 2025, the 350 square foot minimum among them.",
+  "meta": "Milton, MA ADU rules, Zoning Bylaw Section 275-3.23: one ADU per lot by right, up to 900 square feet or half the house, no rental under 31 days.",
   "facts": [
     {
       "label": "Allowed by right",
@@ -15,9 +15,10 @@
     },
     {
       "label": "Size cap",
-      "value": "The smaller of 900 square feet or half the gross floor area of the main house, and not less than 350 square feet. Once built, the ADU cannot be enlarged past that cap.",
+      "value": "The smaller of 900 square feet or half the gross floor area of the main house. There is no minimum: the Attorney General struck the vote's 350 square feet. Once built, the ADU cannot be enlarged past the cap.",
       "src": [
-        "town-vote"
+        "town-vote",
+        "ag"
       ]
     },
     {
@@ -29,9 +30,10 @@
     },
     {
       "label": "Short-term rental",
-      "value": "Not allowed. The ADU cannot be rented for less than 31 consecutive days, by the week or by the day, or used for boarding, lodging or another commercial use. The warrant printed a 12-month minimum; the text Town Meeting voted sets 31 days.",
+      "value": "Not allowed. The ADU cannot be rented for less than 31 consecutive days, by the week or by the day. The vote also barred boarding, lodging and similar commercial use, and the Attorney General struck that part.",
       "src": [
-        "town-vote"
+        "town-vote",
+        "ag"
       ]
     },
     {
@@ -91,13 +93,26 @@
       ]
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    {
+      "text": "Attorney General review: on October 20, 2025 the Attorney General approved Article 38 except for three rules (Case 11939). The office struck the 350 square foot minimum, the ban on boarding, lodging and similar use, and words that kept a mobile home trailer from being an ADU. It also reminded the town that it can't ask for a minimum lot size.",
+      "src": [
+        "ag"
+      ]
+    }
+  ],
   "town_page": "https://ecode360.com/MI3881/laws/LF2475513.pdf",
   "sources": [
     {
       "id": "town-vote",
       "name": "Town of Milton, Town Clerk's certified copy of Article 38 of the Special Town Meeting of May 6, 2025, and the vote passed under it (Zoning Bylaw Section 275-3.23 Accessory Dwelling Units)",
       "url": "https://ecode360.com/MI3881/laws/LF2475513.pdf"
+    },
+    {
+      "id": "ag",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 38 of the May 2025 Town Meeting, Case 11939, October 20, 2025. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {

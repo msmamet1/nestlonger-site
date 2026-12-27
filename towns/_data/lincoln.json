@@ -47,9 +47,11 @@
     },
     {
       "label": "Detached ADU",
-      "value": "Allowed. Every detached ADU needs Planning Board site plan review under Section 17.7, must meet the bylaw's setback and height rules, and may not be legally separated or sold apart from the main house.",
+      "value": "Allowed. Every detached ADU needs Planning Board site plan review under Section 17.7 and may not be legally separated or sold apart from the main house. It meets setback and height rules, and the Attorney General struck the words that said which: under the state's rules the least strict set applies, the main house's, a single-family house's or an accessory building's.",
       "src": [
-        "town-code"
+        "town-code",
+        "ag",
+        "state-adu"
       ]
     }
   ],
@@ -86,7 +88,14 @@
       ]
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    {
+      "text": "Attorney General review: on September 22, 2025 the Attorney General approved Article 31 in part (Case 11743). The office struck words in Section 14.4.2(d) on setbacks and height, and the rule in Section 14.4.2(h) that the property keep the look of a single-family house.",
+      "src": [
+        "ag"
+      ]
+    }
+  ],
   "town_page": "https://lincolntown.org/252/Planning",
   "sources": [
     {
@@ -98,6 +107,12 @@
       "id": "town-report",
       "name": "Town of Lincoln, Report of the Officers and Committees for the Year 2025, Annual Town Meeting of March 29, 2025, Articles 31 and 32 (voted unanimously)",
       "url": "https://lincolntown.org/DocumentCenter/View/105276"
+    },
+    {
+      "id": "ag",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 31 of the March 29, 2025 Annual Town Meeting, Case 11743, September 22, 2025. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {

@@ -3,15 +3,16 @@
   "name": "Upton",
   "region": "MetroWest",
   "checked": "2026-12-12",
-  "summary": "Upton's ADU rules are in Section 300-7.6 of its Zoning Bylaw, rewritten under Article 27 of the November 12, 2024 Special Town Meeting and published by the town in a copy revised for the Attorney General on June 27, 2025. One ADU within the state size cap is allowed by right in the town's residential districts; a larger ADU or a second one needs a special permit from the Zoning Board of Appeals.",
-  "meta": "Upton, MA ADU rules, Zoning Bylaw Section 300-7.6: one ADU by right in residential districts; a larger or second ADU needs a ZBA special permit.",
+  "summary": "Upton's ADU rules are in Section 300-7.6 of its Zoning Bylaw, rewritten under Article 27 of the November 12, 2024 Special Town Meeting and published by the town in a copy revised for the Attorney General on June 27, 2025. One ADU within the state size cap is allowed by right in the town's residential districts. After the Attorney General's decision of June 9, 2025, that is so in the GB and C&I business districts too. A larger ADU or a second one needs a special permit from the Zoning Board of Appeals.",
+  "meta": "Upton, MA ADU rules, Zoning Bylaw Section 300-7.6: one ADU by right in residential, GB and C&I districts; a larger or second one needs a permit.",
   "facts": [
     {
       "label": "Allowed by right",
-      "value": "Yes. Section 300-7.6.B(1) allows by right, in the residential zoning districts, an ADU that meets the bylaw's definition in Section 300-10.1 and the state ADU law.",
+      "value": "Yes. Section 300-7.6.B(1) allows by right an ADU that meets the bylaw's definition in Section 300-10.1 and the state ADU law. The vote kept that to the residential districts. The Attorney General struck the limit, so one is allowed by right in the GB and C&I business districts too.",
       "src": [
         "town-code",
-        "state-adu"
+        "state-adu",
+        "ag"
       ]
     },
     {
@@ -63,10 +64,11 @@
   },
   "process": [
     {
-      "text": "For an ADU within the state size cap in a residential district, apply to Land Use and Inspectional Services for a building permit. No special permit is needed.",
+      "text": "For an ADU within the state size cap in a residential, GB or C&I district, apply to Land Use and Inspectional Services for a building permit. No special permit is needed.",
       "src": [
         "town-guide",
-        "state-adu"
+        "state-adu",
+        "ag"
       ]
     },
     {
@@ -89,7 +91,14 @@
       ]
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    {
+      "text": "Attorney General review: on June 9, 2025 the Attorney General approved Article 27 in part (Case 11658). The office struck the limit to residential districts, and the special permit for an ADU within the state size cap in the GB and C&I districts, because single-family homes are allowed there by right.",
+      "src": [
+        "ag"
+      ]
+    }
+  ],
   "town_page": "https://uptonma.gov/842/Previous-Town-Meeting-Warrant-Articles",
   "sources": [
     {
@@ -111,6 +120,12 @@
       "id": "town-meeting",
       "name": "Town of Upton Planning Board, Articles Submitted to Town Meeting",
       "url": "https://uptonma.gov/842/Previous-Town-Meeting-Warrant-Articles"
+    },
+    {
+      "id": "ag",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 27 of the November 12, 2024 Special Town Meeting, Case 11658, June 9, 2025. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {

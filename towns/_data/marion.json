@@ -82,10 +82,9 @@
   ],
   "conflicts": [
     {
-      "text": "No Attorney General decision on Article 33 was found on the town's site, so any part the Attorney General may have struck is not known. This page states the section as voted; confirm the floodplain and aquifer special permit, the parking waiver and the utility rules with the Building Commissioner.",
+      "text": "Attorney General review: on October 15, 2025 the Attorney General approved Article 33 in full, with comments on how the town applies it (Case 11864). Confirm the floodplain and aquifer special permit, the parking waiver and the utility rules with the Building Commissioner.",
       "src": [
-        "warrant-2025",
-        "minutes-2025"
+        "ag"
       ]
     },
     {
@@ -106,6 +105,12 @@
       "id": "minutes-2025",
       "name": "Town of Marion, Annual Town Meeting Minutes, May 12, 2025, signed by the Town Clerk: Articles 33, 34 and 35 carried by two-thirds majority",
       "url": "https://www.marionma.gov/DocumentCenter/View/2748/ATM-Minutes-51225"
+    },
+    {
+      "id": "ag",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 33 of the May 12, 2025 Annual Town Meeting, Case 11864, October 15, 2025. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {

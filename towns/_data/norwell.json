@@ -2,7 +2,7 @@
   "slug": "norwell",
   "name": "Norwell",
   "checked": "2026-11-30",
-  "summary": "Norwell's ADU rules are in Section 201-8.1 E of its Zoning Bylaw, protected accessory dwelling units, as codified with legislation through May 4, 2026. One protected ADU per lot is allowed by right, with no special permit or other discretionary approval, up to the smaller of 900 square feet or half the main house. Short-term rental is not allowed. The detached ADU rules past the size cap, and any Attorney General decision, were not read.",
+  "summary": "Norwell's ADU rules are in Section 201-8.1 E of its Zoning Bylaw, protected accessory dwelling units, as codified with legislation through May 4, 2026. One protected ADU per lot is allowed by right, with no special permit or other discretionary approval, up to the smaller of 900 square feet or half the main house. Short-term rental is not allowed. The Attorney General struck parts of the 2025 and 2026 votes, the parking rule among them.",
   "meta": "Norwell, MA ADU rules, Zoning Bylaw Section 201-8.1 E: one ADU per lot by right, up to 900 square feet or half the house, no short-term rental.",
   "facts": [
     {
@@ -36,10 +36,12 @@
     },
     {
       "label": "Parking",
-      "value": "At least one dedicated space for the ADU on the lot, using the same driveway, plus two for the main house, unless the lot is within 0.5 mile of a transit station.",
+      "value": "None that the town can enforce as written. The bylaw asked for \"at least one dedicated parking space\" for every ADU, and the Attorney General struck that in 2025 and again in 2026. State law lets a town ask for one space at most, and none within 0.5 miles of a commuter rail, subway, ferry or bus station. An ADU uses the main house's driveway.",
       "src": [
         "town-code",
-        "state-adu"
+        "state-adu",
+        "ag-2025",
+        "ag-2026"
       ]
     },
     {
@@ -58,9 +60,12 @@
     },
     {
       "label": "Detached ADU",
-      "value": "Same size cap. The section's other criteria for a detached ADU were not read for this page.",
+      "value": "Same size cap. The bylaw held a detached ADU to the setbacks and height of a single-family house, and the Attorney General struck that. Under the state's rules the least strict set applies: the main house's, a single-family house's or an accessory building's.",
       "src": [
-        "town-code"
+        "town-code",
+        "ag-2025",
+        "ag-2026",
+        "state-adu"
       ]
     }
   ],
@@ -85,13 +90,33 @@
       ]
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    {
+      "text": "Attorney General review: the office approved Norwell's 2025 and 2026 ADU votes in part (Case 11886, November 24, 2025, and Case 12341, August 31, 2026). It struck the parking space for every ADU, the single-family setbacks for a detached ADU, and a rule that an ADU can't add to a nonconformity. In 2025 it also struck words that kept a manufactured home from being an ADU. The town's printed bylaw may still show them.",
+      "src": [
+        "ag-2025",
+        "ag-2026"
+      ]
+    }
+  ],
   "town_page": "https://ecode360.com/32060630",
   "sources": [
     {
       "id": "town-code",
       "name": "Town of Norwell, Code, Chapter 201 Zoning, Section 201-8.1 E, Protected accessory dwelling units, and E.1, as codified on eCode360 with legislation through May 4, 2026",
       "url": "https://ecode360.com/32060630"
+    },
+    {
+      "id": "ag-2025",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 35 of the May 5, 2025 Annual Town Meeting, Case 11886, November 24, 2025. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
+    },
+    {
+      "id": "ag-2026",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 34 of the May 4, 2026 Annual Town Meeting, Case 12341, August 31, 2026. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {

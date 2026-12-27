@@ -2,7 +2,7 @@
   "slug": "cohasset",
   "name": "Cohasset",
   "checked": "2026-11-30",
-  "summary": "Cohasset's ADU rules are in Section 300-4.3 B(1) of its Zoning Bylaw, with the size cap in the definition in Section 300-2.1, as codified with legislation through May 4, 2026. One ADU is allowed by right in a single-family district, inside the house or in an accessory building, up to the smaller of 900 square feet or half the main house. A larger ADU needs a Zoning Board of Appeals special permit. The section read does not say how to apply, and any Attorney General decision was not read.",
+  "summary": "Cohasset's ADU rules are in Section 300-4.3 B(1) of its Zoning Bylaw, with the size cap in the definition in Section 300-2.1, as codified with legislation through May 4, 2026. One ADU is allowed by right in a single-family district, inside the house or in an accessory building, up to the smaller of 900 square feet or half the main house. A larger ADU needs a Zoning Board of Appeals special permit. The section read does not say how to apply. The Attorney General approved the December 2024 changes on July 7, 2025.",
   "meta": "Cohasset, MA ADU rules, Zoning Bylaw Section 300-4.3: one ADU by right, up to 900 square feet or half the house; larger needs a ZBA special permit.",
   "facts": [
     {
@@ -73,7 +73,14 @@
       ]
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    {
+      "text": "Attorney General review: on July 7, 2025 the Attorney General approved Cohasset's December 9, 2024 ADU changes in full (Case 11687). The office added that allowing an ADU only with a single-family house conflicts with state law. The bylaw still says an ADU isn't allowed on a lot with more than one main dwelling, so ask the Building Department how it reads that rule.",
+      "src": [
+        "ag"
+      ]
+    }
+  ],
   "town_page": "https://ecode360.com/45067914",
   "sources": [
     {
@@ -85,6 +92,12 @@
       "id": "town-def",
       "name": "Town of Cohasset, Code, Chapter 300 Zoning, Section 300-2.1, Definitions (accessory dwelling unit)",
       "url": "https://ecode360.com/47005599"
+    },
+    {
+      "id": "ag",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 15 of the December 9, 2024 Town Meeting, Case 11687, July 7, 2025. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {

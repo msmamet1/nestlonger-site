@@ -76,10 +76,9 @@
   ],
   "conflicts": [
     {
-      "text": "This page reads the Zoning Bylaw as the town published it, amended through the October 27, 2025 Special Town Meeting. No Attorney General decision on Article 4 was found, so check with Land Use Management whether any part of it was disapproved.",
+      "text": "Attorney General review: on February 11, 2026 the Attorney General approved Article 4 in full (Case 12088). This page reads the Zoning Bylaw as the town published it, amended through that meeting.",
       "src": [
-        "bylaw-2025",
-        "town-adu"
+        "ag"
       ]
     }
   ],
@@ -94,6 +93,12 @@
       "id": "town-adu",
       "name": "Town of Westford, Land Use Management, \"Accessory Dwelling Units - ADUs\"",
       "url": "https://westfordma.gov/1858/Accessory-Dwelling-Units---ADUs"
+    },
+    {
+      "id": "ag",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 4 of the October 27, 2025 Special Town Meeting, Case 12088, February 11, 2026. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {

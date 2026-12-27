@@ -71,7 +71,14 @@
       ]
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    {
+      "text": "Attorney General review: on August 20, 2025 the Attorney General approved Article 41 in part (Case 11825). The town can't ask for a minimum lot size for an ADU. The office also struck a rule against an ADU that extends a building that doesn't meet today's zoning.",
+      "src": [
+        "ag"
+      ]
+    }
+  ],
   "town_page": "https://hingham-ma.gov/1090/Accessory-Dwelling-Units",
   "sources": [
     {
@@ -83,6 +90,12 @@
       "id": "town-bylaw",
       "name": "Town of Hingham, Section V-K Accessory Dwelling Units, Planning Board recommendation to the 2025 Annual Town Meeting",
       "url": "https://www.hingham-ma.gov/DocumentCenter/View/23854"
+    },
+    {
+      "id": "ag",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 41 of the April 28, 2025 Annual Town Meeting, Case 11825, August 20, 2025. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {

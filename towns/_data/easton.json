@@ -31,6 +31,14 @@
       ]
     },
     {
+      "label": "Short-term rental",
+      "value": "Not allowed in the ADU (Section 235-44 G). Article 16 of the November 10, 2025 Special Town Meeting added that rule, and the Attorney General approved it on April 3, 2026.",
+      "src": [
+        "town-2025",
+        "ag-2026"
+      ]
+    },
+    {
       "label": "Parking",
       "value": "Section 235-44 sets no parking rule of its own. State law lets a town require at most one space for an ADU, and none within half a mile of a commuter rail, subway, ferry or bus station.",
       "src": [
@@ -47,9 +55,10 @@
     },
     {
       "label": "Entrance and house number",
-      "value": "The ADU must be a complete, separate unit with its own kitchen and bath. A front-facing entrance must look subordinate to the main entrance, and house numbering the Fire Department accepts must show emergency crews that there is a second unit on the lot (Section 235-44 C(1) and C(3)).",
+      "value": "The ADU must be a complete, separate unit with its own kitchen and bath. It needs its own entrance, from outside or through a hall shared with the main house (Section 235-60). A front-facing entrance must look subordinate to the main entrance, and house numbering the Fire Department accepts must show emergency crews that there is a second unit on the lot (Section 235-44 C(1) and C(3)).",
       "src": [
-        "town-code"
+        "town-code",
+        "town-2025"
       ]
     }
   ],
@@ -88,10 +97,11 @@
   ],
   "conflicts": [
     {
-      "text": "Attorney General review: the town's Planning and Zoning Board page posts the Article 10 text as approved by the Attorney General, but the Attorney General's decision letter, its date and case number were not found, so this page states Section 235-44 as the town code prints it. Ask the Building Department for the current text before you plan.",
+      "text": "Attorney General review: on May 20, 2025 the Attorney General approved Article 10 in part (Case 11611). The office struck a lot area rule, a two-story limit, the special permit for an ADU at a house that doesn't meet today's zoning, and the words that held an ADU to a single-family house. On April 3, 2026 it approved Article 16 of the November 10, 2025 Special Town Meeting, which bans short-term rental of an ADU and rewrites the definition (Case 12083). The online town code did not show that vote on December 27, 2026.",
       "src": [
-        "town-article",
-        "town-code"
+        "ag-2025",
+        "ag-2026",
+        "town-2025"
       ]
     },
     {
@@ -108,12 +118,31 @@
     {
       "id": "town-code",
       "name": "Town of Easton, Code, Chapter 235 Zoning, Section 235-44 Accessory dwelling unit (ADU), amended 5-21-2018 ATM Art. 30, 5-16-2022 ATM Art. 31 and 11-18-2024 STM Art. 10 (eCode360)",
-      "url": "https://ecode360.com/32314894"
+      "url": "https://ecode360.com/32314894",
+      "read": "2026-12-27"
     },
     {
       "id": "town-article",
       "name": "Town of Easton, Special Town Meeting of November 18, 2024, Article 10, Zoning Amendment Sections 235-44 and 235-60 Accessory Dwelling Units, with the town's explanation, posted by the Planning and Zoning Board as AG approved",
       "url": "https://eastontownma.documents-on-demand.com/Document/4a16f9c2-306e-f011-a461-000c29a59557/Article%2010%20ADU%20AG%20approved.pdf"
+    },
+    {
+      "id": "town-2025",
+      "name": "Town of Easton, Warrant for the Special Town Meeting of November 10, 2025, Article 16, Zoning Amendments Related to Accessory Dwelling Unit Bylaw, Sections 235-44 and 235-60, posted by the Ames Free Library",
+      "url": "https://amesfreelibrary.org/sites/amesfreelibrary.org/files/attachments/Warrant%20for%20Special%20Town%20Meeting%20-%20Town%20of%20Easton.pdf",
+      "read": "2026-12-27"
+    },
+    {
+      "id": "ag-2025",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 10 of the November 18, 2024 Special Town Meeting, Case 11611, May 20, 2025. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
+    },
+    {
+      "id": "ag-2026",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 16 of the November 10, 2025 Special Town Meeting, Case 12083, April 3, 2026. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {

@@ -3,7 +3,7 @@
   "name": "Maynard",
   "region": "MetroWest",
   "checked": "2026-12-11",
-  "summary": "Maynard's ADU rules are in Section 8.1 of its Protective Zoning By-Laws, rewritten under Article 29 of the May 19, 2025 Annual Town Meeting, which removed the old owner-occupancy, rent and two-bedroom limits. One ADU is allowed on a lot with a building permit, up to the smaller of 900 square feet or half the main house. Short-term rental is not allowed and each tenancy starts at 90 days or more. Any Attorney General decision on the article was not read.",
+  "summary": "Maynard's ADU rules are in Section 8.1 of its Protective Zoning By-Laws, rewritten under Article 29 of the May 19, 2025 Annual Town Meeting, which removed the old owner-occupancy, rent and two-bedroom limits. One ADU is allowed on a lot with a building permit, up to the smaller of 900 square feet or half the main house. Short-term rental is not allowed and each tenancy starts at 90 days or more. The Attorney General approved the article on October 15, 2025, except for the words \"single-family\".",
   "meta": "Maynard, MA ADU rules, Zoning By-Laws Section 8.1: one ADU by building permit, up to 900 square feet or half the house, no short-term rental.",
   "facts": [
     {
@@ -73,7 +73,14 @@
       ]
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    {
+      "text": "Attorney General review: on October 15, 2025 the Attorney General approved Article 29 except for a few words (Case 11992). The office struck \"detached single-family\" and \"single-family\" from the definition of an ADU, so the main house can be any kind of home.",
+      "src": [
+        "ag"
+      ]
+    }
+  ],
   "town_page": "https://townofmaynard-ma.gov/549/Annual-Town-Meeting-May-19-2025",
   "sources": [
     {
@@ -90,6 +97,12 @@
       "id": "town-results",
       "name": "Town of Maynard, Town Meeting Results, May 19, 2025 (Article 29 passed, 95 to 22)",
       "url": "https://www.townofmaynard-ma.gov/DocumentCenter/View/3832/Town-Meeting-Results"
+    },
+    {
+      "id": "ag",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 29 of the May 19, 2025 Annual Town Meeting, Case 11992, October 15, 2025. Open the office's decision lookup and search the town or the case number.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {

@@ -89,9 +89,9 @@
   ],
   "conflicts": [
     {
-      "text": "Attorney General review: the Attorney General's decision on Article 38 of the 2025 Annual Town Meeting was not found, so this page states the text as Town Meeting voted it. If the Attorney General struck any part, the town's current bylaw will differ. Ask the Building Commissioner for the current Section 125-18.1 before you plan.",
+      "text": "Attorney General review: we looked on December 27, 2026 in the Attorney General's list of decisions. It has Harvard decisions on other votes, the latest from August 31, 2026, and none on Article 38 of the 2025 Annual Town Meeting. This page states the text as Town Meeting voted it. Ask the Building Commissioner for the current Section 125-18.1 before you plan.",
       "src": [
-        "town-code"
+        "ag"
       ]
     },
     {
@@ -108,6 +108,12 @@
       "id": "town-code",
       "name": "Town of Harvard, 2025 Annual Town Meeting, Article 38, Amend the Protective Bylaw 125-18.1 Accessory Dwelling Units, with the motion and vote of May 3, 2025 (passed 146 to 21), certified by the Town Clerk, as filed on eCode360",
       "url": "https://ecode360.com/HA1931/laws/LF2646060.pdf"
+    },
+    {
+      "id": "ag",
+      "name": "Office of the Attorney General, Municipal Law Unit, decision lookup, decisions listed for Harvard. Open the office's decision lookup and search the town.",
+      "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
     }
   ],
   "office": {
