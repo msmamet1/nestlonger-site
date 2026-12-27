@@ -1,0 +1,25 @@
+{
+  "about": "Where each box's words go on the form; assets/forms/va-10-0103.json says how to read it. The veteran's boxes are the ones on the same page for that form. What the VA may say, for how long, the security question, every number, the signature and its date are left for a pen.",
+  "form": "va-21-0845",
+  "file": "va-21-0845.pdf",
+  "saveAs": "va-form-21-0845.pdf",
+  "source": "https://www.vba.va.gov/pubs/forms/VBA-21-0845-ARE.pdf",
+  "read": "2026-12-27",
+  "need": [
+    { "box": "vet-first", "say": "Type the veteran’s first name first." },
+    { "box": "vet-last", "say": "Type the veteran’s last name too." },
+    { "box": "helper-first", "say": "Type your first name." },
+    { "box": "helper-last", "say": "Type your last name." }
+  ],
+  "differ": [],
+  "words": [
+    { "from": "vet-first", "field": "F[0].Page_2[0].VeteransFirstName[0]" },
+    { "from": "vet-middle", "field": "F[0].Page_2[0].VeteransMiddleInitial[0]" },
+    { "from": "vet-last", "field": "F[0].Page_2[0].VeteransLastName[0]" },
+    { "from": "vet-address", "field": "F[0].Page_2[0].Address_Of_Parent_1[0]" },
+    { "from": "helper-first", "field": "F[0].Page_2[0].NAME_OF_AUTHORIZED_PERSON_First_Name[0]" },
+    { "from": "helper-middle", "field": "F[0].Page_2[0].Authorized_Person_Middle_Initial1[0]" },
+    { "from": "helper-last", "field": "F[0].Page_2[0].Authorized_Person_Last_Name[0]" },
+    { "from": "helper-address", "field": "F[0].Page_2[0].Address_Of_Parent_1[2]" }
+  ]
+}

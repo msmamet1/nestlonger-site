@@ -3,7 +3,7 @@ title: "VA HISA Grant 2026: The Limits, What Is on the List, How to Apply and Ho
 search_title: "VA HISA Grant 2026: The Limits, the List and How to Apply"
 description: "The VA’s HISA grant has a lifetime limit of $6,800 or $2,000. See which limit applies, what is on the VA’s list, how to apply and how long it takes."
 date: 2026-08-29
-updated: 2026-12-25
+updated: 2026-12-27
 category: Paying for it
 sources:
   - name: "VA Prosthetic and Sensory Aids Service, HISA page"
@@ -37,7 +37,11 @@ sources:
   - name: "VA Form 10-0103 (March 2025)"
     title: "Veterans Application for Assistance in Acquiring Home Improvements and Structural Alterations"
     url: "https://www.va.gov/vaforms/medical/pdf/10-0103-fill.pdf"
-    retrieved: 2026-12-25
+    retrieved: 2026-12-27
+  - name: "VA Form 21-0845 (May 2026)"
+    title: "Authorization to Disclose Personal Information to a Third Party"
+    url: "https://www.vba.va.gov/pubs/forms/VBA-21-0845-ARE.pdf"
+    retrieved: 2026-12-27
   - name: "VA Office of Inspector General, report 21-03906-226, September 22, 2022"
     title: "Home Improvements and Structural Alterations Program Needs Greater Oversight"
     url: "https://www.oversight.gov/sites/default/files/oig-reports/VA/VAOIG-21-03906-226.pdf"
@@ -159,6 +163,67 @@ The VA’s public page is short. Its [policy directive](https://www.va.gov/vhapu
 ## How do you apply? {#apply}
 
 Everything goes to the VA medical center where your parent gets care. If they are not in VA health care yet, [apply for that first](https://www.va.gov/health-care/how-to-apply/).
+
+<style>
+  .nl-row-a .nl-fill { margin: 0 0 16px; }
+  .nl-va-name { display: grid; grid-template-columns: minmax(0, 1fr) 7.5em; gap: 0 12px; align-items: end; }
+  .nl-va-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9em, 100%), 1fr)); gap: 0 12px; align-items: end; margin-bottom: 12px; }
+</style>
+<div class="nl-rows">
+<details class="nl-row" id="va-form">
+<summary><span><h3 class="nl-row-q">Fill in the grant form here</h3> <span class="nl-row-line">VA Form 10-0103, one page to print and sign</span></span></summary>
+<div class="nl-row-a">
+<div class="nl-fill" data-fill="../assets/forms/va-10-0103.json" role="group" aria-label="VA Form 10-0103" hidden>
+<p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
+<div class="nl-va-name"><div class="nl-field"><label class="nl-label" for="va-first">Veteran’s first name</label><input class="nl-input" id="va-first" data-word="vet-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="va-middle">Middle initial</label><input class="nl-input" id="va-middle" data-word="vet-middle" type="text" autocomplete="off" maxlength="1"></div></div>
+<div class="nl-field"><label class="nl-label" for="va-last">Last name</label><input class="nl-input" id="va-last" data-word="vet-last" type="text" autocomplete="off"></div>
+<div class="nl-field"><label class="nl-label" for="va-address">Street, city, state and ZIP</label><input class="nl-input" id="va-address" data-word="vet-address" type="text" autocomplete="off"></div>
+<div class="nl-field"><label class="nl-label" for="va-phone">Phone</label><input class="nl-input" id="va-phone" data-word="vet-phone" type="tel" autocomplete="off"></div>
+<div class="nl-field"><label class="nl-label" for="va-firm">Contractor whose bid you’re sending</label><input class="nl-input" id="va-firm" data-word="vet-firm" type="text" autocomplete="off"></div>
+<div class="nl-va-two"><div class="nl-field"><label class="nl-label" for="va-before">Applied for HISA before?</label><select class="nl-select" id="va-before" data-word="vet-before" autocomplete="off"><option value="">Leave for a pen</option><option>No</option><option>Yes</option></select></div><div class="nl-field"><label class="nl-label" for="va-half">Ask for half up front?</label><select class="nl-select" id="va-half" data-word="vet-half" autocomplete="off"><option value="">Leave for a pen</option><option>No</option><option>Yes</option></select></div></div>
+<button type="button" class="nl-btn nl-btn-primary" data-fill-make>Make the form (PDF)</button>
+<p class="nl-start-err" role="alert"></p>
+<div class="nl-fill-ready" data-fill-ready tabindex="-1" role="region" aria-labelledby="va-ready-h" hidden>
+<h4 class="nl-row-h" id="va-ready-h">Your form is ready</h4>
+<div class="nl-send-row"><a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a><button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button><a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a></div>
+<ol>
+<li><strong>Add by pen:</strong> the veteran’s Social Security number and VA file number, and the date of any earlier application.</li>
+<li><strong>The veteran signs and dates it</strong> in ink.</li>
+<li><strong>Send it with <a href="#hisa-list">the rest of the list</a></strong> to the VA medical center where they get care.</li>
+</ol>
+<p>This isn’t legal advice. We put your words on the VA’s form. We don’t check them.</p>
+</div>
+</div>
+<p class="nl-post-note"><a href="https://www.va.gov/vaforms/medical/pdf/10-0103-fill.pdf">Open the blank form on va.gov (PDF)</a>. One page, dated March 2025. Read December 27, 2026.</p>
+</div>
+</details>
+<details class="nl-row" id="va-form-helper">
+<summary><span><h3 class="nl-row-q">Want the VA to talk to you about their benefits?</h3> <span class="nl-row-line">VA Form 21-0845 gives one person permission</span></span></summary>
+<div class="nl-row-a">
+<p class="nl-row-p">VA Form 21-0845 lets the VA give one person benefit and claim information. For health records, the VA has <a href="https://www.va.gov/find-forms/about-form-10-5345/">a different form</a>.</p>
+<div class="nl-fill" data-fill="../assets/forms/va-21-0845.json" role="group" aria-label="VA Form 21-0845" hidden>
+<p class="nl-fill-note">The veteran’s name and address come from the boxes in the grant form above.</p>
+<div class="nl-va-name"><div class="nl-field"><label class="nl-label" for="va-h-first">Your first name</label><input class="nl-input" id="va-h-first" data-word="helper-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="va-h-middle">Middle initial</label><input class="nl-input" id="va-h-middle" data-word="helper-middle" type="text" autocomplete="off" maxlength="1"></div></div>
+<div class="nl-field"><label class="nl-label" for="va-h-last">Your last name</label><input class="nl-input" id="va-h-last" data-word="helper-last" type="text" autocomplete="off"></div>
+<div class="nl-field"><label class="nl-label" for="va-h-address">Your street, city, state and ZIP</label><input class="nl-input" id="va-h-address" data-word="helper-address" type="text" autocomplete="off"></div>
+<button type="button" class="nl-btn nl-btn-primary" data-fill-make>Make this form (PDF)</button>
+<p class="nl-start-err" role="alert"></p>
+<div class="nl-fill-ready" data-fill-ready tabindex="-1" role="region" aria-labelledby="va-h-ready-h" hidden>
+<h4 class="nl-row-h" id="va-h-ready-h">Your form is ready</h4>
+<div class="nl-send-row"><a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a><button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button><a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a></div>
+<ol>
+<li><strong>The veteran adds by pen:</strong> their Social Security number, VA file number and date of birth.</li>
+<li><strong>They choose</strong> limited or any information, for how long, and one security question.</li>
+<li><strong>They sign and date it.</strong> The form can’t be signed by anyone the VA lists as “incompetent for VA purposes.”</li>
+<li><strong>Keep a copy, then mail it</strong> to the Department of Veterans Affairs, Evidence Intake Center, PO Box 4444, Janesville, WI 53547-4444.</li>
+</ol>
+<p>This isn’t legal advice. We put your words on the VA’s form. We don’t check them.</p>
+</div>
+</div>
+<p class="nl-post-note">The veteran can stop it at any time, in writing or at <a href="tel:+18008271000" style="white-space:nowrap">1-800-827-1000</a>. <a href="https://www.vba.va.gov/pubs/forms/VBA-21-0845-ARE.pdf">Open the blank form on va.gov (PDF)</a>. Three pages, dated May 2026. Read December 27, 2026.</p>
+</div>
+</details>
+</div>
 
 The [rule](https://www.law.cornell.edu/cfr/text/38/17.3120) asks for five things. Tick them off as you go.
 
@@ -350,4 +415,5 @@ No. The Specially Adapted Housing and Special Home Adaptation grants are for [ce
 
 Not a veteran, or want to see everything at once? [Paying for it](../paying-for-it.html) lists the other programs.
 
+<script src="../assets/fill-form.js?v=0" defer></script>
 <script src="../assets/keep-typing.js?v=0" defer></script>

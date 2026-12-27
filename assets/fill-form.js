@@ -8,6 +8,11 @@
 //     <a data-fill-open>, <button data-fill-share> and <a data-fill-save>
 //   A <button data-fill-more="id"> opens the part of the box with that id.
 //
+// A place in that small file is a spot on the page (x, y and width) or, where the agency's PDF has
+// its own boxes, a "field": the box's full name. Some agencies' files hold a second, hidden copy
+// of the form (XFA) that Acrobat would show in place of ours, so it is taken out. When a box isn't
+// in this <div>, the one of that name elsewhere on the page is used, so two forms can share a name.
+//
 // The box is hidden until this runs, so with JavaScript off the link to the blank form is what
 // shows. The page also loads assets/keep-typing.js, after this file. The PDF library, the places
 // file and the form are fetched only when the button is pressed. GA4 gets form_made with the
@@ -52,16 +57,20 @@
     var make = root.querySelector('[data-fill-make]'), err = root.querySelector('.nl-start-err');
     var ready = root.querySelector('[data-fill-ready]'), open = root.querySelector('[data-fill-open]');
     var share = root.querySelector('[data-fill-share]'), save = root.querySelector('[data-fill-save]');
-    var label = make.textContent, made = null, address = '', edits = 0;
+    var label = make.textContent, made = null, address = '', edits = 0, uses = {};
 
-    function box(name) { return root.querySelector('[data-word="' + name + '"]'); }
+    function box(name) {
+      var q = '[data-word="' + name + '"]';
+      return root.querySelector(q) || document.querySelector(q);
+    }
     function called(name) {
-      var el = box(name), l = root.querySelector('label[for="' + el.id + '"]');
+      var el = box(name), l = document.querySelector('label[for="' + el.id + '"]');
       return l ? l.firstChild.textContent.trim() : name;
     }
     function typed(name) { return box(name).value.normalize('NFC').replace(/[ \t]+/g, ' ').trim(); }
     function show(el) { // open the part the box is in
       var part = el.closest('[data-fill-part]');
+      for (var d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
       if (!part || !part.hidden) return;
       part.hidden = false;
       var b = root.querySelector('[data-fill-more="' + part.id + '"]');
@@ -85,15 +94,21 @@
       });
     }
 
-    // The words of one box, set as large as fits: {size, lines}.
+    // The words for one place: one box, or several joined.
+    function words(place) {
+      return [].concat(place.from).map(typed).filter(Boolean).join(place.between || ' ');
+    }
+
+    // Those words, set as large as fits: {size, lines}.
     function fit(font, place) {
-      var name = place.from, text = typed(name), several = Array.isArray(place.y), rows = several ? place.y.length : 1;
+      var name = [].concat(place.from)[0], text = words(place), several = Array.isArray(place.y), rows = several ? place.y.length : 1;
       if (!several) text = text.replace(/\s+/g, ' ');
       Array.from(text.replace(/\s/g, '')).forEach(function (c) {
         try { font.encodeText(c); } catch (e) {
           throw new Fix('We can’t print the letter “' + c + '” in “' + called(name) + '”. Type it a plainer way, or leave that box empty and write it in by hand.', box(name));
         }
       });
+      if (place.letters && text.length > place.letters) throw new Fix('The form has room for ' + place.letters + ' letters in “' + called(name) + '”. Shorten it, or leave that box empty and write it in by hand.', box(name));
       for (var size = BIG; size >= SMALL; size -= 0.5) {
         var lines = [];
         text.split('\n').forEach(function (part) {
@@ -109,12 +124,40 @@
       throw new Fix('“' + called(name) + '” is too long for its line on the form. Shorten it a little.', box(name));
     }
 
+    // Fills one of the form's own boxes. The words are drawn into the file, so any viewer shows them.
+    function fill(L, fields, font, place) {
+      var field = fields.getField(place.field), text = words(place);
+      if (place.choose) {
+        var mark = place.choose[text];
+        if (mark && field.select) field.select(mark); else if (mark) field.check();
+        return;
+      }
+      var width = field.acroField.getWidgets()[0].getRectangle().width - 4;
+      var set = fit(font, { from: place.from, between: place.between, width: width, letters: field.getMaxLength() });
+      field.setText(set.lines.join(''));
+      field.acroField.setDefaultAppearance(INK.join(' ') + ' rg /Helv ' + set.size + ' Tf');
+      field.updateAppearances(font);
+    }
+
+    // Takes out the hidden copy, the script that asks for a newer Acrobat to show it, and the
+    // agency's seal on the untouched file, which filling it in would break.
+    function plain(L, doc) {
+      var has = doc.catalog.lookup(L.PDFName.of('AcroForm')), names = doc.catalog.lookup(L.PDFName.of('Names'));
+      if (!has || !has.has(L.PDFName.of('XFA'))) return;
+      has.delete(L.PDFName.of('XFA'));
+      has.delete(L.PDFName.of('SigFlags'));
+      doc.catalog.delete(L.PDFName.of('Perms'));
+      if (names) names.delete(L.PDFName.of('JavaScript'));
+    }
+
     function build(L, form, blank) {
       return L.PDFDocument.load(blank, { updateMetadata: false }).then(function (doc) {
         return doc.embedFont(L.StandardFonts.Helvetica).then(function (font) {
+          plain(L, doc);
           var pages = doc.getPages(), ink = L.rgb(INK[0], INK[1], INK[2]);
           form.words.forEach(function (place) {
-            if (!typed(place.from) || (place['with'] && !typed(place['with']))) return;
+            if (!words(place) || (place['with'] && !typed(place['with']))) return;
+            if (place.field) { fill(L, doc.getForm(), font, place); return; }
             var set = fit(font, place), ys = [].concat(place.y);
             set.lines.forEach(function (line, i) {
               pages[place.page - 1].drawText(line, { x: place.x, y: ys[i], size: set.size, font: font, color: ink });
@@ -134,6 +177,7 @@
       var turn = edits, folder = where.replace(/[^/]*$/, ''), form;
       get(where, 'json').then(function (f) {
         form = f;
+        form.words.forEach(function (w) { [].concat(w.from).forEach(function (n) { uses[n] = true; }); });
         check(form);
         return Promise.all([lib(), get(folder + form.file, 'arrayBuffer')]);
       }).then(function (got) { return build(got[0], form, got[1]); }).then(function (bytes) {
@@ -171,11 +215,13 @@
       b.setAttribute('aria-expanded', String(!part.hidden));
       if (!part.hidden) part.querySelector('input, textarea').focus();
     });
-    root.addEventListener('input', function (ev) {
+    document.addEventListener('input', function (ev) {
+      var own = root.contains(ev.target); // or another form's box that this one was made with
+      if (!own && !uses[ev.target.getAttribute('data-word')]) return;
       ev.target.removeAttribute('aria-invalid');
       err.textContent = '';
       forget();
-      if (ev.target.value) show(ev.target); // words put back after a reload
+      if (own && ev.target.value) show(ev.target); // words put back after a reload
     });
     [].forEach.call(root.querySelectorAll('[data-word]'), function (el) { if (el.value) show(el); });
     root.hidden = false;

@@ -1,0 +1,21 @@
+{
+  "about": "Where each box's words go on the form. \"field\" is the full name of the form's own box. A list in \"from\" is several of our boxes joined with \"between\". \"choose\" turns what was picked into the form's own mark. The number boxes, the earlier application's date, the signature and its date are left for a pen.",
+  "form": "va-10-0103",
+  "file": "va-10-0103.pdf",
+  "saveAs": "va-form-10-0103.pdf",
+  "source": "https://www.va.gov/vaforms/medical/pdf/10-0103-fill.pdf",
+  "read": "2026-12-27",
+  "need": [
+    { "box": "vet-first", "say": "Type the veteran’s first name first." },
+    { "box": "vet-last", "say": "Type the veteran’s last name too." }
+  ],
+  "differ": [],
+  "words": [
+    { "from": [ "vet-last", "vet-first", "vet-middle" ], "between": ", ", "field": "vha100103[0].#subform[0].NameVeteran[0]" },
+    { "from": "vet-address", "field": "vha100103[0].#subform[0].Address[0]" },
+    { "from": "vet-phone", "field": "vha100103[0].#subform[0].Phone[0]" },
+    { "from": "vet-firm", "field": "vha100103[0].#subform[0].NamePerson[0]" },
+    { "from": "vet-before", "field": "vha100103[0].#subform[0].RadioButtonList[0]", "choose": { "No": "NO", "Yes": "YES" } },
+    { "from": "vet-half", "field": "vha100103[0].#subform[0].RadioButtonList[1]", "choose": { "Yes": "YES", "No": "NO" } }
+  ]
+}
