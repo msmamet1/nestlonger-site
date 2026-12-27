@@ -17,7 +17,7 @@ clash shows on the day it is written and not on the day a guide comes out.
 
 Run by tools/build-sitemap.py after the generators that write whole pages and before the jump
 list and the search index. A post is written afresh by tools/build-blog.py; this puts its line back.
-thin() is the count tools/site-lint.py warns with. Nothing here sees how tall a page is: check
+thin() is the count tools/site-lint.py warns with, and waiting() the pages not out yet with no line. Nothing here sees how tall a page is: check
 a page at 390 px after adding a line.
 """
 import html
@@ -178,6 +178,17 @@ def thin():
             count.update(linked(address, raw) - {topics.file_of(address).resolve()})
     return {a: n for a in live if a.startswith(("guides/", "blog/")) and a not in HUBS
             and (n := count[topics.file_of(a).resolve()]) < FEWEST}
+
+
+def waiting():
+    """The guides and posts not out yet that no line in the list links, so none would show on their first day."""
+    lined = {entry["to"] for entry in json.loads(MAP.read_text(encoding="utf-8"))["lines"]}
+    out = []
+    for path in sorted([*ROOT.glob("guides/*/index.html"), *ROOT.glob("blog/*.html")]):
+        address = topics.address_of(path.relative_to(ROOT).as_posix())
+        if address not in HUBS and address not in lined and topics.NOINDEX.search(path.read_text(encoding="utf-8")):
+            out.append(address)
+    return out
 
 
 def main():

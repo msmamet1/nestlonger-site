@@ -8,7 +8,8 @@ the repo. An answer in a page's FAQPage data has the page's own words
 (tools/faq_words.py). It also names, without failing, each phone
 number in page text that isn't a link (tools/phones.py links them), a day on which more than
 30 pages changed, a page whose shared picture isn't drawn yet, a live guide or post that
-fewer than three other pages link in their text (tools/build-page-links.py), and the ten public
+fewer than three other pages link in their text (tools/build-page-links.py), a waiting one
+that no line there links, and the ten public
 pages whose sources were read longest ago.
 
 Run it after the generators (tools/build-blog.py, tools/build-sitemap.py), so pages
@@ -169,6 +170,8 @@ def main():
         print(f'warning: {u}; run python3 tools/build-share-pictures.py, then tools/build-sitemap.py')
     for address, n in page_links.thin().items():
         print(f'warning: {address} is linked in the text of {n} other live page(s); add lines to tools/page-links.json until {page_links.FEWEST} link it')
+    for address in page_links.waiting():
+        print(f'warning: {address} is not out yet and no line in tools/page-links.json links it; add one, so a live page links it on its first day')
     for m in many:
         print(f'warning: {m}')
     print('sources read longest ago: ' + ', '.join(f'{p} {d}' for d, p in checked.oldest(10)))
