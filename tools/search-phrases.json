@@ -71,5 +71,11 @@
   {"page": "/guides/masshealth-for-seniors/",
    "asked": ["masshealth denied", "masshealth denial", "denied masshealth", "appeal masshealth", "masshealth appeal", "fair hearing", "masshealth renewal", "renew masshealth", "masshealth ending", "masshealth cut off", "lost masshealth"]},
   {"page": "/benefits-check/#letter",
-   "asked": ["appeal", "how long to appeal", "appeal deadline", "denied", "denial letter", "turned down", "deny", "snap denied", "social security denied"]}
+   "asked": ["appeal", "how long to appeal", "appeal deadline", "denied", "denial letter", "turned down", "deny", "snap denied", "social security denied"]},
+  {"page": "/guides/help-paying-a-parents-bills/#faq-social-security-says-my-parent-was-overpaid-what-now",
+   "asked": ["overpaid", "overpayment", "social security overpaid", "social security overpayment", "social security wants money back", "owes social security", "ssa-632", "waiver of overpayment"]},
+  {"page": "/in-home-care.html#faq-my-parent-doesnt-speak-much-english-who-has-to-provide-an-interpreter",
+   "asked": ["interpreter", "translate", "translator", "translation", "doesnt speak english", "speaks spanish", "speaks portuguese", "language help"]},
+  {"page": "/paperwork.html#faq-my-parent-got-a-jury-summons-do-they-have-to-go",
+   "asked": ["jury duty", "jury summons", "juror", "jury"]}
 ]

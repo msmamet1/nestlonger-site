@@ -2,72 +2,96 @@
   "slug": "grafton",
   "name": "Grafton",
   "region": "Central Massachusetts",
-  "checked": "2026-12-13",
+  "checked": "2026-12-27",
   "release": "staged",
-  "summary": "Grafton voted Article 10 at its Fall Annual Town Meeting on October 20, 2025, adding a new Section 5.13 for Protected Use Accessory Dwelling Units. The Attorney General approved the whole article on January 15, 2026 without striking anything. One ADU is allowed by right, a second one on the same lot needs a special permit, site plan review applies, and short-term rentals are not allowed.",
-  "meta": "Grafton, MA ADU rules, Zoning Bylaw Section 5.13: one ADU by right, a second by special permit, site plan review, no short-term rental.",
+  "summary": "Grafton's ADU rules are in Section 5.13 of its Zoning By-Law, voted at the Fall Annual Town Meeting on October 20, 2025 and approved in full by the Attorney General on January 15, 2026. One ADU of up to 900 square feet, or half the gross floor area of the main house if that is smaller, needs site plan review by the Planning Board and no special permit. A second one on the same lot needs a special permit, and short-term rentals are not allowed.",
+  "meta": "Grafton, MA ADU rules, Zoning By-Law Section 5.13: up to 900 square feet with site plan review, a second by special permit, no short-term rental.",
   "facts": [
     {
       "label": "Allowed by right",
-      "value": "Article 10 allows a Protected Use ADU as of right, in line with the state Zoning Act (G.L. c. 40A, section 3) and the state ADU regulations. The Attorney General approved the article in full, finding nothing in it that conflicts with state law.",
+      "value": "Yes. One Protected Use ADU is allowed on a lot in any zoning district where a single-family home is allowed, inside the house, attached to it or in a separate building. It needs site plan review and no special permit (Sections 2.1 and 5.13.1.1.2). That is so in or beside a house that does not meet today's zoning, too.",
       "src": [
-        "ag-2026",
-        "state-reg"
-      ]
-    },
-    {
-      "label": "A second ADU",
-      "value": "Section 5.13 lets an owner add a second ADU on the same lot, but only by special permit. The state protects one ADU per lot by right; a second is the town's choice, so it can attach a discretionary permit to it.",
-      "src": [
-        "ag-2026",
-        "state-adu"
-      ]
-    },
-    {
-      "label": "Site plan review",
-      "value": "Section 5.13 puts an ADU through the town's site plan review. State law lets a town apply reasonable site plan review to an ADU, but not deny one that meets the rules.",
-      "src": [
-        "ag-2026",
-        "state-adu"
-      ]
-    },
-    {
-      "label": "Parking",
-      "value": "Article 10 changed Grafton's parking rules to require one space for an ADU, and none when the ADU is within a 0.5 mile radius of a transit station. The state bars a town from requiring more than one space, or any space near such a station.",
-      "src": [
-        "ag-2026",
-        "state-adu"
-      ]
-    },
-    {
-      "label": "Renting it out",
-      "value": "Section 5.13 prohibits using an ADU as a short-term rental. The state lets a town restrict or ban short-term rentals of an ADU; renting it longer term, or letting a parent live in it, is not limited by this rule.",
-      "src": [
-        "ag-2026",
-        "state-faq"
+        "zbl-2025",
+        "ag-2026"
       ]
     },
     {
       "label": "Size",
-      "value": "The Attorney General's decision does not state Grafton's size limit. The state cap, the smaller of 900 square feet or half the gross floor area of the main house, is the least a town can allow, so a Grafton ADU of that size cannot be refused for size.",
+      "value": "The smaller of 900 square feet or half the gross floor area of the main house (Section 2.1, \"Protected Use ADU\"). That is the same as the state cap.",
       "src": [
-        "ag-2026",
+        "zbl-2025",
         "state-adu"
+      ]
+    },
+    {
+      "label": "Lot size",
+      "value": "No minimum lot size applies to a Protected Use ADU (Section 5.13.1.1).",
+      "src": [
+        "zbl-2025"
+      ]
+    },
+    {
+      "label": "Setbacks and height",
+      "value": "Section 5.13 sets none of its own. The bylaw's definition of an ADU says the lot's other dimensional rules apply. Ask the Planning Department which setbacks it uses for a separate building.",
+      "src": [
+        "zbl-2025"
+      ]
+    },
+    {
+      "label": "Site plan review",
+      "value": "The Planning Board reviews the site plan, and that is the only zoning approval a first ADU needs (Section 5.13.1.1.2). State law lets a town apply reasonable site plan review to an ADU, but not deny one that meets the rules.",
+      "src": [
+        "zbl-2025",
+        "state-adu"
+      ]
+    },
+    {
+      "label": "A second ADU",
+      "value": "A second ADU on the same lot needs a special permit from the Planning Board (Section 5.13.1.1.3).",
+      "src": [
+        "zbl-2025"
+      ]
+    },
+    {
+      "label": "Parking",
+      "value": "One space for the ADU, and none within half a mile of a commuter rail station, subway station, ferry terminal or bus station (Section 4.2.2).",
+      "src": [
+        "zbl-2025"
+      ]
+    },
+    {
+      "label": "Renting it out",
+      "value": "An ADU can't be used as a short-term rental (Section 5.13.1.1.4). Renting it longer term, or letting a parent live in it, is not limited by this rule.",
+      "src": [
+        "zbl-2025"
+      ]
+    },
+    {
+      "label": "A bigger unit in the house",
+      "value": "A separate unit inside a single-family house that does not meet the ADU definition, because it is bigger for example, is an \"accessory apartment\". It needs a special permit in the A, R40, R20 and RMF districts (Section 2.1 and Appendix A, accessory uses, row 9).",
+      "src": [
+        "zbl-2025"
+      ]
+    },
+    {
+      "label": "What the state said",
+      "value": "The Attorney General approved the whole article, and pointed the town to the longer comments in its April 14, 2025 decision for East Bridgewater (Case 11579) on how the state ADU law limits local rules.",
+      "src": [
+        "ag-2026"
       ]
     }
   ],
   "process": [
     {
-      "text": "Check the current text of Section 5.13 and the parking table with the Planning Department, since the decision summarizes the bylaw rather than quoting it.",
+      "text": "Ask the Planning Department about setbacks and what the site plan has to show.",
       "src": [
-        "ag-2026",
         "town-planning"
       ]
     },
     {
-      "text": "Apply for site plan review under Section 5.13. A second ADU on the lot also needs a special permit.",
+      "text": "Apply to the Planning Board for site plan review. A second ADU on the lot also needs a special permit from the same board.",
       "src": [
-        "ag-2026"
+        "zbl-2025"
       ]
     },
     {
@@ -78,16 +102,14 @@
       ]
     }
   ],
-  "conflicts": [
-    {
-      "text": "The full text of Section 5.13 as adopted could not be read for this page, so its size, setback and design terms are not stated here. The Attorney General's approval also points the town to the longer comments in its April 14, 2025 decision for East Bridgewater (Case 11579) on how the state ADU law limits local rules, and notes the bylaw takes effect only once the town has posted or published it.",
-      "src": [
-        "ag-2026"
-      ]
-    }
-  ],
+  "conflicts": [],
   "town_page": "https://www.grafton-ma.gov/202/Planning-Department",
   "sources": [
+    {
+      "id": "zbl-2025",
+      "name": "Town of Grafton, Zoning By-Law, amended through October 20, 2025, Sections 2.1, 4.2.2 and 5.13 and Appendix A",
+      "url": "https://www.grafton-ma.gov/DocumentCenter/View/19255/_ZBL_ATM-FTM-Oct-20-2025---FINAL-NoRedline"
+    },
     {
       "id": "ag-2026",
       "name": "Office of the Attorney General, decision on the Grafton Fall Annual Town Meeting of October 20, 2025, Case 12067, Article 10 (Zoning) approved January 15, 2026, as posted by the Town Clerk",
