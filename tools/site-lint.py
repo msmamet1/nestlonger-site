@@ -4,7 +4,8 @@ internal link and asset reference resolves to a file in the repo, a link to a pa
 a page names a part that is there, and every page sits on one shelf in tools/topics.json,
 which the menu and /guides/ are written from. No page may be dated after today in the
 sitemap (tools/page-dates.json), and every public page names a picture that is in
-the repo. It also names, without failing, each phone
+the repo. An answer in a page's FAQPage data has the page's own words
+(tools/faq_words.py). It also names, without failing, each phone
 number in page text that isn't a link (tools/phones.py links them), a day on which more than
 30 pages changed, a page whose shared picture isn't drawn yet, a live guide or post that
 fewer than three other pages link in their text (tools/build-page-links.py), and the ten public
@@ -29,6 +30,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 import checked
+import faq_words
 import page_dates
 import phones
 import share_pictures
@@ -137,6 +139,7 @@ def main():
                 problems.append(f'{page}: topic "{name}" says {said} questions and holds another number')
         if 'nl-faq-group' in text and questions != text.count('"@type": "Question"'):
             problems.append(f'{page}: {questions} questions on the page, another number in its JSON-LD')
+        problems += faq_words.problems(page, text)
         seen = set()
         for m in REF.finditer(text):
             ref = m.group(1).strip()
