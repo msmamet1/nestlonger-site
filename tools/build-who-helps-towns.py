@@ -746,7 +746,7 @@ def page(t, all_listings=()):
     for n, s in enumerate(sources, 1):
         out.append(f'          <li id="src-{n}"><a href="{e(s["url"], quote=True)}">{e(s["name"])}</a>. Retrieved {bt.human(s.get("read", t["checked"]))}.</li>')
     out.append('        </ol>\n        </details>\n      </div>')
-    # End block only: several of these pages are near the 15,000 px limit on a phone.
+    # End block only: several of these pages are near the height limit on a phone.
     out.append(bt.plan("end", src))
     out.append('    </div>\n  </article>\n  </main>\n')
     out += [bt.FOOTER, "", bt.NAV_SCRIPT, FAMILY_SCRIPT, "</body>", "</html>", ""]

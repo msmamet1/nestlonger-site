@@ -267,7 +267,7 @@ PRODUCT_LINK_RE = re.compile(
 )
 
 
-# Posts already near 15,000 px on a phone get the plan block at the end only.
+# Posts already near the height limit on a phone get the plan block at the end only.
 LONG_POSTS = {"jubileetv-review", "home-care-vs-home-health-massachusetts"}
 
 
