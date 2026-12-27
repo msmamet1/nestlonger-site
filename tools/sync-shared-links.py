@@ -101,7 +101,7 @@ SEARCH_SVG = (
     '<circle cx="7.5" cy="7.5" r="5.5"/><path d="M11.8 11.8 16.5 16.5"/></svg>'
 )
 
-VERSIONED = re.compile(r'(assets/(keep-typing\.js|print-page\.js|send-page\.js|inches\.js|fill-form\.js|family-add\.js)\?v=)[0-9a-f]*')
+VERSIONED = re.compile(r'(assets/(keep-typing\.js|print-page\.js|send-page\.js|inches\.js|days\.js|fill-form\.js|family-add\.js)\?v=)[0-9a-f]*')
 GRAB = re.compile(r'<a href="([^"]*?)grab-bars\.html"')
 NAV = re.compile(r'<nav class="nl-nav-links">.*?</nav>', re.S)
 NAV_CTA = re.compile(r'^[ \t]*<a href="[^"]*" class="nl-btn[^"]*">[^\n]*</a>\n', re.M)

@@ -42,7 +42,7 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-27",
       "@id": "https://www.nestlonger.com/guides/masshealth-for-seniors/#webpage",
       "url": "https://www.nestlonger.com/guides/masshealth-for-seniors/",
       "name": "MassHealth for a parent 65 or older: 2027 limits and how to apply",
@@ -443,7 +443,7 @@
               <li>In person, at a MassHealth Enrollment Center. The state suggests booking a time first</li>
             </ul>
           </li>
-          <li><strong>Watch the mail.</strong> MassHealth writes or calls if it needs more, then sends its decision in writing.<sup><a href="#src-5">[5]</a></sup></li>
+          <li><strong>Watch the mail.</strong> MassHealth writes or calls if it needs more, then sends its decision in writing.<sup><a href="#src-5">[5]</a></sup> If the answer is no, you can <a href="#said-no">ask for a hearing</a>.</li>
         </ol>
         <p>Stuck on the form? MassHealth Customer Service helps people fill it out: <a style="white-space:nowrap" href="tel:+18008412900">(800) 841-2900</a>, TTY 711, Monday to Friday, 8 a.m. to 5 p.m.<sup><a href="#src-5">[5]</a></sup></p>
         <style>
@@ -492,6 +492,73 @@
           </details>
         </div>
         <p>MassHealth decides each application. This page can’t tell you what it will decide for your parent.</p>
+
+        <h2 id="renewal">The renewal letter: 45 days to answer</h2>
+        <p>MassHealth checks once a year that a member still fits the rules. If it can tell from its own records, it renews by itself and sends a letter to say so. If it can’t, it sends a form.<sup><a href="#src-10">[10]</a></sup></p>
+        <ol>
+          <li><strong>Find the due date on the letter.</strong> The rule gives 45 days from the date of the request.<sup><a href="#src-10">[10]</a></sup> Lost the letter? The phone line gives the date day or night: <a style="white-space:nowrap" href="tel:+18008412900">(800) 841-2900</a>, with the member number and birth date.<sup><a href="#src-11">[11]</a></sup></li>
+          <li><strong>Send it the way the letter says.</strong> By mail, by fax, in person, or online if the letter has an e-Submission number.<sup><a href="#src-11">[11]</a></sup> Use the address on the letter.</li>
+          <li><strong>Keep a copy,</strong> and the fax page or the mail receipt.</li>
+        </ol>
+        <p><strong>Missed it?</strong> Send the form anyway. If it gets there within 30 days after coverage ended, MassHealth looks again, and coverage can go back to the day it ended if your parent still fits the rules. In a nursing home it’s 90 days.<sup><a href="#src-10">[10]</a></sup></p>
+        <p><strong>A different letter:</strong> if it says MassHealth found something in another record that could lower or end the coverage, such as new income, the time is shorter: 30 days from the date on the letter.<sup><a href="#src-10">[10]</a></sup></p>
+        <p>The state keeps <a href="https://www.mass.gov/info-details/support-for-people-65-on-masshealth-applications">a list of local offices</a> that help people 65 and older with the form, free or not: ask first. In a Senior Care Options or PACE plan? Ask the case manager.<sup><a href="#src-12">[12]</a></sup> If the answer is no, <a href="#said-no">here is how to appeal</a>.</p>
+
+        <h2 id="said-no">If MassHealth says no, or cuts something</h2>
+        <p>You can ask for a hearing. The Board of Hearings has to have your signed request <strong>within 60 days of the day you got the letter.</strong><sup><a href="#src-13">[13]</a></sup> No letter, or no answer to an application? Then it’s 120 days from the day of the change or of the application.<sup><a href="#src-13">[13]</a></sup></p>
+        <ul>
+          <li><strong>To keep what your parent has now,</strong> it has to get there before the change starts, or within 10 days of the day you got the letter, whichever is later. If you lose, you may have to pay that part back.<sup><a href="#src-13">[13]</a></sup></li>
+          <li><strong>A paper is missing?</strong> Ask for a “prehearing resolution,” and MassHealth contacts you to try to settle it first. It’s for questions of who fits the rules, not for a service that was turned down.<sup><a href="#src-13">[13]</a></sup></li>
+          <li><strong>From a health plan, such as Senior Care Options?</strong> The plan’s own appeal comes first. Follow its letter.<sup><a href="#src-14">[14]</a></sup></li>
+        </ul>
+        <div class="nl-rows">
+          <details class="nl-row" id="hearing-form">
+            <summary><span><h3 class="nl-row-q">Fill in the hearing request here</h3> <span class="nl-row-line">Form FHR-1, one page to sign and send</span></span></summary>
+            <div class="nl-row-a">
+              <div class="nl-fill" data-fill="../../assets/forms/masshealth-hearing.json" data-fill-people="fh-rep,fh-rep-phone" role="group" aria-label="MassHealth hearing request" hidden>
+                <p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
+                <div class="nl-field"><label class="nl-label" for="fh-letter">Date on the letter</label><input class="nl-input" id="fh-letter" data-word="fh-letter" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/2026"></div>
+                <div aria-live="polite"><p class="nl-fill-note" id="fh-by"></p><p class="nl-fill-note" id="fh-keep"></p></div>
+                <h4 class="nl-row-h">Your parent</h4>
+                <div class="nl-fill-two nl-fill-name"><div class="nl-field"><label class="nl-label" for="fh-first">First name</label><input class="nl-input" id="fh-first" data-word="fh-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="fh-middle">Middle</label><input class="nl-input" id="fh-middle" data-word="fh-middle" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="fh-last">Last name</label><input class="nl-input" id="fh-last" data-word="fh-last" type="text" autocomplete="off"></div></div>
+                <div class="nl-field"><label class="nl-label" for="fh-address">Their street, city, state and ZIP</label><input class="nl-input" id="fh-address" data-word="fh-address" type="text" autocomplete="off"></div>
+                <div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="fh-phone">Their phone</label><input class="nl-input" id="fh-phone" data-word="fh-phone" type="tel" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="fh-born">Their date of birth</label><input class="nl-input" id="fh-born" data-word="fh-born" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/1942"></div></div>
+                <h4 class="nl-row-h">The letter</h4>
+                <div class="nl-field"><label class="nl-label" for="fh-about">What is the letter about?</label><select class="nl-select" id="fh-about" data-word="fh-about" autocomplete="off"><option value="">Choose one</option><option value="income">Income</option><option value="citizenship">Citizenship or immigration status</option><option value="insurance">Access to other insurance</option><option value="family">Family size</option><option value="residency">Residency</option><option value="jail">Incarceration status</option><option value="other">Something else</option></select></div>
+                <div class="nl-field"><label class="nl-label" for="fh-why">Why is it wrong? One or two sentences</label><textarea class="nl-input" id="fh-why" data-word="fh-why" rows="3" autocomplete="off"></textarea></div>
+                <div class="nl-field"><label class="nl-label" for="fh-wait">While you wait</label><select class="nl-select" id="fh-wait" data-word="fh-wait" autocomplete="off"><option value="">Choose one</option><option value="keep">Keep the benefits as they are</option><option value="take">Take the change for now</option><option value="none">Nothing is being cut</option></select></div>
+                <p class="nl-fill-note" data-fill-when="fh-wait=keep" hidden>If you lose, you may have to pay back what they cost.</p>
+                <div class="nl-field"><label class="nl-label" for="fh-talk">Would a talk before the hearing help?</label><select class="nl-select" id="fh-talk" data-word="fh-talk" autocomplete="off"><option value="">Choose one</option><option value="yes">Yes, contact us first</option><option value="no">No, go to the hearing</option></select></div>
+                <h4 class="nl-row-h">The hearing</h4>
+                <div class="nl-field"><label class="nl-label" for="fh-how">How should the hearing be held?</label><select class="nl-select" id="fh-how" data-word="fh-how" autocomplete="off"><option value="">Choose one</option><option value="phone">By phone</option><option value="video">By video</option><option value="person">In person</option></select></div>
+                <div class="nl-field" data-fill-when="fh-how=phone" hidden><label class="nl-label" for="fh-how-phone">Phone for the hearing</label><input class="nl-input" id="fh-how-phone" data-word="fh-how-phone" type="tel" autocomplete="off"></div><div class="nl-field" data-fill-when="fh-how=video" hidden><label class="nl-label" for="fh-how-email">Email for the hearing</label><input class="nl-input" id="fh-how-email" data-word="fh-how-email" type="email" autocomplete="off"></div>
+                <div class="nl-field" role="group" aria-labelledby="fh-needs-h"><p class="nl-label" id="fh-needs-h">Anything they need there? It’s free.</p><label class="nl-check"><input type="checkbox" id="fh-interpreter" data-word="fh-interpreter"><span>An interpreter</span></label><label class="nl-check"><input type="checkbox" id="fh-device" data-word="fh-device"><span>A device to hear or follow it</span></label><label class="nl-check"><input type="checkbox" id="fh-help" data-word="fh-help"><span>Other help for a disability</span></label></div>
+                <div class="nl-field" data-fill-when="fh-interpreter=yes" hidden><label class="nl-label" for="fh-language">Which language?</label><input class="nl-input" id="fh-language" data-word="fh-language" type="text" autocomplete="off"></div><div class="nl-field" data-fill-when="fh-device=yes" hidden><label class="nl-label" for="fh-device-kind">Which device?</label><input class="nl-input" id="fh-device-kind" data-word="fh-device-kind" type="text" autocomplete="off"></div><div class="nl-field" data-fill-when="fh-help=yes" hidden><label class="nl-label" for="fh-help-kind">What other help?</label><input class="nl-input" id="fh-help-kind" data-word="fh-help-kind" type="text" autocomplete="off"></div>
+                <div class="nl-fill-more"><button type="button" class="nl-link-btn" data-fill-more="fh-part-rep" aria-expanded="false" aria-controls="fh-part-rep">Someone else will speak for them</button></div>
+                <div class="nl-fill-part" id="fh-part-rep" data-fill-part hidden>
+                  <p class="nl-fill-note">If anyone but your parent signs, send a copy of the paper that lets them: a power of attorney, a guardianship, or a health care proxy a doctor has put into effect.</p>
+                  <div class="nl-field"><label class="nl-label" for="fh-rep">Their full name</label><input class="nl-input" id="fh-rep" data-word="fh-rep" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="fh-rep-phone">Their phone</label><input class="nl-input" id="fh-rep-phone" data-word="fh-rep-phone" type="tel" autocomplete="off"></div>
+                  <div class="nl-field"><label class="nl-label" for="fh-rep-address">Their street, city, state and ZIP</label><input class="nl-input" id="fh-rep-address" data-word="fh-rep-address" type="text" autocomplete="off"></div>
+                </div>
+                <button type="button" class="nl-btn nl-btn-primary" data-fill-make>Make the form (PDF)</button>
+                <p class="nl-start-err" role="alert"></p>
+                <div class="nl-fill-ready" data-fill-ready tabindex="-1" role="region" aria-labelledby="fh-ready-h" hidden>
+                  <h4 class="nl-row-h" id="fh-ready-h">Your form is ready</h4>
+                  <p>One page to send. The second page is the state’s own instructions.</p>
+                  <div class="nl-send-row"><a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a><button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button><a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a></div>
+                  <ol>
+                    <li><strong>Add by pen:</strong> the member ID, the signature, its date, and the signer’s name under it.</li>
+                    <li><strong>Put in a copy of the letter.</strong> Keep a copy of everything.</li>
+                    <li><strong>Fax it</strong> to <span style="white-space:nowrap">(617) 887-8797</span>, <strong>or mail it</strong> to Board of Hearings, Office of Medicaid, One Enterprise Drive, 4th Floor, Quincy, MA 02171.</li>
+                  </ol>
+                  <p>Short of time? You can also start the request by phone: <a style="white-space:nowrap" href="tel:+18008412900">(800) 841-2900</a>. This isn’t legal advice. We put your words on the state’s form. We don’t check them.</p>
+                </div>
+              </div>
+              <p class="nl-post-note">Open the blank <a href="https://www.mass.gov/doc/fair-hearing-request-form-2/download">hearing request, FHR-1</a>, on mass.gov (PDF). Dated July 2026. Read December 27, 2026.</p>
+            </div>
+          </details>
+        </div>
+        <p>You can bring a lawyer or anyone else to the hearing. Local legal aid may help at no cost.<sup><a href="#src-13">[13]</a></sup></p>
 
         <h2 id="your-town">Who to call in your town</h2>
         <p>If your parent is eligible for Medicare, a SHINE counselor can go over their health insurance with you, free.<sup><a href="#src-8">[8]</a></sup> This is the SHINE office for each town we cover.<sup><a href="#src-7">[7]</a></sup> For a town not listed here, call <a style="white-space:nowrap" href="tel:+18002434636">800-243-4636</a>.<sup><a href="#src-7">[7]</a></sup></p>
@@ -555,9 +622,9 @@
       <!-- /nl-read-next -->
       <div class="nl-post-sources">
         <h2>Sources</h2>
-        <p class="nl-post-meta nl-checked">Sources last checked between December 23 and December 25, 2026.</p>
+        <p class="nl-post-meta nl-checked">Sources last checked between December 23 and December 27, 2026.</p>
         <details class="nl-steps-fold">
-          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the 9 sources</span><span class="nl-steps-fold-hide">Hide the 9 sources</span></summary>
+          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the 14 sources</span><span class="nl-steps-fold-hide">Hide the 14 sources</span></summary>
         <ol>
           <li id="src-1"><a href="https://www.mass.gov/doc/130-cmr-519000-masshealth-coverage-types-4/download">MassHealth, coverage types, 130 CMR 519.000 (PDF, revised February 13, 2026), mass.gov</a>, read December 23, 2026.</li>
           <li id="src-2"><a href="https://www.mass.gov/doc/2026-masshealth-income-standards-and-federal-poverty-guidelines-0/download">MassHealth, "2026 MassHealth Income Standards and Federal Poverty Guidelines" (PDF), effective March 1, 2026, mass.gov</a>, read December 25, 2026.</li>
@@ -568,6 +635,11 @@
           <li id="src-7"><a href="https://www.mass.gov/info-details/find-a-shine-counselor-near-you">Executive Office of Aging &amp; Independence, "Find a SHINE Counselor Near You", towns list revised November 2026, mass.gov</a>, read December 23, 2026.</li>
           <li id="src-8"><a href="https://www.mass.gov/shine-program">Executive Office of Aging &amp; Independence, "SHINE Program", mass.gov</a>, read December 23, 2026.</li>
           <li id="src-9"><a href="https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf">Centers for Medicare &amp; Medicaid Services, "2027 SSI, Spousal Impoverishment, and Medicare Savings Program Resource Standards" (PDF), November 24, 2026, medicaid.gov</a>, read December 24, 2026.</li>
+          <li id="src-10"><a href="https://www.mass.gov/doc/130-cmr-516000-masshealth-the-eligibility-process-1/download">MassHealth, the eligibility process, 130 CMR 516.007 (PDF, revised February 13, 2026), mass.gov</a>, read December 27, 2026.</li>
+          <li id="src-11"><a href="https://www.mass.gov/how-to/renew-your-masshealth-coverage">MassHealth, "Renew your MassHealth coverage", mass.gov</a>, read December 27, 2026.</li>
+          <li id="src-12"><a href="https://www.mass.gov/info-details/support-for-people-65-on-masshealth-applications">MassHealth, "Support for People 65+ on MassHealth Applications", mass.gov</a>, read December 27, 2026.</li>
+          <li id="src-13"><a href="https://www.mass.gov/doc/fair-hearing-request-form-2/download">MassHealth, Board of Hearings, "Fair Hearing Request Form" (FHR-1, PDF, July 2026), mass.gov</a>, read December 27, 2026.</li>
+          <li id="src-14"><a href="https://www.mass.gov/doc/130-cmr-610000-masshealth-fair-hearing-rules/download">MassHealth, fair hearing rules, 130 CMR 610.015 (PDF), mass.gov</a>, read December 27, 2026.</li>
         </ol>
         </details>
       </div>
@@ -717,6 +789,40 @@
       var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 40); };
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+  <script src="../../assets/days.js?v=3b64021ed6"></script>
+  <script>
+    // The days to have the hearing request there, from the date on the letter. Nothing typed here is sent.
+    (function () {
+      var letter = document.getElementById('fh-letter'), by = document.getElementById('fh-by'), keep = document.getElementById('fh-keep');
+      function due(line, day) { // the to-do gets a day offices are open
+        var aim = nlDays.working(day);
+        if (aim >= nlDays.today()) line.setAttribute('data-due', nlDays.iso(aim));
+      }
+      function show() {
+        var day = nlDays.read(letter.value), last, ten;
+        [by, keep].forEach(function (line) { line.textContent = ''; line.removeAttribute('data-due'); });
+        if (!day) return;
+        last = nlDays.add(day, 60); ten = nlDays.add(day, 10);
+        if (last < nlDays.today()) {
+          by.append('The 60 days may be over. Call the Board and ask: ');
+          var call = document.createElement('a');
+          call.href = 'tel:+16178471200'; call.style.whiteSpace = 'nowrap'; call.textContent = '(617) 847-1200';
+          by.append(call, '.');
+          return;
+        }
+        var first = document.createElement('strong');
+        first.textContent = 'Have it there by ' + nlDays.by(last) + '.';
+        by.append(first, ten < nlDays.today() ? '' : ' To keep benefits going, by ' + nlDays.by(ten, 'short') + '.');
+        keep.textContent = ten < nlDays.today()
+          ? 'The 10 days are over. If the change on the letter hasn’t started yet, get it there before it does.'
+          : 'We count from the date on the letter. The real count starts when it came, so these are the safe days.';
+        due(by, last);
+        if (ten >= nlDays.today()) due(keep, ten);
+      }
+      letter.addEventListener('input', show);
+      show();
     })();
   </script>
   <script src="../../assets/fill-form.js?v=022421b3ff" defer></script>
