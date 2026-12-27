@@ -18,7 +18,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=d5bd6984d8" />
+  <link rel="stylesheet" href="../assets/styles.css?v=a078d8fbdd" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -404,7 +404,13 @@
           for (var k in seen) df[k] = (df[k] || 0) + 1;
           return x;
         });
-        return { entries: entries, df: df, vocab: Object.keys(df), towns: towns };
+        var phrases = [];
+        (data.phrases || []).forEach(function (row) {
+          row.slice(1).forEach(function (said) { phrases.push({ e: entries[row[0]], words: split(said).map(stem) }); });
+        });
+        // Longest first; phrases of one length stay in the order of the file.
+        phrases.sort(function (a, b) { return b.words.length - a.words.length; });
+        return { entries: entries, df: df, vocab: Object.keys(df), towns: towns, phrases: phrases };
       }
 
       // ---- Reading the question ----
@@ -535,9 +541,30 @@
         });
         return out.sort(function (a, b) { return b.score - a.score; });
       }
-      function search(text) {
+      // Everyday ways of asking (tools/search-phrases.json): the answers whose phrase is in
+      // the typed words, whole and in order, the longest first. Two at most.
+      function asked(text) {
+        var words = ' ' + split(text).map(stem).join(' ') + ' ', met = [];
+        index.phrases.forEach(function (p) {
+          if (met.length < 2 && met.indexOf(p.e) < 0 && words.indexOf(' ' + p.words.join(' ') + ' ') > -1) met.push(p.e);
+        });
+        return met;
+      }
+      // Those answers go first, except that a town asked for by name keeps its own ahead.
+      function lift(res, met) {
+        if (!met.length) return res;
+        var town = [], rest = [];
+        res.hits.forEach(function (h) {
+          if (met.indexOf(h.e) < 0) (res.q.town && h.e.page[3] ? town : rest).push(h);
+        });
+        res.hits = town.concat(met.map(function (e) { return { e: e }; }), rest);
+        res.close = false;
+        return res;
+      }
+      function search(text) { return lift(usual(text), asked(text)); }
+      function usual(text) {
         var q = read(text);
-        if (!q.town && !q.concepts.length) return { hits: [], close: false, fixed: [] };
+        if (!q.town && !q.concepts.length) return { hits: [], close: false, fixed: [], q: q };
         var strong = function (h) { return h.cover >= 0.45; };
         var found = rank(q, false), hits = found.filter(strong);
         if (!hits.length && !q.town) {

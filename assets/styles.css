@@ -2199,14 +2199,15 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-search-hits { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--nl-border); }
 .nl-search-hits:empty { display: none; }
 .nl-search-hits li { border-bottom: 1px solid var(--nl-border); }
-.nl-search-hits a { display: block; padding: 20px 0; }
+.nl-search-hits a { display: block; padding: 20px 0; text-decoration: none; }
 .nl-search-from { display: block; font-size: var(--nl-type-fine); line-height: 1.4; color: var(--nl-mid); }
 .nl-search-title {
   display: block; margin-top: 4px;
   font-family: var(--nl-font-serif); font-size: var(--nl-type-h4); line-height: 1.35;
   color: var(--nl-charcoal); overflow-wrap: anywhere;
 }
-.nl-search-hits a:hover .nl-search-title { color: var(--nl-sage); text-decoration: underline; text-underline-offset: 4px; }
+.nl-search-hits a .nl-search-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.nl-search-hits a:hover .nl-search-title { color: var(--nl-sage); text-decoration-thickness: 2px; }
 .nl-search-sum { display: block; margin-top: 6px; font-size: var(--nl-type-small); line-height: 1.6; color: var(--nl-mid); }
 .nl-search-hits mark { background: var(--nl-sage-light); color: inherit; border-radius: 2px; }
 .nl-search-more { margin-top: 24px; }

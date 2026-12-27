@@ -14,9 +14,15 @@ Which pages are in:
 - no other noindex page (404, thanks, drafts with a future date, the start flow, the
   partner pages while supply is paused).
 
+Everyday ways of asking for a page go in tools/search-phrases.json ("burnout" for the guide
+on caring taking over your life): a new page may need a line there. "page" is its address,
+with # and the question or section when that is the answer. A line whose address is gone is
+named in a CI error and left out.
+
 An entry is a list, to keep the file small (names in KEYS below):
   page number, anchor, title, summary, other words on it (each word once).
 "pages" holds [url, page title, kind, town] per page number.
+"phrases" holds [entry number, phrase, phrase, ...] per line of the phrases file.
 
 Run by tools/build-sitemap.py on every push, after the generators that write the pages
 it reads. Standard library only.
@@ -29,12 +35,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "search" / "index.json"
+PHRASES = ROOT / "tools" / "search-phrases.json"
 SKIP_DIRS = {".git", ".github", "assets", "tools", "worker", "node_modules", "_posts", "search"}
 KEYS = ["page", "anchor", "title", "summary", "words"]
 SUMMARY_CHARS = 230
 
 TOOLS = {"readiness/", "benefits-check/", "bathroom-check/", "adu-planner/", "ramp-calculator/"}
 OWN_TITLES = {"/": "NestLonger home page", "/about.html": "About NestLonger", "/blog/": "The NestLonger blog"}
+# Pages kept from Google that a visitor may still look for: address, title, summary.
+BY_HAND = [
+    ("/family/", "Your family page",
+     "One private place for your family to see who is doing what, who to call, and what happened."),
+]
 NOINDEX = re.compile(r'<meta[^>]+name="robots"[^>]*content="[^"]*noindex', re.I)
 STAGED = re.compile(r'<meta[^>]+name="nl-release"[^>]*content="staged"', re.I)
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
@@ -202,6 +214,19 @@ def town_names():
     return names
 
 
+def phrase_rows(pages, entries):
+    """The phrases file as [entry number, phrase, ...], less any line whose address is gone."""
+    at = {pages[e[0]][0] + ("#" + e[1] if e[1] else ""): n for n, e in reversed(list(enumerate(entries)))}
+    rows = []
+    for line in json.loads(PHRASES.read_text(encoding="utf-8")):
+        if line["page"] in at:
+            rows.append([at[line["page"]]] + line["asked"])
+        else:
+            print(f"::error::tools/search-phrases.json: {line['page']} is not a page, question or section on the site "
+                  f"any more, so these are left out: {', '.join(line['asked'])}")
+    return rows
+
+
 def main():
     towns = town_names()
     pages, entries = [], []
@@ -232,8 +257,13 @@ def main():
                     seen.add(w)
                     words.append(w)
             entries.append([n, part["anchor"], head, summary, " ".join(words)])
+    for url, title, summary in BY_HAND:
+        pages.append([url, title, "Page", ""])
+        entries.append([len(pages) - 1, "", title, summary, ""])
+    phrases = phrase_rows(pages, entries)
     dump = lambda rows: ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows)
-    text = '{"keys":%s,\n"pages":[\n%s\n],\n"entries":[\n%s\n]}\n' % (json.dumps(KEYS), dump(pages), dump(entries))
+    text = '{"keys":%s,\n"pages":[\n%s\n],\n"entries":[\n%s\n],\n"phrases":[\n%s\n]}\n' % (
+        json.dumps(KEYS), dump(pages), dump(entries), dump(phrases))
     json.loads(text)
     OUT.parent.mkdir(exist_ok=True)
     if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
