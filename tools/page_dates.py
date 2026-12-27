@@ -50,6 +50,8 @@ SHARED = re.compile("|".join((
     r'<summary class="nl-btn nl-btn-ghost">.*?</summary>',
     # the line under boxes to fill in, and the number before a step's heading, which the stylesheet writes now
     r'What you type stays [^.<]*\.',
+    # the picture a link shows when it is sent
+    r'<meta (?:property="og:image(?::\w+)?"|name="twitter:(?:card|image)(?::\w+)?")[^>]*>',
     r'(?<=<h[23]>)\s*\d+\. |(?<=">)\d+\. (?=[^<]*</h[23]>)',
 )), re.S)
 

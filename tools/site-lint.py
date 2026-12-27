@@ -3,9 +3,10 @@
 internal link and asset reference resolves to a file in the repo, a link to a part of
 a page names a part that is there, and every page sits on one shelf in tools/topics.json,
 which the menu and /guides/ are written from. No page may be dated after today in the
-sitemap (tools/page-dates.json). It also names, without failing, each phone
+sitemap (tools/page-dates.json), and every public page names a picture that is in
+the repo. It also names, without failing, each phone
 number in page text that isn't a link (tools/phones.py links them), a day on which more than
-30 pages changed, and the ten public
+30 pages changed, a page whose shared picture isn't drawn yet, and the ten public
 pages whose sources were read longest ago.
 
 Run it after the generators (tools/build-blog.py, tools/build-sitemap.py), so pages
@@ -29,6 +30,7 @@ from urllib.parse import unquote, urlsplit
 import checked
 import page_dates
 import phones
+import share_pictures
 import topics
 
 plain_check = importlib.import_module('plain-check')
@@ -46,6 +48,7 @@ MAX_LOOSE_QUESTIONS = 15  # a longer list is sorted into topics a reader can pic
 TITLE = re.compile(r'<title>(.*?)</title>', re.S)
 DESCRIPTION = re.compile(r'<meta\s+name="description"\s+content="(.*?)"', re.S)
 MAX_TITLE, MAX_DESCRIPTION = 61, 160
+PICTURE = re.compile(r'<meta property="og:image" content="([^"]*)"')
 SITE = 'https://www.nestlonger.com/'
 SERVED_ELSEWHERE = ('api/',)  # the forms Worker answers /api/*
 
@@ -102,7 +105,7 @@ def main():
     problems = []
     texts = {page: open(os.path.join(ROOT, page), encoding='utf-8').read() for page in sorted(pages())}
     ids = {page: {html.unescape(i) for i in ID.findall(text)} for page, text in texts.items()}
-    unlinked = []
+    unlinked, undrawn = [], []
     for page, text in texts.items():
         unlinked += [f'{page}: phone number {n} is not a link' for n in phones.find(text)]
         for i, m in enumerate(LD.finditer(text), 1):
@@ -115,6 +118,14 @@ def main():
             if len(said) > most:
                 problems.append(f'{page}: its {what} is {len(said)} characters and search results cut it at about {most}: "{said}"'
                                 + (' (a post takes a shorter one as search_title in its front matter)' if what == 'title' and page.startswith('blog/') else ''))
+        address = topics.address_of(page)
+        if not topics.NOINDEX.search(text) and address not in share_pictures.NONE:
+            picture = PICTURE.search(text)
+            if not picture or not picture.group(1).startswith(SITE) or not os.path.isfile(os.path.join(ROOT, picture.group(1)[len(SITE):])):
+                problems.append(f'{page}: names no picture that is in the repo (og:image); run python3 tools/build-sitemap.py')
+        why = share_pictures.out_of_date(address, text)
+        if why:
+            undrawn.append(f'{page} {why}')
         questions = text.count('<details class="nl-faq-item" id=')
         if questions > MAX_LOOSE_QUESTIONS and 'nl-faq-group' not in text:
             problems.append(f'{page}: {questions} questions in one list; over {MAX_LOOSE_QUESTIONS} they go under topic '
@@ -149,6 +160,8 @@ def main():
         print(f'warning: {u}; run python3 tools/phones.py {u.split(":")[0]}, or its generator')
     for u in plain_check.over({str(p): t for p, t in texts.items()}):
         print(f'warning: {u}; python3 tools/plain-check.py {u.split(":")[0]} lists them')
+    for u in undrawn:
+        print(f'warning: {u}; run python3 tools/build-share-pictures.py, then tools/build-sitemap.py')
     for m in many:
         print(f'warning: {m}')
     print('sources read longest ago: ' + ', '.join(f'{p} {d}' for d, p in checked.oldest(10)))
