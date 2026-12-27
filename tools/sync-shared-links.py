@@ -40,8 +40,8 @@ This script does that one job and nothing else:
    mark opens a small box with the source's name, its read date and a link out,
    filled from the list already on the page.
 
-7. Script versions: assets/keep-typing.js, on pages with boxes to fill in, and
-   assets/print-page.js get the ?v= of their own bytes.
+7. Script versions: assets/keep-typing.js, on pages with boxes to fill in,
+   assets/inches.js, on pages that take inches, and assets/print-page.js get the ?v= of their own bytes.
 8. Printing: loads assets/print-page.js on every guide, post, pillar and town page.
    Pages that lay out their own paper (OWN_PAPER) don't get it.
 
@@ -97,7 +97,7 @@ SEARCH_SVG = (
     '<circle cx="7.5" cy="7.5" r="5.5"/><path d="M11.8 11.8 16.5 16.5"/></svg>'
 )
 
-VERSIONED = re.compile(r'(assets/(keep-typing\.js|print-page\.js)\?v=)[0-9a-f]*')
+VERSIONED = re.compile(r'(assets/(keep-typing\.js|print-page\.js|inches\.js)\?v=)[0-9a-f]*')
 GRAB = re.compile(r'<a href="([^"]*?)grab-bars\.html"')
 NAV = re.compile(r'<nav class="nl-nav-links">.*?</nav>', re.S)
 NAV_CTA = re.compile(r'^[ \t]*<a href="[^"]*" class="nl-btn[^"]*">[^\n]*</a>\n', re.M)

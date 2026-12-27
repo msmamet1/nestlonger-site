@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=8a802b7768" />
+  <link rel="stylesheet" href="../assets/styles.css?v=7bb04f519a" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -400,20 +400,20 @@
           <fieldset>
             <legend>How high does the ramp have to climb, in inches?</legend>
             <label for="nl-ramp-rise" class="nl-hp">Rise in inches</label>
-            <input class="nl-input" type="number" name="rise" id="nl-ramp-rise" min="1" max="240" step="0.5" inputmode="decimal" placeholder="For example, 24" />
+            <input class="nl-input" type="number" name="rise" id="nl-ramp-rise" data-inches="24 or 24.5" min="1" max="240" step="0.5" inputmode="decimal" placeholder="For example, 24" />
             <p class="nl-qc-nojs-note">With JavaScript off, use the rules below: the ramp's length in inches is the rise in inches times 12, split into runs of 30 inches of rise or less, with a landing at least 60 inches long at the top and bottom of each run. Steps: multiply the number of steps by the height of one.</p>
           </fieldset>
           <fieldset>
             <legend>Or count the steps</legend>
             <p id="nl-ramp-steps-how">Count every step up, the one into the door too. Measure one from the top of a step to the top of the next.</p>
-            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;max-width:24rem;align-items:end">
+            <div style="display:grid;gap:12px;margin-top:16px;max-width:24rem">
               <div>
                 <label for="nl-ramp-steps">Number of steps</label>
                 <input class="nl-input" type="number" name="steps" id="nl-ramp-steps" min="1" max="30" step="1" inputmode="numeric" aria-describedby="nl-ramp-steps-how" />
               </div>
               <div>
                 <label for="nl-ramp-step-height">One step, in inches</label>
-                <input class="nl-input" type="number" name="step_height" id="nl-ramp-step-height" min="3" max="12" step="0.25" inputmode="decimal" aria-describedby="nl-ramp-steps-how" />
+                <input class="nl-input" type="number" name="step_height" id="nl-ramp-step-height" data-inches="7 or 7.5" min="3" max="12" step="0.25" inputmode="decimal" aria-describedby="nl-ramp-steps-how" />
               </div>
             </div>
           </fieldset>
@@ -442,11 +442,11 @@
         <form class="nl-quickcheck" id="nl-slope-form" action="./" method="get" hidden>
           <div>
             <label for="nl-slope-height" style="display:block;margin:0">Height it climbs, in inches</label>
-            <input class="nl-input" type="number" id="nl-slope-height" min="0.5" max="240" step="any" inputmode="decimal" autocomplete="off" />
+            <input class="nl-input" type="number" id="nl-slope-height" data-inches="16 or 16.5" min="0.5" max="240" step="any" inputmode="decimal" autocomplete="off" />
           </div>
           <div>
             <label for="nl-slope-ground" style="display:block;margin:0">Distance along the ground, in feet</label>
-            <input class="nl-input" type="number" id="nl-slope-ground" min="0.5" max="240" step="any" inputmode="decimal" autocomplete="off" />
+            <input class="nl-input" type="number" id="nl-slope-ground" data-feet="10 or 10.5" min="0.5" max="240" step="any" inputmode="decimal" autocomplete="off" />
           </div>
           <button type="submit" class="nl-btn nl-btn-primary">Check the slope</button>
           <div id="nl-slope-result" class="nl-qc-result" aria-live="polite"></div>
@@ -615,6 +615,7 @@
     </div>
   </article>
 
+  <script src="../assets/inches.js?v=1306dd85f7"></script>
   <script>
     (function () {
       var form = document.getElementById('nl-ramp-form');
@@ -622,7 +623,7 @@
       var input = document.getElementById('nl-ramp-rise');
       var steps = document.getElementById('nl-ramp-steps');
       var stepHeight = document.getElementById('nl-ramp-step-height');
-      if (!form || !out || !input || !steps || !stepHeight) return;
+      if (!form || !out || !input || !steps || !stepHeight || !window.nlInches) return;
       form.noValidate = true; // the messages below say what is missing
       form.classList.add('is-js');
       var button = document.createElement('button');
@@ -649,25 +650,23 @@
           out.appendChild(el('p', null, text));
           out.hidden = false; out.classList.add('is-match'); out.focus();
         }
-        // A field holding something that is not a number reads as '' but reports badInput.
-        function filled(f) { return f.value !== '' || (f.validity && f.validity.badInput); }
-        function num(f) { return parseFloat(String(f.value).replace(',', '.')); }
-        var rise, heading;
-        if (filled(input)) {
-          rise = num(input);
-          heading = 'For a rise of ' + rise + ' inches';
-        } else if (!filled(steps) && !filled(stepHeight)) {
+        // A count holding something that is not a number reads as '' but reports badInput.
+        var counted = steps.value !== '' || (steps.validity && steps.validity.badInput);
+        if (!nlInches.check([input, stepHeight])) { out.hidden = true; out.classList.remove('is-match'); return; }
+        var rise = nlInches.value(input), h = nlInches.value(stepHeight), heading;
+        if (rise !== null) {
+          heading = 'For a rise of ' + nlInches.tape(rise, true);
+        } else if (!counted && h === null) {
           return say('Enter the rise, or count the steps.');
-        } else if (!filled(steps) || !filled(stepHeight)) {
+        } else if (!counted || h === null) {
           return say('Enter both the number of steps and the height of one step.');
         } else {
-          var n = num(steps), h = num(stepHeight);
+          var n = parseFloat(steps.value);
           if (!(n >= 1 && n <= 30) || n % 1) return say('Enter a whole number of steps, from 1 to 30.');
-          if (!(h >= 3 && h <= 12)) return say('Enter the height of one step, from 3 to 12 inches.');
           rise = Math.round(n * h * 100) / 100;
-          heading = n + (n === 1 ? ' step of ' : ' steps of ') + h + ' inches: a rise of ' + rise + ' inches';
+          heading = n + (n === 1 ? ' step of ' : ' steps of ') + nlInches.tape(h, true) + ': a rise of ' + rise + ' inches';
         }
-        if (!(rise >= 1) || rise > 240) return say('Enter a rise between 1 and 240 inches.');
+        if (rise > 240) return say('Enter a rise between 1 and 240 inches.');
         var runs = Math.ceil(rise / 30);
         var slopeLength = rise * 12;
         var landings = runs + 1;
@@ -701,17 +700,13 @@
     // How steep is the ramp you already have: two numbers in, the slope out.
     (function () {
       var form = document.getElementById('nl-slope-form');
-      if (!form) return;
+      if (!form || !window.nlInches) return;
       var height = document.getElementById('nl-slope-height');
       var ground = document.getElementById('nl-slope-ground');
       var out = document.getElementById('nl-slope-result');
       form.noValidate = true; // the message below says what is missing
       form.hidden = false;
       form.classList.add('is-js');
-      function read(field) {
-        var n = parseFloat(String(field.value).replace(',', '.'));
-        return n >= 0.5 && n <= 240 ? n : null;
-      }
       function one(n) { return String(Math.round(n * 10) / 10); }
       function an(n) { return (/^(8|11(\D|$)|18(\D|$))/.test(String(n)) ? 'an ' : 'a ') + n; }
       function show(lines) {
@@ -726,7 +721,8 @@
       }
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var h = read(height), g = read(ground);
+        if (!nlInches.check([height, ground])) { show([]); out.classList.remove('is-match'); return; }
+        var h = nlInches.value(height), g = nlInches.value(ground);
         if (h === null || g === null) {
           show(['Enter both numbers, up to 240.']);
           (h === null ? height : ground).focus();
@@ -738,7 +734,7 @@
         show([
           '1:' + one(run / h) + '. That is ' + an(grade) + '% grade, or ' + one(Math.atan2(h, run) * 180 / Math.PI) + '°.',
           steeper
-            ? 'Steeper than 1:12. To meet 1:12, ' + an(h) + ' inch climb needs ' + h + (h === 1 ? ' foot' : ' feet') + ' of ramp.'
+            ? 'Steeper than 1:12. To meet 1:12, ' + an(nlInches.tape(h)) + ' inch climb needs ' + h + (h === 1 ? ' foot' : ' feet') + ' of ramp.'
             : 'No steeper than 1:12, the ADA limit for a ramp run.'
         ]);
         if (window.gtag) gtag('event', 'ramp_check', {result: steeper ? 'steeper' : 'ok'});

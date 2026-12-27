@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=8a802b7768" />
+  <link rel="stylesheet" href="../assets/styles.css?v=7bb04f519a" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -393,9 +393,9 @@
           <fieldset>
             <legend>Check a handrail in your parent's home, in inches</legend>
             <label for="nl-hr-height">Height: from the front edge of a stair tread, or the ramp surface, straight up to the top of the rail</label>
-            <input class="nl-input" type="number" name="height" id="nl-hr-height" min="10" max="60" step="0.25" inputmode="decimal" placeholder="For example, 36" />
+            <input class="nl-input" type="number" name="height" id="nl-hr-height" data-inches="36 or 36.5" min="10" max="60" step="0.25" inputmode="decimal" placeholder="For example, 36" />
             <label for="nl-hr-dia">Rail width: for a round rail, how wide it is across</label>
-            <input class="nl-input" type="number" name="dia" id="nl-hr-dia" min="0.25" max="6" step="0.125" inputmode="decimal" placeholder="For example, 1.5" />
+            <input class="nl-input" type="number" name="dia" id="nl-hr-dia" data-inches="1.5" min="0.25" max="6" step="0.125" inputmode="decimal" placeholder="For example, 1.5" />
             <p class="nl-qc-nojs-note">With JavaScript off, compare your measurements with the tables below: the top of the rail 34 to 38 inches high (505.4) and a round rail 1 1/4 to 2 inches across (505.7.1).</p>
           </fieldset>
           <div id="nl-hr-result" class="nl-qc-result" aria-live="polite" tabindex="-1" hidden></div>
@@ -581,13 +581,14 @@
     </div>
   </article>
 
+  <script src="../assets/inches.js?v=1306dd85f7"></script>
   <script>
     (function () {
       var form = document.getElementById('nl-hr-form');
       var out = document.getElementById('nl-hr-result');
       var height = document.getElementById('nl-hr-height');
       var dia = document.getElementById('nl-hr-dia');
-      if (!form || !out || !height || !dia) return;
+      if (!form || !out || !height || !dia || !window.nlInches) return;
       form.classList.add('is-js');
       var button = document.createElement('button');
       button.type = 'submit';
@@ -600,16 +601,11 @@
         if (text) n.textContent = text;
         return n;
       }
-      function num(input) {
-        var raw = String(input.value).trim();
-        if (raw === '') return null;
-        var v = parseFloat(raw.replace(',', '.'));
-        return v > 0 ? v : null;
-      }
       function r2(x) { return Math.round(x * 100) / 100; }
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var h = num(height), d = num(dia);
+        if (!nlInches.check([height, dia])) { out.hidden = true; out.classList.remove('is-match'); return; }
+        var h = nlInches.value(height), d = nlInches.value(dia);
         while (out.firstChild) out.removeChild(out.firstChild);
         if (h === null && d === null) {
           out.appendChild(el('p', null, 'Enter the handrail height, the rail width, or both, in inches.'));
@@ -619,14 +615,14 @@
         out.appendChild(el('p', {'class': 'nl-inshort-h'}, 'Against the ADA measurements'));
         var ul = el('ul');
         if (h !== null) {
-          if (h < 34) ul.appendChild(el('li', null, 'Height of ' + h + ' inches: ' + r2(34 - h) + ' inches below the 34 to 38 inch range in 505.4.'));
-          else if (h <= 38) ul.appendChild(el('li', null, 'Height of ' + h + ' inches: within the 34 to 38 inch range in 505.4.'));
-          else ul.appendChild(el('li', null, 'Height of ' + h + ' inches: ' + r2(h - 38) + ' inches above the 34 to 38 inch range in 505.4.'));
+          if (h < 34) ul.appendChild(el('li', null, 'Height of ' + nlInches.tape(h, true) + ': ' + r2(34 - h) + ' inches below the 34 to 38 inch range in 505.4.'));
+          else if (h <= 38) ul.appendChild(el('li', null, 'Height of ' + nlInches.tape(h, true) + ': within the 34 to 38 inch range in 505.4.'));
+          else ul.appendChild(el('li', null, 'Height of ' + nlInches.tape(h, true) + ': ' + r2(h - 38) + ' inches above the 34 to 38 inch range in 505.4.'));
         }
         if (d !== null) {
-          if (d < 1.25) ul.appendChild(el('li', null, 'A round rail ' + d + ' inches across: narrower than the 1 1/4 inch minimum in 505.7.1.'));
-          else if (d <= 2) ul.appendChild(el('li', null, 'A round rail ' + d + ' inches across: within the 1 1/4 to 2 inches in 505.7.1.'));
-          else ul.appendChild(el('li', null, 'A round rail ' + d + ' inches across: wider than the 2 inch maximum in 505.7.1. A rail that is not round is measured by its perimeter instead (505.7.2).'));
+          if (d < 1.25) ul.appendChild(el('li', null, 'A round rail ' + nlInches.tape(d, true) + ' across: narrower than the 1 1/4 inch minimum in 505.7.1.'));
+          else if (d <= 2) ul.appendChild(el('li', null, 'A round rail ' + nlInches.tape(d, true) + ' across: within the 1 1/4 to 2 inches in 505.7.1.'));
+          else ul.appendChild(el('li', null, 'A round rail ' + nlInches.tape(d, true) + ' across: wider than the 2 inch maximum in 505.7.1. A rail that is not round is measured by its perimeter instead (505.7.2).'));
         }
         out.appendChild(ul);
         out.appendChild(el('p', null, 'These measurements come from a standard written for public places. A Massachusetts house follows the state residential code, which sets the same 34 to 38 inch height and round rail size (R311.7.8.1, R311.7.8.5). Ask the town’s building department which rules apply at your parent’s home.'));

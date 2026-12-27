@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=8a802b7768" />
+  <link rel="stylesheet" href="../assets/styles.css?v=7bb04f519a" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -376,9 +376,9 @@
           <fieldset>
             <legend>Check your parent's kitchen, in inches</legend>
             <label for="nl-rc-counter">Counter height: from the floor to the top of the counter</label>
-            <input class="nl-input" type="number" name="counter" id="nl-rc-counter" min="10" max="60" step="0.25" inputmode="decimal" placeholder="For example, 36" />
+            <input class="nl-input" type="number" name="counter" id="nl-rc-counter" data-inches="36 or 36.5" min="10" max="60" step="0.25" inputmode="decimal" placeholder="For example, 36" />
             <label for="nl-rc-control">Switch or outlet height: from the floor to the switch, the outlet or the control</label>
-            <input class="nl-input" type="number" name="control" id="nl-rc-control" min="0" max="90" step="0.25" inputmode="decimal" placeholder="For example, 48" />
+            <input class="nl-input" type="number" name="control" id="nl-rc-control" data-inches="48 or 48.5" min="0" max="90" step="0.25" inputmode="decimal" placeholder="For example, 48" />
             <p class="nl-qc-nojs-note">With JavaScript off, compare your measurements with the tables below: a kitchen work surface 34 inches high at most (804.3.2) and switches and outlets 15 to 48 inches above the floor where nothing is in the way (308.2.1, 308.3.1).</p>
           </fieldset>
           <div id="nl-rc-result" class="nl-qc-result" aria-live="polite" tabindex="-1" hidden></div>
@@ -530,13 +530,14 @@
     </div>
   </article>
 
+  <script src="../assets/inches.js?v=1306dd85f7"></script>
   <script>
     (function () {
       var form = document.getElementById('nl-rc-form');
       var out = document.getElementById('nl-rc-result');
       var counter = document.getElementById('nl-rc-counter');
       var control = document.getElementById('nl-rc-control');
-      if (!form || !out || !counter || !control) return;
+      if (!form || !out || !counter || !control || !window.nlInches) return;
       form.classList.add('is-js');
       var button = document.createElement('button');
       button.type = 'submit';
@@ -549,16 +550,11 @@
         if (text) n.textContent = text;
         return n;
       }
-      function num(input) {
-        var raw = String(input.value).trim();
-        if (raw === '') return null;
-        var v = parseFloat(raw.replace(',', '.'));
-        return v >= 0 && isFinite(v) ? v : null;
-      }
       function r2(x) { return Math.round(x * 100) / 100; }
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var c = num(counter), k = num(control);
+        if (!nlInches.check([counter, control])) { out.hidden = true; out.classList.remove('is-match'); return; }
+        var c = nlInches.value(counter), k = nlInches.value(control);
         while (out.firstChild) out.removeChild(out.firstChild);
         if (c === null && k === null) {
           out.appendChild(el('p', null, 'Enter the counter height, the switch or outlet height, or both, in inches.'));
@@ -568,16 +564,16 @@
         out.appendChild(el('p', {'class': 'nl-inshort-h'}, 'Against the ADA measurements'));
         var ul = el('ul');
         if (c !== null) {
-          if (c <= 34) ul.appendChild(el('li', null, 'A counter ' + c + ' inches high: at or below the 34 inch maximum for a kitchen work surface in 804.3.2.'));
-          else ul.appendChild(el('li', null, 'A counter ' + c + ' inches high: ' + r2(c - 34) + ' inches above the 34 inch maximum for a kitchen work surface in 804.3.2. An adjustable counter may go up to 36 inches (804.3.2, exception).'));
+          if (c <= 34) ul.appendChild(el('li', null, 'A counter ' + nlInches.tape(c, true) + ' high: at or below the 34 inch maximum for a kitchen work surface in 804.3.2.'));
+          else ul.appendChild(el('li', null, 'A counter ' + nlInches.tape(c, true) + ' high: ' + r2(c - 34) + ' inches above the 34 inch maximum for a kitchen work surface in 804.3.2. An adjustable counter may go up to 36 inches (804.3.2, exception).'));
           if (c < 28) ul.appendChild(el('li', null, 'As a table or desk: ' + r2(28 - c) + ' inches below the 28 to 34 inch range in 902.3.'));
           else if (c <= 34) ul.appendChild(el('li', null, 'As a table or desk: within the 28 to 34 inch range in 902.3.'));
           else ul.appendChild(el('li', null, 'As a table or desk: ' + r2(c - 34) + ' inches above the 28 to 34 inch range in 902.3.'));
         }
         if (k !== null) {
-          if (k < 15) ul.appendChild(el('li', null, 'A switch or outlet ' + k + ' inches high: ' + r2(15 - k) + ' inches below the 15 inch minimum reach in 308.2.1 and 308.3.1.'));
-          else if (k <= 48) ul.appendChild(el('li', null, 'A switch or outlet ' + k + ' inches high: within the 15 to 48 inch reach range in 308.2.1 and 308.3.1, where nothing is in the way. Over a counter, see the limits in 308.2.2 and 308.3.2.'));
-          else ul.appendChild(el('li', null, 'A switch or outlet ' + k + ' inches high: ' + r2(k - 48) + ' inches above the 48 inch maximum reach in 308.2.1 and 308.3.1.'));
+          if (k < 15) ul.appendChild(el('li', null, 'A switch or outlet ' + nlInches.tape(k, true) + ' high: ' + r2(15 - k) + ' inches below the 15 inch minimum reach in 308.2.1 and 308.3.1.'));
+          else if (k <= 48) ul.appendChild(el('li', null, 'A switch or outlet ' + nlInches.tape(k, true) + ' high: within the 15 to 48 inch reach range in 308.2.1 and 308.3.1, where nothing is in the way. Over a counter, see the limits in 308.2.2 and 308.3.2.'));
+          else ul.appendChild(el('li', null, 'A switch or outlet ' + nlInches.tape(k, true) + ' high: ' + r2(k - 48) + ' inches above the 48 inch maximum reach in 308.2.1 and 308.3.1.'));
         }
         out.appendChild(ul);
         out.appendChild(el('p', null, 'These measurements come from a standard written for public places. Ask the town’s building department which rules apply at your parent’s home.'));

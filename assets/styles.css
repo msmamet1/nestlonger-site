@@ -1047,7 +1047,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border-color: var(--nl-sage);
   box-shadow: 0 0 0 3px var(--nl-sage-light);
 }
-.nl-input:invalid:not(:placeholder-shown) {
+.nl-input:invalid:not(:placeholder-shown), .nl-input[aria-invalid="true"] {
   border-color: var(--nl-terracotta);
 }
 .nl-field-help {
@@ -1427,6 +1427,14 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-quickcheck label { display: inline-flex; gap: 8px; align-items: center;
   margin-right: 20px; padding: 6px 0; cursor: pointer; }
 .nl-quickcheck input[type="radio"] { width: 18px; height: 18px; accent-color: var(--nl-sage); }
+/* Inches with a fraction beside them (assets/inches.js). The pair wraps when large text needs the room. */
+.nl-inches { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 24rem; }
+.nl-inches + label { margin-top: 12px; }
+.nl-inches > .nl-input { flex: 1 1 5rem; min-width: 0; }
+.nl-inches-and { flex: 1.4 1 10rem; min-width: 0; display: flex; gap: 8px; align-items: center; }
+.nl-inches-and .nl-select { flex: 1; min-width: 0; }
+.nl-inches .nl-start-err { flex-basis: 100%; margin: 0; }
+@media print { .nl-inches-and:has(option[value=""]:checked) { display: none; } }
 .nl-qc-result, .nl-qc-none {
   padding: 16px 20px; background: var(--nl-linen);
   border-left: 3px solid var(--nl-sage); border-radius: var(--nl-radius-s);

@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=8a802b7768" />
+  <link rel="stylesheet" href="../assets/styles.css?v=7bb04f519a" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -407,7 +407,7 @@
           <fieldset>
             <legend>How far is the rail from the headboard or footboard, in inches?</legend>
             <label for="nl-br-gap">Leave this blank if the bed has neither</label>
-            <input class="nl-input" type="number" name="gap" id="nl-br-gap" min="0" max="96" step="0.25" inputmode="decimal" placeholder="For example, 14" />
+            <input class="nl-input" type="number" name="gap" id="nl-br-gap" data-inches="14 or 14.5" min="0" max="96" step="0.25" inputmode="decimal" placeholder="For example, 14" />
             <p class="nl-qc-nojs-note">The standard requires the instructions to say more than 12.5 inches (16 CFR 1270.2(b)(17)).</p>
           </fieldset>
           <fieldset data-step="press">
@@ -650,12 +650,13 @@
     </div>
   </article>
 
+  <script src="../assets/inches.js?v=1306dd85f7"></script>
   <script>
     (function () {
       var form = document.getElementById('nl-br-form');
       var out = document.getElementById('nl-br-result');
       var gap = document.getElementById('nl-br-gap');
-      if (!form || !out || !gap || !form.querySelectorAll) return;
+      if (!form || !out || !gap || !form.querySelectorAll || !window.nlInches) return;
       form.classList.add('is-js');
       var button = document.createElement('button');
       button.type = 'submit';
@@ -678,18 +679,16 @@
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var items = [], answered = 0, gapState = 'none';
-        var raw = String(gap.value).trim();
-        if (raw !== '') {
-          var g = parseFloat(raw.replace(',', '.'));
-          if (g >= 0) {
-            answered++;
-            if (g > 12.5) {
-              gapState = 'ok';
-              items.push('Gap to the headboard or footboard of ' + g + ' inches: more than the 12.5 inches the standard’s instructions call for (16 CFR 1270.2(b)(17)).');
-            } else {
-              gapState = 'short';
-              items.push('Gap to the headboard or footboard of ' + g + ' inches: not more than 12.5 inches. The standard’s instructions say more than 12.5 inches (16 CFR 1270.2(b)(17)), and CPSC says at least 12.5.');
-            }
+        if (!nlInches.check([gap])) { out.hidden = true; out.classList.remove('is-match'); return; }
+        var g = nlInches.value(gap);
+        if (g !== null) {
+          answered++;
+          if (g > 12.5) {
+            gapState = 'ok';
+            items.push('Gap to the headboard or footboard of ' + nlInches.tape(g, true) + ': more than the 12.5 inches the standard’s instructions call for (16 CFR 1270.2(b)(17)).');
+          } else {
+            gapState = 'short';
+            items.push('Gap to the headboard or footboard of ' + nlInches.tape(g, true) + ': not more than 12.5 inches. The standard’s instructions say more than 12.5 inches (16 CFR 1270.2(b)(17)), and CPSC says at least 12.5.');
           }
         }
         var flagged = 0;
@@ -732,7 +731,7 @@
     (function () {
       var form = document.getElementById('nl-br-form');
       var out = document.getElementById('nl-br-result');
-      if (!form || !out || !form.querySelectorAll || !document.addEventListener) return;
+      if (!form || !out || !form.querySelectorAll || !document.addEventListener || !window.nlInches) return;
       var sets = [].slice.call(form.querySelectorAll('fieldset'));
       if (sets.length < 4) return;
       function el(tag, attrs, kids) {
@@ -795,17 +794,17 @@
           var real = fs.querySelector('input, select');
           var help = fs.querySelector('label');
           var proxy = el('input', { 'class': 'nl-input', id: real.id + '-step' });
-          ['type', 'min', 'max', 'step', 'inputmode', 'placeholder'].forEach(function (a) { if (real.getAttribute(a)) proxy.setAttribute(a, real.getAttribute(a)); });
-          proxy.value = real.value;
-          var err = el('p', { 'class': 'nl-start-err', role: 'alert' });
+          ['data-inches', 'placeholder'].forEach(function (a) { proxy.setAttribute(a, real.getAttribute(a)); });
+          proxy.setAttribute('min', real.nlMin); proxy.setAttribute('max', real.nlMax);
+          var row = nlInches.pair(proxy);
+          nlInches.copy(real, proxy);
           var go = function () {
-            if (proxy.validity && !proxy.validity.valid) { err.textContent = 'Please check that number.'; return; }
-            real.value = proxy.value; next();
+            if (!nlInches.check([proxy])) return;
+            nlInches.copy(proxy, real); next();
           };
           proxy.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
           kids.push(el('div', { 'class': 'nl-field' }, [
-            help ? el('label', { 'class': 'nl-label', 'for': proxy.id, text: help.textContent }) : null, proxy]));
-          kids.push(err);
+            help ? el('label', { 'class': 'nl-label', 'for': proxy.id, text: help.textContent }) : null, row]));
           kids.push(el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Continue', on: { click: go } }));
         }
         show(kids, i ? function () { i--; ask(); } : null);
