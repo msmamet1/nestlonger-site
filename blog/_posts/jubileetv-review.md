@@ -217,6 +217,7 @@ Your parent’s yes does not speak for a home health aide, a visiting friend or 
 - Set Drop In to [start muted](https://docs.getjubileetv.com/hub-settings-and-details). To rule out sound completely, switch the microphone off at the console.
 
 This is what the statute says, not legal advice. If a parent cannot agree because of dementia, ask an attorney before you turn it on.
+{: .nl-post-note }
 
 ## What testers found {#testers}
 

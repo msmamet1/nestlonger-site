@@ -254,6 +254,7 @@ If your parent has already signed, Massachusetts gives them some protection:
 - **Basic warranties you can’t sign away.** The warranty document disclaims implied warranties, the basic promise that goods work as they should. Massachusetts says that kind of wording is [unenforceable](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter106/Article2/Section2-316A) for consumer goods.
 
 This is what the statutes say, not legal advice.
+{: .nl-post-note }
 
 **Use your phone number, not your parent’s.** Asking for a quote on Jacuzzi’s site [agrees to sales calls and texts](https://www.jacuzzi.com/en-us/one-day-bath-remodel.html), including from an automatic dialer.
 

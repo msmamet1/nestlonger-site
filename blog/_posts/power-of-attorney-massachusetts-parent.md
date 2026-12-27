@@ -61,6 +61,7 @@ A durable power of attorney lets your parent name you, in writing, to handle the
 </aside>
 
 This page explains what the law and the agencies say. It is not legal advice, and an attorney should read your parent's document before you rely on it.
+{: .nl-post-note }
 
 ## Which paper does the job in front of you need? {#which-paper}
 

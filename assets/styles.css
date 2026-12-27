@@ -2290,7 +2290,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-post-body .nl-inshort > .nl-fam-save { display: block; margin: -4px 0 -12px; padding: 10px 0; font-size: var(--nl-type-small); text-align: left; }
 @media print { .nl-fam-offer, .nl-next-step, .nl-fam-save { display: none; } }
 /* A closed list of sources, a closed row and a closed question still print. */
-@media print { .nl-post-sources .nl-steps-fold::details-content, .nl-row::details-content, .nl-faq-item::details-content { display: block; content-visibility: visible; } }
+@media print { .nl-post-sources .nl-steps-fold::details-content, .nl-town-fold::details-content, .nl-row::details-content, .nl-faq-item::details-content { display: block; content-visibility: visible; } }
 .nl-fam-note > p { margin: 0; }
 .nl-fam-say .nl-link-btn { margin: 0; }
 .nl-fam-repeat .nl-field-help { margin: -10px 0 var(--nl-space-m); }
@@ -2593,6 +2593,58 @@ h1, h2, h3 { text-wrap: balance; }
   .nl-blog-inner > .nl-eyebrow a, .nl-blog-inner > .nl-blog-h1 + * a, .nl-hero-h1, .nl-home-h1, .nl-partner-h1, .nl-about-h1, .nl-hero-copy *, .nl-about-lede { border-image: none; color: black !important; }
 }
 
+/* ===== GUIDES AND POSTS =====
+   What only a guide or a post has: steps on the opening band, the same number beside each
+   step's heading, a line beside the note on what the page is not, and "On this page" beside
+   the text on a wide screen. Tool and town pages share .nl-blog-inner, so every rule here
+   hangs on a class of its own. */
+
+/* A guide that opens with its steps: <ol class="nl-band-steps"> right after the lede. */
+.nl-blog-inner > .nl-band-steps {
+  border-image: conic-gradient(var(--nl-sage) 0 0) fill 0 / 0 / 1px 100vmax 0 100vmax;
+  background: var(--nl-sage); color: white;
+  list-style: none; counter-reset: nl-band; margin: 0 0 40px; padding: 0 0 40px;
+}
+.nl-blog-inner > .nl-blog-h1 + .nl-blog-lede:has(+ .nl-band-steps) { margin-bottom: 0; padding-bottom: 24px; }
+.nl-band-steps li {
+  position: relative; counter-increment: nl-band; min-height: 60px; padding: 15px 0 15px 56px;
+  border-top: 1px solid rgba(220, 235, 216, 0.28); line-height: 1.68;
+}
+.nl-band-steps a { color: white; text-decoration: underline; text-underline-offset: 3px; }
+.nl-band-steps a:focus-visible { outline: 2px solid var(--nl-porch); outline-offset: 2px; }
+.nl-band-steps li::before, .nl-post-body h2[data-step]::before {
+  position: absolute; left: 0; width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--nl-sage-light); color: var(--nl-sage);
+  font: 600 var(--nl-type-body) / 1 var(--nl-font-serif); letter-spacing: 0;
+}
+.nl-band-steps li::before { content: counter(nl-band); top: 11px; }
+.nl-post-body h2[data-step] { position: relative; min-height: 38px; padding-left: 52px; }
+.nl-post-body h2[data-step]::before { content: attr(data-step); top: 0; }
+
+.nl-post-note { padding-left: 18px; border-left: 3px solid var(--nl-accent); }
+.nl-town-fold[open] > summary { margin-bottom: 16px; }
+
+.nl-on-page.is-wide-only { display: none; }
+.nl-post-body > .nl-on-page.is-wide-only + * { margin-top: 0; } /* it is still the text's first line */
+@media screen and (min-width: 1100px) {
+  /* 200px for the list, 48px between, and the text at the 720px it has everywhere. */
+  .nl-blog-inner:has(.nl-on-page.is-side) { max-width: 968px; }
+  .nl-blog-inner:has(.nl-on-page.is-side) > :not(.nl-trail, .nl-eyebrow, .nl-blog-h1, .nl-blog-h1 + .nl-blog-lede, .nl-blog-h1 + .nl-post-meta, .nl-band-steps) { margin-left: 248px; }
+  .nl-blog-inner:has(.nl-on-page.is-side) > .nl-post-hero { width: 720px; }
+  .nl-post-body .nl-on-page.is-side {
+    display: block; float: left; width: 200px; margin: 0 0 0 -248px; border: 0;
+    position: sticky; top: 99px; max-height: calc(100vh - 123px); overflow-y: auto;
+  }
+  .nl-on-page.is-side summary { padding-top: 0; }
+}
+@media print {
+  .nl-blog-inner > .nl-band-steps { border-image: none; background: none; padding-bottom: 0; }
+  .nl-band-steps, .nl-band-steps a { color: black; }
+  .nl-band-steps li::before, .nl-post-body h2[data-step]::before { background: none; border: 1px solid black; color: black; }
+  .nl-sheet-print .nl-band-steps { display: none; }
+}
+
 /* ===== BROWSE BY TOPIC (/guides/) =====
    Topics and their closed shelves, written by tools/build-guides.py. */
 .nl-topics h2 { font-size: var(--nl-type-h2s); font-weight: 600; margin: 40px 0 4px; }
@@ -2776,7 +2828,7 @@ h1, h2, h3 { text-wrap: balance; }
 .nl-post-body .nl-sheet-boxes { margin: 0; padding: 0; list-style: none; }
 .nl-sheet-boxes li { display: grid; grid-template-columns: 14px 1fr; gap: 0 10px; align-items: start; }
 .nl-sheet-boxes li::before { content: ''; width: 14px; height: 14px; margin-top: 4px; border: 1.5px solid var(--nl-sage-dark); border-radius: 3px; }
-@media screen { .nl-sheet-short li:nth-child(n+4) { display: none; } }
+@media screen { .nl-sheet-short > :nth-child(n+4):is(li, tr), .nl-sheet-short > ul:first-of-type li:nth-child(n+4), .nl-sheet-short > ol:first-of-type li:nth-child(n+4), .nl-sheet-short .nl-sheet-late { display: none; } }
 .nl-sheet-more { background: none; border: 0; padding: 12px 0; min-height: 44px; color: var(--nl-sage-dark); font: inherit; font-size: var(--nl-type-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 @media print {
   .nl-sheet-more { display: none; }

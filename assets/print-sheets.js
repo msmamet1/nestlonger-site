@@ -1,6 +1,7 @@
 // Prints one sheet at a time. A sheet is <section class="nl-sheet" id="sheet-NAME"> and its
 // button carries data-print="NAME". Without JavaScript the page reads and prints whole, and
-// the buttons stay hidden. A list marked data-short shows three lines on screen, all on paper.
+// the buttons stay hidden. A list, a table body or a block of lists marked data-short shows
+// three lines on screen, all on paper.
 // Styles are under PRINT SHEETS in styles.css. Sends the sheet's name to GA4, nothing else.
 (function () {
   var body = document.body, buttons = document.querySelectorAll('[data-print]');
@@ -10,12 +11,16 @@
     [].forEach.call(document.querySelectorAll('.nl-sheet-copy'), function (c) { c.remove(); });
   }
   [].forEach.call(document.querySelectorAll('.nl-sheet [data-short]'), function (list) {
-    var more = document.createElement('button');
+    var rows = list.tagName === 'DIV' ? list.querySelectorAll('li') : list.children;
+    if (rows.length < 5) return;
+    var more = document.createElement('button'), place = list.closest('table') || list;
     more.type = 'button';
     more.className = 'nl-sheet-more';
-    more.textContent = 'Show all ' + list.children.length + ' lines';
+    more.textContent = 'Show all ' + rows.length + ' lines';
+    // In a block of lists the first one shows its three lines; the others wait with their headings.
+    if (list.tagName === 'DIV') [].forEach.call(list.children, function (part, n) { if (n > 1) part.classList.add('nl-sheet-late'); });
     list.classList.add('nl-sheet-short');
-    list.parentNode.insertBefore(more, list.nextSibling);
+    place.parentNode.insertBefore(more, place.nextSibling);
     more.addEventListener('click', function () { list.classList.remove('nl-sheet-short'); more.remove(); });
   });
   [].forEach.call(buttons, function (b) {
