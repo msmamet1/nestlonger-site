@@ -126,8 +126,16 @@ def faqs():
 
 ASK_OPEN = False
 # Rules added to the ones the Worker has: for the model that writes, and the one that checks.
-ASK_WRITE = []
-ASK_READ = []
+ASK_WRITE = [
+    'Whether to take, stop, skip or change a medicine, or whether one causes something they feel: always choose none, with who set to doctor.',
+    'Whether a person gets a program, with or without their figures: never yes, no, maybe or likely, never repeat their figures and never compare them with a limit. Say that the program decides and how to ask or apply, with who set to program. If the parts do not hold that, choose none, with who set to program.',
+    'A lawsuit, a bill or a letter they have been sent: say what the law says about people in general ("a son or daughter", "a nursing home"), never "you", and make first the call to a lawyer.',
+    'Never write about the guides themselves: not what they say, give, hold or leave out. Answer the part you can and leave the rest out without a word. If no part of it can be answered, choose none.',
+    'With two prices or amounts, give each its own figure and say what it is for. Never write "the lower figure" or "the higher one".',
+]
+ASK_READ = [
+    'Also turn a line down as unsupported if it says what the guides, the site or a source lack or do not say, or if it speaks of a lower or higher figure without giving that figure.',
+]
 # Pages about us, or lists with nothing to answer from.
 ASK_SKIP = {"index.html", "about.html", "partners.html", "privacy.html", "guides/index.html", "blog/index.html", "towns/index.html", "equipment/index.html", "adu-permits/index.html"}
 PART_CHARS = 1300
