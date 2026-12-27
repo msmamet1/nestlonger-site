@@ -3,7 +3,13 @@
 // Kept in sessionStorage under the page's own path: the browser clears it when the tab closes,
 // and nothing is sent. Add it to a page with boxes to fill in, after the page's own script, and
 // say there "What you type stays in this tab until you close it." Not kept: a box in a form that
-// is sent to us, a quick check's answers, the search box, and anything marked data-nokeep.
+// is sent to us, the search box, and anything marked data-nokeep.
+//
+// A check that shows one question at a time says where the reader is with an 'nl-step' event on its
+// form (detail: the question's place, or the number of questions at the result) and gives the form
+// nlStepTo(place), to go back there without focus or scrolling, and nlStartOver(). It must fire
+// 'change' on the real box when a tile sets it. While answers are put back window.nlPutting is
+// true: a page sends no result event then, because the reader did nothing.
 (function () {
   var main = document.querySelector('main'), KEY = 'nl-keep:' + location.pathname, store;
   try { store = window.sessionStorage; store.getItem(KEY); } catch (e) { return; } // storage refused: as before
@@ -17,7 +23,6 @@
     var seen = {}, all = {};
     [].forEach.call(main.querySelectorAll('input, select, textarea'), function (el) {
       if (/^(hidden|submit|button|reset|password|file|search|image)$/.test(el.type) || el.closest(OFF)) return;
-      if (el.type === 'radio' && el.closest('.nl-quickcheck')) return;
       var name = el.id ? '#' + el.id : (el.name || el.type) + (ticks(el) ? '=' + el.value : '');
       seen[name] = (seen[name] || 0) + 1;
       all[name + (seen[name] > 1 ? '~' + seen[name] : '')] = el;
@@ -53,6 +58,8 @@
     });
     try { if (any) store.setItem(KEY, JSON.stringify(out)); else store.removeItem(KEY); } catch (e) { /* full: as before */ }
   }
+  function later() { clearTimeout(wait); wait = setTimeout(save, 250); }
+  function stepped(el) { var f = el.closest('form'); return f && f.nlStepTo ? f : null; }
   function changed(ev) {
     if (busy) return;
     var all = boxes();
@@ -60,46 +67,71 @@
       // The other choices of the same question go with it.
       if (all[k] === ev.target || (ev.target.type === 'radio' && all[k].type === 'radio' && all[k].name === ev.target.name)) kept[k] = 1;
     });
-    clearTimeout(wait);
-    wait = setTimeout(save, 250);
+    later();
   }
   main.addEventListener('input', changed);
   main.addEventListener('change', changed);
+  main.addEventListener('nl-step', function (ev) {
+    if (busy) return;
+    if (ev.detail) kept['step:' + ev.target.id] = ev.detail; else delete kept['step:' + ev.target.id];
+    if (ev.target.nlKeptLine) { ev.target.nlKeptLine.remove(); ev.target.nlKeptLine = null; }
+    later();
+  });
   main.addEventListener('click', function (ev) { // a page's own "start again" button empties boxes
-    if (!busy && ev.target.closest('button')) { clearTimeout(wait); wait = setTimeout(save, 250); }
+    if (!busy && ev.target.closest('button')) later();
   });
   window.addEventListener('pagehide', save);
 
+  var back = []; // the one-question-at-a-time checks that got something back
+
   // Put back. A box that only appears once another is filled gets its turn on a later round.
   function restore() {
-    var left = Object.keys(kept), first = null, round = 0;
-    busy = true;
+    var left = Object.keys(kept).filter(function (k) { return k.indexOf('step:'); }), first = null, round = 0;
+    busy = window.nlPutting = true;
     while (left.length && round++ < 5) {
       var all = boxes(), before = left.length;
       left = left.filter(function (k) {
         var el = all[k];
         if (!el) return true;
         if (now(el) !== kept[k]) put(el, kept[k]);
-        if (!first && now(el) === kept[k]) first = el;
+        if (now(el) === kept[k]) {
+          if (!stepped(el)) first = first || el;
+          else if (back.indexOf(stepped(el)) < 0) back.push(stepped(el));
+        }
         return false;
       });
       if (left.length === before) break;
     }
-    busy = false;
+    [].forEach.call(main.querySelectorAll('form[id]'), function (f) {
+      var at = kept['step:' + f.id];
+      if (!f.nlStepTo || !at) return;
+      f.nlStepTo(at);
+      if (back.indexOf(f) < 0) back.push(f);
+    });
+    busy = window.nlPutting = false;
     return first;
   }
-  function line() {
-    var all = boxes(), top = all[Object.keys(all)[0]], p = document.createElement('p'), b = document.createElement('button');
-    if (!top) return;
+  function note(words, button) {
+    var p = document.createElement('p'), b = document.createElement('button');
     p.className = 'nl-kept';
-    p.appendChild(document.createTextNode('Your words from earlier are still here. '));
-    b.type = 'button'; b.className = 'nl-link-btn'; b.textContent = 'Clear them';
+    p.appendChild(document.createTextNode(words + ' '));
+    b.type = 'button'; b.className = 'nl-link-btn'; b.textContent = button;
     p.appendChild(b);
+    return p;
+  }
+  function line() {
+    var all = boxes(), top = all[Object.keys(all).filter(function (k) { return !stepped(all[k]); })[0]];
+    if (!top) return;
+    var p = note('Your words from earlier are still here.', 'Clear them'), b = p.lastChild;
     b.addEventListener('click', function () {
       var all = boxes();
       busy = true;
-      Object.keys(kept).forEach(function (k) { if (all[k]) put(all[k], blank(all[k])); });
-      busy = false; kept = {};
+      Object.keys(kept).forEach(function (k) {
+        if (all[k] ? stepped(all[k]) : !k.indexOf('step:')) return; // a check has its own line
+        if (all[k]) put(all[k], blank(all[k]));
+        delete kept[k];
+      });
+      busy = false;
       save();
       p.remove();
       if (document.contains(top)) top.focus({ preventScroll: true });
@@ -112,4 +144,10 @@
     at.parentNode.insertBefore(p, at);
   }
   if (restore()) line();
+  back.forEach(function (f) {
+    var app = f.querySelector('.nl-rd-app'), p = note('Your answers from earlier are still here.', 'Start over');
+    p.lastChild.addEventListener('click', function () { f.nlStartOver(); });
+    app.insertBefore(p, app.children[1]);
+    f.nlKeptLine = p;
+  });
 })();

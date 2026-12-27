@@ -582,7 +582,7 @@
 <p>For forms, the state's Trial Court Law Libraries <a href="https://www.mass.gov/info-details/massachusetts-legal-forms-for-subjects-m-p">ask you to contact them</a> for help finding one.</p>
 <script src="../assets/family-add.js?v=34dfbec2cf" defer></script>
 <script src="../assets/fill-form.js?v=022421b3ff" defer></script>
-<script src="../assets/keep-typing.js?v=f079c3bbad" defer></script>
+<script src="../assets/keep-typing.js?v=5aefbaccf9" defer></script>
       </div>
       <section class="nl-post-faq">
         <h2>Common questions</h2>
@@ -766,7 +766,7 @@
     (function () {
       var used = {};
       function track(name) {
-        if (used[name] || typeof gtag !== 'function') return;
+        if (used[name] || window.nlPutting || typeof gtag !== 'function') return; // nlPutting: assets/keep-typing.js puts answers back
         used[name] = true;
         gtag('event', 'post_component_use', { post_slug: 'power-of-attorney-massachusetts-parent', component: name });
       }

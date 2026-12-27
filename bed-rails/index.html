@@ -470,7 +470,7 @@
           <script>if (innerWidth > 880) document.currentScript.previousElementSibling.open = true;</script>
         </nav>
         <!-- /nl-on-page -->
-        <p class="nl-post-note" id="good-to-know"><strong>Good to know.</strong> A rail that fits beside a home bed, sold as a bed rail, a bed assist rail or a bed handle, is an adult portable bed rail. A federal safety standard has applied to it since 2023. Below is what that standard requires, how the U.S. Consumer Product Safety Commission (CPSC) says to set one up, and where to check for recalls, each linked to its source.</p>
+        <p class="nl-post-note" id="good-to-know"><strong>Good to know.</strong> A rail that fits beside a home bed, sold as a bed rail, a bed assist rail or a bed handle, is an adult portable bed rail. A federal safety standard has applied to it since 2023. Below is what that standard requires, how the U.S. Consumer Product Safety Commission (CPSC) says to set one up, and where to check for recalls, each linked to its source. What you tick or type stays in this tab until you close it.</p>
 
         <h2 id="rule">The federal rule</h2>
         <p>The U.S. Consumer Product Safety Commission's Safety Standard for Adult Portable Bed Rails is 16 CFR part 1270, published at 88 FR 46979 on July 21, 2023. It applies to adult portable bed rails manufactured after August 21, 2023. It requires each one to meet ASTM F3186-17, Standard Specification for Adult Portable Bed Rails and Related Products, with the changes CPSC wrote into the rule (1270.1, 1270.2).<sup><a href="#src-1">[1]</a></sup></p>
@@ -725,6 +725,7 @@
         out.appendChild(el('a', {href: '../start/?src=bed-rails', 'class': 'nl-btn nl-btn-primary'}, 'Get a free plan'));
         out.hidden = false;
         out.classList.add('is-match');
+        if (window.nlPutting) return; // put back after a reload, not pressed
         out.focus();
         if (window.gtag) gtag('event', 'bed_rails_result', {flagged: flagged, gap: gapState});
       });
@@ -778,8 +779,15 @@
         }
         first = false;
       }
+      // assets/keep-typing.js keeps the answers and the place while the tab is open.
+      function tell(box) { box.dispatchEvent(new Event('change', { bubbles: true })); }
+      function at(n) { form.dispatchEvent(new CustomEvent('nl-step', { bubbles: true, detail: n })); }
+      function over() { form.reset(); i = 0; ask(); }
+      form.nlStartOver = over;
+      form.nlStepTo = function (n) { i = n; first = true; n < Q.length ? ask() : done(); };
       function next() { i++; i < Q.length ? ask() : done(); }
       function ask() {
+        at(i);
         out.hidden = true;
         out.classList.remove('is-match');
         var q = Q[i], fs = q.fs;
@@ -793,7 +801,7 @@
           var tiles = el('div', { 'class': 'nl-start-tiles' });
           radios.forEach(function (r) {
             tiles.appendChild(el('button', { type: 'button', 'class': 'nl-start-tile' + (r.checked ? ' is-picked' : ''),
-              text: r.parentNode.textContent.trim(), on: { click: function () { r.checked = true; next(); } } }));
+              text: r.parentNode.textContent.trim(), on: { click: function () { r.checked = true; tell(r); next(); } } }));
           });
           kids.push(tiles);
         } else {
@@ -803,10 +811,11 @@
           ['data-inches', 'placeholder'].forEach(function (a) { proxy.setAttribute(a, real.getAttribute(a)); });
           proxy.setAttribute('min', real.nlMin); proxy.setAttribute('max', real.nlMax);
           var row = nlInches.pair(proxy);
+          row.setAttribute('data-nokeep', '');
           nlInches.copy(real, proxy);
           var go = function () {
             if (!nlInches.check([proxy])) return;
-            nlInches.copy(proxy, real); next();
+            nlInches.copy(proxy, real); tell(real); tell(real.nlPick); next();
           };
           proxy.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
           kids.push(el('div', { 'class': 'nl-field' }, [
@@ -816,14 +825,16 @@
         show(kids, i ? function () { i--; ask(); } : null);
       }
       function done() {
+        at(Q.length);
         bar.style.width = '100%';
         show([
           el('p', { 'class': 'nl-rd-count', text: 'Your result' }),
           el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Start over',
-            on: { click: function () { form.reset(); i = 0; ask(); } } })
+            on: { click: over } })
         ], function () { i = Q.length - 1; ask(); });
         body.firstChild.insertBefore(out, body.firstChild.lastChild);
         form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        if (window.nlPutting) return; // back after a reload: the page stays where it was
         out.focus({ preventScroll: true });
         var top = app.getBoundingClientRect().top;
         if (top < 80 || top > 160) window.scrollTo(0, window.pageYOffset + top - 96);
@@ -909,6 +920,7 @@
     })();
   </script>
   <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
+  <script defer src="../assets/keep-typing.js?v=5aefbaccf9"></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {

@@ -345,7 +345,7 @@
           <div id="nl-bn-result" class="nl-qc-result" aria-live="polite" tabindex="-1" hidden></div>
         </form>
         <noscript><p>The check needs JavaScript. Each program’s rules and where to ask are below.</p></noscript>
-        <p class="nl-post-note" id="good-to-know"><strong>Good to know.</strong> Your answers show which of the published rules of eleven programs they line up with, four for care at home, three for changes to the house and four for property taxes, what each program decides itself, and where to ask. Every rule links to the program’s own page. For the house, the money and the care together, use the <a href="../readiness/">readiness check</a>.</p>
+        <p class="nl-post-note" id="good-to-know"><strong>Good to know.</strong> Your answers show which of the published rules of eleven programs they line up with, four for care at home, three for changes to the house and four for property taxes, what each program decides itself, and where to ask. Every rule links to the program’s own page. For the house, the money and the care together, use the <a href="../readiness/">readiness check</a>. What you tick stays in this tab until you close it.</p>
 
         <h2 id="rules">The rules for care at home</h2>
         <p>Each rule is the program’s own, from the mass.gov page it links to, read 2026-12-01. Programs change their rules; the linked page is the current word.</p>
@@ -664,6 +664,7 @@
         if (add) out.appendChild(add);
         out.hidden = false;
         out.classList.add('is-match');
+        if (window.nlPutting) return; // put back after a reload, not pressed
         out.focus();
         if (window.gtag) gtag('event', 'benefits_check_result', {programs: lined, answered: answered});
       });
@@ -717,8 +718,15 @@
         }
         first = false;
       }
+      // assets/keep-typing.js keeps the answers and the place while the tab is open.
+      function tell(box) { box.dispatchEvent(new Event('change', { bubbles: true })); }
+      function at(n) { form.dispatchEvent(new CustomEvent('nl-step', { bubbles: true, detail: n })); }
+      function over() { form.reset(); i = 0; ask(); }
+      form.nlStartOver = over;
+      form.nlStepTo = function (n) { i = n; first = true; n < Q.length ? ask() : done(); };
       function next() { i++; i < Q.length ? ask() : done(); }
       function ask() {
+        at(i);
         out.hidden = true;
         out.classList.remove('is-match');
         var q = Q[i], fs = q.fs;
@@ -733,19 +741,19 @@
           var tiles = el('div', { 'class': 'nl-start-tiles' });
           radios.forEach(function (r) {
             tiles.appendChild(el('button', { type: 'button', 'class': 'nl-start-tile' + (r.checked ? ' is-picked' : ''),
-              text: r.parentNode.textContent.trim(), on: { click: function () { r.checked = true; next(); } } }));
+              text: r.parentNode.textContent.trim(), on: { click: function () { r.checked = true; tell(r); next(); } } }));
           });
           kids.push(tiles);
         } else {
           var real = fs.querySelector('input, select');
           var help = fs.querySelector('label');
-          var proxy = el('input', { 'class': 'nl-input', id: real.id + '-step' });
+          var proxy = el('input', { 'class': 'nl-input', id: real.id + '-step', 'data-nokeep': '' });
           ['type', 'min', 'max', 'step', 'inputmode', 'placeholder'].forEach(function (a) { if (real.getAttribute(a)) proxy.setAttribute(a, real.getAttribute(a)); });
           proxy.value = real.value;
           var err = el('p', { 'class': 'nl-start-err', role: 'alert' });
           var go = function () {
             if (proxy.validity && !proxy.validity.valid) { err.textContent = 'Please check that number.'; return; }
-            real.value = proxy.value; next();
+            real.value = proxy.value; tell(real); next();
           };
           proxy.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
           kids.push(el('div', { 'class': 'nl-field' }, [
@@ -756,14 +764,16 @@
         show(kids, i ? function () { i--; ask(); } : null);
       }
       function done() {
+        at(Q.length);
         bar.style.width = '100%';
         show([
           el('p', { 'class': 'nl-rd-count', text: 'Your result' }),
           el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Start over',
-            on: { click: function () { form.reset(); i = 0; ask(); } } })
+            on: { click: over } })
         ], function () { i = Q.length - 1; ask(); });
         body.firstChild.insertBefore(out, body.firstChild.lastChild);
         form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        if (window.nlPutting) return; // back after a reload: the page stays where it was
         out.focus({ preventScroll: true });
         var top = app.getBoundingClientRect().top;
         if (top < 80 || top > 160) window.scrollTo(0, window.pageYOffset + top - 96);
@@ -884,7 +894,7 @@
       show();
     })();
   </script>
-  <script src="../assets/keep-typing.js?v=f079c3bbad" defer></script>
+  <script src="../assets/keep-typing.js?v=5aefbaccf9" defer></script>
 
   </main>
 

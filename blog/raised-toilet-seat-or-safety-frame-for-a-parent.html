@@ -699,7 +699,7 @@
     (function () {
       var used = {};
       function track(name) {
-        if (used[name] || typeof gtag !== 'function') return;
+        if (used[name] || window.nlPutting || typeof gtag !== 'function') return; // nlPutting: assets/keep-typing.js puts answers back
         used[name] = true;
         gtag('event', 'post_component_use', { post_slug: 'raised-toilet-seat-or-safety-frame-for-a-parent', component: name });
       }

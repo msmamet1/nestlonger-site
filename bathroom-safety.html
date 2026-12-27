@@ -555,6 +555,7 @@
           <li><label><input type="checkbox"> <span><strong>What is in the price?</strong> The old tub out, floor, walls, wiring and the <a href="#permits">permit</a>.</span></label></li>
           <li><label><input type="checkbox"> <span><strong>What does the warranty cover?</strong> Ask about the door seal by name.</span></label></li>
         </ol>
+        <p class="nl-post-note">What you tick stays in this tab until you close it.</p>
         <p>In Massachusetts a home improvement deposit can’t be more than <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">a third of the price, or the cost of special-order materials</a>, whichever is more. If your parent signs at home, they can <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter93/Section48">cancel in writing until midnight of the third business day</a>. <a href="contractors/">Look up the contractor</a> first.</p>
       </div>
     </div>
@@ -872,6 +873,7 @@
       var input = document.createElement('input');
       input.className = 'nl-input';
       input.id = 'nl-hero-zip';
+      input.setAttribute('data-nokeep', ''); // it goes along to the free plan
       input.inputMode = 'numeric';
       input.maxLength = 5;
       input.autocomplete = 'postal-code';
@@ -933,6 +935,7 @@
     })();
   </script>
   <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
+  <script defer src="assets/keep-typing.js?v=5aefbaccf9"></script>
   <script id="nl-menu">
     // Menu and footer groups (tools/sync-shared-links.py).
     (function () {

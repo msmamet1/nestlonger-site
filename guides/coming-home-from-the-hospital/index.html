@@ -655,9 +655,12 @@
       }
       if (s.date) {
         form.date.value = s.date;
-        ASKS.forEach(function (k) { form[k].checked = !!s[k]; });
         render();
       }
+      ASKS.forEach(function (k) {
+        form[k].checked = !!s[k];
+        form[k].addEventListener('change', function () { s[k] = form[k].checked; save(); }); // kept before the button too
+      });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var err = document.getElementById('nl-ch-err');
