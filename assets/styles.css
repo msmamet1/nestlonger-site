@@ -111,7 +111,7 @@ body { font-family: var(--nl-font-sans); background: var(--nl-linen); color: var
 a { color: var(--nl-sage); text-decoration: none; }
 
 /* Links in a sentence are underlined, so color is never the only sign. No weight of its own: a tile, card or button keeps its own. */
-:where(main) :where(p, li, dd, td, th, figcaption, .nl-step-body, .nl-approach-body, .nl-form-fine, .nl-faq-a) a:where(:not(.nl-btn, .nl-tile h3 a, .nl-privacy-toc a, .nl-choices a)) { text-decoration: underline;
+:where(main) :where(p, li, dd, td, th, figcaption, .nl-step-body, .nl-approach-body, .nl-form-fine, .nl-faq-a) a:where(:not(.nl-btn, .nl-tile h3 a, .nl-choices a)) { text-decoration: underline;
   text-underline-offset: 3px; text-decoration-thickness: 1px; }
 /* The number after a fact is small, so it takes room to press without moving its line. */
 sup { font-size: var(--nl-type-fine); line-height: 0; }
@@ -292,14 +292,6 @@ img { display: block; max-width: 100%; }
 
 /* ===== PRIVACY PAGE ===== */
 .nl-privacy-inner { max-width: 720px; margin: 0 auto; }
-.nl-privacy-toc { background: var(--nl-cream); border: var(--nl-border-thin); border-radius: var(--nl-radius-m);
-  padding: var(--nl-space-l) var(--nl-space-l); margin-bottom: var(--nl-space-xl); }
-.nl-privacy-toc-h { font-size: var(--nl-type-eyebrow); font-weight: 600; color: var(--nl-sage); margin-bottom: var(--nl-space-s); }
-.nl-privacy-toc ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--nl-space-s) var(--nl-space-l); }
-.nl-privacy-toc a { font-size: var(--nl-type-small); color: var(--nl-charcoal); display: grid; grid-template-columns: 24px 1fr;
-  gap: var(--nl-space-s); align-items: baseline; }
-.nl-privacy-toc a:hover { color: var(--nl-sage); }
-.nl-privacy-toc-num { font-family: var(--nl-font-serif); color: var(--nl-mid); font-size: var(--nl-type-fine); min-width: 20px; }
 
 .nl-privacy-section { margin-bottom: var(--nl-space-xl); }
 .nl-privacy-h2 { font-family: var(--nl-font-serif); font-weight: 600; font-size: var(--nl-type-h2); line-height: 1.15;
@@ -350,13 +342,7 @@ img { display: block; max-width: 100%; }
 .nl-closer-body { font-size: var(--nl-type-body); }
 .nl-closer-actions { margin-top: var(--nl-space-l); display: flex; gap: var(--nl-space-m); flex-wrap: wrap; }
 
-/* ===== 404 ===== */
-.nl-404 { padding: var(--nl-section-pad) var(--nl-page-pad); background: var(--nl-linen); min-height: 60vh; display: flex; align-items: center; }
-.nl-404-inner { max-width: 640px; margin: 0 auto; text-align: center; }
-.nl-404-num { font-family: var(--nl-font-serif); font-weight: 600; font-size: var(--nl-type-display); color: var(--nl-terracotta); line-height: 1;
-  letter-spacing: var(--nl-track-display); margin-bottom: var(--nl-space-m); }
-.nl-404-body { font-size: var(--nl-type-body); color: var(--nl-mid); line-height: 1.6; margin-bottom: var(--nl-space-l); max-width: 520px;
-  margin-left: auto; margin-right: auto; }
+/* Buttons on the answers our server gives to a form */
 .nl-404-actions { display: flex; gap: var(--nl-space-m); justify-content: center; flex-wrap: wrap; }
 
 /* ===== FORMS =====
@@ -430,7 +416,6 @@ img { display: block; max-width: 100%; }
 
 /* Confirmation page */
 .nl-thanks { text-align: center; }
-.nl-thanks-mark { font-family: var(--nl-font-serif); font-size: var(--nl-type-h1); color: var(--nl-sage); margin-bottom: var(--nl-space-s); }
 
 /* Sourced footnote under a hero stat block. */
 .nl-hero-note { margin-top: var(--nl-space-m); font-size: var(--nl-type-fine); line-height: 1.6; color: var(--nl-mid); max-width: 560px; }
@@ -518,7 +503,7 @@ div.nl-faq-a li::marker { color: var(--nl-sage); }
 .nl-privacy, .nl-blog { padding: var(--nl-space-3xl) var(--nl-page-pad); background: var(--nl-linen); }
 .nl-blog-inner { max-width: 720px; margin: 0 auto; }
 
-.nl-privacy-h1, .nl-404-h, .nl-form-h1, .nl-blog-h1 { font-family: var(--nl-font-serif); font-weight: 600; font-size: var(--nl-type-h1); line-height: 1.08;
+.nl-privacy-h1, .nl-form-h1, .nl-blog-h1 { font-family: var(--nl-font-serif); font-weight: 600; font-size: var(--nl-type-h1); line-height: 1.08;
   letter-spacing: var(--nl-track-h1); color: var(--nl-charcoal); margin-bottom: var(--nl-space-m); }
 .nl-blog-lede { font-size: var(--nl-type-lede); color: var(--nl-mid); line-height: 1.65; margin-bottom: var(--nl-space-xl); }
 /* A photograph between the lede and the list on /towns/. */
@@ -700,7 +685,6 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   .nl-hero { padding-left: var(--nl-space-l); padding-right: var(--nl-space-l); }
   .nl-hero-stats { grid-template-columns: 1fr 1fr 1fr; }
   .nl-hero-stat, .nl-hero-stat:last-child, .nl-hero-stat:nth-child(2) { padding: 0 var(--nl-space-s); }
-  .nl-privacy-toc ol { grid-template-columns: 1fr; }
   .nl-form-page { padding: var(--nl-space-xl) var(--nl-space-l) var(--nl-space-2xl); }
   .nl-blog { padding: var(--nl-space-xl) var(--nl-space-l) var(--nl-space-2xl); }
   .nl-field-row { grid-template-columns: 1fr; gap: 0; }
@@ -1399,6 +1383,41 @@ h1, h2, h3 { text-wrap: balance; }
 .nl-blog-inner > .nl-blog-h1 + .nl-post-meta { font-size: var(--nl-type-small); letter-spacing: 0; }
 .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede + p { margin-bottom: var(--nl-space-l); }
 .nl-blog-photo { margin-top: 0; }
+/* The same opening on a form, search, the missing page, privacy and the signed-out family page:
+   <div class="nl-top"> around the title and its one line, first in the column. */
+.nl-top { border-image: conic-gradient(var(--nl-sage) 0 0) fill 0 / 0 / 1px 100vmax 0 100vmax; background: var(--nl-sage);
+  margin-bottom: var(--nl-space-xl); padding: var(--nl-space-xl) 0; }
+.nl-top :is(.nl-form-h1, .nl-privacy-h1) { color: white; line-height: 1.1; margin-bottom: 0; }
+.nl-top :is(.nl-form-lede, .nl-privacy-meta) { color: var(--nl-sage-light); margin: var(--nl-space-m) 0 0; }
+.nl-top .nl-form-lede { font-size: var(--nl-type-lede); }
+.nl-top .nl-privacy-meta { font-size: var(--nl-type-small); }
+:is(.nl-form-page, .nl-search, .nl-privacy):has(.nl-top) { padding-top: 0; }
+.nl-search .nl-top ~ form > .nl-label:first-child { margin-top: 0; }
+/* What a post is about, as a line drawing from assets/kinds.svg */
+.nl-kind { grid-row: 1 / span 3; width: 88px; height: 88px; /* the drawing's own size, 56, and 16 round it */ padding: var(--nl-space-m); box-sizing: border-box;
+  border-radius: var(--nl-radius-l); background: var(--nl-sage-light); color: var(--nl-sage); }
+.nl-posts .nl-blog-item { display: grid; grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--nl-space-m); padding: var(--nl-space-m) 0; }
+.nl-posts .nl-blog-item:nth-child(even) .nl-kind { background: var(--nl-terracotta-light); }
+.nl-posts .nl-blog-item-meta { margin-bottom: var(--nl-space-xs); }
+.nl-posts .nl-blog-item-h { margin-bottom: 0; }
+.nl-posts .nl-blog-item-body { margin-top: var(--nl-space-xs); font-size: var(--nl-type-small); }
+@media (max-width: 699px) { .nl-posts .nl-blog-item-body { display: none; } }
+/* One card a model on the spec sheet lists */
+.nl-post-body .nl-models { list-style: none; margin: var(--nl-space-l) 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17em, 100%), 1fr)); gap: var(--nl-space-m); }
+.nl-post-body .nl-models > li { margin: 0; padding: var(--nl-space-m); border: var(--nl-border-thin); border-radius: var(--nl-radius-m); }
+.nl-post-body .nl-models-h { margin: 0; font-size: var(--nl-type-h3); }
+.nl-post-body .nl-models p { margin: 0; font-size: var(--nl-type-small); }
+.nl-models-by { color: var(--nl-mid); }
+.nl-models dl { margin: var(--nl-space-m) 0 var(--nl-space-s); display: grid; grid-template-columns: 1fr 1fr; gap: var(--nl-space-m); }
+.nl-models dt { font-size: var(--nl-type-fine); color: var(--nl-mid); }
+.nl-models dd { margin: 0; font-weight: 600; }
+.nl-models .nl-post-note { display: inline; margin: 0; padding: 0; border: 0; }
+/* One page to read next, after a form */
+.nl-tile-link { display: block; margin-top: var(--nl-space-m); padding: var(--nl-space-l); border-radius: var(--nl-radius-l); background: var(--nl-sage-light); color: var(--nl-charcoal); }
+.nl-tile-link strong { display: block; font-family: var(--nl-font-serif); font-size: var(--nl-type-h3); line-height: 1.25; }
+.nl-tile-link:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.nl-tile-link span { display: block; margin-top: var(--nl-space-s); font-size: var(--nl-type-small); }
+.nl-form-back { margin-top: var(--nl-space-l); }
 .nl-post-body { line-height: 1.65; }  /* one leading for reading text, as in steps and ledes */
 
 /* --- Sections --- */
@@ -1721,6 +1740,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .nl-checklist inpu
   .nl-nav .nl-wordmark::before { width: 18pt; height: 12.5pt; margin-right: 4pt; background-image: url(wordmark.svg);
     -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body > i[aria-hidden] { display: none !important; } /* reading marks: left in, they print blank pages */
+  .nl-top { border-image: none; background: none; padding: 0; }
+  .nl-top * { color: black !important; }
   .nl-form-page, .nl-start .nl-form-inner { padding: 0; max-width: none; }
   .nl-start-summary.is-folded { display: block; overflow: visible; }
   .nl-plan-steps li, .nl-plan-cta { break-inside: avoid; }

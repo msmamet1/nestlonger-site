@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bath" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30h40v6a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z"/><path d="M14 30V14a4 4 0 0 1 8 0M16 44v4M40 44v4M30 18h14"/></symbol>
+  <symbol id="stairs" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 46h10V36h10V26h10V16h10"/><path d="M8 30 38 4M12 27v10M22 18v10M32 9v10"/></symbol>
+  <symbol id="care" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h26v18a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z"/><path d="M38 25h3a5 5 0 0 1 0 14h-3M20 14c0-3 3-3 3-6M28 14c0-3 3-3 3-6"/></symbol>
+  <symbol id="tech" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="40" height="26" rx="3"/><path d="M28 38v8M20 46h16M20 25h5l3-6 3 12 3-6h2"/></symbol>
+  <symbol id="money" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18h22c4 4 6 8 6 14 0 9-6 14-17 14S11 41 11 32c0-6 2-10 6-14z"/><path d="M17 10h22v8H17zM11 32h34M24 24h8"/></symbol>
+  <symbol id="paper" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h20l8 8v32H14z"/><path d="M34 8v8h8M20 24h16M20 31h16M20 41c3-5 5 3 8-1s3 1 8 0"/></symbol>
+  <symbol id="home" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 27 28 10l20 17M13 23v24h30V23"/><path d="M23 47V34h10v13M37 17v-6h5v10"/></symbol>
+</svg>
