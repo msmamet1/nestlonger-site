@@ -5,6 +5,11 @@
   "saveAs": "va-form-10-10cg.pdf",
   "source": "https://www.va.gov/vaforms/medical/pdf/10-10CG.pdf",
   "read": "2026-12-27",
+  "called": "the VA’s caregiver form",
+  "todo": [
+    {"title": "Finish and sign the VA’s caregiver form", "detail": "Each person adds their Social Security number by pen, signs and dates their own part. Leave no box with a star empty."},
+    {"title": "Send in the VA’s caregiver form", "detail": "10-10CG Evidence Intake Center, PO Box 5154, Janesville, WI 53547-5154, or hand it to the caregiver team. Questions: 1-855-260-3274."}
+  ],
   "need": [
     {"box": "cv-first", "say": "Type the veteran’s first name."},
     {"box": "cv-last", "say": "Type the veteran’s last name."}

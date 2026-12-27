@@ -4,6 +4,7 @@
 //     return { tasks: [{ title: 'Call', detail: '', href: '../grab-bars.html', pro: 'handyman' }], people: [] }; } })
 // gives a button to put on the page, or null where the browser keeps nothing. A to-do can carry
 // phase ('now', 'next', 'later') and due ('2027-01-04'); without a phase the first two are now.
+// note is the line under the button, or false for none.
 // Two kinds of page need no script of their own: the to-do tools/build-family-todos.py writes
 // (data-family-todo) and the phone numbers on the town pages (data-family-town, data-family-list).
 (function () {
@@ -46,7 +47,7 @@
     if (o.note !== false) {
       var p = document.createElement('p');
       p.className = 'nl-start-note';
-      p.textContent = 'A private page your family shares. You pick which ones to keep.';
+      p.textContent = o.note || 'A private page your family shares. You pick which ones to keep.';
       box.appendChild(p);
     }
     return box;

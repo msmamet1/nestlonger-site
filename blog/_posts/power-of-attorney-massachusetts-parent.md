@@ -263,5 +263,6 @@ The document may be durable, but the sale also needs one that can be [acknowledg
 
 For forms, the state's Trial Court Law Libraries [ask you to contact them](https://www.mass.gov/info-details/massachusetts-legal-forms-for-subjects-m-p) for help finding one.
 
+<script src="../assets/family-add.js?v=0" defer></script>
 <script src="../assets/fill-form.js?v=0" defer></script>
 <script src="../assets/keep-typing.js?v=0" defer></script>

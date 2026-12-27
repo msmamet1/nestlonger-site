@@ -641,11 +641,12 @@
       function show() {
         var d = notice.value.trim().match(/^(\d{1,2})\D+(\d{1,2})\D+(\d{4})$/), day = d && new Date(+d[3], d[1] - 1, +d[2]);
         var good = day && day.getMonth() === d[1] - 1 && day <= new Date();
-        out.textContent = ''; late.hidden = true;
+        out.textContent = ''; late.hidden = true; out.removeAttribute('data-due');
         if (!good) return;
         day.setDate(day.getDate() + 120);
         var today = new Date(); today.setHours(0, 0, 0, 0);
         late.hidden = day >= today;
+        out.setAttribute('data-due', day.getFullYear() + '-' + ('0' + (day.getMonth() + 1)).slice(-2) + '-' + ('0' + day.getDate()).slice(-2));
         out.textContent = late.hidden
           ? 'No date in a box on yours? It should arrive by ' + day.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '. Mail it at least a week before.'
           : 'This may be late. Say why, and send it anyway.';
@@ -655,7 +656,8 @@
     })();
   </script>
   <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
-  <script defer src="../../assets/fill-form.js?v=2f46a00b68"></script>
+  <script defer src="../../assets/family-add.js?v=34dfbec2cf"></script>
+  <script defer src="../../assets/fill-form.js?v=83d1f44518"></script>
   <script defer src="../../assets/keep-typing.js?v=f079c3bbad"></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).

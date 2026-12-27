@@ -5,6 +5,12 @@
   "saveAs": "record-check-request.pdf",
   "source": "https://www.mass.gov/doc/home-health-aide-criminal-request-form/download",
   "read": "2026-12-27",
+  "called": "the record check form",
+  "todo": [
+    {"title": "Each person adds their part to the record check form", "detail": "The last six digits of their own Social Security number."},
+    {"title": "The applicant signs the record check form in front of a notary", "detail": "Page two."},
+    {"title": "Mail all five pages of the record check form", "detail": "To the CORI Unit. Questions: 617-660-4640."}
+  ],
   "need": [
     {"box": "rc-who", "say": "Choose who is asking."},
     {"box": "rc-first", "say": "Type the first name of the person asking."},

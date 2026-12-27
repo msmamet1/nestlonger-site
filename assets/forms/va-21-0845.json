@@ -5,6 +5,11 @@
   "saveAs": "va-form-21-0845.pdf",
   "source": "https://www.vba.va.gov/pubs/forms/VBA-21-0845-ARE.pdf",
   "read": "2026-12-27",
+  "called": "the VA’s helper form",
+  "todo": [
+    {"title": "Finish and sign the VA’s helper form", "detail": "The veteran adds their numbers and birth date by pen, chooses what can be shared and for how long, then signs and dates it."},
+    {"title": "Copy and mail the VA’s helper form", "detail": "Department of Veterans Affairs, Evidence Intake Center, PO Box 4444, Janesville, WI 53547-4444."}
+  ],
   "need": [
     { "box": "vet-first", "say": "Type the veteran’s first name first." },
     { "box": "vet-last", "say": "Type the veteran’s last name too." },

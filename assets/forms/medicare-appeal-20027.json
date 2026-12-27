@@ -5,6 +5,11 @@
   "saveAs": "medicare-appeal.pdf",
   "source": "https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms20027.pdf",
   "read": "2026-12-27",
+  "called": "Medicare’s appeal form",
+  "todo": [
+    {"title": "Add the Medicare number and the papers to the appeal", "detail": "A copy of the notice, and any papers you have. Keep a copy of everything."},
+    {"title": "Mail the Medicare appeal", "detail": "To the address on the notice. On a Medicare Summary Notice, that is on the last page.", "due": "ap-by"}
+  ],
   "need": [
     {"box": "ap-parent", "say": "Type your parent’s name first."},
     {"box": "ap-what", "say": "Type what Medicare turned down."},

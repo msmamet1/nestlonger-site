@@ -5,6 +5,11 @@
   "saveAs": "family-car-form-mvu-26.pdf",
   "source": "https://www.mass.gov/doc/form-mvu-26-affidavit-in-support-of-a-claim-for-exemption-from-sales-or-use-tax-for-a-motor-vehicle-transferred-within-a-family/download",
   "read": "2026-12-27",
+  "called": "the RMV’s family gift form",
+  "todo": [
+    {"title": "Sign the RMV’s family gift form", "detail": "The form has room for the new owner and the prior owner. The page says who has to sign."},
+    {"title": "Take the family gift form to the RMV with the title", "detail": "Look for blanks first. The form says to fill in every one."}
+  ],
   "need": [
     {"box": "mvu26-who", "say": "Choose who is giving the car, in the question above."},
     {"box": "mv-from", "say": "Type the name of the prior owner."},

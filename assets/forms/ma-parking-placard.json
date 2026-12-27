@@ -5,6 +5,12 @@
   "saveAs": "parking-placard-application.pdf",
   "source": "https://www.mass.gov/doc/application-for-disabled-parking/download",
   "read": "2026-12-27",
+  "called": "the parking placard form",
+  "todo": [
+    {"title": "Sign page one of the parking placard form", "detail": "Your parent signs and dates it, and adds their Social Security number, gender and email by pen."},
+    {"title": "Take page two of the placard form to the doctor", "detail": "The doctor fills in the rest of that page and signs it."},
+    {"title": "Mail the placard form within 30 days of the doctor’s signature", "detail": "Registry of Motor Vehicles, Attn: Medical Affairs, PO Box 55889, Boston, MA 02205-5889."}
+  ],
   "need": [
     {"box": "pk-first", "say": "Type your parent’s first name first."},
     {"box": "pk-last", "say": "Type your parent’s last name too."}

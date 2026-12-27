@@ -23,6 +23,10 @@
 // of one long line. "since" is the first year a date may have, and "old" what to say before it. "front" is a second PDF, such as a fax cover sheet, with its own "words"; its
 // pages go first in the same file.
 //
+// "todo" is what is left to do once the file is made: a title, a line of detail, "when", and "due", the
+// id of the element whose data-due holds a day. A button in the ready part hands them to the family
+// page (assets/family-add.js, loaded on the page too). They are our words, the same for everyone.
+//
 // data-fill="assets/forms/{which}.json" takes the form's name from the box called "which", for a
 // question that picks between two forms.
 //
@@ -282,6 +286,29 @@
       });
     }
 
+    // What is left to do, offered to the family page. Each to-do links back to this box.
+    function left(form) {
+      var old = ready.querySelector('.nl-fill-next'), near = root.closest('[id]'), today = new Date().toISOString().slice(0, 10);
+      if (old) old.remove();
+      if (!form.todo || !window.nlFamilyAdd) return;
+      var tasks = form.todo.filter(used).map(function (t) {
+        var day = t.due && document.getElementById(t.due).getAttribute('data-due');
+        return { title: t.title, detail: t.detail, href: location.pathname + (near ? '#' + near.id : ''), due: day && day >= today ? day : '' };
+      });
+      var offer = tasks.length && nlFamilyAdd.offer({
+        from: 'form-' + form.form, name: form.called, text: 'Put these on our family page',
+        note: 'A private page your family shares. You pick which ones to keep. The form itself is not saved there.',
+        items: function () { return { tasks: tasks }; }
+      });
+      if (!offer) return; // a browser that keeps nothing
+      var next = document.createElement('div'), first = document.createElement('p');
+      next.className = 'nl-fill-next';
+      first.textContent = 'Save or print the form first.';
+      next.appendChild(first);
+      next.appendChild(offer);
+      ready.appendChild(next);
+    }
+
     // Lines on the page that are for some answers only.
     function answer() {
       [].forEach.call(root.querySelectorAll('[data-fill-when]'), function (el) {
@@ -314,6 +341,7 @@
         try { shares = !!(navigator.canShare && navigator.canShare({ files: [made] })); } catch (e) { shares = false; }
         share.hidden = !shares;
         save.hidden = shares;
+        left(form);
         ready.hidden = false;
         ready.focus();
         if (window.gtag) gtag('event', 'form_made', { form: form.form });

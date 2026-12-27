@@ -5,6 +5,11 @@
   "saveAs": "va-form-10-0103.pdf",
   "source": "https://www.va.gov/vaforms/medical/pdf/10-0103-fill.pdf",
   "read": "2026-12-27",
+  "called": "the VA’s home changes form",
+  "todo": [
+    {"title": "Finish and sign the VA’s home changes form", "detail": "The veteran adds their Social Security number and VA file number by pen, then signs and dates it in ink."},
+    {"title": "Send the home changes form and the rest of the list to the VA", "detail": "The VA medical center where they get care."}
+  ],
   "need": [
     { "box": "vet-first", "say": "Type the veteran’s first name first." },
     { "box": "vet-last", "say": "Type the veteran’s last name too." }

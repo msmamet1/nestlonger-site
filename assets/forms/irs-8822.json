@@ -5,6 +5,12 @@
   "saveAs": "irs-form-8822.pdf",
   "source": "https://www.irs.gov/pub/irs-pdf/f8822.pdf",
   "read": "2026-12-27",
+  "called": "the IRS address form",
+  "todo": [
+    {"title": "Sign the IRS address form", "detail": "Your parent adds their Social Security number by pen, signs and dates it. A husband or wife named on it signs too."},
+    {"title": "Mail the IRS address form", "detail": "Department of the Treasury, Internal Revenue Service, Kansas City, MO 64999-0023.", "when": {"box": "ir-where", "is": ["yes"]}},
+    {"title": "Mail the IRS address form", "detail": "Page two of the form lists the address for the old state.", "when": {"box": "ir-where", "is": ["", "no"]}}
+  ],
   "need": [
     {"box": "ir-name", "say": "Type your parent’s name first."},
     {"box": "ir-old", "say": "Type the old address."},

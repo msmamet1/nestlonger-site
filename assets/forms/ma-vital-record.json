@@ -5,6 +5,12 @@
   "saveAs": "vital-record-request.pdf",
   "source": "https://www.mass.gov/doc/vital-records-mail-order-form-0/download",
   "read": "2026-12-27",
+  "called": "the certificate order form",
+  "todo": [
+    {"title": "Sign and date the certificate order form"},
+    {"title": "Copy your photo ID for the certificate order", "detail": "A driver’s license or passport, for example."},
+    {"title": "Mail the certificate order", "detail": "With the ID copy, a stamped envelope with your address, and the check to “The Commonwealth of Massachusetts”. To the Registry of Vital Records and Statistics, 150 Mt. Vernon St, 1st floor, Dorchester, MA 02125."}
+  ],
   "need": [
     {
       "box": "cr-b-first",

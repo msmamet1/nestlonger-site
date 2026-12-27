@@ -5,6 +5,12 @@
   "saveAs": "massachusetts-health-care-proxy.pdf",
   "source": "https://www.mass.gov/doc/download-the-massachusetts-healthcare-proxy-form/download",
   "read": "2026-12-27",
+  "called": "the health care proxy form",
+  "todo": [
+    {"title": "Pick a day to sign the health care proxy, with two adult witnesses", "detail": "Neither witness can be the agent or the second person."},
+    {"title": "Give a copy of the proxy to the agent"},
+    {"title": "Take a copy of the proxy to the doctor"}
+  ],
   "need": [
     {
       "box": "parent",

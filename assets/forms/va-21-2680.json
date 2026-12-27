@@ -5,6 +5,12 @@
   "saveAs": "va-form-21-2680.pdf",
   "source": "https://www.vba.va.gov/pubs/forms/VBA-21-2680-ARE.pdf",
   "read": "2026-12-27",
+  "called": "the VA’s exam form",
+  "todo": [
+    {"title": "Finish and sign the VA’s exam form", "detail": "Mark one benefit in section three. Add the Social Security numbers by pen. The person the claim is for signs and dates section five."},
+    {"title": "Take the exam form to the doctor", "detail": "A doctor, a physician assistant or an advanced practice registered nurse fills it in from section six on."},
+    {"title": "Send the exam form to the VA", "detail": "Online, by mail or at a VA regional office."}
+  ],
   "need": [
     {"box": "aa-first", "say": "Type the veteran’s first name."},
     {"box": "aa-last", "say": "Type the veteran’s last name."},

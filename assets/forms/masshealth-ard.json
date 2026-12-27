@@ -5,6 +5,14 @@
   "saveAs": "masshealth-helper-form.pdf",
   "source": "https://www.mass.gov/doc/authorized-representative-designation-form-1/download",
   "read": "2026-12-27",
+  "called": "the MassHealth helper form",
+  "todo": [
+    {"title": "Finish and sign the MassHealth helper form", "detail": "Add your parent’s MassHealth number, or the last four digits of their Social Security number, by pen. Your parent signs Part A of Section 1. The helper signs Part B1.", "when": {"box": "sign", "is": ["yes"]}},
+    {"title": "Finish and sign the MassHealth helper form", "detail": "Add your parent’s MassHealth number, or the last four digits of their Social Security number, by pen. The helper signs Section 2.", "when": {"box": "sign", "is": ["nobody"]}},
+    {"title": "Finish and sign the MassHealth helper form", "detail": "Add your parent’s MassHealth number, or the last four digits of their Social Security number, by pen. The helper signs Section 3 and adds a copy of the legal paper.", "when": {"box": "sign", "is": ["papers"]}},
+    {"title": "Send the MassHealth helper form with the application", "detail": "Central Processing Unit, P.O. Box 290794, Charlestown, MA 02129, or fax (617) 887-8799.", "when": {"box": "stage", "is": ["applying"]}},
+    {"title": "Send the MassHealth helper form", "detail": "Health Insurance Processing Center, PO Box 4405, Taunton, MA 02780, or fax (857) 323-8300.", "when": {"box": "stage", "is": ["has"]}}
+  ],
   "need": [
     {"box": "sign", "say": "Choose who can sign."},
     {"box": "stage", "say": "Choose where your parent is with MassHealth."},

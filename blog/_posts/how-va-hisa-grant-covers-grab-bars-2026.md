@@ -415,5 +415,6 @@ No. The Specially Adapted Housing and Special Home Adaptation grants are for [ce
 
 Not a veteran, or want to see everything at once? [Paying for it](../paying-for-it.html) lists the other programs.
 
+<script src="../assets/family-add.js?v=0" defer></script>
 <script src="../assets/fill-form.js?v=0" defer></script>
 <script src="../assets/keep-typing.js?v=0" defer></script>

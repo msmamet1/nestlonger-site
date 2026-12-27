@@ -5,6 +5,12 @@
   "saveAs": "car-tax-refund-126-mve.pdf",
   "source": "https://www.mass.gov/doc/motor-vehicle-excise-abatement-application-gl-c-60a-short-state-tax-form-126-mve/download",
   "read": "2026-12-27",
+  "called": "the car tax form",
+  "todo": [
+    {"title": "Sign the car tax form", "detail": "Whoever is on the bill signs and dates it, by pen."},
+    {"title": "Copy the papers that go with the car tax form", "detail": "Keep the originals."},
+    {"title": "Send the car tax form to the town’s Board of Assessors", "detail": "The town that sent the bill."}
+  ],
   "need": [
     {"box": "ex-town", "say": "Type the city or town that sent the bill."},
     {"box": "ex-name", "say": "Type the name on the bill."},

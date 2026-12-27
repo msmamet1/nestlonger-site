@@ -5,6 +5,11 @@
   "saveAs": "medicare-appeal-helper-form.pdf",
   "source": "https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms1696.pdf",
   "read": "2026-12-27",
+  "called": "Medicare’s representative form",
+  "todo": [
+    {"title": "Both sign Medicare’s representative form", "detail": "Your parent adds their Medicare number and signs Section 1. The helper signs Section 2."},
+    {"title": "Send in Medicare’s representative form", "detail": "Original Medicare: the address on the Medicare Summary Notice. A Medicare Advantage or drug plan: ask its member services."}
+  ],
   "need": [
     {"box": "med-first", "say": "Type your parent’s first name."},
     {"box": "med-last", "say": "Type your parent’s last name."},
