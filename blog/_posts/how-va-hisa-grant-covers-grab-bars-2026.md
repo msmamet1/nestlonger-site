@@ -176,7 +176,7 @@ The [rule](https://www.law.cornell.edu/cfr/text/38/17.3120) asks for five things
 
 **Wait for the approval letter.** The directive lets a VA office pay for work done without approval only in [narrow cases](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739). If the work is already finished, call Prosthetics now: one of those cases turns on filing within 30 days of completion.
 
-## What would be left to pay {#what-is-left}
+## Work out what the grant leaves you to pay {#what-is-left}
 
 Use the limit you found above. If your parent has had HISA money before, it comes off, because the limit is for life.
 
@@ -321,7 +321,7 @@ The rules set four deadlines. Three are the VA’s. One is yours.
 
 If the answer is no, the letter must [say why and how to appeal](https://www.law.cornell.edu/cfr/text/38/17.3126).
 
-## In Massachusetts {#massachusetts}
+## In Massachusetts, ask VA Prosthetics about HISA {#massachusetts}
 
 **Who to call.** Ask for the Prosthetics office and say “HISA.”
 

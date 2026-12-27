@@ -190,7 +190,7 @@ Several who waited longer were still happy. But if it’s the only bathroom in t
 
 Ordering takes longer than fitting. ConsumerAffairs says measuring, ordering and permits [can take weeks](https://www.consumeraffairs.com/homeowners/bathwraps.html). In Massachusetts the town’s plumbing inspector [may also want to see the pipes](https://www.mass.gov/doc/248-cmr-300/download) before the walls are closed, so ask how that fits into one day. Our [tub to shower guide](tub-to-shower-conversion-massachusetts.html#permits) has the steps in order.
 
-## What the warranty really covers {#warranty}
+## The warranty covers parts, not labor {#warranty}
 
 This is where the sales page and the paperwork part ways.
 
@@ -244,7 +244,7 @@ That depends on what you choose, not on the brand. Ask for each of these by name
 
 Our [bathroom measurements](../bathroom-measurements/) page has the rest of the sizes to write down before anyone visits.
 
-## If your parent signs at home {#sign}
+## Signed at home: three business days to cancel {#sign}
 
 A Michigan reviewer reported a quote of $30,590 for a jetted tub, with [$3,569 off for signing that day](https://www.consumeraffairs.com/homeowners/bathwraps.html). Jacuzzi’s own site says the price is [valid for a full year](https://www.jacuzzi.com/en-us/one-day-bath-remodel.html). So there is no need to decide at the kitchen table. Ask the dealer to write the year on the quote.
 
@@ -259,7 +259,7 @@ This is what the statutes say, not legal advice.
 
 **Use your phone number, not your parent’s.** Asking for a quote on Jacuzzi’s site [agrees to sales calls and texts](https://www.jacuzzi.com/en-us/one-day-bath-remodel.html), including from an automatic dialer.
 
-## Who it suits, and who should skip it {#skip}
+## Who a Jacuzzi remodel suits, and who it doesn’t {#skip}
 
 We judged it on four things: how well it fits an older parent’s needs, the total price, the time without a bathroom, and what is promised in writing.
 
@@ -274,7 +274,7 @@ We judged it on four things: how well it fits an older parent’s needs, the tot
 
 Say your mother lives in Scituate and has started lifting her leg over the tub with both hands. The bathroom is sound and she plans to stay. Get this quote, and one each from a local plumber and a bath remodeler for the same shower. If the totals are close, choose the one with the best written labor guarantee.
 
-## Before you agree to anything
+## Get these in writing before you agree
 
 <ul class="nl-checklist" id="jbr-list">
   <li><label><input type="checkbox"> <span>One total price in writing, with each bar, seat and door listed.</span></label></li>

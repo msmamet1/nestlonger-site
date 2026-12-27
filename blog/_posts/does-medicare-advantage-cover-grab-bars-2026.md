@@ -51,17 +51,17 @@ Medicare Advantage plans (Part C) can offer extra benefits Original Medicare doe
 
 But SSBCI is not offered to everyone on the plan. It can go only to an enrollee the plan has documented as chronically ill. The federal definition requires <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.102">all three of a life-threatening or function-limiting chronic condition, a high risk of hospitalization or other adverse outcomes, and a need for intensive care coordination</a> (42 CFR 422.102(f)(1)). One chronic condition on its own does not qualify a member; the plan has to establish all three.
 
-## What changed for 2026 {#changed}
+## In 2026, plans have to show more evidence {#changed}
 
 For the 2026 plan year, CMS tightened this. Its <a href="https://www.cms.gov/newsroom/fact-sheets/contract-year-2026-policy-and-technical-changes-medicare-advantage-program-medicare-prescription-final">Contract Year 2026 final rule codified a list of items that may not be offered as SSBCI</a>, such as non-healthy food, alcohol, tobacco, and life insurance (Centers for Medicare & Medicaid Services, CMS-4208-F). Home safety modifications are not on that banned list. What the rule does is raise the bar for evidence. A plan offering a benefit as SSBCI must be able to <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.102">demonstrate through a written bibliography of acceptable evidence that the item has a reasonable expectation of improving or maintaining health or overall function</a>. CMS reviews those offerings each year (42 CFR 422.102(f)(3)).
 
 The practical translation for a family: a grab-bar benefit is allowed under these rules, but it is not guaranteed to exist on any given plan. A plan that offers it can attach conditions to it.
 
-## What changed for 2027 {#changed-2027}
+## For 2027, plans must post their eligibility rules {#changed-2027}
 
 For the 2027 plan year, two things got clearer. CMS's <a href="https://www.cms.gov/newsroom/fact-sheets/contract-year-2027-medicare-advantage-part-d-final-rule">2027 final rule fact sheet, dated April 2, 2026</a>, says plans must publicly post the eligibility criteria they set for these benefits. And the regulation now says that having the conditions alone <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.102">"is not sufficient"</a>: the plan has to show, from health assessments, claims or something similar, that a member meets all three tests (42 CFR 422.102(f)(1)(i)(C)).
 
-## How to actually check your parent's plan {#check-the-plan}
+## Check your parent's plan in its own documents {#check-the-plan}
 
 Here is the part no coverage article gives you. The same federal rule requires a plan to <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.102">list the written policies and objective criteria for each SSBCI on its public-facing website</a> (42 CFR 422.102(f)(4)). So you do not have to guess.
 
@@ -72,7 +72,7 @@ Here is the part no coverage article gives you. The same federal rule requires a
 
 If the plan does not offer it, that is a real answer too, and it tells you to look at the options below rather than spend weeks on an appeal that cannot succeed.
 
-## In Massachusetts, there is a fallback that does not depend on the plan {#massachusetts}
+## Massachusetts has a zero-interest loan for home changes {#massachusetts}
 
 If your parent is in Massachusetts and their Medicare Advantage plan does not cover the modification, the state runs its own program that can. MassAbility's Home Modification Loan Program provides <a href="https://www.mass.gov/home-modification-loan-program-hmlp">a zero-interest, deferred-payment loan for home modifications that can include bathroom and kitchen upgrades, ramps, and stair-lifts</a> (Mass.gov, Home Modification Loan Program). A household member who is over 60 or has a disability may qualify, with documentation of need and income-based limits, and the loan is not repaid until the home is sold or transferred.
 

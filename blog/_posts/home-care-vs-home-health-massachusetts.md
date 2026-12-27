@@ -56,7 +56,7 @@ Home health is skilled nursing or therapy at home that a doctor orders and a nur
 - Next: answer the two questions below, then use the checklist when you call agencies.
 </aside>
 
-## The difference, in the words of the law {#difference}
+## By law, home care doesn't include home health {#difference}
 
 The clearest line between the two is in the 2026 home care law itself. [Chapter 180](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180) defines home care services as "supportive services provided to an individual in their residence to enable such individual to remain in their residence safely and comfortably". It then lists what it does not include: hospice, home health services from an agency licensed under chapter 111, section 51K, the MassHealth Personal Care Attendant program and MassHealth Adult Foster Care. Home health is not a bigger version of home care. It is a different service, run under a different law.
 
@@ -85,7 +85,7 @@ So the first question for your family is not which agency, but which kind of hel
   </div>
 </form>
 
-## Side by side {#side-by-side}
+## Home health and home care, side by side {#side-by-side}
 
 <figure class="nl-post-figure">
   <p class="nl-post-figure-title">Home health and home care in Massachusetts, December 2026</p>
@@ -118,7 +118,7 @@ Those rules are also why a certified agency's aides are trained to a known stand
 
 And they give your family paperwork to hold the agency to. [42 CFR 484.50](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.50) says a certified agency must give written notice at the first evaluation visit and before care starts. It covers your parent's rights and the agency's transfer and discharge policies, with the administrator's name and phone number for complaints. Your parent also has the right to be told, orally and in writing, what payment to expect from Medicare, Medicaid or other federal programs, and what charges they may have to pay before care begins.
 
-## What the 2026 home care law changes {#new-law}
+## The 2026 law makes home care agencies get licensed {#new-law}
 
 Before this law, the Governor's office said, the home care industry was [operating without a statewide licensing system](https://www.mass.gov/news/governor-healey-signs-bill-strengthening-safety-quality-and-oversight-of-home-care). [Chapter 180 of the Acts of 2026](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180) asks for a license from the Executive Office of Health and Human Services. Without one, no one may operate a home care agency, provide home care services, or use the words "home care" to describe its services. A license lasts [3 years](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180), and the office can fine an agency that fails to comply [up to $500 a day](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180).
 
@@ -173,7 +173,7 @@ Home health has the opposite gap. The license is in the statute. [Section 51K](h
 
 Until the two agree, the working check for home health is Medicare certification on [Care Compare](https://www.medicare.gov/care-compare/?providerType=HomeHealth), and the question to ask is whether the agency holds a Department of Public Health license as well.
 
-## A South Shore example
+## An example: both kinds after a hip repair
 
 Say your mother lives alone in Weymouth and comes home from the hospital after a hip repair. The surgeon orders physical therapy at home, so a home health agency sends a therapist and, for a few weeks, an aide. That agency gives her the written notice of rights and charges at the first visit. Meanwhile she cannot get in and out of the shower alone, and the therapy plan does not include someone there every morning. That is home care, and you are hiring it yourself. When the therapy ends, the home care may not. Ask the home care agency now what it holds, put the rate and total cost in writing, and make sure both agencies know about each other.
 

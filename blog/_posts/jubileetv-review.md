@@ -220,7 +220,7 @@ Your parent’s yes does not speak for a home health aide, a visiting friend or 
 This is what the statute says, not legal advice. If a parent cannot agree because of dementia, ask an attorney before you turn it on.
 {: .nl-post-note }
 
-## What testers found {#testers}
+## WIRED and CNET each gave JubileeTV a 7 {#testers}
 
 Both of these reviewers used the product, which we did not.
 
@@ -229,7 +229,7 @@ Both of these reviewers used the product, which we did not.
 
 Both had trouble balancing the box on top of a thin TV. Measure yours, and plan to do the setup yourself.
 
-## Who it suits, and who should skip it {#who-it-suits}
+## Who JubileeTV suits, and who should skip it {#who-it-suits}
 
 We judged it on four things: what it asks of the parent, what the family can fix from away, the three-year cost, and how plainly it handles privacy.
 
@@ -244,7 +244,7 @@ We judged it on four things: what it asks of the parent, what the family can fix
 
 Say your father lives in Hingham and watches the Bruins on an Xfinity box. Twice a week he lands on the wrong input, and you drive over from Quincy. That is the job this product is built for. If he already gets along fine and you mostly want to see his face, try a tablet or phone he owns first.
 
-## Before you order
+## Before you order JubileeTV, get your parent’s yes
 
 <ul class="nl-checklist" id="jtv-list">
   <li><label><input type="checkbox"> <span>Your parent has said yes to a camera and microphone on the TV.</span></label></li>

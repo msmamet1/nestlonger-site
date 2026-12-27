@@ -53,7 +53,7 @@ The Frail Elder Waiver is a MassHealth program for a parent [60 or older](https:
 - Next: answer the three questions below, then call the local Aging Services Access Point for the clinical assessment.
 </aside>
 
-## What the Frail Elder Waiver is {#what}
+## The Frail Elder Waiver offers services at home {#what}
 
 A waiver is a MassHealth program that offers services at home to people who would otherwise need a facility. The state calls this one a [Home- and Community-Based Services waiver](https://www.mass.gov/info-details/frail-elder-waiver-information-for-applicants-and-participants) for people 60 and older "who meet the level of care for a nursing facility but prefer to remain in the community."
 
@@ -61,7 +61,7 @@ Every participant works with a case manager on a Comprehensive Service Plan: you
 
 The list is what the waiver offers, not what your parent will get. Services follow the approved plan, and [MassHealth cannot pay for waiver services delivered before that plan is developed and approved](https://www.mass.gov/info-details/frail-elder-waiver-information-for-applicants-and-participants).
 
-## Who qualifies in 2027 {#who-qualifies}
+## Who qualifies for the Frail Elder Waiver in 2027 {#who-qualifies}
 
 The state's page and the regulation behind it, [130 CMR 519.007(B)](https://www.mass.gov/regulations/130-CMR-519000-masshealth-coverage-types), set the tests. Your parent must:
 
@@ -155,7 +155,7 @@ The state names [23 Aging Services Access Points](https://www.mass.gov/info-deta
 
 Say your dad lives in Weymouth with your mom, and since his fall last winter he needs help to bathe and dress. His own Social Security and pension come to more than the regular [$1,330](https://www.mass.gov/doc/2026-masshealth-income-standards-and-federal-poverty-guidelines-0/download) single line but under the waiver's 2027 line of [$3,087](https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf), and your mom's pension does not count toward his. You call the ASAP that serves Weymouth, ask for a Frail Elder Waiver clinical assessment, and file the MassHealth application at the same time, because the waiver does not reach back to the weeks before the plan is approved.
 
-## How to apply {#apply}
+## How to apply for the Frail Elder Waiver {#apply}
 
 The state gives [two ways to start](https://www.mass.gov/info-details/frail-elder-waiver-information-for-applicants-and-participants): contact the local ASAP to request a clinical eligibility assessment, or complete and mail the waiver application to the local ASAP. Financial eligibility is decided by MassHealth itself, and the ASAP or MassHealth Customer Service can help with the MassHealth application.
 

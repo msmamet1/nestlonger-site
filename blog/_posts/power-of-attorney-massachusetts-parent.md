@@ -196,13 +196,13 @@ The law gives you three things to bring to that conversation:
 
 A simpler step comes first. While your parent is well, take the document to their bank together and ask whether anything is missing.
 
-## A South Shore example
+## An example: signed, but not enough to sell
 
 Say your mother lives in Scituate and names you in a durable power of attorney. She signs it at the kitchen table with no notary. Two years later she has dementia and needs to move, and you want to sell the house.
 
 The document may be durable, but the sale also needs one that can be [acknowledged and recorded](https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183/Section32), and she may no longer be able to sign a new one. That can leave you asking the court for a [conservator](https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-401). A notary at the first signing would have avoided that question. Her Social Security still takes its own application either way.
 
-## Before your parent signs {#before-signing}
+## Before your parent signs, check the durable wording {#before-signing}
 
 <ul class="nl-checklist" id="poa-list">
   <li><label><input type="checkbox"> <span>The document names the attorney in fact, and a backup if your parent wants one.</span></label></li>

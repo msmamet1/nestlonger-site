@@ -27,7 +27,7 @@ Grab bars solve the immediate risk. The next question is bigger: can your parent
 
 One answer is a second unit on the property - a backyard cottage or an in-law conversion, so a parent can live independently but nearby. That option changed recently: <a href="massachusetts-adu-rules-2026.html">Massachusetts now requires towns to allow a qualifying accessory dwelling unit by right</a>, which removed the permitting barrier that used to kill these projects. If that is the direction, the next question is money, and the state built two programs for it: <a href="how-to-finance-an-adu-massachusetts-2026.html">how to finance an ADU in Massachusetts</a>.
 
-## The order that actually works
+## Fix the fall risk first, then have the talk
 
 The mistake is treating these as one overwhelming project. They are a sequence, and only the first one is urgent:
 
@@ -38,6 +38,6 @@ The mistake is treating these as one overwhelming project. They are a sequence, 
 
 Steps one and two are the year's work. Steps three and four only happen if the house genuinely does not work, and they are not the emergency the first fall makes them feel like - if you have already handled the bathroom.
 
-## Where each decision leads
+## The answers depend on your plan, lot and town
 
 None of this is a project you do alone, and none of it has a generic answer. The grab-bar coverage question turns on your parent's specific plan. The ADU question turns on your specific lot and town. If you want the specific answer for your situation rather than the general one, that is what we do: <a href="../grab-bars.html">start with the bathroom</a>, or <a href="../adus.html">look at a unit on the property</a>.

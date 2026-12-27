@@ -206,20 +206,20 @@ So fill from a current list, not from memory. Our [medicine list](../guides/medi
 
 Partly. A [2025 review of 25 studies](https://pmc.ncbi.nlm.nih.gov/articles/PMC12188797/) of older adults living at home found moderate evidence that dispensers improved blood pressure and blood sugar control. It found only limited evidence on hospital or emergency visits, and said strong evidence of a benefit on any outcome is lacking.
 
-## In Massachusetts, ask about this before you buy {#massachusetts}
+## Ask the state’s Home Care Program before you buy {#massachusetts}
 
 The state’s Home Care Program has a name for this machine. Its [regulation, 651 CMR 3.02](https://www.mass.gov/doc/651-cmr-3-home-care-program/download), lists a “Medication Dispensing System” among the program’s services: an automated dispenser that gives out pills at the right times with a sound or a light. It lists home delivery of pre-packaged medicines too.
 
 That doesn’t mean your parent will get one. The [program’s page](https://www.mass.gov/info-details/home-care-program), read December 26, 2026, says services depend on assessed need and the cost depends on income. So call before you spend $300. The number is MassOptions, <a href="tel:+18002434636" style="white-space:nowrap">1-800-243-4636</a>, Monday to Friday, 9 to 5. Ask: “Is a medication dispensing system something you could assess my parent for?” Our page on [in-home care](../in-home-care.html) explains how the local agencies work.
 
-## Who should skip it {#skip}
+## Who should skip a pill dispenser {#skip}
 
 - **They no longer know what the pills are for, or refuse them.** That needs a person at dose time. See [hiring a caregiver](../guides/hiring-a-caregiver/).
 - **They take one or two pills and rarely miss.** A weekly box costs less and is easier to check.
 - **They are out at dose time.** MedlinePlus notes that these machines [don’t let you take a dose along](https://medlineplus.gov/ency/patientinstructions/000600.htm).
 - **You mostly want to look in on them.** Our [JubileeTV review](jubileetv-review.html) covers a video option. If nights are the worry, see [bed and chair alarms](bed-and-chair-alarms-for-a-parent.html).
 
-## Before the first dose
+## Practice with your parent before the first dose
 
 <ul class="nl-checklist" id="apd-list">
   <li><label><input type="checkbox"> <span>The pharmacist has gone over the full list and said which pills can go in.</span></label></li>

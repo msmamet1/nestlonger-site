@@ -45,7 +45,7 @@ That last line is the one to hold an installer to. It names the fastener, the mo
 
 The same standard also says where bars go. Beside a toilet, it calls for <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/">a side wall bar 42 inches long minimum, located 12 inches maximum from the rear wall</a> (section 604.5.1), plus one on the rear wall. In a tub or shower, sections 607.4 and 608.3 set out the walls that get bars. A home bathroom does not have to match a public restroom, and your parent's own needs come first, but if an installer proposes a layout, ask how it compares to these.
 
-## What to ask before anyone drills
+## Ask five questions before anyone drills
 
 Five questions to ask. Ask them of anyone you are considering, and get the answers in writing.
 
@@ -77,7 +77,7 @@ The same chapter sets up a Residential Contractor's Guaranty Fund and defines wh
 
 A job under $1,000 does not trigger the written-contract requirement. It is still worth getting the scope, the heights and the anchoring in writing, because those are what you will check when the work is done.
 
-## Checking the work when it is done
+## Measure the bars before you pay the last bill
 
 Bring a tape measure. Measure from the floor to the top of each horizontal bar and confirm it is between 33 and 36 inches. Check the bar diameter and that the gap to the wall is 1 1/2 inches. Then pull on each bar, hard, in every direction. It should not flex, shift or click. If it moves at all, it is not done, and under section 2 the final payment is not due until the work is completed to the satisfaction of both sides.
 

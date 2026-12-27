@@ -29,19 +29,19 @@ faq:
 
 Massachusetts now has two state loan programs built specifically for adding an <a href="../adus.html">accessory dwelling unit</a>, and which one fits depends on who the unit is for. If you are building it so an aging parent can live on your property, one of them lends at zero interest. If you are building a larger detached unit, the other lends far more. The answer is one, the other, or both stacked.
 
-## The MassHousing ADU loan: the larger option
+## MassHousing lends up to $250,000 for a detached ADU
 
 MassHousing, the state's housing finance agency, runs the Accessory Dwelling Unit Loan Program. It offers income-eligible homeowners <a href="https://www.masshousing.com/en/home-ownership/homeowners/adu">"loans of up to $250,000 for detached ADUs, and up to $150,000 for attached ADUs"</a> (MassHousing). The structure is the clever part: it <a href="https://www.masshousing.com/en/home-ownership/homeowners/adu">combines an amortizing, interest-bearing loan with additional zero-interest, deferred-repayment financing</a>, which lowers the effective rate and lets a homeowner borrow more than a standard home-equity product would allow.
 
 The conditions are specific. You have to own and occupy a single-family home as your primary residence, meet income guidelines that vary by location, and the money can only go to ADU construction. One requirement drives the whole timeline: you must <a href="https://www.masshousing.com/en/home-ownership/homeowners/adu">have all plans, permits, and pre-development materials in hand and be ready to move forward with construction</a> before you apply, and a project started before closing is not eligible. The loans run through a network of participating lenders across the state, including ones serving Plymouth County and the South Shore.
 
-## The Home Modification Loan Program: the aging-parent option
+## The Home Modification Loan Program charges no interest
 
 If the reason for the ADU is that an older or disabled family member needs to live on the property, look at the Home Modification Loan Program first, because it is cheaper money for exactly this case. MassAbility's HMLP provides <a href="https://www.mass.gov/home-modification-loan-program-hmlp">a zero-interest, deferred-payment loan for modifications that can include accessory dwelling units</a>, alongside bathroom and kitchen upgrades and ramps (Mass.gov, Home Modification Loan Program). According to CEDAC, which administers the program, it offers <a href="https://cedac.org/hmlp/">loans up to $50,000 for property owners at 0% interest with no monthly payments, repaid when the property is sold or transferred</a>. Eligibility turns on a household member who is over 60 or has a disability, documentation of need, and income limits.
 
 The trade-off between the two is straightforward. HMLP is the better money - zero interest, no payments - but it caps at $50,000 and requires the disability-or-age basis. The MassHousing loan carries a market interest rate but reaches up to $250,000 and does not require anyone in the household to be older or disabled.
 
-## How the two fit together
+## Use the zero-interest loan first, then MassHousing
 
 For a family building an ADU so a parent can age in place, the sequence looks like this. If the whole project fits inside $50,000, HMLP alone may cover it at zero interest. If it is a larger detached build, HMLP can cover the first $50,000 on the best possible terms and the MassHousing loan can cover the rest, or the MassHousing loan can carry the whole thing if the HMLP eligibility basis does not apply.
 

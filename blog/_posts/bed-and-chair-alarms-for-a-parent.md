@@ -195,7 +195,7 @@ Not that anyone has shown. The best evidence we found comes from hospitals, not 
 
 That guidance also names a harm that is easy to miss. A resident who can hear the alarm may become afraid to move, and it lists lost sleep, incontinence and agitation among the possible results. For that person, it says, the alarm may work as a restraint. That is why our first pick is silent in the bedroom.
 
-## What two Massachusetts nursing homes did instead {#massachusetts}
+## Two Massachusetts nursing homes moved away from bed alarms {#massachusetts}
 
 The Hebrew Rehabilitation Center in Roslindale and NewBridge on the Charles in Dedham began moving away from bed and wheelchair alarms in 2013. Staff checked in on residents through the day and asked what they needed. Falls did not become more frequent, according to a [2015 account by PHI](https://www.phinational.org/massachusetts-long-term-care-facilities-eliminate-alarms/), a care workforce group, citing the Boston Globe.
 
@@ -208,7 +208,7 @@ You can borrow the idea at home. Write down when your parent gets up for a week.
 
 **Before you buy, ask about borrowing.** MassAbility, the state disability agency, lends assistive equipment [free for up to four weeks](https://www.mass.gov/info-details/assistive-technology-available-inventory-and-resources) through centers in Boston, Worcester and Pittsfield. We could not confirm that a bed alarm is in stock, so call first.
 
-## Who should skip it {#skip}
+## Who should skip a bed alarm {#skip}
 
 - **Your parent lives alone.** These pagers do not call a phone.
 - **They are steady and only going to the bathroom.** You would both lose sleep for nothing.
@@ -218,7 +218,7 @@ You can borrow the idea at home. Write down when your parent gets up for a week.
 
 Say your mother lives with you in Weymouth and broke a hip in October. She forgets she needs the walker and stands up on her own. You sleep across the hall. A silent pad and a vibrating pager give you a chance to be beside her before she stands. That is the case for buying one.
 
-## Before the first night
+## Test the pager and pad before the first night
 
 <ul class="nl-checklist" id="bca-list">
   <li><label><input type="checkbox"> <span>Your parent knows the pad is there and what it is for.</span></label></li>

@@ -90,7 +90,7 @@ Massachusetts treats the first one differently from the other two, and that diff
   </div>
 </form>
 
-## What Massachusetts law says, side by side {#law}
+## Massachusetts law says home stair lifts aren't elevators {#law}
 
 Chapter 143 of the General Laws runs the state's elevator system. [Section 62](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter143/Section62) says the word elevator includes "wheelchair lifts" and other associated devices, "except stair lifts located and installed in residential homes". [Section 71E](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter143/Section71E) repeats the exception for "inclined stair lifts located and installed in residential homes" and adds limited use elevators, which it defines as passenger elevators with a capacity of no more than [1,400 pounds and travel of no more than 25 feet](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter143/Section71E), to the list of what counts.
 
@@ -121,7 +121,7 @@ For a wheelchair lift or home elevator, the paperwork starts before the work. Se
 
 One gray zone is worth asking about in writing. Some quotes are for a platform that carries a wheelchair along the stairs on a rail. Chapter 143 does not name that equipment. Ask the installer whether the state treats it as a wheelchair lift, which needs approval, or a stair lift, which does not, and ask them to put the answer in the contract.
 
-## The two paths, start to finish {#steps}
+## A home stair lift needs no state inspection {#steps}
 
 <figure class="nl-post-figure">
   <p class="nl-post-figure-title">From quote to first ride, by type of lift</p>
@@ -215,7 +215,7 @@ Before you ring, write down the model and serial number, where on the stairs it 
 
 **Plan for next time.** Decide where your parent sleeps if it's out for two days, and keep a phone upstairs. The same maker suggests a service visit once a year.
 
-## Paying for it: two programs to check {#paying}
+## Two programs to check for stair lift costs {#paying}
 
 Each program decides who qualifies under its own rules for the current year. We list what each one says about stairs; we never promise that one will pay.
 

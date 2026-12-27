@@ -98,7 +98,7 @@ Start with a tape measure. Two numbers matter: how long the tub space is from wa
   </div>
 </form>
 
-## The sizes side by side {#sizes}
+## The smallest legal shower is 32 by 32 inches {#sizes}
 
 The Massachusetts code sets the smallest shower anyone may build. The ADA standards set accessible sizes for public places; they do not bind a private home, but they are the measured reference for a parent who sits or rolls in.
 
@@ -121,7 +121,7 @@ The Massachusetts code sets the smallest shower anyone may build. The ADA standa
   <figcaption>Massachusetts measures at rough-in and the ADA measures clear inside the finished walls, so the same space reads smaller on the ADA scale. Sources: 248 CMR 10.10(4)(d), mass.gov, and ADA Standards 608.2 and 608.7, access-board.gov, both retrieved 2026-12-15.</figcaption>
 </figure>
 
-## What the code asks of the new shower {#code}
+## The code caps a new shower's water at 120°F {#code}
 
 Beyond size, [248 CMR 10.10(4)](https://www.mass.gov/doc/248-cmr-10-uniform-state-plumbing-code/download) sets the rules a plumber builds to, and a few of them matter to your parent directly.
 
@@ -129,7 +129,7 @@ Beyond size, [248 CMR 10.10(4)](https://www.mass.gov/doc/248-cmr-10-uniform-stat
 - **The hand-held shower.** It counts as a shower head under the same valve rule and needs a vacuum breaker. The ADA calls for a hose at least [59 inches](https://www.access-board.gov/ada/) long that also works as a fixed head (608.6), which helps a parent who showers seated.
 - **The floor.** A shower pan turns up at least 3 inches above the finished threshold on every side but the entry, under [248 CMR 10.10(4)(d)](https://www.mass.gov/doc/248-cmr-10-uniform-state-plumbing-code/download). In a shower with no threshold, the code lets a second floor drain in the same bathroom connect to the shower's drain piping.
 
-## Permits and inspections, in order {#permits}
+## The plumbing permit comes before any work starts {#permits}
 
 [248 CMR 3.05](https://www.mass.gov/doc/248-cmr-300/download) sets the sequence. Until the inspector issues a permit, plumbing may not be installed, altered, removed, replaced or repaired, and the application is made in writing before work starts. Permits go to licensed plumbers only. The state's [consumer fact sheet](https://www.mass.gov/info-details/plumbers-and-gas-fitters-consumer-fact-sheet) says the minor-repair exception does not include replacing or relocating a fixture, so pulling out a tub is not exempt.
 
@@ -200,7 +200,7 @@ Two real places to ask in Massachusetts:
 
 If your parent served, read [how the VA's home grant works](how-va-hisa-grant-covers-grab-bars-2026.html). Already gave out a number? Call the bank first, then report it at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/). <!-- claim-ok: a file name, not a coverage claim -->
 
-## Who can do the work, and what the contract must say {#who}
+## Only a licensed plumber can do the plumbing {#who}
 
 Only a master or journeyman plumber licensed by the state Board, with a permit from the local inspector, can do plumbing work at your parent's home, the [fact sheet](https://www.mass.gov/info-details/plumbers-and-gas-fitters-consumer-fact-sheet) says. [Chapter 142, section 3](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142/Section3) requires every plumber's sign, listing or advertisement to show the license type and number. The [fact sheet](https://www.mass.gov/info-details/plumbers-and-gas-fitters-consumer-fact-sheet) gives the Board's phone line and online portal for checking a license and its disciplinary history.
 
@@ -208,11 +208,11 @@ Thinking about one of the companies on television? Our [Jacuzzi Bath Remodel rev
 
 If a remodeling company runs the whole job, [chapter 142A, section 2](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2) governs the contract for any job over $1,000. It must be in writing, with start and finish dates, a description of the work and materials, and the total price. A deposit may not exceed the greater of one-third of the contract price or the cost of special-order materials. The contract must also tell you which permits are needed, that getting them is the contractor's job, and that a homeowner who secures their own permits is excluded from the state guaranty fund.
 
-## A South Shore example
+## An example: a 60 by 33 inch tub space
 
 Say your father lives in Marshfield and has started sitting on the edge of the tub to swing his legs over. You measure the tub space yourself: 60 inches long and 33 deep. That meets the state's [32 inch minimum](https://www.mass.gov/doc/248-cmr-10-uniform-state-plumbing-code/download) but not the ADA's [36 by 36 transfer shower](https://www.access-board.gov/ada/), so you ask each plumber two questions: can the back wall move, and if not, how will a seat and grab bars fit? The plumber pulls the permit from the Marshfield plumbing inspector, if the inspector asks for a rough inspection, it happens before the wall board goes up, and the valve is set before the final inspection. You keep the permit with the contract.
 
-## Questions to ask before you sign {#ask}
+## Ask the plumber these questions before you sign {#ask}
 
 Keep the answers in writing.
 

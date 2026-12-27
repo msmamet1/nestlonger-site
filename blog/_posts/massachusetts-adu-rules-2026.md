@@ -26,7 +26,7 @@ The Affordable Homes Act legalized ADUs statewide, and the Executive Office of H
 
 The unit has to be a "Protected Use ADU" to get that protection. That means it meets the building code and stays within the state's size limit. Broadly, that is 900 square feet or half the primary dwelling, with the exact ceiling set by the regulation (760 CMR 71.00). Boston runs its own separate ADU ordinance and is not covered by the statewide framework.
 
-## What the state took away from towns
+## For qualifying units, no special permit or owner-occupancy rule
 
 Two things a town used to be able to do, it no longer can.
 

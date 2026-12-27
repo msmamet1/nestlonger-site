@@ -194,7 +194,7 @@ It depends on the office. We read what four of them say.
 
 If your mother needs 45 minutes of help each morning, a four-hour minimum means paying for more than three hours she doesn’t need. Ask this first.
 
-## What the nurse does, and what to pin down {#nurse}
+## Ask how many days between the nurse’s visits {#nurse}
 
 The nurse is BrightStar’s main selling point. The South Shore office says its [Director of Nursing](https://www.brightstarcare.com/locations/south-shore/) does the free first visit and writes the plan. The Concord office says a registered nurse [supervises every plan](https://www.brightstarcare.com/locations/concord-lexington-woburn/about-us/faq/) and reassesses “regularly”.
 
@@ -202,7 +202,7 @@ None of the pages we read gives a schedule. Ask for a number of days. For compar
 
 **If the doctor orders home health, check Medicare’s list.** We looked through the [287 Massachusetts agencies](https://data.cms.gov/provider-data/dataset/6jpm-sxkc) in Medicare’s October 2026 file. None is listed under the BrightStar name. An office could be listed under its owner’s company name, so ask: “Are you a Medicare-certified home health agency?”
 
-## What customers say {#reviews}
+## Norwood reviews: 26 of 37 gave five stars {#reviews}
 
 The largest set of Massachusetts reviews we could read is for the Norwood office, on [Caring.com](https://www.caring.com/senior-care/massachusetts/norwood/brightstar-care-of-norwood). We read all 37 written reviews, dated December 2021 to March 2025.
 
@@ -225,7 +225,7 @@ The largest set of Massachusetts reviews we could read is for the Norwood office
 
 The Concord office says it sends [a trained substitute](https://www.brightstarcare.com/locations/concord-lexington-woburn/about-us/faq/) when a caregiver is out. Ask your office how fast, and who phones you.
 
-## Who stands behind the care {#who}
+## The local owner stands behind the care {#who}
 
 **The local owner does.** BrightStar Care has been [owned by an investment firm](https://www.prnewswire.com/news-releases/peak-rock-capital-affiliate-completes-acquisition-of-brightstar-care-302389490.html), Peak Rock Capital, since 2025. But the office you hire is a separate business. The Concord office says its caregivers are [its own employees](https://www.brightstarcare.com/locations/concord-lexington-woburn/about-us/faq/).
 
@@ -235,7 +235,7 @@ The Concord office says it sends [a trained substitute](https://www.brightstarca
 
 **Massachusetts has no public list of licensed agencies to check yet.** A [2026 law](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180) requires a home care license and a public list, but the rules are still being written. If an office says it’s licensed, ask which license, and who issued it.
 
-## Who it suits, and who should skip it {#skip}
+## Who BrightStar suits, and who should skip it {#skip}
 
 We judged it on four things: whether it can do the care, the total price, how reliably people turn up, and what is promised in writing.
 
