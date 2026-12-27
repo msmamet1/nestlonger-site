@@ -1,0 +1,57 @@
+{
+  "about": "Where each box's words go on the form; assets/fill-form.js says how to read it. One answer picks the section, so the other two stay empty. Every signature, every date beside one, the MassHealth and Social Security numbers and the page count are left for a pen.",
+  "form": "masshealth-ard",
+  "file": "masshealth-ard.pdf",
+  "saveAs": "masshealth-helper-form.pdf",
+  "source": "https://www.mass.gov/doc/authorized-representative-designation-form-1/download",
+  "read": "2026-12-27",
+  "need": [
+    {"box": "sign", "say": "Choose who can sign."},
+    {"box": "stage", "say": "Choose where your parent is with MassHealth."},
+    {"box": "parent", "say": "Type your parent’s name."},
+    {"box": "born", "say": "Type your parent’s date of birth."},
+    {"box": "helper", "say": "Type your name."},
+    {"box": "helper-address", "say": "Type your address."}
+  ],
+  "differ": [
+    {"boxes": ["parent", "helper"], "say": "Your parent and the helper have the same name here. If they really share it, add a middle name to one."}
+  ],
+  "words": [
+    {"from": "parent", "field": "Applicants Members Name_ARD_S1", "when": {"box": "sign", "is": ["yes"]}},
+    {"from": "born", "field": "Date of birth mmddyyyy_ARD_S1", "as": "date", "when": {"box": "sign", "is": ["yes"]}},
+    {"from": "parent-email", "field": "Applicants Members email address_ARD", "when": {"box": "sign", "is": ["yes"]}},
+    {"from": "helper", "field": "Authorized representatives name_ARD", "when": {"box": "sign", "is": ["yes"]}},
+    {"from": "helper-phone", "field": "Authorized representatives phone number_ARD", "when": {"box": "sign", "is": ["yes"]}},
+    {"from": "helper-address", "field": "Authorized representatives address mailing address city state zip_ARD", "when": {"box": "sign", "is": ["yes"]}},
+    {"from": "helper", "field": "Authorized representatives printed name_ARD", "when": {"box": "sign", "is": ["yes"]}},
+    {"from": "helper-email", "field": "Authorized representatives email address_ARD", "when": {"box": "sign", "is": ["yes"]}},
+    {"from": "parent", "field": "Applicants Members Name_ARD_S2", "when": {"box": "sign", "is": ["nobody"]}},
+    {"from": "born", "field": "ApplicantsMembers date of birth_ARD_S2", "as": "date", "when": {"box": "sign", "is": ["nobody"]}},
+    {"from": "helper", "field": "Authorized representatives name first middle last_ARD_S2", "when": {"box": "sign", "is": ["nobody"]}},
+    {"from": "helper-phone", "field": "Authorized representatives phone number_ARD_S2", "when": {"box": "sign", "is": ["nobody"]}},
+    {"from": "helper-address", "field": "Authorized representatives address mailing address city state zip_ARD_S2", "when": {"box": "sign", "is": ["nobody"]}},
+    {"from": "helper-email", "field": "Authorized representatives email address_ARD-S2", "when": {"box": "sign", "is": ["nobody"]}},
+    {"from": "parent", "field": "Applicants Members Name_ARD_S3", "when": {"box": "sign", "is": ["papers"]}},
+    {"from": "born", "field": "ApplicantsMembers date of birth mmddyyyy_ARD_S3", "as": "date", "when": {"box": "sign", "is": ["papers"]}},
+    {"from": "helper", "field": "Authorized representatives name first middle lastApplicants Members Name_ARD_S3", "when": {"box": "sign", "is": ["papers"]}},
+    {"from": "helper-phone", "field": "Authorized representatives phone number_ARD_S3", "when": {"box": "sign", "is": ["papers"]}},
+    {"from": "helper-address", "field": "Authorized representatives address mailing address city state zip_ARD_S3", "when": {"box": "sign", "is": ["papers"]}},
+    {"from": "helper-email", "field": "Authorized representatives email address_ARD_S3", "when": {"box": "sign", "is": ["papers"]}}
+  ],
+  "front": {
+    "file": "masshealth-cover-sheet.pdf",
+    "source": "https://www.mass.gov/doc/masshealth-health-coverage-mailfax-cover-sheet-0/download",
+    "words": [
+      {"from": "parent", "field": "Initials 1", "as": "initials"},
+      {"from": "born", "field": "DOB mm", "as": "month"},
+      {"from": "born", "field": "DOB dd", "as": "day"},
+      {"from": "born", "field": "DOB yyyy", "as": "year"},
+      {"from": "stage", "field": "Type of Document_3", "choose": {"applying": "tick"}},
+      {"from": "parent", "field": "Name"},
+      {"from": "born", "field": "Date of birth", "as": "date"},
+      {"from": "helper", "field": "Name of the sender"},
+      {"from": "helper-phone", "field": "Phone No"},
+      {"from": "parent", "field": "Applicant / member Name"}
+    ]
+  }
+}
