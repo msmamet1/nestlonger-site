@@ -357,9 +357,18 @@ def faq_block(meta):
     return "\n".join(lines) + "\n"
 
 
+# The drawing beside each post, by its category (assets/kinds.svg). A new category gets the signed paper.
+KINDS = {
+    "Bathroom safety": "bath", "Grab bars": "bath", "Stair lifts and ramps": "stairs", "In-home care": "care",
+    "Home tech": "tech", "Paying for it": "money", "The paperwork": "paper", "Planning ahead": "paper", "ADUs": "home",
+}
+
+
 def _blog_item(post, href):
+    kind = KINDS.get(post["category"], "paper")
     return (
         f'          <a class="nl-blog-item" href="{href}">\n'
+        f'            <svg class="nl-kind" aria-hidden="true"><use href="../assets/kinds.svg#{kind}"/></svg>\n'
         f'            <div class="nl-blog-item-meta"><time datetime="{post["date"]}">'
         f'{post["date_human"]}</time> · {html.escape(post["category"])}</div>\n'
         f'            <h3 class="nl-blog-item-h">{html.escape(post["title"])}</h3>\n'
