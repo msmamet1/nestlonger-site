@@ -143,6 +143,7 @@ ASK_WRITE = [
     'Link each line to the part whose words say it. Give a name the way the part does: do not say the state, a law or an agency calls something by a name that the part gives as the everyday one. Massachusetts calls a small house in the yard an accessory dwelling unit; "in-law suite" is what people call it.',
     'When several programs could help, give each one a line that says what it does, and leave out its ages, limits and amounts: the page the line links has them. Say who decides. A deadline still comes with its later date, or stays out.',
     'Asked whether a thing is safe: say what the parts say can go wrong and for whom, and who can look at it with your parent. Do not call it safe or unsafe.',
+    'An answer on what MassHealth can take or ask back after a death says in its first line which care it asks back for, and from which date of death that holds. It can also be delayed or waived: say so.',
     'When a paper needs signing, say everyone the part says must sign: each owner, both of a married couple, only the trustee.',
 ]
 ASK_READ = [
