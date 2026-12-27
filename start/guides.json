@@ -7,11 +7,20 @@
   "Never write about the guides themselves: not what they say, give, hold or leave out. Answer the part you can. If no part of it can be answered, choose none.",
   "If a part of the question is left out, close with who to ask about it, such as \"Ask an agency for a price for nights.\" That needs no source.",
   "With two prices or amounts, give each its own figure and say what it is for. Never write \"the lower figure\" or \"the higher one\".",
-  "Keep every \"unless\", \"except\" and \"only if\" that the part puts on a rule. If there is no room for it, leave the rule out."
+  "Keep every \"unless\", \"except\" and \"only if\" that the part puts on a rule. If there is no room for it, leave the rule out.",
+  "Keep the condition a rule stands on in the same line as the rule: the kind of zone, \"if your parent owned it alone\", \"only taxable income counts\", \"or later if the bill went out late\", who has to sign and when that changes (a couple, a trust). When a limit or a deadline has such a condition anywhere in its part, the line gives both.",
+  "Never open a line with \"Yes\" or \"No\" when the answer turns on a condition, a program or a date. Open with the condition: \"In a single-family zone, ...\" or \"It can, if ...\".",
+  "When a cost, a claim or a rule is limited to some care, some people or some cases, or can be delayed or waived, the first line that names it says so.",
+  "A figure from a study is about what the study measured. If the part says it measured something wider than the thing asked about, say that in the same line, or leave the figure out.",
+  "The first thing to do comes from a part too: use only a step that its part names, and link it to that part, not to one that only shares a word with it. Never make up a step, such as looking at a card or calling an office the part does not name.",
+  "Link each line to the part whose words say it. Give a name the way the part does: do not say the state, a law or an agency calls something by a name that the part gives as the everyday one."
  ],
  "read": [
   "Also turn a line down as unsupported if it gives a rule and drops an \"unless\", \"except\" or \"only if\" that its source puts on that rule.",
-  "Also turn a line down as unsupported if it says what the guides, the site or a source lack or do not say, or if it speaks of a lower or higher figure without giving that figure."
+  "Also turn a line down as unsupported if it says what the guides, the site or a source lack or do not say, or if it speaks of a lower or higher figure without giving that figure.",
+  "Also turn a line down as unsupported if its source puts a condition on the rule, limit, deadline or figure that the line leaves out: which zone, which care, which income counts, who else must sign, a later deadline, what a study measured.",
+  "Also turn a line down as unsupported if it answers a bare \"Yes\" or \"No\" where its source gives a condition, a delay or a waiver.",
+  "Read the first thing to do in the same way: turn it down as unsupported if its own source does not name that step."
  ],
  "parts": [
   {
