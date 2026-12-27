@@ -73,6 +73,7 @@
   --nl-track-display: -0.02em;
   --nl-track-h1:      -0.02em;
   --nl-track-h2:      -0.015em;
+  --nl-track-h3:      -0.005em;
 
   /* Spacing */
   --nl-space-xs: 4px;
@@ -110,7 +111,7 @@
    token on both html and body compounds it: body's 1.0625rem would resolve
    against html's already-enlarged 17px and land at 18px. */
 /* 100% kept raw: rem basis for the whole scale; must stay 100%. */
-html { font-size: 100%; }
+html { font-size: 100%; } /* the reader’s own setting; every step below is a share of it */
 
 body {
   font-family: var(--nl-font-sans);
@@ -133,6 +134,8 @@ a { color: var(--nl-sage); text-decoration: none; }
   text-decoration-thickness: 1px;
 }
 /* The number after a fact is small, so it takes room to press without moving its line. */
+sup { font-size: var(--nl-type-fine); line-height: 0; }
+strong, b, th { font-weight: 600; }
 main sup > a[href^="#"] { padding: 7px 6px; margin: 0 -6px; }
 main .nl-mark-next { margin-left: 11px; }
 :where(main) :is(td, th) > a:where(:not(.nl-btn)) { padding: 4px; margin: 0 -4px; }
@@ -147,7 +150,7 @@ img { display: block; max-width: 100%; }
 }
 
 .nl-h2 {
-  font-family: var(--nl-font-serif); font-weight: 400;
+  font-family: var(--nl-font-serif); font-weight: 600;
   font-size: var(--nl-type-h2); line-height: 1.15; letter-spacing: var(--nl-track-h2);
   color: var(--nl-charcoal); margin-bottom: 16px;
 }
@@ -173,14 +176,11 @@ img { display: block; max-width: 100%; }
   display: flex; align-items: center; justify-content: space-between;
 }
 .nl-wordmark {
-  /* 26px kept raw: brand mark, sized to the nav bar; --nl-type-h3 would shrink it to 20px on mobile. */
-  font-family: var(--nl-font-serif); font-weight: 700; font-size: 26px;
-  color: var(--nl-charcoal); letter-spacing: -0.025em;
+  font-family: var(--nl-font-serif); font-weight: 600; font-size: var(--nl-type-h3);
+  color: var(--nl-charcoal); letter-spacing: var(--nl-track-h1);
   text-decoration: none;
 }
 .nl-wordmark span { color: var(--nl-sage); }
-/* 28px kept raw: brand mark, see .nl-wordmark. */
-.nl-wordmark-footer { font-size: 28px; }
 
 /* ===== SKIP LINK =====
    design-pass piece 3: the first focusable element on every page, inserted by
@@ -235,7 +235,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   align-items: start;
 }
 .nl-hero-h1 {
-  font-family: var(--nl-font-serif); font-weight: 400;
+  font-family: var(--nl-font-serif); font-weight: 600;
   font-size: var(--nl-type-h1); line-height: 1.08; letter-spacing: var(--nl-track-h1);
   text-wrap: balance;
   color: var(--nl-charcoal); margin-bottom: 24px;
@@ -250,7 +250,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-hero-form-eb {
   font-family: var(--nl-font-serif); font-size: var(--nl-type-body);
   color: var(--nl-charcoal); margin-bottom: 18px;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--nl-track-h3);
 }
 .nl-hero-form-body {
   font-size: var(--nl-type-small); color: var(--nl-mid); line-height: 1.6;
@@ -297,8 +297,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-section-inner { max-width: 960px; margin: 0 auto; }
 .nl-section-head { max-width: 640px; margin-bottom: 40px; }
 .nl-section .nl-h2 {
-  letter-spacing: -0.025em;
-  line-height: 1.08;
+
+
 }
 
 /* ===== STATS ===== */
@@ -313,11 +313,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   padding: 24px 26px;
 }
 .nl-stat-num {
-  font-family: var(--nl-font-serif); font-weight: 700;
-  /* 40px kept raw: display numeral, sized to its block, not on the text scale. */
-  font-size: 40px; color: var(--nl-terracotta);
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h2); color: var(--nl-terracotta);
   line-height: 1; margin-bottom: 10px;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--nl-track-h1);
 }
 .nl-stat-label { font-size: var(--nl-type-fine); color: var(--nl-mid); line-height: 1.5; }
 
@@ -344,19 +343,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border-top: 1px solid var(--nl-border);
 }
 .nl-step-num {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  /* 30px kept raw: display numeral, sized to its block, not on the text scale. */
-  font-size: 30px; color: var(--nl-terracotta);
-  line-height: 1; letter-spacing: 0.01em; margin-bottom: 14px;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h3); color: var(--nl-terracotta);
+  line-height: 1; margin-bottom: 14px;
 }
 .nl-step-title {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  /* 19px kept raw: small heading; the only close step is --nl-type-lede, which is not a heading step. */
-  font-size: 19px; line-height: 1.3; letter-spacing: -0.01em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h3); line-height: 1.25; letter-spacing: var(--nl-track-h3);
   color: var(--nl-charcoal); margin-bottom: 8px;
   min-height: 2.6em;   /* 2.3: pin the heading block so bodies start level */
 }
-.nl-step-body { font-size: var(--nl-type-small); color: var(--nl-mid); line-height: 1.65; }
+.nl-step-body { font-size: var(--nl-type-body); color: var(--nl-mid); line-height: 1.65; }
 
 /* ===== INSURANCE ===== */
 .nl-ins-grid {
@@ -371,10 +368,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   position: relative;
 }
 .nl-ins-name {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  /* 19px kept raw: small heading; the only close step is --nl-type-lede, which is not a heading step. */
-  font-size: 19px; color: var(--nl-charcoal);
-  margin-bottom: 8px; letter-spacing: -0.01em;
+  font-family: var(--nl-font-sans); font-weight: 600;
+  font-size: var(--nl-type-body); color: var(--nl-charcoal);
+  margin-bottom: 8px; letter-spacing: 0;
+  line-height: 1.35;
 }
 .nl-ins-detail { font-size: var(--nl-type-small); color: var(--nl-mid); line-height: 1.6; }
 .nl-ins-note {
@@ -463,7 +460,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .nl-home-hero-inner { max-width: 960px; margin: 0 auto; }
 .nl-home-h1 {
-  font-family: var(--nl-font-serif); font-weight: 400;
+  font-family: var(--nl-font-serif); font-weight: 600;
   font-size: var(--nl-type-display); line-height: 1.08;
   letter-spacing: var(--nl-track-display);
   color: var(--nl-charcoal); margin-bottom: 28px;
@@ -515,9 +512,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-vert-card-inner { padding: 32px 36px 32px; display: flex; flex-direction: column; flex: 1; }
 .nl-vert-card .nl-eyebrow { margin-bottom: 16px; }
 .nl-vert-card-h {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  /* 36px kept raw: sits in the --nl-type-h3 (26) to --nl-type-h2 (48) gap; no step fits. */
-  font-size: 36px; line-height: 1.08; letter-spacing: -0.02em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h2); line-height: 1.15; letter-spacing: var(--nl-track-h2);
   color: var(--nl-charcoal); margin-bottom: 14px;
 }
 .nl-vert-card-body {
@@ -531,10 +527,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .nl-vert-meta-item { display: flex; flex-direction: column; gap: 2px; }
 .nl-vert-meta-num {
-  font-family: var(--nl-font-serif); font-weight: 700;
-  /* 24px kept raw: display numeral, sized to its block, not on the text scale. */
-  font-size: 24px; color: var(--nl-terracotta);   /* 5.8: one stat colour sitewide */
-  letter-spacing: -0.01em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h3); color: var(--nl-terracotta);   /* 5.8: one stat colour sitewide */
+  letter-spacing: var(--nl-track-h3);
 }
 .nl-vert-meta-label {
   font-size: var(--nl-type-fine); color: var(--nl-mid);
@@ -546,7 +541,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   margin-top: 4px;
   font-family: var(--nl-font-sans); font-weight: 500;
   color: var(--nl-sage); font-size: var(--nl-type-small);
-  letter-spacing: 0.01em;
+
   transition: transform 0.15s ease;
 }
 .nl-vert-card:hover .nl-vert-card-arrow { transform: translateX(3px); }
@@ -564,16 +559,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .nl-prob-cell:last-child { border-right: none; }
 .nl-prob-num {
-  font-family: var(--nl-font-serif); font-weight: 700;
-  /* 72px kept raw: display numeral, sized to its block, not on the text scale. */
-  font-size: 72px; line-height: 0.95; color: var(--nl-terracotta);
-  letter-spacing: -0.03em; margin-bottom: 16px;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-display); line-height: 0.95; color: var(--nl-terracotta);
+  letter-spacing: var(--nl-track-display); margin-bottom: 16px;
 }
 .nl-prob-label {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  /* 19px kept raw: small heading; the only close step is --nl-type-lede, which is not a heading step. */
-  font-size: 19px; line-height: 1.35; color: var(--nl-charcoal);
-  letter-spacing: -0.01em; margin-bottom: 10px;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h3); line-height: 1.35; color: var(--nl-charcoal);
+  letter-spacing: var(--nl-track-h3); margin-bottom: 10px;
 }
 .nl-prob-source {
   font-size: var(--nl-type-fine); color: var(--nl-mid); line-height: 1.5;
@@ -591,10 +584,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border-top: 1px solid var(--nl-border);
 }
 .nl-trustsig-h {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  /* 19px kept raw: small heading; the only close step is --nl-type-lede, which is not a heading step. */
-  font-size: 19px; line-height: 1.25; color: var(--nl-charcoal);
-  margin-bottom: 8px; letter-spacing: -0.01em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h3); line-height: 1.25; color: var(--nl-charcoal);
+  margin-bottom: 8px; letter-spacing: var(--nl-track-h3);
   min-height: 2.5em;   /* 2.3: two-line minimum so bodies start level */
 }
 .nl-trustsig-body {
@@ -614,8 +606,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .nl-email-cta .nl-eyebrow { color: var(--nl-sage-light); }
 .nl-email-cta-h {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  font-size: var(--nl-type-h2); line-height: 1.05; letter-spacing: -0.025em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h2); line-height: 1.05; letter-spacing: var(--nl-track-h1);
   color: var(--nl-cream); margin-bottom: 20px;
 }
 /* Contrast: this block moved charcoal -> sage in 2.6, so the 1.2 exemption that
@@ -644,10 +636,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-hero-stat:last-child { border-right: none; padding-right: 0; padding-left: 18px; }
 .nl-hero-stat:nth-child(2) { padding-left: 18px; }
 .nl-hero-stat-num {
-  font-family: var(--nl-font-serif); font-weight: 700;
-  /* 38px kept raw: display numeral, sized to its block, not on the text scale. */
-  font-size: 38px; line-height: 1; color: var(--nl-terracotta);
-  letter-spacing: -0.02em; margin-bottom: 10px;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h2); line-height: 1; color: var(--nl-terracotta);
+  letter-spacing: var(--nl-track-h1); margin-bottom: 10px;
 }
 .nl-hero-stat-label {
   font-size: var(--nl-type-fine); color: var(--nl-mid); line-height: 1.5;
@@ -664,15 +655,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   padding: 22px 22px;
 }
 .nl-fin-card-num {
-  font-family: var(--nl-font-serif); font-weight: 700;
-  /* 32px kept raw: display numeral, sized to its block, not on the text scale. */
-  font-size: 32px; color: var(--nl-charcoal);
-  margin-bottom: 10px; letter-spacing: -0.02em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h2); color: var(--nl-charcoal);
+  margin-bottom: 10px; letter-spacing: var(--nl-track-h1);
 }
 .nl-fin-card-title {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  font-size: var(--nl-type-body); line-height: 1.25; color: var(--nl-charcoal);
-  margin-bottom: 10px; letter-spacing: -0.01em;
+  font-family: var(--nl-font-sans); font-weight: 600;
+  font-size: var(--nl-type-body); line-height: 1.35; color: var(--nl-charcoal);
+  margin-bottom: 10px; letter-spacing: 0;
 }
 .nl-fin-card-body {
   font-size: var(--nl-type-small); color: var(--nl-mid); line-height: 1.6;
@@ -682,8 +672,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-partner-hero { padding: 96px 40px 64px; background: var(--nl-linen); }
 .nl-partner-hero-inner { max-width: 960px; margin: 0 auto; }
 .nl-partner-h1 {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  font-size: var(--nl-type-h1); line-height: 1.05; letter-spacing: -0.03em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h1); line-height: 1.05; letter-spacing: var(--nl-track-h1);
   color: var(--nl-charcoal); margin-bottom: 28px;
   max-width: 880px; text-wrap: balance;
 }
@@ -699,10 +689,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .nl-partner-pillar:last-child { border-right: none; }
 .nl-partner-pillar-h {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  /* 22px kept raw: small heading; the only close step is --nl-type-lede, which is not a heading step. */
-  font-size: 22px; line-height: 1.25; color: var(--nl-charcoal);
-  margin-bottom: 12px; letter-spacing: -0.01em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h3); line-height: 1.25; color: var(--nl-charcoal);
+  margin-bottom: 12px; letter-spacing: var(--nl-track-h3);
 }
 .nl-partner-pillar-body {
   font-size: var(--nl-type-small); color: var(--nl-mid); line-height: 1.65;
@@ -715,13 +704,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .nl-about-hero-inner { max-width: 760px; margin: 0 auto; }
 .nl-about-h1 {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  font-size: var(--nl-type-h1); line-height: 1.05; letter-spacing: -0.03em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h1); line-height: 1.08; letter-spacing: var(--nl-track-h1);
   color: var(--nl-charcoal); margin-bottom: 28px;
 }
 .nl-about-lede {
   font-size: var(--nl-type-lede); color: var(--nl-mid); line-height: 1.5;
-  font-family: var(--nl-font-serif); font-weight: 400;
+  font-family: var(--nl-font-serif); font-weight: 600;
 }
 
 .nl-about-section { padding: 56px 40px; }
@@ -732,9 +721,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border-bottom: 1px solid var(--nl-border);
 }
 .nl-about-h3 {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  /* 34px kept raw: sits in the --nl-type-h3 (26) to --nl-type-h2 (48) gap; no step fits. */
-  font-size: 34px; line-height: 1.18; letter-spacing: -0.02em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h2); line-height: 1.15; letter-spacing: var(--nl-track-h2);
   color: var(--nl-charcoal); margin-bottom: 22px;
 }
 .nl-about-body {
@@ -753,13 +741,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   display: block; object-fit: cover; object-position: center;
 }
 .nl-founder-name {
-  font-family: var(--nl-font-serif); font-weight: 400;
+  font-family: var(--nl-font-serif); font-weight: 600;
   font-size: var(--nl-type-h3); color: var(--nl-charcoal);
-  margin-bottom: 6px; letter-spacing: -0.01em;
+  margin-bottom: 6px; letter-spacing: var(--nl-track-h3);
+  line-height: 1.25;
 }
 .nl-founder-role {
   font-size: var(--nl-type-small); color: var(--nl-mid);
-  margin-bottom: 18px; letter-spacing: 0.02em;
+  margin-bottom: 18px;
 }
 .nl-founder-prior {
   display: flex; gap: 18px; margin-top: 16px;
@@ -778,15 +767,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .nl-approach-item:last-child { border-bottom: none; }
 .nl-approach-num {
-  font-family: var(--nl-font-serif); font-weight: 700;
-  /* 18px kept raw: display numeral, sized to its block, not on the text scale. */
-  font-size: 18px; color: var(--nl-sage);
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-body); color: var(--nl-sage);
 }
 .nl-approach-h {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  /* 22px kept raw: small heading; the only close step is --nl-type-lede, which is not a heading step. */
-  font-size: 22px; color: var(--nl-charcoal);
-  margin-bottom: 8px; letter-spacing: -0.01em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h3); color: var(--nl-charcoal);
+  margin-bottom: 8px; letter-spacing: var(--nl-track-h3);
+  line-height: 1.25;
 }
 .nl-approach-body { font-size: var(--nl-type-body); color: var(--nl-mid); line-height: 1.65; }
 
@@ -797,13 +785,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .nl-privacy-inner { max-width: 720px; margin: 0 auto; }
 .nl-privacy-h1 {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  font-size: var(--nl-type-h1); line-height: 1.05; letter-spacing: -0.03em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h1); line-height: 1.08; letter-spacing: var(--nl-track-h1);
   color: var(--nl-charcoal); margin-bottom: 14px;
 }
 .nl-privacy-meta {
   font-size: var(--nl-type-fine); color: var(--nl-mid);
-  margin-bottom: 40px; letter-spacing: 0.02em;
+  margin-bottom: 40px;
 }
 .nl-privacy-toc {
   background: var(--nl-cream);
@@ -834,16 +822,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .nl-privacy-section { margin-bottom: 40px; }
 .nl-privacy-h2 {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  font-size: var(--nl-type-h3); line-height: 1.25; letter-spacing: -0.02em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h2); line-height: 1.15; letter-spacing: var(--nl-track-h2);
   color: var(--nl-charcoal); margin-bottom: 14px;
   padding-top: 12px;
   scroll-margin-top: 80px;
 }
 .nl-privacy-h2 .nl-privacy-h2-num {
   font-family: var(--nl-font-serif); color: var(--nl-sage);
-  /* 18px kept raw: numeral sized against the 24px h2 it sits in. */
-  font-size: 18px; margin-right: 12px; font-weight: 700;
+  font-size: inherit; margin-right: 12px; font-weight: 600;
 }
 .nl-privacy-body {
   font-size: var(--nl-type-small); color: var(--nl-charcoal); line-height: 1.7;
@@ -902,9 +889,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
    the ADU source is landscape and keeps the shared centre. */
 .nl-split-img--grab { object-position: center; }
 .nl-split-copy h3 {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  /* 36px kept raw: sits in the --nl-type-h3 (26) to --nl-type-h2 (48) gap; no step fits. */
-  font-size: 36px; line-height: 1.1; letter-spacing: -0.02em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h3); line-height: 1.25; letter-spacing: var(--nl-track-h3);
   color: var(--nl-charcoal); margin-bottom: 18px;
 }
 .nl-split-copy p {
@@ -936,9 +922,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   max-width: 760px;
   padding: 0 24px;
   font-family: var(--nl-font-serif);
-  /* 32px kept raw: sits in the --nl-type-h3 (26) to --nl-type-h2 (48) gap; no step fits. */
-  font-size: 32px; line-height: 1.3;
-  color: var(--nl-charcoal); letter-spacing: -0.015em;
+  font-size: var(--nl-type-h2); line-height: 1.3;
+  color: var(--nl-charcoal); letter-spacing: var(--nl-track-h2);
   text-align: center;
   text-wrap: balance;
 }
@@ -951,8 +936,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 /* ===== CLOSER (about) ===== */
-/* 32px kept raw: sits in the --nl-type-h3 (26) to --nl-type-h2 (48) gap; no step fits. */
-.nl-closer-h { font-size: 32px; margin-bottom: 18px; }
+.nl-closer-h { margin-bottom: 18px; }
 .nl-closer-body { font-size: var(--nl-type-body); }
 .nl-closer-actions {
   margin-top: 28px;
@@ -968,15 +952,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .nl-404-inner { max-width: 640px; margin: 0 auto; text-align: center; }
 .nl-404-num {
-  font-family: var(--nl-font-serif); font-weight: 700;
-  /* 88px kept raw: display numeral, sized to its block, not on the text scale. */
-  font-size: 88px; color: var(--nl-terracotta);
-  line-height: 1; letter-spacing: -0.03em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-display); color: var(--nl-terracotta);
+  line-height: 1; letter-spacing: var(--nl-track-display);
   margin-bottom: 18px;
 }
 .nl-404-h {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  font-size: var(--nl-type-h2); line-height: 1.1; letter-spacing: -0.025em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h1); line-height: 1.08; letter-spacing: var(--nl-track-h1);
   color: var(--nl-charcoal); margin-bottom: 18px;
 }
 .nl-404-body {
@@ -996,9 +979,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   max-width: 620px; margin: 0 auto;
 }
 .nl-form-h1 {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  /* 38px kept raw: form-page headline sits between --nl-type-h2 (48) and --nl-type-h1 (60). */
-  font-size: 38px; line-height: 1.1; letter-spacing: -0.02em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h1); line-height: 1.08; letter-spacing: var(--nl-track-h1);
   color: var(--nl-charcoal); margin-bottom: 16px;
 }
 .nl-form-lede {
@@ -1086,8 +1068,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* Confirmation page */
 .nl-thanks { text-align: center; }
 .nl-thanks-mark {
-  /* 44px kept raw: glyph sized to its badge, not on the text scale. */
-  font-family: var(--nl-font-serif); font-size: 44px;
+  font-family: var(--nl-font-serif); font-size: var(--nl-type-h1);
   color: var(--nl-sage); margin-bottom: 12px;
 }
 
@@ -1124,10 +1105,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-row > summary:focus-visible { outline: none; }
 .nl-row > summary:focus-visible::after { border-color: var(--nl-sage); box-shadow: 0 0 0 3px var(--nl-sage-light); }
 .nl-row > summary:focus-visible .nl-row-q { text-decoration: underline; text-underline-offset: 4px; }
-.nl-row-q { margin: 0; font-family: var(--nl-font-serif); font-size: var(--nl-type-h4); font-weight: 600; line-height: 1.3; color: var(--nl-charcoal); }
+.nl-row-q { margin: 0; font-family: var(--nl-font-sans); font-size: var(--nl-type-body); font-weight: 600; line-height: 1.35; color: var(--nl-charcoal); letter-spacing: 0; }
 .nl-row-line { display: block; margin-top: 2px; font-size: var(--nl-type-small); line-height: 1.45; color: var(--nl-mid); }
 .nl-row-a { padding: 4px 0 32px; }
-.nl-row-h { margin: 0 0 12px; font-size: var(--nl-type-h4); font-weight: 600; line-height: 1.35; }
+.nl-row-h { margin: 0 0 12px; font-size: var(--nl-type-body); font-weight: 600; line-height: 1.35; font-family: var(--nl-font-sans); letter-spacing: 0; }
 .nl-row-p { max-width: 640px; margin: 0 0 16px; line-height: 1.7; color: var(--nl-mid); }
 .nl-row-list { padding-left: 1.3em; }
 .nl-row-list li + li { margin-top: 4px; }
@@ -1136,9 +1117,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* A topic of questions: each question in it is a step smaller than the topic. */
 .nl-faq-group > .nl-row-a { padding: 0 0 20px; }
 .nl-faq-group .nl-faq-item:last-child { border-bottom: 0; }
-.nl-faq-group .nl-faq-q { font-family: var(--nl-font-sans); font-size: var(--nl-type-body); font-weight: 500; letter-spacing: 0; }
 .nl-post-body :is(.nl-faq-q, .nl-row-q) { margin: 0; } /* or a guide's heading space pushes the question under its button */
-.nl-post-body .nl-row-q { font-family: var(--nl-font-serif); }
 .nl-row-a .nl-post-body { margin: 24px 0 32px; }
 .nl-row-a .nl-steps { margin-top: 28px; }
 /* Each question is a native <details>, closed on load, so a long list reads as
@@ -1176,8 +1155,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-faq-call > .nl-faq-item[open] > summary { padding-bottom: 20px; }
 .nl-post-body .nl-faq-call > .nl-post-note { margin: -1px 0 0; line-height: 1.5; }
 .nl-faq-q {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  font-size: var(--nl-type-lede); line-height: 1.3; letter-spacing: -0.01em;
+  font-family: var(--nl-font-sans); font-weight: 600;
+  font-size: var(--nl-type-body); line-height: 1.35; letter-spacing: 0;
   color: var(--nl-charcoal); margin: 0;
 }
 .nl-faq-a {
@@ -1219,8 +1198,8 @@ div.nl-faq-a li::marker { color: var(--nl-sage); }
 .nl-blog-inner { max-width: 720px; margin: 0 auto; }
 
 .nl-blog-h1 {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  font-size: var(--nl-type-h1); line-height: 1.05; letter-spacing: -0.03em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h1); line-height: 1.08; letter-spacing: var(--nl-track-h1);
   color: var(--nl-charcoal); margin-bottom: 14px;
 }
 .nl-blog-lede {
@@ -1237,12 +1216,12 @@ div.nl-faq-a li::marker { color: var(--nl-sage); }
 .nl-blog-item { background: var(--nl-linen); padding: 26px 0; display: block; }
 .nl-blog-item:hover .nl-blog-item-h { color: var(--nl-sage); }
 .nl-blog-item-meta {
-  font-size: var(--nl-type-fine); color: var(--nl-mid); letter-spacing: 0.04em;
+  font-size: var(--nl-type-fine); color: var(--nl-mid);
   margin-bottom: 8px;
 }
 .nl-blog-item-h {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  font-size: var(--nl-type-h3); line-height: 1.2; letter-spacing: -0.02em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h3); line-height: 1.25; letter-spacing: var(--nl-track-h3);
   color: var(--nl-charcoal); margin-bottom: 8px;
   transition: color 0.15s ease;
 }
@@ -1264,7 +1243,7 @@ div.nl-faq-a li::marker { color: var(--nl-sage); }
 /* Article */
 .nl-post-meta {
   font-size: var(--nl-type-fine); color: var(--nl-mid);
-  margin-bottom: 40px; letter-spacing: 0.02em;
+  margin-bottom: 40px;
 }
 /* Lead image, when a post declares one. Intrinsic 1200x630 keeps the aspect
    ratio and reserves space; max-width holds it to the post's measure. */
@@ -1274,16 +1253,17 @@ div.nl-faq-a li::marker { color: var(--nl-sage); }
 }
 .nl-post-body { font-size: var(--nl-type-body); line-height: 1.75; color: var(--nl-charcoal); }
 .nl-post-body > * + * { margin-top: 24px; }
+.nl-post-faq > h2, .nl-pr-h,
 .nl-post-body h2 {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  /* 30px kept raw: sits in the --nl-type-h3 (26) to --nl-type-h2 (48) gap; no step fits. */
-  font-size: 30px; line-height: 1.2; letter-spacing: -0.02em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h2); line-height: 1.15; letter-spacing: var(--nl-track-h2);
   margin-top: 48px;
 }
 .nl-post-body h3 {
-  font-family: var(--nl-font-sans); font-weight: 500;
-  /* 19px kept raw: small heading; the only close step is --nl-type-lede, which is not a heading step. */
-  font-size: 19px; margin-top: 36px;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h3); margin-top: 36px;
+  line-height: 1.25;
+  letter-spacing: var(--nl-track-h3);
 }
 .nl-post-body a { color: var(--nl-sage); text-decoration: underline; text-underline-offset: 3px; }
 /* design-pass piece 5: the prose link rule above turned a primary button's label
@@ -1314,21 +1294,24 @@ div.nl-faq-a li::marker { color: var(--nl-sage); }
 }
 .nl-post-sources .nl-checked { margin: 0 0 16px; }
 .nl-post-sources h2 {
-  font-family: var(--nl-font-sans); font-size: var(--nl-type-fine); font-weight: 500;
-  color: var(--nl-sage);
+  font-family: var(--nl-font-sans); font-size: var(--nl-type-small); font-weight: 600;
+  color: var(--nl-charcoal);
   margin-bottom: 12px;
+  letter-spacing: 0;
 }
 .nl-post-sources ol { padding-left: 20px; }
 
 /* Optional FAQ on a post: same nl-faq-* kit as the vertical pages, wrapped so
    the heading and top rule match the Sources and Related blocks below it. */
 .nl-post-faq { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--nl-border); }
-.nl-post-faq > h2,
+.nl-list-h,
 .nl-town-region > h2,
+.nl-post-body .nl-post-related > h2,
 .nl-post-related > h2 {
-  font-family: var(--nl-font-sans); font-size: var(--nl-type-fine); font-weight: 500;
-  color: var(--nl-sage);
-  margin-bottom: 20px;
+  font-family: var(--nl-font-sans); font-size: var(--nl-type-small); font-weight: 600;
+  color: var(--nl-charcoal);
+  margin-bottom: 16px;
+  letter-spacing: 0;
 }
 .nl-post-related { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--nl-border); }
 /* On this page: jump links under the opening, written by tools/build-on-this-page.py. */
@@ -1366,9 +1349,10 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   border-radius: var(--nl-radius-l);
 }
 .nl-post-cta-h {
-  /* 20px kept raw: small heading; the only close step is --nl-type-lede, which is not a heading step. */
-  font-family: var(--nl-font-serif); font-size: 20px;
-  color: var(--nl-charcoal); margin-bottom: 8px; letter-spacing: -0.01em;
+  font-family: var(--nl-font-serif); font-size: var(--nl-type-h3);
+  color: var(--nl-charcoal); margin-bottom: 8px; letter-spacing: var(--nl-track-h3);
+  font-weight: 600;
+  line-height: 1.25;
 }
 .nl-post-cta p { font-size: var(--nl-type-small); color: var(--nl-mid); margin-bottom: 18px; }
 
@@ -1387,7 +1371,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 }
 .nl-post-body .nl-inshort > * + * { margin-top: 8px; }
 .nl-inshort-h {
-  font-size: var(--nl-type-fine); font-weight: 500; letter-spacing: 0.1em;
+  font-size: var(--nl-type-fine); font-weight: 500;
   color: var(--nl-sage-dark);
 }
 .nl-post-body .nl-inshort ul { padding-left: 20px; }
@@ -1472,11 +1456,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 
   .nl-home-photo { height: 240px; }
   .nl-vert-card-img { height: 180px; }
-  /* 56px kept raw: display numeral, sized to its block, not on the text scale. */
-  .nl-prob-num { font-size: 56px; }
   .nl-split { grid-template-columns: 1fr; gap: 32px; }
-  /* 24px kept raw: sits in the --nl-type-h3 (26) to --nl-type-h2 (48) gap; no step fits. */
-  .nl-pull { font-size: 24px; }
   .nl-vert-grid { grid-template-columns: 1fr; }
   .nl-prob-grid { grid-template-columns: 1fr; }
   .nl-prob-cell { border-right: none; border-bottom: 1px solid var(--nl-border); }
@@ -1493,17 +1473,10 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
     padding: 0 10px;
   }
   .nl-founder { grid-template-columns: 1fr; }
-  /* 36px kept raw: see base rule. */
-  .nl-founder-portrait { width: 120px; height: 120px; font-size: 36px; }
+  .nl-founder-portrait { width: 120px; height: 120px; }
   .nl-privacy-toc ol { grid-template-columns: 1fr; }
-  /* 64px kept raw: display numeral, sized to its block, not on the text scale. */
-  .nl-404-num { font-size: 64px; }
   .nl-form-page { padding: 40px 24px 56px; }
-  /* 30px kept raw: see base rule. */
-  .nl-form-h1 { font-size: 30px; }
   .nl-blog { padding: 48px 24px 56px; }
-  /* 26px kept raw: sits in the --nl-type-h3 (26) to --nl-type-h2 (48) gap; no step fits. */
-  .nl-post-body h2 { font-size: 26px; }
   .nl-field-row { grid-template-columns: 1fr; gap: 0; }
 }
 
@@ -1544,12 +1517,10 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
    cell padding so a three-column table fits (adu-permits was 42px wide at 320px). */
 @media (max-width: 399px) {
   .nl-nav-inner { gap: 8px; }
-  /* 22px kept raw: brand mark, sized to the narrowest nav bar; see .nl-wordmark. */
-  .nl-nav .nl-wordmark { font-size: 22px; flex-shrink: 0; }
+  .nl-nav .nl-wordmark { flex-shrink: 0; }
 
   .nl-post-body table { font-size: var(--nl-type-small); }
   .nl-post-body th, .nl-post-body td { padding: 10px 8px; }
-  .nl-post-body td sup, .nl-post-body th sup { font-size: var(--nl-type-fine); }
 }
 
 /* ===== MOTION =====
@@ -1670,7 +1641,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   --nl-type-h2s:  clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);       /* 26 to 36px */
   --nl-shadow-lift: 0 10px 30px rgba(18, 41, 31, 0.08);
   --nl-section-pad: 80px;
-  --nl-section-pad-mobile: 52px;
+  --nl-section-pad-mobile: 48px;
 }
 
 /* --- Measure --- */
@@ -1776,8 +1747,8 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 }
 .nl-part .nl-icon { margin-bottom: 20px; }
 .nl-part-h {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  font-size: var(--nl-type-h3); line-height: 1.2; letter-spacing: -0.01em;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h3); line-height: 1.25; letter-spacing: var(--nl-track-h3);
   color: var(--nl-charcoal); margin-bottom: 10px;
 }
 .nl-part-body { font-size: var(--nl-type-small); color: var(--nl-mid); line-height: 1.6; margin-bottom: 18px; }
@@ -1831,14 +1802,14 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   color: var(--nl-sage-light);
 }
 .nl-tool-start-h {
-  font-family: var(--nl-font-serif); font-weight: 400;
-  font-size: var(--nl-type-h2s); line-height: 1.15; letter-spacing: -0.01em; color: white;
+  font-family: var(--nl-font-serif); font-weight: 600;
+  font-size: var(--nl-type-h2); line-height: 1.15; letter-spacing: var(--nl-track-h2); color: white;
 }
 .nl-tool-start-body { font-size: var(--nl-type-body); line-height: 1.6; color: var(--nl-cream); }
 .nl-tool-start .nl-btn { margin-top: 10px; }
 .nl-tool-start:hover .nl-btn-light { background: white; }
 .nl-tool-questions-h {
-  font-family: var(--nl-font-serif); font-weight: 400;
+  font-family: var(--nl-font-serif); font-weight: 600;
   font-size: var(--nl-type-h4); color: var(--nl-charcoal);
   padding-bottom: 14px; border-bottom: 1px solid var(--nl-border);
 }
@@ -1875,7 +1846,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 }
 .nl-section-dark .nl-prob-cell:first-child { padding-top: 0; }
 .nl-section-dark .nl-prob-cell:last-child { border-bottom: none; }
-.nl-section-dark .nl-prob-num { font-size: 56px; margin-bottom: 0; }
+.nl-section-dark .nl-prob-num { margin-bottom: 0; }
 .nl-section-dark .nl-prob-label { color: var(--nl-cream); font-size: var(--nl-type-h4); margin-bottom: 0; }
 .nl-section-dark .nl-prob-source {
   grid-column: 2; margin-top: 0; padding-top: 0; border-top: none;
@@ -1898,15 +1869,14 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   width: 52px; height: 52px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
   background: var(--nl-terracotta-light); color: var(--nl-terracotta);
-  /* 20px kept raw: bold at 18.66px and up is large text, so the Terracotta numeral meets the 3:1 floor at every width. */
-  font-size: 20px; font-weight: 700; letter-spacing: 0;
+  font-size: var(--nl-type-h3); font-weight: 600; letter-spacing: 0;
   margin-bottom: 20px; position: relative;
 }
 .nl-steps .nl-step:not(:last-child) .nl-step-num::after {
   content: ""; position: absolute; left: calc(100% + 12px); top: 50%;
   width: calc(100% * 4.5); height: 1px; background: var(--nl-border);
 }
-.nl-step-title { font-size: var(--nl-type-h4); min-height: 0; }
+.nl-step-title { min-height: 0; }
 .nl-steps-cta { margin-top: 48px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 
 /* --- Trust: icon rows --- */
@@ -1921,8 +1891,9 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-trust-card .nl-icon { width: 40px; height: 40px; border-radius: var(--nl-radius-m); }
 .nl-trust-card .nl-icon svg { width: 20px; height: 20px; }
 .nl-trust-card-h {
-  font-family: var(--nl-font-serif); font-size: var(--nl-type-h4); line-height: 1.25;
-  color: var(--nl-charcoal); letter-spacing: -0.01em;
+  font-family: var(--nl-font-sans); font-size: var(--nl-type-body); line-height: 1.35;
+  color: var(--nl-charcoal); letter-spacing: 0;
+  font-weight: 600;
 }
 .nl-trust-card-b { font-size: var(--nl-type-small); color: var(--nl-mid); line-height: 1.6; }
 
@@ -1988,7 +1959,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-ins-card { border-radius: var(--nl-radius-l); padding: 26px 28px; }
 .nl-ins-card .nl-icon { width: 40px; height: 40px; border-radius: var(--nl-radius-m); margin-bottom: 16px; }
 .nl-ins-card .nl-icon svg { width: 20px; height: 20px; }
-.nl-ins-name { font-size: var(--nl-type-h4); margin-bottom: 10px; }
+.nl-ins-name { margin-bottom: 10px; }
 
 @media (max-width: 880px) {
   .nl-trust .nl-hero-proof { padding: 14px var(--nl-page-pad-mobile); justify-content: flex-start; }
@@ -2020,7 +1991,6 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   .nl-prob-wrap { grid-template-columns: 1fr; gap: 32px; }
   .nl-section-dark .nl-prob-cell { grid-template-columns: 1fr; gap: 4px; padding: 20px 0; }
   .nl-section-dark .nl-prob-cell:first-child { padding-top: 0; }
-  .nl-section-dark .nl-prob-num { font-size: 48px; }
   .nl-section-dark .nl-prob-source { grid-column: 1; }
   .nl-steps { grid-template-columns: 1fr; gap: 28px; }
   .nl-steps .nl-step:not(:last-child) .nl-step-num::after { display: none; }
@@ -2102,11 +2072,11 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-orbit { margin: var(--nl-space-l) auto var(--nl-space-xl); max-width: 560px; text-align: center; }
 .nl-orbit-art { position: relative; }
 .nl-orbit-art img { width: 100%; height: auto; display: block; border-radius: var(--nl-radius-m); }
-.nl-orbit-tag { position: absolute; transform: translate(-50%, -50%); background: var(--nl-cream); color: var(--nl-charcoal); border: 1.5px solid var(--nl-sage); border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 600; line-height: 1.3; white-space: nowrap; text-decoration: none; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.nl-orbit-tag { position: absolute; transform: translate(-50%, -50%); background: var(--nl-cream); color: var(--nl-charcoal); border: 1.5px solid var(--nl-sage); border-radius: 999px; padding: 3px 10px; font-size: var(--nl-type-fine); font-weight: 600; line-height: 1.3; white-space: nowrap; text-decoration: none; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
 .nl-post-body a.nl-orbit-tag, a.nl-orbit-tag { text-decoration: none; color: var(--nl-charcoal); }
 .nl-post-body a.nl-orbit-tag:hover, .nl-post-body a.nl-orbit-tag:focus, a.nl-orbit-tag:hover, a.nl-orbit-tag:focus { background: var(--nl-sage); color: var(--nl-cream); }
 .nl-orbit-tag--you { background: var(--nl-sage); color: var(--nl-cream); border-color: var(--nl-cream); }
-@media (max-width: 600px) { .nl-orbit-tag { font-size: 11px; padding: 2px 7px; } }
+@media (max-width: 600px) { .nl-orbit-tag { font-size: var(--nl-type-fine); padding: 2px 7px; } }
 .nl-orbit figcaption { font-size: var(--nl-type-small); color: var(--nl-text-secondary); margin-top: var(--nl-space-s); }
 .nl-flow { list-style: none; padding: 0; margin: var(--nl-space-m) 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--nl-space-s); counter-reset: none; }
 .nl-post-body .nl-flow li, .nl-flow li { position: relative; background: var(--nl-cream); border: 1px solid var(--nl-border); border-radius: var(--nl-radius-m); padding: var(--nl-space-s); margin: 0; font-size: var(--nl-type-small); line-height: 1.45; }
@@ -2142,7 +2112,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-plan-steps li { border-bottom: 1px solid var(--nl-border); }
 .nl-plan-steps summary { display: flex; align-items: center; gap: var(--nl-space-s); padding: var(--nl-space-m) 0; cursor: pointer; font-weight: 600; list-style: none; }
 .nl-plan-steps summary::-webkit-details-marker { display: none; }
-.nl-plan-steps summary::after { content: '+'; margin-left: auto; color: var(--nl-sage); font-size: 1.25rem; font-weight: 400; }
+.nl-plan-steps summary::after { content: '+'; margin-left: auto; color: var(--nl-sage); font-size: var(--nl-type-h3); font-weight: 400; }
 .nl-plan-steps details[open] summary::after { content: '\2212'; }
 .nl-plan-step-n { flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--nl-sage-light); color: var(--nl-sage-dark); font-size: var(--nl-type-fine); display: flex; align-items: center; justify-content: center; }
 .nl-plan-step-body { padding: 0 0 var(--nl-space-m) 36px; }
@@ -2159,7 +2129,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-rd-app .nl-qc-result { margin: var(--nl-space-m) 0; }
 .nl-rd-app .nl-start-bar { margin-bottom: var(--nl-space-m); }
 .nl-rd-count { margin: 0; color: var(--nl-mid); font-size: var(--nl-type-small); }
-.nl-post-body .nl-rd-q { margin: var(--nl-space-s) 0 0; font-size: var(--nl-type-h3); outline: none; }
+.nl-post-body .nl-rd-q { margin: var(--nl-space-s) 0 0; font-size: var(--nl-type-h2); outline: none; }
 .nl-rd-app .nl-start-tile { background: var(--nl-linen); }
 .nl-post-body .nl-rd-app .nl-start-steps { margin-top: var(--nl-space-m); padding-left: 0; }
 .nl-rd-cta { padding: var(--nl-space-l); background: var(--nl-sage-light); border-radius: var(--nl-radius-m); }
@@ -2173,7 +2143,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-rd-ring { --nl-rd-fill: var(--nl-sage); flex: none; width: 136px; height: 136px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
   background: radial-gradient(closest-side, var(--nl-cream) 78%, transparent 79%), conic-gradient(var(--nl-rd-fill) var(--nl-rd-pct), var(--nl-border) 0); }
 .nl-rd-score--low .nl-rd-ring { --nl-rd-fill: var(--nl-terracotta); }
-.nl-rd-ring-n { font-family: var(--nl-font-serif); font-size: 2.75rem; line-height: 1; color: var(--nl-charcoal); }
+.nl-rd-ring-n { font-family: var(--nl-font-serif); font-size: var(--nl-type-h1); line-height: 1; color: var(--nl-charcoal); }
 .nl-rd-ring-of { font-size: var(--nl-type-small); color: var(--nl-mid); }
 .nl-rd-score-body { flex: 1; min-width: 0; }
 .nl-rd-score-body p { margin: 0 0 var(--nl-space-s); }
@@ -2185,11 +2155,11 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-rd-sec-bar span { display: block; height: 100%; background: var(--nl-sage); }
 .nl-rd-sec-n { color: var(--nl-mid); }
 .nl-rd-sec-bar span { transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
-.nl-rd-ring-n { font-variant-numeric: tabular-nums; }
+.nl-rd-ring-n { font-variant-numeric: tabular-nums; font-size: var(--nl-type-h1); }
 .nl-post-body .nl-rd-calc { list-style: none; padding: 0; margin: var(--nl-space-l) 0 var(--nl-space-m); }
 .nl-post-body .nl-rd-calc li { display: flex; align-items: center; gap: var(--nl-space-s); min-height: 40px; margin: 0; color: var(--nl-charcoal); transition: color 0.2s; }
 .nl-post-body .nl-rd-calc li.is-waiting { color: var(--nl-mid); }
-.nl-rd-calc-mark { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--nl-border); box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 12px; line-height: 1; color: var(--nl-cream); }
+.nl-rd-calc-mark { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--nl-border); box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: var(--nl-type-fine); line-height: 1; color: var(--nl-cream); }
 .nl-rd-calc li.is-working .nl-rd-calc-mark { border-color: var(--nl-sage); border-right-color: transparent; animation: nl-rd-spin 0.7s linear infinite; }
 .nl-rd-calc li.is-done .nl-rd-calc-mark { background: var(--nl-sage); border-color: var(--nl-sage); }
 .nl-rd-calc li.is-done .nl-rd-calc-mark::before { content: "\2713"; }
@@ -2207,7 +2177,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-search-inner { max-width: 720px; margin: 0 auto; }
 .nl-search-row { display: flex; gap: 12px; }
 .nl-search .nl-label { margin-top: 24px; }
-.nl-search-row .nl-input { flex: 1 1 auto; min-width: 0; font-size: 1rem; padding: 14px 16px; }
+.nl-search-row .nl-input { flex: 1 1 auto; min-width: 0; font-size: 1rem; /* 16px: see TOUCH FORM FIELDS */ padding: 14px 16px; }
 .nl-search-row .nl-btn { flex: none; }
 .nl-search-note { margin-top: 10px; font-size: var(--nl-type-small); line-height: 1.5; color: var(--nl-mid); }
 .nl-search-note a { color: var(--nl-sage); text-decoration: underline; text-underline-offset: 3px; }
@@ -2274,7 +2244,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-fam-tabs button[aria-current], .nl-fam-tabs button[aria-pressed=true] { color: var(--nl-charcoal); border-bottom-color: var(--nl-sage); }
 .nl-fam-add { margin: 0 0 var(--nl-space-l); }
 .nl-fam-h { font-family: var(--nl-font-serif); font-size: var(--nl-type-h4); margin: var(--nl-space-xl) 0 var(--nl-space-s); }
-.nl-fam-h3 { font-size: var(--nl-type-body); font-weight: 600; margin: var(--nl-space-l) 0 var(--nl-space-s); }
+.nl-fam-h3 { font-size: var(--nl-type-body); font-weight: 600; margin: var(--nl-space-l) 0 var(--nl-space-s); font-family: var(--nl-font-sans); line-height: 1.35; letter-spacing: 0; }
 .nl-fam-t { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .nl-fam-title { display: block; }
 .nl-fam-meta { display: block; margin-top: 2px; color: var(--nl-mid); font-size: var(--nl-type-small); font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
@@ -2350,7 +2320,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   /* "Print this week": read from a step away. */
   .nl-fam-sheet.is-week h1 { font-size: 24pt; }
   .nl-fam-sheet.is-week p { margin: 4pt 0 0; font-size: 18pt; line-height: 1.3; }
-  .nl-fam-sheet.is-week h2 { margin: 13pt 0 2pt; padding: 0; border: 0; font-family: var(--nl-font-sans); font-size: 16pt; line-height: 1.3; font-weight: 700; }
+  .nl-fam-sheet.is-week h2 { margin: 13pt 0 2pt; padding: 0; border: 0; font-family: var(--nl-font-sans); font-size: 16pt; line-height: 1.3; font-weight: 600; }
   .nl-fam-sheet.is-week .nl-fam-box { display: flex; gap: 10pt; padding: 2pt 0; font-size: 18pt; line-height: 1.3; overflow-wrap: anywhere; break-inside: avoid; }
   .nl-fam-sheet.is-week .nl-fam-box > span { flex: none; width: 14pt; height: 14pt; margin-top: 4.5pt; }
   .nl-fam-sheet.is-week .is-calls { margin-top: 14pt; border-top: 1pt solid black; break-inside: avoid; }
@@ -2381,7 +2351,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-draw svg { display: block; width: 100%; height: auto; }
 .nl-draw text { font: 400 13px var(--nl-font-sans); fill: var(--nl-charcoal); }
 .nl-draw .nl-draw-name { font-weight: 600; }
-.nl-draw .nl-draw-num { font-weight: 700; fill: var(--nl-sage); }
+.nl-draw .nl-draw-num { font-weight: 600; fill: var(--nl-sage); }
 .nl-draw path, .nl-draw circle { fill: none; }
 .nl-draw .nl-draw-line { stroke: var(--nl-charcoal); stroke-width: 1.5; }
 .nl-draw .nl-draw-wall { stroke: var(--nl-charcoal); stroke-width: 3; }
@@ -2401,7 +2371,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-gbp [hidden] { display: none; }
 .nl-gbp-pick label { min-height: 44px; }
 .nl-gbp .nl-draw { max-width: 400px; margin: 0; }
-.nl-gbp .nl-draw text { font-size: 14px; }
+.nl-gbp .nl-draw text { font-size: 14px; } /* 14 units of the drawing, which scales with it, not a text size */
 .nl-gbp .nl-draw .nl-draw-bar { stroke: var(--nl-sage); stroke-width: 6; }
 .nl-gbp .nl-draw .nl-draw-seat { fill: white; }
 .nl-gbp-note { margin-top: var(--nl-space-m); font-size: var(--nl-type-small); }
@@ -2450,7 +2420,7 @@ h1, h2, h3 { text-wrap: balance; }
 .nl-nav { background: var(--nl-sage); border-bottom: 0; }
 .nl-nav-inner { max-width: calc(var(--nl-content-max) + 2 * var(--nl-page-pad)); min-height: 75px; padding-top: 0; padding-bottom: 0; }
 .nl-wordmark, .nl-wordmark span { color: white; }
-.nl-wordmark { display: inline-flex; align-items: center; font-weight: 600; font-size: 25px; letter-spacing: -0.015em; }
+.nl-wordmark { display: inline-flex; align-items: center; font-weight: 600; font-size: var(--nl-type-h3); letter-spacing: var(--nl-track-h2); }
 .nl-wordmark::before {
   content: ""; flex: none; width: 46px; height: 32px; margin-right: 9px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 50'%3E%3Cpath fill='%23fff' d='M3 47V21.500L20.500 3 38 16.700V47z'/%3E%3Cpath fill='%23F4D27A' d='M43 20.600L69 41v6H43z'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -2501,7 +2471,7 @@ h1, h2, h3 { text-wrap: balance; }
 .nl-blog-inner > .nl-blog-h1 + .nl-post-meta { font-size: var(--nl-type-small); letter-spacing: 0; }
 .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede + p { margin-bottom: 32px; }
 .nl-blog-photo { margin-top: 0; }
-.nl-post-body { line-height: 1.68; }
+.nl-post-body { line-height: 1.65; }  /* one leading for reading text, as in steps and ledes */
 
 /* --- Sections --- */
 .nl-section-cream, .nl-about-section-cream { background: var(--nl-mist); border: 0; }
@@ -2531,7 +2501,6 @@ h1, h2, h3 { text-wrap: balance; }
 
 @media (max-width: 880px) {
   .nl-nav-inner { min-height: 65px; padding: 0 20px; }
-  .nl-wordmark { font-size: 19px; }
   .nl-wordmark::before { width: 38px; height: 27px; margin-right: 7px; }
 
   .nl-hero { padding-top: 32px; }
@@ -2540,13 +2509,9 @@ h1, h2, h3 { text-wrap: balance; }
   .nl-blog-inner > .nl-blog-h1:first-child { padding-top: 28px; }
   .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede, .nl-blog-inner > .nl-blog-h1 + .nl-post-meta { padding-bottom: 36px; margin-bottom: 32px; }
 }
-@media (max-width: 399px) {
-  .nl-nav .nl-wordmark { font-size: 19px; }
-
-}
 @media (max-width: 359px) {
   .nl-nav .nl-wordmark::before { width: 30px; margin-right: 5px; }
-  .nl-nav .nl-wordmark { font-size: 17px; }
+  .nl-nav .nl-wordmark { font-size: var(--nl-type-body); }
 
 }
 
@@ -2568,7 +2533,7 @@ h1, h2, h3 { text-wrap: balance; }
 .nl-tile--money, .nl-tile--paper { background: var(--nl-terracotta-light); }
 .nl-tile--care { background: var(--nl-garden-deep); }
 .nl-tile > svg { width: 150px; height: 112px; margin: 0 0 16px -14px; }
-.nl-tile h3 { font-family: var(--nl-font-serif); font-size: var(--nl-type-h3); line-height: 1.2; }
+.nl-tile h3 { font-family: var(--nl-font-serif); font-size: var(--nl-type-h3); line-height: 1.25; font-weight: 600; letter-spacing: var(--nl-track-h3); }
 .nl-tile h3 a { color: var(--nl-charcoal); }
 .nl-tile h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .nl-tile h3 a:focus-visible { outline: none; }
@@ -2580,7 +2545,7 @@ h1, h2, h3 { text-wrap: balance; }
 .nl-home-tools { max-width: 860px; }
 .nl-home-tools .nl-q-list { margin-top: 20px; }
 .nl-home-tools .nl-q-link { grid-template-columns: minmax(0, 1fr) 20px; padding: 17px 0; }
-.nl-home-tools .nl-q-text { font-size: 1.1875rem; font-weight: 600; line-height: 1.3; }
+.nl-home-tools .nl-q-text { font-size: var(--nl-type-body); font-weight: 600; line-height: 1.3; }
 .nl-home-tools .nl-q-tool { display: none; }
 .nl-tools-all > summary { display: inline-block; margin-top: 20px; min-height: 44px; padding: 8px 0; font-weight: 600; color: var(--nl-sage); cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 4px; }
 .nl-tools-all > summary::-webkit-details-marker { display: none; }
@@ -2592,10 +2557,10 @@ h1, h2, h3 { text-wrap: balance; }
   .nl-home-quote { grid-template-columns: 1fr; gap: var(--nl-space-l); }
   .nl-home-quote img { max-width: 260px; }
 }
-.nl-home-quote blockquote { max-width: 18ch; font-family: var(--nl-font-serif); font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem); line-height: 1.12; letter-spacing: var(--nl-track-h2); text-wrap: balance; }
+.nl-home-quote blockquote { max-width: 18ch; font-family: var(--nl-font-serif); font-size: var(--nl-type-h1); line-height: 1.12; letter-spacing: var(--nl-track-h2); text-wrap: balance; }
 .nl-home-quote p { margin-top: 18px; font-size: var(--nl-type-body); }
 .nl-home-quote a { text-decoration: underline; text-underline-offset: 3px; }
-.nl-home-stat-num { font-family: var(--nl-font-serif); font-size: clamp(5.25rem, 3.6rem + 7vw, 9rem); line-height: 1; letter-spacing: -0.04em; color: var(--nl-porch); }
+.nl-home-stat-num { font-family: var(--nl-font-serif); font-size: var(--nl-type-display); line-height: 1; letter-spacing: var(--nl-track-display); color: var(--nl-porch); }
 .nl-home-stat p { max-width: 640px; margin-top: 12px; font-size: var(--nl-type-lede); line-height: 1.5; }
 .nl-home-stat small { display: block; margin-top: 16px; font-size: var(--nl-type-fine); color: var(--nl-light); }
 .nl-home-hero + .nl-section { padding-bottom: 64px; }
@@ -2673,7 +2638,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ===== BROWSE BY TOPIC (/guides/) =====
    Topics and their closed shelves, written by tools/build-guides.py. */
-.nl-topics h2 { font-size: var(--nl-type-h2s); font-weight: 600; margin: 40px 0 4px; }
+.nl-topics h2 { font-size: var(--nl-type-h2); font-weight: 600; margin: 40px 0 4px; line-height: 1.15; letter-spacing: var(--nl-track-h2); }
 .nl-topics h2:first-child { margin-top: 0; }
 .nl-topics p { margin: 0; padding: 6px 0 10px; }
 .nl-topics p > a, .nl-shelf li > a { display: inline-block; padding: 4px 0; }
@@ -2832,7 +2797,7 @@ h1, h2, h3 { text-wrap: balance; }
   .nl-form-page, .nl-start .nl-form-inner { padding: 0; max-width: none; }
   .nl-start-summary.is-folded { display: block; overflow: visible; }
   .nl-plan-steps li, .nl-plan-cta { break-inside: avoid; }
-  .nl-plan-steps summary::after { display: none; }
+  .nl-plan-steps summary::after { display: none; font-size: var(--nl-type-h3); }
   .nl-plan-step-link::after { content: ': www.nestlonger.com' attr(href); font-weight: 400; }
 }
 
@@ -2947,6 +2912,22 @@ h1, h2, h3 { text-wrap: balance; }
   .nl-page-print .nl-print-from { margin-top: 14pt; padding-top: 6pt; border-top: 0.5pt solid black; font-size: 10pt; break-inside: avoid; }
 }
 
+/* Phones: the H2 step is larger there than it was, so the gap above it gives a little back. */
+@media (max-width: 880px) { .nl-post-body h2 { margin-top: var(--nl-space-xl); } }
+
+/* ===== HEADINGS IN CARDS =====
+   A third level heading has two looks: Literata at the H3 step on the page, and
+   DM Sans at the body step inside a card or a closed row. Screen only: printed
+   sheets set their own sizes. */
+@media screen {
+  .nl-post-body :is(.nl-form-card, .nl-quickcheck, .nl-ins-card, .nl-rd-app) h3,
+  .nl-post-body .nl-form-card:is(.nl-sheet, .nl-hc-sheet, .nl-wk, .nl-tl) h3,
+  .nl-post-body h3:is(.nl-faq-q, .nl-row-q, .nl-row-h, .nl-ins-name, .nl-fam-h3) {
+    font-family: var(--nl-font-sans); font-size: var(--nl-type-body); font-weight: 600;
+    line-height: 1.35; letter-spacing: 0;
+  }
+}
+
 /* ===== TOUCH FORM FIELDS =====
    iOS Safari zooms the page in when a focused field's text is under 16px, and
    leaves it zoomed and shifted sideways after the keyboard closes, so the page
@@ -2954,5 +2935,5 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 880px), (pointer: coarse) {
   .nl-input, .nl-select, .nl-textarea,
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]),
-  select, textarea { font-size: 1rem; }
+  select, textarea { font-size: 1rem; } /* 16px, the one size off the scale: anything smaller zooms the page */
 }

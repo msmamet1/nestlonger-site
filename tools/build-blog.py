@@ -362,7 +362,7 @@ def _blog_item(post, href):
         f'          <a class="nl-blog-item" href="{href}">\n'
         f'            <div class="nl-blog-item-meta"><time datetime="{post["date"]}">'
         f'{post["date_human"]}</time> · {html.escape(post["category"])}</div>\n'
-        f'            <h2 class="nl-blog-item-h">{html.escape(post["title"])}</h2>\n'
+        f'            <h3 class="nl-blog-item-h">{html.escape(post["title"])}</h3>\n'
         f'            <p class="nl-blog-item-body">{html.escape(post["description"])}</p>\n'
         f"          </a>"
     )
