@@ -204,7 +204,7 @@ The study has limits. All eight could already stand up without help, and the bar
 - **[Vive](https://www.vivehealth.com/policies/refund-policy):** 30 days, unused and in the original packaging, but not “intimate or sanitary goods”. Ask which side of that line yours falls on. The one-year guarantee on the frame is a separate promise.
 - **[Lunderg](https://lunderg.com/policies/refund-policy):** 30 days if it’s unused, and you pay the postage. If it has been used, the policy says to contact them within the 30 days.
 
-## In Massachusetts, borrow one first {#massachusetts}
+## In Massachusetts, borrow a toilet seat riser first {#massachusetts}
 
 This is a good thing to borrow, because you can find out what works before you pay for something you can’t return.
 
@@ -214,13 +214,13 @@ This is a good thing to borrow, because you can find out what works before you p
 
 Wipe it down, check for cracks, and check that every rubber foot is there. If the manual is missing, look for the weight limit on the maker’s site.
 
-## Who should skip all of these {#skip}
+## Who should skip a raised seat or frame {#skip}
 
 - **They can’t stand up without someone lifting them.** That’s a job for a trained person, and the doctor can refer you. See [who can help at home](../in-home-care.html).
 - **The trouble is getting there in time.** A commode by the bed may do more than anything on the toilet.
 - **They just came home from surgery.** Ask the surgeon how high the seat should be. Our page on [coming home from the hospital](../guides/coming-home-from-the-hospital/) lists what else to ask.
 
-## Before they use it the first time
+## Push on it from every side before first use
 
 <ul class="nl-checklist" id="rts-list">
   <li><label><input type="checkbox"> <span>You measured from the floor to the top of the seat, before and after.</span></label></li>
