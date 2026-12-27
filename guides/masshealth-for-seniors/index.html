@@ -351,10 +351,11 @@
             <summary>On this page</summary>
             <ul>
               <li><a href="#limits">Limits for one person: $2,000 and $1,330 a month</a></li>
-              <li><a href="#counts">What counts</a></li>
               <li><a href="#over">Over the limit? It isn't always the end</a></li>
               <li><a href="#deductible">Work out the deductible</a></li>
               <li><a href="#apply">How to apply for MassHealth at 65 or older</a></li>
+              <li><a href="#renewal">The renewal letter</a></li>
+              <li><a href="#said-no">If MassHealth says no</a></li>
               <li><a href="#your-town">Who to call in your town</a></li>
               <li><a href="#common-questions">Questions</a></li>
             </ul>
@@ -524,9 +525,10 @@
                 <div class="nl-field"><label class="nl-label" for="fh-address">Their street, city, state and ZIP</label><input class="nl-input" id="fh-address" data-word="fh-address" type="text" autocomplete="off"></div>
                 <div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="fh-phone">Their phone</label><input class="nl-input" id="fh-phone" data-word="fh-phone" type="tel" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="fh-born">Their date of birth</label><input class="nl-input" id="fh-born" data-word="fh-born" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/1942"></div></div>
                 <h4 class="nl-row-h">The letter</h4>
-                <div class="nl-field"><label class="nl-label" for="fh-about">What is the letter about?</label><select class="nl-select" id="fh-about" data-word="fh-about" autocomplete="off"><option value="">Choose one</option><option value="income">Income</option><option value="citizenship">Citizenship or immigration status</option><option value="insurance">Access to other insurance</option><option value="family">Family size</option><option value="residency">Residency</option><option value="jail">Incarceration status</option><option value="other">Something else</option></select></div>
+                <div class="nl-field"><label class="nl-label" for="fh-about">What is the letter about?</label><select class="nl-select" id="fh-about" data-word="fh-about" autocomplete="off"><option value="">Choose one</option><option value="income">Income</option><option value="citizenship">Citizenship or immigration status</option><option value="insurance">Access to other insurance</option><option value="family">Family size</option><option value="residency">Residency</option><option value="jail">Incarceration status</option><option value="home">A nursing home’s letter</option><option value="other">Something else</option></select></div>
+                <div class="nl-field" data-fill-when="fh-about=home" hidden><label class="nl-label" for="fh-which">Which letter is it?</label><select class="nl-select" id="fh-which" data-word="fh-which" autocomplete="off"><option value="">Choose one</option><option value="30">It gives 30 days or more</option><option value="14">It gives less, or says emergency</option><option value="back">They won’t take my parent back from the hospital</option></select><p class="nl-fill-note" id="fh-home"></p></div>
                 <div class="nl-field"><label class="nl-label" for="fh-why">Why is it wrong? One or two sentences</label><textarea class="nl-input" id="fh-why" data-word="fh-why" rows="3" autocomplete="off"></textarea></div>
-                <div class="nl-field"><label class="nl-label" for="fh-wait">While you wait</label><select class="nl-select" id="fh-wait" data-word="fh-wait" autocomplete="off"><option value="">Choose one</option><option value="keep">Keep the benefits as they are</option><option value="take">Take the change for now</option><option value="none">Nothing is being cut</option></select></div>
+                <div class="nl-field" id="fh-wait-f"><label class="nl-label" for="fh-wait">While you wait</label><select class="nl-select" id="fh-wait" data-word="fh-wait" autocomplete="off"><option value="">Choose one</option><option value="keep">Keep the benefits as they are</option><option value="take">Take the change for now</option><option value="none">Nothing is being cut</option></select></div>
                 <p class="nl-fill-note" data-fill-when="fh-wait=keep" hidden>If you lose, you may have to pay back what they cost.</p>
                 <div class="nl-field"><label class="nl-label" for="fh-talk">Would a talk before the hearing help?</label><select class="nl-select" id="fh-talk" data-word="fh-talk" autocomplete="off"><option value="">Choose one</option><option value="yes">Yes, contact us first</option><option value="no">No, go to the hearing</option></select></div>
                 <h4 class="nl-row-h">The hearing</h4>
@@ -547,7 +549,7 @@
                   <p>One page to send. The second page is the state’s own instructions.</p>
                   <div class="nl-send-row"><a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a><button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button><a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a></div>
                   <ol>
-                    <li><strong>Add by pen:</strong> the member ID, the signature, its date, and the signer’s name under it.</li>
+                    <li><strong>Add by pen:</strong> the member ID if there is one, the signature, its date, and the signer’s name under it.</li>
                     <li><strong>Put in a copy of the letter.</strong> Keep a copy of everything.</li>
                     <li><strong>Fax it</strong> to <span style="white-space:nowrap">(617) 887-8797</span>, <strong>or mail it</strong> to Board of Hearings, Office of Medicaid, One Enterprise Drive, 4th Floor, Quincy, MA 02171.</li>
                   </ol>
@@ -639,7 +641,7 @@
           <li id="src-11"><a href="https://www.mass.gov/how-to/renew-your-masshealth-coverage">MassHealth, "Renew your MassHealth coverage", mass.gov</a>, read December 27, 2026.</li>
           <li id="src-12"><a href="https://www.mass.gov/info-details/support-for-people-65-on-masshealth-applications">MassHealth, "Support for People 65+ on MassHealth Applications", mass.gov</a>, read December 27, 2026.</li>
           <li id="src-13"><a href="https://www.mass.gov/doc/fair-hearing-request-form-2/download">MassHealth, Board of Hearings, "Fair Hearing Request Form" (FHR-1, PDF, July 2026), mass.gov</a>, read December 27, 2026.</li>
-          <li id="src-14"><a href="https://www.mass.gov/doc/130-cmr-610000-masshealth-fair-hearing-rules/download">MassHealth, fair hearing rules, 130 CMR 610.015 (PDF), mass.gov</a>, read December 27, 2026.</li>
+          <li id="src-14"><a href="https://www.mass.gov/doc/130-cmr-610000-masshealth-fair-hearing-rules/download">MassHealth, fair hearing rules, 130 CMR 610.015 and 610.030 (PDF), mass.gov</a>, read December 27, 2026.</li>
         </ol>
         </details>
       </div>
@@ -795,33 +797,41 @@
   <script>
     // The days to have the hearing request there, from the date on the letter. Nothing typed here is sent.
     (function () {
-      var letter = document.getElementById('fh-letter'), by = document.getElementById('fh-by'), keep = document.getElementById('fh-keep');
+      function el(id) { return document.getElementById('fh-' + id); }
+      var letter = el('letter'), by = el('by'), keep = el('keep'), about = el('about'), which = el('which'), home = el('home'), wait = el('wait');
       function due(line, day) { // the to-do gets a day offices are open
         var aim = nlDays.working(day);
         if (aim >= nlDays.today()) line.setAttribute('data-due', nlDays.iso(aim));
       }
+      function over(days) {
+        var call = document.createElement('a');
+        call.href = 'tel:+16178471200'; call.style.whiteSpace = 'nowrap'; call.textContent = '(617) 847-1200';
+        by.append('The ' + days + ' days may be over. Call the Board and ask: ', call, '.');
+      }
       function show() {
-        var day = nlDays.read(letter.value), last, ten;
-        [by, keep].forEach(function (line) { line.textContent = ''; line.removeAttribute('data-due'); });
-        if (!day) return;
-        last = nlDays.add(day, 60); ten = nlDays.add(day, 10);
-        if (last < nlDays.today()) {
-          by.append('The 60 days may be over. Call the Board and ask: ');
-          var call = document.createElement('a');
-          call.href = 'tel:+16178471200'; call.style.whiteSpace = 'nowrap'; call.textContent = '(617) 847-1200';
-          by.append(call, '.');
-          return;
-        }
+        var day = nlDays.read(letter.value), left = about.value === 'home', days = !left ? 60 : which.value === '30' ? 30 : 14, last, ten;
+        [by, keep, home].forEach(function (line) { line.textContent = ''; line.removeAttribute('data-due'); });
+        el('wait-f').hidden = left;
+        if (left && wait.value) { wait.value = ''; wait.dispatchEvent(new Event('input', { bubbles: true })); return; }
+        if (!day || left && !which.value) return;
+        last = nlDays.add(day, days); ten = nlDays.add(day, 10);
+        if (last < nlDays.today()) { over(days); home.textContent = by.textContent; return; }
         var first = document.createElement('strong');
         first.textContent = 'Have it there by ' + nlDays.by(last) + '.';
-        by.append(first, ten < nlDays.today() ? '' : ' To keep benefits going, by ' + nlDays.by(ten, 'short') + '.');
+        by.append(first);
+        due(by, last);
+        if (left) {
+          keep.textContent = { 30: 'If it’s there in time, your parent stays until 30 days after the decision.', 14: 'Get it there before the day of the move, and your parent stays until the hearing is decided.', back: 'If you win, the home has to take your parent back in the next free bed.' }[which.value] + ' We count from the date on the letter, so this is the safe day.';
+          home.textContent = by.textContent + ' ' + keep.textContent;
+          return;
+        }
+        by.append(ten < nlDays.today() ? '' : ' To keep benefits going, by ' + nlDays.by(ten, 'short') + '.');
         keep.textContent = ten < nlDays.today()
           ? 'The 10 days are over. If the change on the letter hasn’t started yet, get it there before it does.'
           : 'We count from the date on the letter. The real count starts when it came, so these are the safe days.';
-        due(by, last);
         if (ten >= nlDays.today()) due(keep, ten);
       }
-      letter.addEventListener('input', show);
+      [letter, about, which].forEach(function (box) { box.addEventListener('input', show); });
       show();
     })();
   </script>

@@ -9,15 +9,17 @@
   "todo": [
     {"title": "Send the hearing request to the Board of Hearings", "detail": "Sign it, put in a copy of the letter, and fax it to (617) 887-8797 or mail it to Board of Hearings, Office of Medicaid, One Enterprise Drive, 4th Floor, Quincy, MA 02171. To keep benefits going, it has to be there before the change starts, or within 10 days of the day the letter came, whichever is later.", "due": "fh-keep", "when": {"box": "fh-wait", "is": ["keep"]}},
     {"title": "Send the hearing request to the Board of Hearings", "detail": "Sign it, put in a copy of the letter, and fax it to (617) 887-8797 or mail it to Board of Hearings, Office of Medicaid, One Enterprise Drive, 4th Floor, Quincy, MA 02171.", "due": "fh-by", "when": {"box": "fh-wait", "is": ["take", "none"]}},
-    {"title": "Look for the hearing notice", "detail": "It comes at least 10 days before the hearing. Miss the hearing without a good reason and the appeal ends."}
+    {"title": "Fax the hearing request to the Board of Hearings", "detail": "Sign it, put in a copy of the nursing home's letter, and fax it to (617) 887-8797. Call the Long-Term Care Ombudsman too: (617) 222-7495.", "due": "fh-by", "when": {"box": "fh-about", "is": ["home"]}},
+    {"title": "Look for the hearing notice", "detail": "It comes at least 10 days before the hearing, or sooner when a nursing home's letter gives less than 30 days. Miss the hearing without a good reason and the appeal ends."}
   ],
   "need": [
     {"box": "fh-first", "say": "Type your parent’s first name."},
     {"box": "fh-last", "say": "Type your parent’s last name."},
     {"box": "fh-address", "say": "Type your parent’s address."},
     {"box": "fh-about", "say": "Choose what the letter is about."},
+    {"box": "fh-which", "say": "Choose which letter it is.", "when": {"box": "fh-about", "is": ["home"]}},
     {"box": "fh-why", "say": "Say why it is wrong."},
-    {"box": "fh-wait", "say": "Choose what happens while you wait."},
+    {"box": "fh-wait", "say": "Choose what happens while you wait.", "when": {"box": "fh-about", "is": ["income", "citizenship", "insurance", "family", "residency", "jail", "other"]}},
     {"box": "fh-how", "say": "Choose how the hearing should be held."},
     {"box": "fh-how-phone", "say": "Type the phone for the hearing.", "when": {"box": "fh-how", "is": ["phone"]}},
     {"box": "fh-how-email", "say": "Type the email for the video hearing.", "when": {"box": "fh-how", "is": ["video"]}},
@@ -44,7 +46,7 @@
     {"from": "fh-about", "field": "Check Box38", "tick": true, "when": {"box": "fh-about", "is": ["family"]}},
     {"from": "fh-about", "field": "Check Box39", "tick": true, "when": {"box": "fh-about", "is": ["residency"]}},
     {"from": "fh-about", "field": "Check Box40", "tick": true, "when": {"box": "fh-about", "is": ["jail"]}},
-    {"from": "fh-about", "field": "Check Box41", "tick": true, "when": {"box": "fh-about", "is": ["other"]}},
+    {"from": "fh-about", "field": "Check Box41", "tick": true, "when": {"box": "fh-about", "is": ["other", "home"]}},
     {"from": "fh-why", "field": "Attach any documents that support your reason 1"},
     {"from": "fh-wait", "field": "Check Box42", "tick": true, "when": {"box": "fh-wait", "is": ["keep"]}},
     {"from": "fh-wait", "field": "Check Box43", "tick": true, "when": {"box": "fh-wait", "is": ["take"]}},
