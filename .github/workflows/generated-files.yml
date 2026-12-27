@@ -38,7 +38,7 @@ jobs:
           # The whole history: tools/page_dates.py reads each page as it stood on its dated day.
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.x'
 
