@@ -107,7 +107,7 @@ VSO_ABOUT = "It takes applications for state veterans' benefits."
 ETRUSCO_TOWNS = {"abington", "cohasset", "duxbury", "hanover", "hanson", "hingham", "hull", "kingston", "marshfield",
                  "norwell", "pembroke", "rockland", "scituate", "whitman"}
 ETRUSCO_PHONE = "(781) 545-4411"
-BORROW = "index.html#faq-where-can-my-parent-borrow-a-walker-wheelchair-or-shower-chair"
+BORROW = "./#faq-where-can-my-parent-borrow-a-walker-wheelchair-or-shower-chair"
 
 CMS_SOURCES = [
     {"id": "cms-hh", "name": "Centers for Medicare & Medicaid Services, \"Home Health Care Agencies\", Provider Data Catalog, data.cms.gov",
@@ -462,8 +462,8 @@ def nursing(t, cite):
                     for c, what in marks if c and n > 1)
     out = [f'        <h2 id="nursing-homes">Nursing homes and rehab in {e(name)}</h2>']
     out.append(f'        <p>For a short rehab stay on the way home, start with '
-               f'<a href="index.html#faq-what-should-we-ask-before-a-parent-leaves-the-hospital">what to ask before a parent leaves the hospital</a> and '
-               f'<a href="index.html#faq-how-do-you-find-and-choose-a-nursing-home-in-massachusetts">how to choose a nursing home</a>. '
+               f'<a href="./#faq-what-should-we-ask-before-a-parent-leaves-the-hospital">what to ask before a parent leaves the hospital</a> and '
+               f'<a href="./#faq-how-do-you-find-and-choose-a-nursing-home-in-massachusetts">how to choose a nursing home</a>. '
                f'CMS lists {"one Medicare-certified home" if n == 1 else f"{str(WORDS.get(n, n)).lower()} Medicare-certified homes"} with a {e(name)} address{noted}.{cite(["cms-nh"])} {ok}</p>')
     rows = ['        <table>', '          <thead><tr><th scope="col">Home and phone</th><th scope="col">CMS overall rating</th></tr></thead>', '          <tbody>']
     for h in homes:
@@ -558,7 +558,7 @@ def assisted_living(t, cite):
     out = [f'        <h2 id="assisted-living">Certified assisted living in {e(name)}</h2>']
     out.append(f'        <p>If you are weighing a move against staying home, start with '
                f'<a href="../in-home-care.html#faq-what-is-the-difference-between-assisted-living-and-home-care">how assisted living differs from home care</a> and '
-               f'<a href="index.html#faq-how-do-you-choose-assisted-living-or-memory-care">what to ask a residence</a>. '
+               f'<a href="./#faq-how-do-you-choose-assisted-living-or-memory-care">what to ask a residence</a>. '
                f'The state certifies {"one residence" if n == 1 else f"{str(WORDS.get(n, n)).lower()} residences"} in {e(name)}.{cite(["alr-list"])} {ok}</p>')
     out += ['        <table>', '          <thead><tr><th scope="col">Residence and phone</th><th scope="col">Units</th></tr></thead>', '          <tbody>']
     for h in homes:
@@ -694,7 +694,7 @@ def page(t, all_listings=()):
     out = [head, bt.NAV.replace("@@SRC@@", src), ""]
     out.append('  <main id="main">')
     out.append('  <article class="nl-blog">\n    <div class="nl-blog-inner">')
-    out.append(f'      <div class="nl-eyebrow"><a href="index.html">Who helps</a> · {e(t.get("region", "South Shore"))}</div>')
+    out.append(f'      <div class="nl-eyebrow"><a href="./">Who helps</a> · {e(t.get("region", "South Shore"))}</div>')
     out.append(f'      <h1 class="nl-blog-h1">{e(title)}</h1>')
     out.append(f'      <div class="nl-post-meta">Checked against the state and town sources <time datetime="{t["checked"]}">{bt.human(t["checked"])}</time></div>')
     out.append('      <div class="nl-post-body">')

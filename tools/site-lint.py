@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Structural check of the whole site: every JSON-LD block parses, and every
 internal link and asset reference resolves to a file in the repo, a link to a part of
-a page names a part that is there, and every page sits on one shelf in tools/topics.json,
+a page names a part that is there and never ends in index.html, and every page sits on one shelf in tools/topics.json,
 which the menu and /guides/ are written from. No page may be dated after today in the
 sitemap (tools/page-dates.json), and every public page names a picture that is in
 the repo. An answer in a page's FAQPage data has the page's own words
@@ -149,6 +149,9 @@ def main():
             if EXTERNAL.match(ref) or ref in seen:
                 continue
             seen.add(ref)
+            if urlsplit(ref).path.rsplit('/', 1)[-1] == 'index.html':
+                line = text.count('\n', 0, m.start()) + 1
+                problems.append(f'{page}:{line}: link to "{ref}" gives the page a second address; end it at the folder ("./", "../", "../who-helps/#part")')
             if not resolves(page, ref):
                 line = text.count('\n', 0, m.start()) + 1
                 problems.append(f'{page}:{line}: internal reference "{ref}" resolves to no file')

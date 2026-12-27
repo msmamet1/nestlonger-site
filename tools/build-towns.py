@@ -61,7 +61,7 @@ STATE_RULES = [
     ("A town can set reasonable rules on site plan review, Title 5 septic, setbacks, bulk and height, and can restrict or prohibit short-term rentals.", ["state-adu", "state-faq"]),
     ("Every ADU needs a building permit and has to meet local codes.", ["state-faq"]),
     ("The state proposed revisions to 760 CMR 71.00 in 2026; the public comment period closed October 9. These pages are rechecked when revisions take effect.", ["state-adu", "state-reg"],
-     f'<a href="index.html#{DRAFT_ID}">What the proposed changes would do</a>.'),
+     f'<a href="./#{DRAFT_ID}">What the proposed changes would do</a>.'),
 ]
 
 S40A_1A = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section1A"
@@ -161,7 +161,7 @@ def hub_faq(towns):
 
 NAV = """  <header class="nl-nav">
     <div class="nl-nav-inner">
-      <a href="../index.html" class="nl-wordmark" aria-label="NestLonger">Nest<span>Longer</span></a>
+      <a href="../" class="nl-wordmark" aria-label="NestLonger">Nest<span>Longer</span></a>
       <nav class="nl-nav-links">
         <a href="../grab-bars.html">Grab bars</a>
         <a href="../adus.html">ADUs</a>
@@ -553,7 +553,7 @@ def town_page(t, towns=()):
         sys.exit(f"{slug}: meta is {len(meta)} characters, over 160")
     out = [head(head_title, meta, path, jsonld, staged=is_staged(t)), NAV.replace("@@SRC@@", src), ""]
     out.append('  <article class="nl-blog">\n    <div class="nl-blog-inner">')
-    out.append(f'      <div class="nl-eyebrow"><a href="index.html">Town ADU rules</a> · {e(t.get("region", "South Shore"))}</div>')
+    out.append(f'      <div class="nl-eyebrow"><a href="./">Town ADU rules</a> · {e(t.get("region", "South Shore"))}</div>')
     out.append(f'      <h1 class="nl-blog-h1">{e(title)}</h1>')
     out.append(f'      <div class="nl-post-meta">Last checked against the town and state sources <time datetime="{t["checked"]}">{human(t["checked"])}</time></div>')
     out.append('      <div class="nl-post-body">')
@@ -594,7 +594,7 @@ def town_page(t, towns=()):
                    and o["slug"] != slug and not is_staged(o)), key=lambda o: o["name"])
     if sibs:
         links = ", ".join(f'<a href="{o["slug"]}.html">{e(o["name"])}</a>' for o in sibs)
-        out.append(f'        <p>ADU rules in other {e(region)} towns: {links}. All towns are on <a href="index.html#{region_id(region)}">ADU rules by town</a>.</p>')
+        out.append(f'        <p>ADU rules in other {e(region)} towns: {links}. All towns are on <a href="./#{region_id(region)}">ADU rules by town</a>.</p>')
     out.append('      </div>')
     if faq_html:
         out.append(faq_html)

@@ -7,7 +7,8 @@ Usage:
   add --dry-run to print the URLs without sending
 
 A page whose only difference is in its header, its footer or another part that a script writes on
-every page (SHARED in tools/page_dates.py) is left out: a new menu is written on every page, and is not a change to any of them. The old copy is read
+every page (SHARED in tools/page_dates.py) is left out: a new menu is written on every page, and is not a change to any of them. So is a page whose
+links only dropped "index.html". The old copy is read
 from the commit named in --since REF or the BEFORE variable the workflow sets.
 
 Only URLs listed in sitemap.xml are sent, so noindex pages, drafts, the 404 page
@@ -23,6 +24,9 @@ import sys
 import urllib.request
 
 from page_dates import SHARED  # the parts every page shares
+
+# Our own link by its file name, "../index.html#x": the same address as "../#x", which pages have said since 2026-12-27.
+LONG_LINK = re.compile(r'(href=")(?!https?:)([^"#?]*/)?index\.html(?=[#?"])')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOST = "www.nestlonger.com"
@@ -56,7 +60,7 @@ def only_shared(path, since):
         return False
     with open(full, encoding="utf-8") as f:
         new = f.read()
-    plain = lambda text: re.sub(r"\s+", " ", SHARED.sub("", text))
+    plain = lambda text: re.sub(r"\s+", " ", LONG_LINK.sub(lambda m: m[1] + (m[2] or "./"), SHARED.sub("", text)))
     return plain(old.stdout) == plain(new)
 
 
