@@ -11,7 +11,7 @@
     "address": "40 Fairbank Road, Sudbury, MA 01776",
     "phone": "(978) 443-3055",
     "url": "https://sudburyseniorcenter.org/",
-    "hours": "Monday to Friday 9:00 a.m. to 4:00 p.m. (front desk sign-up hours)",
+    "hours": "Monday, Wednesday and Thursday 9:00 a.m. to 4:00 p.m.; Tuesday 9:00 a.m. to 7:00 p.m.; Friday 9:00 a.m. to noon",
     "src": [
       "state-coa",
       "town"
@@ -121,7 +121,8 @@
     {
       "id": "town",
       "name": "Sudbury Senior Center, \"Contact Us\", sudburyseniorcenter.org",
-      "url": "https://sudburyseniorcenter.org/contact-us/"
+      "url": "https://sudburyseniorcenter.org/contact-us/",
+      "read": "2026-12-27"
     },
     {
       "id": "town-consult",
