@@ -83,10 +83,11 @@
       ]
     },
     {
-      "text": "Existing nonconforming lots or buildings: Section 5.6.5.6 asks the Planning Board for a Section 6 finding during site plan review. The Attorney General approved it but wrote that converting a nonconforming building to an ADU cannot trigger a review of neighborhood impact. Ask the Planning Department how it applies this section.",
+      "text": "Existing nonconforming lots or buildings: Section 5.6.5.6 asks the Planning Board for a Section 6 finding during site plan review. The Attorney General approved it but wrote that converting a nonconforming building to an ADU cannot trigger a review of neighborhood impact. Ask the Planning Department how it applies this section. Since July 1, 2026, state law drops that step in one case: adding on to or changing a house when only lot size or shape, frontage, lot coverage or floor area ratio is out of line. The new work must meet today's height, stories and setback rules. Ask the town if it applies that.",
       "src": [
         "town-code",
-        "town-ag"
+        "town-ag",
+        "act-137"
       ]
     }
   ],
@@ -106,6 +107,12 @@
       "id": "town-results",
       "name": "Town of Carlisle, 2025 Annual Town Meeting, Summary of Meeting (Article 26 passed by declared majority vote)",
       "url": "https://carlislema.gov/DocumentCenter/View/7346/2025-Annual-Town-Meeting---Summary-of-Meeting"
+    },
+    {
+      "id": "act-137",
+      "name": "Massachusetts General Court, Chapter 137 of the Acts of 2026, section 43, which amends Section 6 of Chapter 40A, approved July 9, 2026",
+      "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter137",
+      "read": "2026-12-27"
     }
   ],
   "office": {

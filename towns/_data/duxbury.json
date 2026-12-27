@@ -78,9 +78,10 @@
       ]
     },
     {
-      "text": "If the house or lot is nonconforming and the ADU would add to that, the Zoning Board of Appeals has to find the change is not substantially more detrimental to the neighborhood. No special permit is required.",
+      "text": "If the house or lot is nonconforming and the ADU would add to that, the Zoning Board of Appeals has to find the change is not substantially more detrimental to the neighborhood. No special permit is required. Since July 1, 2026, state law drops that step in one case: adding on to or changing a house when only lot size or shape, frontage, lot coverage or floor area ratio is out of line. The new work must meet today's height, stories and setback rules. Ask the town if it applies that.",
       "src": [
-        "town-bylaw"
+        "town-bylaw",
+        "act-137"
       ]
     }
   ],
@@ -103,6 +104,12 @@
       "id": "ag",
       "name": "Office of the Attorney General, Municipal Law Unit, decision on Article 2 of the June 16, 2025 Town Meeting, Case 11967, November 12, 2025. Open the office's decision lookup and search the town or the case number.",
       "url": "https://www.mass.gov/municipal-law-review",
+      "read": "2026-12-27"
+    },
+    {
+      "id": "act-137",
+      "name": "Massachusetts General Court, Chapter 137 of the Acts of 2026, section 43, which amends Section 6 of Chapter 40A, approved July 9, 2026",
+      "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter137",
       "read": "2026-12-27"
     }
   ],

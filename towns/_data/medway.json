@@ -43,8 +43,8 @@
       "src": ["town-code", "state-adu"]
     },
     {
-      "text": "If the house or the lot does not conform to zoning, the Zoning Board of Appeals must first find, by majority vote, that the change is not substantially more detrimental to the neighborhood than the existing nonconformity (Section 8.2.E, added November 10, 2025).",
-      "src": ["town-code"]
+      "text": "If the house or the lot does not conform to zoning, the Zoning Board of Appeals must first find, by majority vote, that the change is not substantially more detrimental to the neighborhood than the existing nonconformity (Section 8.2.E, added November 10, 2025). Since July 1, 2026, you may be able to skip it. If the house only misses today's lot size or shape, frontage, lot coverage or floor area ratio, state law lets you extend or alter it by right, as long as the new part meets the height, stories and setback rules. Ask Medway's Building Department if it follows that change yet.",
+      "src": ["town-code", "act-137"]
     },
     {
       "text": "An accessory family dwelling unit approved by special permit under the old Section 8.2 that meets the new definition becomes an ADU automatically.",
@@ -58,6 +58,12 @@
       "id": "town-code",
       "name": "Town of Medway, Zoning Bylaw and Map, includes amendments approved by Town Meeting on May 11, 2026, Section 8.2, Table 1 and the amendment history",
       "url": "https://storage.googleapis.com/juniper-media-library/117/2026/08/ZONING%20BYLAW%205.11.2026%20FINAL%20(2).pdf"
+    },
+    {
+      "id": "act-137",
+      "name": "Massachusetts General Court, Chapter 137 of the Acts of 2026, section 43, which amends Section 6 of Chapter 40A, approved July 9, 2026",
+      "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter137",
+      "read": "2026-12-27"
     }
   ],
   "office": {
