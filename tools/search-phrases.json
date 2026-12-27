@@ -54,5 +54,15 @@
   {"page": "/guides/parent-refuses-help/#never-happy",
    "asked": ["never happy", "selfish", "irrational", "entitled parent", "entitled elderly", "entitled mother", "entitled father", "angry at me", "always angry", "mean to me", "always complaining"]},
   {"page": "/guides/help-paying-a-parents-bills/#care-policy",
-   "asked": ["long-term care insurance", "long term care insurance", "ltc policy", "claim denied", "policy lapsed"]}
+   "asked": ["long-term care insurance", "long term care insurance", "ltc policy", "claim denied", "policy lapsed"]},
+  {"page": "/guides/what-to-say-to-a-parent-with-dementia/#evenings",
+   "asked": ["sundowning", "sundowner", "sundowners", "worse at night", "worse in the evening", "wants to go home"]},
+  {"page": "/guides/parent-living-alone/#eating",
+   "asked": ["not eating", "wont eat", "stopped eating", "not drinking", "wont drink", "dehydrated", "dehydration", "sleeps all day", "sleeping all day", "sleeping all the time"]},
+  {"page": "/guides/house-through-the-year/#oxygen",
+   "asked": ["oxygen", "oxygen tank", "concentrator", "smoking with oxygen"]},
+  {"page": "/guides/hands-with-arthritis/#shaking",
+   "asked": ["tremor", "shaky hands", "shaking hands", "hands shake", "weighted utensils", "weighted spoon", "parkinsons", "parkinson's"]},
+  {"page": "/guides/transport-chair-or-wheelchair/#faq-can-i-put-a-seat-belt-on-the-wheelchair",
+   "asked": ["seat belt", "lap belt", "slides out of the chair", "sliding out of the chair", "wheelchair restraint", "belt restraint"]}
 ]

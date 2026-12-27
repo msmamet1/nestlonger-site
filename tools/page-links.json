@@ -222,6 +222,7 @@
   {"page": "guides/help-paying-a-parents-bills/", "section": "yourself", "to": "guides/form-ssa-44-medicare-premium/",
    "line": "Did your parent stop working, and is the Medicare premium still high? Read about [asking for a lower one]."},
   {"page": "guides/massachusetts-estate-tax/", "section": "call", "to": "guides/writing-an-obituary/",
-   "line": "If the paper is waiting for words, here is [a form that drafts the obituary]."}
+   "line": "If the paper is waiting for words, here is [a form that drafts the obituary]."},
+  {"page": "guides/dementia-care-at-home/", "section": "day", "to": "guides/what-to-say-to-a-parent-with-dementia/", "line": "When evenings are the hard part, see [what to do at the hard hour, and what to say]."}
  ]
 }

@@ -716,8 +716,14 @@ def page(t, all_listings=()):
     out.append(f'            <tr><th scope="row">Hours</th><td>{e(coa["hours"])}{cite(["town"])}</td></tr>')
     out.append(f'            <tr><th scope="row">Web</th><td><a href="{e(coa["url"], quote=True)}">The town\'s page</a></td></tr>')
     out.append('          </tbody>\n        </table>')
-    state_page = f'<a href="{e(STATE_SOURCES[0]["url"], quote=True)}">mass.gov, Find Your Local Council on Aging</a> and ' if coa.get("listed_as") else ""
-    out.append(f'        <p class="nl-post-meta">Source: {state_page}<a href="{e(coa["url"], quote=True)}">the town\'s page</a>, read {bt.human(t["checked"])}.</p>')
+    # A source read again on a later day says so itself ("read" in the town's sources).
+    read_on = {s["id"]: s.get("read", t["checked"]) for s in t["sources"]}
+    town_day = read_on.get("town", t["checked"])
+    state_day = f", read {bt.human(t['checked'])}," if town_day != t["checked"] else ""
+    agency = (f' The phone is from <a href="{e(asap["url"], quote=True)}">the agency\'s own page</a>, read {bt.human(read_on["asap-own"])}.'
+              if "asap-own" in read_on else "")
+    state_page = f'<a href="{e(STATE_SOURCES[0]["url"], quote=True)}">mass.gov, Find Your Local Council on Aging</a>{state_day} and ' if coa.get("listed_as") else ""
+    out.append(f'        <p class="nl-post-meta">Source: {state_page}<a href="{e(coa["url"], quote=True)}">the town\'s page</a>, read {bt.human(town_day)}.</p>')
     out += offers(t, cite)
     out.append(borrow(t))
 
@@ -729,7 +735,7 @@ def page(t, all_listings=()):
     out.append(f'            <tr><th scope="row">Phone</th><td><a href="tel:{tel(asap["phone"])}">{e(asap["phone"])}</a></td></tr>')
     out.append(f'            <tr><th scope="row">Web</th><td><a href="{e(asap["url"], quote=True)}">{e(asap["url"].split("//")[1].strip("/"))}</a></td></tr>')
     out.append('          </tbody>\n        </table>')
-    out.append(f'        <p class="nl-post-meta">Source: <a href="{e(STATE_SOURCES[1]["url"], quote=True)}">mass.gov, Find Your Regional Aging Services Access Point</a>, read {bt.human(t["checked"])}.</p>')
+    out.append(f'        <p class="nl-post-meta">Source: <a href="{e(STATE_SOURCES[1]["url"], quote=True)}">mass.gov, Find Your Regional Aging Services Access Point</a>, read {bt.human(t["checked"])}.{agency}</p>')
     out.append(f'        <p>{e(ASAP_ABOUT)}{cite(["state-asap"])}</p>')
 
     out += vso_section(t, cite)

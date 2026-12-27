@@ -88,10 +88,11 @@
   "asap": {
     "name": "Minuteman Senior Services",
     "address": "One Burlington Woods, Suite 101, Burlington, MA 01803",
-    "phone": "(781) 272-7177",
+    "phone": "(888) 222-6171",
     "url": "https://www.minutemansenior.org/",
     "src": [
-      "state-asap"
+      "state-asap",
+      "asap-own"
     ]
   },
   "vso": {
@@ -132,6 +133,12 @@
       "name": "Town of Boxborough, \"Questions about Abatements and Taxes,\" boxborough-ma.gov",
       "url": "https://www.boxborough-ma.gov/873/Questions-about-Abatements-and-Taxes",
       "read": "2026-12-23"
+    },
+    {
+      "id": "asap-own",
+      "name": "Minuteman Senior Services, minutemansenior.org",
+      "url": "https://www.minutemansenior.org/",
+      "read": "2026-12-27"
     }
   ],
   "home_health": {

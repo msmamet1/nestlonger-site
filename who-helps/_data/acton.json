@@ -109,10 +109,11 @@
   "asap": {
     "name": "Minuteman Senior Services",
     "address": "One Burlington Woods, Suite 101, Burlington, MA 01803",
-    "phone": "(781) 272-7177",
+    "phone": "(888) 222-6171",
     "url": "https://www.minutemansenior.org/",
     "src": [
-      "state-asap"
+      "state-asap",
+      "asap-own"
     ]
   },
   "vso": {
@@ -155,6 +156,12 @@
       "name": "Town of Acton, \"Services Offered\", Acton Senior Center, actoncoa.com",
       "url": "https://actoncoa.com/166/Services-Offered",
       "read": "2026-12-23"
+    },
+    {
+      "id": "asap-own",
+      "name": "Minuteman Senior Services, minutemansenior.org",
+      "url": "https://www.minutemansenior.org/",
+      "read": "2026-12-27"
     }
   ],
   "home_health": {

@@ -11,7 +11,7 @@
     "address": "35 Harvard Street, Winthrop, MA 02152",
     "phone": "(617) 846-8538",
     "url": "https://www.winthropma.gov/422/Council-On-Aging",
-    "hours": "Monday 8:30 a.m. to 6:00 p.m.; Tuesday to Thursday 8:30 a.m. to 3:30 p.m.; Friday 8:30 a.m. to 12:30 p.m.",
+    "hours": "Monday 8:30 a.m. to 5:00 p.m.; Tuesday to Thursday 8:30 a.m. to 3:30 p.m.; Friday 8:30 a.m. to 12:30 p.m.",
     "src": [
       "state-coa",
       "town"
@@ -89,7 +89,8 @@
     {
       "id": "town",
       "name": "Town of Winthrop, \"Council On Aging\", winthropma.gov",
-      "url": "https://www.winthropma.gov/422/Council-On-Aging"
+      "url": "https://www.winthropma.gov/422/Council-On-Aging",
+      "read": "2026-12-27"
     },
     {
       "id": "town-outreach",
