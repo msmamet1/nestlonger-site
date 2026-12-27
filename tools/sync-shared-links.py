@@ -43,6 +43,7 @@ This script does that one job and nothing else:
 7. Script versions: assets/keep-typing.js, on pages with boxes to fill in,
    assets/inches.js, on pages that take inches, and assets/print-page.js get the ?v= of their own bytes.
 8. Printing: loads assets/print-page.js on every guide, post, pillar and town page.
+9. Sending: loads assets/send-page.js on every page with "Read next".
    Pages that lay out their own paper (OWN_PAPER) don't get it.
 
 It keeps each page's own path prefix ("" at the root, "../" one level down,
@@ -60,8 +61,10 @@ tools/topics.json.
 
 import hashlib
 import html as html_lib
+import json
 import re
 import sys
+from fnmatch import fnmatch
 from pathlib import Path
 
 import topics
@@ -97,7 +100,7 @@ SEARCH_SVG = (
     '<circle cx="7.5" cy="7.5" r="5.5"/><path d="M11.8 11.8 16.5 16.5"/></svg>'
 )
 
-VERSIONED = re.compile(r'(assets/(keep-typing\.js|print-page\.js|inches\.js)\?v=)[0-9a-f]*')
+VERSIONED = re.compile(r'(assets/(keep-typing\.js|print-page\.js|send-page\.js|inches\.js)\?v=)[0-9a-f]*')
 GRAB = re.compile(r'<a href="([^"]*?)grab-bars\.html"')
 NAV = re.compile(r'<nav class="nl-nav-links">.*?</nav>', re.S)
 NAV_CTA = re.compile(r'^[ \t]*<a href="[^"]*" class="nl-btn[^"]*">[^\n]*</a>\n', re.M)
@@ -511,6 +514,25 @@ def fix_print(html, page, prefix):
     return f'{html[:i]}  <script defer src="{prefix}assets/print-page.js?v="></script>\n{html[i:]}'
 
 
+SEND_RE = re.compile(r'[ \t]*<script defer src="[^"]*assets/send-page\.js[^"]*"></script>\n')
+
+
+def has_read_next(page, data=json.loads((ROOT / "tools" / "read-next.json").read_text(encoding="utf-8"))):
+    """Asked of the map, not the page: build-read-next.py runs later, on pages a generator just wrote."""
+    return page in data["pages"] or page not in data["none"] and any(
+        fnmatch(page, f["pages"]) and page.count("/") == f["pages"].count("/") for f in data["families"])
+
+
+def fix_send(html, page, prefix):
+    """assets/send-page.js, last before </body>, on pages with "Read next". Retry-safe."""
+    html = SEND_RE.sub("", html)
+    ends = list(BODY_END.finditer(html))
+    if not ends or not has_read_next(page):
+        return html
+    i = ends[-1].start()
+    return f'{html[:i]}  <script defer src="{prefix}assets/send-page.js?v="></script>\n{html[i:]}'
+
+
 def pages():
     for path in sorted(ROOT.rglob("*.html")):
         rel = path.relative_to(ROOT)
@@ -540,7 +562,7 @@ def main():
             print(f"  skip (no Grab bars link): {path.relative_to(ROOT)}")
             continue
         page = path.relative_to(ROOT).as_posix()
-        new = fix_versions(fix_print(fix_track(fix_marks(fix_sources(fix_end(fix_plan(fix_landmarks(fix_nav(fix_footer(html, page, prefix), page, prefix)), prefix), prefix)))), page, prefix))
+        new = fix_versions(fix_send(fix_print(fix_track(fix_marks(fix_sources(fix_end(fix_plan(fix_landmarks(fix_nav(fix_footer(html, page, prefix), page, prefix)), prefix), prefix)))), page, prefix), page, prefix))
         if new != html:
             path.write_text(new, encoding="utf-8")
             changed += 1

@@ -1337,6 +1337,15 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-src-box a { color: var(--nl-sage); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Read next: three hand-picked pages, written by tools/build-read-next.py. */
+/* "Send this page" and "Print it", made by assets/send-page.js. */
+.nl-send { max-width: 720px; margin-top: var(--nl-space-xl); }
+.nl-send-h { font-size: var(--nl-type-body); font-weight: 600; line-height: 1.35; color: var(--nl-charcoal); }
+.nl-send-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.nl-send-ways { gap: 4px 24px; }
+.nl-send-ways[hidden] { display: none; }
+.nl-send-ways .nl-link-btn { margin: 0; }
+.nl-send-said { font-size: var(--nl-type-small); color: var(--nl-mid); overflow-wrap: anywhere; }
+.nl-send + .nl-read-next { margin-top: var(--nl-space-xl); }
 .nl-read-next { max-width: 720px; }
 .nl-read-next .nl-blog-item { padding: 16px 0; }
 .nl-read-next .nl-blog-item-h { margin-bottom: 4px; }
@@ -2785,7 +2794,7 @@ h1, h2, h3 { text-wrap: balance; }
    open and each guide's address written out. */
 @media print {
   .nl-nav-links, .nl-footer, .nl-skip, .nl-email-cta, .nl-start-bar, .nl-start-back, .nl-start-skip, .nl-start-acct,
-  .nl-btn, .nl-link-btn, .nl-kept, .nl-plan-more, .nl-plan-share, .nl-plan-checkins, .nl-plan-family, .nl-ch-form, .nl-rd-cta, .nl-plan-start, .nl-read-next, .nl-on-page, .nl-src-box { display: none !important; }
+  .nl-btn, .nl-link-btn, .nl-kept, .nl-plan-more, .nl-plan-share, .nl-plan-checkins, .nl-plan-family, .nl-ch-form, .nl-rd-cta, .nl-plan-start, .nl-read-next, .nl-send, .nl-on-page, .nl-src-box { display: none !important; }
   body { background: white; color: black; }
   /* The house and the name sit in the first sheet's top right corner, level with the small
      line above the title, and take no room, so one-page sheets stay on one page. */
