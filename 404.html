@@ -9,7 +9,7 @@
 
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="preload" href="/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/styles.css?v=86528904b2" />
+  <link rel="stylesheet" href="/assets/styles.css?v=1fc4558aed" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -248,18 +248,39 @@
 
   <main id="main">
 
-  <section class="nl-404">
-    <div class="nl-404-inner">
-      <div class="nl-404-num">404</div>
-      <h1 class="nl-404-h">This page <em>doesn’t exist.</em></h1>
-      <p class="nl-404-body">
-        The link may be broken, or the page may have moved. Try one of the paths below, or jump straight to what you came for.
-      </p>
-      <div class="nl-404-actions">
-        <a href="/search/" class="nl-btn nl-btn-primary">Search the site</a>
-        <a href="/" class="nl-btn nl-btn-primary nl-btn-ghost">Back to home</a>
-        <a href="/grab-bars.html" class="nl-btn nl-btn-primary nl-btn-ghost">Grab bars</a>
-        <a href="/in-home-care.html" class="nl-btn nl-btn-primary nl-btn-ghost">In-home care</a>
+  <section class="nl-search">
+    <div class="nl-search-inner">
+      <div class="nl-top">
+        <h1 class="nl-form-h1">This page doesn’t exist.</h1>
+        <p class="nl-form-lede">The link may be broken, or the page may have moved. What did you come for?</p>
+      </div>
+      <form id="nl-404-search" role="search" action="/search/" hidden>
+        <label class="nl-label" for="nl-404-q">Search NestLonger</label>
+        <div class="nl-search-row">
+          <input class="nl-input" id="nl-404-q" type="search" autocomplete="off" autocapitalize="off" enterkeyhint="search" maxlength="120" />
+          <button class="nl-btn nl-btn-primary" type="submit">Search</button>
+        </div>
+      </form>
+      <script>
+        // The words go after the #, as on the search page, so they are not in the address GA4 reads.
+        (function () {
+          var form = document.getElementById('nl-404-search'), box = document.getElementById('nl-404-q');
+          form.hidden = false;
+          form.addEventListener('submit', function (ev) {
+            var words = box.value.trim();
+            ev.preventDefault();
+            location.href = '/search/' + (words ? '#q=' + encodeURIComponent(words) : '');
+          });
+        })();
+      </script>
+      <div class="nl-search-try">
+        <h2 class="nl-search-try-h">Or start with a page</h2>
+        <div class="nl-search-chips">
+          <a href="/search/">Search the site</a>
+          <a href="/">Back to home</a>
+          <a href="/grab-bars.html">Grab bars</a>
+          <a href="/in-home-care.html">In-home care</a>
+        </div>
       </div>
     </div>
   </section>
