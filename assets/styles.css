@@ -397,6 +397,12 @@ img { display: block; max-width: 100%; }
 .nl-fill .nl-field, .nl-fill .nl-field:last-of-type { margin-bottom: var(--nl-space-s); }
 .nl-fill .nl-label { margin-bottom: 0; line-height: 1.35; }
 .nl-fill .nl-input, .nl-fill .nl-select { min-height: 44px; padding-top: var(--nl-space-s); padding-bottom: var(--nl-space-s); }
+.nl-row-a .nl-fill { margin: 0 0 var(--nl-space-m); }
+.nl-fill a.nl-btn { text-decoration: none; }
+/* Two short boxes side by side, one above the other with larger text; a name's three parts in one row. */
+.nl-fill-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8em, 100%), 1fr)); gap: 0 var(--nl-space-m); align-items: end; }
+.nl-fill-name { grid-template-columns: repeat(auto-fit, minmax(min(5.5em, 100%), 1fr)); gap: 0 var(--nl-space-s); }
+.nl-fill-name .nl-input { padding-left: var(--nl-space-s); padding-right: var(--nl-space-s); }
 .nl-fill-more { display: flex; flex-wrap: wrap; gap: 0 var(--nl-space-l); margin-top: calc(-1 * var(--nl-space-xs)); }
 .nl-fill-more .nl-link-btn { min-height: 44px; margin: 0; }
 .nl-fill-part { margin: var(--nl-space-xs) 0 var(--nl-space-m); padding-top: var(--nl-space-m); border-top: var(--nl-border-thin); }

@@ -1,0 +1,42 @@
+{
+  "about": "Where each box's words go on the form; assets/fill-form.js says how to read it. The Medicare number, both signatures and their dates, the fax boxes and the two parts about giving up a fee or a payment are left for a pen.",
+  "form": "cms-1696",
+  "file": "cms-1696.pdf",
+  "saveAs": "medicare-appeal-helper-form.pdf",
+  "source": "https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms1696.pdf",
+  "read": "2026-12-27",
+  "need": [
+    {"box": "med-first", "say": "Type your parent’s first name."},
+    {"box": "med-last", "say": "Type your parent’s last name."},
+    {"box": "med-address", "say": "Type your parent’s address."},
+    {"box": "med-phone", "say": "Type your parent’s phone number."},
+    {"box": "med-helper", "say": "Type your name."},
+    {"box": "med-helper-address", "say": "Type your address."},
+    {"box": "med-related", "say": "Type how you’re related, like daughter."},
+    {"box": "med-helper-phone", "say": "Type your phone number."}
+  ],
+  "differ": [
+    {"boxes": [["med-first", "med-last"], "med-helper"], "say": "Your parent and the helper have the same name here. If they really share it, add a middle name to one."}
+  ],
+  "words": [
+    {"from": ["med-first", "med-middle", "med-last"], "field": "Name"},
+    {"from": "med-address", "field": "Mailing address", "as": "street"},
+    {"from": "med-address", "field": "City", "as": "city"},
+    {"from": "med-address", "field": "State", "as": "state"},
+    {"from": "med-address", "field": "Zip Code", "as": "zip"},
+    {"from": "med-phone", "field": "Area Code", "as": "phone-area"},
+    {"from": "med-phone", "field": "Phone Number", "as": "phone-start"},
+    {"from": "med-phone", "field": "Phone Number cont", "as": "phone-end"},
+    {"from": "med-email", "field": "Email optional"},
+    {"from": "med-helper", "field": "Representative Name"},
+    {"from": "med-related", "field": "Professional Status or relationship"},
+    {"from": "med-helper-address", "field": "Mailing address_2", "as": "street"},
+    {"from": "med-helper-address", "field": "City_2", "as": "city"},
+    {"from": "med-helper-address", "field": "State_2", "as": "state"},
+    {"from": "med-helper-address", "field": "Zip Code 2", "as": "zip"},
+    {"from": "med-helper-phone", "field": "Area Code 2", "as": "phone-area"},
+    {"from": "med-helper-phone", "field": "Phone Number 2", "as": "phone-start"},
+    {"from": "med-helper-phone", "field": "Phone Number 2 cont", "as": "phone-end"},
+    {"from": "med-helper-email", "field": "Email optional_2"}
+  ]
+}

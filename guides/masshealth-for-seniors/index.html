@@ -25,7 +25,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=48508c69a1" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=86528904b2" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -447,9 +447,6 @@
         </ol>
         <p>Stuck on the form? MassHealth Customer Service helps people fill it out: <a style="white-space:nowrap" href="tel:+18008412900">(800) 841-2900</a>, TTY 711, Monday to Friday, 8 a.m. to 5 p.m.<sup><a href="#src-5">[5]</a></sup></p>
         <style>
-          .nl-row-a .nl-fill { margin: 0 0 16px; }
-          .nl-ard-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8em, 100%), 1fr)); gap: 0 12px; align-items: end; }
-          .nl-fill a.nl-btn { text-decoration: none; }
           .nl-ard-says { margin: 0 0 16px; padding-left: 16px; border-left: 2px solid var(--nl-sage-light); }
         </style>
         <div class="nl-rows">
@@ -462,10 +459,10 @@
                 <p class="nl-fill-note" data-fill-when="sign=papers" hidden>Papers like a guardianship, a conservatorship, a power of attorney, a health care proxy a doctor has put into effect, or a court’s papers for the estate. <strong>Send a copy with the form.</strong></p>
                 <div class="nl-field"><label class="nl-label" for="ard-stage">Where are they with MassHealth?</label><select class="nl-select" id="ard-stage" data-word="stage" autocomplete="off"><option value="">Choose one</option><option value="applying">Applying now, at 65 or older</option><option value="has">They already have it</option></select></div>
                 <div class="nl-field"><label class="nl-label" for="ard-parent">Your parent’s full name</label><input class="nl-input" id="ard-parent" data-word="parent" type="text" autocomplete="off"></div>
-                <div class="nl-ard-two"><div class="nl-field"><label class="nl-label" for="ard-born">Their date of birth</label><input class="nl-input" id="ard-born" data-word="born" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/1942"></div><div class="nl-field" data-fill-when="sign=yes" hidden><label class="nl-label" for="ard-parent-email">Their email, if any</label><input class="nl-input" id="ard-parent-email" data-word="parent-email" type="email" autocomplete="off"></div></div>
+                <div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="ard-born">Their date of birth</label><input class="nl-input" id="ard-born" data-word="born" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/1942"></div><div class="nl-field" data-fill-when="sign=yes" hidden><label class="nl-label" for="ard-parent-email">Their email, if any</label><input class="nl-input" id="ard-parent-email" data-word="parent-email" type="email" autocomplete="off"></div></div>
                 <div class="nl-field"><label class="nl-label" for="ard-helper">Your full name</label><input class="nl-input" id="ard-helper" data-word="helper" type="text" autocomplete="off"></div>
                 <div class="nl-field"><label class="nl-label" for="ard-address">Your street, city, state and ZIP</label><input class="nl-input" id="ard-address" data-word="helper-address" type="text" autocomplete="off"></div>
-                <div class="nl-ard-two"><div class="nl-field"><label class="nl-label" for="ard-phone">Your phone</label><input class="nl-input" id="ard-phone" data-word="helper-phone" type="tel" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="ard-email">Your email</label><input class="nl-input" id="ard-email" data-word="helper-email" type="email" autocomplete="off"></div></div>
+                <div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="ard-phone">Your phone</label><input class="nl-input" id="ard-phone" data-word="helper-phone" type="tel" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="ard-email">Your email</label><input class="nl-input" id="ard-email" data-word="helper-email" type="email" autocomplete="off"></div></div>
                 <div data-fill-when="sign=nobody" hidden>
                   <p class="nl-fill-note"><strong>You sign that this is true.</strong> One person signs it, not an organization. The form says:</p>
                   <div class="nl-ard-says"><p class="nl-fill-note">“I certify that the applicant or member set forth below cannot provide written designation and to the best of my knowledge does not otherwise have an individual who can act on his or her behalf such as an existing authorized representative, guardian, conservator, personal representative of the estate, holder of power of attorney, or an invoked health-care proxy. In addition, I certify that I am sufficiently aware of this applicant’s or member’s circumstances to assume responsibility for the accuracy of the statements made on his or her behalf during the eligibility process and in other communications with MassHealth or the Health Connector, that I understand my rights and responsibilities as this person’s authorized representative (as explained earlier in this form). If this person can understand, I have told the person that MassHealth and the Health Connector will send me a copy of all MassHealth and Health Connector eligibility and enrollment notices and this person agrees to this, and I have told this person that they may remove or replace me as their authorized representative at any time by the methods described earlier in this form.</p><p class="nl-fill-note">I further certify that I will at all times maintain the confidentiality of any information regarding the applicant or member set forth below that is provided to me by MassHealth or the Health Connector.</p><p class="nl-fill-note">If I am also a provider, staff member, or volunteer affiliated with an organization, and I am acting in my capacity as a provider, staff member, or volunteer in connection with my designation as an authorized representative, I further certify that I will at all times adhere to all applicable state and federal laws and regulations regarding confidentiality of information and conflicts of interest including those set forth at 42 CFR part 431 subpart F., 42 CFR §477.10, and 45 CFR §155.260(f).”</p></div>
@@ -722,7 +719,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
-  <script src="../../assets/fill-form.js?v=09b3033f4e" defer></script>
+  <script src="../../assets/fill-form.js?v=3620d6de63" defer></script>
   <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).

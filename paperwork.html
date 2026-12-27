@@ -24,7 +24,7 @@
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preload" href="assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/styles.css?v=48508c69a1" />
+  <link rel="stylesheet" href="assets/styles.css?v=86528904b2" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -965,9 +965,10 @@
         </div>
       </details>
       <details class="nl-row" id="health-information">
-        <summary><span><h3 class="nl-row-q">HIPAA form</h3> <span class="nl-row-line">When a doctor needs it in writing</span></span></summary>
+        <summary><span><h3 class="nl-row-q">HIPAA form</h3> <span class="nl-row-line">When a doctor or Medicare needs it in writing</span></span></summary>
         <div class="nl-row-a">
       <h3 class="nl-row-h">What the federal privacy rule says, and when a HIPAA form is needed.</h3>
+        <p class="nl-row-p">Is it Medicare that won’t talk to you? <a href="#medicare-forms">Fill in its own form</a>.</p>
         <p class="nl-row-p">
           The HIPAA Privacy Rule is federal law, so it applies to your parent’s doctors and hospitals in Massachusetts as it does everywhere. Here is what it says about sharing with family, about a personal representative, and about the written authorization known as a HIPAA release form, section by section.
         </p>
@@ -1003,6 +1004,51 @@
             <p class="nl-step-body">Section 164.508 lists what an authorization must contain and say; it sets out no single form to fill in (<a href="https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.508">164.508(c)</a>). An authorization is about using and sharing health information: outside what the rule otherwise permits, a provider may not use or share it without a valid one (<a href="https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.508">164.508(a)(1)</a>). Naming someone to make health care decisions is what the health care proxy above does.</p>
           </li>
         </ol>
+        <h3 class="nl-row-h" id="medicare-forms">When Medicare won’t talk to you</h3>
+        <p class="nl-row-p">Medicare has two forms of its own. One is for asking. The other is for appealing. Nothing you type here is sent to us. It stays in this tab until you close it.</p>
+        <div class="nl-fill" data-fill="assets/forms/{med-for}.json" role="group" aria-labelledby="medicare-forms" hidden>
+          <div class="nl-field"><label class="nl-label" for="med-for">What do you need to do?</label><select class="nl-select" id="med-for" data-word="med-for" autocomplete="off"><option value="">Choose one</option><option value="cms-10106">Ask about a bill or a claim</option><option value="cms-1696">Appeal or complain for them</option></select></div>
+          <p class="nl-fill-note" data-fill-when="med-for=cms-10106" hidden>This form lets Medicare “share your personal health information” with you.</p>
+          <p class="nl-fill-note" data-fill-when="med-for=cms-1696" hidden>This form names you to act for your parent on a “claim, appeal, grievance or request.”</p>
+          <div data-fill-when="med-for=cms-10106,cms-1696" hidden>
+            <div class="nl-fill-two nl-fill-name"><div class="nl-field"><label class="nl-label" for="med-first">Parent’s first</label><input class="nl-input" id="med-first" data-word="med-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="med-middle">Middle</label><input class="nl-input" id="med-middle" data-word="med-middle" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="med-last">Last</label><input class="nl-input" id="med-last" data-word="med-last" type="text" autocomplete="off"></div></div>
+            <div class="nl-fill-two"><div class="nl-field" data-fill-when="med-for=cms-10106" hidden><label class="nl-label" for="med-born">Their date of birth</label><input class="nl-input" id="med-born" data-word="med-born" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/1942"></div><div class="nl-field"><label class="nl-label" for="med-phone">Their phone</label><input class="nl-input" id="med-phone" data-word="med-phone" type="tel" autocomplete="off"></div><div class="nl-field" data-fill-when="med-for=cms-1696" hidden><label class="nl-label" for="med-email">Their email, if any</label><input class="nl-input" id="med-email" data-word="med-email" type="email" autocomplete="off"></div></div>
+            <div class="nl-field"><label class="nl-label" for="med-address">Their street, city, state and ZIP</label><input class="nl-input" id="med-address" data-word="med-address" type="text" autocomplete="off" placeholder="48 Oak Road, Quincy, MA 02169"></div>
+            <div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="med-helper">Your full name</label><input class="nl-input" id="med-helper" data-word="med-helper" type="text" autocomplete="off"></div><div class="nl-field" data-fill-when="med-for=cms-1696" hidden><label class="nl-label" for="med-related">How you’re related</label><input class="nl-input" id="med-related" data-word="med-related" type="text" autocomplete="off"></div></div>
+            <div class="nl-field"><label class="nl-label" for="med-helper-address">Your street, city, state and ZIP</label><input class="nl-input" id="med-helper-address" data-word="med-helper-address" type="text" autocomplete="off" placeholder="48 Oak Road, Quincy, MA 02169"></div>
+            <div data-fill-when="med-for=cms-1696" hidden><div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="med-helper-phone">Your phone</label><input class="nl-input" id="med-helper-phone" data-word="med-helper-phone" type="tel" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="med-helper-email">Your email, if any</label><input class="nl-input" id="med-helper-email" data-word="med-helper-email" type="email" autocomplete="off"></div></div></div>
+            <div data-fill-when="med-for=cms-10106" hidden>
+              <div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="med-share">What to share</label><select class="nl-select" id="med-share" data-word="med-share" autocomplete="off"><option value="">Leave blank</option><option value="any">Any information</option><option value="limited">Limited information</option></select></div><div class="nl-field"><label class="nl-label" for="med-long">For how long</label><select class="nl-select" id="med-long" data-word="med-long" autocomplete="off"><option value="">Leave blank</option><option value="always">Indefinitely</option><option value="dates">Between two dates</option></select></div></div>
+              <div data-fill-when="med-share=limited" hidden><label class="nl-check"><input type="checkbox" id="med-eligibility" data-word="med-eligibility"><span>Medicare eligibility</span></label><label class="nl-check"><input type="checkbox" id="med-claims" data-word="med-claims"><span>Medicare claims</span></label><label class="nl-check"><input type="checkbox" id="med-enrollment" data-word="med-enrollment"><span>Health and drug plan enrollment</span></label><label class="nl-check"><input type="checkbox" id="med-premiums" data-word="med-premiums"><span>Premium payments</span></label><div class="nl-field"><label class="nl-label" for="med-other">Anything else, like payment information</label><input class="nl-input" id="med-other" data-word="med-other" type="text" autocomplete="off"></div></div>
+              <div data-fill-when="med-long=dates" hidden><div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="med-start">First month</label><input class="nl-input" id="med-start" data-word="med-start" type="text" autocomplete="off" inputmode="numeric" placeholder="1/2027"></div><div class="nl-field"><label class="nl-label" for="med-end">Last month</label><input class="nl-input" id="med-end" data-word="med-end" type="text" autocomplete="off" inputmode="numeric" placeholder="12/2027"></div></div></div>
+              <div class="nl-fill-more"><button type="button" class="nl-link-btn" data-fill-more="med-second-part" aria-expanded="false" aria-controls="med-second-part">Add a second person</button></div>
+              <div class="nl-fill-part" id="med-second-part" data-fill-part hidden><div class="nl-field"><label class="nl-label" for="med-second">Second person’s full name</label><input class="nl-input" id="med-second" data-word="med-second" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="med-second-address">Their street, city, state and ZIP</label><input class="nl-input" id="med-second-address" data-word="med-second-address" type="text" autocomplete="off" placeholder="48 Oak Road, Quincy, MA 02169"></div></div>
+            </div>
+            <button type="button" class="nl-btn nl-btn-primary" data-fill-make>Make the form (PDF)</button>
+            <p class="nl-start-err" role="alert"></p>
+          </div>
+          <div class="nl-fill-ready" data-fill-ready tabindex="-1" role="region" aria-labelledby="med-ready-h" hidden>
+            <h4 class="nl-row-h" id="med-ready-h">Your form is ready</h4>
+            <p>Read it through before anyone signs.</p>
+            <div class="nl-send-row"><a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a><button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button><a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a></div>
+            <ol>
+              <li data-fill-when="med-for=cms-10106" hidden><strong>Your parent adds by pen:</strong> their Medicare number, and why they agree. The form says they can write “At my request.”</li>
+              <li data-fill-when="med-for=cms-10106&amp;med-share=" hidden><strong>Your parent must tick one:</strong> any information, or limited information. We ticked neither.</li>
+              <li data-fill-when="med-for=cms-10106&amp;med-long=" hidden><strong>Your parent ticks how long</strong> it lasts. We left that blank.</li>
+              <li data-fill-when="med-for=cms-10106" hidden><strong>They sign and date it.</strong> If someone signs for them under a legal paper, that person fills in the last part and puts a copy of the paper with it.</li>
+              <li data-fill-when="med-for=cms-10106" hidden><strong>Mail it</strong> to 1-800-MEDICARE Written Authorization Dept., PO Box 1270, Lawrence, KS 66044. The form says it’s faster for your parent to do it signed in at <a href="https://www.medicare.gov/">Medicare.gov</a>.</li>
+              <li data-fill-when="med-for=cms-1696" hidden><strong>Your parent adds by pen</strong> their Medicare number, then signs and dates Section 1.</li>
+              <li data-fill-when="med-for=cms-1696" hidden><strong>You sign and date</strong> Section 2.</li>
+              <li data-fill-when="med-for=cms-1696" hidden><strong>Sections 3 and 4</strong> are blank. Section 3 is for someone who has agreed not to charge a fee, or can’t. Section 4 is for a provider or supplier who gives up a payment.</li>
+              <li data-fill-when="med-for=cms-1696" hidden><strong>With Original Medicare,</strong> send it to the address on the Medicare Summary Notice. If it’s lost, call <a style="white-space:nowrap" href="tel:+18006334227">1-800-633-4227</a>.</li>
+              <li data-fill-when="med-for=cms-1696" hidden><strong>With a Medicare Advantage or drug plan,</strong> ask the plan’s member services where to send it.</li>
+            </ol>
+            <p data-fill-when="med-for=cms-10106" hidden>One question on it, about alcohol, drug, mental health and HIV records, is for people in New York. We left it blank.</p>
+            <p data-fill-when="med-for=cms-1696" hidden>It is good for one year from the day you have both signed.</p>
+            <p>This isn’t legal advice. We put your words on Medicare’s form. We don’t check them.</p>
+          </div>
+        </div>
+        <p class="nl-post-note">Open the blank <a href="https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms10106.pdf">form to ask, CMS-10106</a>, or the <a href="https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms1696.pdf">form to appeal, CMS-1696</a>, on cms.gov (PDF). Read December 27, 2026.</p>
         </div>
       </details>
       <details class="nl-row" id="social-security">
@@ -1457,7 +1503,7 @@
     })();
   </script>
   <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);for(var p=d,n=0;p;p=p.parentElement)if(p.tagName==="DETAILS"&&!p.open){p.open=true;n=1;}if(n)d.scrollIntoView();}o();window.addEventListener("hashchange",o);})();</script>
-  <script defer src="assets/fill-form.js?v=09b3033f4e"></script>
+  <script defer src="assets/fill-form.js?v=3620d6de63"></script>
   <script defer src="assets/keep-typing.js?v=f079c3bbad"></script>
   <script id="nl-menu">
     // Menu and footer groups (tools/sync-shared-links.py).

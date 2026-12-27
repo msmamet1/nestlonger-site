@@ -1,0 +1,53 @@
+{
+  "about": "Where each box's words go on the form; assets/fill-form.js says how to read it. The Medicare number, the New York choice, why your parent agrees, the signature, its date and the part for someone who signs for them are left for a pen.",
+  "form": "cms-10106",
+  "file": "cms-10106.pdf",
+  "saveAs": "medicare-permission-form.pdf",
+  "source": "https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms10106.pdf",
+  "read": "2026-12-27",
+  "need": [
+    {"box": "med-first", "say": "Type your parent’s first name."},
+    {"box": "med-last", "say": "Type your parent’s last name."},
+    {"box": "med-born", "say": "Type your parent’s date of birth."},
+    {"box": "med-address", "say": "Type your parent’s address."},
+    {"box": "med-helper", "say": "Type your name."},
+    {"box": "med-helper-address", "say": "Type your address."},
+    {"box": "med-start", "say": "Type the month it starts, or choose another answer above.", "when": {"box": "med-long", "is": ["dates"]}},
+    {"box": "med-end", "say": "Type the month it ends, or choose another answer above.", "when": {"box": "med-long", "is": ["dates"]}}
+  ],
+  "differ": [
+    {"boxes": [["med-first", "med-last"], "med-helper"], "say": "Your parent and the helper have the same name here. If they really share it, add a middle name to one."},
+    {"boxes": ["med-helper", "med-second"], "say": "The two people must be different. Change one of the names."}
+  ],
+  "words": [
+    {"from": ["med-first", "med-middle", "med-last"], "field": "1-1", "at": [0, 176, 332]},
+    {"from": "med-born", "field": "1-3", "as": "digits"},
+    {"from": "med-address", "field": "1-4", "as": "street"},
+    {"from": "med-address", "field": "1-5", "as": "city"},
+    {"from": "med-address", "field": "1-6", "as": "state"},
+    {"from": "med-address", "field": "1-7", "as": "zip"},
+    {"from": "med-phone", "field": "1-8", "as": "phone"},
+    {"from": "med-helper", "field": "1-10"},
+    {"from": "med-helper-address", "field": "1-11", "as": "street"},
+    {"from": "med-helper-address", "field": "1-12", "as": "city"},
+    {"from": "med-helper-address", "field": "1-13", "as": "state"},
+    {"from": "med-helper-address", "field": "1-14", "as": "zip"},
+    {"from": "med-second", "field": "1-15"},
+    {"from": "med-second-address", "field": "1-16", "as": "street"},
+    {"from": "med-second-address", "field": "1-17", "as": "city"},
+    {"from": "med-second-address", "field": "1-18", "as": "state"},
+    {"from": "med-second-address", "field": "1-19", "as": "zip"},
+    {"from": "med-share", "field": "CheckBox1-1", "choose": {"any": "tick"}},
+    {"from": "med-share", "field": "CheckBox1-2", "choose": {"limited": "tick"}},
+    {"from": "med-eligibility", "field": "CheckBox1-2-1", "tick": true, "when": {"box": "med-share", "is": ["limited"]}},
+    {"from": "med-claims", "field": "CheckBox1-2-2", "tick": true, "when": {"box": "med-share", "is": ["limited"]}},
+    {"from": "med-enrollment", "field": "CheckBox1-2-3", "tick": true, "when": {"box": "med-share", "is": ["limited"]}},
+    {"from": "med-premiums", "field": "CheckBox1-2-4", "tick": true, "when": {"box": "med-share", "is": ["limited"]}},
+    {"from": "med-other", "field": "CheckBox1-2-5", "tick": true, "when": {"box": "med-share", "is": ["limited"]}},
+    {"from": "med-other", "field": "1-20", "when": {"box": "med-share", "is": ["limited"]}},
+    {"from": "med-long", "field": "CheckBox2-3", "choose": {"always": "tick"}},
+    {"from": "med-long", "field": "CheckBox2-4", "choose": {"dates": "tick"}},
+    {"from": "med-start", "field": "2-1-1", "as": "month-year", "when": {"box": "med-long", "is": ["dates"]}},
+    {"from": "med-end", "field": "2-1-2", "as": "month-year", "when": {"box": "med-long", "is": ["dates"]}}
+  ]
+}

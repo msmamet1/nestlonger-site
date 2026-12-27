@@ -14,10 +14,17 @@
 // in this <div>, the one of that name elsewhere on the page is used, so two forms can share a name.
 //
 // "when" uses a place only for some answers: {"box": "sign", "is": ["yes"]}. On the page, a line
-// with data-fill-when="sign=yes" (or "sign=no,power") shows only for those answers. "as" turns a
-// date typed as 3/14/1942 into the form's own way (date, month, day, year) or a name into its
-// initials. "front" is a second PDF, such as a fax cover sheet, with its own "words"; its pages go
-// first in the same file.
+// with data-fill-when="sign=yes" (or "sign=no,power") shows only for those answers; "&" joins two.
+//
+// "as" turns what was typed into the form's own way: a date like 3/14/1942 (date, digits, month,
+// day, year), a month and year (month-year), a name (initials), a phone (phone for its ten digits,
+// or phone-area, phone-start, phone-end), an address on one line (street, city, state, zip).
+// "tick" ticks a box when its words are there. "at" lines several boxes' words up under the labels
+// of one long line. "front" is a second PDF, such as a fax cover sheet, with its own "words"; its
+// pages go first in the same file.
+//
+// data-fill="assets/forms/{which}.json" takes the form's name from the box called "which", for a
+// question that picks between two forms.
 //
 // The box is hidden until this runs, so with JavaScript off the link to the blank form is what
 // shows. The page also loads assets/keep-typing.js, after this file. The PDF library, the places
@@ -73,7 +80,12 @@
       var el = box(name), l = document.querySelector('label[for="' + el.id + '"]');
       return l ? l.firstChild.textContent.trim() : name;
     }
-    function typed(name) { return box(name).value.normalize('NFC').replace(/[ \t]+/g, ' ').trim(); }
+    function filled(el) { return el.type === 'checkbox' ? el.checked : el.value; } // an empty tick box has a value too
+    function typed(name) {
+      var el = box(name);
+      if (el.type === 'checkbox') return el.checked ? 'yes' : '';
+      return el.value.normalize('NFC').replace(/[ \t]+/g, ' ').trim();
+    }
     function show(el) { // open the part the box is in
       var part = el.closest('[data-fill-part]');
       for (var d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
@@ -94,9 +106,9 @@
     }
 
     function check(form) {
-      form.need.forEach(function (n) { if (!typed(n.box)) throw new Fix(n.say, box(n.box)); });
+      form.need.forEach(function (n) { if (used(n) && !typed(n.box)) throw new Fix(n.say, box(n.box)); });
       form.differ.forEach(function (d) {
-        if (same(typed(d.boxes[0]), typed(d.boxes[1]))) throw new Fix(d.say, box(d.boxes[1]));
+        if (same(words({ from: d.boxes[0] }), words({ from: d.boxes[1] }))) throw new Fix(d.say, box(d.boxes[1]));
       });
     }
 
@@ -110,13 +122,29 @@
         var names = text.split(' ');
         return (names[0].charAt(0) + (names[1] ? names[names.length - 1].charAt(0) : '')).toUpperCase();
       }
-      var name = [].concat(place.from)[0], d = text.match(/^(\d{1,2})\D+(\d{1,2})\D+(\d{4})$/);
+      var name = [].concat(place.from)[0], part = place.as;
+      if (/^phone/.test(part)) {
+        var n = text.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+        if (n.length !== 10) throw new Fix('Type “' + called(name) + '” with its area code, like 617-555-0119.', box(name));
+        return { phone: n, 'phone-area': n.slice(0, 3), 'phone-start': n.slice(3, 6), 'phone-end': n.slice(6) }[part];
+      }
+      if (/^(street|city|state|zip)$/.test(part)) {
+        var a = text.match(/^(.+?),\s*([^,]+?),?\s+([A-Za-z]{2})\.?,?\s+(\d{5})(?:-\d{4})?$/);
+        if (!a) throw new Fix('Type “' + called(name) + '” with commas, like 48 Oak Road, Quincy, MA 02169.', box(name));
+        return { street: a[1], city: a[2], state: a[3].toUpperCase(), zip: a[4] }[part];
+      }
+      if (part === 'month-year') {
+        var m = text.match(/^(\d{1,2})\D+(\d{4})$/);
+        if (!m || m[1] < 1 || m[1] > 12) throw new Fix('Type “' + called(name) + '” as a month and a year, like 1/2027.', box(name));
+        return ('0' + m[1]).slice(-2) + m[2];
+      }
+      var d = text.match(/^(\d{1,2})\D+(\d{1,2})\D+(\d{4})$/);
       var day = d && new Date(+d[3], d[1] - 1, +d[2]);
       if (!day || day.getMonth() !== d[1] - 1 || day.getDate() !== +d[2] || day > new Date()) {
         throw new Fix('Type “' + called(name) + '” as month, day and year, like 3/14/1942.', box(name));
       }
       var month = ('0' + d[1]).slice(-2), date = ('0' + d[2]).slice(-2);
-      return { month: month, day: date, year: d[3], date: month + '/' + date + '/' + d[3] }[place.as];
+      return { month: month, day: date, year: d[3], date: month + '/' + date + '/' + d[3], digits: month + date + d[3] }[part];
     }
 
     // Those words, set as large as fits: {size, lines}.
@@ -144,17 +172,30 @@
       throw new Fix('“' + called(name) + '” is too long for its line on the form. Shorten it a little.', box(name));
     }
 
+    // The mark is drawn as lines: the agency's own can need a font the viewer doesn't have.
+    function tick(field) { field.check(); field.defaultUpdateAppearances(); }
+
     // Fills one of the form's own boxes. The words are drawn into the file, so any viewer shows them.
     function fill(L, fields, font, place) {
       var field = fields.getField(place.field), text = words(place);
       if (place.choose) {
         var mark = place.choose[text];
-        if (mark && field.select) field.select(mark); else if (mark) field.check();
+        if (mark && field.select) field.select(mark); else if (mark) tick(field);
         return;
       }
+      if (place.tick) { tick(field); return; }
       var width = field.acroField.getWidgets()[0].getRectangle().width - 4;
       var set = fit(font, { from: place.from, between: place.between, as: place.as, width: width, letters: field.getMaxLength() });
-      field.setText(set.lines.join(''));
+      var line = set.lines.join('');
+      if (place.at) { // each name under its own label, with spaces between
+        line = '';
+        place.from.forEach(function (name, i) {
+          while (line && font.widthOfTextAtSize(line, set.size) < place.at[i]) line += ' ';
+          line += typed(name) && line.slice(-1).trim() ? ' ' + typed(name) : typed(name);
+        });
+        if (font.widthOfTextAtSize(line, set.size) > width) line = set.lines.join('');
+      }
+      field.setText(line);
       field.acroField.setDefaultAppearance(INK.join(' ') + ' rg /Helv ' + set.size + ' Tf');
       field.updateAppearances(font);
     }
@@ -218,8 +259,10 @@
     // Lines on the page that are for some answers only.
     function answer() {
       [].forEach.call(root.querySelectorAll('[data-fill-when]'), function (el) {
-        var ask = el.getAttribute('data-fill-when').split('=');
-        el.hidden = ask[1].split(',').indexOf(typed(ask[0])) < 0;
+        el.hidden = !el.getAttribute('data-fill-when').split('&').every(function (part) {
+          var ask = part.split('=');
+          return ask[1].split(',').indexOf(typed(ask[0])) > -1;
+        });
       });
     }
 
@@ -230,7 +273,7 @@
       make.setAttribute('aria-disabled', 'true');
       make.textContent = 'Making it...';
       var turn = edits, folder = where.replace(/[^/]*$/, ''), form;
-      get(where, 'json').then(function (f) {
+      get(where.replace(/\{(.+)\}/, function (all, name) { return typed(name); }), 'json').then(function (f) {
         form = f;
         form.words.concat(form.front ? form.front.words : []).forEach(function (w) { [].concat(w.from).forEach(function (n) { uses[n] = true; }); });
         check(form);
@@ -276,10 +319,10 @@
       ev.target.removeAttribute('aria-invalid');
       err.textContent = '';
       forget();
-      if (own && ev.target.value) show(ev.target); // words put back after a reload
+      if (own && filled(ev.target)) show(ev.target); // words put back after a reload
       answer();
     });
-    [].forEach.call(root.querySelectorAll('[data-word]'), function (el) { if (el.value) show(el); });
+    [].forEach.call(root.querySelectorAll('[data-word]'), function (el) { if (filled(el)) show(el); });
     answer();
     root.hidden = false;
   }
