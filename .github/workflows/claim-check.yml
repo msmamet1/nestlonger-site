@@ -8,6 +8,10 @@
 # is committed) and runs tools/site-lint.py over the whole site: every JSON-LD block
 # must parse and every internal link and asset must resolve.
 #
+# The search job sets every changed page beside what it was before the push, with both sides
+# rendered, and fails when one lost something it is found by (tools/search-guard.py). A loss
+# that is meant passes with [guard-ok: why] in the commit message.
+#
 # Runs on pull requests and on pushes to main only. Branch pushes without a PR are
 # not checked here: they cannot reach the site without a PR or a push to main, both
 # of which are checked, and checking every claude/* push emailed Matthew a failure
@@ -59,3 +63,28 @@ jobs:
           python3 tools/build-sitemap.py
       - name: Check JSON-LD and internal links
         run: python3 tools/site-lint.py
+
+  search:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install dependencies
+        run: pip install markdown
+      - name: Check that no page lost what it is found by
+        env:
+          BEFORE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          AFTER: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.event.after }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            BEFORE=$(git merge-base "$BEFORE" "$AFTER")
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            BEFORE=$(git rev-parse "$AFTER~1")
+          fi
+          python3 tools/search-guard.py "$BEFORE" "$AFTER"
