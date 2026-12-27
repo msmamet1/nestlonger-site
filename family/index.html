@@ -826,8 +826,9 @@
         el('h1', { 'class': 'nl-form-h1', text: 'Your family page' }),
         el('p', { 'class': 'nl-form-lede', role: 'alert', text: ours ? 'Your page didn’t load. This one is on us. Try again in a minute.'
           : 'We couldn’t reach your family page. If you were signed in, you still are. Check your signal and try again.' }),
-        el('p', {}, [button('Try again', function (e) { e.target.disabled = true; load(family); }, 'nl-btn nl-btn-primary')]),
-        el('p', { 'class': 'nl-fam-add' }, [button('See an example page', function () { history.pushState(null, '', EXAMPLE); example(true); })])
+        el('div', { 'class': 'nl-fam-btns' }, [
+          button('Try again', function (e) { e.target.disabled = true; load(family); }, 'nl-btn nl-btn-primary'),
+          button('See an example page', function () { history.pushState(null, '', EXAMPLE); example(true); })])
       ]);
     }
     // Once by itself, when the phone says it is back on line.
