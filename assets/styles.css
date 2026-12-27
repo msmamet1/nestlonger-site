@@ -2683,10 +2683,34 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 1099px) {
   html:has(.nl-nav-mobile[open]) { overflow: hidden; } /* the menu scrolls, the page behind it does not */
   .nl-nav-inner { min-height: 65px; }
-  .nl-nav-links { gap: 4px; }
+  /* LARGER TEXT. The menu button is laid out first, from the right. When the reader's text size
+     leaves no room beside it, the yellow button wraps to a second row, which this box hides; it is
+     the first row of the menu too. The padding keeps focus rings inside the box. */
+  .nl-nav-links { flex: 1 1 0; flex-flow: row-reverse wrap; justify-content: flex-start; gap: 24px 4px; height: 56px; min-width: 50px; padding: 6px; margin: 0 -16px 0 -6px; overflow: hidden; }
   .nl-nav-links > a:not(.nl-btn), .nl-menu { display: none; }
-  .nl-nav-mobile { display: block; margin-right: -10px; }
+  .nl-nav-mobile { display: block; order: -1; }
+  .nl-nav-mobile-panel > .nl-nav-plan { font-weight: 600; color: var(--nl-sage); }
   .nl-nav-links .nl-btn-sm { padding: 8px 12px; }
+}
+/* The yellow button and the menu button side by side on the narrowest phones. */
+@media (max-width: 399px) {
+  .nl-nav-inner { gap: 4px; }
+  .nl-nav-links { column-gap: 0; }
+  .nl-nav-links .nl-btn-sm { padding: 8px 10px; }
+  .nl-partner-pillars { grid-template-columns: 1fr; }
+  .nl-partner-pillar { padding-left: 0; padding-right: 0; border-right: 0; }
+}
+/* A narrow screen or larger text: an em here is the reader's own text size, so 23em is a 360px
+   phone as it comes, or a 390px one from 110%. A table that can't get narrower scrolls inside
+   itself (the nl-menu script lets the Tab key reach it), and a long address breaks. */
+@media (max-width: 23em) {
+  main table { display: block; overflow-x: auto; max-width: 100%; overflow-wrap: normal; }
+  main, .nl-post-body { overflow-wrap: anywhere; }
+}
+@media (max-width: 19em) {
+  .nl-town-picks-grid, .nl-ins-grid, .nl-flow { grid-template-columns: minmax(0, 1fr); }
+  main .nl-btn { max-width: 100%; }
+  main fieldset { min-width: 0; }
 }
 @media (min-width: 1100px) and (max-width: 1199px) { .nl-nav-links { gap: 13px; } .nl-menu > summary::after { margin-left: 6px; } }
 @media (min-width: 1240px) { .nl-nav-links { gap: 26px; } }
@@ -2700,7 +2724,7 @@ h1, h2, h3 { text-wrap: balance; }
   .nl-footer-col a { display: flex; align-items: center; min-height: 44px; padding: 4px 0 4px 16px; line-height: 1.35; }
   .nl-footer-col[open] { padding-bottom: 8px; }
 }
-@media (max-width: 359px) { .nl-nav-links .nl-btn-sm { padding: 8px 9px; font-size: var(--nl-type-fine); } }
+@media (max-width: 359px) { .nl-nav-links .nl-btn-sm { padding: 8px 7px; font-size: var(--nl-type-fine); } }
 
 /* ===== PAGE TRAIL =====
    "Care / Help at home" above a title, on the green band, written by tools/build-trail.py.

@@ -11,7 +11,7 @@
   <link rel="manifest" href="/family/app.webmanifest" />
   <link rel="apple-touch-icon" href="/family/icon-192.png" />
   <link rel="preload" href="/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/styles.css?v=a078d8fbdd" />
+  <link rel="stylesheet" href="/assets/styles.css?v=a762f57ec1" />
 
   <style>
     @page { size: letter; margin: 0.5in; }
@@ -2169,7 +2169,20 @@
         });
       }
       if (wide) { groups(); if (wide.addEventListener) wide.addEventListener('change', groups); }
+      // A table that scrolls inside itself (larger text, a narrow screen) can be reached with Tab.
+      function wideTables() {
+        each(document.querySelectorAll('main table'), function (t) {
+          if (t.scrollWidth > t.clientWidth + 1 && getComputedStyle(t).overflowX === 'auto') t.tabIndex = 0;
+          else t.removeAttribute('tabindex');
+        });
+      }
+      window.addEventListener('load', wideTables); window.addEventListener('resize', wideTables);
       if (!nav) return;
+      // Larger text: a button that no longer fits beside the menu wraps under the bar, out of
+      // sight (stylesheet, LARGER TEXT). It is the first row of the menu, so skip it here.
+      var links = nav.querySelector('.nl-nav-links'), cta = nav.querySelector('.nl-nav-links > .nl-btn'), bars = nav.querySelector('.nl-nav-mobile');
+      function fits() { cta.style.visibility = bars.offsetParent && cta.offsetTop > bars.offsetTop + 20 ? 'hidden' : ''; }
+      if (links && cta && bars && window.ResizeObserver) { var ro = new ResizeObserver(fits); ro.observe(links); ro.observe(cta); }
       function send(name) { if (typeof gtag === 'function') gtag('event', name); }
       function opened() { return nav.querySelectorAll('.nl-menu[open], .nl-nav-mobile[open]'); }
       function shut() { each(opened(), function (d) { d.open = false; }); }

@@ -8,7 +8,7 @@ This script does that one job and nothing else:
 1. Nav: rewrites the <nav class="nl-nav-links"> block from tools/topics.json: five
    topics, each a <details> with a panel of shelves, then Local help, search and the
    family page, then the page's own call-to-action button line exactly as it was. The
-   phone menu lists the same topics with their shelves. The topic a page sits in is
+   phone menu starts with the same button as a row, then lists the topics with their shelves. The topic a page sits in is
    marked (is-here; open on a phone), and the page's own link has aria-current.
    Only live pages are linked, and no counts are shown, so the menu changes only when a
    page in it is released. Such a change is on every page, and tools/indexnow.py leaves
@@ -182,7 +182,20 @@ MENU = """  <script id="nl-menu">
         });
       }
       if (wide) { groups(); if (wide.addEventListener) wide.addEventListener('change', groups); }
+      // A table that scrolls inside itself (larger text, a narrow screen) can be reached with Tab.
+      function wideTables() {
+        each(document.querySelectorAll('main table'), function (t) {
+          if (t.scrollWidth > t.clientWidth + 1 && getComputedStyle(t).overflowX === 'auto') t.tabIndex = 0;
+          else t.removeAttribute('tabindex');
+        });
+      }
+      window.addEventListener('load', wideTables); window.addEventListener('resize', wideTables);
       if (!nav) return;
+      // Larger text: a button that no longer fits beside the menu wraps under the bar, out of
+      // sight (stylesheet, LARGER TEXT). It is the first row of the menu, so skip it here.
+      var links = nav.querySelector('.nl-nav-links'), cta = nav.querySelector('.nl-nav-links > .nl-btn'), bars = nav.querySelector('.nl-nav-mobile');
+      function fits() { cta.style.visibility = bars.offsetParent && cta.offsetTop > bars.offsetTop + 20 ? 'hidden' : ''; }
+      if (links && cta && bars && window.ResizeObserver) { var ro = new ResizeObserver(fits); ro.observe(links); ro.observe(cta); }
       function send(name) { if (typeof gtag === 'function') gtag('event', name); }
       function opened() { return nav.querySelectorAll('.nl-menu[open], .nl-nav-mobile[open]'); }
       function shut() { each(opened(), function (d) { d.open = false; }); }
@@ -342,6 +355,8 @@ def fix_nav(html, page, prefix):
     out.append(i1 + '<details class="nl-nav-mobile">\n')
     out.append(i2 + f'<summary aria-label="Menu">{MENU_SVG}</summary>\n')
     out.append(i2 + '<div class="nl-nav-mobile-panel">\n')
+    if cta:  # with larger text the button leaves the bar, so its row is always here
+        out.append(i2 + re.sub(r'class="[^"]*"', 'class="nl-nav-plan"', cta.group(0).strip(), count=1) + "\n")
     out.append(search_link(prefix, page, i2, in_bar=False))
     for t in data["topics"]:
         here = " is-here" if at is t else ""
