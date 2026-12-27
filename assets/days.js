@@ -12,6 +12,13 @@
 //   nlDays.by(day, 'short')     the day in words, and the working day to aim for when it falls on a
 //                               day offices are shut: 'February 14, 2027. That’s a Sunday, so aim for
 //                               Friday, February 12'
+//   nlDays.date('4/1/2027')     any real day, past or to come, for a date that lies ahead
+//   nlDays.letters              each letter that has a last day: how long it gives (days or months; "then" is
+//                               the second limit when the first is over), the to-do, and the phone to call late.
+//                               The benefits check and the family page both read it, so a rule is changed here only
+//   nlDays.answer('mh', day)    for that letter and its date: last (the day), left (days until it), late (true when
+//                               the first limit is over) and due (the day for the to-do, never one offices are shut).
+//                               With '' the day itself is the last one
 //
 // Holidays are the state's (M.G.L. c. 4, s. 7, Eighteenth), worked out for any year. Suffolk County's
 // two are left out, because state offices stay open on them.
@@ -47,13 +54,41 @@
     else if (how !== 'short' || day.getFullYear() !== today().getFullYear()) show.year = 'numeric';
     return day.toLocaleDateString('en-US', show);
   }
+  function iso(day) { return day.getFullYear() + '-' + ('0' + (day.getMonth() + 1)).slice(-2) + '-' + ('0' + day.getDate()).slice(-2); }
+  function date(text) {
+    var d = text.trim().match(/^(\d{1,2})\D+(\d{1,2})\D+(\d{4})$/), day = d && at(+d[3], d[1] - 1, +d[2]);
+    return day && day.getMonth() === d[1] - 1 && day.getDate() === +d[2] ? day : null;
+  }
+  function months(day, n) { // the same day of the month, or its last when it has no such day
+    var last = at(day.getFullYear(), day.getMonth() + n + 1, 0);
+    return at(last.getFullYear(), last.getMonth(), Math.min(day.getDate(), last.getDate()));
+  }
+  var HEARING = '(617) 847-1200', HOME = 'Send the appeal about the nursing home’s letter';
+  var letters = {
+    renew: { days: 45, todo: 'Send the MassHealth renewal form back', phone: '(800) 841-2900' },
+    mh: { days: 60, todo: 'Send the appeal to MassHealth', phone: HEARING },
+    home30: { days: 30, todo: HOME, phone: HEARING },
+    home14: { days: 14, todo: HOME, phone: HEARING }, // under 30 days' notice, an emergency, or not taken back
+    snap: { days: 90, todo: 'Send the appeal to DTA about SNAP', phone: '(617) 348-5321' },
+    pfml: { days: 10, todo: 'Send the appeal to Paid Family and Medical Leave', phone: '(833) 344-7365' },
+    hcp: { days: 14, todo: 'Ask the home care agency for a review', phone: '800-243-4636' },
+    town: { months: 3, todo: 'Send the appeal to the Appellate Tax Board', phone: '(617) 727-3100' },
+    med: { days: 120, todo: 'Send the appeal to Medicare', phone: '800-633-4227' },
+    ssa: { days: 60, todo: 'Send the appeal to Social Security', phone: '800-772-1213' },
+    // Two days count here: 30 to keep the check whole, then 60 to appeal. Past the first, the second is the day.
+    over: { days: 30, then: 60, todo: 'Answer Social Security about the overpayment', phone: '800-772-1213' },
+    va: { months: 12, todo: 'Send the appeal to the VA', phone: '800-827-1000' }
+  };
+  function answer(which, day) {
+    var x = letters[which] || { days: 0 }, last = x.months ? months(day, x.months) : add(day, x.days), late = !!x.then && last < today(), aim;
+    if (late) last = add(day, x.then);
+    aim = working(last);
+    return { last: last, left: Math.round((last - today()) / 864e5), late: late, due: iso(aim < today() ? last : aim) };
+  }
   window.nlDays = {
     add: add, shut: shut, today: today, words: words, working: working,
-    read: function (text) {
-      var d = text.trim().match(/^(\d{1,2})\D+(\d{1,2})\D+(\d{4})$/), day = d && at(+d[3], d[1] - 1, +d[2]);
-      return day && day.getMonth() === d[1] - 1 && day.getDate() === +d[2] && day <= today() ? day : null;
-    },
-    iso: function (day) { return day.getFullYear() + '-' + ('0' + (day.getMonth() + 1)).slice(-2) + '-' + ('0' + day.getDate()).slice(-2); },
+    read: function (text) { var day = date(text); return day && day <= today() ? day : null; },
+    date: date, iso: iso, letters: letters, answer: answer,
     by: function (day, how) {
       var why = shut(day), aim = working(day);
       if (!why) return words(day, how);

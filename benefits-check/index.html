@@ -24,7 +24,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=4be1329a61" />
+  <link rel="stylesheet" href="../assets/styles.css?v=94b56a111a" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -800,7 +800,7 @@
     });
   </script>
 
-  <script src="../assets/days.js?v=3b64021ed6"></script>
+  <script src="../assets/days.js?v=feb805b6d6"></script>
   <script>
     // The last day to appeal, from who sent the letter and the date on it. Nothing typed here is sent;
     // GA4 gets the sender's name and never the date.
@@ -808,7 +808,7 @@
       function el(id) { return document.getElementById('lt-' + id); }
       function tel(n) { return '<a href="tel:+1' + n.replace(/\D/g, '') + '" style="white-space:nowrap">' + n + '</a>'; }
       function link(to, words) { return '<a href="' + to + '">' + words + '</a>'; }
-      var who = el('who'), which = el('which'), date = el('date'), out = el('answer'), family = el('family'), said = '', due = '', asked = '', from;
+      var who = el('who'), which = el('which'), date = el('date'), out = el('answer'), family = el('family'), said = '', due = '', asked = '', letter;
       var BOARD = 'fax ' + tel0('(617) 887-8797') + ', or mail to Board of Hearings, Office of Medicaid, One Enterprise Drive, 4th Floor, Quincy, MA 02171.';
       var HEARING = 'the hearing request, signed, and a copy of the letter. ' + link('../guides/masshealth-for-seniors/#hearing-form', 'Fill it in here');
       // Two senders write more than one kind of letter, and the days differ.
@@ -816,50 +816,49 @@
         home: [['30', 'It gives 30 days or more'], ['14', 'It gives less, or says emergency'], ['back', 'They won’t take my parent back from the hospital']],
         ssa: [['no', 'It says no to a benefit'], ['over', 'It says my parent was overpaid']]
       };
-      // For each sender: the days (or months), the to-do, the phone when the day has passed, and the lines under the day.
+      // For each sender, the lines under the day. The days, the to-do and the phone are in days.js.
       var FROM = {
-        mh: { days: 60, todo: 'Send the appeal to MassHealth', phone: '(617) 847-1200', lines: function (day) {
+        mh: { lines: function (day) {
           var ten = nlDays.add(day, 10);
           return [['To keep what your parent has now', (ten < nlDays.today() ? 'the 10 days are over. If the change on the letter hasn’t started yet, get it there before it does.'
             : 'have it there by <strong>' + full(ten) + '</strong>' + aim(ten) + '. Or before the change starts, if that is later.') + ' If you lose, you may have to pay it back.'],
           ['What to send', HEARING], ['Where', BOARD]];
         } },
-        home: { todo: 'Send the appeal about the nursing home’s letter', phone: '(617) 847-1200', lines: function () {
+        home: { lines: function () {
           return [['Meanwhile', { 30: 'if it’s there in time, your parent stays until 30 days after the decision.', 14: 'get it there before the day of the move, and your parent stays until the hearing is decided.', back: 'the bed isn’t held. If you win, the home has to take your parent back in the next free one.' }[which.value]],
             ['Call today', 'the Long-Term Care Ombudsman, free: ' + tel('(617) 222-7495') + '.'], ['What to send', HEARING], ['Where', BOARD]];
         } },
-        snap: { days: 90, todo: 'Send the appeal to DTA about SNAP', phone: '(617) 348-5321', lines: function () {
+        snap: { lines: function () {
           return [['To keep benefits going', 'they need it before the day the change starts. Lose, and you pay that part back. It stops when the SNAP period ends.'],
             ['Where', 'DTA’s Division of Hearings. Call ' + tel('(617) 348-5321') + ' or fax ' + tel0('(617) 348-5311') + '.']];
         } },
-        pfml: { days: 10, todo: 'Send the appeal to Paid Family and Medical Leave', phone: '(833) 344-7365', lines: function () {
+        pfml: { lines: function () {
           return [['Where', 'online at ' + link('https://paidleave.mass.gov', 'paidleave.mass.gov') + ' if you applied there. Or call ' + tel('(833) 344-7365') + '.'],
             ['From a private carrier?', 'You appeal to the carrier first. Follow its letter.']];
         } },
-        hcp: { days: 14, todo: 'Ask the home care agency for a review', phone: '800-243-4636', lines: function () {
+        hcp: { lines: function () {
           return [['Where', 'the agency that sent the letter. Ask for a review.'],
             ['If the letter ends all services', 'they go on while the review is open when you ask in time. They don’t when the program is out of money, or the agency says home is no longer safe with that help.'],
             ['If it cuts hours', 'the old hours go on only for the 14 days.'],
             ['Still no after the review?', 'You have 14 days from its answer to appeal to the state.']];
         } },
-        town: { months: 3, todo: 'Send the appeal to the Appellate Tax Board', phone: '(617) 727-3100', lines: function () {
+        town: { lines: function () {
           return [['Where', 'the state’s Appellate Tax Board, not the town. Its ' + link('https://www.mass.gov/how-to/local-real-estate-tax-appeals', 'forms are on mass.gov') + '. Questions: ' + tel('(617) 727-3100') + '.'],
             ['Meanwhile', 'keep paying the tax bill. Some appeals need it paid on time.'],
             ['No answer from the town?', 'Three months after you applied, that counts as a no, and your three months start.']];
         } },
-        med: { days: 120, first: 'Your notice prints a date in a box. Medicare has to have it by then. Use ours only if there is no date.', todo: 'Send the appeal to Medicare', phone: '800-633-4227', lines: function () {
+        med: { first: 'Your notice prints a date in a box. Medicare has to have it by then. Use ours only if there is no date.', lines: function () {
           return [['What to send', link('https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms20027.pdf', 'form CMS-20027') + ' (PDF) and a copy of the notice.'], ['Where', 'the address on the notice.']];
         } },
-        ssa: { days: 60, todo: 'Send the appeal to Social Security', phone: '800-772-1213', lines: function () {
+        ssa: { lines: function () {
           return [['Where', link('https://www.ssa.gov/apply/appeal-decision-we-made/request-reconsideration', 'online at ssa.gov') + ', or call ' + tel('800-772-1213') + '. Ask for a reconsideration.']];
         } },
-        // Two days count here: 30 to keep the check whole, then 60 to appeal. Past the first, the second is the day.
-        over: { days: 30, then: 60, last: 'Ask for a waiver or an appeal by then: nothing is held back while they decide.', todo: 'Answer Social Security about the overpayment', phone: '800-772-1213', lines: function (day, late) {
+        over: { last: 'Ask for a waiver or an appeal by then: nothing is held back while they decide.', lines: function (day, late) {
           return (late ? [] : [['The last day to appeal', full(nlDays.add(day, 60)) + ', ' + nlDays.add(day, 60).getFullYear() + '.']]).concat([
             ['Which one?', link('../guides/help-paying-a-parents-bills/#faq-social-security-says-my-parent-was-overpaid-what-now', 'A waiver or an appeal, and the form for each') + '.'],
             ['Where', 'call ' + tel('800-772-1213') + ', or your local office.']]);
         } },
-        va: { months: 12, last: 'The last day to ask.', todo: 'Send the appeal to the VA', phone: '800-827-1000', lines: function () {
+        va: { last: 'The last day to ask.', lines: function () {
           return [['What to send', 'a request for a Higher-Level Review, VA Form 20-0996.'], ['Where', link('https://www.va.gov/decision-reviews/higher-level-review/', 'online or by mail, at va.gov') + '. A veterans’ service officer can do it with you, free.']];
         } }
       };
@@ -868,10 +867,6 @@
       function aim(day) { // offices are shut that day: the working day before
         var why = nlDays.shut(day), to = nlDays.working(day);
         return !why ? '' : why === 'a state holiday' ? '. That’s a state holiday, so ' + (to < nlDays.today() ? 'send it now' : 'have it there by ' + nlDays.words(to, 'day')) : '. Offices are shut, so ' + (to < nlDays.today() ? 'send it now' : 'have it there by ' + nlDays.words(to, 'day'));
-      }
-      function months(day, n) { // the same day of the month, or its last when it has no such day
-        var last = new Date(day.getFullYear(), day.getMonth() + n + 1, 0);
-        return new Date(last.getFullYear(), last.getMonth(), Math.min(day.getDate(), last.getDate()));
       }
       function say(html) { if (out.innerHTML !== html) out.innerHTML = html; }
       function choices() { // the second question, for the sender picked
@@ -883,34 +878,29 @@
         [['', 'Choose one']].concat(list || []).forEach(function (o) { which.add(new Option(o[1], o[0])); });
       }
       function show() {
-        var text = date.value.trim(), day = nlDays.read(text), last, left, late, html;
+        var text = date.value.trim(), day = nlDays.read(text), from, key, x, html;
         choices();
         from = FROM[which.value === 'over' ? 'over' : who.value];
         family.hidden = true; due = '';
         if (!from || WHICH[who.value] && !which.value || !text) return say(''); // nothing to count yet
         if (!day) return say(/\d{4}$/.test(text) ? '<p>Type the date on the letter as month, day and year, like 3/14/2026.</p>' : '');
-        last = from.months ? months(day, from.months) : nlDays.add(day, from.days || (which.value === '30' ? 30 : 14));
-        left = Math.round((last - nlDays.today()) / 864e5);
-        if (left < 0 && from.then) {
-          last = nlDays.add(day, from.then); late = true;
-          left = Math.round((last - nlDays.today()) / 864e5);
-        }
-        if (left < 0) return say('<p><strong>That day has passed.</strong> Call and ask if they still take it: ' + tel(from.phone) + '.</p>');
-        html = (late ? '<p>The 30 days are over, so money may be held back. You can still appeal until:</p>' : from.first ? '<p>' + from.first + '</p>' : '')
-          + '<p class="nl-tl-day">' + full(last) + ', ' + last.getFullYear() + '</p><p>' + (!late && from.last || 'The last day for your request to get there.') + ' '
-          + (left ? left + (left === 1 ? ' day' : ' days') + ' left' : 'That’s today') + aim(last) + '.</p><ul>'
-          + from.lines(day, late).map(function (l) { return '<li><strong>' + l[0] + (/\?$/.test(l[0]) ? '' : ':') + '</strong> ' + l[1] + '</li>'; }).join('')
+        key = which.value === 'over' ? 'over' : who.value === 'home' ? which.value === '30' ? 'home30' : 'home14' : who.value;
+        letter = nlDays.letters[key]; x = nlDays.answer(key, day);
+        if (x.left < 0) return say('<p><strong>That day has passed.</strong> Call and ask if they still take it: ' + tel(letter.phone) + '.</p>');
+        html = (x.late ? '<p>The 30 days are over, so money may be held back. You can still appeal until:</p>' : from.first ? '<p>' + from.first + '</p>' : '')
+          + '<p class="nl-tl-day">' + full(x.last) + ', ' + x.last.getFullYear() + '</p><p>' + (!x.late && from.last || 'The last day for your request to get there.') + ' '
+          + (x.left ? x.left + (x.left === 1 ? ' day' : ' days') + ' left' : 'That’s today') + aim(x.last) + '.</p><ul>'
+          + from.lines(day, x.late).map(function (l) { return '<li><strong>' + l[0] + (/\?$/.test(l[0]) ? '' : ':') + '</strong> ' + l[1] + '</li>'; }).join('')
           + '</ul><p>We count from the date on the letter, so this is the safe day. If the letter gives its own date, go by the letter.</p>';
         say(html);
-        var to = nlDays.working(last);
-        due = nlDays.iso(to < nlDays.today() ? last : to);
+        due = x.due;
         family.hidden = false;
         if (said !== who.value && window.gtag) gtag('event', 'appeal_days', { sender: who.value });
         said = who.value;
       }
       if (window.nlFamilyAdd) {
         var add = nlFamilyAdd.offer({ from: 'benefits-check', name: 'the benefits check', text: 'Put it on our family page', note: false, items: function () {
-          return { tasks: [{ title: from.todo, due: due, phase: 'now' }], people: [] };
+          return { tasks: [{ title: letter.todo, due: due, phase: 'now' }], people: [] };
         } });
         if (add) family.appendChild(add);
       }

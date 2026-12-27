@@ -1907,7 +1907,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .nl-checklist inpu
 .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; /* close under its box */ font-size: var(--nl-type-fine); }
 .nl-post-body .nl-tl-answer p { margin: 0 0 var(--nl-space-s); }
 .nl-post-body .nl-tl-answer > :last-child { margin-bottom: 0; }
-.nl-post-body .nl-tl-answer .nl-tl-day { font-size: var(--nl-type-h3); font-weight: 600; line-height: 1.3; }
+.nl-post-body .nl-tl-answer .nl-tl-day, .nl-fam-letter .nl-tl-day { font-size: var(--nl-type-h3); font-weight: 600; line-height: 1.3; }
 .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
 .nl-post-body td.nl-tf { width: 100%; }
 .nl-post-body table:has(td.nl-tf) td { vertical-align: top; }

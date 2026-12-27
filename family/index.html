@@ -11,7 +11,7 @@
   <link rel="manifest" href="/family/app.webmanifest" />
   <link rel="apple-touch-icon" href="/family/icon-192.png" />
   <link rel="preload" href="/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/styles.css?v=4be1329a61" />
+  <link rel="stylesheet" href="/assets/styles.css?v=94b56a111a" />
 
   <style>
     @page { size: letter; margin: 0.5in; }
@@ -43,6 +43,7 @@
     @media (max-width: 19em) { nav.nl-fam-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--nl-space-l); } }
     .nl-fam-now .nl-start-note, .nl-fam-now .nl-field-help { margin: 0 0 var(--nl-space-m); }
     .nl-fam-under { margin: 0 0 0 calc(22px + var(--nl-space-m)); } /* 22px: the tick box, so the words line up */
+    .nl-fam-letter p { margin: 0 0 var(--nl-space-s); }
     .nl-fam-now .nl-ch-asks:last-of-type { margin-bottom: var(--nl-space-s); }
     /* "Print a sheet for a helper": nothing under 14 point. Not only for print, because it is measured before it prints. */
     .nl-fam-sheet.is-helper { font-family: var(--nl-font-sans); font-size: 14pt; line-height: 1.35; color: black; }
@@ -341,6 +342,7 @@
   <script src="/assets/email-slip.js?v=f97454ca9d"></script>
   <script src="/assets/calendar-file.js?v=142e1e548d"></script>
   <script src="/assets/contact-file.js?v=7aade0ad35"></script>
+  <script src="/assets/days.js?v=feb805b6d6"></script>
   <script src="/assets/family-add.js?v=34dfbec2cf"></script>
   <script>
   (function () {
@@ -463,6 +465,17 @@
       [HEAT, '11-01', 'The season runs from November 1 to April 30. The page says who to call.', '/paying-for-it.html'],
       ['Look for the MassHealth renewal letter', '', 'Send the form back by the date on it.', '/guides/masshealth-for-seniors/#renewal']
     ];
+    // Letters that have a last day: [what it says, its days in days.js, the line under the day, page]. "ends" is a day
+    // ahead, "now" has no date, and "other" is whatever they type.
+    var LETTERS = [
+      ['MassHealth wants a renewal form back', 'renew', 'The last day for the form to get there.', '/guides/masshealth-for-seniors/#renewal'],
+      ['MassHealth says no, or cuts something', 'mh', 'The last day for your request to get there.', '/guides/masshealth-for-seniors/#hearing-form'],
+      ['A nursing home says my parent has to leave', 'home', 'The last day for your request to get there.', '/guides/masshealth-for-seniors/#hearing-form'],
+      ['Social Security says my parent was overpaid', 'over', 'Ask by then and nothing is held back while they decide.', '/guides/help-paying-a-parents-bills/#faq-social-security-says-my-parent-was-overpaid-what-now'],
+      ['The home insurance won’t be renewed', 'ends', 'Start today. Finding one can take weeks.', '/paying-for-it.html#faq-what-if-my-parents-home-insurance-wont-be-renewed', 'Find new home insurance'],
+      ['A shutoff notice', 'now', 'Call today. The page has what to say.', '/guides/help-paying-a-parents-bills/#shutoff', 'Call the electric or gas company about the shutoff notice'],
+      ['Another letter with a last day', 'other', '', '']
+    ];
     var look = null;                    // the look back that is open: nothing in it is sent before Save
 
     var demo = null;                    // the example page, when it is open: who was signed in before it, and how it was opened
@@ -508,6 +521,7 @@
         Object.keys(d.kinds).forEach(function (k) { if (d.kinds[k].a.concat(d.kinds[k].next).some(function (x) { return x && x.trim(); })) out.push([id, 'notes', 'kind ' + k]); });
         if (d.list.words.trim()) out.push([id, 'todo', 'list']);
         if (d.yearly && d.yearly.words.trim()) out.push([id, 'todo', '']);
+        if (d.letter && d.letter.words.trim()) out.push([id, 'todo', '']);
         var h = d.boxes.helper, printed = h && d.helper && d.helper.printed === JSON.stringify(h.v); // on paper already
         Object.keys(d.boxes).forEach(function (k) {
           var b = d.boxes[k], m = /(\d+)$/.exec(k), all = F && F.id === id && m && (/^person/.test(k) ? F.people : /^change/.test(k) ? F.notes : F.tasks);
@@ -1252,7 +1266,7 @@
       var done = F.tasks.filter(function (t) { return t.done_at; }).sort(function (a, b) { return a.done_at < b.done_at ? 1 : -1; });
       if (done.length) out.push(fold('Done (' + done.length + ')', 'done', [el('ul', { 'class': 'nl-plan-steps nl-plan-steps--tick' }, done.map(taskItem))]));
       var left = IDEAS.filter(function (i) { return !F.tasks.some(function (t) { return isLook(i) ? isLook(t) && !t.done_at : t.title === i[1]; }) && (i[1] !== HOME_LIST || missed.indexOf(HOME_LIST) > -1); });
-      if (F.tasks.length) out.push(yearly(), happened());
+      if (F.tasks.length) out.push(letterCame(), yearly(), happened());
       if (left.length) out.push(fold('Ideas for the long run', 'ideas', [el('p', { 'class': 'nl-start-note', text: 'Ready-made to-dos. Add the ones that fit; you can change them after.' })].concat(ideas(left))));
       return out;
     }
@@ -1484,6 +1498,70 @@
       var now = homeDay(0), y = Number(now.slice(0, 4));
       function on(year) { return year + '-' + (md === '02-29' && new Date(year, 1, 29).getMonth() !== 1 ? '02-28' : md); }
       return on(y) < now ? on(y + 1) : on(y);
+    }
+    // Did a letter come? A pick and its date, and one to-do for the last day. The days are counted in days.js.
+    function letterCame() {
+      var d = draft(), s = d.letter = d.letter || { at: '', which: '', date: '', words: '' }, at = F.id, item = null;
+      var says = select([['', 'Choose one']].concat(LETTERS.map(function (x, i) { return [String(i), x[0]]; })), s.at);
+      var which = select([['', 'Choose one'], ['home30', 'It gives 30 days or more'], ['home14', 'It gives less, or says emergency'], ['back', 'They won’t take my parent back from the hospital']], s.which);
+      var words = input({ type: 'text', maxlength: 160 }), date = input({ type: 'text', inputmode: 'numeric', autocomplete: 'off', placeholder: '3/14/2026' });
+      words.value = s.words; date.value = s.date;
+      var whichBox = field('Which letter is it?', which), wordsBox = field('What is it?', words), dateBox = field('Date on the letter', date);
+      var out = el('div', { 'class': 'nl-fam-letter', 'aria-live': 'polite' }), go = button('Add 1 to-do', add, 'nl-btn nl-btn-primary');
+      var btns = el('div', {}, [el('div', { 'class': 'nl-fam-btns' }, [go])]), own = el('p', { 'class': 'nl-field-help', text: 'If the letter gives its own date, go by the letter.' });
+      function p(text) { return el('p', { text: text }); }
+      function phone(n) { return el('a', { href: 'tel:+1' + n.replace(/\D/g, ''), 'class': 'nl-fam-tel', text: n }); }
+      function show() {
+        var x = LETTERS[s.at], how = x && x[1], day = nlDays.date(s.date), full = /\d{4}$/.test(s.date.trim()), kids = [], a, title, rule, ten, ends;
+        item = null;
+        whichBox.hidden = how !== 'home'; wordsBox.hidden = how !== 'other'; dateBox.hidden = !x || how === 'now';
+        dateBox.firstChild.textContent = how === 'ends' ? 'Date the policy ends' : how === 'other' ? 'The last day' : 'Date on the letter';
+        var ahead = how === 'ends' || how === 'other', key = how === 'home' ? (s.which === 'back' ? 'home14' : s.which) : how;
+        rule = nlDays.letters[key]; title = how === 'other' ? s.words.trim() : rule ? rule.todo : x && x[4];
+        var had = title && F.tasks.some(function (t) { return !t.done_at && t.title === title; });
+        if (had) kids.push(el('p', { 'class': 'nl-fam-meta', text: 'Already on the list: ' + title }));
+        else if (how === 'now') { kids.push(p(x[2])); item = { detail: x[2], due: homeDay(0) }; }
+        else if (x && title && full && (!day || !ahead && day > nlDays.today())) kids.push(p(day ? 'That day hasn’t come yet. Type the date printed on the letter.' : 'Type the date as month, day and year, like 3/14/2026.'));
+        else if (x && title && day) {
+          a = nlDays.answer(rule ? key : '', day);
+          if (how === 'ends') { // the new policy starts before the old one stops
+            ends = nlDays.working(nlDays.add(day, -1));
+            if (ends < nlDays.today()) ends = nlDays.today();
+            a.due = nlDays.iso(ends);
+          }
+          if (a.left < 0) {
+            kids.push(el('p', {}, [el('strong', { text: 'That day has passed.' }), document.createTextNode(rule ? ' Call today and ask what is still open: ' : ' Call ' + (how === 'ends' ? 'the insurance company or the agent' : 'the number on the letter') + ' today and ask what is still open.'), rule ? phone(rule.phone) : null]));
+            item = { detail: 'The last day has passed. Call today and ask what is still open' + (rule ? ': ' + rule.phone + '.' : '.'), due: homeDay(0) };
+          } else {
+            if (a.late) kids.push(p('The 30 days are over. You can still appeal until:'));
+            kids.push(el('p', { 'class': 'nl-tl-day', text: ends ? nlDays.words(ends) : nlDays.by(a.last) }));
+            var line = a.late ? 'The last day to appeal.' : how === 'ends' ? 'The new policy has to be in place when this one stops. ' + x[2] : x[2];
+            if (key === 'over' && !a.late) line += ' The last day to appeal is ' + nlDays.words(nlDays.add(day, 60)) + '.';
+            if (key === 'mh') {
+              ten = nlDays.add(day, 10);
+              if (nlDays.working(ten) >= nlDays.today()) ten = nlDays.working(ten); // the day offices are open
+              line += ' To keep what your parent has now, ' + (ten < nlDays.today() ? 'get it there before the change starts.' : 'have it there by ' + nlDays.words(ten) + ', or before the change starts, whichever is later.');
+            }
+            if (line) kids.push(p(line));
+            item = { detail: line, due: a.due };
+          }
+        }
+        if (item) { item.title = title; item.href = x[3]; item.phase = 'now'; kids.push(el('p', { 'class': 'nl-fam-meta', text: 'To-do: ' + title + '. Due ' + (item.due === homeDay(0) ? 'today' : nlDays.words(new Date(item.due + 'T12:00:00'))) })); }
+        out.textContent = ''; kids.forEach(function (k) { out.appendChild(k); });
+        btns.hidden = !item; own.hidden = !(item && rule);
+      }
+      [[says, 'at'], [which, 'which'], [date, 'date'], [words, 'words']].forEach(function (b) {
+        ['input', 'change'].forEach(function (e) { b[0].addEventListener(e, function () { if (s[b[1]] !== b[0].value) { s[b[1]] = b[0].value; show(); } }); });
+      });
+      function add() {
+        if (demo) return act('task');
+        addSeveral(at, [item], go, function () { delete d.letter; folds.letter = false; }, function () {});
+      }
+      show();
+      return fold('Did a letter come?', 'letter', [
+        el('p', { 'class': 'nl-start-note', text: 'Pick it and type the date on it. The last day goes on the list.' }),
+        field('What does it say?', says), whichBox, wordsBox, dateBox, out, btns, own
+      ]);
     }
     // The dates a parent's paperwork has each year. The ticks stay in this tab until they are added.
     function yearly() {
