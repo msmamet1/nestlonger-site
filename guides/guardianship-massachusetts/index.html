@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a762f57ec1" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=8f0d9acfed" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -445,7 +445,7 @@
           <div class="nl-tl-answer" id="gd-answer" aria-live="polite"></div>
         </section>
         <p>If the doctor’s certificate will be too old on the day you file, ask for a new one before you go. The court takes it only if it’s <a href="https://www.mass.gov/how-to/file-for-guardianship-of-an-incapacitated-person">dated within 30 days of filing</a>.<sup><a href="#src-5">[5]</a></sup> If your parent has an intellectual disability, the court takes a Clinical Team Report in its place, and <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-303">that has 180 days</a>.<sup><a href="#src-13">[13]</a></sup></p>
-        <p>The person who hands your parent the papers can’t have a stake in the case, so it can’t be you.<sup><a href="#src-5">[5]</a></sup> These are the court’s own counts. A judge can set other dates, and the court’s papers win. What you type stays on this page.</p>
+        <p>The person who hands your parent the papers can’t have a stake in the case, so it can’t be you.<sup><a href="#src-5">[5]</a></sup> These are the court’s own counts. A judge can set other dates, and the court’s papers win. What you type stays in this tab until you close it.</p>
 
         <h2 id="forms">Guardianship forms, by number</h2>
         <p>The names are from <a href="https://www.mass.gov/lists/probate-and-family-court-forms-for-guardianship-and-conservatorship">the court’s list</a>, which has each one to download.<sup><a href="#src-14">[14]</a></sup></p>
@@ -581,7 +581,7 @@
   </article>
 
   <script>
-    // Guardianship dates. Nothing typed here is stored or sent.
+    // Guardianship dates. Nothing typed here is sent; keep-typing.js keeps it in this tab.
     (function () {
       var $ = function (id) { return document.getElementById(id); };
       function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
@@ -732,6 +732,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {

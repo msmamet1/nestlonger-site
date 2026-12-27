@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a762f57ec1" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=8f0d9acfed" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -420,7 +420,7 @@
           </div>
           <div class="nl-tl-answer" id="ct-answer" aria-live="polite"></div>
         </section>
-        <p>Those are the charges on <a href="https://www.mass.gov/info-details/probate-and-family-court-filing-fees">the court’s list</a>.<sup><a href="#src-1">[1]</a></sup> Not in the total: the newspaper notice, certified death certificates, a surety on the bond if one is needed, and a lawyer. Ask for each price before you agree to it. What you type stays on this page.</p>
+        <p>Those are the charges on <a href="https://www.mass.gov/info-details/probate-and-family-court-filing-fees">the court’s list</a>.<sup><a href="#src-1">[1]</a></sup> Not in the total: the newspaper notice, certified death certificates, a surety on the bond if one is needed, and a lawyer. Ask for each price before you agree to it. What you type stays in this tab until you close it.</p>
 
         <h2 id="how-long">How long does probate take in Massachusetts?</h2>
         <p>The state gives no typical total, so we don’t either. Creditors have up to a year after the death to make a claim, so plan on an estate staying open at least that long.<sup><a href="#src-3">[3]</a></sup> These are the parts that have a time set:</p>
@@ -446,7 +446,7 @@
           </div>
           <div class="nl-tl-answer" id="pd-answer" aria-live="polite"></div>
         </section>
-        <p>The three years has <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleIII/Section3-108">exceptions</a>,<sup><a href="#src-6">[6]</a></sup> and a creditor who has gone to court in time isn’t cut off by the one-year line.<sup><a href="#src-3">[3]</a></sup> If a date is close, or already gone, call a lawyer or the court before you do anything else. What you type stays on this page.</p>
+        <p>The three years has <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleIII/Section3-108">exceptions</a>,<sup><a href="#src-6">[6]</a></sup> and a creditor who has gone to court in time isn’t cut off by the one-year line.<sup><a href="#src-3">[3]</a></sup> If a date is close, or already gone, call a lawyer or the court before you do anything else. What you type stays in this tab until you close it.</p>
 
         <h2 id="which-form">A form number, in plain words</h2>
         <p>The court calls its probate forms MPC and a number. These are the ones a family meets, in the order they come up. The names are from <a href="https://www.mass.gov/lists/probate-and-family-court-forms-for-wills-estates-and-trusts">the court’s list</a>,<sup><a href="#src-9">[9]</a></sup> which has every form to download.</p>
@@ -584,7 +584,7 @@
   </article>
 
   <script>
-    // Probate dates. Nothing typed here is stored or sent.
+    // Probate dates. Nothing typed here is sent; keep-typing.js keeps it in this tab.
     (function () {
       var $ = function (id) { return document.getElementById(id); };
       function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
@@ -651,7 +651,7 @@
   </script>
 
   <script>
-    // The court’s own charges, added up. Nothing typed here is stored or sent.
+    // The court’s own charges, added up. Nothing typed here is sent; keep-typing.js keeps it in this tab.
     (function () {
       var $ = function (id) { return document.getElementById(id); };
       function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
@@ -784,6 +784,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {

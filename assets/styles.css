@@ -2217,6 +2217,8 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-search [hidden] { display: none; }
 
 /* ===== PLAN: SHARE, TICK OFF, CHECK IN ===== */
+/* The line above the first box when assets/keep-typing.js put words back. */
+.nl-kept { margin: 0 0 var(--nl-space-s); font-size: var(--nl-type-small); line-height: 1.6; color: var(--nl-mid); }
 .nl-link-btn { background: none; border: 0; padding: 12px 0; margin: -12px 0; min-height: 44px; font: inherit; color: var(--nl-sage-dark); text-decoration: underline; cursor: pointer; }
 .nl-link-btn[hidden], .nl-plan-tools [hidden], .nl-plan-help[hidden] { display: none; }
 .nl-start-carried { padding: var(--nl-space-m); background: var(--nl-sage-light); border-radius: var(--nl-radius-m); color: var(--nl-charcoal); }
@@ -2740,7 +2742,7 @@ h1, h2, h3 { text-wrap: balance; }
    open and each guide's address written out. */
 @media print {
   .nl-nav-links, .nl-footer, .nl-skip, .nl-email-cta, .nl-start-bar, .nl-start-back, .nl-start-skip, .nl-start-acct,
-  .nl-btn, .nl-link-btn, .nl-plan-more, .nl-plan-share, .nl-plan-checkins, .nl-plan-family, .nl-ch-form, .nl-rd-cta, .nl-plan-start, .nl-read-next, .nl-on-page, .nl-src-box { display: none !important; }
+  .nl-btn, .nl-link-btn, .nl-kept, .nl-plan-more, .nl-plan-share, .nl-plan-checkins, .nl-plan-family, .nl-ch-form, .nl-rd-cta, .nl-plan-start, .nl-read-next, .nl-on-page, .nl-src-box { display: none !important; }
   body { background: white; color: black; }
   /* The house and the name sit in the first sheet's top right corner, level with the small
      line above the title, and take no room, so one-page sheets stay on one page. */

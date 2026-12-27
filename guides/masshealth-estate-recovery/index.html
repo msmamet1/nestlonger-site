@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a762f57ec1" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=8f0d9acfed" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -408,7 +408,7 @@
           <li>“We ask for a deferral.” Say who survives your parent.</li>
           <li>“We ask for a hardship waiver.” Name the heir and <a href="#waivers">the waiver</a>.</li>
         </ul>
-        <p>MassHealth’s FAQ gives the 60 days two ways: from the day you got the notice, and from the date on it. We count from the date on it, because it comes first. The dates are from <a href="https://www.mass.gov/doc/estate-recovery-frequently-asked-questions/download">MassHealth’s estate recovery FAQ</a>.<sup><a href="#src-1">[1]</a></sup> What you type stays on this page.</p>
+        <p>MassHealth’s FAQ gives the 60 days two ways: from the day you got the notice, and from the date on it. We count from the date on it, because it comes first. The dates are from <a href="https://www.mass.gov/doc/estate-recovery-frequently-asked-questions/download">MassHealth’s estate recovery FAQ</a>.<sup><a href="#src-1">[1]</a></sup> What you type stays in this tab until you close it.</p>
 
         <h2 id="call">Who to call</h2>
         <ul>
@@ -476,7 +476,7 @@
   </article>
 
   <script>
-    // Estate claim dates. Nothing typed here is stored or sent.
+    // Estate claim dates. Nothing typed here is sent; keep-typing.js keeps it in this tab.
     (function () {
       var $ = function (id) { return document.getElementById(id); };
       function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
@@ -622,6 +622,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {

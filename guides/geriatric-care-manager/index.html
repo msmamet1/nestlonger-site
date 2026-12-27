@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a762f57ec1" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=8f0d9acfed" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -484,7 +484,7 @@
           </div>
           <div class="nl-tl-paper" id="dl-paper"></div>
         </section>
-        <p>Care people call the first group “activities of daily living”, or ADLs, and the second “instrumental” ones, or IADLs. This isn’t a score, and it doesn’t decide what help your parent can get. The office or the care manager does their own assessment. What you tick stays on this page, so print it before you close it.</p>
+        <p>Care people call the first group “activities of daily living”, or ADLs, and the second “instrumental” ones, or IADLs. This isn’t a score, and it doesn’t decide what help your parent can get. The office or the care manager does their own assessment. What you tick stays in this tab, so print it before you close it.</p>
 
         <h2 id="towns">Who to call in your town</h2>
         <p>This is the Aging Services Access Point for each town we cover.<sup><a href="#src-4">[4]</a></sup> For any other Massachusetts town, call MassOptions at <a style="white-space:nowrap" href="tel:+18002434636">800-243-4636</a>.<sup><a href="#src-5">[5]</a></sup></p>
@@ -563,7 +563,7 @@
   </article>
 
   <script>
-    // Daily living checklist. Nothing ticked or typed here is stored or sent; the note goes in as text, never as markup.
+    // Daily living checklist. Nothing ticked or typed here is sent; keep-typing.js keeps it in this tab; the note goes in as text, never as markup.
     (function () {
       var GROUPS = [
         ['Getting through the day', ['Bathing or showering', 'Getting dressed', 'Using the toilet', 'Getting in and out of bed or a chair', 'Walking around the house', 'Eating', 'Taking medicines']],
@@ -744,6 +744,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {

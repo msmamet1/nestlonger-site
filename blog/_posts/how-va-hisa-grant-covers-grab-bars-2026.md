@@ -211,10 +211,10 @@ Use the limit you found above. If your parent has had HISA money before, it come
   <div class="nl-tl-answer" id="hl-answer" aria-live="polite"></div>
 </section>
 
-The VA sends [half of what it approves](https://www.law.cornell.edu/cfr/text/38/17.3130) up front if you ask, and the rest after the final bill. It can approve less than the quote. Ask the contractor before you sign: “Can the last payment wait until the VA pays?” What you type stays on this page.
+The VA sends [half of what it approves](https://www.law.cornell.edu/cfr/text/38/17.3130) up front if you ask, and the rest after the final bill. It can approve less than the quote. Ask the contractor before you sign: “Can the last payment wait until the VA pays?” What you type stays in this tab until you close it.
 
 <script>
-  // What HISA would leave to pay. Nothing typed here is stored or sent.
+  // What HISA would leave to pay. Nothing typed here is sent; keep-typing.js keeps it in this tab.
   (function () {
     var $ = function (id) { return document.getElementById(id); };
     function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
@@ -341,3 +341,5 @@ Say your father in Weymouth gets VA care and has a bad hip that is not service-c
 No. The Specially Adapted Housing and Special Home Adaptation grants are for [certain severe service-connected disabilities](https://www.va.gov/housing-assistance/disability-housing-grants/), such as the loss of use of more than one limb. Their maximums for fiscal year 2027 are [$133,042 and $26,654](https://www.va.gov/housing-assistance/disability-housing-grants/). A veteran can use HISA alongside one of them, but [not for the same work](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739).
 
 Not a veteran, or want to see everything at once? [Paying for it](../paying-for-it.html) lists the other programs.
+
+<script src="../assets/keep-typing.js?v=0" defer></script>

@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a762f57ec1" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=8f0d9acfed" />
 
   <style>
     .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
@@ -411,7 +411,7 @@
           </div>
           <div class="nl-tl-answer" id="rc-answer" aria-live="polite"></div>
         </section>
-        <p>The credit can’t be more than the tax they owe. With no tax due, there’s nothing to take it off. What you type stays on this page.</p>
+        <p>The credit can’t be more than the tax they owe. With no tax due, there’s nothing to take it off. What you type stays in this tab until you close it.</p>
 
         <h2 id="irs-figures">Ask the IRS to figure it</h2>
         <p>If the two limits don’t rule it out, you don’t have to do the sums. Check the box in Part I of Schedule R, and fill in Part II and lines 11 and 13 if they apply. Write “CFE” next to line 6d on Schedule 3, attach Schedule R, and the IRS works out the amount.<sup><a href="#src-1">[1]</a></sup></p>
@@ -474,7 +474,7 @@
   </article>
 
   <script>
-    // Schedule R check. Nothing typed here is stored or sent.
+    // Schedule R check. Nothing typed here is sent; keep-typing.js keeps it in this tab.
     (function () {
       // IRS, Instructions for Schedule R (Form 1040), 2026, read December 25, 2026. Update these together each year.
       // In menu order: income limit, untaxed benefits limit (also the starting amount), income line 15, who.
@@ -622,6 +622,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {

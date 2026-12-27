@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a762f57ec1" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=8f0d9acfed" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -389,7 +389,7 @@
           </div>
           <div class="nl-tl-answer" id="rg-answer" aria-live="polite"></div>
         </section>
-        <p>It counts all the money as borrowed on day one, at one rate. Money taken later grows for less time, and a rate that moves changes the answer. If the debt ends up bigger than the house, a federally insured loan <a href="https://www.consumerfinance.gov/ask-cfpb/with-a-reverse-mortgage-loan-can-my-heirs-keep-or-sell-my-home-after-i-die-en-242/">lets the family settle it by selling</a> for at least 95 percent of the appraised value.<sup><a href="#src-8">[8]</a></sup> What you type stays on this page.</p>
+        <p>It counts all the money as borrowed on day one, at one rate. Money taken later grows for less time, and a rate that moves changes the answer. If the debt ends up bigger than the house, a federally insured loan <a href="https://www.consumerfinance.gov/ask-cfpb/with-a-reverse-mortgage-loan-can-my-heirs-keep-or-sell-my-home-after-i-die-en-242/">lets the family settle it by selling</a> for at least 95 percent of the appraised value.<sup><a href="#src-8">[8]</a></sup> What you type stays in this tab until you close it.</p>
 
         <h2 id="weigh-first">What to weigh first</h2>
         <table>
@@ -482,7 +482,7 @@
   </article>
 
   <script>
-    // Reverse mortgage growth. Nothing typed here is stored or sent.
+    // Reverse mortgage growth. Nothing typed here is sent; keep-typing.js keeps it in this tab.
     (function () {
       var $ = function (id) { return document.getElementById(id); };
       function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
@@ -605,6 +605,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {

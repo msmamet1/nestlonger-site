@@ -40,6 +40,9 @@ This script does that one job and nothing else:
    mark opens a small box with the source's name, its read date and a link out,
    filled from the list already on the page.
 
+7. Script versions: assets/keep-typing.js, on pages with boxes to fill in, gets the ?v= of
+   its own bytes.
+
 It keeps each page's own path prefix ("" at the root, "../" one level down,
 "/" on 404.html, taken from the page's existing Grab bars link) and its
 indentation. Nothing else in the page is touched. It is retry-safe: a second run
@@ -53,6 +56,7 @@ tools/topics.json.
     python3 tools/sync-shared-links.py
 """
 
+import hashlib
 import html as html_lib
 import re
 import sys
@@ -91,6 +95,7 @@ SEARCH_SVG = (
     '<circle cx="7.5" cy="7.5" r="5.5"/><path d="M11.8 11.8 16.5 16.5"/></svg>'
 )
 
+VERSIONED = re.compile(r'(assets/(keep-typing\.js)\?v=)[0-9a-f]*')
 GRAB = re.compile(r'<a href="([^"]*?)grab-bars\.html"')
 NAV = re.compile(r'<nav class="nl-nav-links">.*?</nav>', re.S)
 NAV_CTA = re.compile(r'^[ \t]*<a href="[^"]*" class="nl-btn[^"]*">[^\n]*</a>\n', re.M)
@@ -495,6 +500,13 @@ def pages():
             yield path
 
 
+def fix_versions(html):
+    """The version after a shared script's name is made from the file, so a change reaches readers at once."""
+    def version(m):
+        return m.group(1) + hashlib.sha256((ROOT / "assets" / m.group(2)).read_bytes()).hexdigest()[:10]
+    return VERSIONED.sub(version, html)
+
+
 def main():
     changed = 0
     for path in pages():
@@ -506,7 +518,7 @@ def main():
             print(f"  skip (no Grab bars link): {path.relative_to(ROOT)}")
             continue
         page = path.relative_to(ROOT).as_posix()
-        new = fix_track(fix_marks(fix_sources(fix_end(fix_plan(fix_landmarks(fix_nav(fix_footer(html, page, prefix), page, prefix)), prefix), prefix))))
+        new = fix_versions(fix_track(fix_marks(fix_sources(fix_end(fix_plan(fix_landmarks(fix_nav(fix_footer(html, page, prefix), page, prefix)), prefix), prefix)))))
         if new != html:
             path.write_text(new, encoding="utf-8")
             changed += 1

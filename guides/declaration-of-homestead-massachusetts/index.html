@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a762f57ec1" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=8f0d9acfed" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -415,7 +415,7 @@
           </div>
           <div class="nl-tl-answer" id="hs-answer" aria-live="polite"></div>
         </section>
-        <p>The amount is a ceiling on what’s guarded, not a payment. A mortgage, a tax bill and some other debts <a href="#limits">still get through</a>. For a house in a trust, ask a lawyer how the shares count. What you type stays on this page.</p>
+        <p>The amount is a ceiling on what’s guarded, not a payment. A mortgage, a tax bill and some other debts <a href="#limits">still get through</a>. For a house in a trust, ask a lawyer how the shares count. What you type stays in this tab until you close it.</p>
 
         <h2 id="file">How to file</h2>
         <ol>
@@ -530,7 +530,7 @@
   </article>
 
   <script>
-    // Homestead amount. Nothing chosen here is stored or sent.
+    // Homestead amount. Nothing chosen here is sent; keep-typing.js keeps it in this tab.
     (function () {
       // M.G.L. c. 188 s. 1, "Automatic" and "Declared homestead exemption", read December 25, 2026.
       var AUTO = 125000, FULL = 1000000, MIXED = 250000;
@@ -661,6 +661,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {

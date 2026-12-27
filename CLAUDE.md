@@ -94,6 +94,8 @@ Specs live in `msmamet1/nestlonger` at `product/specs/`, written by Donny (`prod
 
 **The trail above each title** ("Care / Help at home") is written by `tools/build-trail.py` from the same list, with matching steps in the page's `BreadcrumbList` where it has one. The five starting pages and the pages on no shelf have none. A new page carries `<div class="nl-eyebrow"></div>` above its `<h1>` or nothing; the script puts the trail there. A "Read next" link can't be the page's own topic start, because the trail already links it. A print rule on a page names `.nl-trail`, not `.nl-eyebrow`.
 
+**Boxes to fill in.** A guide or tool with boxes loads `assets/keep-typing.js` (`defer`, just before `</body>`), which keeps what is typed in the tab's `sessionStorage` and puts it back after a reload, and says "What you type stays in this tab until you close it." `sync-shared-links.py` writes its `?v=`. A page's own script needs only to listen for `input` or `change`. The three pages that keep more (medicine list, important papers, coming home) use their own storage.
+
 **Read next and On this page.** `tools/build-read-next.py` writes the three "Read next" links at the end of every page from `tools/read-next.json`, and `tools/build-on-this-page.py` writes the jump list on long pages from `tools/on-this-page.json`; `build-sitemap.py` runs both. A new page needs an entry in the first file (released pages only as targets) and, when it is long, in the second. A block added to every page is hidden in the `@media print` rule of `assets/styles.css`, or it prints with every sheet.
 
 **The shared blocks are not byte-identical**, so blind find-and-replace across pages will corrupt them. Per-page variations to preserve:

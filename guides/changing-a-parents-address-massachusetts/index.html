@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a762f57ec1" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=8f0d9acfed" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -448,7 +448,7 @@
           </div>
         </section>
         <p>Write down who you spoke to and when. If a bill goes missing in March, that line is what you’ll want.</p>
-        <p>The three dates are from the <a href="https://www.usps.com/manage/forward.htm">Post Office</a>, <a href="https://www.mass.gov/how-to/report-changes-to-masshealth">MassHealth</a> and <a href="https://www.mass.gov/how-to/change-your-address-with-the-rmv">the RMV</a>.<sup><a href="#src-1">[1]</a></sup><sup class="nl-mark-next"><a href="#src-2">[2]</a></sup><sup class="nl-mark-next"><a href="#src-3">[3]</a></sup> What you type stays on this page.</p>
+        <p>The three dates are from the <a href="https://www.usps.com/manage/forward.htm">Post Office</a>, <a href="https://www.mass.gov/how-to/report-changes-to-masshealth">MassHealth</a> and <a href="https://www.mass.gov/how-to/change-your-address-with-the-rmv">the RMV</a>.<sup><a href="#src-1">[1]</a></sup><sup class="nl-mark-next"><a href="#src-2">[2]</a></sup><sup class="nl-mark-next"><a href="#src-3">[3]</a></sup> What you type stays in this tab until you close it.</p>
 
         <h2 id="not-forwarded">What the Post Office won’t forward</h2>
         <p>Forwarding is a safety net, and it has holes. For security, some senders don’t let their mail be forwarded:<sup><a href="#src-1">[1]</a></sup></p>
@@ -531,7 +531,7 @@
   </article>
 
   <script>
-    // Change of address checklist. Nothing typed here is stored or sent.
+    // Change of address checklist. Nothing typed here is sent; keep-typing.js keeps it in this tab.
     (function () {
       var $ = function (id) { return document.getElementById(id); };
       function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
@@ -672,6 +672,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {

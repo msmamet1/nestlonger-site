@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a762f57ec1" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=8f0d9acfed" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -402,7 +402,7 @@
           <li><strong>A small estate has a shorter way.</strong> With no house in it, and <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/Section3-1201">$25,000 or less besides a car</a>,<sup><a href="#src-7">[7]</a></sup> see <a href="../settling-a-small-estate/">how that works</a>.</li>
           <li><strong>Before you add a child’s name</strong> to a house or an account, read <a href="../putting-a-child-on-the-deed/">what it changes</a>.</li>
         </ul>
-        <p>This is general information, not legal advice. What you choose stays on this page.</p>
+        <p>This is general information, not legal advice. What you choose stays in this tab until you close it.</p>
 
         <h2 id="five-years">The 60 month look-back</h2>
         <p>If your parent asks MassHealth to pay for a nursing home, it looks back over what they gave away. For money or property put into an irrevocable trust that can never pay it back to them, the look-back is 60 months.<sup><a href="#src-2">[2]</a></sup> A transfer inside that time can mean a period when MassHealth won’t pay for the nursing home.<sup><a href="#src-2">[2]</a></sup> Here is <a href="../../paying-for-it.html#faq-what-is-the-masshealth-look-back-period">more on the look-back</a>.</p>
@@ -418,7 +418,7 @@
           <div class="nl-tl-answer" id="lb-answer" aria-live="polite"></div>
         </section>
         <p>The 60 months are <a href="https://www.mass.gov/doc/130-cmr-520000-masshealth-financial-eligibility-0/download">counted back from a day, not forward from the gift</a>.<sup><a href="#src-2">[2]</a></sup> It is the first day your parent is both living in a nursing home and has applied for MassHealth. So the month they apply can matter. Talk to an elder law attorney before anyone applies near the date.</p>
-        <p>This date is for a gift, or for an irrevocable trust that can never pay your parent back. MassHealth counts what is in a revocable trust however old the trust is.<sup><a href="#src-2">[2]</a></sup> Some transfers are allowed at any time,<sup><a href="#src-2">[2]</a></sup> and the lawyer will know which. What you type stays on this page.</p>
+        <p>This date is for a gift, or for an irrevocable trust that can never pay your parent back. MassHealth counts what is in a revocable trust however old the trust is.<sup><a href="#src-2">[2]</a></sup> Some transfers are allowed at any time,<sup><a href="#src-2">[2]</a></sup> and the lawyer will know which. What you type stays in this tab until you close it.</p>
 
         <h2 id="ask">Eight questions for the lawyer</h2>
         <ol>
@@ -511,7 +511,7 @@
   </article>
 
   <script>
-    // The day a gift is 60 months old. Nothing typed here is stored or sent.
+    // The day a gift is 60 months old. Nothing typed here is sent; keep-typing.js keeps it in this tab.
     (function () {
       var $ = function (id) { return document.getElementById(id); };
       function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
@@ -636,7 +636,7 @@
     })();
   </script>
   <script>
-    // Does one thing skip probate, by how it is owned. Nothing chosen here is stored or sent.
+    // Does one thing skip probate, by how it is owned. Nothing chosen here is sent; keep-typing.js keeps it in this tab.
     (function () {
       var $ = function (id) { return document.getElementById(id); }, card = $('sp'), out = $('sp-answer'), sent = false;
       var SKIP = 'It can skip probate.', EXPECT = 'Expect probate.';
@@ -700,6 +700,7 @@
       card.hidden = false;
     })();
   </script>
+  <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {

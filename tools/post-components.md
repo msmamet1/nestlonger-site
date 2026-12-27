@@ -8,7 +8,9 @@ block, markdown is not parsed unless the element carries `markdown="1"`. Styles 
 the POST COMPONENTS section of `assets/styles.css`; the small script that adds bars,
 the checklist count and the quick-check answer is at the end of
 `tools/blog-post.tmpl.html`. Every component reads correctly with JavaScript off,
-no third-party script is involved, nothing is stored and nothing is sent anywhere.
+no third-party script is involved, and the components save nothing and send nothing
+anywhere. (A post with boxes to type in adds `assets/keep-typing.js`, which keeps the
+words in the tab.)
 The only event is GA4 `post_component_use` (`post_slug`, `component`), fired the
 first time a reader uses a checklist or quick-check on a page. Every number in a
 component carries its source, the same as the body.

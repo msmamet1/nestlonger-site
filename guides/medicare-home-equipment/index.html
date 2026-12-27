@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a762f57ec1" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=8f0d9acfed" />
 
   <style>
     .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
@@ -450,7 +450,7 @@
           </div>
           <div class="nl-tl-answer" id="es-answer" aria-live="polite"></div>
         </section>
-        <p>The Part B deductible is <a href="https://www.medicare.gov/basics/costs/medicare-costs">$283 in 2026 and $292 in 2027</a>, once a year, across all Part B care.<sup><a href="#src-8">[8]</a></sup> <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --> A doctor’s visit in January may already have used it. This is Original Medicare only. If your parent has any other coverage, call the number on its card and ask. For a rental, the 20% comes with each month’s payment.<sup><a href="#src-3">[3]</a></sup> What you type stays on this page.</p>
+        <p>The Part B deductible is <a href="https://www.medicare.gov/basics/costs/medicare-costs">$283 in 2026 and $292 in 2027</a>, once a year, across all Part B care.<sup><a href="#src-8">[8]</a></sup> <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --> A doctor’s visit in January may already have used it. This is Original Medicare only. If your parent has any other coverage, call the number on its card and ask. For a rental, the 20% comes with each month’s payment.<sup><a href="#src-3">[3]</a></sup> What you type stays in this tab until you close it.</p>
         <h2 id="ask">Ask before you order</h2>
         <ol id="four-questions">
           <li>Has the doctor ordered it, for use at home?</li>
@@ -538,7 +538,7 @@
   </article>
 
   <script>
-    // The family’s part of an equipment bill. Nothing typed here is stored or sent.
+    // The family’s part of an equipment bill. Nothing typed here is sent; keep-typing.js keeps it in this tab.
     (function () {
       var $ = function (id) { return document.getElementById(id); };
       function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
@@ -667,6 +667,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {

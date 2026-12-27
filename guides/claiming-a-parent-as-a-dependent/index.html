@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a762f57ec1" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=8f0d9acfed" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -465,7 +465,7 @@
           </div>
           <div class="nl-tl-answer" id="ws-answer" aria-live="polite"></div>
         </section>
-        <p>This covers question 2 only. The other three still have to be yes. Keep the figures with your tax papers, and show them to whoever does your return. What you type stays on this page.</p>
+        <p>This covers question 2 only. The other three still have to be yes. Keep the figures with your tax papers, and show them to whoever does your return. What you type stays in this tab until you close it.</p>
 
         <h2 id="siblings">If you split the cost with brothers and sisters</h2>
         <p>If nobody paid more than half but together you did, one of you can claim your parent. The IRS calls it a multiple support agreement.<sup><a href="#src-3">[3]</a></sup></p>
@@ -555,7 +555,7 @@
 
   <script>
     // Who paid more than half. IRS Publication 501, Worksheet 2, read December 25, 2026.
-    // Nothing typed here is stored or sent.
+    // Nothing typed here is sent; keep-typing.js keeps it in this tab.
     (function () {
       var $ = function (id) { return document.getElementById(id); };
       function el(tag, cls, text) {
@@ -710,6 +710,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {

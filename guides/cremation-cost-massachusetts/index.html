@@ -22,7 +22,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a762f57ec1" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=8f0d9acfed" />
 
   <style>
     .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
@@ -457,7 +457,7 @@
           <li>You can buy the casket or urn somewhere else. They <a href="https://consumer.ftc.gov/articles/funeral-costs-pricing-checklist">can’t refuse it, or charge you for it</a>.</li>
           <li>No one may tell you that a direct cremation needs a casket.</li>
         </ul>
-        <p>What you type stays on this page. Print it, and take it with you.</p>
+        <p>What you type stays in this tab until you close it. Print it, and take it with you.</p>
 
         <h2 id="signed">What has to be signed, and how long it takes</h2>
         <ul>
@@ -579,7 +579,7 @@
   <script src="../../assets/print-sheets.js?v=4b63049f1e"></script>
 
   <script>
-    // Price sheet for three funeral homes. Nothing typed here is stored or sent; names go in as text, never as markup.
+    // Price sheet for three funeral homes. Nothing typed here is sent; keep-typing.js keeps it in this tab; names go in as text, never as markup.
     (function () {
       // [line, name inside a sentence, the choices it shows for (empty is all), help]
       var LINES = [
@@ -805,6 +805,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {

@@ -31,7 +31,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=a762f57ec1" />
+  <link rel="stylesheet" href="../assets/styles.css?v=8f0d9acfed" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -515,9 +515,9 @@
   <div class="nl-tl-answer" id="hl-answer" aria-live="polite"></div>
 </section>
 
-<p>The VA sends <a href="https://www.law.cornell.edu/cfr/text/38/17.3130">half of what it approves</a> up front if you ask, and the rest after the final bill. It can approve less than the quote. Ask the contractor before you sign: “Can the last payment wait until the VA pays?” What you type stays on this page.</p>
+<p>The VA sends <a href="https://www.law.cornell.edu/cfr/text/38/17.3130">half of what it approves</a> up front if you ask, and the rest after the final bill. It can approve less than the quote. Ask the contractor before you sign: “Can the last payment wait until the VA pays?” What you type stays in this tab until you close it.</p>
 <script>
-  // What HISA would leave to pay. Nothing typed here is stored or sent.
+  // What HISA would leave to pay. Nothing typed here is sent; keep-typing.js keeps it in this tab.
   (function () {
     var $ = function (id) { return document.getElementById(id); };
     function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
@@ -632,6 +632,7 @@
 <h2 id="bigger-grants">Is this the same as the bigger VA housing grants?</h2>
 <p>No. The Specially Adapted Housing and Special Home Adaptation grants are for <a href="https://www.va.gov/housing-assistance/disability-housing-grants/">certain severe service-connected disabilities</a>, such as the loss of use of more than one limb. Their maximums for fiscal year 2027 are <a href="https://www.va.gov/housing-assistance/disability-housing-grants/">$133,042 and $26,654</a>. A veteran can use HISA alongside one of them, but <a href="https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739">not for the same work</a>.</p>
 <p>Not a veteran, or want to see everything at once? <a href="../paying-for-it.html?from=how-va-hisa-grant-covers-grab-bars-2026">Paying for it</a> lists the other programs.</p>
+<script src="../assets/keep-typing.js?v=f079c3bbad" defer></script>
       </div>
       <section class="nl-post-faq">
         <h2>Common questions</h2>
@@ -819,8 +820,8 @@
   </script>
   <script>
     // Post components (tools/post-components.md). Each one is plain HTML that
-    // reads correctly with JavaScript off; this only adds to it. Nothing is
-    // stored and nothing is sent, except a GA4 post_component_use event the
+    // reads correctly with JavaScript off; this only adds to it. It
+    // saves nothing and sends nothing, except a GA4 post_component_use event the
     // first time a reader uses a checklist or a quick-check on this page.
     (function () {
       var used = {};

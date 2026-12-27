@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a762f57ec1" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=8f0d9acfed" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -372,7 +372,7 @@
             <input class="nl-input" type="text" inputmode="decimal" autocomplete="off" id="nl-hc-price" value="40" />
           </div>
           <output id="nl-hc-result" for="nl-hc-hours nl-hc-price" aria-live="polite"></output>
-          <p class="nl-est-note">An estimate, not a quote. It starts at the $40 median for 2025.<sup><a href="#src-1">[1]</a></sup> Change the price to the one an agency gives you. Nothing you type is saved or sent.</p><!-- claim-ok: CareScout 2025 Massachusetts median, or our own arithmetic on it, labeled and sourced -->
+          <p class="nl-est-note">An estimate, not a quote. It starts at the $40 median for 2025.<sup><a href="#src-1">[1]</a></sup> Change the price to the one an agency gives you. Nothing you type is sent. It stays in this tab until you close it.</p><!-- claim-ok: CareScout 2025 Massachusetts median, or our own arithmetic on it, labeled and sourced -->
         </form>
         <!-- Same price and sums as #hours on guides/dementia-care-at-home/: change both together. -->
         <table class="nl-eq-stack" id="sums">
@@ -647,6 +647,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {

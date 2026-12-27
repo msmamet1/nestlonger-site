@@ -19,7 +19,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=a762f57ec1" />
+  <link rel="stylesheet" href="../assets/styles.css?v=8f0d9acfed" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -465,7 +465,7 @@
           </div>
           <div class="nl-tl-answer" id="dc-answer" aria-live="polite"></div>
         </section>
-        <p>If it’s over, you can say: “The state’s limit is a third. Can you change the contract before we sign?” Ask for the special-order cost in writing, with what is being ordered. What you type stays on this page.</p>
+        <p>If it’s over, you can say: “The state’s limit is a third. Can you change the contract before we sign?” Ask for the special-order cost in writing, with what is being ordered. What you type stays in this tab until you close it.</p>
 
         <h2 id="wrong">If something goes wrong</h2>
         <ul>
@@ -550,7 +550,7 @@
     </div>
   </article>
   <script>
-    // Deposit check. Nothing typed here is stored or sent.
+    // Deposit check. Nothing typed here is sent; keep-typing.js keeps it in this tab.
     (function () {
       var $ = function (id) { return document.getElementById(id); };
       function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
@@ -673,6 +673,7 @@
     })();
   </script>
   <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
+  <script src="../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {
