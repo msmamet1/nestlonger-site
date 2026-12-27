@@ -44,7 +44,7 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-27",
       "@id": "https://www.nestlonger.com/guides/changing-a-parents-address-massachusetts/#webpage",
       "url": "https://www.nestlonger.com/guides/changing-a-parents-address-massachusetts/",
       "name": "How to change a parent’s address in Massachusetts",
@@ -124,6 +124,12 @@
       .nl-sheet-table thead th:first-child { width: 36%; }
       .nl-post-body .nl-sheet .nl-sheet-end { margin: 5pt 0 0; font-size: 8pt; }
     }
+    .nl-row-a .nl-fill { margin: 16px 0; }
+    .nl-fill .nl-pair, .nl-fill .nl-three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 7.5em); gap: 0 12px; align-items: end; }
+    .nl-fill .nl-pair.is-even { grid-template-columns: repeat(auto-fit, minmax(min(8.5em, 100%), 1fr)); }
+    .nl-fill .nl-three { grid-template-columns: minmax(0, 1fr) minmax(0, 4.2em) minmax(0, 6em); }
+    @media (max-width: 22em) { .nl-fill .nl-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nl-fill .nl-three > :first-child { grid-column: 1 / -1; } }
+    .nl-fill .nl-fill-h { margin: 16px 0 4px; }
   </style>
 </head>
 <body id="top">
@@ -464,6 +470,43 @@
         </ul>
         <p>Those senders need the new address from you. Newspapers, newsletters and magazines follow for 60 days, then stop.<sup><a href="#src-1">[1]</a></sup></p>
 
+        <h2 id="irs">The IRS takes 4 to 6 weeks: Form 8822</h2>
+        <p>Form 8822 tells the IRS where to send letters about your parent’s own tax returns. It is one page to fill in, and the IRS says a change takes 4 to 6 weeks.<sup><a href="#src-8">[8]</a></sup></p>
+<div class="nl-rows">
+<details class="nl-row" id="irs-form">
+<summary><span><h3 class="nl-row-q">Fill in the IRS form here</h3> <span class="nl-row-line">Form 8822, one page to print and sign</span></span></summary>
+<div class="nl-row-a">
+<div class="nl-fill" data-fill="../../assets/forms/irs-8822.json" role="group" aria-label="IRS Form 8822" hidden>
+<p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
+<div class="nl-field"><label class="nl-label" for="ir-name">Your parent’s full name</label><input class="nl-input" id="ir-name" data-word="ir-name" type="text" autocomplete="off"></div>
+<div class="nl-field"><label class="nl-label" for="ir-apart">Did they file the last return with a husband or wife, and now live apart from them?</label><select class="nl-select" id="ir-apart" data-word="ir-apart" autocomplete="off"><option value="">Choose one</option><option value="no">No</option><option value="yes">Yes</option></select></div>
+<div data-fill-when="ir-apart=,no"><div class="nl-field"><label class="nl-label" for="ir-spouse">Husband or wife, if they file together</label><input class="nl-input" id="ir-spouse" data-word="ir-spouse" type="text" autocomplete="off"></div></div>
+<div class="nl-field"><label class="nl-label" for="ir-old">Old street, city, state and ZIP</label><input class="nl-input" id="ir-old" data-word="ir-old" type="text" autocomplete="off"></div>
+<div class="nl-field"><label class="nl-label" for="ir-where">Was the old address in Massachusetts?</label><select class="nl-select" id="ir-where" data-word="ir-where" autocomplete="off"><option value="">Choose one</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+<div class="nl-field"><label class="nl-label" for="ir-new">New street, city, state and ZIP</label><input class="nl-input" id="ir-new" data-word="ir-new" type="text" autocomplete="off"></div>
+<div class="nl-field"><label class="nl-label" for="ir-care">Mail in someone’s care? Their name</label><input class="nl-input" id="ir-care" data-word="ir-care" type="text" autocomplete="off"></div>
+<div class="nl-field"><label class="nl-label" for="ir-phone">Daytime phone</label><input class="nl-input" id="ir-phone" data-word="ir-phone" type="tel" autocomplete="off"></div>
+<p class="nl-fill-note">This marks your parent’s own tax returns. The box for gift and estate returns stays empty.</p>
+<button type="button" class="nl-btn nl-btn-primary" data-fill-make>Make the form (PDF)</button>
+<p class="nl-start-err" role="alert"></p>
+<div class="nl-fill-ready" data-fill-ready tabindex="-1" role="region" aria-labelledby="ir-ready-h" hidden>
+<h4 class="nl-row-h" id="ir-ready-h">Your form is ready</h4>
+<div class="nl-send-row"><a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a><button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button><a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a></div>
+<ol>
+<li><strong>Add by pen:</strong> each Social Security number.</li>
+<li><strong>Your parent signs and dates it.</strong> A husband or wife named on the form signs too.</li>
+<li><strong>Signing for them?</strong> The form says to attach a copy of the power of attorney.</li>
+<li data-fill-when="ir-where=yes" hidden><strong>Mail it to</strong> Department of the Treasury, Internal Revenue Service, Kansas City, MO 64999-0023.</li>
+<li data-fill-when="ir-where=,no" hidden><strong>Mail it</strong> to the address for the old state. <a href="https://www.irs.gov/pub/irs-pdf/f8822.pdf#page=2">Page two of the form lists them</a>.</li>
+</ol>
+<p>This isn’t legal advice. We put your words on the IRS’s form. We don’t check them.</p>
+</div>
+</div>
+<p class="nl-post-note"><a href="https://www.irs.gov/pub/irs-pdf/f8822.pdf">Open the blank form on irs.gov (PDF)</a>. Two pages, dated February 2021. Read December 27, 2026.</p>
+</div>
+</details>
+</div>
+
         <h2 id="for-them">Doing it for them? Sit together for the calls</h2>
         <p><strong>Sit down together if you can.</strong> With your parent beside you, each call goes faster: they say who they are and that you may speak. On your own, each office has its own rule.</p>
         <ul>
@@ -519,9 +562,9 @@
       <!-- /nl-read-next -->
       <div class="nl-post-sources">
         <h2>Sources</h2>
-        <p class="nl-post-meta nl-checked">Sources last checked December 25, 2026.</p>
+        <p class="nl-post-meta nl-checked">Sources last checked between December 25 and December 27, 2026.</p>
         <details class="nl-steps-fold">
-          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the 7 sources</span><span class="nl-steps-fold-hide">Hide the 7 sources</span></summary>
+          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the 8 sources</span><span class="nl-steps-fold-hide">Hide the 8 sources</span></summary>
         <ol>
           <li id="src-1"><a href="https://www.usps.com/manage/forward.htm">U.S. Postal Service, "Standard Forward Mail &amp; Change of Address", usps.com</a>, read December 25, 2026.</li>
           <li id="src-2"><a href="https://www.mass.gov/how-to/report-changes-to-masshealth">MassHealth, "Report changes to MassHealth", mass.gov</a>, read December 25, 2026.</li>
@@ -530,6 +573,7 @@
           <li id="src-5"><a href="https://www.medicare.gov/basics/change-address">Medicare, "How do I change my address with Medicare?", medicare.gov</a>, read December 25, 2026.</li>
           <li id="src-6"><a href="https://www.mass.gov/lists/authorized-representative-designation-form">MassHealth, "Authorized Representative Designation Form", mass.gov</a>, read December 25, 2026.</li>
           <li id="src-7"><a href="https://www.mass.gov/guides/motor-vehicle-excise">Department of Revenue, "Motor Vehicle Excise", mass.gov</a>, read December 25, 2026.</li>
+          <li id="src-8"><a href="https://www.irs.gov/pub/irs-pdf/f8822.pdf">Internal Revenue Service, "Form 8822, Change of Address" (PDF, February 2021), irs.gov</a>, read December 27, 2026.</li>
         </ol>
         </details>
       </div>
@@ -678,6 +722,8 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
+  <script defer src="../../assets/fill-form.js?v=3d3e1c594e"></script>
   <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).

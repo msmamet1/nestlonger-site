@@ -1,0 +1,23 @@
+{
+  "about": "Where each box's words go on the form; assets/fill-form.js says how to read it. The mark for individual tax returns is always set; the one for gift and estate returns never is. Both Social Security numbers, the signatures and their dates are left for a pen.",
+  "form": "irs-8822",
+  "file": "irs-8822.pdf",
+  "saveAs": "irs-form-8822.pdf",
+  "source": "https://www.irs.gov/pub/irs-pdf/f8822.pdf",
+  "read": "2026-12-27",
+  "need": [
+    {"box": "ir-name", "say": "Type your parent’s name first."},
+    {"box": "ir-old", "say": "Type the old address."},
+    {"box": "ir-new", "say": "Type the new address."}
+  ],
+  "differ": [],
+  "words": [
+    {"text": "yes", "field": "topmostSubform[0].Page1[0].c1_1[0]", "choose": {"yes": "tick"}},
+    {"from": "ir-apart", "field": "topmostSubform[0].Page1[0].c1_2[0]", "choose": {"yes": "tick"}},
+    {"from": "ir-name", "field": "topmostSubform[0].Page1[0].f1_3[0]"},
+    {"from": "ir-spouse", "field": "topmostSubform[0].Page1[0].f1_5[0]", "when": {"box": "ir-apart", "is": ["", "no"]}},
+    {"from": "ir-old", "field": "topmostSubform[0].Page1[0].f1_9[0]"},
+    {"from": "ir-new", "lead": {"box": "ir-care", "say": "C/O "}, "field": "topmostSubform[0].Page1[0].f1_17[0]"},
+    {"from": "ir-phone", "field": "topmostSubform[0].Page1[0].f1_21[0]"}
+  ]
+}

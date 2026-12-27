@@ -26,6 +26,10 @@
 // data-fill="assets/forms/{which}.json" takes the form's name from the box called "which", for a
 // question that picks between two forms.
 //
+// "text" is a fixed word instead of a box. "lead" puts words before the rest when its box is filled.
+// "choose" with a spot in place of a field writes the mark there. A long answer in one of the
+// agency's tall boxes runs over several lines.
+//
 // The box is hidden until this runs, so with JavaScript off the link to the blank form is what
 // shows. The page also loads assets/keep-typing.js, after this file. The PDF library, the places
 // file and the form are fetched only when the button is pressed. GA4 gets form_made with the
@@ -116,7 +120,9 @@
 
     // The words for one place: one box, or several joined.
     function words(place) {
+      if (place.text) return place.text;
       var text = [].concat(place.from).map(typed).filter(Boolean).join(place.between || ' ');
+      if (text && place.lead && typed(place.lead.box)) text = place.lead.say + typed(place.lead.box) + ', ' + text;
       if (!place.as || !text) return text;
       if (place.as === 'initials') {
         var names = text.split(' ');
@@ -149,7 +155,7 @@
 
     // Those words, set as large as fits: {size, lines}.
     function fit(font, place) {
-      var name = [].concat(place.from)[0], text = words(place), several = Array.isArray(place.y), rows = several ? place.y.length : 1;
+      var name = [].concat(place.from)[0], text = words(place), rows = place.rows || (Array.isArray(place.y) ? place.y.length : 1), several = rows > 1;
       if (!several) text = text.replace(/\s+/g, ' ');
       Array.from(text.replace(/\s/g, '')).forEach(function (c) {
         try { font.encodeText(c); } catch (e) {
@@ -184,9 +190,13 @@
         return;
       }
       if (place.tick) { tick(field); return; }
-      var width = field.acroField.getWidgets()[0].getRectangle().width - 4;
-      var set = fit(font, { from: place.from, between: place.between, as: place.as, width: width, letters: field.getMaxLength() });
-      var line = set.lines.join('');
+      var room = field.acroField.getWidgets()[0].getRectangle(), width = room.width - 4, own = {};
+      for (var k in place) own[k] = place[k];
+      own.width = width;
+      own.letters = field.getMaxLength();
+      own.rows = field.isMultiline() ? Math.max(1, Math.floor((room.height - 4) / (BIG * 1.2))) : 1;
+      var set = fit(font, own);
+      var line = set.lines.join('\n');
       if (place.at) { // each name under its own label, with spaces between
         line = '';
         place.from.forEach(function (name, i) {
@@ -220,6 +230,11 @@
           places.forEach(function (place) {
             if (!used(place) || !words(place) || (place['with'] && !typed(place['with']))) return;
             if (place.field) { fill(L, doc.getForm(), font, place); return; }
+            if (place.choose) {
+              var mark = place.choose[words(place)];
+              if (mark) pages[place.page - 1].drawText(mark, { x: place.x, y: place.y, size: BIG, font: font, color: ink });
+              return;
+            }
             var set = fit(font, place), ys = [].concat(place.y);
             set.lines.forEach(function (line, i) {
               pages[place.page - 1].drawText(line, { x: place.x, y: ys[i], size: set.size, font: font, color: ink });
@@ -275,7 +290,7 @@
       var turn = edits, folder = where.replace(/[^/]*$/, ''), form;
       get(where.replace(/\{(.+)\}/, function (all, name) { return typed(name); }), 'json').then(function (f) {
         form = f;
-        form.words.concat(form.front ? form.front.words : []).forEach(function (w) { [].concat(w.from).forEach(function (n) { uses[n] = true; }); });
+        form.words.concat(form.front ? form.front.words : []).forEach(function (w) { [].concat(w.from || [], w.when ? w.when.box : [], w.lead ? w.lead.box : []).forEach(function (n) { uses[n] = true; }); });
         check(form);
         return Promise.all([lib(), get(folder + form.file, 'arrayBuffer'), form.front && get(folder + form.front.file, 'arrayBuffer')]);
       }).then(function (got) { return build(got[0], form, got[1], got[2]); }).then(function (bytes) {

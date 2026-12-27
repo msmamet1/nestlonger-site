@@ -1,0 +1,33 @@
+{
+  "about": "Where each box's words go on the form; assets/fill-form.js says how to read it. The Medicare number, the contractor's name, the question on overpayment (for providers) and the date are left empty.",
+  "form": "medicare-appeal-20027",
+  "file": "medicare-appeal-20027.pdf",
+  "saveAs": "medicare-appeal.pdf",
+  "source": "https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms20027.pdf",
+  "read": "2026-12-27",
+  "need": [
+    {"box": "ap-parent", "say": "Type your parent’s name first."},
+    {"box": "ap-what", "say": "Type what Medicare turned down."},
+    {"box": "ap-why", "say": "Say why you don’t agree."},
+    {"box": "ap-who", "say": "Choose who is appealing."}
+  ],
+  "differ": [],
+  "words": [
+    {"from": "ap-parent", "field": "Beneficiary's name"},
+    {"from": "ap-what", "field": "Item or service you wish to appeal"},
+    {"from": "ap-when", "field": "Date the service or item was received", "as": "date"},
+    {"from": "ap-notice", "field": "Date of the initial determination notice", "as": "date"},
+    {"from": "ap-late", "field": "Reason for late filing"},
+    {"from": "ap-why", "field": "I do not agree with the determination decision on my claim"},
+    {"from": "ap-more", "field": "Additional information Medicare should consider"},
+    {"from": "ap-papers", "field": "Evidence to submit", "choose": {"yes": "I have evidence to submit", "no": "I do not have evidence to submit"}},
+    {"from": "ap-who", "field": "Person appealing", "choose": {"self": "Person appealing - Beneficiary", "rep": "Person appealing - Representative"}},
+    {"from": "ap-parent", "field": "Name of person appealing", "when": {"box": "ap-who", "is": ["self"]}},
+    {"from": "ap-name", "field": "Name of person appealing", "when": {"box": "ap-who", "is": ["rep"]}},
+    {"from": "ap-street", "field": "Street address of person appealing"},
+    {"from": "ap-city", "field": "City"},
+    {"from": "ap-state", "field": "State"},
+    {"from": "ap-zip", "field": "Zip code"},
+    {"from": "ap-phone", "field": "Telephone number of person appealing (include area code)"}
+  ]
+}

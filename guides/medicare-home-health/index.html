@@ -39,6 +39,12 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td[data-l]::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-row-a .nl-fill { margin: 16px 0; }
+    .nl-fill .nl-pair, .nl-fill .nl-three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 7.5em); gap: 0 12px; align-items: end; }
+    .nl-fill .nl-pair.is-even { grid-template-columns: repeat(auto-fit, minmax(min(8.5em, 100%), 1fr)); }
+    .nl-fill .nl-three { grid-template-columns: minmax(0, 1fr) minmax(0, 4.2em) minmax(0, 6em); }
+    @media (max-width: 22em) { .nl-fill .nl-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nl-fill .nl-three > :first-child { grid-column: 1 / -1; } }
+    .nl-fill .nl-fill-h { margin: 16px 0 4px; }
   </style>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
@@ -56,7 +62,7 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-27",
       "@id": "https://www.nestlonger.com/guides/medicare-home-health/#webpage",
       "url": "https://www.nestlonger.com/guides/medicare-home-health/",
       "name": "Does Medicare pay for home health care? Hours, conditions and costs",
@@ -415,6 +421,49 @@
         <p>Nothing for covered home health services. For medical equipment, 20% of the Medicare-approved amount after the Part B deductible.<sup><a href="#src-1">[1]</a></sup> <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --></p>
         <h2 id="notice">If the agency says Medicare won’t pay</h2>
         <p>Before care starts, the agency should tell you what Medicare will pay and what it won’t, out loud and in writing. For anything Medicare doesn’t cover, it should give you a notice first, called an Advance Beneficiary Notice.<sup><a href="#src-1">[1]</a></sup> Read it before you sign. It says what you would owe. <!-- claim-ok: Medicare and VA guides exception, decisions 2026-12-23 --></p>
+        <h2 id="appeal">Medicare turned down a claim? You can appeal</h2>
+        <p>The first appeal is one page, in writing.<sup><a href="#src-7">[7]</a></sup> It’s for Original Medicare only. If the denial letter came from a private plan, follow that letter instead.</p>
+        <p><strong>Your notice prints a date in a box.</strong> Medicare must have your appeal by that day.<sup><a href="#src-6">[6]</a></sup></p>
+<div class="nl-rows">
+<details class="nl-row" id="appeal-form">
+<summary><span><h3 class="nl-row-q">Fill in the appeal here</h3> <span class="nl-row-line">Form CMS-20027, one page to print and mail</span></span></summary>
+<div class="nl-row-a">
+<div class="nl-fill" data-fill="../../assets/forms/medicare-appeal-20027.json" role="group" aria-label="Medicare appeal form" hidden>
+<p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
+<div class="nl-field"><label class="nl-label" for="ap-parent">Your parent’s full name</label><input class="nl-input" id="ap-parent" data-word="ap-parent" type="text" autocomplete="off"></div>
+<div class="nl-field"><label class="nl-label" for="ap-what">What was turned down</label><input class="nl-input" id="ap-what" data-word="ap-what" type="text" autocomplete="off"></div>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="ap-when">Date of the visit or item</label><input class="nl-input" id="ap-when" data-word="ap-when" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/2026"></div><div class="nl-field"><label class="nl-label" for="ap-notice">Date on the notice</label><input class="nl-input" id="ap-notice" data-word="ap-notice" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/2026"></div></div>
+<p class="nl-fill-note" id="ap-by" aria-live="polite"></p>
+<div id="ap-late-f" hidden><div class="nl-field"><label class="nl-label" for="ap-late">Why it is late</label><textarea class="nl-input" id="ap-late" data-word="ap-late" rows="3" autocomplete="off"></textarea></div></div>
+<div class="nl-field"><label class="nl-label" for="ap-why">Why you don’t agree</label><textarea class="nl-input" id="ap-why" data-word="ap-why" rows="3" autocomplete="off"></textarea></div>
+<div class="nl-field"><label class="nl-label" for="ap-more">Anything else Medicare should know (optional)</label><textarea class="nl-input" id="ap-more" data-word="ap-more" rows="2" autocomplete="off"></textarea></div>
+<div class="nl-field"><label class="nl-label" for="ap-papers">Are you sending papers with it?</label><select class="nl-select" id="ap-papers" data-word="ap-papers" autocomplete="off"><option value="">Leave for a pen</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+<div class="nl-field"><label class="nl-label" for="ap-who">Who is appealing?</label><select class="nl-select" id="ap-who" data-word="ap-who" autocomplete="off"><option value="">Choose one</option><option value="self">My parent</option><option value="rep">Someone who speaks for them</option></select></div>
+<p class="nl-fill-note" data-fill-when="ap-who=rep" hidden>Anyone but your parent needs to be named first, on <a href="https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms1696.pdf">Form CMS-1696</a>.</p>
+<div class="nl-field" data-fill-when="ap-who=rep" hidden><label class="nl-label" for="ap-name">Name of the person appealing</label><input class="nl-input" id="ap-name" data-word="ap-name" type="text" autocomplete="off"></div>
+<div class="nl-field"><label class="nl-label" for="ap-street">Their street</label><input class="nl-input" id="ap-street" data-word="ap-street" type="text" autocomplete="off"></div>
+<div class="nl-three"><div class="nl-field"><label class="nl-label" for="ap-city">City or town</label><input class="nl-input" id="ap-city" data-word="ap-city" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="ap-state">State</label><input class="nl-input" id="ap-state" data-word="ap-state" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="ap-zip">ZIP</label><input class="nl-input" id="ap-zip" data-word="ap-zip" type="text" autocomplete="off" inputmode="numeric"></div></div>
+<div class="nl-field"><label class="nl-label" for="ap-phone">Their phone</label><input class="nl-input" id="ap-phone" data-word="ap-phone" type="tel" autocomplete="off"></div>
+<p class="nl-fill-note">The question on overpayment is for providers. We leave it empty.</p>
+<button type="button" class="nl-btn nl-btn-primary" data-fill-make>Make the form (PDF)</button>
+<p class="nl-start-err" role="alert"></p>
+<div class="nl-fill-ready" data-fill-ready tabindex="-1" role="region" aria-labelledby="ap-ready-h" hidden>
+<h4 class="nl-row-h" id="ap-ready-h">Your form is ready</h4>
+<div class="nl-send-row"><a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a><button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button><a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a></div>
+<ol>
+<li><strong>Add by pen:</strong> your parent’s Medicare number.</li>
+<li><strong>Put a copy of the notice with it,</strong> and any papers you have.</li>
+<li><strong>Mail it to the address on the notice.</strong> On a Medicare Summary Notice, that is on the last page, with the appeal steps.</li>
+<li><strong>Keep a copy</strong> of everything you send.</li>
+</ol>
+<p>This isn’t legal advice. We put your words on Medicare’s form. We don’t check them.</p>
+</div>
+</div>
+<p class="nl-post-note"><a href="https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms20027.pdf">Open the blank form on cms.gov (PDF)</a>. One page, dated January 2020. Read December 27, 2026.</p>
+</div>
+</details>
+</div>
+
         <h2 id="who-comes">Who comes, and who is in charge</h2>
         <p>These are the federal rules for a Medicare-certified agency.</p>
         <table class="nl-eq-stack" id="who-comes-table">
@@ -492,15 +541,17 @@
       <!-- /nl-read-next -->
       <div class="nl-post-sources">
         <h2>Sources</h2>
-        <p class="nl-post-meta nl-checked">Sources last checked between December 24 and December 25, 2026.</p>
+        <p class="nl-post-meta nl-checked">Sources last checked between December 24 and December 27, 2026.</p>
         <details class="nl-steps-fold">
-          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the 5 sources</span><span class="nl-steps-fold-hide">Hide the 5 sources</span></summary>
+          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the 7 sources</span><span class="nl-steps-fold-hide">Hide the 7 sources</span></summary>
         <ol>
           <li id="src-1"><a href="https://www.medicare.gov/coverage/home-health-services">Medicare, “Home health services,” medicare.gov</a>, read December 24, 2026.</li>
           <li id="src-2"><a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.80">Electronic Code of Federal Regulations, 42 CFR 484.80, home health aide services, ecfr.gov</a>, read December 25, 2026.</li>
           <li id="src-3"><a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-C/section-484.105">Electronic Code of Federal Regulations, 42 CFR 484.105, organization and administration of services, ecfr.gov</a>, read December 25, 2026.</li>
           <li id="src-4"><a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.60">Electronic Code of Federal Regulations, 42 CFR 484.60, care planning and the plan of care, ecfr.gov</a>, read December 25, 2026.</li>
           <li id="src-5"><a href="https://www.mass.gov/info-details/personal-and-home-care-aide-state-training-phcast">Executive Office of Aging &amp; Independence, “Personal and Home Care Aide State Training (PHCAST)”, mass.gov</a>, read December 25, 2026.</li>
+          <li id="src-6"><a href="https://www.medicare.gov/publications/sample-part-b-medicare-summary-notice-d1.pdf">Medicare, sample Medicare Summary Notice for Part B (PDF), medicare.gov</a>, read December 27, 2026.</li>
+          <li id="src-7"><a href="https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms20027.pdf">Centers for Medicare &amp; Medicaid Services, "Medicare Redetermination Request Form, 1st Level of Appeal", CMS-20027 (PDF, 01/20), cms.gov</a>, read December 27, 2026.</li>
         </ol>
         </details>
       </div>
@@ -583,6 +634,29 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script>
+    // The day the appeal should arrive by, from the date on the notice. Nothing typed here is sent.
+    (function () {
+      var notice = document.getElementById('ap-notice'), out = document.getElementById('ap-by'), late = document.getElementById('ap-late-f');
+      function show() {
+        var d = notice.value.trim().match(/^(\d{1,2})\D+(\d{1,2})\D+(\d{4})$/), day = d && new Date(+d[3], d[1] - 1, +d[2]);
+        var good = day && day.getMonth() === d[1] - 1 && day <= new Date();
+        out.textContent = ''; late.hidden = true;
+        if (!good) return;
+        day.setDate(day.getDate() + 120);
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        late.hidden = day >= today;
+        out.textContent = late.hidden
+          ? 'No date in a box on yours? It should arrive by ' + day.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '. Mail it at least a week before.'
+          : 'This may be late. Say why, and send it anyway.';
+      }
+      notice.addEventListener('input', show);
+      show();
+    })();
+  </script>
+  <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
+  <script defer src="../../assets/fill-form.js?v=3d3e1c594e"></script>
+  <script defer src="../../assets/keep-typing.js?v=f079c3bbad"></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {

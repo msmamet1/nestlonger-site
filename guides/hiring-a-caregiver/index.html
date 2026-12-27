@@ -113,6 +113,12 @@
     .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
     .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
     @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+    .nl-row-a .nl-fill { margin: 16px 0; }
+    .nl-fill .nl-pair, .nl-fill .nl-three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 7.5em); gap: 0 12px; align-items: end; }
+    .nl-fill .nl-pair.is-even { grid-template-columns: repeat(auto-fit, minmax(min(8.5em, 100%), 1fr)); }
+    .nl-fill .nl-three { grid-template-columns: minmax(0, 1fr) minmax(0, 4.2em) minmax(0, 6em); }
+    @media (max-width: 22em) { .nl-fill .nl-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nl-fill .nl-three > :first-child { grid-column: 1 / -1; } }
+    .nl-fill .nl-fill-h { margin: 16px 0 4px; }
   </style>
 </head>
 <body id="top">
@@ -443,11 +449,60 @@
         <h2 id="record-check" data-step="2">The state’s record check costs $0</h2>
         <p>Massachusetts lets an older or disabled person ask for the state criminal record of someone who would be their home health aide. The state’s fee table lists it at $0, and says requests “may take up to 10 business days to process.”<sup><a href="#src-2">[2]</a></sup></p>
         <ol>
-          <li><strong>Print the state’s form</strong>, the <a href="https://www.mass.gov/doc/home-health-aide-criminal-request-form/download">home health aide record request</a> (PDF).<sup><a href="#src-3">[3]</a></sup></li>
+          <li><strong>Get the state’s form.</strong> <a href="#record-form">Fill it in below</a>, or print the <a href="https://www.mass.gov/doc/home-health-aide-criminal-request-form/download">home health aide record request</a> (PDF).<sup><a href="#src-3">[3]</a></sup></li>
           <li><strong>Decide who signs as the requestor.</strong> It is your parent. A legal guardian, or someone with power of attorney to make decisions for them, can send it for them.<sup><a href="#src-3">[3]</a></sup> If you have neither, your parent signs. Here is <a href="../../paperwork.html#power-of-attorney">what a power of attorney does</a>.</li>
           <li><strong>Have the applicant sign it before a notary.</strong> Their signature says they know the check will be done.<sup><a href="#src-3">[3]</a></sup></li>
           <li><strong>Mail it</strong> to the Department of Criminal Justice Information Services, ATTN: CORI Unit, 200 Arlington Street, Suite 2200, Chelsea, MA 02150. Questions: <a style="white-space:nowrap" href="tel:+16176604640">617-660-4640</a>.<sup><a href="#src-3">[3]</a></sup></li>
         </ol>
+<div class="nl-rows">
+<details class="nl-row" id="record-form">
+<summary><span><h3 class="nl-row-q">Fill in the request here</h3> <span class="nl-row-line">The state’s form, five pages to print and mail</span></span></summary>
+<div class="nl-row-a">
+<p>Do this with the applicant there. They sign it in front of a notary.</p>
+<div class="nl-fill" data-fill="../../assets/forms/ma-home-health-aide-cori.json" role="group" aria-label="Home health aide record request" hidden>
+<p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
+<div class="nl-field"><label class="nl-label" for="rc-who">Who is asking?</label><select class="nl-select" id="rc-who" data-word="rc-who" autocomplete="off"><option value="">Choose one</option><option value="self">My parent, for themself</option><option value="for">Their guardian or power of attorney</option></select></div>
+<p class="nl-fill-note">Without a guardianship, or a power of attorney to make decisions for them, your parent is the one asking.</p>
+<h4 class="nl-row-h nl-fill-h">The person asking</h4>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="rc-first">First name</label><input class="nl-input" id="rc-first" data-word="rc-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="rc-middle">Middle initial</label><input class="nl-input" id="rc-middle" data-word="rc-middle" type="text" autocomplete="off" maxlength="1"></div></div>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="rc-last">Last name</label><input class="nl-input" id="rc-last" data-word="rc-last" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="rc-born">Date of birth</label><input class="nl-input" id="rc-born" data-word="rc-born" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/1942"></div></div>
+<div class="nl-field"><label class="nl-label" for="rc-phone">Phone</label><input class="nl-input" id="rc-phone" data-word="rc-phone" type="tel" autocomplete="off"></div>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="rc-street">Street, with number</label><input class="nl-input" id="rc-street" data-word="rc-street" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="rc-apt">Apt.</label><input class="nl-input" id="rc-apt" data-word="rc-apt" type="text" autocomplete="off"></div></div>
+<div class="nl-three"><div class="nl-field"><label class="nl-label" for="rc-city">City or town</label><input class="nl-input" id="rc-city" data-word="rc-city" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="rc-state">State</label><input class="nl-input" id="rc-state" data-word="rc-state" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="rc-zip">ZIP</label><input class="nl-input" id="rc-zip" data-word="rc-zip" type="text" autocomplete="off" inputmode="numeric"></div></div>
+<div data-fill-when="rc-who=for" hidden>
+<h4 class="nl-row-h nl-fill-h">The person they ask for</h4>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="rc-p-first">First name</label><input class="nl-input" id="rc-p-first" data-word="rc-p-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="rc-p-middle">Middle initial</label><input class="nl-input" id="rc-p-middle" data-word="rc-p-middle" type="text" autocomplete="off" maxlength="1"></div></div>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="rc-p-last">Last name</label><input class="nl-input" id="rc-p-last" data-word="rc-p-last" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="rc-p-born">Date of birth</label><input class="nl-input" id="rc-p-born" data-word="rc-p-born" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/1942"></div></div>
+<div class="nl-field"><label class="nl-label" for="rc-p-phone">Phone</label><input class="nl-input" id="rc-p-phone" data-word="rc-p-phone" type="tel" autocomplete="off"></div>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="rc-p-street">Street, with number</label><input class="nl-input" id="rc-p-street" data-word="rc-p-street" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="rc-p-apt">Apt.</label><input class="nl-input" id="rc-p-apt" data-word="rc-p-apt" type="text" autocomplete="off"></div></div>
+<div class="nl-three"><div class="nl-field"><label class="nl-label" for="rc-p-city">City or town</label><input class="nl-input" id="rc-p-city" data-word="rc-p-city" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="rc-p-state">State</label><input class="nl-input" id="rc-p-state" data-word="rc-p-state" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="rc-p-zip">ZIP</label><input class="nl-input" id="rc-p-zip" data-word="rc-p-zip" type="text" autocomplete="off" inputmode="numeric"></div></div>
+</div>
+<h4 class="nl-row-h nl-fill-h">The applicant</h4>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="rc-a-first">First name</label><input class="nl-input" id="rc-a-first" data-word="rc-a-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="rc-a-middle">Middle initial</label><input class="nl-input" id="rc-a-middle" data-word="rc-a-middle" type="text" autocomplete="off" maxlength="1"></div></div>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="rc-a-last">Last name</label><input class="nl-input" id="rc-a-last" data-word="rc-a-last" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="rc-a-born">Date of birth</label><input class="nl-input" id="rc-a-born" data-word="rc-a-born" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/1942"></div></div>
+<div class="nl-fill-more"><button type="button" class="nl-link-btn" data-fill-more="rc-more" aria-expanded="false" aria-controls="rc-more">Add other last names and parents’ names</button></div>
+<div class="nl-fill-part" id="rc-more" data-fill-part hidden>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="rc-a-was">Earlier last name</label><input class="nl-input" id="rc-a-was" data-word="rc-a-was" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="rc-a-was2">Another one</label><input class="nl-input" id="rc-a-was2" data-word="rc-a-was2" type="text" autocomplete="off"></div></div>
+<div class="nl-field"><label class="nl-label" for="rc-a-father">Father’s full name</label><input class="nl-input" id="rc-a-father" data-word="rc-a-father" type="text" autocomplete="off"></div>
+<div class="nl-field"><label class="nl-label" for="rc-a-mother">Mother’s full name</label><input class="nl-input" id="rc-a-mother" data-word="rc-a-mother" type="text" autocomplete="off"></div>
+</div>
+<button type="button" class="nl-btn nl-btn-primary" data-fill-make>Make the form (PDF)</button>
+<p class="nl-start-err" role="alert"></p>
+<div class="nl-fill-ready" data-fill-ready tabindex="-1" role="region" aria-labelledby="rc-ready-h" hidden>
+<h4 class="nl-row-h" id="rc-ready-h">Your form is ready</h4>
+<div class="nl-send-row"><a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a><button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button><a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a></div>
+<ol>
+<li><strong>Each person writes their own</strong> last six digits of their Social Security number. We fill in none of them.</li>
+<li><strong>The applicant signs page two</strong> in front of a notary, who fills in the part below.</li>
+<li><strong>Mail all five pages</strong> to the CORI Unit, at the address in the steps above. Questions: <a style="white-space:nowrap" href="tel:+16176604640">617-660-4640</a>.</li>
+</ol>
+<p>This isn’t legal advice. We put your words on the state’s form. We don’t check them.</p>
+</div>
+</div>
+<p class="nl-post-note"><a href="https://www.mass.gov/doc/home-health-aide-criminal-request-form/download">Open the blank form on mass.gov (PDF)</a>. Five pages. Read December 27, 2026.</p>
+</div>
+</details>
+</div>
         <p>It is a Massachusetts record, so it says nothing about other states. Keep the result to yourself: asking under false pretenses, or passing the record to someone who isn’t allowed to have it, is a crime.<sup><a href="#src-3">[3]</a></sup></p>
 
         <h2 id="agreement" data-step="3">A written agreement is required from 16 hours weekly</h2>
@@ -778,6 +833,8 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
+  <script defer src="../../assets/fill-form.js?v=3d3e1c594e"></script>
   <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
