@@ -364,8 +364,8 @@ img { display: block; max-width: 100%; }
   margin-bottom: var(--nl-space-s); }
 .nl-label-opt { color: var(--nl-mid); font-weight: 400; }
 .nl-input, .nl-select, .nl-textarea { width: 100%; font-family: var(--nl-font-sans); font-size: var(--nl-type-small); color: var(--nl-charcoal);
-  background: white; border: var(--nl-border-thin); border-radius: var(--nl-radius-m); padding: 12px var(--nl-space-m);
-  /* 12: keeps the box 48 tall */ transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+  background: white; border: var(--nl-border-thin); border-radius: var(--nl-radius-m); padding: 12px var(--nl-space-m); /* 12: keeps the box 48 tall */
+  transition: border-color 0.15s ease, box-shadow 0.15s ease; }
 .nl-textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
 .nl-select { appearance: none; cursor: pointer;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236B6860' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
@@ -777,11 +777,6 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-home-hero-inner { display: grid; }
 .nl-home-h1 { max-width: 20ch; margin-bottom: var(--nl-space-l); }
 .nl-home-lede { max-width: 560px; }
-.nl-hero-proof { display: flex; flex-wrap: wrap; gap: var(--nl-space-s) var(--nl-space-l); margin-top: var(--nl-space-xl);
-  padding-top: var(--nl-space-l); border-top: var(--nl-border-thin); list-style: none; }
-.nl-hero-proof li { display: inline-flex; align-items: center; gap: var(--nl-space-s); font-size: var(--nl-type-small); font-weight: 500;
-  color: var(--nl-charcoal); }
-.nl-hero-proof svg { width: 18px; height: 18px; color: var(--nl-sage); flex: none; }
 
 /* --- Four parts: icon cards --- */
 .nl-parts-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--nl-space-m); }
@@ -849,9 +844,6 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-footer-fine { display: flex; justify-content: space-between; gap: var(--nl-space-m); flex-wrap: wrap; }
 
 /* --- Product pages (piece 4): proof row, cards with chips, no photo grading --- */
-.nl-trust { background: transparent; border-top: none; border-bottom: var(--nl-border-thin); }
-.nl-trust .nl-hero-proof { max-width: var(--nl-content-max); margin: 0 auto; padding: var(--nl-space-m) var(--nl-page-pad); border-top: none;
-  justify-content: center; gap: var(--nl-space-s) var(--nl-space-xl); }
 .nl-ins-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--nl-space-m); }
 .nl-ins-card { padding: var(--nl-space-l) var(--nl-space-l); }
 .nl-ins-card .nl-icon { width: 40px; height: 40px; border-radius: var(--nl-radius-m); margin-bottom: var(--nl-space-m); }
@@ -859,7 +851,6 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-ins-name { margin-bottom: var(--nl-space-s); }
 
 @media (max-width: 880px) {
-  .nl-trust .nl-hero-proof { padding: var(--nl-space-m) var(--nl-page-pad); justify-content: flex-start; }
   .nl-ins-grid { grid-template-columns: 1fr; }
 }
 
@@ -1250,7 +1241,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
    Line drawings with measurements: /bathroom-measurements/ and the grab bar planner. */
 .nl-draw { margin: var(--nl-space-l) 0; max-width: 480px; }
 .nl-draw svg { display: block; width: 100%; height: auto; }
-.nl-draw text { font: 400 13px var(--nl-font-sans); fill: var(--nl-charcoal); }
+.nl-draw text { font: 400 13px var(--nl-font-sans); /* 13 of the drawing's own units, which grow with it */ fill: var(--nl-charcoal); }
 .nl-draw .nl-draw-name { font-weight: 600; }
 .nl-draw .nl-draw-num { font-weight: 600; fill: var(--nl-sage); }
 .nl-draw path, .nl-draw circle { fill: none; }

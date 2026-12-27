@@ -5,7 +5,8 @@ a page names a part that is there and never ends in index.html, and every page s
 which the menu and /guides/ are written from. No page may be dated after today in the
 sitemap (tools/page-dates.json), and every public page names a picture that is in
 the repo. An answer in a page's FAQPage data has the page's own words
-(tools/faq_words.py). It also names, without failing, each phone
+(tools/faq_words.py). A typed text size, color, corner, shadow or space, a pasted style
+block or a skipped heading level is one too (tools/style-lint.py). It also names, without failing, each phone
 number in page text that isn't a link (tools/phones.py links them), a day on which more than
 30 pages changed, a page whose shared picture isn't drawn yet, a live guide or post that
 fewer than three other pages link in their text (tools/build-page-links.py), a waiting one
@@ -39,6 +40,7 @@ import topics
 
 plain_check = importlib.import_module('plain-check')
 page_links = importlib.import_module('build-page-links')
+style_lint = importlib.import_module('style-lint')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {'.git', '.github', 'tools', 'worker', 'node_modules'}
@@ -167,6 +169,7 @@ def main():
     problems += topics.problems()
     ahead, many = page_dates.problems()
     problems += ahead
+    problems += style_lint.problems(texts)
     for p in problems:
         print(p)
     for u in unlinked:
@@ -179,6 +182,9 @@ def main():
         print(f'warning: {address} is linked in the text of {n} other live page(s); add lines to tools/page-links.json until {page_links.FEWEST} link it')
     for address in page_links.waiting():
         print(f'warning: {address} is not out yet and no line in tools/page-links.json links it; add one, so a live page links it on its first day')
+    idle = style_lint.unused(texts)
+    if idle:
+        print(f'warning: {len(idle)} classes in the stylesheet that no page or script uses: {", ".join(idle[:8])}')
     for m in many:
         print(f'warning: {m}')
     print('sources read longest ago: ' + ', '.join(f'{p} {d}' for d, p in checked.oldest(10)))
