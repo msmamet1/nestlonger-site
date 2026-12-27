@@ -245,18 +245,6 @@ The [rule](https://www.law.cornell.edu/cfr/text/38/17.3120) asks for five things
 
 Use the limit you found above. If your parent has had HISA money before, it comes off, because the limit is for life.
 
-<style>
-  .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
-  .nl-tl [hidden] { display: none; }
-  .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
-  .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
-  .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
-  .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
-  .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
-  .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
-  .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
-  @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
-</style>
 <section class="nl-form-card nl-tl" id="hl" aria-label="What would be left to pay" hidden>
   <div class="nl-field" id="hl-price-f">
     <label class="nl-label" for="hl-price">The contractor’s price</label>

@@ -156,38 +156,30 @@ Those requirements take hold through the regulations, on a timeline the law sets
 <figure class="nl-post-figure">
   <p class="nl-post-figure-title">When Massachusetts home care licensing arrives, under Chapter 180</p>
   <svg viewBox="0 0 340 462" role="img" aria-label="A timeline. Chapter 180 approved August 6, 2026. Within 60 days of the effective date, the oversight council is named. Within 180 days, temporary licenses for agencies under contract with an Aging Services Access Point or MassHealth. Within 1 year, the licensing regulations. No later than 1 year after the regulations, the date by which every home care agency must be licensed.">
-    <style>
-      .hcx-b{fill:#FFFFFF;stroke:#C9D6C9;stroke-width:1}
-      .hcx-h{fill:#DCEBD8;stroke:#123B2B;stroke-width:1}
-      .hcx-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#12291F}
-      .hcx-th{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#123B2B}
-      .hcx-l{stroke:#D9A52E;stroke-width:2}
-      .hcx-d{fill:#D9A52E}
-    </style>
-    <rect class="hcx-l" x="27" y="40" width="2" height="372"/>
-    <circle class="hcx-d" cx="28" cy="40" r="7"/>
-    <rect class="hcx-h" x="48" y="12" width="288" height="74" rx="10"/>
-    <text class="hcx-th" x="60" y="35">August 6, 2026</text>
-    <text class="hcx-t" x="60" y="55">Chapter 180 approved</text>
-    <circle class="hcx-d" cx="28" cy="130" r="7"/>
-    <rect class="hcx-b" x="48" y="102" width="288" height="74" rx="10"/>
-    <text class="hcx-th" x="60" y="125">Within 60 days of effective date</text>
-    <text class="hcx-t" x="60" y="145">Oversight advisory council</text>
-    <text class="hcx-t" x="60" y="163">named (s. 9)</text>
-    <circle class="hcx-d" cx="28" cy="220" r="7"/>
-    <rect class="hcx-b" x="48" y="192" width="288" height="74" rx="10"/>
-    <text class="hcx-th" x="60" y="215">Within 180 days of effective date</text>
-    <text class="hcx-t" x="60" y="235">Temporary licenses for agencies</text>
-    <text class="hcx-t" x="60" y="253">with ASAP or MassHealth contracts (s. 5)</text>
-    <circle class="hcx-d" cx="28" cy="310" r="7"/>
-    <rect class="hcx-b" x="48" y="282" width="288" height="74" rx="10"/>
-    <text class="hcx-th" x="60" y="305">Within 1 year of effective date</text>
-    <text class="hcx-t" x="60" y="325">Licensing regulations issued (s. 6)</text>
-    <circle class="hcx-d" cx="28" cy="400" r="7"/>
-    <rect class="hcx-h" x="48" y="372" width="288" height="74" rx="10"/>
-    <text class="hcx-th" x="60" y="395">No later than 1 year after rules</text>
-    <text class="hcx-t" x="60" y="415">Date set by which every home care</text>
-    <text class="hcx-t" x="60" y="433">agency must be licensed (s. 7)</text>
+    <rect class="nl-chart-mark" x="27" y="40" width="2" height="372"/>
+    <circle class="nl-chart-mark" cx="28" cy="40" r="7"/>
+    <rect class="nl-chart-top" x="48" y="12" width="288" height="74" rx="10"/>
+    <text class="nl-chart-h" x="60" y="35">August 6, 2026</text>
+    <text class="nl-chart-t" x="60" y="55">Chapter 180 approved</text>
+    <circle class="nl-chart-mark" cx="28" cy="130" r="7"/>
+    <rect class="nl-chart-box" x="48" y="102" width="288" height="74" rx="10"/>
+    <text class="nl-chart-h" x="60" y="125">Within 60 days of effective date</text>
+    <text class="nl-chart-t" x="60" y="145">Oversight advisory council</text>
+    <text class="nl-chart-t" x="60" y="163">named (s. 9)</text>
+    <circle class="nl-chart-mark" cx="28" cy="220" r="7"/>
+    <rect class="nl-chart-box" x="48" y="192" width="288" height="74" rx="10"/>
+    <text class="nl-chart-h" x="60" y="215">Within 180 days of effective date</text>
+    <text class="nl-chart-t" x="60" y="235">Temporary licenses for agencies</text>
+    <text class="nl-chart-t" x="60" y="253">with ASAP or MassHealth contracts (s. 5)</text>
+    <circle class="nl-chart-mark" cx="28" cy="310" r="7"/>
+    <rect class="nl-chart-box" x="48" y="282" width="288" height="74" rx="10"/>
+    <text class="nl-chart-h" x="60" y="305">Within 1 year of effective date</text>
+    <text class="nl-chart-t" x="60" y="325">Licensing regulations issued (s. 6)</text>
+    <circle class="nl-chart-mark" cx="28" cy="400" r="7"/>
+    <rect class="nl-chart-top" x="48" y="372" width="288" height="74" rx="10"/>
+    <text class="nl-chart-h" x="60" y="395">No later than 1 year after rules</text>
+    <text class="nl-chart-t" x="60" y="415">Date set by which every home care</text>
+    <text class="nl-chart-t" x="60" y="433">agency must be licensed (s. 7)</text>
   </svg>
   <figcaption>Each step after approval counts from the act's effective date or from the regulations, not from a fixed calendar date. Source: Acts of 2026, Chapter 180, sections 5, 6, 7 and 9, malegislature.gov, retrieved 2026-12-08.</figcaption>
 </figure>

@@ -136,45 +136,37 @@ Beyond size, [248 CMR 10.10(4)](https://www.mass.gov/doc/248-cmr-10-uniform-stat
 <figure class="nl-post-figure">
   <p class="nl-post-figure-title">A Massachusetts tub to shower job, from contract to final inspection</p>
   <svg viewBox="0 0 340 552" role="img" aria-label="A sequence of six steps. A written contract that names the permits. The licensed plumber applies for the permit before work starts. Rough inspection while the pipes are exposed, which the inspector may require. Walls closed only after the work is tested and approved. The plumber sets the valve limit to 120 degrees Fahrenheit. Final inspection.">
-    <style>
-      .tsx-b{fill:#FFFFFF;stroke:#C9D6C9;stroke-width:1}
-      .tsx-h{fill:#DCEBD8;stroke:#123B2B;stroke-width:1}
-      .tsx-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#12291F}
-      .tsx-th{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#123B2B}
-      .tsx-l{fill:#D9A52E}
-      .tsx-d{fill:#D9A52E}
-    </style>
-    <rect class="tsx-l" x="27" y="40" width="2" height="450"/>
-    <circle class="tsx-d" cx="28" cy="40" r="7"/>
-    <rect class="tsx-h" x="48" y="12" width="288" height="74" rx="10"/>
-    <text class="tsx-th" x="60" y="35">1. Written contract</text>
-    <text class="tsx-t" x="60" y="55">Names every permit and who</text>
-    <text class="tsx-t" x="60" y="73">gets it (c. 142A, s. 2)</text>
-    <circle class="tsx-d" cx="28" cy="130" r="7"/>
-    <rect class="tsx-b" x="48" y="102" width="288" height="74" rx="10"/>
-    <text class="tsx-th" x="60" y="125">2. Plumbing permit</text>
-    <text class="tsx-t" x="60" y="145">Licensed plumber applies in</text>
-    <text class="tsx-t" x="60" y="163">writing before work starts</text>
-    <circle class="tsx-d" cx="28" cy="220" r="7"/>
-    <rect class="tsx-b" x="48" y="192" width="288" height="74" rx="10"/>
-    <text class="tsx-th" x="60" y="215">3. Rough inspection</text>
-    <text class="tsx-t" x="60" y="235">Pipes exposed; the inspector</text>
-    <text class="tsx-t" x="60" y="253">may require one and a test</text>
-    <circle class="tsx-d" cx="28" cy="310" r="7"/>
-    <rect class="tsx-b" x="48" y="282" width="288" height="74" rx="10"/>
-    <text class="tsx-th" x="60" y="305">4. Walls closed</text>
-    <text class="tsx-t" x="60" y="325">Only after the work is tested</text>
-    <text class="tsx-t" x="60" y="343">and approved</text>
-    <circle class="tsx-d" cx="28" cy="400" r="7"/>
-    <rect class="tsx-b" x="48" y="372" width="288" height="74" rx="10"/>
-    <text class="tsx-th" x="60" y="395">5. Valve set</text>
-    <text class="tsx-t" x="60" y="415">Mixed water limited to 120°F</text>
-    <text class="tsx-t" x="60" y="433">(248 CMR 10.10(4)(c))</text>
-    <circle class="tsx-d" cx="28" cy="490" r="7"/>
-    <rect class="tsx-h" x="48" y="462" width="288" height="74" rx="10"/>
-    <text class="tsx-th" x="60" y="485">6. Final inspection</text>
-    <text class="tsx-t" x="60" y="505">Ask to see the signed-off</text>
-    <text class="tsx-t" x="60" y="523">permit</text>
+    <rect class="nl-chart-mark" x="27" y="40" width="2" height="450"/>
+    <circle class="nl-chart-mark" cx="28" cy="40" r="7"/>
+    <rect class="nl-chart-top" x="48" y="12" width="288" height="74" rx="10"/>
+    <text class="nl-chart-h" x="60" y="35">1. Written contract</text>
+    <text class="nl-chart-t" x="60" y="55">Names every permit and who</text>
+    <text class="nl-chart-t" x="60" y="73">gets it (c. 142A, s. 2)</text>
+    <circle class="nl-chart-mark" cx="28" cy="130" r="7"/>
+    <rect class="nl-chart-box" x="48" y="102" width="288" height="74" rx="10"/>
+    <text class="nl-chart-h" x="60" y="125">2. Plumbing permit</text>
+    <text class="nl-chart-t" x="60" y="145">Licensed plumber applies in</text>
+    <text class="nl-chart-t" x="60" y="163">writing before work starts</text>
+    <circle class="nl-chart-mark" cx="28" cy="220" r="7"/>
+    <rect class="nl-chart-box" x="48" y="192" width="288" height="74" rx="10"/>
+    <text class="nl-chart-h" x="60" y="215">3. Rough inspection</text>
+    <text class="nl-chart-t" x="60" y="235">Pipes exposed; the inspector</text>
+    <text class="nl-chart-t" x="60" y="253">may require one and a test</text>
+    <circle class="nl-chart-mark" cx="28" cy="310" r="7"/>
+    <rect class="nl-chart-box" x="48" y="282" width="288" height="74" rx="10"/>
+    <text class="nl-chart-h" x="60" y="305">4. Walls closed</text>
+    <text class="nl-chart-t" x="60" y="325">Only after the work is tested</text>
+    <text class="nl-chart-t" x="60" y="343">and approved</text>
+    <circle class="nl-chart-mark" cx="28" cy="400" r="7"/>
+    <rect class="nl-chart-box" x="48" y="372" width="288" height="74" rx="10"/>
+    <text class="nl-chart-h" x="60" y="395">5. Valve set</text>
+    <text class="nl-chart-t" x="60" y="415">Mixed water limited to 120°F</text>
+    <text class="nl-chart-t" x="60" y="433">(248 CMR 10.10(4)(c))</text>
+    <circle class="nl-chart-mark" cx="28" cy="490" r="7"/>
+    <rect class="nl-chart-top" x="48" y="462" width="288" height="74" rx="10"/>
+    <text class="nl-chart-h" x="60" y="485">6. Final inspection</text>
+    <text class="nl-chart-t" x="60" y="505">Ask to see the signed-off</text>
+    <text class="nl-chart-t" x="60" y="523">permit</text>
   </svg>
   <figcaption>The inspector may require two inspections, a rough and a final, and work may not be covered until it is tested and approved. Sources: 248 CMR 3.05 and 10.10(4)(c), mass.gov, and M.G.L. c. 142A, s. 2, malegislature.gov, retrieved 2026-12-15.</figcaption>
 </figure>

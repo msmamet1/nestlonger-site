@@ -1878,3 +1878,179 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .nl-checklist inpu
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]),
   select, textarea { font-size: 1rem; } /* 16px, the one size off the scale: anything smaller zooms the page */
 }
+
+/* ===== PARTS SHARED BY PAGES =====
+   Each of these was once pasted into the pages that use it. A rule that two pages need goes
+   here, never in a page. The section stands last so that it wins, as the pasted blocks did. */
+
+/* A table that stacks on a phone: each row becomes a small card, each cell says its column
+   from data-l. */
+.nl-eq-stack td { vertical-align: top; }
+.nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
+@media (max-width: 600px) {
+  .nl-eq-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nl-eq-stack tr { display: block; padding: var(--nl-space-m) 0; border-bottom: 1px solid var(--nl-border); }
+  .nl-post-body .nl-eq-stack th[scope="row"], .nl-post-body .nl-eq-stack td { display: block; border: 0; padding: 2px 0; /* lines of one card */ font-size: var(--nl-type-small); }
+  .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
+  .nl-eq-stack td[data-l]::before { content: attr(data-l) ": "; font-weight: 600; }
+}
+
+/* A small tool in a card: boxes to fill in, then an answer. */
+.nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+.nl-tl[hidden], .nl-tl [hidden] { display: none; }
+.nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+.nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; /* under 16px an iPhone zooms the page in */ }
+.nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
+.nl-tl textarea.nl-input { display: block; width: 100%; resize: vertical; }
+.nl-tl .nl-plan-cta-btns { margin-top: var(--nl-space-m); }
+.nl-post-body :where(.nl-tl) h3:not(:where(.nl-sheet-only, .nl-pp h3, .nl-tl-paper h3)) { margin: var(--nl-space-l) 0 var(--nl-space-s); font-family: var(--nl-font-sans); font-size: var(--nl-type-body); font-weight: 600; }
+.nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; /* close under its box */ font-size: var(--nl-type-fine); }
+.nl-post-body .nl-tl-answer p { margin: 0 0 var(--nl-space-s); }
+.nl-post-body .nl-tl-answer > :last-child { margin-bottom: 0; }
+.nl-post-body .nl-tl-answer .nl-tl-day { font-size: var(--nl-type-h3); font-weight: 600; line-height: 1.3; }
+.nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
+.nl-post-body td.nl-tf { width: 100%; }
+.nl-post-body table:has(td.nl-tf) td { vertical-align: top; }
+.nl-tl-paper { display: none; }
+@media (min-width: 601px) { .nl-tl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--nl-space-m); align-items: end; } }
+@media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
+
+/* A cost estimate from one or two boxes. */
+.nl-post-body .nl-est label { display: block; margin: 0; padding: 0 0 6px; /* close to its box */ font-weight: 500; }
+.nl-est .nl-input { max-width: 16rem; }
+.nl-est output { display: block; }
+.nl-est output strong { display: block; font-size: var(--nl-type-h3); line-height: 1.3; color: var(--nl-sage); margin-bottom: var(--nl-space-xs); }
+.nl-est-note { font-size: var(--nl-type-small); color: var(--nl-mid); }
+
+/* An example to read, in the reader's own words. */
+.nl-post-body .nl-ex { margin: var(--nl-space-s) 0 var(--nl-space-l); padding: var(--nl-space-m) var(--nl-space-l); border-left: 3px solid var(--nl-sage); background: white; font-style: normal; }
+.nl-post-body .nl-ex p { margin: 0 0 10px; /* lines said one after another */ }
+.nl-post-body .nl-ex p:last-child { margin-bottom: 0; }
+@media (max-width: 600px) { .nl-post-body .nl-ex { padding: var(--nl-space-m); } }
+
+/* The boxes of an agency's form (assets/fill-form.js), two or three to a line. */
+.nl-row-a .nl-fill { margin: var(--nl-space-m) 0; }
+.nl-fill .nl-pair, .nl-fill .nl-three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 7.5em); gap: 0 12px; /* two boxes read as one line */ align-items: end; }
+.nl-fill .nl-pair.is-even { grid-template-columns: repeat(auto-fit, minmax(min(8.5em, 100%), 1fr)); }
+.nl-fill .nl-three { grid-template-columns: minmax(0, 1fr) minmax(0, 4.2em) minmax(0, 6em); }
+.nl-fill .nl-fill-h { margin: var(--nl-space-m) 0 var(--nl-space-xs); }
+@media (max-width: 22em) {
+  .nl-fill .nl-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nl-fill .nl-three > :first-child { grid-column: 1 / -1; }
+}
+
+/* A long title and its first line on a phone: a class on the body. */
+@media (max-width: 600px) {
+  .nl-title-small .nl-blog-inner > .nl-blog-h1 { font-size: var(--nl-type-h2); padding-bottom: 12px; /* above the lede's own space */ }
+  .nl-title-small .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede { padding-bottom: var(--nl-space-l); margin-bottom: var(--nl-space-l); line-height: 1.5; }
+}
+
+/* The name of a row, and what it is, each on its own line. */
+summary > span > .nl-faq-q { display: block; }
+summary > span > .nl-post-note { display: block; margin-top: 2px; /* under its name */ line-height: 1.5; }
+/* A phone number alone in a line: more room for a thumb, none added to the page. */
+.nl-tel-tap { display: inline-block; padding: 6px 0 18px; margin: -6px 0 -18px; /* the same room, taken back */ white-space: nowrap; }
+
+/* A chart in a post, drawn in SVG. */
+.nl-chart-t { font: 400 13.5px var(--nl-font-sans); /* the drawing's own units */ fill: var(--nl-charcoal); }
+.nl-chart-t.is-strong { font-weight: 600; }
+.nl-chart-h { font: 600 13.5px var(--nl-font-sans); /* the drawing's own units */ fill: var(--nl-sage); }
+.nl-chart-box { fill: white; stroke: var(--nl-border); stroke-width: 1; }
+.nl-chart-top { fill: var(--nl-sage-light); stroke: var(--nl-sage); stroke-width: 1; }
+.nl-chart-pale { fill: #E3EBE2; /* the empty part of a bar */ }
+.nl-chart-full { fill: var(--nl-sage); }
+.nl-chart-mark { fill: #D9A52E; /* the yellow of the button, darker on white */ }
+.nl-chart-ink { fill: var(--nl-charcoal); }
+.nl-chart-line { fill: none; stroke: var(--nl-mid); stroke-width: 1.5; }
+.nl-chart-cut { stroke: #D9A52E; /* as the mark */ stroke-width: 2; stroke-dasharray: 5 4; }
+
+/* A sheet that a page's own script prints (nl-hc-print on the body). With a part made for
+   paper (nl-pp) inside, only that part prints. */
+.nl-hc-sheet { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+.nl-post-body .nl-hc-sheet h3 { margin: 0 0 var(--nl-space-s); font-family: var(--nl-font-serif); font-size: var(--nl-type-h3); }
+.nl-hc-sheet .nl-plan-cta-btns { margin-top: var(--nl-space-m); }
+.nl-hc-blank { display: inline-block; height: 0.2in; border-bottom: 1px solid #777; /* a line to write on, as on the sheets */ }
+.nl-pp { display: none; }
+@media (max-width: 600px) { .nl-hc-sheet { padding: var(--nl-space-m); } }
+@media print {
+  .nl-hc-print { background: white; }
+  .nl-hc-print .nl-trail, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
+  .nl-hc-print .nl-post-body > :not(.is-printing), .nl-hc-print .is-printing:has(> .nl-pp) > :not(.nl-pp) { display: none !important; }
+  .nl-hc-print .nl-blog, .nl-hc-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
+  .nl-hc-print .nl-hc-sheet, .nl-hc-print .nl-tl { margin: 0; border: 0; padding: 0; background: white; }
+  .nl-hc-print .nl-hc-sheet .nl-plan-cta-btns { display: none; }
+  .nl-hc-print .is-printing > .nl-pp { display: block; color: black; }
+  .nl-post-body .nl-pp h3 { margin: 0 0 8pt; font-family: var(--nl-font-serif); font-size: 18pt; }
+  .nl-post-body .nl-pp h4 { margin: 11pt 0 3pt; font-family: var(--nl-font-sans); font-size: 11pt; font-weight: 600; break-after: avoid; }
+  .nl-post-body .nl-pp p { margin: 0 0 5pt; font-size: 10.5pt; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-line; }
+  .nl-post-body .nl-pp .nl-pp-line { height: 0.28in; margin: 0; border-bottom: 1px solid #777; }
+  .nl-post-body .nl-pp .nl-pp-fill { margin: 9pt 0 0; }
+  .nl-post-body .nl-pp .nl-pp-end { margin-top: 12pt; font-size: 8.5pt; color: #555; }
+  .nl-pp-blank { display: inline-block; height: 0.2in; border-bottom: 1px solid #777; }
+  .nl-pp-sign { break-inside: avoid; }
+  /* A tool's answer on paper. */
+  .nl-tl .nl-tl-screen, .nl-tl:has(.nl-tl-paper) .nl-plan-cta-btns { display: none; }
+  .nl-tl .nl-tl-paper { display: block; }
+  .nl-tl-paper tr { break-inside: avoid; }
+  .nl-post-body .nl-tl-paper h3 { margin: 0 0 6pt; font-family: var(--nl-font-serif); font-size: 16pt; font-weight: 400; }
+  .nl-post-body .nl-tl-paper table { table-layout: fixed; width: 100%; margin: 6pt 0; }
+  .nl-post-body .nl-tl-paper th, .nl-post-body .nl-tl-paper td { border: 1px solid #777; padding: 4pt 5pt; font-size: 11pt; line-height: 1.3; vertical-align: middle; overflow-wrap: anywhere; }
+  .nl-post-body .nl-tl-paper p { margin: 0 0 4pt; font-size: 11pt; line-height: 1.35; overflow-wrap: anywhere; }
+}
+
+/* Print sheets, more of them: what stays on the screen, the last line, a close version for a
+   form with many lines (nl-sheet-tight), and the sheets with row heights of their own. */
+.nl-sheet[hidden] { display: none; }
+.nl-post-body #sheet-eulogy ol { margin-bottom: 0; }
+@media print {
+  .nl-sheet-screen { display: none; }
+  .nl-post-body .nl-sheet .nl-sheet-end { margin-top: 10pt; font-size: 8.5pt; color: #555; }
+  .nl-post-body .nl-sheet-tight h3 { margin: 0; }
+  .nl-post-body .nl-sheet-tight h4 { margin: 9pt 0 0; font-size: 11pt; line-height: 1.2; color: black; }
+  .nl-post-body .nl-sheet-tight .nl-sheet-only:has(.nl-sheet-fill) { margin: 5pt 0 0; }
+  .nl-post-body .nl-sheet-tight .nl-sheet-table { margin-top: 3pt; }
+  .nl-post-body .nl-sheet-tight .nl-sheet-table :is(th, td) { padding: 2pt 5pt; }
+  .nl-sheet-tight .nl-sheet-table thead th:first-child { width: 36%; }
+  .nl-post-body .nl-sheet-tight .nl-sheet-end { margin: 5pt 0 0; font-size: 8pt; }
+  .nl-post-body #sheet-bathroom-list li + li, .nl-post-body #sheet-eulogy li + li { margin-top: 12pt; }
+  .nl-post-body #sheet-eulogy .nl-sheet-only { margin-top: 14pt; }
+  #sheet-day-program-visit .nl-sheet-table tbody tr { height: 0.62in; }
+  #sheet-afc-providers .nl-sheet-table tbody tr { height: 0.55in; }
+  #sheet-afc-providers .nl-sheet-table thead th:first-child { width: 34%; }
+  #sheet-change-of-address .nl-sheet-table tr, #sheet-chair .nl-sheet-table tr { height: 0.3in; }
+  :is(#sheet-estate-account, #sheet-mpc-170) .nl-sheet-table tr { height: 0.25in; }
+  .nl-post-body #sheet-folder .nl-sheet-boxes li { font-size: 11pt; }
+  .nl-post-body #sheet-valuables tbody tr { height: 0.5in; }
+  .nl-post-body .nl-inv th:last-child { width: 9%; }
+  .nl-post-body .nl-yr tr { height: 0.37in; }
+  .nl-post-body .nl-yr thead th:first-child { width: 52%; }
+  .nl-post-body .nl-yr tbody th { font-weight: 400; }
+  #sheet-bp .nl-sheet-table tr { height: 0.262in; }
+  #sheet-bp .nl-sheet-table thead th:first-child { width: 14%; }
+  #sheet-bp .nl-sheet-table :is(th:nth-child(2), th:nth-child(5)) { width: 11%; }
+  #sheet-bp .nl-sheet-table :is(th:nth-child(3), th:nth-child(4)) { width: 17%; }
+  #sheet-bp-large .nl-sheet-table tr { height: 0.52in; }
+  #sheet-sugar .nl-sheet-table tr { height: 0.5in; }
+  #sheet-sugar .nl-sheet-table thead th:first-child, #sheet-sugar .nl-sheet-table th:nth-child(n+2):nth-child(-n+5) { width: 14%; }
+  #sheet-sugar-large .nl-sheet-table tr { height: 0.95in; }
+  #sheet-sugar-large .nl-sheet-table thead tr { height: 0.6in; }
+  #sheet-sugar-large .nl-sheet-table thead th:first-child { width: 16%; }
+  .nl-post-body :is(#sheet-bp-large, #sheet-sugar-large) .nl-sheet-table th, .nl-post-body :is(#sheet-bp-large, #sheet-sugar-large) .nl-sheet-only p:not(.nl-sheet-end) { font-size: 14pt; }
+  .nl-post-body #sheet-chair h3 { font-size: 17pt; }
+  .nl-post-body #sheet-chair h4 { margin: 8pt 0 3pt; }
+  .nl-post-body #sheet-chair :is(li, p) { margin: 0 0 1pt; font-size: 10pt; line-height: 1.3; }
+  .nl-post-body #sheet-activities .nl-sheet-only :is(p:not(.nl-sheet-end), li) { font-size: 14pt; line-height: 1.3; }
+  .nl-post-body #sheet-activities .nl-sheet-only h4 { font-size: 14pt; margin: 10pt 0 3pt; }
+}
+
+/* Paper margins. A class on the body, because @page can't name a page's address. A page
+   printed whole from the browser keeps nl-page. */
+@media print {
+  @page nl-paper { size: letter; margin: 0.6in; }
+  @page nl-paper-55 { size: letter; margin: 0.55in; }
+  @page nl-paper-50 { size: letter; margin: 0.5in; }
+  .nl-paper:not(.nl-page-print) { page: nl-paper; }
+  .nl-paper-55:not(.nl-page-print) { page: nl-paper-55; }
+  .nl-paper-50:not(.nl-page-print) { page: nl-paper-50; }
+  .nl-paper-own :is(.nl-blog, .nl-blog-inner) { padding: 0; margin: 0; max-width: none; }
+}

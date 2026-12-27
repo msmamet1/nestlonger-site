@@ -162,18 +162,14 @@ For a reference, the federal ADA standard allows [15 to 19 inches in a home](htt
 <figure class="nl-post-figure">
   <p class="nl-post-figure-title">Same riser, two toilets</p>
   <svg viewBox="0 0 296 296" role="img" aria-label="Bar chart of seat height from the floor. A 15-inch toilet: 18.5 inches with a riser under the seat, 19 inches with a clamp-on seat. A 17-inch toilet: 20.5 inches with a riser, 21 inches with a clamp-on seat. The ADA range for a home ends at 19 inches.">
-    <style>
-      .rts-t{font-family:'DM Sans',sans-serif;font-size:14px;fill:#12291F}
-      .rts-v{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;fill:#12291F}
-    </style>
-    <text class="rts-v" x="2" y="16">A toilet 15 inches high</text>
-    <text class="rts-t" x="2" y="40">Riser under the seat</text><rect x="2" y="47" width="185" height="16" rx="3" fill="#123B2B"/><text class="rts-v" x="220" y="60">18.5 in.</text>
-    <text class="rts-t" x="2" y="90">Clamp-on seat</text><rect x="2" y="97" width="190" height="16" rx="3" fill="#123B2B"/><text class="rts-v" x="220" y="110">19 in.</text>
-    <text class="rts-v" x="2" y="150">A toilet 17 inches high</text>
-    <text class="rts-t" x="2" y="174">Riser under the seat</text><rect x="2" y="181" width="205" height="16" rx="3" fill="#D9A52E"/><text class="rts-v" x="220" y="194">20.5 in.</text>
-    <text class="rts-t" x="2" y="224">Clamp-on seat</text><rect x="2" y="231" width="210" height="16" rx="3" fill="#D9A52E"/><text class="rts-v" x="220" y="244">21 in.</text>
+    <text class="nl-chart-t is-strong" x="2" y="16">A toilet 15 inches high</text>
+    <text class="nl-chart-t" x="2" y="40">Riser under the seat</text><rect x="2" y="47" width="185" height="16" rx="3" fill="#123B2B"/><text class="nl-chart-t is-strong" x="220" y="60">18.5 in.</text>
+    <text class="nl-chart-t" x="2" y="90">Clamp-on seat</text><rect x="2" y="97" width="190" height="16" rx="3" fill="#123B2B"/><text class="nl-chart-t is-strong" x="220" y="110">19 in.</text>
+    <text class="nl-chart-t is-strong" x="2" y="150">A toilet 17 inches high</text>
+    <text class="nl-chart-t" x="2" y="174">Riser under the seat</text><rect x="2" y="181" width="205" height="16" rx="3" fill="#D9A52E"/><text class="nl-chart-t is-strong" x="220" y="194">20.5 in.</text>
+    <text class="nl-chart-t" x="2" y="224">Clamp-on seat</text><rect x="2" y="231" width="210" height="16" rx="3" fill="#D9A52E"/><text class="nl-chart-t is-strong" x="220" y="244">21 in.</text>
     <line x1="192" y1="26" x2="192" y2="256" stroke="#12291F" stroke-width="1.5" stroke-dasharray="4 4"/>
-    <text class="rts-t" x="192" y="276" text-anchor="middle">19 in., top of ADA range</text>
+    <text class="nl-chart-t" x="192" y="276" text-anchor="middle">19 in., top of ADA range</text>
   </svg>
   <figcaption>Our arithmetic. The riser is <a href="https://carex.com/products/carex-hinged-toilet-seat-riser-elongated">Carex’s 3.5-inch one</a>. The clamp-on seat is <a href="https://carex.com/products/carex-e-z-lock-raised-toilet-seat-w-adjustable-armrests">Carex’s 5-inch one</a>, set on the bare bowl in place of a seat we assumed is 1 inch thick. ADA range from <a href="https://www.access-board.gov/ada/">section 604.4</a>, read December 27, 2026.</figcaption>
 </figure>

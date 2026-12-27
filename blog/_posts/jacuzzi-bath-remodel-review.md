@@ -129,33 +129,25 @@ Jacuzzi says a price comes [only after a home visit](https://www.jacuzzi.com/en-
 <figure class="nl-post-figure">
   <p class="nl-post-figure-title">The prices we could find</p>
   <svg viewBox="0 0 300 300" role="img" aria-label="Price ranges. A Jacuzzi dealer in the South and Midwest: walk-in shower 11,000 to 22,000 dollars and up, tub replacement 11,000 to 20,000 dollars and up. Two New England customers: about 19,000 and 22,000 dollars. Boston permits for similar showers by another installer: 12,454 to 19,981 dollars, middle value 15,177.">
-    <style>
-      .jbr-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#12291F}
-      .jbr-h{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#123B2B}
-      .jbr-r{fill:#E3EBE2}
-      .jbr-a{fill:#123B2B}
-      .jbr-b{fill:#D9A52E}
-      .jbr-m{fill:#12291F}
-    </style>
-    <text class="jbr-h" x="4" y="16">Jacuzzi dealer, South and Midwest</text>
-    <text class="jbr-t" x="4" y="38">Walk-in shower: $11,000 to $22,000+</text>
-    <rect class="jbr-r" x="4" y="46" width="288" height="12" rx="4"/>
-    <rect class="jbr-a" x="136" y="46" width="132" height="12" rx="4"/>
-    <text class="jbr-t" x="4" y="82">New tub: $11,000 to $20,000+</text>
-    <rect class="jbr-r" x="4" y="90" width="288" height="12" rx="4"/>
-    <rect class="jbr-a" x="136" y="90" width="108" height="12" rx="4"/>
-    <text class="jbr-h" x="4" y="136">Two New England customers</text>
-    <text class="jbr-t" x="4" y="158">About $19,000, and $22,000</text>
-    <rect class="jbr-r" x="4" y="166" width="288" height="12" rx="4"/>
-    <circle class="jbr-a" cx="233" cy="172" r="7"/>
-    <circle class="jbr-a" cx="268" cy="172" r="7"/>
-    <text class="jbr-h" x="4" y="212">Not Jacuzzi: Boston permits</text>
-    <text class="jbr-t" x="4" y="234">15 similar showers: middle, $15,177</text>
-    <rect class="jbr-r" x="4" y="242" width="288" height="12" rx="4"/>
-    <rect class="jbr-b" x="153" y="242" width="91" height="12" rx="4"/>
-    <rect class="jbr-m" x="185" y="238" width="3" height="20"/>
-    <text class="jbr-t" x="4" y="282">$0</text>
-    <text class="jbr-t" x="292" y="282" text-anchor="end">$24,000</text>
+    <text class="nl-chart-h" x="4" y="16">Jacuzzi dealer, South and Midwest</text>
+    <text class="nl-chart-t" x="4" y="38">Walk-in shower: $11,000 to $22,000+</text>
+    <rect class="nl-chart-pale" x="4" y="46" width="288" height="12" rx="4"/>
+    <rect class="nl-chart-full" x="136" y="46" width="132" height="12" rx="4"/>
+    <text class="nl-chart-t" x="4" y="82">New tub: $11,000 to $20,000+</text>
+    <rect class="nl-chart-pale" x="4" y="90" width="288" height="12" rx="4"/>
+    <rect class="nl-chart-full" x="136" y="90" width="108" height="12" rx="4"/>
+    <text class="nl-chart-h" x="4" y="136">Two New England customers</text>
+    <text class="nl-chart-t" x="4" y="158">About $19,000, and $22,000</text>
+    <rect class="nl-chart-pale" x="4" y="166" width="288" height="12" rx="4"/>
+    <circle class="nl-chart-full" cx="233" cy="172" r="7"/>
+    <circle class="nl-chart-full" cx="268" cy="172" r="7"/>
+    <text class="nl-chart-h" x="4" y="212">Not Jacuzzi: Boston permits</text>
+    <text class="nl-chart-t" x="4" y="234">15 similar showers: middle, $15,177</text>
+    <rect class="nl-chart-pale" x="4" y="242" width="288" height="12" rx="4"/>
+    <rect class="nl-chart-mark" x="153" y="242" width="91" height="12" rx="4"/>
+    <rect class="nl-chart-ink" x="185" y="238" width="3" height="20"/>
+    <text class="nl-chart-t" x="4" y="282">$0</text>
+    <text class="nl-chart-t" x="292" y="282" text-anchor="end">$24,000</text>
   </svg>
   <figcaption>Sources, read December 25, 2026: a Jacuzzi dealer’s pages for <a href="https://www.zintex.com/blog/walk-in-shower-cost-zintex">showers</a> and <a href="https://www.zintex.com/learning-center/jacuzzi-bath-remodel-cost">tubs</a>; two <a href="https://www.bestpickreports.com/bathtub-and-shower-conversions/boston/jacuzzi-bath-remodel-by-capital">customer reviews</a> of the New England dealer, October 2025 and February 2026; and <a href="https://data.boston.gov/dataset/approved-building-permits">Boston building permits</a> issued April to December 2026.</figcaption>
 </figure>

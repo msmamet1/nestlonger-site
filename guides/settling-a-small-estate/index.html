@@ -25,7 +25,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a0545d4524" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=56282f0102" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -106,42 +106,8 @@
   ]
 }
   </script>
-  <style>
-    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
-    .nl-tl [hidden] { display: none; }
-    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
-    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
-    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
-    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
-    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
-    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
-    .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
-    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
-    .nl-sheet[hidden] { display: none; }
-    @media print {
-      @page { size: letter; margin: 0.6in; }
-      .nl-sheet-screen { display: none; }
-      .nl-post-body .nl-sheet h4 { margin: 9pt 0 0; font-size: 11pt; line-height: 1.2; color: black; }
-      .nl-post-body .nl-sheet .nl-sheet-only:has(.nl-sheet-fill) { margin: 5pt 0 0; }
-      .nl-post-body .nl-sheet-table { margin-top: 3pt; }
-      .nl-post-body .nl-sheet h3 { margin: 0; }
-      .nl-post-body .nl-sheet-table th, .nl-post-body .nl-sheet-table td { padding: 2pt 5pt; }
-      .nl-sheet-table tr { height: 0.25in; }
-      .nl-sheet-table thead th:first-child { width: 36%; }
-      .nl-post-body .nl-sheet .nl-sheet-end { margin: 5pt 0 0; font-size: 8pt; }
-    }
-    .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
-    .nl-eq-stack td { vertical-align: top; }
-    @media (max-width: 600px) {
-      .nl-eq-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-      .nl-eq-stack tr { display: block; padding: var(--nl-space-m) 0; border-bottom: 1px solid var(--nl-border); }
-      .nl-post-body .nl-eq-stack th[scope="row"], .nl-post-body .nl-eq-stack td { display: block; border: 0; padding: 2px 0; font-size: var(--nl-type-small); }
-      .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
-      .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
-    }
-  </style>
 </head>
-<body id="top">
+<body id="top" class="nl-paper">
   <a class="nl-skip" href="#main">Skip to content</a>
 
   <header class="nl-nav">
@@ -504,7 +470,7 @@
         </details>
         </div>
 
-        <section class="nl-sheet nl-sheet-only" id="sheet-mpc-170" hidden></section>
+        <section class="nl-sheet nl-sheet-tight nl-sheet-only" id="sheet-mpc-170" hidden></section>
 
         <h2 id="affidavit">If the bank asks for a small estate affidavit</h2>
         <p>In Massachusetts it’s the Voluntary Administration Statement, form MPC 170. You swear to it and <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleIII/Section3-1201">file it with the court</a>.<sup><a href="#src-3">[3]</a></sup> An affidavit form made for another state won’t do that job.</p>
@@ -523,7 +489,7 @@
 
         <h2 id="account">Keep one sheet of what came in and went out</h2>
         <p>You’re handling other people’s money, and <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleIII/Section3-1201">the law holds you to it</a>.<sup><a href="#src-3">[3]</a></sup> Write each amount down the day it moves. The money out is in the order the law sets, so start at the top.</p>
-        <section class="nl-form-card nl-sheet" id="sheet-estate-account">
+        <section class="nl-form-card nl-sheet nl-sheet-tight" id="sheet-estate-account">
           <h3>Estate account</h3>
           <ul class="nl-sheet-screen">
             <li>Money in: the date, where it came from and the amount</li>

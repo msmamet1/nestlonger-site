@@ -27,19 +27,8 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a0545d4524" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=56282f0102" />
 
-  <style>
-    .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
-    .nl-eq-stack td { vertical-align: top; }
-    @media (max-width: 600px) {
-      .nl-eq-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-      .nl-eq-stack tr { display: block; padding: var(--nl-space-m) 0; border-bottom: 1px solid var(--nl-border); }
-      .nl-post-body .nl-eq-stack th[scope="row"], .nl-post-body .nl-eq-stack td { display: block; border: 0; padding: 2px 0; font-size: var(--nl-type-small); }
-      .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
-      .nl-eq-stack td[data-l]::before { content: attr(data-l) ": "; font-weight: 600; }
-    }
-  </style>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -101,18 +90,6 @@
 }
   </script>
   <style>
-    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
-    .nl-tl [hidden] { display: none; }
-    .nl-post-body .nl-tl h3 { margin: var(--nl-space-l) 0 var(--nl-space-s); font-family: var(--nl-font-sans); font-size: var(--nl-type-body); font-weight: 600; }
-    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
-    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
-    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
-    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
-    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
-    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
-    @media (min-width: 601px) { .nl-tl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--nl-space-m); align-items: end; } }
-    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
-    .nl-tl-paper { display: none; }
     .nl-post-body .nl-fp-grid { table-layout: fixed; width: 100%; margin: 0; }
     .nl-post-body .nl-fp-grid th, .nl-post-body .nl-fp-grid td { padding: 6px 3px; vertical-align: middle; font-size: var(--nl-type-small); }
     .nl-post-body .nl-fp-grid tr > :first-child { width: 34%; padding-left: 0; font-weight: 500; }
@@ -128,25 +105,10 @@
       .nl-post-body .nl-fp-grid thead tr > :first-child { display: none; }
       .nl-fp-grid .nl-input { padding: 8px 6px; }
     }
-    @media print {
-      @page { margin: 0.6in; }
-      .nl-tl .nl-tl-screen { display: none; }
-      .nl-tl .nl-tl-paper { display: block; }
-      .nl-post-body .nl-tl-paper h3 { margin: 0 0 6pt; font-family: var(--nl-font-serif); font-size: 16pt; font-weight: 400; }
-      .nl-post-body .nl-tl-paper table { table-layout: fixed; width: 100%; margin: 6pt 0; }
-      .nl-post-body .nl-tl-paper th, .nl-post-body .nl-tl-paper td { border: 1px solid #777; padding: 4pt 5pt; font-size: 11pt; line-height: 1.3; vertical-align: middle; overflow-wrap: anywhere; }
-      .nl-tl-paper tr { break-inside: avoid; }
-      .nl-post-body .nl-tl-paper p { margin: 0 0 4pt; font-size: 11pt; line-height: 1.35; overflow-wrap: anywhere; }
-      .nl-hc-print { background: white; }
-      .nl-hc-print .nl-trail, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
-      .nl-hc-print .nl-post-body > :not(.is-printing) { display: none !important; }
-      .nl-hc-print .nl-blog, .nl-hc-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
-      .nl-hc-print .nl-tl { margin: 0; border: 0; padding: 0; background: white; }
-    }
     @media print { .nl-tl-paper td { height: 0.36in; } }
   </style>
 </head>
-<body id="top">
+<body id="top" class="nl-paper">
   <a class="nl-skip" href="#main">Skip to content</a>
 
   <header class="nl-nav">

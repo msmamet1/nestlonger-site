@@ -27,7 +27,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a0545d4524" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=56282f0102" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -86,55 +86,11 @@
 }
   </script>
   <style>
-    .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
-    .nl-eq-stack td { vertical-align: top; }
-    @media (max-width: 600px) {
-      .nl-eq-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-      .nl-eq-stack tr { display: block; padding: var(--nl-space-m) 0; border-bottom: 1px solid var(--nl-border); }
-      .nl-post-body .nl-eq-stack th[scope="row"], .nl-post-body .nl-eq-stack td { display: block; border: 0; padding: 2px 0; font-size: var(--nl-type-small); }
-      .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
-      .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
-    }
-    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
-    .nl-tl [hidden] { display: none; }
-    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
-    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
-    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
-    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
-    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
-    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
-    .nl-tl textarea.nl-input { display: block; width: 100%; resize: vertical; }
     .nl-post-body .nl-ob-warn { margin: 6px 0 0; font-size: var(--nl-type-small); font-weight: 600; color: var(--nl-terracotta-dark, var(--nl-terracotta)); }
     .nl-post-body .nl-ob-h { margin: 0 0 var(--nl-space-s); }
-    .nl-tl .nl-plan-cta-btns { margin-top: var(--nl-space-m); }
-    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
-    .nl-hc-sheet { margin: var(--nl-space-m) 0 var(--nl-space-l); }
-    .nl-pp { display: none; }
-    @media (max-width: 600px) { .nl-hc-sheet { padding: var(--nl-space-m); } }
-    @media print {
-      @page { size: letter; margin: 0.6in; }
-      .nl-hc-print { background: white; }
-      .nl-hc-print .nl-trail, .nl-hc-print .nl-blog-h1, .nl-hc-print .nl-blog-lede, .nl-hc-print .nl-blog-inner > :not(.nl-post-body),
-      .nl-hc-print .nl-post-body > :not(.is-printing), .nl-hc-print .is-printing > :not(.nl-pp) { display: none !important; }
-      .nl-hc-print .nl-blog, .nl-hc-print .nl-blog-inner { padding: 0; margin: 0; max-width: none; }
-      .nl-hc-print .nl-hc-sheet { margin: 0; border: 0; padding: 0; background: white; }
-      .nl-hc-print .is-printing > .nl-pp { display: block; color: black; }
-      .nl-post-body .nl-pp h3 { margin: 0 0 8pt; font-family: var(--nl-font-serif); font-size: 18pt; }
-      .nl-post-body .nl-pp h4 { margin: 11pt 0 3pt; font-family: var(--nl-font-sans); font-size: 11pt; font-weight: 600; break-after: avoid; }
-      .nl-post-body .nl-pp p { margin: 0 0 5pt; font-size: 10.5pt; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-line; }
-      .nl-post-body .nl-pp .nl-pp-line { height: 0.28in; margin: 0; border-bottom: 1px solid #777; }
-      .nl-post-body .nl-pp .nl-pp-fill { margin: 9pt 0 0; }
-      .nl-pp-blank { display: inline-block; height: 0.2in; border-bottom: 1px solid #777; }
-      .nl-pp-sign { break-inside: avoid; }
-      .nl-post-body .nl-pp .nl-pp-end { margin-top: 12pt; font-size: 8.5pt; color: #555; }
-    }
-    .nl-post-body .nl-ex { margin: var(--nl-space-s) 0 var(--nl-space-l); padding: var(--nl-space-m) var(--nl-space-l); border-left: 3px solid var(--nl-sage); background: var(--nl-warm-white, white); font-style: normal; }
-    .nl-post-body .nl-ex p { margin: 0 0 10px; }
-    .nl-post-body .nl-ex p:last-child { margin-bottom: 0; }
-    @media (max-width: 600px) { .nl-post-body .nl-ex { padding: var(--nl-space-m); } }
   </style>
 </head>
-<body id="top">
+<body id="top" class="nl-paper">
   <a class="nl-skip" href="#main">Skip to content</a>
 
   <header class="nl-nav">

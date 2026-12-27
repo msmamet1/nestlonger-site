@@ -3,7 +3,7 @@
 
 In assets/styles.css: a typed text size, color, corner, shadow or space with no comment that says why;
 the nearest token is named. In pages and generators: a typed color or text size, a <style> rule the
-stylesheet already has, or a page's own block over 1,000 bytes. On pages: a skipped heading level or a
+stylesheet or another page already has, or a page's own block over 1,000 bytes. On pages: a skipped heading level or a
 second title. Drawings (svg), printed sheets (pt, in) and data are left alone.
 
 What was there when the check began is held in tools/style-counts.json, a count for each file, which
@@ -182,8 +182,19 @@ def findings(texts):
     tok = tokens(css)
     held = {key(m, s, f) for m, s, f, _ in rules(css)}
     out = {CSS: list(in_styles(css, tok))}
+    # A rule that stands in two pages' own blocks belongs in the stylesheet.
+    own = {}
     for page, text in texts.items():
-        out[page] = list(in_page(text, tok, held))
+        for block in re.finditer(r'<style[^>]*>(.*?)</style>', page_part(text), re.S):
+            for m, sel, found, _ in rules(block.group(1)):
+                own.setdefault(key(m, sel, found), {})[page] = sel
+    twice = {}
+    for where in own.values():
+        for page, sel in where.items() if len(where) > 1 else ():
+            other = next(p for p in where if p != page)
+            twice.setdefault(page, []).append((1, f'its <style> has "{sel[:60]}", and so does {other}: move it to {CSS}'))
+    for page, text in texts.items():
+        out[page] = list(in_page(text, tok, held)) + twice.get(page, [])
     for f in generators():
         text = read(f)
         # Doubled braces are how a Python template writes one; headings are judged on the page it makes.

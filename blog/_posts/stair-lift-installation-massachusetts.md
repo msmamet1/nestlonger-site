@@ -124,55 +124,47 @@ Chapter 143 of the General Laws runs the state's elevator system. [Section 62](h
 <figure class="nl-post-figure">
   <p class="nl-post-figure-title">From quote to first ride, by type of lift</p>
   <svg viewBox="0 0 340 440" role="img" aria-label="Two paths. A stair lift in a home goes from a written contract to a question for the town, then install, with no state inspection. A wheelchair lift or home elevator goes from plans filed and state approval to install by a licensed elevator mechanic, an inspection and test, and a posted certificate.">
-    <style>
-      .slx-b{fill:#FFFFFF;stroke:#C9D6C9;stroke-width:1}
-      .slx-h{fill:#DCEBD8;stroke:#123B2B;stroke-width:1}
-      .slx-t{font-family:'DM Sans',sans-serif;font-size:13.5px;fill:#12291F}
-      .slx-th{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;fill:#123B2B}
-      .slx-a{stroke:#4A5F54;stroke-width:1.5;fill:none}
-      .slx-tc{fill:#D9A52E}
-    </style>
     <defs><marker id="slx-ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4A5F54"/></marker></defs>
-    <rect class="slx-h" x="4" y="4" width="164" height="48" rx="10"/>
-    <text class="slx-th" x="86" y="24" text-anchor="middle">Stair lift</text>
-    <text class="slx-t" x="86" y="42" text-anchor="middle">seat on a rail, in a home</text>
-    <rect class="slx-h" x="172" y="4" width="164" height="48" rx="10"/>
-    <text class="slx-th" x="254" y="24" text-anchor="middle">Wheelchair lift or</text>
-    <text class="slx-th" x="254" y="42" text-anchor="middle">home elevator</text>
-    <rect class="slx-b" x="4" y="74" width="164" height="52" rx="10"/>
-    <text class="slx-t" x="86" y="96" text-anchor="middle">Written contract over</text>
-    <text class="slx-t" x="86" y="114" text-anchor="middle">$1,000 (c. 142A, s. 2)</text>
-    <rect class="slx-b" x="172" y="74" width="164" height="52" rx="10"/>
-    <text class="slx-t" x="254" y="96" text-anchor="middle">Plans filed, state</text>
-    <text class="slx-t" x="254" y="114" text-anchor="middle">approval first (s. 62)</text>
-    <rect class="slx-b" x="4" y="148" width="164" height="52" rx="10"/>
-    <text class="slx-t" x="86" y="170" text-anchor="middle">Ask the town about</text>
-    <text class="slx-t" x="86" y="188" text-anchor="middle">a local permit</text>
-    <rect class="slx-b" x="172" y="148" width="164" height="52" rx="10"/>
-    <text class="slx-t" x="254" y="170" text-anchor="middle">Licensed elevator</text>
-    <text class="slx-t" x="254" y="188" text-anchor="middle">mechanic (s. 71B)</text>
-    <rect class="slx-b" x="4" y="222" width="164" height="52" rx="10"/>
-    <text class="slx-t" x="86" y="253" text-anchor="middle">Install</text>
-    <rect class="slx-b" x="172" y="222" width="164" height="52" rx="10"/>
-    <text class="slx-t" x="254" y="244" text-anchor="middle">Inspection and test</text>
-    <text class="slx-t" x="254" y="262" text-anchor="middle">for acceptance (s. 64)</text>
-    <rect class="slx-b" x="4" y="296" width="164" height="52" rx="10"/>
-    <text class="slx-t" x="86" y="318" text-anchor="middle">No state inspection</text>
-    <text class="slx-t" x="86" y="336" text-anchor="middle">(c. 143, s. 62, 71E)</text>
-    <rect class="slx-b" x="172" y="296" width="164" height="52" rx="10"/>
-    <text class="slx-t" x="254" y="318" text-anchor="middle">Certificate posted</text>
-    <text class="slx-t" x="254" y="336" text-anchor="middle">near the car (s. 65)</text>
-    <path class="slx-a" d="M86 52 V72" marker-end="url(#slx-ar)"/>
-    <path class="slx-a" d="M86 126 V146" marker-end="url(#slx-ar)"/>
-    <path class="slx-a" d="M86 200 V220" marker-end="url(#slx-ar)"/>
-    <path class="slx-a" d="M86 274 V294" marker-end="url(#slx-ar)"/>
-    <path class="slx-a" d="M254 52 V72" marker-end="url(#slx-ar)"/>
-    <path class="slx-a" d="M254 126 V146" marker-end="url(#slx-ar)"/>
-    <path class="slx-a" d="M254 200 V220" marker-end="url(#slx-ar)"/>
-    <path class="slx-a" d="M254 274 V294" marker-end="url(#slx-ar)"/>
-    <rect class="slx-tc" x="4" y="372" width="332" height="2"/>
-    <text class="slx-t" x="170" y="398" text-anchor="middle">Both paths: a written contract with the</text>
-    <text class="slx-t" x="170" y="418" text-anchor="middle">contractor's registration number (c. 142A, s. 2)</text>
+    <rect class="nl-chart-top" x="4" y="4" width="164" height="48" rx="10"/>
+    <text class="nl-chart-h" x="86" y="24" text-anchor="middle">Stair lift</text>
+    <text class="nl-chart-t" x="86" y="42" text-anchor="middle">seat on a rail, in a home</text>
+    <rect class="nl-chart-top" x="172" y="4" width="164" height="48" rx="10"/>
+    <text class="nl-chart-h" x="254" y="24" text-anchor="middle">Wheelchair lift or</text>
+    <text class="nl-chart-h" x="254" y="42" text-anchor="middle">home elevator</text>
+    <rect class="nl-chart-box" x="4" y="74" width="164" height="52" rx="10"/>
+    <text class="nl-chart-t" x="86" y="96" text-anchor="middle">Written contract over</text>
+    <text class="nl-chart-t" x="86" y="114" text-anchor="middle">$1,000 (c. 142A, s. 2)</text>
+    <rect class="nl-chart-box" x="172" y="74" width="164" height="52" rx="10"/>
+    <text class="nl-chart-t" x="254" y="96" text-anchor="middle">Plans filed, state</text>
+    <text class="nl-chart-t" x="254" y="114" text-anchor="middle">approval first (s. 62)</text>
+    <rect class="nl-chart-box" x="4" y="148" width="164" height="52" rx="10"/>
+    <text class="nl-chart-t" x="86" y="170" text-anchor="middle">Ask the town about</text>
+    <text class="nl-chart-t" x="86" y="188" text-anchor="middle">a local permit</text>
+    <rect class="nl-chart-box" x="172" y="148" width="164" height="52" rx="10"/>
+    <text class="nl-chart-t" x="254" y="170" text-anchor="middle">Licensed elevator</text>
+    <text class="nl-chart-t" x="254" y="188" text-anchor="middle">mechanic (s. 71B)</text>
+    <rect class="nl-chart-box" x="4" y="222" width="164" height="52" rx="10"/>
+    <text class="nl-chart-t" x="86" y="253" text-anchor="middle">Install</text>
+    <rect class="nl-chart-box" x="172" y="222" width="164" height="52" rx="10"/>
+    <text class="nl-chart-t" x="254" y="244" text-anchor="middle">Inspection and test</text>
+    <text class="nl-chart-t" x="254" y="262" text-anchor="middle">for acceptance (s. 64)</text>
+    <rect class="nl-chart-box" x="4" y="296" width="164" height="52" rx="10"/>
+    <text class="nl-chart-t" x="86" y="318" text-anchor="middle">No state inspection</text>
+    <text class="nl-chart-t" x="86" y="336" text-anchor="middle">(c. 143, s. 62, 71E)</text>
+    <rect class="nl-chart-box" x="172" y="296" width="164" height="52" rx="10"/>
+    <text class="nl-chart-t" x="254" y="318" text-anchor="middle">Certificate posted</text>
+    <text class="nl-chart-t" x="254" y="336" text-anchor="middle">near the car (s. 65)</text>
+    <path class="nl-chart-line" d="M86 52 V72" marker-end="url(#slx-ar)"/>
+    <path class="nl-chart-line" d="M86 126 V146" marker-end="url(#slx-ar)"/>
+    <path class="nl-chart-line" d="M86 200 V220" marker-end="url(#slx-ar)"/>
+    <path class="nl-chart-line" d="M86 274 V294" marker-end="url(#slx-ar)"/>
+    <path class="nl-chart-line" d="M254 52 V72" marker-end="url(#slx-ar)"/>
+    <path class="nl-chart-line" d="M254 126 V146" marker-end="url(#slx-ar)"/>
+    <path class="nl-chart-line" d="M254 200 V220" marker-end="url(#slx-ar)"/>
+    <path class="nl-chart-line" d="M254 274 V294" marker-end="url(#slx-ar)"/>
+    <rect class="nl-chart-mark" x="4" y="372" width="332" height="2"/>
+    <text class="nl-chart-t" x="170" y="398" text-anchor="middle">Both paths: a written contract with the</text>
+    <text class="nl-chart-t" x="170" y="418" text-anchor="middle">contractor's registration number (c. 142A, s. 2)</text>
   </svg>
   <figcaption>The state approval, licensing and inspection steps apply only to the right-hand path. Sources: M.G.L. chapter 143, sections 62, 64, 65, 71B and 71E, and chapter 142A, section 2, malegislature.gov, retrieved 2026-12-01.</figcaption>
 </figure>

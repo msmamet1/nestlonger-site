@@ -364,17 +364,17 @@ def offers(t, cite):
         for number in PHONE.findall(s["how"]):
             if number not in s["text"]:
                 sys.exit(f'{t["slug"]}: {number} is in the line for "{s["label"]}" and not in its text')
-        label = f'<span class="nl-faq-q" style="display:block">{e(s["label"])}</span>'
+        label = f'<span class="nl-faq-q">{e(s["label"])}</span>'
         answer = f'<div class="nl-faq-a">{e(s["text"])}{cite(s["src"])}</div>'
         if not PHONE.search(s["how"]):
             out.append(f'          <details class="nl-faq-item"><summary><span>{label}'
-                       f' <span class="nl-post-note" style="display:block;line-height:1.5;margin-top:2px">{e(s["how"])}</span></span></summary>')
+                       f' <span class="nl-post-note">{e(s["how"])}</span></span></summary>')
             out.append(f'            {answer}</details>')
             continue
         # A link inside the part that opens the row can't be told from the row by a screen reader, so
         # the line with the number stands under it. The padding makes the number a 44px target
         # without moving the line.
-        how = PHONE.sub(lambda m: f'<a href="tel:{tel(m[0])}" style="white-space:nowrap;display:inline-block;padding:6px 0 18px;margin:-6px 0 -18px">{m[0]}</a>', e(s["how"]))
+        how = PHONE.sub(lambda m: f'<a href="tel:{tel(m[0])}" class="nl-tel-tap">{m[0]}</a>', e(s["how"]))
         out.append(f'          <div class="nl-faq-call"><details class="nl-faq-item"><summary><span>{label}</span></summary>')
         out.append(f'            {answer}</details>')
         out.append(f'            <p class="nl-post-note">{how}</p></div>')

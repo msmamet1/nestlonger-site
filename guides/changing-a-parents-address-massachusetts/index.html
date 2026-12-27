@@ -27,7 +27,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=a0545d4524" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=56282f0102" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -91,48 +91,8 @@
   ]
 }
   </script>
-  <style>
-    .nl-eq-stack th[scope="row"] { min-width: 130px; vertical-align: top; }
-    .nl-eq-stack td { vertical-align: top; }
-    @media (max-width: 600px) {
-      .nl-eq-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-      .nl-eq-stack tr { display: block; padding: var(--nl-space-m) 0; border-bottom: 1px solid var(--nl-border); }
-      .nl-post-body .nl-eq-stack th[scope="row"], .nl-post-body .nl-eq-stack td { display: block; border: 0; padding: 2px 0; font-size: var(--nl-type-small); }
-      .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
-      .nl-eq-stack td::before { content: attr(data-l) ": "; font-weight: 600; }
-    }
-    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
-    .nl-tl [hidden] { display: none; }
-    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: 1rem; }
-    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
-    .nl-tl .nl-input[aria-invalid="true"] { border-color: var(--nl-terracotta); }
-    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
-    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
-    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
-    .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
-    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
-    .nl-sheet[hidden] { display: none; }
-    @media print {
-      @page { size: letter; margin: 0.6in; }
-      .nl-sheet-screen { display: none; }
-      .nl-post-body .nl-sheet h4 { margin: 9pt 0 0; font-size: 11pt; line-height: 1.2; color: black; }
-      .nl-post-body .nl-sheet .nl-sheet-only:has(.nl-sheet-fill) { margin: 5pt 0 0; }
-      .nl-post-body .nl-sheet-table { margin-top: 3pt; }
-      .nl-post-body .nl-sheet h3 { margin: 0; }
-      .nl-post-body .nl-sheet-table th, .nl-post-body .nl-sheet-table td { padding: 2pt 5pt; }
-      .nl-sheet-table tr { height: 0.3in; }
-      .nl-sheet-table thead th:first-child { width: 36%; }
-      .nl-post-body .nl-sheet .nl-sheet-end { margin: 5pt 0 0; font-size: 8pt; }
-    }
-    .nl-row-a .nl-fill { margin: 16px 0; }
-    .nl-fill .nl-pair, .nl-fill .nl-three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 7.5em); gap: 0 12px; align-items: end; }
-    .nl-fill .nl-pair.is-even { grid-template-columns: repeat(auto-fit, minmax(min(8.5em, 100%), 1fr)); }
-    .nl-fill .nl-three { grid-template-columns: minmax(0, 1fr) minmax(0, 4.2em) minmax(0, 6em); }
-    @media (max-width: 22em) { .nl-fill .nl-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nl-fill .nl-three > :first-child { grid-column: 1 / -1; } }
-    .nl-fill .nl-fill-h { margin: 16px 0 4px; }
-  </style>
 </head>
-<body id="top">
+<body id="top" class="nl-paper">
   <a class="nl-skip" href="#main">Skip to content</a>
 
   <header class="nl-nav">
@@ -408,7 +368,7 @@
         </aside>
         <h2 id="checklist">A checklist to work down</h2>
         <p>Type the day of the move and print it. Or print it blank.</p>
-        <section class="nl-form-card nl-tl nl-sheet" id="sheet-change-of-address" aria-label="Change of address checklist" hidden>
+        <section class="nl-form-card nl-tl nl-sheet nl-sheet-tight" id="sheet-change-of-address" aria-label="Change of address checklist" hidden>
           <h3 class="nl-sheet-only">Change of address checklist</h3>
           <div class="nl-sheet-screen">
           <div class="nl-field" id="ca-move-f">
