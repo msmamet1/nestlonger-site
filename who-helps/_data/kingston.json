@@ -44,9 +44,10 @@
     {
       "label": "Help finding services",
       "how": "Outreach line: extension 6044",
-      "text": "The Council's Network of Partners sheet, revised March 3, 2026, gives its outreach line (extension 6044) and transportation line (extension 6040) at the main number, and points residents to SHINE for Medicare questions, South Shore Community Action Council for fuel and heating help, the Plymouth Area Coalition food pantry on Bishop's Highway and St. Joseph's on Main Street in Kingston, and the Scituate Etrusco Association for durable medical equipment rental.",
+      "text": "The Council's Network of Partners sheet, revised March 3, 2026, gives its outreach line (extension 6044) and transportation line (extension 6040) at the main number, and points residents to SHINE for Medicare questions, South Shore Community Action Council for fuel and heating help, the Plymouth Area Coalition food pantry on Bishop's Highway and St. Joseph's on Main Street in Kingston, and Scituate Etrusco Associates, which lends medical equipment free.",
       "src": [
-        "town-partners"
+        "town-partners",
+        "etrusco"
       ]
     },
     {
@@ -137,6 +138,12 @@
       "name": "Town of Kingston, \"Tax Exemptions\" (Assessors), kingstonma.gov",
       "url": "https://kingstonma.gov/161/Tax-Exemptions",
       "read": "2026-12-23"
+    },
+    {
+      "id": "etrusco",
+      "name": "Scituate Etrusco Associates, \"Equipment\", scituateetrusco.org",
+      "url": "https://www.scituateetrusco.org/how-we-help",
+      "read": "2026-12-27"
     }
   ],
   "home_health": {

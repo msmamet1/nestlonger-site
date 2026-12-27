@@ -39,6 +39,8 @@
    "asked": ["home inspection for elderly", "home safety check", "home safety inspection", "safety assessment"]},
   {"page": "/readiness/",
    "asked": ["stay home", "stay in her home", "stay in his home", "stay in her house", "stay in his house", "age at home"]},
+  {"page": "/ramp-calculator/",
+   "asked": ["ramp setback", "zoning ramp"]},
   {"page": "/who-helps/",
    "asked": ["who can help"]},
   {"page": "/guides/hiring-a-caregiver/",

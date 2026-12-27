@@ -50,6 +50,8 @@ SHARED = re.compile("|".join((
     r'<summary class="nl-btn nl-btn-ghost">.*?</summary>',
     # the line under boxes to fill in, and the number before a step's heading, which the stylesheet writes now
     r'What you type stays [^.<]*\.',
+    # where to borrow equipment, on every town help page, and the line it replaced
+    r'<p>(?:Etrusco Associates in Scituate lends|Need a walker or wheelchair for a while|The state says each Council on Aging sets).*?</p>',
     # the picture a link shows when it is sent
     r'<meta (?:property="og:image(?::\w+)?"|name="twitter:(?:card|image)(?::\w+)?")[^>]*>',
     r'(?<=<h[23]>)\s*\d+\. |(?<=">)\d+\. (?=[^<]*</h[23]>)',

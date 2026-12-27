@@ -103,7 +103,11 @@ STATE_SOURCES = [
 VSO_ROLE_URL = "https://www.mass.gov/info-details/local-veterans-service-officers"
 VSO_ABOUT = "It takes applications for state veterans' benefits."
 
-COA_ABOUT = "The state says each Council on Aging sets its own priorities from local needs and resources."
+# The towns Scituate Etrusco Associates lends to, from its own page, scituateetrusco.org/how-we-help, read 2026-12-27.
+ETRUSCO_TOWNS = {"abington", "cohasset", "duxbury", "hanover", "hanson", "hingham", "hull", "kingston", "marshfield",
+                 "norwell", "pembroke", "rockland", "scituate", "whitman"}
+ETRUSCO_PHONE = "(781) 545-4411"
+BORROW = "index.html#faq-where-can-my-parent-borrow-a-walker-wheelchair-or-shower-chair"
 
 CMS_SOURCES = [
     {"id": "cms-hh", "name": "Centers for Medicare & Medicaid Services, \"Home Health Care Agencies\", Provider Data Catalog, data.cms.gov",
@@ -375,6 +379,14 @@ def offers(t, cite):
         out.append(f'            {answer}</details>')
         out.append(f'            <p class="nl-post-note">{how}</p></div>')
     return out + ['        </div>']
+
+
+def borrow(t):
+    """Where to borrow equipment free. The answer on the who-helps page has the sources."""
+    if t["slug"] in ETRUSCO_TOWNS:
+        return (f'        <p>Etrusco Associates in Scituate lends walkers and wheelchairs free: <a href="tel:{tel(ETRUSCO_PHONE)}" style="white-space:nowrap">{ETRUSCO_PHONE}</a>.'
+                f' <a href="{BORROW}">More places to borrow</a>.</p>')
+    return f'        <p>Need a walker or wheelchair for a while? <a href="{BORROW}">Where to borrow one free</a>.</p>'
 
 
 def rides(t, cite):
@@ -707,7 +719,7 @@ def page(t, all_listings=()):
     state_page = f'<a href="{e(STATE_SOURCES[0]["url"], quote=True)}">mass.gov, Find Your Local Council on Aging</a> and ' if coa.get("listed_as") else ""
     out.append(f'        <p class="nl-post-meta">Source: {state_page}<a href="{e(coa["url"], quote=True)}">the town\'s page</a>, read {bt.human(t["checked"])}.</p>')
     out += offers(t, cite)
-    out.append(f'        <p>{e(COA_ABOUT)}{cite(["state-coa"])}</p>')
+    out.append(borrow(t))
 
     out.append('        <h2 id="aging-services">The regional Aging Services Access Point</h2>')
     out.append(f'        <p>An Aging Services Access Point is an agency under contract with the state\'s Executive Office of Aging &amp; Independence for adults 60 and older and their caregivers. For {e(name)} it is {e(asap["name"].rstrip("."))}.{cite(asap["src"])}</p>')
