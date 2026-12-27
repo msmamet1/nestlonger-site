@@ -128,13 +128,12 @@ ASK_OPEN = False
 # Rules added to the ones the Worker has: for the model that writes, and the one that checks.
 ASK_WRITE = [
     'Whether to take, stop, skip or change a medicine, or whether one causes something they feel: always choose none, with who set to doctor.',
-    'Whether a person gets a program, with or without their figures: never yes, no, maybe or likely, never repeat their figures and never compare them with a limit. Say that the program decides and how to ask or apply, with who set to program. If the parts do not hold that, choose none, with who set to program.',
-    'A lawsuit, a bill or a letter they have been sent: say what the law says about people in general ("a son or daughter", "a nursing home"), never "you", and make first the call to a lawyer.',
-    'Never write about the guides themselves: not what they say, give, hold or leave out. Answer the part you can and leave the rest out without a word. If no part of it can be answered, choose none.',
+    'Whether a person gets a program, or whether a program, plan or insurer will pay for something of theirs, with or without their figures: always choose none, with who set to program. What a program is, and how to apply for one, may be answered.',
+    'A lawsuit, a bill they are told to pay or a legal letter they have been sent: always choose none, with who set to lawyer.',
+    'Never write about the guides themselves: not what they say, give, hold or leave out. Answer the part you can. If no part of it can be answered, choose none.',
     'If a part of the question is left out, close with who to ask about it, such as "Ask an agency for a price for nights." That needs no source.',
-    'Asked which of two things costs less, give the published figure the parts hold for each, or for the one they hold, and say a written quote settles it. Do not say which is cheaper.',
-    'Keep every "unless", "except" and "only if" that the part puts on a rule. If there is no room for it, leave the rule out.',
     'With two prices or amounts, give each its own figure and say what it is for. Never write "the lower figure" or "the higher one".',
+    'Keep every "unless", "except" and "only if" that the part puts on a rule. If there is no room for it, leave the rule out.',
 ]
 ASK_READ = [
     'Also turn a line down as unsupported if it gives a rule and drops an "unless", "except" or "only if" that its source puts on that rule.',
