@@ -1,5 +1,6 @@
 ---
 title: "Automatic Pill Dispensers for a Parent (2026): Which to Buy, and What Each Costs Over Three Years"
+search_title: "Automatic Pill Dispensers for a Parent (2026): Which to Buy"
 description: "Automatic pill dispensers for an older parent, compared from the makers’ own pages: who gets the alert, what a missed dose does, and three-year cost."
 date: 2026-12-27
 category: Home tech

@@ -1,5 +1,6 @@
 ---
 title: "JubileeTV Review (2026): What It Costs, What Your Parent Has to Do, and Who It Suits"
+search_title: "JubileeTV Review (2026): What It Costs and Who It Suits"
 description: "JubileeTV lets you fix a parent’s TV and video call them from your phone. What it costs over three years, what it can see, and who should skip it."
 date: 2026-12-23
 category: Home tech

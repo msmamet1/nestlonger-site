@@ -649,8 +649,8 @@ def page(t, all_listings=()):
     desc = (f"{name}'s Council on Aging and the regional Aging Services Access Point: "
             f"phone, address and what each offers, from the town and the state.")
     if t.get("home_health"):
-        desc = (f"{name}'s Council on Aging, the regional Aging Services Access Point and the "
-                f"Medicare-certified home health agencies and hospices serving the town, from the town, the state and CMS.")
+        desc = (f"{name}'s Council on Aging, Aging Services Access Point, and Medicare-certified "
+                f"home health agencies and hospices, from the town, the state and CMS.")
     office = lambda o, kind: {"@type": "GovernmentOffice" if kind == "coa" else "Organization",
                               "name": o["name"], "telephone": o["phone"], "url": o["url"],
                               "address": {"@type": "PostalAddress", "streetAddress": o["address"].split(",")[0],

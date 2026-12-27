@@ -1,5 +1,6 @@
 ---
 title: "Stair Lift Installation for a Parent in Massachusetts: What Happens and What the Law Requires (2026)"
+search_title: "Stair Lift Installation in Massachusetts: What the Law Says"
 description: "In Massachusetts a home stair lift is outside the state elevator law, but a wheelchair lift needs state approval and a licensed mechanic. What to ask first."
 date: 2026-12-01
 category: Stair lifts and ramps

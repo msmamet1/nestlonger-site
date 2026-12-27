@@ -168,7 +168,7 @@ def load_towns():
 def page(towns):
     e = html.escape
     title = "ADU planner for Massachusetts towns"
-    desc = "Pick a Massachusetts town and who the unit is for: see what the town's bylaw and state law allow for an ADU, the state programs that help with planning and paying, and the next step. Free, no email needed."
+    desc = "Pick a Massachusetts town and who the unit is for: see what the town's bylaw and state law allow for an ADU, and the next step. Free, no email needed."
     blob = json.dumps(WHO, ensure_ascii=False).replace("</", "<\\/")
     sources = (bt.STATE_SOURCES + [p["src"] | {"id": p["id"]} for p in PROGRAMS]
                + [p["figure"][1] for p in PROGRAMS if "figure" in p] + [c[1] for c in COSTS])

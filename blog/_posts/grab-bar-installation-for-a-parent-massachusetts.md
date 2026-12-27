@@ -1,5 +1,6 @@
 ---
 title: "Grab Bar Installation for a Parent: What to Ask the Installer, and What Massachusetts Law Requires"
+search_title: "Grab Bar Installation for a Parent: What to Ask the Installer"
 description: "Hiring someone to install grab bars for a parent: the federal spec to ask for, and the written-contract, deposit and registration rules Massachusetts sets."
 date: 2026-10-01
 category: Grab bars

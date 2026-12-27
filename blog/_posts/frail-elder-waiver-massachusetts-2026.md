@@ -1,5 +1,6 @@
 ---
 title: "Frail Elder Waiver in Massachusetts: Who Qualifies in 2027 and How to Apply"
+search_title: "Frail Elder Waiver in Massachusetts: 2027 Rules, How to Apply"
 description: "How the Massachusetts Frail Elder Waiver works in 2027: who qualifies, why it counts only your parent's income, what help it offers at home, and how to apply."
 date: 2026-12-01
 updated: 2026-12-24

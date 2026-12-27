@@ -1,5 +1,6 @@
 ---
 title: "Jacuzzi Bath Remodel Review (2026): What It Costs, the One-Day Claim and the Warranty"
+search_title: "Jacuzzi Bath Remodel Review (2026): Cost and Warranty"
 description: "Jacuzzi’s one-day bath remodel for an older parent: the prices we could find, how long installs took, and the labor its warranty document leaves out."
 date: 2026-12-25
 category: Bathroom safety

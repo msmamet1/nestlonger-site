@@ -185,6 +185,7 @@ This rule exists because three consecutive specs each removed the same class of 
 3. Pick a `?src=` value for its CTAs
 4. Set canonical, OG, and Twitter meta to the `https://www.nestlonger.com/…` absolute URL
 5. Reference the shared schema `@id`s rather than redeclaring the Organization
+6. Keep `<title>` to 61 characters and the description to 160, the words people search for first; `site-lint.py` fails over that. The site's name goes after a title only when both fit in 60. The `<h1>` may be longer. A blog post with a long title gives the short one as `search_title` in its front matter
 
 Blog posts are generated from markdown, not hand-authored HTML. Commit one file, `blog/_posts/<slug>.md` (YAML front matter plus a markdown body), and nothing else; on push, CI runs `tools/build-blog.py` to render `blog/<slug>.html` from `tools/blog-post.tmpl.html`, rewrite the post list and Blog JSON-LD on `blog/index.html`, and update the blog section of `llms.txt`, then the sitemap and fingerprint scripts run and the bot commits the result. The full field table and the validation rules are in README, "Adding a blog post". A future-dated post renders with `noindex` and stays out of the index, `llms.txt`, and the sitemap until its date passes, so drafts can be committed ahead of time. Preview locally with `pip install markdown` then `python3 tools/build-blog.py`.
 

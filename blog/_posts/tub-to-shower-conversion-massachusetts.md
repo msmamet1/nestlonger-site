@@ -1,5 +1,6 @@
 ---
 title: "Tub to Shower Conversion for a Parent in Massachusetts: Sizes, Permits and Inspections (2026)"
+search_title: "Tub to Shower Conversion in Massachusetts: Sizes and Permits"
 description: "A tub to shower conversion in Massachusetts is plumbing work: a licensed plumber's permit, inspections, a 32 inch code minimum and a 120°F valve limit."
 date: 2026-12-15
 updated: 2026-12-25

@@ -166,7 +166,8 @@ The slug is the filename. Fields are required unless marked optional.
 
 | Field | Rule |
 | --- | --- |
-| `title` | Under 110 characters. Becomes `<title>`, `og:title`, the `headline`, and the breadcrumb name. |
+| `title` | Under 110 characters. Becomes the headline on the page, the `headline` in the data and the breadcrumb name, and `<title>` and `og:title` when there is no `search_title`. |
+| `search_title` | Optional; needed when `title` is over 61 characters. 61 characters at most, the words people search for first. Becomes `<title>`, `og:title` and `twitter:title`. |
 | `description` | 140–158 characters. Becomes the meta description, `og:description`, `twitter:description`, and the BlogPosting `description`. |
 | `date` | `YYYY-MM-DD`. The published date, visible and in the schema. |
 | `updated` | `YYYY-MM-DD`, optional; defaults to `date`. Drives `dateModified` and the sitemap `<lastmod>`. |

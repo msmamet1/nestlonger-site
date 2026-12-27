@@ -1,5 +1,6 @@
 ---
 title: "BrightStar Care Review (2026): Costs, Minimum Hours and What the Nurse Does"
+search_title: "BrightStar Care Review (2026): Costs, Hours and the Nurse"
 description: "BrightStar Care for an older parent: the hourly prices we could find, minimum visits that change by office, and what to get in writing in Massachusetts."
 date: 2026-12-27
 category: In-home care

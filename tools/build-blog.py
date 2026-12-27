@@ -427,8 +427,15 @@ def render_post(post, template):
     elif post["staged"]:
         robots = ('  <meta name="robots" content="noindex" />\n'
                   '  <meta name="nl-release" content="staged" />\n')
+    # The title a search result shows. The site's name goes after it only when both fit in 60 characters.
+    search_title = post["search_title"]
+    page_title = f"{search_title}, NestLonger"
+    if len(page_title) > 60:
+        page_title = search_title
     tokens = {
         "@@ROBOTS@@": robots.rstrip("\n"),
+        "@@PAGE_TITLE@@": html.escape(page_title, quote=True),
+        "@@SEARCH_TITLE@@": html.escape(search_title, quote=True),
         "@@TITLE@@": html.escape(post["title"], quote=True),
         "@@DESCRIPTION@@": html.escape(post["description"], quote=True),
         "@@SLUG@@": post["slug"],
@@ -580,6 +587,7 @@ def main():
                 "slug": slug,
                 "meta": meta,
                 "title": meta["title"],
+                "search_title": meta.get("search_title") or meta["title"],
                 "description": meta["description"],
                 "category": meta["category"],
                 "date": meta["date"],

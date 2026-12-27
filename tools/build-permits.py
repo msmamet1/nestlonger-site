@@ -320,7 +320,7 @@ def page():
     groups = by_region()
     title = "ADU permits in Massachusetts, by city and town"
     desc = (f"State figures for ADU applications and approvals in all {len(PLACES)} Massachusetts cities and towns, January 2025 to June 2026, "
-            "from the state's ADU survey, with the statewide totals and every source linked.")
+            "from the state's ADU survey.")
     jsonld = {
         "@context": "https://schema.org",
         "@graph": [

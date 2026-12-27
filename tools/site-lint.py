@@ -43,6 +43,9 @@ GROUP = re.compile(r'<details class="nl-row nl-faq-group">.*?<h3 class="nl-row-q
 ID = re.compile(r'''\s(?:id|name)\s*=\s*["']([^"']+)["']''', re.I)
 PARTS_BY_SCRIPT = {('family/index.html', 'example')}  # the page's script reads these
 MAX_LOOSE_QUESTIONS = 15  # a longer list is sorted into topics a reader can pick from
+TITLE = re.compile(r'<title>(.*?)</title>', re.S)
+DESCRIPTION = re.compile(r'<meta\s+name="description"\s+content="(.*?)"', re.S)
+MAX_TITLE, MAX_DESCRIPTION = 61, 160
 SITE = 'https://www.nestlonger.com/'
 SERVED_ELSEWHERE = ('api/',)  # the forms Worker answers /api/*
 
@@ -88,6 +91,13 @@ def resolves(page, ref):
     return os.path.isfile(full) or os.path.isfile(full + '.html')
 
 
+def head_lengths(text):
+    """The title and the description a search result prints, each with the most characters it may have."""
+    for what, pattern, most in (('title', TITLE, MAX_TITLE), ('description', DESCRIPTION, MAX_DESCRIPTION)):
+        m = pattern.search(text)
+        yield what, html.unescape(m.group(1)).strip() if m else '', most
+
+
 def main():
     problems = []
     texts = {page: open(os.path.join(ROOT, page), encoding='utf-8').read() for page in sorted(pages())}
@@ -101,6 +111,10 @@ def main():
             except json.JSONDecodeError as e:
                 line = text.count('\n', 0, m.start(1)) + e.lineno
                 problems.append(f'{page}:{line}: JSON-LD block {i} does not parse: {e.msg}')
+        for what, said, most in head_lengths(text):
+            if len(said) > most:
+                problems.append(f'{page}: its {what} is {len(said)} characters and search results cut it at about {most}: "{said}"'
+                                + (' (a post takes a shorter one as search_title in its front matter)' if what == 'title' and page.startswith('blog/') else ''))
         questions = text.count('<details class="nl-faq-item" id=')
         if questions > MAX_LOOSE_QUESTIONS and 'nl-faq-group' not in text:
             problems.append(f'{page}: {questions} questions in one list; over {MAX_LOOSE_QUESTIONS} they go under topic '

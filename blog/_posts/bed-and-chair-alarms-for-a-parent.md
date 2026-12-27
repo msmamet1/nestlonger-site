@@ -1,5 +1,6 @@
 ---
 title: "Bed and Chair Alarms for a Parent Who Gets Up at Night (2026): Which to Buy, When to Skip One"
+search_title: "Bed and Chair Alarms for a Parent (2026): Which to Buy"
 description: "Bed alarms for an older parent, compared from the makers’ own pages: when each one sounds, what it costs over three years, and who should skip it."
 date: 2026-12-25
 category: Home tech

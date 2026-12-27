@@ -1,5 +1,6 @@
 ---
 title: "Does Medicare Advantage Cover Grab Bar Installation in 2027?"
+search_title: "Does Medicare Advantage Cover Grab Bar Installation in 2027?"
 description: "Original Medicare won't pay for grab bars. Some Medicare Advantage plans may, as a chronic-illness benefit with 2027 rules attached. How to check your plan."
 date: 2026-08-29
 updated: 2026-12-24

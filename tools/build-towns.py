@@ -253,6 +253,13 @@ def released(towns):
     return [t for t in towns if not is_staged(t)]
 
 
+def page_title(title):
+    """The title with the site's name after it, or alone when the two are over 60 characters:
+    search results cut a longer one, and print the site's name themselves."""
+    full = f"{title}, NestLonger"
+    return full if len(full) <= 60 else title
+
+
 def head(title, description, path, jsonld, staged=False):
     e = html.escape
     url = f"{SITE}/{path}"
@@ -262,7 +269,7 @@ def head(title, description, path, jsonld, staged=False):
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- GENERATED FILE - do not edit by hand. Source: towns/_data/*.json. Rebuild: python3 tools/build-towns.py -->
-  <title>{e(title)}, NestLonger</title>
+  <title>{e(page_title(title))}</title>
   <meta name="description" content="{e(description, quote=True)}" />
   <link rel="canonical" href="{url}" />{chr(10) + STAGED_META if staged else ""}
 
@@ -627,7 +634,7 @@ def bigger_table(towns):
 def index_page(towns):
     e = html.escape
     title = "Massachusetts ADU law and rules by town"
-    desc = "What the Massachusetts ADU law allows in every city and town except Boston, and what each town's own bylaw adds, read from the law and the bylaw, with sources and the date each page was checked."
+    desc = "What the Massachusetts ADU law allows in every city and town except Boston, and what each town's own bylaw adds, with sources and the date each was checked."
     path = "towns/index.html"
     page = {
         "@type": "CollectionPage",

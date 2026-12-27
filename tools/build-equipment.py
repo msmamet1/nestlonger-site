@@ -114,7 +114,7 @@ def model_page(m, cat):
     title = f'{name} stair lift: specs, manual and support'
     cap = m["capacity"]
     desc = (f'{name} {cat["singular"]}: the maker\'s rated capacity of {cap["value"]}, its specs, owner\'s manual, '
-            f'support page and what its codes and beeps mean, each from the maker\'s own documents.')
+            f'support page and what its codes and beeps mean.')
     url = f"{SITE}/{path}"
     props = [{"@type": "PropertyValue", "name": s["label"], "value": s["value"]} for s in m["specs"] if s["value"]]
     product = {"@type": "Product", "@id": f"{url}#product", "name": name,

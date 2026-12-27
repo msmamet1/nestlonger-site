@@ -1,5 +1,6 @@
 ---
 title: "Building an ADU for an Aging Parent in Massachusetts: What the Rules Allow (2026)"
+search_title: "Building an ADU for an Aging Parent in Massachusetts (2026)"
 description: "A Massachusetts town can't make an ADU family-only or age-restricted, or require the owner to live there. What that means when the unit is for a parent."
 date: 2026-11-29
 category: ADUs

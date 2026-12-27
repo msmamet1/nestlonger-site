@@ -1,5 +1,6 @@
 ---
 title: "Home Care vs Home Health in Massachusetts: What Each Is and How to Choose an Agency (2026)"
+search_title: "Home Care vs Home Health in Massachusetts: How to Choose"
 description: "Home health is skilled nursing or therapy a doctor orders; home care is daily help. How Massachusetts licenses each in 2026, and what to ask an agency first."
 date: 2026-12-08
 category: In-home care

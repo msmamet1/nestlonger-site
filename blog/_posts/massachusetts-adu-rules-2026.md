@@ -1,5 +1,6 @@
 ---
 title: "Massachusetts ADU Rules in 2026: What Your Town Can Still Require"
+search_title: "Massachusetts ADU Rules in 2026: What Towns Can Require"
 description: "Since February 2025, Massachusetts towns must allow a qualifying ADU by right - no special permit. Here's what the state protects and what a town can add."
 date: 2026-08-29
 category: ADUs

@@ -1,5 +1,6 @@
 ---
 title: "Power of Attorney in Massachusetts for a Parent: What It Does, and Where It Stops (2026)"
+search_title: "Power of Attorney in Massachusetts for a Parent (2026)"
 description: "A Massachusetts power of attorney for a parent needs durable wording. Selling the house adds a notary, and Social Security needs a separate application."
 date: 2026-12-22
 category: The paperwork

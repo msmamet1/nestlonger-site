@@ -1,5 +1,6 @@
 ---
 title: "VA HISA Grant 2026: The Limits, What Is on the List, How to Apply and How Long It Takes"
+search_title: "VA HISA Grant 2026: The Limits, the List and How to Apply"
 description: "The VA’s HISA grant has a lifetime limit of $6,800 or $2,000. See which limit applies, what is on the VA’s list, how to apply and how long it takes."
 date: 2026-08-29
 updated: 2026-12-25

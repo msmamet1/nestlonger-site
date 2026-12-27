@@ -1,5 +1,6 @@
 ---
 title: "How to Finance an ADU in Massachusetts: Two State Programs (2026)"
+search_title: "How to Finance an ADU in Massachusetts: Two State Programs"
 description: "Massachusetts now has two state ADU loan programs: MassHousing's up to $250,000, and a 0% state loan up to $50,000 when the unit is for an aging parent."
 date: 2026-08-29
 updated: 2026-11-29

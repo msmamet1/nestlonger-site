@@ -1,5 +1,6 @@
 ---
 title: "Aging in Place: What the First Year of Arranging a Parent's Home Involves"
+search_title: "Aging in Place: The First Year of Arranging a Parent's Home"
 description: "A practical order of operations for adult children on the South Shore: what to sort first when a parent wants to stay home, and where each decision leads."
 date: 2026-08-29
 category: Planning ahead
