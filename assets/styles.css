@@ -1562,7 +1562,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .nl-checklist inpu
 .nl-post-body h2[data-step] { position: relative; min-height: 38px; padding-left: var(--nl-space-2xl); }
 .nl-post-body h2[data-step]::before { content: attr(data-step); top: 0; }
 
-.nl-post-note { padding-left: var(--nl-space-m); border-left: 3px solid var(--nl-accent); }
+.nl-post-note:where(:not(span)) { padding-left: var(--nl-space-m); border-left: 3px solid var(--nl-accent); } /* a span is small text inside a line, not a note */
 .nl-page-link { margin-top: var(--nl-space-m); } /* tools/build-page-links.py: the line that ends a section */
 .nl-town-fold[open] > summary { margin-bottom: var(--nl-space-m); }
 
