@@ -41,7 +41,8 @@ This script does that one job and nothing else:
    filled from the list already on the page.
 
 7. Script versions: assets/keep-typing.js, on pages with boxes to fill in,
-   assets/inches.js, on pages that take inches, and assets/print-page.js get the ?v= of their own bytes.
+   assets/inches.js, on pages that take inches, assets/fill-form.js, on pages that fill in
+   an agency's form, and assets/print-page.js get the ?v= of their own bytes.
 8. Printing: loads assets/print-page.js on every guide, post, pillar and town page.
 9. Sending: loads assets/send-page.js on every page with "Read next".
    Pages that lay out their own paper (OWN_PAPER) don't get it.
@@ -100,7 +101,7 @@ SEARCH_SVG = (
     '<circle cx="7.5" cy="7.5" r="5.5"/><path d="M11.8 11.8 16.5 16.5"/></svg>'
 )
 
-VERSIONED = re.compile(r'(assets/(keep-typing\.js|print-page\.js|send-page\.js|inches\.js)\?v=)[0-9a-f]*')
+VERSIONED = re.compile(r'(assets/(keep-typing\.js|print-page\.js|send-page\.js|inches\.js|fill-form\.js)\?v=)[0-9a-f]*')
 GRAB = re.compile(r'<a href="([^"]*?)grab-bars\.html"')
 NAV = re.compile(r'<nav class="nl-nav-links">.*?</nav>', re.S)
 NAV_CTA = re.compile(r'^[ \t]*<a href="[^"]*" class="nl-btn[^"]*">[^\n]*</a>\n', re.M)

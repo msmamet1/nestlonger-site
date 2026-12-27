@@ -24,7 +24,7 @@
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preload" href="assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/styles.css?v=14861e15c6" />
+  <link rel="stylesheet" href="assets/styles.css?v=2b1e495297" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -269,7 +269,7 @@
           "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D/Section4",
           "https://www.mass.gov/info-details/massachusetts-law-about-health-care-proxies-and-living-wills"
         ],
-        "text": "Yes. The state posts a two-page form, dated 12/03. The Central Massachusetts Partnership to Improve Care at the End of Life prepared it. The law doesn’t set a form of its own. It says a proxy must: Identify your parent and the agent; Say your parent intends the agent to have authority to make health care decisions for them; Describe any limits on that authority; Say the authority begins if it is determined, under section 6, that your parent lacks capacity to make health care decisions. The state law libraries’ guide lists the laws and sample forms. Source: M.G.L. c. 201D, section 4, read December 26, 2026."
+        "text": "Yes. The state posts a two-page form, dated 12/03. The Central Massachusetts Partnership to Improve Care at the End of Life prepared it. You can fill it in on this page, then print and sign it. The law doesn’t set a form of its own. It says a proxy must: Identify your parent and the agent; Say your parent intends the agent to have authority to make health care decisions for them; Describe any limits on that authority; Say the authority begins if it is determined, under section 6, that your parent lacks capacity to make health care decisions. The state law libraries’ guide lists the laws and sample forms. Source: M.G.L. c. 201D, section 4, read December 26, 2026."
       }
     },
     {
@@ -688,8 +688,86 @@
   <section id="health-care-proxy-form" class="nl-section nl-section-cream">
     <div class="nl-section-inner">
       <h2 class="nl-h2">Massachusetts <em>health care proxy form</em></h2>
+      <div class="nl-fill" data-fill="assets/forms/ma-health-care-proxy.json" role="group" aria-labelledby="proxy-fill-h" hidden>
+        <h3 id="proxy-fill-h">Fill it in here, then print and sign</h3>
+        <p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
+          <div class="nl-field">
+            <label class="nl-label" for="proxy-parent">Your parent’s full name</label>
+            <input class="nl-input" id="proxy-parent" data-word="parent" type="text" autocomplete="off">
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="proxy-home">Their street and town</label>
+            <input class="nl-input" id="proxy-home" data-word="home" type="text" autocomplete="off">
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="proxy-county">County</label>
+            <select class="nl-select" id="proxy-county" data-word="county" autocomplete="off"><option value="">Choose one</option><option>Barnstable</option><option>Berkshire</option><option>Bristol</option><option>Dukes</option><option>Essex</option><option>Franklin</option><option>Hampden</option><option>Hampshire</option><option>Middlesex</option><option>Nantucket</option><option>Norfolk</option><option>Plymouth</option><option>Suffolk</option><option>Worcester</option></select>
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="proxy-agent">Agent’s full name</label>
+            <input class="nl-input" id="proxy-agent" data-word="agent" type="text" autocomplete="section-agent name">
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="proxy-agent-phone">Agent’s phone</label>
+            <input class="nl-input" id="proxy-agent-phone" data-word="agent-phone" type="tel" autocomplete="section-agent tel">
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="proxy-agent-street">Agent’s street</label>
+            <input class="nl-input" id="proxy-agent-street" data-word="agent-street" type="text" autocomplete="section-agent address-line1">
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="proxy-agent-city">Agent’s city, state and ZIP</label>
+            <input class="nl-input" id="proxy-agent-city" data-word="agent-city" type="text" autocomplete="off">
+          </div>
+        <div class="nl-fill-more">
+          <button type="button" class="nl-link-btn" data-fill-more="proxy-part-second" aria-expanded="false" aria-controls="proxy-part-second">Add a second person</button>
+          <button type="button" class="nl-link-btn" data-fill-more="proxy-part-limits" aria-expanded="false" aria-controls="proxy-part-limits">Add limits</button>
+        </div>
+        <div class="nl-fill-part" id="proxy-part-second" data-fill-part hidden>
+          <p class="nl-fill-note">The form calls this person the alternate. They step in if the agent is not available.</p>
+          <div class="nl-field">
+            <label class="nl-label" for="proxy-second">Second person’s full name</label>
+            <input class="nl-input" id="proxy-second" data-word="second" type="text" autocomplete="off">
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="proxy-second-phone">Second person’s phone</label>
+            <input class="nl-input" id="proxy-second-phone" data-word="second-phone" type="tel" autocomplete="off">
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="proxy-second-street">Second person’s street</label>
+            <input class="nl-input" id="proxy-second-street" data-word="second-street" type="text" autocomplete="off">
+          </div>
+          <div class="nl-field">
+            <label class="nl-label" for="proxy-second-city">Second person’s city, state and ZIP</label>
+            <input class="nl-input" id="proxy-second-city" data-word="second-city" type="text" autocomplete="off">
+          </div>
+        </div>
+        <div class="nl-fill-part" id="proxy-part-limits" data-fill-part hidden>
+          <div class="nl-field">
+            <label class="nl-label" for="proxy-limits">Limitations, if any, your parent wishes to place on the agent’s authority <span class="nl-label-opt">(optional)</span></label>
+            <textarea class="nl-textarea" id="proxy-limits" data-word="limits" autocomplete="off"></textarea>
+          </div>
+        </div>
+        <button type="button" class="nl-btn nl-btn-primary" data-fill-make>Make the form (PDF)</button>
+        <p class="nl-start-err" role="alert"></p>
+        <div class="nl-fill-ready" data-fill-ready tabindex="-1" role="region" aria-labelledby="proxy-ready-h" hidden>
+          <h3 id="proxy-ready-h">Your form is ready</h3>
+          <p>Read it through before anyone signs.</p>
+          <div class="nl-send-row">
+            <a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a>
+            <button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button>
+            <a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a>
+          </div>
+          <ol>
+            <li><strong>Print it.</strong> The date, the signatures and the witnesses’ lines are blank, for a pen.</li>
+            <li><strong>Your parent signs with two adult witnesses there.</strong> Neither can be the agent or the second person.</li>
+            <li><strong>Give copies</strong> to the agent and the doctor.</li>
+          </ol>
+          <p>This isn’t legal advice. We put your words on the state’s form. We don’t check them.</p>
+        </div>
+      </div>
       <div class="nl-post-body" style="max-width: 640px; margin-top: 8px;">
-        <p><a href="https://www.mass.gov/doc/download-the-massachusetts-healthcare-proxy-form/download" class="nl-btn nl-btn-primary">Open the form on mass.gov (PDF)</a></p>
+        <p><a href="https://www.mass.gov/doc/download-the-massachusetts-healthcare-proxy-form/download">Open the blank form on mass.gov (PDF)</a></p>
         <ol>
           <li><strong>Your parent names an agent,</strong> and an alternate if they want one (<a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D/Section2">section 2</a>).</li>
           <li><strong>They sign with two adult witnesses.</strong> Not the agent (<a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D/Section2">section 2</a>), and on this form not the alternate. The law doesn’t ask for a notary.</li>
@@ -1083,7 +1161,7 @@
         </details>
         <details class="nl-faq-item" id="faq-is-there-a-massachusetts-health-care-proxy-form">
           <summary><h3 class="nl-faq-q">Is there a Massachusetts health care proxy form?</h3></summary>
-          <div class="nl-faq-a"><p>Yes. The state posts <a href="https://www.mass.gov/doc/download-the-massachusetts-healthcare-proxy-form/download">a two-page form</a>, dated 12/03. The Central Massachusetts Partnership to Improve Care at the End of Life prepared it.</p><p>The law doesn’t set a form of its own. It says a proxy must:</p><ul><li>Identify your parent and the agent</li><li>Say your parent intends the agent to have authority to make health care decisions for them</li><li>Describe any limits on that authority</li><li>Say the authority begins if it is determined, under section 6, that your parent lacks capacity to make health care decisions</li></ul><p>The state law libraries’ <a href="https://www.mass.gov/info-details/massachusetts-law-about-health-care-proxies-and-living-wills">guide</a> lists the laws and sample forms.</p><p class="nl-faq-src">Source: M.G.L. c. 201D, section <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D/Section4">4</a>, read December 26, 2026.</p></div>
+          <div class="nl-faq-a"><p>Yes. The state posts <a href="https://www.mass.gov/doc/download-the-massachusetts-healthcare-proxy-form/download">a two-page form</a>, dated 12/03. The Central Massachusetts Partnership to Improve Care at the End of Life prepared it. You can <a href="#health-care-proxy-form">fill it in on this page</a>, then print and sign it.</p><p>The law doesn’t set a form of its own. It says a proxy must:</p><ul><li>Identify your parent and the agent</li><li>Say your parent intends the agent to have authority to make health care decisions for them</li><li>Describe any limits on that authority</li><li>Say the authority begins if it is determined, under section 6, that your parent lacks capacity to make health care decisions</li></ul><p>The state law libraries’ <a href="https://www.mass.gov/info-details/massachusetts-law-about-health-care-proxies-and-living-wills">guide</a> lists the laws and sample forms.</p><p class="nl-faq-src">Source: M.G.L. c. 201D, section <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D/Section4">4</a>, read December 26, 2026.</p></div>
         </details>
         <details class="nl-faq-item" id="faq-does-a-massachusetts-health-care-proxy-have-to-be-notarized">
           <summary><h3 class="nl-faq-q">Does a Massachusetts health care proxy have to be notarized?</h3></summary>
@@ -1379,6 +1457,8 @@
     })();
   </script>
   <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);for(var p=d,n=0;p;p=p.parentElement)if(p.tagName==="DETAILS"&&!p.open){p.open=true;n=1;}if(n)d.scrollIntoView();}o();window.addEventListener("hashchange",o);})();</script>
+  <script defer src="assets/fill-form.js?v=62bf9a0ad9"></script>
+  <script defer src="assets/keep-typing.js?v=f079c3bbad"></script>
   <script id="nl-menu">
     // Menu and footer groups (tools/sync-shared-links.py).
     (function () {

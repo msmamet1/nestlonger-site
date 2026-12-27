@@ -1035,6 +1035,22 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-field-help {
   font-size: var(--nl-type-fine); color: var(--nl-mid); margin-top: 5px; line-height: 1.5;
 }
+/* An agency's form, filled in on the page (assets/fill-form.js). Hidden until the script runs. */
+.nl-fill[hidden], .nl-fill [hidden] { display: none; }
+.nl-fill { max-width: 640px; margin-top: var(--nl-space-m); padding: 14px 20px 16px;
+  background: var(--nl-cream); border: 1px solid var(--nl-border); border-radius: var(--nl-radius-l); }
+.nl-fill h3 { font-family: var(--nl-font-sans); font-size: var(--nl-type-body); font-weight: 600; line-height: 1.35; color: var(--nl-charcoal); }
+.nl-fill-note, .nl-fill-ready p { font-size: var(--nl-type-small); line-height: 1.45; color: var(--nl-mid); margin: 4px 0 8px; }
+.nl-fill .nl-field, .nl-fill .nl-field:last-of-type { margin-bottom: 6px; }
+.nl-fill .nl-label { margin-bottom: 2px; line-height: 1.4; }
+.nl-fill .nl-input, .nl-fill .nl-select { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+.nl-fill-more { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: -4px; }
+.nl-fill-more .nl-link-btn { min-height: 44px; margin: 0; }
+.nl-fill-part { margin: 4px 0 12px; padding-top: 12px; border-top: 1px solid var(--nl-border); }
+.nl-fill-ready { margin-top: var(--nl-space-m); padding-top: var(--nl-space-m); border-top: 1px solid var(--nl-border); }
+.nl-fill-ready:focus { outline: none; }
+.nl-fill-ready ol { margin: 14px 0 12px; padding-left: 22px; font-size: var(--nl-type-small); line-height: 1.55; }
+.nl-fill-ready li + li { margin-top: 6px; }
 .nl-email-slip { font-size: var(--nl-type-small); }
 .nl-email-slip:empty { margin: 0; }
 /* Town checkboxes on the add-your-business form */
@@ -2794,7 +2810,7 @@ h1, h2, h3 { text-wrap: balance; }
    open and each guide's address written out. */
 @media print {
   .nl-nav-links, .nl-footer, .nl-skip, .nl-email-cta, .nl-start-bar, .nl-start-back, .nl-start-skip, .nl-start-acct,
-  .nl-btn, .nl-link-btn, .nl-kept, .nl-plan-more, .nl-plan-share, .nl-plan-checkins, .nl-plan-family, .nl-ch-form, .nl-rd-cta, .nl-plan-start, .nl-read-next, .nl-send, .nl-on-page, .nl-src-box { display: none !important; }
+  .nl-btn, .nl-link-btn, .nl-kept, .nl-plan-more, .nl-plan-share, .nl-plan-checkins, .nl-plan-family, .nl-ch-form, .nl-rd-cta, .nl-plan-start, .nl-read-next, .nl-send, .nl-fill, .nl-on-page, .nl-src-box { display: none !important; }
   body { background: white; color: black; }
   /* The house and the name sit in the first sheet's top right corner, level with the small
      line above the title, and take no room, so one-page sheets stay on one page. */

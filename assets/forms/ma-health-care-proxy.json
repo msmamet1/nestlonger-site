@@ -1,0 +1,39 @@
+{
+  "about": "Where each box's words go on the form. x, y and width are in points from the bottom left of the page; y is the line the letters stand on. A list of y is a box that runs over several lines. \"with\" puts the words there only when that box is filled too.",
+  "form": "ma-health-care-proxy",
+  "file": "ma-health-care-proxy.pdf",
+  "saveAs": "massachusetts-health-care-proxy.pdf",
+  "source": "https://www.mass.gov/doc/download-the-massachusetts-healthcare-proxy-form/download",
+  "read": "2026-12-27",
+  "need": [
+    {
+      "box": "parent",
+      "say": "Type your parent’s full name first."
+    }
+  ],
+  "differ": [
+    {
+      "boxes": [
+        "agent",
+        "second"
+      ],
+      "say": "The agent and the second person must be two people. Change one of the names."
+    }
+  ],
+  "words": [
+    { "from": "parent", "page": 1, "x": 68, "y": 684, "width": 366 },
+    { "from": "home", "page": 1, "x": 107, "y": 668, "width": 229 },
+    { "from": "county", "page": 1, "x": 344, "y": 668, "width": 95 },
+    { "from": "agent", "page": 1, "x": 93, "y": 616, "width": 195 },
+    { "from": "agent-phone", "page": 1, "x": 350, "y": 616, "width": 194 },
+    { "from": "agent-street", "page": 1, "x": 99, "y": 598, "width": 170 },
+    { "from": "agent-city", "page": 1, "x": 350, "y": 598, "width": 194 },
+    { "from": "second", "page": 1, "x": 93, "y": 558, "width": 195 },
+    { "from": "second-phone", "page": 1, "x": 350, "y": 558, "width": 194 },
+    { "from": "second-street", "page": 1, "x": 99, "y": 540, "width": 170 },
+    { "from": "second-city", "page": 1, "x": 350, "y": 540, "width": 194 },
+    { "from": "limits", "page": 1, "x": 57, "y": [ 443.5, 423.5, 403.5, 383.5, 363.5 ], "width": 485 },
+    { "from": "parent", "page": 2, "x": 258, "y": 431, "width": 214, "with": "agent" },
+    { "from": "parent", "page": 2, "x": 222, "y": 242, "width": 331, "with": "second" }
+  ]
+}
