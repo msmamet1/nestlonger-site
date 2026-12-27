@@ -42,6 +42,7 @@
     /* Large text on a small screen: the tabs go two by two. */
     @media (max-width: 19em) { nav.nl-fam-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--nl-space-l); } }
     .nl-fam-now .nl-start-note, .nl-fam-now .nl-field-help { margin: 0 0 var(--nl-space-m); }
+    .nl-fam-under { margin: 0 0 0 calc(22px + var(--nl-space-m)); } /* 22px: the tick box, so the words line up */
     .nl-fam-now .nl-ch-asks:last-of-type { margin-bottom: var(--nl-space-s); }
     /* "Print a sheet for a helper": nothing under 14 point. Not only for print, because it is measured before it prints. */
     .nl-fam-sheet.is-helper { font-family: var(--nl-font-sans); font-size: 14pt; line-height: 1.35; color: black; }
@@ -454,6 +455,14 @@
       ['Moving in together', ['Agree who does what', 'Check the bathroom', 'Decide who is there at night', 'Talk about the house']],
       ['Help at home for the first time', ['Write down what a caregiver would do', 'Know who you would call for help at home', 'Work out what help at home would cost', 'Decide who is there at night']]
     ];
+    // Dates that come back each year: [what, month and day it is due, the line under it, page]. Without a day, it asks.
+    var HEAT = 'Ask about help with the heating bill';
+    var YEARLY = [
+      ['Look over Medicare drug and health plans', '12-07', 'The yearly window opens October 15. SHINE counselors go over it with you, free.', '/guides/masshealth-for-seniors/#your-town'],
+      ['Take the property tax form to the assessors', '04-01', 'If the tax bill went out late, the day can be later. The guide says how.', '/guides/property-tax-help-older-homeowners/#when'],
+      [HEAT, '11-01', 'The season runs from November 1 to April 30. The page says who to call.', '/paying-for-it.html'],
+      ['Look for the MassHealth renewal letter', '', 'Send the form back by the date on it.', '/guides/masshealth-for-seniors/#renewal']
+    ];
     var look = null;                    // the look back that is open: nothing in it is sent before Save
 
     var demo = null;                    // the example page, when it is open: who was signed in before it, and how it was opened
@@ -498,6 +507,7 @@
         if (d.left) out.push([id, 'notes', 'left']);
         Object.keys(d.kinds).forEach(function (k) { if (d.kinds[k].a.concat(d.kinds[k].next).some(function (x) { return x && x.trim(); })) out.push([id, 'notes', 'kind ' + k]); });
         if (d.list.words.trim()) out.push([id, 'todo', 'list']);
+        if (d.yearly && d.yearly.words.trim()) out.push([id, 'todo', '']);
         var h = d.boxes.helper, printed = h && d.helper && d.helper.printed === JSON.stringify(h.v); // on paper already
         Object.keys(d.boxes).forEach(function (k) {
           var b = d.boxes[k], m = /(\d+)$/.exec(k), all = F && F.id === id && m && (/^person/.test(k) ? F.people : /^change/.test(k) ? F.notes : F.tasks);
@@ -1242,7 +1252,7 @@
       var done = F.tasks.filter(function (t) { return t.done_at; }).sort(function (a, b) { return a.done_at < b.done_at ? 1 : -1; });
       if (done.length) out.push(fold('Done (' + done.length + ')', 'done', [el('ul', { 'class': 'nl-plan-steps nl-plan-steps--tick' }, done.map(taskItem))]));
       var left = IDEAS.filter(function (i) { return !F.tasks.some(function (t) { return isLook(i) ? isLook(t) && !t.done_at : t.title === i[1]; }) && (i[1] !== HOME_LIST || missed.indexOf(HOME_LIST) > -1); });
-      if (F.tasks.length) out.push(happened());
+      if (F.tasks.length) out.push(yearly(), happened());
       if (left.length) out.push(fold('Ideas for the long run', 'ideas', [el('p', { 'class': 'nl-start-note', text: 'Ready-made to-dos. Add the ones that fit; you can change them after.' })].concat(ideas(left))));
       return out;
     }
@@ -1448,6 +1458,88 @@
       d.addEventListener('toggle', function () { folds[key] = d.open; });
       return d;
     }
+    // Several to-dos from one press. "done" runs when all are on the list; "some" gets the titles that aren't.
+    function addSeveral(at, items, go, done, some) {
+      go.disabled = true; tell('');
+      sendAll(at, items.map(function (x) { return ['task', x]; })).then(function (sent) {
+        if (sent.signed_out) return signIn(sent.error);
+        function all() { done(); if (!shown('')) only = ''; week = false; }
+        function good() { tell('Added ' + many(items.length, 'to-do', 'to-dos') + '. Who has ' + (items.length === 1 ? 'it?' : 'each one?')); }
+        if (!sent.error) { all(); show(sent.last); return good(); }
+        // An answer can be lost after the to-do was saved, so the page is read again before anything is said.
+        return call('me?family=' + at).catch(function () { return {}; }).then(function (now) {
+          if (now.signed_out) return signIn(now.error);
+          var f = now.families ? now.family : sent.last && sent.last.family;
+          var left = items.map(function (x) { return x.title; }).filter(function (x) { return !f || !f.tasks.some(function (t) { return !t.done_at && t.title === x; }); });
+          some(left);
+          if (!left.length) all();
+          if (now.families) show(now); else if (sent.last) show(sent.last); else draw();
+          if (!left.length) return good();
+          tell((/^This page is full/.test(sent.error) ? sent.error + ' ' : '') + 'Not on the list yet: ' + left.join('; ') + '.' + (/^This page is full/.test(sent.error) ? '' : ' Please try again.'), true);
+        });
+      });
+    }
+    // The next time a month and day comes round at the home, today included.
+    function nextOn(md) {
+      var now = homeDay(0), y = Number(now.slice(0, 4));
+      function on(year) { return year + '-' + (md === '02-29' && new Date(year, 1, 29).getMonth() !== 1 ? '02-28' : md); }
+      return on(y) < now ? on(y + 1) : on(y);
+    }
+    // The dates a parent's paperwork has each year. The ticks stay in this tab until they are added.
+    function yearly() {
+      var d = draft(), s = d.yearly = d.yearly || { ticks: {}, month: '', words: '', date: '' }, at = F.id, OTHER = 'other';
+      function onList(title) { return F.tasks.some(function (t) { return !t.done_at && t.title === title; }); }
+      var offer = YEARLY.filter(function (y) { return !onList(y[0]); }), had = YEARLY.filter(function (y) { return onList(y[0]); });
+      var go = button('', add, 'nl-btn nl-btn-primary'), rows = [];
+      var month = select([['', 'Not sure']].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (m) {
+        return [('0' + m).slice(-2), new Date(2026, m - 1, 1).toLocaleDateString('en-US', { month: 'long' })];
+      })), s.month);
+      var words = input({ type: 'text', maxlength: 160 }), date = input({ type: 'date' });
+      words.value = s.words; date.value = s.date;
+      month.addEventListener('change', function () { s.month = month.value; });
+      words.addEventListener('input', function () { s.words = words.value; });
+      ['input', 'change'].forEach(function (e) { date.addEventListener(e, function () { s.date = date.value; }); });
+      function row(key, text, under) { // a tick, and what opens under it
+        var b = el('input', { type: 'checkbox', on: { change: function () { s.ticks[key] = b.checked; if (under) under.hidden = !b.checked; count(); } } });
+        b.checked = !!s.ticks[key];
+        if (under) under.hidden = !b.checked;
+        rows.push(el('label', { 'class': 'nl-check' }, [b, el('span', { text: text })]), under);
+      }
+      offer.forEach(function (y) {
+        var due = y[1] && nextOn(y[1]), now = homeDay(0).slice(5), under = null;
+        if (!y[1]) under = el('div', { 'class': 'nl-fam-under' }, [field('Which month did it come last time?', month)]);
+        if (y[0] === HEAT && (now >= '11-01' || now <= '04-30')) under = el('p', { 'class': 'nl-field-help nl-fam-under', text: 'This winter’s help runs to April 30. Ask now, and this comes back next November.' });
+        row(y[0], y[0] + (due ? '. Due ' + new Date(due + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : ''), under);
+      });
+      row(OTHER, 'Something else that comes back each year', el('div', { 'class': 'nl-fam-under' }, [el('div', { 'class': 'nl-field-row' }, [field('What is it?', words), field('When is it due?', date)])]));
+      function picked() { return offer.filter(function (y) { return s.ticks[y[0]]; }); }
+      function count() { var n = picked().length + (s.ticks[OTHER] ? 1 : 0); go.disabled = !n; go.textContent = n ? 'Add ' + many(n, 'date', 'dates') : 'Add'; }
+      function add() {
+        if (demo) return act('task');
+        var own = s.words.trim();
+        if (s.ticks[OTHER] && !(own && s.date)) { tell('Type what comes back each year, and its date.', true); (own ? date : words).focus(); return; }
+        var items = picked().map(function (y) {
+          var due = y[1] || s.month && s.month + '-01';
+          return { title: y[0], detail: due ? y[2] : 'Call (800) 841-2900 and ask when the renewal is due.', href: y[3], due: due ? nextOn(due) : '' };
+        });
+        if (s.ticks[OTHER]) items.push({ title: own, detail: '', due: s.date < homeDay(0) ? nextOn(s.date.slice(5)) : s.date });
+        items.forEach(function (x) {
+          x.phase = x.due && x.due <= homeDay(30) ? 'now' : 'later';
+          if (x.due) x.repeat = 'year';
+        });
+        addSeveral(at, items, go, function () { delete d.yearly; folds.yearly = false; }, function (left) {
+          offer.forEach(function (y) { s.ticks[y[0]] = left.indexOf(y[0]) > -1; });
+          if (s.ticks[OTHER] && left.indexOf(own) < 0) { s.ticks[OTHER] = false; s.words = s.date = ''; }
+        });
+      }
+      count();
+      return fold('Dates that come back each year', 'yearly', [
+        el('p', { 'class': 'nl-start-note', id: 'nl-fam-yearly', text: 'Tick the ones that fit. Each one comes back every year.' }),
+        el('fieldset', { 'class': 'nl-ch-asks', 'aria-labelledby': 'nl-fam-yearly' }, rows),
+        had.length ? el('p', { 'class': 'nl-fam-meta', text: 'Already on the list: ' + had.map(function (y) { return y[0]; }).join('; ') }) : null,
+        el('div', { 'class': 'nl-fam-btns' }, [go])
+      ]);
+    }
     // Did something just happen? A pick, and the to-dos for it. The pick and the ticks stay in this tab.
     function happened() {
       var d = draft(), s = d.event = d.event || { at: '', ticks: {} }, e = EVENTS[s.at], at = F.id;
@@ -1475,26 +1567,11 @@
       function add() {
         if (demo) return act('task');
         var list = picked();
-        go.disabled = true; tell('');
-        sendAll(at, list.map(function (title) {
+        addSeveral(at, list.map(function (title) {
           var i = IDEAS.filter(function (x) { return x[1] === title; })[0];
-          return ['task', { title: i[1], detail: i[2], href: i[3], phase: 'now', pro: i[5] }];
-        })).then(function (sent) {
-          if (sent.signed_out) return signIn(sent.error);
-          function done() { delete d.event; folds.event = false; if (!shown('')) only = ''; week = false; }
-          function good() { tell('Added ' + many(list.length, 'to-do', 'to-dos') + '. Who has ' + (list.length === 1 ? 'it?' : 'each one?')); }
-          if (!sent.error) { done(); show(sent.last); return good(); }
-          // An answer can be lost after the to-do was saved, so the page is read again before anything is said.
-          return call('me?family=' + at).catch(function () { return {}; }).then(function (now) {
-            if (now.signed_out) return signIn(now.error);
-            var f = now.families ? now.family : sent.last && sent.last.family;
-            var left = list.filter(function (x) { return !f || !f.tasks.some(function (t) { return !t.done_at && t.title === x; }); });
-            offer.forEach(function (x) { s.ticks[x] = left.indexOf(x) > -1; });
-            if (!left.length) done();
-            if (now.families) show(now); else if (sent.last) show(sent.last); else draw();
-            if (!left.length) return good();
-            tell((/^This page is full/.test(sent.error) ? sent.error + ' ' : '') + 'Not on the list yet: ' + left.join('; ') + '.' + (/^This page is full/.test(sent.error) ? '' : ' Please try again.'), true);
-          });
+          return { title: i[1], detail: i[2], href: i[3], phase: 'now', pro: i[5] };
+        }), go, function () { delete d.event; folds.event = false; }, function (left) {
+          offer.forEach(function (x) { s.ticks[x] = left.indexOf(x) > -1; });
         });
       }
       return fold('Did something just happen?', 'event', [el('div', { 'class': 'nl-start-carried nl-fam-now' }, kids)]);
