@@ -31,9 +31,9 @@ SPLIT = re.compile(r'(?<=[.?!])\s+(?=[A-Z“0-9])')
 
 
 def words(markup):
-    """The visible words of a piece of markup, quotations left out."""
-    text = html.unescape(re.sub(r'<[^>]+>', '', markup))
-    return re.sub(r'\s+', ' ', re.sub(r'“[^”]*”|"[^"]*"', ' ', text)).strip()
+    """The visible words of a piece of markup, quotations and note numbers left out."""
+    text = html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<sup\b.*?</sup>', '', markup, flags=re.S)))
+    return re.sub(r'\s+', ' ', re.sub(r'“[^”]*?([.?!]?)”|"[^"]*?([.?!]?)"', r' \1\2 ', text)).strip()
 
 
 def blocks(markup):

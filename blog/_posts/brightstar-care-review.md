@@ -16,9 +16,9 @@ sources:
     title: "Award-Winning Care"
     url: "https://www.brightstarcare.com/why-were-different/why-choose-brightstar-home-care/award-winning-care/"
     retrieved: 2026-12-26
-  - name: "BrightStar Care of Milford and Framingham, questions and answers"
-    title: "Frequently Asked Questions"
-    url: "https://www.brightstarcare.com/locations/milford-framingham/about-us/faq/"
+  - name: "BrightStar Care of Milford and Framingham, office page"
+    title: "Milford / Framingham, MA In-Home Care Provider & Medical Staffing"
+    url: "https://www.brightstarcare.com/locations/milford-framingham/"
     retrieved: 2026-12-26
   - name: "BrightStar Care of South Charlotte, questions families ask"
     title: "What Do Families Ask About Home Care in South Charlotte?"
@@ -226,9 +226,9 @@ The Concord office says it sends [a trained substitute](https://www.brightstarca
 
 ## Who stands behind the care {#who}
 
-**The local owner does.** BrightStar Care has been [owned by an investment firm](https://www.prnewswire.com/news-releases/peak-rock-capital-affiliate-completes-acquisition-of-brightstar-care-302389490.html), Peak Rock Capital, since 2025. But the office you hire is a separate business. The caregivers are [that office’s employees](https://www.brightstarcare.com/locations/milford-framingham/about-us/faq/).
+**The local owner does.** BrightStar Care has been [owned by an investment firm](https://www.prnewswire.com/news-releases/peak-rock-capital-affiliate-completes-acquisition-of-brightstar-care-302389490.html), Peak Rock Capital, since 2025. But the office you hire is a separate business. The Concord office says its caregivers are [its own employees](https://www.brightstarcare.com/locations/concord-lexington-woburn/about-us/faq/).
 
-**Accreditation is a real plus, if your office has it.** BrightStar says each office must [“pursue”](https://www.brightstarcare.com/why-were-different/why-choose-brightstar-home-care/award-winning-care/) accreditation from the Joint Commission, an outside body, and that over 95% have it. The body checks an agency [every 18 to 36 months](https://jointcommission.org/resources/news-and-multimedia/fact-sheets/facts-about-home-care-accreditation). The [Milford and Framingham office](https://www.brightstarcare.com/locations/milford-framingham/about-us/faq/) says it is accredited. The [South Shore page](https://www.brightstarcare.com/locations/south-shore/) doesn’t mention it, so ask for the date of the last survey.
+**Accreditation is a real plus, if your office has it.** BrightStar says each office must [“pursue”](https://www.brightstarcare.com/why-were-different/why-choose-brightstar-home-care/award-winning-care/) accreditation from the Joint Commission, an outside body, and that over 95% have it. The body checks an agency [every 18 to 36 months](https://jointcommission.org/resources/news-and-multimedia/fact-sheets/facts-about-home-care-accreditation). The [Milford and Framingham office](https://www.brightstarcare.com/locations/milford-framingham/) says it is accredited. The [South Shore page](https://www.brightstarcare.com/locations/south-shore/) doesn’t mention it, so ask for the date of the last survey.
 
 **One office’s federal settlement shows why this matters.** In October 2024 the owner of the Chattanooga, Tennessee office [paid $20,374](https://oig.hhs.gov/fraud/enforcement/brightstar-care-of-chattanooga-agreed-to-pay-20000-for-allegedly-violating-the-civil-monetary-penalties-law-by-employing-an-excluded-individual) to settle allegations that it employed a caregiver barred from federal health programs. That is one office in another state. It’s still a good reason to ask how yours checks its people.
 
