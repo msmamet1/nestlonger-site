@@ -11,7 +11,7 @@
   <link rel="manifest" href="/family/app.webmanifest" />
   <link rel="apple-touch-icon" href="/family/icon-192.png" />
   <link rel="preload" href="/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/styles.css?v=cc21e433c0" />
+  <link rel="stylesheet" href="/assets/styles.css?v=d5bd6984d8" />
 
   <style>
     @page { size: letter; margin: 0.5in; }
@@ -294,6 +294,8 @@
     var say = document.getElementById('nl-fam-say');
     var paper = document.getElementById('nl-fam-sheet'); // what prints: never on the screen
     var OOPS = 'Something went wrong. Please try again.';
+    // No answer: the change may or may not have reached us, so it says "may".
+    var LOST = 'No connection. That may not be saved.';
     var token = window.nlFamilyLink;
     var TABS = [['todo', 'To do'], ['people', 'People'], ['notes', 'Notes'], ['family', 'Family']];
     var PHASES = [['now', 'Now'], ['next', 'In the next few months'], ['later', 'Later on']];
@@ -567,13 +569,28 @@
       // A button that is off while its request is out loses the keyboard, so its place is noted first.
       place = spot(document.activeElement) || place;
       if (demo) return Promise.resolve({ example: true, error: 'This is an example, so that isn’t saved.' });
-      return fetch('/api/family/' + route, body === undefined ? { credentials: 'same-origin' }
-        : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-        .then(function (r) { return r.json(); });
+      // Any new change takes the last one's message away.
+      if (body !== undefined && unsure) { unsure = false; tell(''); }
+      // Rejected when no answer of ours came: the connection dropped, or nothing came in time.
+      return new Promise(function (ok, no) {
+        var late = setTimeout(no, SLOW.indexOf(route) < 0 ? 20000 : 60000);
+        fetch('/api/family/' + route, body === undefined ? { credentials: 'same-origin' }
+          : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+          .then(function (r) {
+            return r.text().then(function (t) {
+              try { return JSON.parse(t); } catch (e) { if (r.status > 499) return { error: OOPS }; throw e; }
+            });
+          }).then(function (r) { clearTimeout(late); ok(r); }, function () { clearTimeout(late); no(); });
+      });
     }
+    var SLOW = ['link', 'invite', 'ask', 'question']; // these send an email or ask a question
     var hush;
     // Good news clears itself, so it never sits on top of the page. A problem stays.
+    // unsure: a change that may not be saved is on the screen with its Try again. Moving around leaves it there.
+    var unsure = false;
     function tell(text, bad, btn) {
+      if (!text && unsure) return;
+      unsure = false;
       clearTimeout(hush); say.classList.toggle('is-good', !bad); say.textContent = '';
       // A new piece each time, so the same words twice are read out twice.
       if (text) say.appendChild(el('span', { text: text }));
@@ -587,18 +604,82 @@
       if (F) body.family = F.id;
       if (btn) btn.disabled = true;
       tell('');
+      return post(route, body, btn, done, { F: F, families: me ? me.families : [] });
+    }
+    // had: what the page held before the first try. again: it was sent before, and the answer was lost.
+    function post(route, body, btn, done, had, again) {
       return call(route, body).then(function (r) {
         if (r.signed_out) return signIn(r.error);
         // Drawn again, so a box that was changed shows what it had.
         if (r.example) { tell(r.error); return draw(); }
-        if (r.error) { if (btn) { btn.disabled = false; if (document.activeElement === document.body && place) btn.focus({ preventScroll: true }); } place = null; tell(r.error, true); return; }
+        // A link or code that worked the first time is used up, and the person is signed in.
+        if (r.error && again && (route === 'code' || route === 'open')) return call('me').catch(function () { return r; }).then(function (now) { return now.error ? failed(r) : finish({ family: 0 }); });
+        if (r.error) return failed(r);
+        // It had moved on already, so the first try got through.
+        if (again && r.said && /already did this one|^This changed since/.test(r.said)) { delete r.said; return finish(r, true); }
+        return finish(r);
+      }, lost).catch(function () { if (btn) btn.disabled = false; tell(OOPS, true); });
+      function failed(r) {
+        if (btn) { btn.disabled = false; if (document.activeElement === document.body && place) btn.focus({ preventScroll: true }); }
+        place = null; tell(r.error, true);
+      }
+      function finish(r, saved) {
         // done can answer with a later promise, when more is sent before the page is shown.
         return Promise.resolve(done && done(r)).then(function (later) {
           if (btn) btn.disabled = false;
           if (r.families) show(later || r);
           if (r.said) tell(r.said, true);
+          else if (saved) tell('That was already saved.');
         });
-      }).catch(function () { if (btn) btn.disabled = false; tell(OOPS, true); });
+      }
+      function lost() {
+        if (btn) btn.disabled = false;
+        if (route === 'link') return tell('No connection. Check your email first. If nothing came, ask for a new link.', true);
+        // A menu, date or tick goes back to what we last knew was saved. Forms keep their words.
+        if (F && (!btn || btn.type === 'checkbox')) draw();
+        tell(LOST, true, button('Try again', function (e) { e.target.disabled = true; unsure = false; tell(''); retry(); }, 'nl-link-btn'));
+        unsure = true;
+      }
+      // Adding, emailing or removing twice would do harm, so what is there is looked at first.
+      function retry() {
+        var there = isThere(route, body, had);
+        if (!there) return post(route, body, btn, done, had, true);
+        return call('me' + (body.family ? '?family=' + body.family : '')).then(function (now) {
+          if (now.signed_out) return signIn(now.error);
+          if (now.error) return failed(now);
+          var hit = there(now);
+          if (!hit) return post(route, body, btn, done, had, true);
+          // A new page is read by its own number; one that was left or deleted has nothing to show.
+          if (route === 'create') return call('me?family=' + hit.id).then(function (r) { return finish(r, true); });
+          return finish(route === 'leave' || route === 'delete' ? { ok: true } : now, true);
+        }).catch(lost);
+      }
+    }
+    // How to see, from the page as it is now, that a change got through. Nothing for a change that can be sent twice.
+    function isThere(route, body, had) {
+      var F0 = had.F;
+      function words(x) { return String(x || '').replace(/\s+/g, ' ').trim().slice(0, 100); }
+      function fresh(list, old, key, same) {
+        var known = old.map(key);
+        return list.filter(function (x) { return known.indexOf(key(x)) < 0 && same(x); })[0];
+      }
+      function id(x) { return x.id; }
+      function missing(list, n) { return !list.some(function (x) { return x.id === n; }); }
+      var LISTS = { task: ['tasks', 'title'], person: ['people', 'name'], note: ['notes', 'body'] }, l = LISTS[route];
+      if (l && body.remove) return function (now) { return missing(now.family[l[0]], body.id); };
+      if (l && !body.id) return function (now) {
+        return fresh(now.family[l[0]], F0[l[0]], id, function (x) { return words(x[l[1]]) === words(body[l[1]]) && (route !== 'note' || x.member_id === now.family.me); });
+      };
+      return {
+        invite: function (now) { return fresh(now.family.invites, F0.invites, function (x) { return x.email + x.expires_at; }, function (x) { return same(x.email, body.email.trim()); }); },
+        ask: function (now) { return fresh(now.family.requests, F0.requests, id, function (x) { return x.role === body.role && (x.task_id || 0) === (body.task_id || 0); }); },
+        uninvite: function (now) { return !now.family.invites.some(function (x) { return same(x.email, body.email); }); },
+        'member-remove': function (now) { return missing(now.family.members, body.id); },
+        'hand-over': function (now) { return !now.family.starter; },
+        create: function (now) { return fresh(now.families, had.families, id, function (x) { return words(x.title) === words(body.title); }); },
+        leave: function (now) { return missing(now.families, body.family); },
+        'delete': function (now) { return missing(now.families, body.family); }
+      }[route];
     }
     // Several new to-dos or people, one request each and in order, up to the first that fails.
     function sendAll(family, list) {
@@ -611,7 +692,7 @@
           return next();
         });
       }
-      return Promise.resolve().then(next).catch(function () { return { n: n, last: last, error: OOPS }; });
+      return Promise.resolve().then(next).catch(function () { return { n: n, last: last, error: LOST }; });
     }
     // A form with a name keeps what is typed in it until it is saved or cancelled.
     function formOf(kids, send, name) {
@@ -686,7 +767,7 @@
     // ---------- signed out ----------
     function signIn(message) {
       keepAll();
-      F = me = place = null; drafts = {}; tell('');
+      F = me = place = offline = null; drafts = {}; unsure = false; tell('');
       var w = waiting(), k = kept();
       if (k) { look = round = null; message = (message && !/^You’re signed out/.test(message) ? message : 'You’re signed out.') + ' What you typed is still here. Sign in on this device and it will be waiting.'; }
       var box = input({ type: 'email', autocomplete: 'email', required: true });
@@ -732,10 +813,25 @@
     }
     function load(family) {
       return call('me' + (family ? '?family=' + family : '')).then(function (r) {
-        if (r.error) signIn(r.signed_out ? '' : r.error); else show(r);
+        if (r.signed_out) signIn(); else if (r.error) noPage(family, true); else { offline = null; tried = false; show(r); }
         fromHash();
-      }).catch(function () { signIn(OOPS); });
+      }, function () { noPage(family); fromHash(); });
     }
+    // The page can't be read. Only our own answer can say that someone is signed out, so this never does.
+    var offline = null, tried = false;
+    function noPage(family, ours) {
+      offline = { family: family };
+      unsure = false; tell('');
+      put([
+        el('h1', { 'class': 'nl-form-h1', text: 'Your family page' }),
+        el('p', { 'class': 'nl-form-lede', role: 'alert', text: ours ? 'Your page didn’t load. This one is on us. Try again in a minute.'
+          : 'We couldn’t reach your family page. If you were signed in, you still are. Check your signal and try again.' }),
+        el('p', {}, [button('Try again', function (e) { e.target.disabled = true; load(family); }, 'nl-btn nl-btn-primary')]),
+        el('p', { 'class': 'nl-fam-add' }, [button('See an example page', function () { history.pushState(null, '', EXAMPLE); example(true); })])
+      ]);
+    }
+    // Once by itself, when the phone says it is back on line.
+    window.addEventListener('online', function () { if (offline && !demo && !tried) { tried = true; load(offline.family); } });
     function show(r) {
       if (!F) place = null; // from the sign-in or start screen, the page is read from its top
       // Someone else signed in from another tab: nothing typed here is theirs.
@@ -786,7 +882,7 @@
       var was = demo;
       demo = null; me = was.me; F = null; fresh();
       if (location.hash === EXAMPLE) { if (was.pushed) history.back(); else history.replaceState(null, '', location.pathname); }
-      if (me) start(); else signIn();
+      if (me) start(); else if (offline) return load(offline.family); else signIn();
       if (own) app.querySelector('input').focus();
     }
     // A sign-in link, a page of one's own and something waiting from a tool all come before the example.
@@ -858,7 +954,7 @@
     function signOut() { return button('Sign out', function () {
       if (talk && me) talk.postMessage({ out: me.email });
       drafts = {}; look = round = null; forget();
-      call('logout', {}).then(function () { drafts = {}; signIn('You’re signed out.'); });
+      call('logout', {}).then(function () { drafts = {}; signIn('You’re signed out.'); }, function () { tell('No connection. You may still be signed in.', true); });
     }, 'nl-link-btn'); }
 
     // ---------- the page ----------
@@ -1317,7 +1413,7 @@
           if (r.error) return stay(r.error);
           if (!r.said) round.did.push(note);
           return roundOn(round.at + 1, function () { if (r.said) tell(r.said, true); });
-        }).catch(function () { stay(OOPS); });
+        }).catch(function () { stay(LOST); });
       }
       var save = submit('Save and go on'), btns = [save,
         button('It’s done', function () { send({ done: true, seen: t.due }, { title: t.title, done: true }); }),
@@ -1506,7 +1602,7 @@
             tell(/^This page is full/.test(sent.error) || !sent.n ? sent.error : 'Saved part of it. Press Save again for the rest.', true);
           });
         });
-      }).catch(function () { stop(OOPS); });
+      }).catch(function () { stop(LOST); });
     }
 
     // ---------- people ----------
@@ -1804,7 +1900,7 @@
     function sendNext(x) {
       var title = cut(x.next, 160);
       return call('task', { family: F.id, title: title, detail: (title === x.next ? '' : x.next + '\n') + x.from, phase: 'now', due: x.due, owner_id: x.owner })
-        .catch(function () { return { error: OOPS }; });
+        .catch(function () { return { error: LOST }; });
     }
     // The to-do that didn't save with its note: the same words, ready to send again.
     function leftForm() {
