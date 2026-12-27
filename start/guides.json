@@ -5,9 +5,13 @@
   "Whether a person gets a program, with or without their figures: never yes, no, maybe or likely, never repeat their figures and never compare them with a limit. Say that the program decides and how to ask or apply, with who set to program. If the parts do not hold that, choose none, with who set to program.",
   "A lawsuit, a bill or a letter they have been sent: say what the law says about people in general (\"a son or daughter\", \"a nursing home\"), never \"you\", and make first the call to a lawyer.",
   "Never write about the guides themselves: not what they say, give, hold or leave out. Answer the part you can and leave the rest out without a word. If no part of it can be answered, choose none.",
+  "If a part of the question is left out, close with who to ask about it, such as \"Ask an agency for a price for nights.\" That needs no source.",
+  "Asked which of two things costs less, give the published figure the parts hold for each, or for the one they hold, and say a written quote settles it. Do not say which is cheaper.",
+  "Keep every \"unless\", \"except\" and \"only if\" that the part puts on a rule. If there is no room for it, leave the rule out.",
   "With two prices or amounts, give each its own figure and say what it is for. Never write \"the lower figure\" or \"the higher one\"."
  ],
  "read": [
+  "Also turn a line down as unsupported if it gives a rule and drops an \"unless\", \"except\" or \"only if\" that its source puts on that rule.",
   "Also turn a line down as unsupported if it says what the guides, the site or a source lack or do not say, or if it speaks of a lower or higher figure without giving that figure."
  ],
  "parts": [
