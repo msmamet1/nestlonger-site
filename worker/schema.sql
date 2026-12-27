@@ -290,3 +290,14 @@ CREATE TABLE IF NOT EXISTS family_codes (
 CREATE INDEX IF NOT EXISTS idx_family_codes ON family_codes (email, expires_at);
 CREATE TABLE IF NOT EXISTS family_note_changes (
   note_id INTEGER PRIMARY KEY, family_id INTEGER NOT NULL, at TEXT NOT NULL);
+-- Added 2026-12-26: visits (day and times are kept as typed, at the home; a weekly one starts
+-- on day and ends on until), the weeks one is skipped (moved: a visit of its own took its
+-- place), and calendar addresses (key_hash is one-way). Old visits and skips go after 30 days.
+CREATE TABLE IF NOT EXISTS family_visits (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, family_id INTEGER NOT NULL, person_id INTEGER, member_id INTEGER, name TEXT,
+  day TEXT NOT NULL, weekly INTEGER NOT NULL DEFAULT 0, until TEXT, from_at TEXT, to_at TEXT, note TEXT, created_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_family_visits ON family_visits (family_id);
+CREATE TABLE IF NOT EXISTS family_visit_skips (
+  visit_id INTEGER NOT NULL, family_id INTEGER NOT NULL, day TEXT NOT NULL, moved INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (visit_id, day));
+CREATE TABLE IF NOT EXISTS family_calendars (
+  member_id INTEGER PRIMARY KEY, family_id INTEGER NOT NULL, key_hash TEXT NOT NULL UNIQUE, which TEXT NOT NULL, made_at TEXT NOT NULL);

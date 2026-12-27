@@ -108,7 +108,8 @@ export default {
   // family page's reminders. Trouble in one never stops the other.
   async scheduled(event, env, ctx) {
     ctx.waitUntil(sendCheckins(env).catch((err) => console.error('check-ins failed', String(err)))
-      .then(() => sendReminders(env, new Date(event.scheduledTime))).catch((err) => console.error('reminders failed', String(err))));
+      .then(() => sendReminders(env, new Date(event.scheduledTime))).catch((err) => console.error('reminders failed', String(err)))
+      .then(() => clearVisits(env, new Date(event.scheduledTime))).catch((err) => console.error('old visits not cleared', String(err))));
   },
 
   async fetch(request, env, ctx) {
@@ -2048,11 +2049,15 @@ async function startReset(request, env, body) {
 //   POST /api/family/person    adds, changes or removes someone who helps
 //   POST /api/family/note      adds, changes or removes a note
 //   POST /api/family/ask       asks NestLonger to find an expert -> leads and case_briefs
-//   POST /api/family/invite    emails an invitation; uninvite takes it back
+//   POST /api/family/visit     adds, changes, skips or ends a visit: who is with the parent, and when
+//   POST /api/family/invite    emails an invitation, the first time or again; uninvite takes it back
 //   POST /api/family/remind    says yes or no to reminder emails; seen puts away what is new
 //   GET  /api/family/stop      the stop link in a reminder (GET shows a button, POST stops)
 //   POST /api/family/hand-over lets someone else on the page run it
-//   POST /api/family/rename, member-remove, leave, delete, logout
+//   POST /api/family/calendar  turns a person's own calendar address on or off
+//   GET  /api/family/calendar/<key>.ics   the dated to-dos, for a calendar app (no session: the key is the way in)
+//   POST /api/family/details   a person's own name; email asks to move to a new address, which the emailed link does (change)
+//   POST /api/family/rename, member-remove, leave, delete, logout, logout-all
 //
 // Only an emailed link, or the code in the same email, opens a session here. The password a visitor can set at the end of
 // /start/ proves nothing about whose email it is, so its session (nl_session) never counts.
@@ -2068,7 +2073,7 @@ const CODE_TRIES = 5;      // wrong tries before one code stops working
 const CODE_TRIES_DAY = 10; // wrong tries at one address in 24 hours before its emails carry no code
 const INVITES_PER_DAY = 12;
 const EMAIL_DAILY_HARD_CAP = 95; // the free plan stops at 100 a day
-const FAMILY_MAX = { pages: 5, members: 12, tasks: 200, people: 60, notes: 1000 };
+const FAMILY_MAX = { pages: 5, members: 12, tasks: 200, people: 60, notes: 1000, visits: 100 };
 const PHASES = ['now', 'next', 'later'];
 const PERSON_ROLES = ['care manager', 'home health aide', 'home care agency', 'contractor', 'handyman', 'benefits specialist',
   'elder law attorney', 'doctor or nurse', 'neighbor or friend', 'other'];
@@ -2119,6 +2124,14 @@ const FAMILY_TABLES = [
   'CREATE INDEX IF NOT EXISTS idx_family_codes ON family_codes (email, expires_at)',
   `CREATE TABLE IF NOT EXISTS family_note_changes (
     note_id INTEGER PRIMARY KEY, family_id INTEGER NOT NULL, at TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS family_visits (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, family_id INTEGER NOT NULL, person_id INTEGER, member_id INTEGER, name TEXT,
+    day TEXT NOT NULL, weekly INTEGER NOT NULL DEFAULT 0, until TEXT, from_at TEXT, to_at TEXT, note TEXT, created_at TEXT NOT NULL)`,
+  'CREATE INDEX IF NOT EXISTS idx_family_visits ON family_visits (family_id)',
+  `CREATE TABLE IF NOT EXISTS family_visit_skips (
+    visit_id INTEGER NOT NULL, family_id INTEGER NOT NULL, day TEXT NOT NULL, moved INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (visit_id, day))`,
+  `CREATE TABLE IF NOT EXISTS family_calendars (
+    member_id INTEGER PRIMARY KEY, family_id INTEGER NOT NULL, key_hash TEXT NOT NULL UNIQUE, which TEXT NOT NULL, made_at TEXT NOT NULL)`,
 ];
 
 let familyTablesReady = false;
@@ -2139,6 +2152,7 @@ async function handleFamily(request, env, url) {
   const route = url.pathname.slice(FAMILY_PREFIX.length).replace(/\/$/, '');
   try {
     if (route === 'stop') return await familyStop(request, env, url);
+    if (route.startsWith('calendar/')) return await familyCalendarFile(request, env, route);
     if (route !== 'me' && request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
     // A page on another site can't send JSON here with the visitor's cookie.
     const origin = request.headers.get('Origin');
@@ -2153,11 +2167,13 @@ async function handleFamily(request, env, url) {
     if (route === 'link') return await familyLink(request, env, body);
     if (route === 'open') return await familyOpen(env, await sha256(String(body.token || '')), 'This link has been used or has run out. Enter your email and we’ll send a new one.');
     if (route === 'code') return await familyCode(request, env, body);
+    if (route === 'change') return await familyMove(env, body);
     if (route === 'logout') return await familyLogout(request, env);
     const email = await familyEmail(request, env);
     if (!email) return json({ error: 'You’re signed out. Sign in to go on.', signed_out: true }, 401);
     if (route === 'me') return json(await familyMe(env, email, Number(url.searchParams.get('family')) || 0, true));
     if (route === 'create') return json(await familyCreate(env, email, body));
+    if (route === 'logout-all') return await familyLogoutAll(env, email);
     const act = Object.hasOwn(FAMILY_ACTIONS, route) ? FAMILY_ACTIONS[route] : null;
     if (!act) return json({ error: 'Not found' }, 404);
     const me = await env.DB.prepare('SELECT id, family_id, name, email, starter FROM family_members WHERE family_id = ? AND email = ?')
@@ -2168,13 +2184,14 @@ async function handleFamily(request, env, url) {
     return json({ ...(await familyMe(env, email, me.family_id)), ...(extra || {}) });
   } catch (err) {
     if (err instanceof FamilyError) return json({ error: err.message }, err.status);
-    console.error('family route failed', route, String(err));
+    console.error('family route failed', route.split('/')[0], String(err)); // never a calendar key
     return json({ error: 'Something went wrong on our end. Please try again.' }, 500);
   }
 }
 
 const FAMILY_ACTIONS = {
-  task: familyTask, person: familyPerson, note: familyNote, ask: familyAsk, invite: familyInvite, uninvite: familyUninvite,
+  task: familyTask, person: familyPerson, note: familyNote, visit: familyVisit, ask: familyAsk, invite: familyInvite, uninvite: familyUninvite,
+  calendar: familyCalendar, details: familyDetails, email: familyNewEmail,
   remind: familyRemind, seen: familyGotIt, rename: familyRename, 'hand-over': familyHandOver, 'member-remove': familyMemberRemove, leave: familyLeave, delete: familyDelete,
 };
 
@@ -2209,9 +2226,7 @@ async function familyLink(request, env, body) {
   if (await isRateLimited(env, ipHash)) throw new FamilyError('That is a lot of tries in a short time. Please wait an hour and try again.', 429);
   const now = new Date().toISOString();
   await recordSubmission(env, ipHash, now);
-  const hourAgo = new Date(Date.now() - 3600_000).toISOString();
-  const sent = (await env.DB.prepare("SELECT COUNT(*) AS n FROM family_links WHERE email = ? AND kind = 'signin' AND created_at > ?").bind(email, hourAgo).first()).n;
-  if (sent >= LINKS_PER_EMAIL_HOUR) throw new FamilyError('We already sent links to that address. Check your spam folder, or try again in an hour.', 429);
+  await linksLeft(env, email);
   const token = await newFamilyLink(env, { kind: 'signin', email, minutes: SIGNIN_MINUTES });
   const link = `${SITE}/family/#k=${token}`;
   const code = await newFamilyCode(env, email, await sha256(token));
@@ -2223,6 +2238,13 @@ async function familyLink(request, env, body) {
       : 'If you didn’t ask for this, ignore it. Nobody can sign in without this email.',
   });
   return json({ ok: true });
+}
+
+// Three an hour to one address, links to sign in and to move to it counted together.
+async function linksLeft(env, email) {
+  const hourAgo = new Date(Date.now() - 3600_000).toISOString();
+  const sent = (await env.DB.prepare("SELECT COUNT(*) AS n FROM family_links WHERE email = ? AND kind IN ('signin', 'change') AND created_at > ?").bind(email, hourAgo).first()).n;
+  if (sent >= LINKS_PER_EMAIL_HOUR) throw new FamilyError('We already sent links to that address. Check your spam folder, or try again in an hour.', 429);
 }
 
 // ---------- the 6-digit code ----------
@@ -2296,19 +2318,20 @@ async function newFamilyLink(env, { kind, email, minutes, familyId = null, name 
   return token;
 }
 
-// Sends one of this page's emails, or takes its link back and says so.
+// Sends one of this page's emails, or takes its link back and says so. One without a link has no token.
 async function familyMail(env, token, { to, subject, lines, button, link, code, end }) {
   try {
     if (await emailsSentToday(env) >= EMAIL_DAILY_HARD_CAP) throw new Error('daily email cap');
     const typed = 'Or type this code on the page where you asked for it:', spaced = code && `${code.slice(0, 3)} ${code.slice(3)}`;
-    const text = [...lines, '', `${button}: ${link}`, '', ...(code ? [typed, spaced, ''] : []), end, '', 'NestLonger', `${SITE}/privacy.html`].join('\n');
+    const text = [...lines, '', ...(link ? [`${button}: ${link}`, ''] : []), ...(code ? [typed, spaced, ''] : []), ...(end ? [end, ''] : []), 'NestLonger', `${SITE}/privacy.html`].join('\n');
     const html = `${EMAIL_TOP}
-${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join('')}<p><a href="${link}" style="${EMAIL_BUTTON}">${escapeHtml(button)}</a></p>
-${code ? `<p>${typed}</p><p style="font-size:26px;font-weight:700;letter-spacing:3px">${spaced}</p>\n` : ''}<p style="color:#4A5F54;font-size:13px">${escapeHtml(end)}</p>
+${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join('')}${link ? `<p><a href="${link}" style="${EMAIL_BUTTON}">${escapeHtml(button)}</a></p>` : ''}
+${code ? `<p>${typed}</p><p style="font-size:26px;font-weight:700;letter-spacing:3px">${spaced}</p>\n` : ''}${end ? `<p style="color:#4A5F54;font-size:13px">${escapeHtml(end)}</p>` : ''}
 <p style="color:#4A5F54;font-size:13px">NestLonger. <a href="${SITE}/privacy.html" style="color:#4A5F54">Privacy</a></p></div>`;
     await sendEmail(env, { to, subject, text, html });
   } catch (err) {
     console.error('family email failed', String(err));
+    if (!token) return;
     const hash = await sha256(token);
     await env.DB.batch([
       env.DB.prepare('DELETE FROM family_links WHERE token_hash = ?').bind(hash),
@@ -2324,7 +2347,7 @@ async function familyOpen(env, hash, spent) {
   const now = new Date();
   // Used up in the same step that checks it, so one link can never open two sessions.
   const link = await env.DB.prepare(
-    'UPDATE family_links SET used_at = ? WHERE token_hash = ? AND used_at IS NULL AND expires_at > ? RETURNING kind, email, family_id, name'
+    "UPDATE family_links SET used_at = ? WHERE token_hash = ? AND kind <> 'change' AND used_at IS NULL AND expires_at > ? RETURNING kind, email, family_id, name"
   ).bind(now.toISOString(), hash, now.toISOString()).first();
   if (!link) throw new FamilyError(spent, 410);
   if (link.kind === 'invite') {
@@ -2334,14 +2357,19 @@ async function familyOpen(env, hash, spent) {
        ON CONFLICT (family_id, email) DO NOTHING`
     ).bind(link.email, link.name, now.toISOString(), link.family_id).run();
   }
-  const token = randomToken();
+  const cookie = await familySession(env, link.email, [env.DB.prepare('UPDATE family_codes SET used_at = ? WHERE link_hash = ? AND used_at IS NULL').bind(now.toISOString(), hash)]);
+  return json({ ok: true, family: link.family_id || 0 }, 200, { 'Set-Cookie': cookie });
+}
+
+// Signs an address in and answers the cookie for it. also: what has to be written with it.
+async function familySession(env, email, also = []) {
+  const token = randomToken(), now = new Date().toISOString();
   await env.DB.batch([
-    env.DB.prepare('INSERT INTO family_sessions (token_hash, email, created_at, expires_at) VALUES (?, ?, ?, ?)')
-      .bind(await sha256(token), link.email, now.toISOString(), daysFromNow(SESSION_DAYS)),
-    env.DB.prepare('DELETE FROM family_sessions WHERE expires_at < ?').bind(now.toISOString()),
-    env.DB.prepare('UPDATE family_codes SET used_at = ? WHERE link_hash = ? AND used_at IS NULL').bind(now.toISOString(), hash),
+    env.DB.prepare('INSERT INTO family_sessions (token_hash, email, created_at, expires_at) VALUES (?, ?, ?, ?)').bind(await sha256(token), email, now, daysFromNow(SESSION_DAYS)),
+    env.DB.prepare('DELETE FROM family_sessions WHERE expires_at < ?').bind(now),
+    ...also,
   ]);
-  return json({ ok: true, family: link.family_id || 0 }, 200, { 'Set-Cookie': familyCookie(token, SESSION_DAYS * 86400) });
+  return familyCookie(token, SESSION_DAYS * 86400);
 }
 
 function familyCookie(value, age) { return `${FAMILY_COOKIE}=${value}; Path=/api/family; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}`; }
@@ -2369,7 +2397,7 @@ async function familyMe(env, email, wanted, opening = false) {
   if (!f) return { ok: true, email, families: [], plan: await planToStartFrom(env, email) };
   const now = new Date().toISOString();
   const since = await familySeen(env, f, opening);
-  const [members, tasks, people, notes, requests, invites, added, remind] = (await env.DB.batch([
+  const [members, tasks, people, notes, requests, invites, added, remind, visits, skips, calendar, moving] = (await env.DB.batch([
     env.DB.prepare('SELECT id, name, email, starter FROM family_members WHERE family_id = ? ORDER BY starter DESC, joined_at').bind(f.id),
     env.DB.prepare(`SELECT t.id, t.title, t.detail, t.href, t.pro, t.phase, t.due, t.owner_id, t.done_at, t.done_by, t.created_at, r.every, r.last_done, r.last_by
       FROM family_tasks t LEFT JOIN family_repeats r ON r.task_id = t.id WHERE t.family_id = ? ORDER BY t.id`).bind(f.id),
@@ -2377,15 +2405,22 @@ async function familyMe(env, email, wanted, opening = false) {
     env.DB.prepare(`SELECT n.id, n.member_id, n.author, n.task_id, n.body, n.created_at, c.at AS changed_at
       FROM family_notes n LEFT JOIN family_note_changes c ON c.note_id = n.id WHERE n.family_id = ? ORDER BY n.id DESC`).bind(f.id),
     env.DB.prepare('SELECT id, role, task_id, asked_by, created_at FROM family_requests WHERE family_id = ? ORDER BY id DESC').bind(f.id),
-    env.DB.prepare("SELECT email, name, expires_at FROM family_links WHERE family_id = ? AND kind = 'invite' AND used_at IS NULL AND expires_at > ? ORDER BY created_at").bind(f.id, now),
+    // One line for each address: sent again, the newest name and date count.
+    env.DB.prepare("SELECT email, name, MAX(expires_at) AS expires_at FROM family_links WHERE family_id = ? AND kind = 'invite' AND used_at IS NULL AND expires_at > ? GROUP BY email ORDER BY MIN(created_at)").bind(f.id, now),
     env.DB.prepare('SELECT kind, item_id, member_id FROM family_added WHERE family_id = ?').bind(f.id),
     env.DB.prepare('SELECT yes FROM family_reminders WHERE member_id = ?').bind(f.me),
+    env.DB.prepare('SELECT id, person_id, member_id, name, day, weekly, until, from_at, to_at, note FROM family_visits WHERE family_id = ? ORDER BY from_at IS NULL, from_at, id').bind(f.id),
+    env.DB.prepare('SELECT visit_id, day, moved FROM family_visit_skips WHERE family_id = ?').bind(f.id),
+    env.DB.prepare('SELECT which FROM family_calendars WHERE member_id = ?').bind(f.me),
+    env.DB.prepare("SELECT email FROM family_links WHERE kind = 'change' AND name = ? AND used_at IS NULL AND expires_at > ? ORDER BY created_at DESC LIMIT 1").bind(email, now),
   ])).map((r) => r.results);
   const news = since ? familyNews({ since, me: f.me, members, tasks, people, notes, added }) : null;
   for (const x of [...tasks, ...people]) delete x.created_at;
   return {
     ok: true, email, families: mine.map((x) => ({ id: x.id, title: x.title })),
-    family: { id: f.id, title: f.title, zip: f.zip, me: f.me, starter: !!f.starter, members, tasks, people, notes, requests, invites, news, remind: remind[0] ? !!remind[0].yes : null },
+    family: { id: f.id, title: f.title, zip: f.zip, me: f.me, starter: !!f.starter, members, tasks, people, notes, requests, invites, news, remind: remind[0] ? !!remind[0].yes : null,
+      visits: visits.map((v) => ({ ...v, skips: skips.filter((x) => x.visit_id === v.id).map((x) => ({ day: x.day, moved: x.moved })) })),
+      calendar: calendar[0] ? calendar[0].which : null, moving: moving[0] ? moving[0].email : null },
   };
 }
 
@@ -2679,11 +2714,13 @@ async function familyPerson(env, me, body) {
   const fid = me.family_id;
   if (body.remove) {
     const p = await familyRow(env, 'family_people', body.id, fid);
+    const opened = await visitsAhead(env, 'person_id', p.id);
     await env.DB.batch([
+      env.DB.prepare('UPDATE family_visits SET person_id = NULL WHERE person_id = ?').bind(p.id),
       env.DB.prepare("DELETE FROM family_added WHERE kind = 'person' AND item_id = ?").bind(p.id),
       env.DB.prepare('DELETE FROM family_people WHERE id = ?').bind(p.id),
     ]);
-    return;
+    return { opened };
   }
   await familySave(env, 'family_people', fid, body.id, {
     role: PERSON_ROLES.includes(body.role) ? body.role : 'other',
@@ -2737,6 +2774,231 @@ async function familyNote(env, me, body) {
   await room(env, 'family_notes', fid, FAMILY_MAX.notes, 'notes');
   await env.DB.prepare('INSERT INTO family_notes (family_id, member_id, author, task_id, body, created_at) VALUES (?, ?, ?, ?, ?, ?)')
     .bind(fid, me.id, me.name, task ? task.id : null, text, new Date().toISOString()).run();
+}
+
+// ---------- visits ----------
+// Who is with the parent, and when. A visit is a day and two clock times as they were typed,
+// read at the home: never a moment, so no time zone and no clock change can move it. day is the
+// first day and, for a weekly one, its weekday; until is a weekly one's last day. A skip is a
+// week it doesn't happen, or (moved) one that a visit of its own took the place of.
+
+const aDay = (x, add = 0) => new Date(Date.parse(`${x}T00:00:00Z`) + add * 86400_000).toISOString().slice(0, 10);
+function dayIn(x, message) {
+  const d = String(x || '');
+  if (!/^\d{4}-\d\d-\d\d$/.test(d) || Number.isNaN(Date.parse(d)) || aDay(d) !== d) throw new FamilyError(message);
+  return d;
+}
+function happens(v, day) {
+  return v.weekly ? day >= v.day && (!v.until || day <= v.until) && (Date.parse(day) - Date.parse(v.day)) % (7 * 86400_000) === 0 : v.day === day;
+}
+
+async function visitFields(env, fid, body, was) {
+  const [kind, id] = String(body.who || '').split(':');
+  const who = { person_id: null, member_id: null, name: null };
+  if (kind === 'person') who.person_id = (await familyRow(env, 'family_people', id, fid)).id;
+  else if (kind === 'member') who.member_id = (await familyRow(env, 'family_members', id, fid)).id;
+  else if (kind === 'name') who.name = needed(body.name, 60, 'Add a name.');
+  else if (!was) throw new FamilyError('Say who comes.'); // one that lost its person may stay open
+  const day = dayIn(body.day, 'Pick the day.');
+  if (day < eastern(new Date()) && !(was && was.day === day)) throw new FamilyError('Pick a day from today on.');
+  const at = (x) => {
+    const t = String(x || '');
+    if (t && !/^([01]\d|2[0-3]):[0-5]\d$/.test(t)) throw new FamilyError('That time does not look right.');
+    return t || null;
+  };
+  const from = at(body.from), to = at(body.to);
+  if (from && from === to) throw new FamilyError('The two times are the same.');
+  return { ...who, day, weekly: body.weekly ? 1 : 0, from_at: from, to_at: to, note: oneLine(body.note, 200) || null };
+}
+
+// Sent for one day of a visit (on), and for a weekly one with how far it reaches: that day
+// only, or that day and the ones after, which ends the old one the day before.
+async function familyVisit(env, me, body) {
+  const fid = me.family_id;
+  const v = body.id ? await familyRow(env, 'family_visits', body.id, fid) : null;
+  const COLS = ['person_id', 'member_id', 'name', 'day', 'weekly', 'from_at', 'to_at', 'note'];
+  const add = (set) => env.DB.prepare(`INSERT INTO family_visits (family_id, created_at, ${COLS.join(', ')}, until) VALUES (?, ?, ${COLS.map(() => '?').join(', ')}, ?) RETURNING id`)
+    .bind(fid, new Date().toISOString(), ...COLS.map((c) => set[c]), set.until || null);
+  if (!v) {
+    const set = await visitFields(env, fid, body);
+    await room(env, 'family_visits', fid, FAMILY_MAX.visits, 'visits');
+    await add(set).run();
+    return;
+  }
+  const on = v.weekly ? dayIn(body.on, 'Pick the day.') : v.day;
+  if (!happens(v, on)) throw new FamilyError('That was already changed. The page now shows what is there.', 404);
+  const skip = (moved) => env.DB.prepare('INSERT INTO family_visit_skips (visit_id, family_id, day, moved) VALUES (?, ?, ?, ?) ON CONFLICT (visit_id, day) DO UPDATE SET moved = excluded.moved').bind(v.id, fid, on, moved);
+  // The old one stops the day before, or goes when nothing of it would be left.
+  const end = v.day < on
+    ? [env.DB.prepare('DELETE FROM family_visit_skips WHERE visit_id = ? AND day >= ?').bind(v.id, on), env.DB.prepare('UPDATE family_visits SET until = ? WHERE id = ?').bind(aDay(on, -1), v.id)]
+    : [env.DB.prepare('DELETE FROM family_visit_skips WHERE visit_id = ?').bind(v.id), env.DB.prepare('DELETE FROM family_visits WHERE id = ?').bind(v.id)];
+  if (body.remove) { await env.DB.batch(end); return; }
+  if ('skip' in body) {
+    if (!v.weekly) throw new FamilyError('Bad request');
+    await (body.skip ? skip(0) : env.DB.prepare('DELETE FROM family_visit_skips WHERE visit_id = ? AND day = ? AND moved = 0').bind(v.id, on)).run();
+    return;
+  }
+  const set = await visitFields(env, fid, body, { day: on });
+  if (v.weekly && body.reach !== 'after') {
+    await room(env, 'family_visits', fid, FAMILY_MAX.visits, 'visits');
+    await env.DB.batch([skip(1), add({ ...set, weekly: 0 })]);
+  } else if (v.weekly && v.day < on) {
+    await room(env, 'family_visits', fid, FAMILY_MAX.visits, 'visits');
+    // Weeks already skipped stay skipped when it is still the same weekday.
+    const later = set.weekly && set.day === on ? (await env.DB.prepare('SELECT day, moved FROM family_visit_skips WHERE visit_id = ? AND day > ?').bind(v.id, on).all()).results : [];
+    const made = (await env.DB.batch([...end, add({ ...set, until: set.weekly ? v.until : null })])).at(-1).results[0].id;
+    if (later.length) await env.DB.batch(later.map((x) => env.DB.prepare('INSERT INTO family_visit_skips (visit_id, family_id, day, moved) VALUES (?, ?, ?, ?)').bind(made, fid, x.day, x.moved)));
+  } else {
+    const same = v.weekly && set.weekly && set.day === v.day;
+    await env.DB.batch([
+      env.DB.prepare(`UPDATE family_visits SET ${COLS.map((c) => `${c} = ?`).join(', ')}, until = ? WHERE id = ?`).bind(...COLS.map((c) => set[c]), set.weekly ? v.until : null, v.id),
+      env.DB.prepare('DELETE FROM family_visit_skips WHERE visit_id = ? AND (day = ? OR ?)').bind(v.id, on, same ? 0 : 1),
+    ]);
+  }
+}
+
+// How many visits someone still has when they come off the page: weekly ones, and single days.
+async function visitsAhead(env, column, id) {
+  const today = eastern(new Date());
+  return env.DB.prepare(`SELECT COALESCE(SUM(weekly), 0) AS weekly, COALESCE(SUM(1 - weekly), 0) AS once FROM family_visits
+    WHERE ${column} = ? AND CASE WHEN weekly THEN until IS NULL OR until >= ? ELSE day >= ? END`).bind(id, today, today).first();
+}
+
+// 30 days after its last day, a visit is gone, and so is a skipped week.
+async function clearVisits(env, now) {
+  await ensureFamilyTables(env);
+  const old = aDay(eastern(now), -30);
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM family_visits WHERE CASE WHEN weekly THEN until < ? ELSE day < ? END').bind(old, old),
+    env.DB.prepare('DELETE FROM family_visit_skips WHERE day < ? OR visit_id NOT IN (SELECT id FROM family_visits)').bind(old),
+  ]);
+}
+
+// ---------- the calendar address ----------
+// A person's own address for a calendar app: the page's dated to-dos, with who has each one.
+// We keep a one-way code of the key, so the address can be shown only when it is made.
+
+async function familyCalendar(env, me, body) {
+  const which = body.which === 'all' ? 'all' : 'mine';
+  if (body.off) { await env.DB.prepare('DELETE FROM family_calendars WHERE member_id = ?').bind(me.id).run(); return; }
+  if (!body.on) { await env.DB.prepare('UPDATE family_calendars SET which = ? WHERE member_id = ?').bind(which, me.id).run(); return; }
+  const key = randomToken();
+  await env.DB.prepare(`INSERT INTO family_calendars (member_id, family_id, key_hash, which, made_at) VALUES (?, ?, ?, ?, ?)
+    ON CONFLICT (member_id) DO UPDATE SET key_hash = excluded.key_hash, which = excluded.which, made_at = excluded.made_at`)
+    .bind(me.id, me.family_id, await sha256(key), which, new Date().toISOString()).run();
+  return { address: `${SITE}${FAMILY_PREFIX}calendar/${key}.ics` };
+}
+
+// The key is looked up first and only a wrong one is counted, because one calendar company
+// reads every family's address from the same few places.
+async function familyCalendarFile(request, env, route) {
+  const PRIVATE = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' };
+  if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: PRIVATE });
+  await ensureFamilyTables(env);
+  const key = (/^calendar\/([0-9a-f]{64})\.ics$/.exec(route) || [])[1];
+  const c = key && await env.DB.prepare('SELECT member_id, family_id, which FROM family_calendars WHERE key_hash = ?').bind(await sha256(key)).first();
+  if (!c) {
+    const ipHash = await hashIp('family-calendar:' + (request.headers.get('CF-Connecting-IP') || ''), env.IP_SALT);
+    if (await isRateLimited(env, ipHash, 60)) return new Response('Too many tries', { status: 429, headers: { ...PRIVATE, 'Retry-After': '3600' } });
+    await recordSubmission(env, ipHash, new Date().toISOString());
+    return new Response('Not found', { status: 404, headers: PRIVATE });
+  }
+  const rows = (await env.DB.prepare(`SELECT t.id, t.title, t.due, m.name FROM family_tasks t LEFT JOIN family_members m ON m.id = t.owner_id
+    WHERE t.family_id = ?1 AND t.done_at IS NULL AND t.due IS NOT NULL AND (?2 = 'all' OR t.owner_id = ?3) ORDER BY t.due, t.id`).bind(c.family_id, c.which, c.member_id).all()).results;
+  const esc = (t) => t.replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\s+/g, ' ');
+  const enc = new TextEncoder();
+  // A line holds 75 bytes at most; the rest goes on lines that start with a space.
+  const fold = (line) => {
+    const parts = []; let cut = '';
+    for (const ch of line) { if (enc.encode(cut + ch).length > 73) { parts.push(cut); cut = ' '; } cut += ch; }
+    return parts.concat(cut).join('\r\n');
+  };
+  const compact = (d) => d.replace(/-/g, '');
+  const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
+  const file = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NestLonger//Family page//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'X-WR-CALNAME:NestLonger family page', 'REFRESH-INTERVAL;VALUE=DURATION:PT6H', 'X-PUBLISHED-TTL:PT6H',
+    ...rows.flatMap((t) => ['BEGIN:VEVENT', `UID:to-do-${t.id}@nestlonger.com`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${compact(t.due)}`, `DTEND;VALUE=DATE:${compact(aDay(t.due, 1))}`,
+      fold(`SUMMARY:${esc(`${t.title} (${t.name || 'nobody yet'})`)}`), 'TRANSP:TRANSPARENT', 'END:VEVENT']), 'END:VCALENDAR', ''].join('\r\n');
+  return new Response(request.method === 'HEAD' ? null : file, { headers: { ...PRIVATE, 'Content-Type': 'text/calendar; charset=utf-8' } });
+}
+
+// ---------- a person's own details ----------
+
+// Notes keep the name they were written under. A repeating to-do's "last done by" follows,
+// unless someone else on the page has the same name.
+async function familyDetails(env, me, body) {
+  const name = needed(body.name, 60, 'Add your first name.');
+  await env.DB.batch([
+    env.DB.prepare(`UPDATE family_repeats SET last_by = ? WHERE family_id = ? AND last_by = ?
+      AND (SELECT COUNT(*) FROM family_members WHERE family_id = family_repeats.family_id AND name = last_by) = 1`).bind(name, me.family_id, me.name),
+    env.DB.prepare('UPDATE family_members SET name = ? WHERE id = ?').bind(name, me.id),
+  ]);
+}
+
+// Why this person can't have that address, or null. Said only about pages they are on.
+async function moveTrouble(env, from, to) {
+  const page = await env.DB.prepare(`SELECT f.title FROM family_members a JOIN family_members b ON b.family_id = a.family_id AND b.email = ?
+    JOIN families f ON f.id = a.family_id WHERE a.email = ? ORDER BY a.joined_at LIMIT 1`).bind(to, from).first();
+  if (page) return `That address is already on ${page.title}. Ask the person who runs the page to remove one of them first.`;
+  const runs = (await env.DB.prepare('SELECT COUNT(*) AS n FROM family_members WHERE email IN (?, ?) AND starter = 1').bind(from, to).first()).n;
+  return runs > FAMILY_MAX.pages ? 'MANY' : null;
+}
+
+// A waiting move is a link of its own kind: email holds the new address and name the old one.
+async function familyNewEmail(env, me, body, request) {
+  const to = emailIn(body.email);
+  if (to === me.email) throw new FamilyError('That is the address you have now.');
+  const trouble = await moveTrouble(env, me.email, to);
+  if (trouble && trouble !== 'MANY') throw new FamilyError(trouble); // that one is for whoever holds the address
+  const ipHash = await hashIp('family:' + (request.headers.get('CF-Connecting-IP') || ''), env.IP_SALT);
+  if (await isRateLimited(env, ipHash)) throw new FamilyError('That is a lot of tries in a short time. Please wait an hour and try again.', 429);
+  await recordSubmission(env, ipHash, new Date().toISOString());
+  await linksLeft(env, to);
+  await env.DB.prepare("UPDATE family_links SET used_at = ? WHERE kind = 'change' AND name = ? AND used_at IS NULL").bind(new Date().toISOString(), me.email).run();
+  const token = await newFamilyLink(env, { kind: 'change', email: to, minutes: SIGNIN_MINUTES, name: me.email });
+  await familyMail(env, token, {
+    to, subject: 'Use this address for your NestLonger family page',
+    lines: ['Someone asked to use this address to sign in to a family page on NestLonger. If that was you, open the link and press the button there. It works once, for one hour.'],
+    button: 'Use this address', link: `${SITE}/family/#e=${token}`,
+    end: 'If you didn’t ask for this, ignore it. Nothing changes.',
+  });
+}
+
+// The button behind that link. Every page the person is on moves in one step, or none does.
+async function familyMove(env, body) {
+  const SPENT = 'This link has been used or has run out. If you already pressed the button, sign in with this address. If not, the old one still works.';
+  const hash = await sha256(String(body.token || '')), now = new Date().toISOString();
+  const link = await env.DB.prepare("SELECT email, name FROM family_links WHERE token_hash = ? AND kind = 'change' AND used_at IS NULL AND expires_at > ?").bind(hash, now).first();
+  if (!link) throw new FamilyError(SPENT, 410);
+  const { email: to, name: from } = link;
+  const trouble = await moveTrouble(env, from, to);
+  if (trouble) throw new FamilyError(trouble === 'MANY' ? `This address already runs ${FAMILY_MAX.pages} pages, which is the most one person can.` : trouble, 409);
+  const mine = "EXISTS (SELECT 1 FROM family_links WHERE token_hash = ? AND used_at = ?)";
+  const moved = (await env.DB.batch([
+    env.DB.prepare('UPDATE family_links SET used_at = ? WHERE token_hash = ? AND used_at IS NULL').bind(now, hash),
+    env.DB.prepare(`DELETE FROM family_links WHERE kind = 'invite' AND used_at IS NULL AND email = ? AND family_id IN (SELECT family_id FROM family_members WHERE email = ?) AND ${mine}`).bind(to, from, hash, now),
+    env.DB.prepare(`UPDATE family_members SET email = ? WHERE email = ? AND ${mine} RETURNING id`).bind(to, from, hash, now),
+    ...endSignIns(env, from, now, mine, [hash, now]),
+  ]))[2].results.length;
+  if (!moved) throw new FamilyError(SPENT, 410);
+  await familyMail(env, null, { to: from, subject: 'Your NestLonger sign-in was moved',
+    lines: ['Your NestLonger sign-in was moved to another address. If that wasn’t you, write to hello@nestlonger.com.'] });
+  return json({ ok: true, family: 0 }, 200, { 'Set-Cookie': await familySession(env, to) });
+}
+
+// Every session of an address, and every link, code or move that waits for it. Links are
+// marked used, not deleted, so they still count toward the hour's limit.
+function endSignIns(env, email, now, only = '1', args = []) {
+  return [
+    env.DB.prepare(`DELETE FROM family_sessions WHERE email = ? AND ${only}`).bind(email, ...args),
+    env.DB.prepare(`UPDATE family_links SET used_at = ? WHERE used_at IS NULL AND (kind = 'signin' AND email = ? OR kind = 'change' AND name = ?) AND ${only}`).bind(now, email, email, ...args),
+    env.DB.prepare(`UPDATE family_codes SET used_at = ? WHERE used_at IS NULL AND email = ? AND ${only}`).bind(now, email, ...args),
+  ];
+}
+
+async function familyLogoutAll(env, email) {
+  await env.DB.batch(endSignIns(env, email, new Date().toISOString()));
+  return json({ ok: true }, 200, { 'Set-Cookie': familyCookie('', 0) });
 }
 
 // ---------- find an expert ----------
@@ -2798,7 +3060,7 @@ async function familyInvite(env, me, body) {
     lines: [`${from} (${me.email}) invited you to a private family page on NestLonger: one shared list of who is doing what to help a parent stay at home.`,
       `NestLonger is free for families. The invitation works once, for ${INVITE_DAYS} days.`],
     button: 'Join the family page', link: `${SITE}/family/#k=${token}`,
-    end: 'If you don’t know who sent this, ignore it. We won’t email you again about it.',
+    end: 'If you don’t know who sent this, ignore it.',
   });
 }
 
@@ -2830,8 +3092,9 @@ async function familyHandOver(env, me, body) {
 async function takeOffPage(env, member) {
   const free = 'AND EXISTS (SELECT 1 FROM family_members WHERE id = ? AND starter = 0)';
   await env.DB.batch([
-    env.DB.prepare(`UPDATE family_tasks SET owner_id = NULL WHERE family_id = ? AND owner_id = ? ${free}`).bind(member.family_id, member.id, member.id),
-    ...['family_reminders', 'family_told', 'family_seen', 'family_added'].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE member_id = ? ${free}`).bind(member.id, member.id)),
+    ...['family_tasks SET owner_id', 'family_visits SET member_id'].map((x) =>
+      env.DB.prepare(`UPDATE ${x} = NULL WHERE family_id = ? AND ${x.split(' ')[2]} = ? ${free}`).bind(member.family_id, member.id, member.id)),
+    ...['family_reminders', 'family_told', 'family_seen', 'family_added', 'family_calendars'].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE member_id = ? ${free}`).bind(member.id, member.id)),
     env.DB.prepare(`DELETE FROM family_links WHERE family_id = ? AND email = ? ${free}`).bind(member.family_id, member.email, member.id),
     env.DB.prepare('DELETE FROM family_members WHERE id = ? AND starter = 0').bind(member.id),
   ]);
@@ -2842,7 +3105,9 @@ async function familyMemberRemove(env, me, body) {
   starterOnly(me);
   const m = await familyRow(env, 'family_members', body.id, me.family_id);
   if (m.id === me.id) throw new FamilyError(YOU_RUN_IT);
+  const opened = await visitsAhead(env, 'member_id', m.id);
   if (!(await takeOffPage(env, m))) starterOnly({});
+  return { opened };
 }
 
 async function familyLeave(env, me) {
@@ -2857,7 +3122,8 @@ async function familyDelete(env, me) {
   await env.DB.batch([
     ...ids.flatMap((id) => forgetRequest(env, id)),
     ...['family_notes', 'family_people', 'family_tasks', 'family_requests', 'family_links', 'family_members',
-      'family_repeats', 'family_reminders', 'family_told', 'family_seen', 'family_added', 'family_note_changes']
+      'family_repeats', 'family_reminders', 'family_told', 'family_seen', 'family_added', 'family_note_changes',
+      'family_visits', 'family_visit_skips', 'family_calendars']
       .map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE family_id = ?`).bind(fid)),
     env.DB.prepare('DELETE FROM families WHERE id = ?').bind(fid),
   ]);
