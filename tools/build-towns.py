@@ -361,6 +361,32 @@ def office_block(t):
     return out
 
 
+TOWN_PHONE = re.compile(r"\b\d{3}-\d{3}-\d{4}\b")
+
+
+def only_here(t, order):
+    """What is true in this town and nowhere else here, from the "only_here" object: a heading, a first
+    line, up to four points with a bold start, each with its sources, and an optional last line."""
+    o = t.get("only_here")
+    if not o:
+        return []
+    if len(o["points"]) > 4:
+        sys.exit(f'{t["slug"]}: only_here has more than four points')
+    e = html.escape
+
+    def words(item):
+        text = TOWN_PHONE.sub(lambda m: f'<a href="tel:+1{m[0].replace("-", "")}" style="white-space:nowrap">{m[0]}</a>', e(item["text"], quote=False))
+        for label, url in item.get("links", {}).items():
+            if e(label, quote=False) not in text:
+                sys.exit(f'{t["slug"]}: only_here link words {label!r} are not in its text')
+            text = text.replace(e(label, quote=False), f'<a href="{e(url, quote=True)}">{e(label, quote=False)}</a>', 1)
+        return text + cite(item["src"], order)
+
+    out = [f'        <h2 id="only-here">{e(o["heading"], quote=False)}</h2>', f'        <p>{words(o["intro"])}</p>', "        <ul>"]
+    out += [f'          <li><strong>{e(p["bold"], quote=False)}</strong> {words(p)}</li>' for p in o["points"]]
+    return out + ["        </ul>"]
+
+
 def breadcrumb(bid, trail):
     """BreadcrumbList for the visible trail; the last item is the page itself and carries no URL."""
     items = []
@@ -482,7 +508,8 @@ def town_page(t, towns=()):
     sources = t["sources"] + STATE_SOURCES + ([HIC_SOURCE] if has_faq(t) else []) + psources
     order = [s["id"] for s in sources]
     known = set(order)
-    for item in t["facts"] + t["process"] + t["conflicts"]:
+    here = t.get("only_here")
+    for item in t["facts"] + t["process"] + t["conflicts"] + ([here["intro"], *here["points"]] if here else []):
         missing = set(item["src"]) - known
         if missing:
             sys.exit(f"{slug}: unknown source id(s) {missing}")
@@ -535,6 +562,7 @@ def town_page(t, towns=()):
         out.append(f'          <li>{e(p["text"])}{cite(p["src"], order)}</li>')
     out.append('        </ol>')
     out += office_block(t)
+    out += only_here(t, order)
     if t["conflicts"]:
         out.append(f"        <h2 id=\"differ\">Where {e(name)}'s published text and state law differ</h2>\n        <ul>")
         for c in t["conflicts"]:

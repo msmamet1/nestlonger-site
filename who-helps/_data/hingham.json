@@ -18,24 +18,33 @@
   },
   "services": [
     {
-      "label": "Rides to the doctor",
-      "how": "Monday to Thursday, a week ahead, no guarantee of a seat",
-      "text": "HCAL's volunteer drivers take residents to local and nearby medical appointments Monday to Thursday, 8:00 a.m. to 2:00 p.m., and its shuttle van runs local errands such as shopping, the pharmacy and the library. Rides are booked by phone at least one week ahead, first come, first served, with no guarantee of a seat.",
+      "label": "Snow, trash and errands",
+      "how": "Free, from neighbors. Call (781) 908-0590",
+      "text": "HinghamLink volunteers shovel snow, give rides, run errands, take trash to the transfer station and clean up leaves. It is free, for Hingham seniors and others who need a hand. Ask with a form on hinghamlink.com or call (781) 908-0590; they try to call back within two days. It is not for emergencies.",
       "src": [
-        "town"
+        "hinghamlink"
       ]
     },
     {
-      "label": "How medical rides work",
-      "how": "Free, in Hingham and next door, for registered members",
-      "text": "The town's FAQ says medical rides are door to door and free, to appointments in Hingham and the towns that border it. Requests go through HCAL's Transportation Coordinator, the rider must be a registered member, and a rider may first need to meet with Outreach or the Center Director.",
+      "label": "A walker or wheelchair to borrow",
+      "how": "In Scituate. Call (781) 545-4411",
+      "text": "The town's list of resources names Etrusco Associates, 1 Common Street, Scituate, a volunteer group that lends medical and nursing equipment. Call (781) 545-4411 before you drive over.",
       "src": [
+        "town-social"
+      ]
+    },
+    {
+      "label": "Rides to the doctor",
+      "how": "$5 or $10 suggested. Book ahead",
+      "text": "HCAL's volunteer drivers take residents to local and nearby medical appointments Monday to Thursday, 8:00 a.m. to 2:00 p.m., door to door. The town suggests giving $5 for a ride in Hingham or a town next to it, and $10 for Quincy, Braintree or Scituate; its FAQ still calls the rides free. Book by phone with the Transportation Coordinator at least one week ahead, first come, first served, with no guarantee of a seat. The rider must be a registered member, and may first need to meet with Outreach or the Center Director.",
+      "src": [
+        "town",
         "town-faq"
       ]
     },
     {
       "label": "Rides to Boston",
-      "how": "Medical only and free. The coordinator checks who is eligible",
+      "how": "Medical only, free. Ask who is eligible",
       "text": "The town's page describes the Medical Access Program: door-to-door, wheelchair-accessible rides to Boston and South Shore medical appointments, free of charge and funded under Title III-B of the Older Americans Act. HCAL's Outreach Coordinator checks who is eligible.",
       "src": [
         "town"
@@ -43,15 +52,16 @@
     },
     {
       "label": "Rides in town",
-      "how": "Free to members, as drivers and vans allow",
-      "text": "HCAL runs two shuttle vans, driven by volunteers, to the grocery store, post office, library, hair salons, banks and a friend's house in town, by reservation and as drivers and vans allow. Rides are free to members, paid for by the town budget and a MassDOT Community Transit grant.",
+      "how": "Free to members, as drivers allow",
+      "text": "HCAL runs two shuttle vans, driven by volunteers, to the grocery store, post office, library, hair salons, banks and a friend's house in town, by reservation a week ahead and as drivers and vans allow. Rides are free to members, paid for by the town budget and a MassDOT Community Transit grant.",
       "src": [
+        "town",
         "town-faq"
       ]
     },
     {
       "label": "Meals",
-      "how": "Residents in need. Lunch Monday to Wednesday",
+      "how": "Residents in need, and a group lunch",
       "text": "From July 1, 2026, Old Colony Elder Services is the area provider of Meals on Wheels for Hingham residents in need, delivered five days a week; the town's page says to call Old Colony to ask. HCAL also serves a group lunch on Mondays and Wednesdays at noon and Tuesdays at 12:30.",
       "src": [
         "town"
@@ -60,41 +70,44 @@
     {
       "label": "Help with benefits",
       "how": "SNAP, housing and tax credit help",
-      "text": "The page also lists a property tax work-off program, help with SNAP, the state's common housing application and the senior circuit breaker tax credit, and a monthly newsletter, Central Times.",
+      "text": "The page also lists a property tax work-off program, help with SNAP, the state's common housing application and the senior circuit breaker tax credit, and a monthly newsletter, Central Times. Two people to ask for: the Elder Services outreach coordinator, 781-804-2357, and the town's social worker, 781-804-2370.",
       "src": [
-        "town"
+        "town",
+        "town-social"
       ]
     },
     {
       "label": "Tax work-off",
-      "how": "Homeowners 60 and older who live in the home",
+      "how": "Owners 60 and older who live there",
       "text": "In the Property Tax Work-Off Program, homeowners 60 and older who live in the home work in a town department (offices, the library, schools, the fire department, public works or HCAL) for a reduction in their property tax bill, up to 125 hours a calendar year. A representative may be able to work for an owner who physically cannot, and hours worked are due by October 1. The town's page notes the IRS counts the reduction as income.",
       "src": [
         "town-tax"
       ]
     },
     {
+      "label": "The electric bill",
+      "how": "The town's own company. Call (781) 749-0134",
+      "text": "Hingham has its own electric company, HMLP. It offers a home energy check at no cost, booked at 888-772-4242. It also has a lower rate for homes already in certain aid programs, such as SNAP or fuel assistance. Call (781) 749-0134 and ask which papers it needs. Families on it apply again each year by December 20.",
+      "src": [
+        "hmlp-check",
+        "hmlp-rate"
+      ]
+    },
+    {
       "label": "Emergency registry, daily call",
-      "how": "So first responders know. The call is free",
+      "how": "For first responders. The call is free",
       "text": "The town keeps an Exceptional Needs Registry so first responders called to a home know about a resident's particular circumstances, and its page lists the Plymouth County Sheriff's free Safety Assurance Program, which places a daily phone call to a participant at a time agreed in advance.",
       "src": [
         "town"
       ]
     },
     {
-      "label": "Joining the center",
-      "how": "Call (781) 741-1458. Free, residents 60 and older register first",
-      "text": "Joining HCAL is free, though some programs charge a registration fee. There is no age limit and non-residents may join, but Hingham residents 60 and older register first; call (781) 741-1458 for a membership application.",
+      "label": "Who can use it, and joining",
+      "how": "Free to join. Call (781) 741-1458",
+      "text": "The Hingham Center for Active Living, which the town calls HCAL, serves Hingham residents 60 and older from a senior center next to Town Hall, with fitness, education, arts, support groups, wellness programs and day trips. Joining HCAL is free, though some programs charge a registration fee. There is no age limit and non-residents may join, but Hingham residents 60 and older register first; call (781) 741-1458 for a membership application.",
       "src": [
+        "town",
         "town-faq"
-      ]
-    },
-    {
-      "label": "Who can use it",
-      "how": "Hingham residents 60 and older",
-      "text": "The Hingham Center for Active Living, which the town calls HCAL, serves Hingham residents 60 and older from a senior center next to Town Hall, with fitness, education, arts, support groups, wellness programs and day trips.",
-      "src": [
-        "town"
       ]
     }
   ],
@@ -121,7 +134,8 @@
     {
       "id": "town",
       "name": "Town of Hingham, \"Center for Active Living\" (Elder Services), hingham-ma.gov",
-      "url": "https://www.hingham-ma.gov/353/Elder-Services"
+      "url": "https://www.hingham-ma.gov/353/Elder-Services",
+      "read": "2026-12-26"
     },
     {
       "id": "town-faq",
@@ -132,6 +146,30 @@
       "id": "town-tax",
       "name": "Town of Hingham, \"Property Tax Work-Off Program\", hingham-ma.gov",
       "url": "https://www.hingham-ma.gov/747/Property-Tax-Work-Off-Program"
+    },
+    {
+      "id": "town-social",
+      "name": "Town of Hingham, \"Social Work Resources\", hingham-ma.gov",
+      "url": "https://www.hingham-ma.gov/905/Social-Work-Resources",
+      "read": "2026-12-26"
+    },
+    {
+      "id": "hinghamlink",
+      "name": "HinghamLink, \"Frequently Asked Questions\", hinghamlink.com",
+      "url": "https://www.hinghamlink.com/faqs",
+      "read": "2026-12-26"
+    },
+    {
+      "id": "hmlp-check",
+      "name": "Hingham Municipal Lighting Plant, \"Energy Assessment\", hmlp.com",
+      "url": "https://www.hmlp.com/energy-assessment/",
+      "read": "2026-12-26"
+    },
+    {
+      "id": "hmlp-rate",
+      "name": "Hingham Municipal Lighting Plant, \"Assistance\", hmlp.com",
+      "url": "https://www.hmlp.com/assistance/",
+      "read": "2026-12-26"
     }
   ],
   "home_health": {

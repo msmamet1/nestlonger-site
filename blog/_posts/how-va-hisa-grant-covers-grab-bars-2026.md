@@ -133,7 +133,7 @@ The VA’s public page is short. Its [policy directive](https://www.va.gov/vhapu
       <tr><th>Project</th><th>What the policy says</th></tr>
     </thead>
     <tbody>
-      <tr><td>Roll-in shower, or a tub changed to a seated shower</td><td>Within HISA</td></tr>
+      <tr><td>Roll-in shower, or <a href="tub-to-shower-conversion-massachusetts.html">a tub changed to a seated shower</a></td><td>Within HISA</td></tr>
       <tr><td>Permanent ramp</td><td>Within HISA</td></tr>
       <tr><td>Wider doorways for a wheelchair</td><td>Within HISA</td></tr>
       <tr><td>Handrails</td><td>Within HISA</td></tr>

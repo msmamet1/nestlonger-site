@@ -35,7 +35,7 @@ import sys
 CONTENT = re.compile(r'(\.html$|^blog/_posts/.*\.md$|^llms\.txt$|^towns/_data/.*\.json$)')
 GENERATED = re.compile(r'^(blog/[^/]+\.html|towns/.+\.html|adu-planner/.+\.html|adu-permits/.+\.html)$')
 SKIP_TAG = re.compile(r'<(script|style)\b|^\s*[{}\[\]]|"@(context|type|id)"|<meta |<link |<svg|viewBox|\bd="')
-LINK = re.compile(r'<a\s[^>]*href=|\]\(https?://|^sources:|^\s*-\s*(url|title):|cite=|"url"\s*:'
+LINK = re.compile(r'<a\s[^>]*href=|\]\(https?://|^sources:|^\s*-\s*(url|title):|cite=|"url"\s*:|":\s*"https?://'
                   r'|\b\d+\s+CMR\s+\d|\bc\.\s*\d+[A-Z]?,\s*s\.\s*\d|U\.S\.C\.|C\.F\.R\.|\b\d+\s+CFR\s+\d', re.I)
 OK = re.compile(r'claim-ok:', re.I)
 

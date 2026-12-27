@@ -3,23 +3,25 @@
   "name": "Dover",
   "region": "MetroWest",
   "checked": "2026-12-13",
-  "summary": "Dover's ADU rules are in Section 185-43 of its Zoning Bylaw, amended under Article 21 of the May 5, 2025 Annual Town Meeting to follow the state ADU law (passed 184 to 20). One ADU, attached to the house or in a separate accessory building, is approved through Planning Board site plan review, within the state size cap, and owner occupancy is no longer required.",
+  "summary": "Dover's ADU rules are in Section 185-43 of its Zoning Bylaw, amended under Article 21 of the May 5, 2025 Annual Town Meeting to follow the state ADU law (passed 184 to 20). One ADU, attached to the house or in a separate accessory building, is approved through Planning Board site plan review, up to 900 square feet or half the main house, whichever is smaller, and owner occupancy is no longer required.",
   "meta": "Dover, MA ADU rules, Zoning Bylaw Section 185-43: one attached or detached ADU through Planning Board site plan review; owner occupancy no longer required.",
   "facts": [
     {
       "label": "Allowed by right",
-      "value": "Yes, with Planning Board site plan review. Section 185-43 B lets the owner of a single-family home in the R, R-1, R-2, B, M, M-P or R-M district request site plan review for an attached ADU or a detached one, and says the Planning Board shall approve the site plan, with reasonable conditions as G.L. c. 40A, section 3 allows, when the ADU meets the site plan criteria of Section 185-36 and the standards of 185-43 C.",
+      "value": "Yes, with Planning Board site plan review. Section 185-43 B lets the owner of a single-family home in the R, R-1, R-2, B, M, M-P or R-M district request site plan review for an attached ADU or a detached one, and says the Planning Board shall approve the site plan, with reasonable conditions as G.L. c. 40A, section 3 allows, when the ADU meets the site plan criteria of Section 185-36 and the standards of 185-43 C. State law allows it with any main house.",
       "src": [
         "town-code",
-        "state-adu"
+        "state-adu",
+        "ag-2025"
       ]
     },
     {
       "label": "Size cap",
-      "value": "The smaller of 900 square feet or half the floor area of the main house, not counting a garage, unfinished attic, basement or shed attached to it (Section 185-43 C(1)). That matches the state cap.",
+      "value": "The smaller of 900 square feet or half the floor area of the main house, not counting a garage, unfinished attic, basement or shed attached to it (Section 185-43 C(1)). State law counts the basement, so ask for the state's figure.",
       "src": [
         "town-code",
-        "state-adu"
+        "state-adu",
+        "ag-2025"
       ]
     },
     {
@@ -72,6 +74,53 @@
       ]
     }
   ],
+  "only_here": {
+    "heading": "Start with the septic system",
+    "intro": {
+      "text": "Dover has no town sewer. The town's guide to ADUs says to start with the Board of Health.",
+      "src": [
+        "town-guide"
+      ]
+    },
+    "points": [
+      {
+        "bold": "Bedrooms decide it.",
+        "text": "A septic system is designed for a number of bedrooms. The guide says bedrooms you add can't go past that number. If they would, the system has to be changed first, with the Board of Health's approval.",
+        "src": [
+          "town-guide"
+        ]
+      },
+      {
+        "bold": "Dover counts bedrooms its own way.",
+        "text": "Any room above the first floor counts. So does any room but a kitchen with a door into a bathroom with a tub or shower. See the Board of Health's septic rules.",
+        "links": {
+          "septic rules": "https://doverma.gov/DocumentCenter/View/1247"
+        },
+        "src": [
+          "town-septic"
+        ]
+      },
+      {
+        "bold": "A well has a number too.",
+        "text": "3 1/2 gallons a minute for up to three bedrooms, and 1/2 gallon more for each bedroom after that, in the Board of Health's well rules.",
+        "links": {
+          "well rules": "https://doverma.gov/DocumentCenter/View/124"
+        },
+        "src": [
+          "town-well"
+        ]
+      },
+      {
+        "bold": "An older step to skip.",
+        "text": "The same guide still tells you to get a special permit for a detached ADU. Dover's 2025 vote and state law both removed that.",
+        "src": [
+          "town-guide",
+          "town-code",
+          "state-adu"
+        ]
+      }
+    ]
+  },
   "conflicts": [
     {
       "text": "Which kind of site plan review: the May 4, 2026 Annual Town Meeting changed the Schedule of Use Regulations so attached and detached ADUs need \"partial site plan review\" (Article 19, Motion 3, passed), but the rewrite of Section 185-36 that would have set out partial and full review failed to reach the two-thirds vote (Motion 4). Ask the Planning Board which review it applies to an ADU before you file.",
@@ -80,9 +129,9 @@
       ]
     },
     {
-      "text": "Attorney General review: the Attorney General's decisions on Article 21 of 2025 and Article 19 of 2026 were not found, so this page states the text as Town Meeting voted it. If the Attorney General struck any part, the town's current bylaw will differ. Ask the Planning Board for the current Section 185-43 before you plan.",
+      "text": "Attorney General review: on December 15, 2025 the Attorney General approved Dover's 2025 ADU vote except for one phrase (Case 11891). The office struck \"single-family\", so a detached ADU can go with any kind of main house. The office also wrote that Dover can't leave the basement out when it works out half the size of the main house, as its bylaw does. We found no decision on the 2026 vote (Article 19).",
       "src": [
-        "town-code",
+        "ag-2025",
         "town-2026"
       ]
     }
@@ -98,6 +147,30 @@
       "id": "town-2026",
       "name": "Town of Dover, 2026 Annual Town Meeting, Article 19, Site Plan Review Process, with the motions and votes of May 4, 2026 and the amended Sections 185-5, 185-9 and 185-10 as attached, certified by the Town Clerk May 6, 2026, as filed on eCode360",
       "url": "https://ecode360.com/DO1709/laws/LF2742974.pdf"
+    },
+    {
+      "id": "ag-2025",
+      "name": "Office of the Attorney General, Municipal Law Unit, letter to Dover on the May 5, 2025 Annual Town Meeting, Case 11891, December 15, 2025, doverma.gov",
+      "url": "https://doverma.gov/DocumentCenter/View/5473",
+      "read": "2026-12-26"
+    },
+    {
+      "id": "town-guide",
+      "name": "Town of Dover, \"Accessory Dwelling Units\", a guide for owners, doverma.gov",
+      "url": "https://doverma.gov/DocumentCenter/View/3354",
+      "read": "2026-12-26"
+    },
+    {
+      "id": "town-septic",
+      "name": "Dover Board of Health, septic regulations, Chapter 217, Section 217-4, doverma.gov",
+      "url": "https://doverma.gov/DocumentCenter/View/1247",
+      "read": "2026-12-26"
+    },
+    {
+      "id": "town-well",
+      "name": "Dover Board of Health, well regulations, Section 233-6, Well Yield, doverma.gov",
+      "url": "https://doverma.gov/DocumentCenter/View/124",
+      "read": "2026-12-26"
     }
   ],
   "office": {

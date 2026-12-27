@@ -80,6 +80,51 @@
       ]
     }
   ],
+  "only_here": {
+    "heading": "What the Health Department asks for",
+    "intro": {
+      "text": "The Health Department looks at a building permit before it is issued. Call 508-497-9725.",
+      "src": [
+        "town-plan-review"
+      ]
+    },
+    "points": [
+      {
+        "bold": "Bring",
+        "text": "a floor plan of every floor, now and after, and the deed. For a new building or a bigger footprint, bring a plot plan showing the well and the septic system.",
+        "src": [
+          "town-plan-review"
+        ]
+      },
+      {
+        "bold": "They count rooms.",
+        "text": "Over eight rooms, not counting bathrooms and halls, they halve the number to get the bedrooms. A house with nine or more rooms can count as more bedrooms than it has.",
+        "src": [
+          "town-plan-review"
+        ]
+      },
+      {
+        "bold": "On town sewer?",
+        "text": "There is a one-page form asking whether a connection is possible.",
+        "links": {
+          "one-page form": "https://drive.google.com/file/d/1EfiqUoBerObCapFtCRTYS10rXl-T-Cx8/view"
+        },
+        "src": [
+          "town-sewer"
+        ]
+      },
+      {
+        "bold": "What it costs.",
+        "text": "Soil testing is $250 for a lot. Review and permit of a new septic system under 2,000 gallons a day is $400. From the town's fee page, read December 26, 2026.",
+        "links": {
+          "the town's fee page": "https://www.hopkintonma.gov/departments/health_services_(board_of_health)/fees.php"
+        },
+        "src": [
+          "town-health-fees"
+        ]
+      }
+    ]
+  },
   "conflicts": [
     {
       "text": "Parking near transit: the bylaw drops the parking space only within 0.5 miles of a commuter rail station. State law says a town cannot require any parking for an ADU within 0.5 miles of a commuter rail, subway, ferry or bus station. Ask the town how it applies the rule near a bus stop.",
@@ -107,6 +152,30 @@
       "id": "warrant-2026",
       "name": "Town of Hopkinton, 2026 Annual Town Meeting Warrant Articles and Motions, May 2, 2026",
       "url": "https://drive.google.com/file/d/1ZBWosa_KGCWcQV0g1WA100ZfyufRHShl/view"
+    },
+    {
+      "id": "town-health",
+      "name": "Hopkinton Health Department, forms and contacts, hopkintonma.gov",
+      "url": "https://www.hopkintonma.gov/departments/health_services_(board_of_health)/index.php",
+      "read": "2026-12-26"
+    },
+    {
+      "id": "town-plan-review",
+      "name": "Hopkinton Health Department, \"Application for building permit plan review\"",
+      "url": "https://drive.google.com/file/d/19jN6GlutfxEUNtn73R_YFxnCuAhMJNyG/view",
+      "read": "2026-12-26"
+    },
+    {
+      "id": "town-sewer",
+      "name": "Hopkinton Health Department, \"Request for Town Sewer Connection Viability Review\"",
+      "url": "https://drive.google.com/file/d/1EfiqUoBerObCapFtCRTYS10rXl-T-Cx8/view",
+      "read": "2026-12-26"
+    },
+    {
+      "id": "town-health-fees",
+      "name": "Hopkinton Health Department, \"Fee Schedule\", hopkintonma.gov",
+      "url": "https://www.hopkintonma.gov/departments/health_services_(board_of_health)/fees.php",
+      "read": "2026-12-26"
     }
   ],
   "office": {
