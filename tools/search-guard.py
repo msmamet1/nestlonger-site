@@ -114,7 +114,7 @@ class Page(HTMLParser):
                 or (tag == "header" and "nl-nav" in classes) or (tag == "footer" and "nl-footer" in classes)
                 or (tag == "nav" and "nl-trail" in classes))
         if tag not in VOID:
-            self.open.append((tag, mark))
+            self.open.append(("button" if "nl-btn" in classes else tag, mark))
         if self.shared:
             return
         if a.get("id"):
@@ -127,6 +127,8 @@ class Page(HTMLParser):
             self.text(" ")
 
     def handle_endtag(self, tag):
+        if self.open and self.open[-1][0] == "button":
+            tag = "button"
         if any(t == tag for t, _ in self.open):
             while self.open.pop()[0] != tag:
                 pass
@@ -146,7 +148,7 @@ class Page(HTMLParser):
         self.body.append(data)
         if self.inside("h1"):
             self.h1 += data
-        elif self.h1.strip():
+        elif self.h1.strip() and not self.inside("button"):  # a button's words are an offer, not the page's text
             self.after_h1.append(data)
         if self.headings and self.inside("h1", "h2", "h3", "h4"):
             self.headings[-1] += data
