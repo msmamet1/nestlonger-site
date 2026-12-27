@@ -1052,7 +1052,7 @@
     }
     function signOut() { return button('Sign out', function () {
       if (talk && me) talk.postMessage({ out: me.email });
-      drafts = {}; look = round = null; forget();
+      drafts = {}; look = round = null; forget(); clearTab();
       call('logout', {}).then(function () { drafts = {}; signIn('You’re signed out.'); }, function () { tell('No connection. You may still be signed in.', true); });
     }, 'nl-link-btn'); }
 
@@ -1061,7 +1061,7 @@
       call('logout-all', {}).then(function (r) {
         if (r.error && !r.signed_out) { b.disabled = false; return tell(r.error, true); }
         if (talk && me) talk.postMessage({ out: me.email });
-        drafts = {}; look = round = null; forget(); signIn('You’re signed out on every device.');
+        drafts = {}; look = round = null; forget(); clearTab(); signIn('You’re signed out on every device.');
       }, function () { b.disabled = false; tell('No connection. You may still be signed in.', true); });
     }); }
 
@@ -1693,6 +1693,7 @@
         t.detail ? el('p', { 'class': 'nl-fam-text', text: t.detail }) : null,
         isLook(t) ? (t.done_at ? null : el('p', {}, [button('Start the look back', function () { startLook(t); }, 'nl-btn nl-btn-ghost')]))
           : t.href ? el('p', {}, [el('a', { 'class': 'nl-plan-step-link', href: t.href, target: '_blank', rel: 'noopener', text: 'Read the guide' })]) : null,
+        !demo && !t.done_at && FORMS.some(function (f) { return f[1] === t.href; }) ? el('p', {}, [button('Fill in this form with names from here', function () { goForm(t.href); }, 'nl-link-btn')]) : null,
         !t.done_at && t.title === AGREE && canGo() ? el('p', {}, [button(TOGETHER, startRound, 'nl-btn nl-btn-ghost')]) : null,
         t.done_at ? null : el('div', { 'class': 'nl-field-row' }, [field('Who has it?', owner), field('When?', phase)]),
         t.done_at ? null : field('Date', due),
@@ -1998,6 +1999,30 @@
       }, 'nl-link-btn')])]));
     }
     // "Good to know" stays out of the file: contacts are copied to other services.
+    // The forms on our pages that name a helper. Pressing one opens it in this tab, with the names and
+    // phones of the people here kept in this tab only (assets/fill-form.js offers them there).
+    var FORMS = [['Health care proxy', '/paperwork.html#health-care-proxy-form'], ['MassHealth helper form', '/guides/masshealth-for-seniors/#helper-form'],
+      ['Medicare’s permission forms', '/paperwork.html#health-information'], ['The VA’s helper form', '/blog/how-va-hisa-grant-covers-grab-bars-2026.html#va-form-helper'],
+      ['State tax power of attorney', '/blog/power-of-attorney-massachusetts-parent.html#state-tax-form']];
+    var filling = 0;
+    function goForm(href, first) {
+      var had = {}, list = (first ? [first] : []).concat(F.members, F.people).filter(function (p) {
+        var k = (p.name || '').trim().toLowerCase();
+        return k && !had[k] && (had[k] = true);
+      }).slice(0, 6).map(function (p) { return { name: p.name, phone: p.phone || '' }; });
+      try { sessionStorage.setItem('nl-fam-people', JSON.stringify(list)); } catch (e) { /* the form opens without them */ }
+      location.href = href;
+    }
+    function formList(p) {
+      return el('div', { 'class': 'nl-fam-text' }, [el('p', { 'class': 'nl-fam-meta', text: 'Opens the form with names from this page ready to pick.' }),
+        el('div', { 'class': 'nl-fam-btns' }, FORMS.map(function (f) { return button(f[0], function () { goForm(f[1], p); }, 'nl-link-btn'); }))]);
+    }
+    // Signing out takes the names out of this tab, and what was typed on the pages with boxes.
+    function clearTab() {
+      try {
+        Object.keys(sessionStorage).forEach(function (k) { if (k === 'nl-fam-people' || k.indexOf('nl-keep:') === 0) sessionStorage.removeItem(k); });
+      } catch (e) { /* nothing was kept */ }
+    }
     var savedOne = false;
     function contactButton(p) {
       return !demo && (p.phone || p.email) && window.nlContact ? button('Save to my contacts', function () {
@@ -2018,8 +2043,9 @@
             p.phone && demo ? p.phone : p.phone ? el('a', { href: 'tel:' + p.phone.replace(/[^\d+]/g, ''), text: p.phone }) : null,
             p.email ? el('a', { href: 'mailto:' + p.email, text: p.email }) : null]) : null,
           p.about ? el('p', { 'class': 'nl-fam-text', text: p.about }) : null,
-          el('div', { 'class': 'nl-fam-btns' }, [contactButton(p), inviteButton(p), button('Change', function () { openForm('person' + p.id); }, 'nl-link-btn'),
-            twoTap('Remove', 'Yes, remove them', function (b) { act('person', { id: p.id, remove: true }, b, function (r) { nowOpen(p.name, r.opened); }); })])
+          el('div', { 'class': 'nl-fam-btns' }, [contactButton(p), inviteButton(p), demo ? null : el('button', { type: 'button', 'class': 'nl-link-btn', 'aria-expanded': String(filling === p.id), text: 'Fill in a form', on: { click: function () { filling = filling === p.id ? 0 : p.id; draw(); } } }), button('Change', function () { openForm('person' + p.id); }, 'nl-link-btn'),
+            twoTap('Remove', 'Yes, remove them', function (b) { act('person', { id: p.id, remove: true }, b, function (r) { nowOpen(p.name, r.opened); }); })]),
+          filling === p.id && !demo ? formList(p) : null
         ]);
       })) : el('p', { 'class': 'nl-form-lede', text: 'Add everyone who helps: the aide, the plumber you trust, the neighbor with a key. Then anyone in the family can call them.' }));
       if (form === 'helper') out.push(helperForm());

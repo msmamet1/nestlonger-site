@@ -203,7 +203,7 @@ Three of these are worth planning for:
 <li><strong>It cancels earlier ones.</strong> Every tax power of attorney already on file for the same taxes and years ends, unless your parent lists the ones to keep.</li>
 <li><strong>It doesn’t cover refunds.</strong> The helper can’t receive refund checks with it.</li>
 </ul>
-<div class="nl-fill" data-fill="../assets/forms/ma-m-2848.json" role="group" aria-label="Form M-2848" hidden>
+<div class="nl-fill" data-fill="../assets/forms/ma-m-2848.json" data-fill-people="tx-helper,tx-h-phone" role="group" aria-label="Form M-2848" hidden>
 <p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
 <div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="tx-parent">Parent’s full name</label><input class="nl-input" id="tx-parent" data-word="tx-parent" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="tx-phone">Their phone</label><input class="nl-input" id="tx-phone" data-word="tx-phone" type="tel" autocomplete="off"></div></div>
 <div class="nl-field"><label class="nl-label" for="tx-street">Parent’s mailing address</label><input class="nl-input" id="tx-street" data-word="tx-street" type="text" autocomplete="off"></div>

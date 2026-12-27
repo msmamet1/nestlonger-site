@@ -453,7 +453,7 @@
           <details class="nl-row" id="helper-form">
             <summary><span><h3 class="nl-row-q">Get MassHealth to talk to you</h3> <span class="nl-row-line">Fill in the helper form here, and the sheet for the fax</span></span></summary>
             <div class="nl-row-a">
-              <div class="nl-fill" data-fill="../../assets/forms/masshealth-ard.json" role="group" aria-label="MassHealth helper form" hidden>
+              <div class="nl-fill" data-fill="../../assets/forms/masshealth-ard.json" data-fill-people="helper,helper-phone" role="group" aria-label="MassHealth helper form" hidden>
                 <p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
                 <div class="nl-field"><label class="nl-label" for="ard-sign">Can your parent sign?</label><select class="nl-select" id="ard-sign" data-word="sign" autocomplete="off"><option value="">Choose one</option><option value="yes">Yes</option><option value="papers">No, but I have legal papers</option><option value="nobody">No, nobody has legal papers</option></select></div>
                 <p class="nl-fill-note" data-fill-when="sign=papers" hidden>Papers like a guardianship, a conservatorship, a power of attorney, a health care proxy a doctor has put into effect, or a court’s papers for the estate. <strong>Send a copy with the form.</strong></p>
@@ -719,7 +719,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
-  <script src="../../assets/fill-form.js?v=83d1f44518" defer></script>
+  <script src="../../assets/fill-form.js?v=0771045f98" defer></script>
   <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);for(var p=d,n=0;p;p=p.parentElement)if(p.tagName==="DETAILS"&&!p.open){p.open=true;n=1;}if(n)d.scrollIntoView();}o();window.addEventListener("hashchange",o);})();</script>
   <script id="nl-src">

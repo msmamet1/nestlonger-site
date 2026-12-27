@@ -696,7 +696,7 @@
   <section id="health-care-proxy-form" class="nl-section nl-section-cream">
     <div class="nl-section-inner">
       <h2 class="nl-h2">Massachusetts <em>health care proxy form</em></h2>
-      <div class="nl-fill" data-fill="assets/forms/ma-health-care-proxy.json" role="group" aria-labelledby="proxy-fill-h" hidden>
+      <div class="nl-fill" data-fill="assets/forms/ma-health-care-proxy.json" data-fill-people="agent,agent-phone;second,second-phone" role="group" aria-labelledby="proxy-fill-h" hidden>
         <h3 id="proxy-fill-h">Fill it in here, then print and sign</h3>
         <p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
           <div class="nl-field">
@@ -1006,7 +1006,7 @@
         </ol>
         <h3 class="nl-row-h" id="medicare-forms">When Medicare won’t talk to you</h3>
         <p class="nl-row-p">Medicare has two forms of its own. One is for asking. The other is for appealing. Nothing you type here is sent to us. It stays in this tab until you close it.</p>
-        <div class="nl-fill" data-fill="assets/forms/{med-for}.json" role="group" aria-labelledby="medicare-forms" hidden>
+        <div class="nl-fill" data-fill="assets/forms/{med-for}.json" data-fill-people="med-helper,med-helper-phone" role="group" aria-labelledby="medicare-forms" hidden>
           <div class="nl-field"><label class="nl-label" for="med-for">What do you need to do?</label><select class="nl-select" id="med-for" data-word="med-for" autocomplete="off"><option value="">Choose one</option><option value="cms-10106">Ask about a bill or a claim</option><option value="cms-1696">Appeal or complain for them</option></select></div>
           <p class="nl-fill-note" data-fill-when="med-for=cms-10106" hidden>This form lets Medicare “share your personal health information” with you.</p>
           <p class="nl-fill-note" data-fill-when="med-for=cms-1696" hidden>This form names you to act for your parent on a “claim, appeal, grievance or request.”</p>
@@ -1503,7 +1503,7 @@
     })();
   </script>
   <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);for(var p=d,n=0;p;p=p.parentElement)if(p.tagName==="DETAILS"&&!p.open){p.open=true;n=1;}if(n)d.scrollIntoView();}o();window.addEventListener("hashchange",o);})();</script>
-  <script defer src="assets/fill-form.js?v=83d1f44518"></script>
+  <script defer src="assets/fill-form.js?v=0771045f98"></script>
   <script defer src="assets/keep-typing.js?v=f079c3bbad"></script>
   <script id="nl-menu">
     // Menu and footer groups (tools/sync-shared-links.py).

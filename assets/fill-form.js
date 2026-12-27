@@ -27,6 +27,10 @@
 // id of the element whose data-due holds a day. A button in the ready part hands them to the family
 // page (assets/family-add.js, loaded on the page too). They are our words, the same for everyone.
 //
+// data-fill-people="agent,agent-phone;second,second-phone" names the boxes for a helper's name and
+// phone (two boxes for one name: "helper-first+helper-last"). When the family page opened this page,
+// in this tab, the names it left there are offered above them. Nothing else puts names there.
+//
 // data-fill="assets/forms/{which}.json" takes the form's name from the box called "which", for a
 // question that picks between two forms.
 //
@@ -354,6 +358,53 @@
       });
     });
 
+    // The family's own people, one button each, above the helper's boxes.
+    var used_by = [];
+    function people() {
+      var list = [];
+      try { list = JSON.parse(sessionStorage.getItem('nl-fam-people')) || []; } catch (e) { /* none */ }
+      return Array.isArray(list) ? list.slice(0, 6) : [];
+    }
+    function put(name, value) {
+      var el = name && box(name);
+      if (!el) return;
+      el.setAttribute('autocomplete', 'off'); // or the browser itself puts it back on a later visit in this tab
+      el.value = value || '';
+      if (used_by.indexOf(el) < 0) used_by.push(el);
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    function offerPeople() {
+      var list = people();
+      if (!list.length) return;
+      (root.getAttribute('data-fill-people') || '').split(';').filter(Boolean).forEach(function (group) {
+        var ask = group.split(','), names = ask[0].split('+'), at = box(names[0]).closest('.nl-field');
+        while (at.parentNode !== root && !at.parentNode.matches('[data-fill-part], [data-fill-when]')) at = at.parentNode;
+        var line = document.createElement('div'), row = document.createElement('div'), head = document.createElement('p'), note = document.createElement('p');
+        line.className = 'nl-fill-people'; row.className = 'nl-fill-more'; head.className = note.className = 'nl-fill-note';
+        head.textContent = 'From your family page:';
+        note.textContent = 'On a shared computer, sign out or close this tab when you’re done.';
+        list.forEach(function (p) {
+          var b = document.createElement('button'), parts = String(p.name).trim().split(/\s+/);
+          b.type = 'button'; b.className = 'nl-link-btn'; b.textContent = 'Use ' + p.name;
+          b.addEventListener('click', function () {
+            put(names[0], names[1] ? parts[0] : p.name);
+            put(names[1], parts.slice(1).join(' '));
+            put(ask[1], p.phone);
+            box(names[0]).focus();
+          });
+          row.appendChild(b);
+        });
+        line.appendChild(head); line.appendChild(row); line.appendChild(note);
+        at.parentNode.insertBefore(line, at);
+      });
+    }
+    // Back after signing out: the browser may bring this page back as it was, names and all.
+    window.addEventListener('pageshow', function (ev) {
+      if (!ev.persisted || people().length) return;
+      [].forEach.call(root.querySelectorAll('.nl-fill-people'), function (el) { el.remove(); });
+      used_by.splice(0).forEach(function (el) { el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    });
+
     share.addEventListener('click', function () {
       if (made) navigator.share({ files: [made] }).catch(function (e) {
         if (e && e.name !== 'AbortError') { share.hidden = true; save.hidden = false; }
@@ -381,6 +432,7 @@
       el.getAttribute('data-fill-when').split('&').forEach(function (part) { uses[part.split('=')[0]] = true; });
     });
     answer();
+    offerPeople();
     root.hidden = false;
   }
 

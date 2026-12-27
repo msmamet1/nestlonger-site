@@ -201,7 +201,7 @@ Everything goes to the VA medical center where your parent gets care. If they ar
 <summary><span><h3 class="nl-row-q">Want the VA to talk to you about their benefits?</h3> <span class="nl-row-line">VA Form 21-0845 gives one person permission</span></span></summary>
 <div class="nl-row-a">
 <p class="nl-row-p">VA Form 21-0845 lets the VA give one person benefit and claim information. For health records, the VA has <a href="https://www.va.gov/find-forms/about-form-10-5345/">a different form</a>.</p>
-<div class="nl-fill" data-fill="../assets/forms/va-21-0845.json" role="group" aria-label="VA Form 21-0845" hidden>
+<div class="nl-fill" data-fill="../assets/forms/va-21-0845.json" data-fill-people="helper-first+helper-last" role="group" aria-label="VA Form 21-0845" hidden>
 <p class="nl-fill-note">The veteran’s name and address come from the boxes in the grant form above.</p>
 <div class="nl-va-name"><div class="nl-field"><label class="nl-label" for="va-h-first">Your first name</label><input class="nl-input" id="va-h-first" data-word="helper-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="va-h-middle">Middle initial</label><input class="nl-input" id="va-h-middle" data-word="helper-middle" type="text" autocomplete="off" maxlength="1"></div></div>
 <div class="nl-field"><label class="nl-label" for="va-h-last">Your last name</label><input class="nl-input" id="va-h-last" data-word="helper-last" type="text" autocomplete="off"></div>
