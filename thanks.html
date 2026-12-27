@@ -9,7 +9,7 @@
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preload" href="assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/styles.css?v=86528904b2" />
+  <link rel="stylesheet" href="assets/styles.css?v=1fc4558aed" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -246,16 +246,14 @@
   <main id="main">
 
   <section class="nl-form-page">
-    <div class="nl-form-inner nl-thanks">
-      <div class="nl-thanks-mark">✓</div>
-      <h1 class="nl-form-h1" id="nl-thanks-h">Got it. <em>We’re on it.</em></h1>
-      <p class="nl-form-lede" id="nl-thanks-lede">
-        We read every request and follow up by email. If it’s urgent, reply to that email and tell us.
-      </p>
-      <div class="nl-404-actions">
-        <a href="./" class="nl-btn nl-btn-ghost">Back to home</a>
-        <a href="grab-bars.html" class="nl-btn nl-btn-primary">Read about grab bars</a>
+    <div class="nl-form-inner">
+      <div class="nl-top">
+        <h1 class="nl-form-h1" id="nl-thanks-h">Got it. We’re on it.</h1>
+        <p class="nl-form-lede" id="nl-thanks-lede">We read every request and answer by email, at the address you gave us. If it’s urgent, reply to that email and tell us.</p>
       </div>
+      <h2 class="nl-list-h">One page to read next</h2>
+      <a class="nl-tile-link" href="aging-in-place-modifications/"><strong>Changes to make, room by room</strong><span>What helps in the bathroom, on the stairs and at the door, and where to start.</span></a>
+      <p class="nl-form-back"><a href="./">Back to the homepage</a></p>
     </div>
   </section>
 
@@ -334,19 +332,19 @@
     (function () {
       var type = new URLSearchParams(window.location.search).get('type');
       var events = {
-        lead:       { name: 'generate_lead',       h: "Got it. <em>We’re on it.</em>",
-                      lede: "We read every request and follow up by email. If it’s urgent, reply to that email and tell us." },
+        lead:       { name: 'generate_lead',       h: "Got it. We’re on it.",
+                      lede: "We read every request and answer by email, at the address you gave us. If it’s urgent, reply to that email and tell us." },
         partner:    { name: 'partner_application', h: "Application received.",
-                      lede: "We read every application and follow up by email." },
-        newsletter: { name: 'sign_up',             h: "You’re subscribed.",
-                      lede: "One short email a month, just the useful stuff. Unsubscribe in one click, any time." }
+                      lede: "We check the license in the state record, then email you a link to confirm the listing." },
+        newsletter: { name: 'sign_up',             h: "You’re on the list.",
+                      lede: "We have your email address. To take it off, write to hello@nestlonger.com at any time." }
       };
       var e = events[type];
       if (!e) return;
 
       var h = document.getElementById('nl-thanks-h');
       var lede = document.getElementById('nl-thanks-lede');
-      if (h) h.innerHTML = e.h;
+      if (h) h.textContent = e.h;
       if (lede) lede.textContent = e.lede;
 
       if (typeof gtag === 'function') {
