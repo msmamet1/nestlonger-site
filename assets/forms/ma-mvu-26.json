@@ -1,0 +1,40 @@
+{
+  "about": "Where each box's words go on the form; assets/fill-form.js says how to read it. The mark for the family tie is set in the printed box: two of the form's own buttons share the name spouse. Both signatures and their dates are left for a pen.",
+  "form": "ma-mvu-26",
+  "file": "ma-mvu-26.pdf",
+  "saveAs": "family-car-form-mvu-26.pdf",
+  "source": "https://www.mass.gov/doc/form-mvu-26-affidavit-in-support-of-a-claim-for-exemption-from-sales-or-use-tax-for-a-motor-vehicle-transferred-within-a-family/download",
+  "read": "2026-12-27",
+  "need": [
+    {"box": "mvu26-who", "say": "Choose who is giving the car, in the question above."},
+    {"box": "mv-from", "say": "Type the name of the prior owner."},
+    {"box": "mv-to", "say": "Type the name of the new owner."}
+  ],
+  "differ": [],
+  "hide": ["relative"],
+  "words": [
+    {"from": "mv-year", "field": "Year"},
+    {"from": "mv-make", "field": "Make"},
+    {"from": "mv-model", "field": "Model"},
+    {"from": "mv-vin", "field": "vehicle identification number"},
+    {"from": "mv-title", "field": "title number"},
+    {"from": "mv-from", "field": "Prior owners"},
+    {"from": "mv-from-at", "as": "street", "field": "Address of prior owner"},
+    {"from": "mv-from-at", "as": "city", "field": "CityTown"},
+    {"from": "mv-from-at", "as": "state", "field": "State"},
+    {"from": "mv-from-at", "as": "zip", "field": "Zip"},
+    {"from": "mv-to", "field": "New owners"},
+    {"from": "mv-to-at", "as": "street", "field": "Address of new owner"},
+    {"from": "mv-to-at", "as": "city", "field": "CityTown_2"},
+    {"from": "mv-to-at", "as": "state", "field": "State_2"},
+    {"from": "mv-to-at", "as": "zip", "field": "Zip_2"},
+    {"from": "mv-date", "field": "Date"},
+    {"from": "mvu26-who", "choose": {"1": "X"}, "page": 1, "x": 420.4, "y": 480.6},
+    {"from": "mvu26-who", "choose": {"2": "X"}, "page": 1, "x": 382, "y": 480.6},
+    {"from": "mvu26-who", "choose": {"3": "X"}, "page": 1, "x": 266.2, "y": 480.6},
+    {"from": "mvu26-who", "choose": {"4": "X"}, "page": 1, "x": 307, "y": 480.6},
+    {"from": "mvu26-who", "choose": {"5": "X"}, "page": 1, "x": 335.2, "y": 480.6},
+    {"from": "mvu26-who", "choose": {"6": "X"}, "page": 1, "x": 457.2, "y": 480.6},
+    {"from": "mvu26-who", "choose": {"7": "X"}, "page": 1, "x": 491.4, "y": 480.6}
+  ]
+}

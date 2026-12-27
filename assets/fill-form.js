@@ -28,7 +28,9 @@
 //
 // "text" is a fixed word instead of a box. "lead" puts words before the rest when its box is filled.
 // "choose" with a spot in place of a field writes the mark there. A long answer in one of the
-// agency's tall boxes runs over several lines.
+// agency's tall boxes runs over several lines. "small" lets the words go below 9 points where a line
+// is too short for what it asks, such as 17 letters of a car's number. "hide", beside "words", names
+// the form's own buttons to leave out when two of them share a name; the printed boxes under them stay.
 //
 // The box is hidden until this runs, so with JavaScript off the link to the blank form is what
 // shows. The page also loads assets/keep-typing.js, after this file. The PDF library, the places
@@ -163,7 +165,7 @@
         }
       });
       if (place.letters && text.length > place.letters) throw new Fix('The form has room for ' + place.letters + ' letters in “' + called(name) + '”. Shorten it, or leave that box empty and write it in by hand.', box(name));
-      for (var size = BIG; size >= SMALL; size -= 0.5) {
+      for (var size = BIG; size >= (place.small || SMALL); size -= 0.5) {
         var lines = [];
         text.split('\n').forEach(function (part) {
           var line = '';
@@ -222,11 +224,14 @@
     }
 
     // One of the agency's files, with the words for its places in it.
-    function written(L, blank, places) {
+    function written(L, blank, places, hide) {
       return L.PDFDocument.load(blank, { updateMetadata: false }).then(function (doc) {
         return doc.embedFont(L.StandardFonts.Helvetica).then(function (font) {
           plain(L, doc);
           var pages = doc.getPages(), ink = L.rgb(INK[0], INK[1], INK[2]);
+          (hide || []).forEach(function (name) {
+            doc.getForm().getField(name).acroField.getWidgets().forEach(function (w) { w.setFlags(2); });
+          });
           places.forEach(function (place) {
             if (!used(place) || !words(place) || (place['with'] && !typed(place['with']))) return;
             if (place.field) { fill(L, doc.getForm(), font, place); return; }
@@ -246,7 +251,7 @@
     }
 
     function build(L, form, blank, cover) {
-      return written(L, blank, form.words).then(function (doc) {
+      return written(L, blank, form.words, form.hide).then(function (doc) {
         if (!cover) return doc.save();
         return written(L, cover, form.front.words).then(function (first) {
           // Boxes can't move between files, so what was filled in is drawn on the page itself.
@@ -338,6 +343,9 @@
       answer();
     });
     [].forEach.call(root.querySelectorAll('[data-word]'), function (el) { if (filled(el)) show(el); });
+    [].forEach.call(root.querySelectorAll('[data-fill-when]'), function (el) {
+      el.getAttribute('data-fill-when').split('&').forEach(function (part) { uses[part.split('=')[0]] = true; });
+    });
     answer();
     root.hidden = false;
   }

@@ -44,7 +44,7 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-27",
       "@id": "https://www.nestlonger.com/guides/a-parents-car-massachusetts/#webpage",
       "url": "https://www.nestlonger.com/guides/a-parents-car-massachusetts/",
       "name": "A parent’s car in Massachusetts: sell it, give it or keep it",
@@ -136,6 +136,12 @@
       .nl-pp-sign { break-inside: avoid; }
       .nl-post-body .nl-pp .nl-pp-end { margin-top: 12pt; font-size: 8.5pt; color: #555; }
     }
+    .nl-row-a .nl-fill { margin: 16px 0; }
+    .nl-fill .nl-pair, .nl-fill .nl-three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 7.5em); gap: 0 12px; align-items: end; }
+    .nl-fill .nl-pair.is-even { grid-template-columns: repeat(auto-fit, minmax(min(8.5em, 100%), 1fr)); }
+    .nl-fill .nl-three { grid-template-columns: minmax(0, 1fr) minmax(0, 4.2em) minmax(0, 6em); }
+    @media (max-width: 22em) { .nl-fill .nl-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nl-fill .nl-three > :first-child { grid-column: 1 / -1; } }
+    .nl-fill .nl-fill-h { margin: 16px 0 4px; }
   </style>
 </head>
 <body id="top">
@@ -510,26 +516,60 @@
         <section class="nl-form-card nl-tl" id="mvu26" aria-label="Which box to check and who signs" hidden>
           <div class="nl-field" id="mvu26-who-f">
             <label class="nl-label" for="mvu26-who">Who is giving the car?</label>
-            <select class="nl-select" id="mvu26-who" aria-describedby="mvu26-who-h"><option value="0">Choose one</option><option value="1">My father</option><option value="2">My mother</option><option value="3">My husband or wife</option><option value="4">My son</option><option value="5">My daughter</option><option value="6">My sister</option><option value="7">My brother</option><option value="8">Someone else</option></select>
+            <select class="nl-select" id="mvu26-who" data-word="mvu26-who" aria-describedby="mvu26-who-h"><option value="">Choose one</option><option value="1">My father</option><option value="2">My mother</option><option value="3">My husband or wife</option><option value="4">My son</option><option value="5">My daughter</option><option value="6">My sister</option><option value="7">My brother</option><option value="8">Someone else</option></select>
             <p class="nl-field-help" id="mvu26-who-h">To you, or to whoever will be the new owner.</p>
           </div>
           <div class="nl-field" id="mvu26-name-f">
             <label class="nl-label" for="mvu26-name">Do the two of you have the same last name?</label>
-            <select class="nl-select" id="mvu26-name"><option value="0">Choose one</option><option value="1">Yes</option><option value="2">No</option></select>
+            <select class="nl-select" id="mvu26-name" data-word="mvu26-name"><option value="">Choose one</option><option value="1">Yes</option><option value="2">No</option></select>
           </div>
           <div class="nl-field" id="mvu26-home-f">
             <label class="nl-label" for="mvu26-home">Do you live at the same address?</label>
-            <select class="nl-select" id="mvu26-home"><option value="0">Choose one</option><option value="1">Yes</option><option value="2">No</option></select>
+            <select class="nl-select" id="mvu26-home" data-word="mvu26-home"><option value="">Choose one</option><option value="1">Yes</option><option value="2">No</option></select>
           </div>
           <div class="nl-tl-answer" id="mvu26-answer" aria-live="polite"></div>
         </section>
-        <ol>
-          <li><strong>Copy the car’s details from the title:</strong> the year, make, model, vehicle identification number and title number. Don’t work from memory.</li>
-          <li><strong>Prior owner</strong> is whoever is on the title now. If there are two names on it, write both.</li>
-          <li><strong>New owner</strong> is whoever will be on the next title, with their address and the date the car changes hands.</li>
-          <li><strong>Check one box</strong> for the family tie. The next line on the form starts “transferred from,” so check what the giver is to the new owner.<sup><a href="#src-10">[10]</a></sup></li>
-          <li><strong>Sign, date it,</strong> and take it with the title to the RMV.</li>
-        </ol>
+<div class="nl-rows">
+<details class="nl-row" id="mvu-form">
+<summary><span><h3 class="nl-row-q">Fill in MVU-26 here</h3> <span class="nl-row-line">The state’s form, one page to print and sign</span></span></summary>
+<div class="nl-row-a">
+<p>Have the title beside you. The line for the family tie starts “transferred from,” so the mark goes on what the giver is to the new owner.<sup><a href="#src-10">[10]</a></sup></p>
+<div class="nl-fill" data-fill="../../assets/forms/ma-mvu-26.json" role="group" aria-label="Form MVU-26" hidden>
+<p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
+<p class="nl-fill-note" data-fill-when="mvu26-who=8" hidden>This form isn’t for a gift from someone else. <a href="#family">See which form goes with which gift</a>.</p>
+<div data-fill-when="mvu26-who=,1,2,3,4,5,6,7">
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="mv-make">Make</label><input class="nl-input" id="mv-make" data-word="mv-make" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="mv-year">Year</label><input class="nl-input" id="mv-year" data-word="mv-year" type="text" autocomplete="off" inputmode="numeric"></div></div>
+<div class="nl-field"><label class="nl-label" for="mv-model">Model</label><input class="nl-input" id="mv-model" data-word="mv-model" type="text" autocomplete="off"></div>
+<div class="nl-field"><label class="nl-label" for="mv-vin">Vehicle identification number</label><input class="nl-input" id="mv-vin" data-word="mv-vin" type="text" autocomplete="off" maxlength="17" autocapitalize="characters" spellcheck="false"></div>
+<div class="nl-field"><label class="nl-label" for="mv-title">Title number</label><input class="nl-input" id="mv-title" data-word="mv-title" type="text" autocomplete="off"><p class="nl-field-help">Copy all five from the title, not from memory.</p></div>
+<div class="nl-field"><label class="nl-label" for="mv-from">Prior owner</label><input class="nl-input" id="mv-from" data-word="mv-from" type="text" autocomplete="off"><p class="nl-field-help">Whoever is on the title now. If there are two names on it, write both.</p></div>
+<div class="nl-field"><label class="nl-label" for="mv-from-at">Their street, city, state and ZIP</label><input class="nl-input" id="mv-from-at" data-word="mv-from-at" type="text" autocomplete="off" placeholder="12 Elm Street, Hingham, MA 02043"></div>
+<div class="nl-field"><label class="nl-label" for="mv-to">New owner</label><input class="nl-input" id="mv-to" data-word="mv-to" type="text" autocomplete="off"><p class="nl-field-help">Whoever will be on the next title.</p></div>
+<div class="nl-field"><label class="nl-label" for="mv-to-at">Their street, city, state and ZIP</label><input class="nl-input" id="mv-to-at" data-word="mv-to-at" type="text" autocomplete="off" placeholder="48 Oak Road, Quincy, MA 02169"></div>
+<div class="nl-field"><label class="nl-label" for="mv-date">Date the car changes hands</label><input class="nl-input" id="mv-date" data-word="mv-date" type="text" autocomplete="off" inputmode="numeric" placeholder="1/15/2027"></div>
+<button type="button" class="nl-btn nl-btn-primary" data-fill-make>Make the form (PDF)</button>
+<p class="nl-start-err" role="alert"></p>
+<div class="nl-fill-ready" data-fill-ready tabindex="-1" role="region" aria-labelledby="mv-ready-h" hidden>
+<h4 class="nl-row-h" id="mv-ready-h">Your form is ready</h4>
+<div class="nl-send-row"><a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a><button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button><a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a></div>
+<ol>
+<li data-fill-when="mvu26-name=1" hidden><strong>Only the new owner signs</strong> and dates it, by pen.</li>
+<li data-fill-when="mvu26-name=,2&mvu26-home=1" hidden><strong>Only the new owner signs</strong> and dates it, by pen.</li>
+<li data-fill-when="mvu26-name=2&mvu26-home=2" hidden><strong>Both of you sign</strong> and date it, by pen: the prior owner and the new one.</li>
+<li data-fill-when="mvu26-name=,2&mvu26-home=" hidden><strong>The new owner signs</strong> and dates it, by pen. So does the prior owner, unless you share a last name or an address.</li>
+<li data-fill-when="mvu26-name=&mvu26-home=2" hidden><strong>The new owner signs</strong> and dates it, by pen. So does the prior owner, unless you share a last name or an address.</li>
+<li><strong>Look for blanks.</strong> The form says to fill in every one.</li>
+<li><strong>Take it to the RMV</strong> with the title.</li>
+</ol>
+<p>This isn’t legal advice. We put your words on the state’s form. We don’t check them.</p>
+</div>
+</div>
+</div>
+<p class="nl-post-note"><a href="https://www.mass.gov/doc/form-mvu-26-affidavit-in-support-of-a-claim-for-exemption-from-sales-or-use-tax-for-a-motor-vehicle-transferred-within-a-family/download">Open the blank form on mass.gov (PDF)</a>. One page, revised June 2004. Read December 27, 2026.</p>
+</div>
+</details>
+</div>
+        <p><strong>Sign it, date it,</strong> and take it with the title to the RMV.</p>
         <p>A question about whether the state will accept it goes to the Department of Revenue, <a style="white-space:nowrap" href="tel:+16178876367">617-887-6367</a>.<sup><a href="#src-10">[10]</a></sup></p>
 
         <h2 id="rmv-1">The RMV-1 form, and what replaced it</h2>
@@ -580,7 +620,55 @@
           <div class="nl-tl-answer" id="ct-answer" aria-live="polite"></div>
         </section>
         <p>Both things have to happen in the same calendar year: the car is sold or given away, and the plates are canceled or moved to another car. If the plates came later, use that month.<sup><a href="#src-9">[9]</a></sup></p>
-        <p>Then ask the assessors in the town that sent the bill for the abatement form. Send it with the bill of sale and the plate cancellation receipt. You have three years from the due date, or a year from when it was paid, whichever is later. They have three months to answer.<sup><a href="#src-7">[7]</a></sup></p>
+        <p>Then send the abatement form to the assessors in the town that sent the bill, with the bill of sale and the plate cancellation receipt. You have three years from the due date, or a year from when it was paid, whichever is later. They have three months to answer.<sup><a href="#src-7">[7]</a></sup></p>
+<div class="nl-rows">
+<details class="nl-row" id="tax-form">
+<summary><span><h3 class="nl-row-q">Fill in the car tax form here</h3> <span class="nl-row-line">The state’s form, one page to print and sign</span></span></summary>
+<div class="nl-row-a">
+<p>Asking doesn’t put off the bill. Pay it in full within 30 days of its issue date, and a refund comes if they agree. Nothing comes back for canceling the plates and keeping the car, or for moving to another Massachusetts town during the year.<sup><a href="#src-14">[14]</a></sup></p>
+<div class="nl-fill" data-fill="../../assets/forms/ma-126-mve.json" role="group" aria-label="Car tax abatement form" hidden>
+<p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
+<div class="nl-field"><label class="nl-label" for="ex-town">City or town that sent the bill</label><input class="nl-input" id="ex-town" data-word="ex-town" type="text" autocomplete="off"></div>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="ex-year">Tax year</label><input class="nl-input" id="ex-year" data-word="ex-year" type="text" autocomplete="off" inputmode="numeric" placeholder="2026"></div><div class="nl-field"><label class="nl-label" for="ex-issued">Issue date</label><input class="nl-input" id="ex-issued" data-word="ex-issued" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/2026"></div></div>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="ex-bill">Bill number</label><input class="nl-input" id="ex-bill" data-word="ex-bill" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="ex-plate">Plate</label><input class="nl-input" id="ex-plate" data-word="ex-plate" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"></div></div>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="ex-car">Make and model</label><input class="nl-input" id="ex-car" data-word="ex-car" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="ex-car-year">Car’s year</label><input class="nl-input" id="ex-car-year" data-word="ex-car-year" type="text" autocomplete="off" inputmode="numeric"></div></div>
+<div class="nl-field"><label class="nl-label" for="ex-vin">Vehicle identification number</label><input class="nl-input" id="ex-vin" data-word="ex-vin" type="text" autocomplete="off" maxlength="17" autocapitalize="characters" spellcheck="false"></div>
+<div class="nl-field"><label class="nl-label" for="ex-name">Name on the bill</label><input class="nl-input" id="ex-name" data-word="ex-name" type="text" autocomplete="off"></div>
+<div class="nl-field"><label class="nl-label" for="ex-street">Street on the bill</label><input class="nl-input" id="ex-street" data-word="ex-street" type="text" autocomplete="off"></div>
+<div class="nl-three"><div class="nl-field"><label class="nl-label" for="ex-city">City or town</label><input class="nl-input" id="ex-city" data-word="ex-city" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="ex-state">State</label><input class="nl-input" id="ex-state" data-word="ex-state" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="ex-zip">ZIP</label><input class="nl-input" id="ex-zip" data-word="ex-zip" type="text" autocomplete="off" inputmode="numeric"></div></div>
+<div class="nl-field"><label class="nl-label" for="ex-why">What happened to the car?</label><select class="nl-select" id="ex-why" data-word="ex-why" autocomplete="off"><option value="">Choose one</option><option value="gift">Given to someone in the family</option><option value="sold">Sold or traded</option><option value="stolen">Stolen or a total loss</option><option value="repossessed">Repossessed</option><option value="junked">Junked</option><option value="returned">Returned under the Lemon Law</option><option value="before">Moved to another town before January 1</option><option value="state">Moved out of state</option><option value="exempt">An exemption</option><option value="other">Something else</option></select></div>
+<p class="nl-fill-note" data-fill-when="ex-why=gift" hidden>The form has no line for a gift, so this marks “Other.” Ask the assessors which papers they want.</p>
+<p class="nl-fill-note" data-fill-when="ex-why=sold" hidden>Send the bill of sale and the plate return receipt, or the new registration if the plate moved to another car.</p>
+<p class="nl-fill-note" data-fill-when="ex-why=stolen" hidden>Send the police report or the insurance settlement letter, and the plate return receipt, a C-19 form or the new registration.</p>
+<p class="nl-fill-note" data-fill-when="ex-why=repossessed" hidden>Send the notice from the lienholder, and the plate return receipt, a C-19 form or the new registration.</p>
+<p class="nl-fill-note" data-fill-when="ex-why=junked" hidden>Send the receipt from the junk yard, and the plate return receipt, a C-19 form or the new registration.</p>
+<p class="nl-fill-note" data-fill-when="ex-why=returned" hidden>Send the dealer’s letter on the return, and the plate return receipt, a C-19 form or the new registration.</p>
+<p class="nl-fill-note" data-fill-when="ex-why=before" hidden>Send proof of living in the new town before January 1, and proof the RMV was told before January 1.</p>
+<p class="nl-fill-note" data-fill-when="ex-why=state" hidden>Send the registration from the new state.</p>
+<p class="nl-fill-note" data-fill-when="ex-why=exempt" hidden>Send papers that show the exemption applies.</p>
+<p class="nl-fill-note" data-fill-when="ex-why=other" hidden>Send papers that show what happened.</p>
+<div class="nl-field" data-fill-when="ex-why=before" hidden><label class="nl-label" for="ex-moved-from">Town they moved from</label><input class="nl-input" id="ex-moved-from" data-word="ex-moved-from" type="text" autocomplete="off"></div>
+<div class="nl-field" data-fill-when="ex-why=before,state" hidden><label class="nl-label" for="ex-moved">Date of the move</label><input class="nl-input" id="ex-moved" data-word="ex-moved" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/2026"></div>
+<div class="nl-field" data-fill-when="ex-why=exempt" hidden><label class="nl-label" for="ex-type">Which exemption?</label><input class="nl-input" id="ex-type" data-word="ex-type" type="text" autocomplete="off"></div>
+<div class="nl-field" data-fill-when="ex-why=other" hidden><label class="nl-label" for="ex-explain">What happened, in a few words</label><input class="nl-input" id="ex-explain" data-word="ex-explain" type="text" autocomplete="off"></div>
+<div class="nl-field"><label class="nl-label" for="ex-phone">Phone</label><input class="nl-input" id="ex-phone" data-word="ex-phone" type="tel" autocomplete="off"></div>
+<button type="button" class="nl-btn nl-btn-primary" data-fill-make>Make the form (PDF)</button>
+<p class="nl-start-err" role="alert"></p>
+<div class="nl-fill-ready" data-fill-ready tabindex="-1" role="region" aria-labelledby="ex-ready-h" hidden>
+<h4 class="nl-row-h" id="ex-ready-h">Your form is ready</h4>
+<div class="nl-send-row"><a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a><button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button><a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a></div>
+<ol>
+<li><strong>Whoever is on the bill signs</strong> and dates it, by pen, under the penalties of perjury.</li>
+<li><strong>Put copies of the papers with it.</strong> Keep the originals.</li>
+<li><strong>Send it to the Board of Assessors</strong> in the town that sent the bill.</li>
+</ol>
+<p>This isn’t legal advice. We put your words on the state’s form. We don’t check them.</p>
+</div>
+</div>
+<p class="nl-post-note"><a href="https://www.mass.gov/doc/motor-vehicle-excise-abatement-application-gl-c-60a-short-state-tax-form-126-mve/download">Open the blank form on mass.gov (PDF)</a>. One page, dated December 2004. Read December 27, 2026.</p>
+</div>
+</details>
+</div>
         <p>What you type stays in this tab until you close it.</p>
 
         <h2 id="after-a-death">After a death, who can sign the title over</h2>
@@ -627,9 +715,9 @@
       <!-- /nl-read-next -->
       <div class="nl-post-sources">
         <h2>Sources</h2>
-        <p class="nl-post-meta nl-checked">Sources last checked between December 25 and December 26, 2026.</p>
+        <p class="nl-post-meta nl-checked">Sources last checked between December 25 and December 27, 2026.</p>
         <details class="nl-steps-fold">
-          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the 13 sources</span><span class="nl-steps-fold-hide">Hide the 13 sources</span></summary>
+          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the 14 sources</span><span class="nl-steps-fold-hide">Hide the 14 sources</span></summary>
         <ol>
           <li id="src-1"><a href="https://www.mass.gov/how-to/apply-for-a-registration-and-title-for-a-vehicle-purchased-from-an-individual">Registry of Motor Vehicles, "Apply for a Registration and Title for a Vehicle Purchased from an Individual", mass.gov</a>, read December 25, 2026.</li>
           <li id="src-2"><a href="https://www.mass.gov/info-details/familygift-transfers">Registry of Motor Vehicles, "Family/gift transfers", mass.gov</a>, read December 25, 2026.</li>
@@ -644,6 +732,7 @@
           <li id="src-11"><a href="https://www.mass.gov/doc/registration-and-title-application-0/download">Registry of Motor Vehicles, Registration and Title Application (PDF), mass.gov</a>, read December 26, 2026.</li>
           <li id="src-12"><a href="https://www.mass.gov/lists/rmv-forms-and-applications">Registry of Motor Vehicles, “RMV forms and applications”, mass.gov</a>, read December 26, 2026.</li>
           <li id="src-13"><a href="https://www.mass.gov/doc/registration-and-title-application-instruction-guide/download">Registry of Motor Vehicles, Registration and Title Application, instruction guide (PDF), mass.gov</a>, read December 26, 2026.</li>
+          <li id="src-14"><a href="https://www.mass.gov/doc/motor-vehicle-excise-abatement-application-gl-c-60a-short-state-tax-form-126-mve/download">Department of Revenue, State Tax Form 126-MVE, motor vehicle excise abatement application (PDF, December 2004), mass.gov</a>, read December 27, 2026.</li>
         </ol>
         </details>
       </div>
@@ -886,6 +975,25 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script>
+    // The car's details, typed once: carried from the family form to the car tax form while a box there is empty.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function put(to, words) {
+        if ($(to).value || !words) return;
+        $(to).value = words;
+        $(to).dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      $('tax-form').addEventListener('toggle', function () {
+        if (!this.open) return;
+        put('ex-vin', $('mv-vin').value);
+        put('ex-car-year', $('mv-year').value);
+        put('ex-car', [$('mv-make').value, $('mv-model').value].filter(Boolean).join(' '));
+      });
+    })();
+  </script>
+  <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
+  <script defer src="../../assets/fill-form.js?v=9a307bdeda"></script>
   <script src="../../assets/keep-typing.js?v=f079c3bbad" defer></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
