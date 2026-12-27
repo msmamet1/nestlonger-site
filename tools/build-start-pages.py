@@ -132,7 +132,8 @@ ASK_WRITE = [
     'A lawsuit, a bill they are told to pay or a legal letter they have been sent: always choose none, with who set to lawyer.',
     'Never write about the guides themselves: not what they say, give, hold or leave out. Answer the part you can. If no part of it can be answered, choose none.',
     'If a part of the question is left out, close with who to ask about it, such as "Ask an agency for a price for nights." That needs no source.',
-    'With two prices or amounts, give each its own figure and say what it is for. Never write "the lower figure" or "the higher one".',
+    'With two prices or amounts, give each its own figure and say what it is for. Never write "the lower figure" or "the higher one", even where the part does: write the figure again.',
+    'When a part says to ask and does not say whom, do not name anyone: write "Get a price on ...", never "Ask the worker for a price".',
     'Keep every "unless", "except" and "only if" that the part puts on a rule. If there is no room for it, leave the rule out.',
     'Keep the condition a rule stands on in the same line as the rule: the kind of zone, "if your parent owned it alone", "only taxable income counts", "or later if the bill went out late", who has to sign and when that changes (a couple, a trust). When a limit or a deadline has such a condition anywhere in its part, the line gives both.',
     'Never open a line with "Yes" or "No" when the answer turns on a condition, a program or a date. Open with the condition: "In a single-family zone, ..." or "It can, if ...".',
@@ -146,7 +147,8 @@ ASK_WRITE = [
 ]
 ASK_READ = [
     'Also turn a line down as unsupported if it gives a rule and drops an "unless", "except" or "only if" that its source puts on that rule.',
-    'Also turn a line down as unsupported if it says what the guides, the site or a source lack or do not say, or if it speaks of a lower or higher figure without giving that figure.',
+    'Also turn a line down as unsupported if it says what the guides, the site or a source lack or do not say, or if it says "the lower figure" or "the higher one", even when its source does.',
+    'Also turn a line down as unsupported if it names a person or office to ask, call or pay that its source does not name for that. A doctor, a lawyer, a tax professional, the program, the town or an agency named as someone who can help is fine.',
     'Also turn a line down as unsupported if its source puts a condition on that very rule, limit, deadline or figure, no line of the answer gives the condition, and a reader would act wrongly without it: a later deadline, which income counts, who else must sign, which care, what a study measured. A shorter list, or a detail left out that changes nothing for the reader, is fine.',
     'A line that says what a program does, and leaves its ages, limits and amounts to the page it links, is supported. So is a line that says what can go wrong with a thing, when its source says so.',
     'Also turn a line down as unsupported if it opens with a bare "Yes" or "No" where its source gives a condition, a delay or a waiver.',
