@@ -521,7 +521,7 @@ def town_page(t, towns=()):
         "url": f"{SITE}/{path}",
         "name": title,
         "description": t["summary"],
-        "dateModified": t["checked"],
+        "dateModified": max([t["checked"]] + [s["read"] for s in sources if s.get("read")]),
         "isPartOf": {"@id": f"{SITE}/#website"},
         "publisher": {"@id": f"{SITE}/#organization"},
         "about": {"@type": "City", "name": name,

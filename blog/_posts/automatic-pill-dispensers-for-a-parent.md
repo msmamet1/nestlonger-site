@@ -209,7 +209,7 @@ Partly. A [2025 review of 25 studies](https://pmc.ncbi.nlm.nih.gov/articles/PMC1
 
 The state’s Home Care Program has a name for this machine. Its [regulation, 651 CMR 3.02](https://www.mass.gov/doc/651-cmr-3-home-care-program/download), lists a “Medication Dispensing System” among the program’s services: an automated dispenser that gives out pills at the right times with a sound or a light. It lists home delivery of pre-packaged medicines too.
 
-That doesn’t mean your parent will get one. The [program’s page](https://www.mass.gov/info-details/home-care-program), read December 26, 2026, says services depend on assessed need and the cost depends on income. So call before you spend $300. The number is MassOptions, 1-800-243-4636, Monday to Friday, 9 to 5. Ask: “Is a medication dispensing system something you could assess my parent for?” Our page on [in-home care](../in-home-care.html) explains how the local agencies work.
+That doesn’t mean your parent will get one. The [program’s page](https://www.mass.gov/info-details/home-care-program), read December 26, 2026, says services depend on assessed need and the cost depends on income. So call before you spend $300. The number is MassOptions, <a href="tel:+18002434636" style="white-space:nowrap">1-800-243-4636</a>, Monday to Friday, 9 to 5. Ask: “Is a medication dispensing system something you could assess my parent for?” Our page on [in-home care](../in-home-care.html) explains how the local agencies work.
 
 ## Who should skip it {#skip}
 

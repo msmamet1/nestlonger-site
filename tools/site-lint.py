@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Structural check of the whole site: every JSON-LD block parses, and every
-internal link and asset reference resolves to a file in the repo, and every page
-sits on one shelf in tools/topics.json, which the menu and /guides/ are written from.
+internal link and asset reference resolves to a file in the repo, a link to a part of
+a page names a part that is there, and every page sits on one shelf in tools/topics.json,
+which the menu and /guides/ are written from. It also names, without failing, each phone
+number in page text that isn't a link (tools/phones.py links them), and the ten public
+pages whose sources were read longest ago.
 
 Run it after the generators (tools/build-blog.py, tools/build-sitemap.py), so pages
 CI renders from blog/_posts/*.md and towns/_data/*.json exist when links to them are
@@ -13,12 +16,15 @@ anywhere else until rich results or rankings quietly drop.
 
 Usage: python3 tools/site-lint.py      exit 1 when anything is found
 """
+import html
 import json
 import os
 import re
 import sys
 from urllib.parse import unquote, urlsplit
 
+import checked
+import phones
 import topics
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,7 +34,10 @@ REF = re.compile(r'''<(?:a|link|img|script|source|iframe)\b[^>]*?\b(?:href|src)\
 EXTERNAL = re.compile(r'^(?:[a-z][a-z0-9+.-]*:|//)', re.I)  # http:, mailto:, tel:, data:, //host
 GROUP = re.compile(r'<details class="nl-row nl-faq-group">.*?<h3 class="nl-row-q">(.*?)</h3> <span class="nl-row-line">(\d+) questions</span>'
                    r'(.*?)(?=<details class="nl-row nl-faq-group">|</section>|\Z)', re.S)
+ID = re.compile(r'''\s(?:id|name)\s*=\s*["']([^"']+)["']''', re.I)
+PARTS_BY_SCRIPT = {('family/index.html', 'example')}  # the page's script reads these
 MAX_LOOSE_QUESTIONS = 15  # a longer list is sorted into topics a reader can pick from
+SITE = 'https://www.nestlonger.com/'
 SERVED_ELSEWHERE = ('api/',)  # the forms Worker answers /api/*
 
 
@@ -38,6 +47,23 @@ def pages():
         for f in files:
             if f.endswith('.html'):
                 yield os.path.relpath(os.path.join(d, f), ROOT)
+
+
+def part_missing(page, ref, ids):
+    """The page and the part, when a link names a part of one of our pages that isn't on it."""
+    url = urlsplit(ref)
+    part = html.unescape(unquote(url.fragment))
+    if not part:
+        return None
+    target = page
+    if url.path:
+        path = unquote(url.path)
+        target = path.lstrip('/') if path.startswith('/') else os.path.normpath(os.path.join(os.path.dirname(page), path)).replace(os.sep, '/')
+        if target in ('', '.') or path.endswith('/') or os.path.isdir(os.path.join(ROOT, target)):
+            target = os.path.normpath(os.path.join(target, 'index.html')).replace(os.sep, '/')
+    if target not in ids or part in ids[target] or (target, part) in PARTS_BY_SCRIPT:
+        return None
+    return target, part
 
 
 def resolves(page, ref):
@@ -58,10 +84,11 @@ def resolves(page, ref):
 
 def main():
     problems = []
-    count = 0
-    for page in sorted(pages()):
-        count += 1
-        text = open(os.path.join(ROOT, page), encoding='utf-8').read()
+    texts = {page: open(os.path.join(ROOT, page), encoding='utf-8').read() for page in sorted(pages())}
+    ids = {page: {html.unescape(i) for i in ID.findall(text)} for page, text in texts.items()}
+    unlinked = []
+    for page, text in texts.items():
+        unlinked += [f'{page}: phone number {n} is not a link' for n in phones.find(text)]
         for i, m in enumerate(LD.finditer(text), 1):
             try:
                 json.loads(m.group(1))
@@ -80,16 +107,26 @@ def main():
         seen = set()
         for m in REF.finditer(text):
             ref = m.group(1).strip()
+            if ref.startswith(SITE):
+                ref = ref[len(SITE) - 1:]
             if EXTERNAL.match(ref) or ref in seen:
                 continue
             seen.add(ref)
             if not resolves(page, ref):
                 line = text.count('\n', 0, m.start()) + 1
                 problems.append(f'{page}:{line}: internal reference "{ref}" resolves to no file')
+                continue
+            gone = part_missing(page, ref, ids)
+            if gone:
+                line = text.count('\n', 0, m.start()) + 1
+                problems.append(f'{page}:{line}: link to "{ref}", and {gone[0]} has no part "{gone[1]}"')
     problems += topics.problems()
     for p in problems:
         print(p)
-    print(f'site-lint: {len(problems)} problem(s) across {count} page(s).')
+    for u in unlinked:
+        print(f'warning: {u}; run python3 tools/phones.py {u.split(":")[0]}, or its generator')
+    print('sources read longest ago: ' + ', '.join(f'{p} {d}' for d, p in checked.oldest(10)))
+    print(f'site-lint: {len(problems)} problem(s) across {len(texts)} page(s).')
     return 1 if problems else 0
 
 

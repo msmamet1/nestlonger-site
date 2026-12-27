@@ -324,9 +324,9 @@ If the answer is no, the letter must [say why and how to appeal](https://www.law
 
 **Who to call.** Ask for the Prosthetics office and say “HISA.”
 
-- **[VA Boston](https://www.va.gov/boston-health-care/contact-us/)** (Brockton, West Roxbury, Jamaica Plain): 857-364-5426, 857-203-6312 or 774-826-1828.
-- **[VA Bedford](https://www.va.gov/bedford-health-care/contact-us/):** 800-838-6331, extension 2.
-- **[VA Providence](https://www.va.gov/providence-health-care/contact-us/)**, which runs the New Bedford and Hyannis clinics: 401-457-3047.
+- **[VA Boston](https://www.va.gov/boston-health-care/contact-us/)** (Brockton, West Roxbury, Jamaica Plain): <a href="tel:+18573645426" style="white-space:nowrap">857-364-5426</a>, <a href="tel:+18572036312" style="white-space:nowrap">857-203-6312</a> or <a href="tel:+17748261828" style="white-space:nowrap">774-826-1828</a>.
+- **[VA Bedford](https://www.va.gov/bedford-health-care/contact-us/):** <a href="tel:+18008386331" style="white-space:nowrap">800-838-6331</a>, extension 2.
+- **[VA Providence](https://www.va.gov/providence-health-care/contact-us/)**, which runs the New Bedford and Hyannis clinics: <a href="tel:+14014573047" style="white-space:nowrap">401-457-3047</a>.
 
 **Free help nearby.** State law puts a Veterans’ Service Officer [in every city and town](https://www.mass.gov/info-details/local-veterans-service-officers). [Find your parent’s](../who-helps/#faq-who-helps-a-veteran-parent-apply-for-benefits) and bring the rating letter.
 

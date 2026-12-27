@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=1d5696921d" />
+  <link rel="stylesheet" href="../assets/styles.css?v=8a802b7768" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -368,7 +368,7 @@
         </form>
         <details class="nl-steps-fold">
           <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">All 351 cities and towns</span><span class="nl-steps-fold-hide">Hide the 351 cities and towns</span></summary>
-          <table id="nl-permit-table">
+          <table id="nl-permit-table" aria-label="All 351 cities and towns">
             <thead><tr><th scope="col">City or town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>
             <tbody>
               <tr><th scope="row">Abington<br><span class="nl-post-note">January to June of 2025 and 2026; 3 detached, 1 attached or inside the house</span></th><td>18</td><td>4</td></tr>
@@ -727,7 +727,7 @@
         </details>
         <h2 id="highest">Highest by ADUs approved</h2>
         <p>Our sort of the state's figures, highest first, January 2025 to June 2026<sup><a href="#src-2">[2]</a></sup>. Five places tie at 24, so 13 are shown. The table above gives the months each one reported. A bigger place has more houses to add one to.</p>
-        <table>
+        <table aria-labelledby="highest">
           <thead><tr><th scope="col">City or town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>
           <tbody>
             <tr><th scope="row">Lowell</th><td>53</td><td>53</td></tr>
@@ -748,7 +748,7 @@
         <h2 id="split">Backyard or attached</h2>
         <p>Of the 2,084 ADUs approved statewide from January 2025 to June 2026, 1,039 were detached and 1,045 were attached or inside the house, our sum of the state's town figures<sup><a href="#src-2">[2]</a></sup>. The 75 places with 10 or more approvals range from one end to the other. These are the 5 at each end, by share; where shares tie, the place with more approvals comes first.</p>
         <h3>Highest share detached</h3>
-        <table>
+        <table aria-label="Highest share detached">
           <thead><tr><th scope="col">City or town</th><th scope="col">Detached</th><th scope="col">Attached or inside</th></tr></thead>
           <tbody>
             <tr><th scope="row">Nantucket</th><td>35</td><td>4</td></tr>
@@ -759,7 +759,7 @@
           </tbody>
         </table>
         <h3>Highest share attached or inside the house</h3>
-        <table>
+        <table aria-label="Highest share attached or inside the house">
           <thead><tr><th scope="col">City or town</th><th scope="col">Detached</th><th scope="col">Attached or inside</th></tr></thead>
           <tbody>
             <tr><th scope="row">Boston</th><td>0</td><td>49</td></tr>
@@ -771,7 +771,7 @@
         </table>
         <p>Below, by region, the towns with an ADU page here: applications for an ADU building permit and ADUs approved from January 2025 to June 2026, as each town reported them to the state<sup><a href="#src-2">[2]</a></sup>. Towns that did not answer a survey have no figures for that period, so a low number can mean a short reporting period rather than few projects. A town that answered neither survey shows as not reported, not as zero. Each town name links to its ADU rules. The last row of each table is our sum of that table's reporting towns, from the state's figures; the state does not publish a total for a region.</p>
         <h2 id="region-south-shore">South Shore</h2>
-        <table>
+        <table aria-labelledby="region-south-shore">
           <thead><tr><th scope="col">Town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>
           <tbody>
             <tr><th scope="row"><a href="../towns/plymouth.html">Plymouth</a></th><td>61</td><td>49</td></tr>
@@ -792,7 +792,7 @@
           </tbody>
         </table>
         <h2 id="region-southeastern-massachusetts">Southeastern Massachusetts</h2>
-        <table>
+        <table aria-labelledby="region-southeastern-massachusetts">
           <thead><tr><th scope="col">Town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>
           <tbody>
             <tr><th scope="row"><a href="../towns/dighton.html">Dighton</a></th><td>2</td><td>2</td></tr>
@@ -803,7 +803,7 @@
           </tbody>
         </table>
         <h2 id="region-greater-boston">Greater Boston</h2>
-        <table>
+        <table aria-labelledby="region-greater-boston">
           <thead><tr><th scope="col">Town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>
           <tbody>
             <tr><th scope="row"><a href="../towns/belmont.html">Belmont</a></th><td>3</td><td>3</td></tr>
@@ -816,7 +816,7 @@
           </tbody>
         </table>
         <h2 id="region-metrowest">MetroWest</h2>
-        <table>
+        <table aria-labelledby="region-metrowest">
           <thead><tr><th scope="col">Town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>
           <tbody>
             <tr><th scope="row"><a href="../towns/acton.html">Acton</a></th><td>4</td><td>4</td></tr>
@@ -841,7 +841,7 @@
           </tbody>
         </table>
         <h2 id="region-central-massachusetts">Central Massachusetts</h2>
-        <table>
+        <table aria-labelledby="region-central-massachusetts">
           <thead><tr><th scope="col">Town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>
           <tbody>
             <tr><th scope="row">Grafton</th><td>2</td><td>2</td></tr>

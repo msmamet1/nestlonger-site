@@ -42,6 +42,8 @@ def steps_of(page):
     first = (topic["label"], topic["start"]["page"])
     if parent:
         return [first, (topics.place_of(parent)[2]["label"], parent)]
+    if not any(topics.is_live(p["page"]) for p in shelf["pages"]):
+        return [first]  # /guides/ leaves out a shelf with nothing live on it, so there is no such part yet
     return [first, (shelf["name"], f"guides/#{shelf['id']}")]
 
 

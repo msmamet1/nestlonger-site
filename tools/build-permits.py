@@ -170,7 +170,7 @@ def every_town(published, c):
            '        </form>',
            '        <details class="nl-steps-fold">',
            f'          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">All {len(PLACES)} cities and towns</span><span class="nl-steps-fold-hide">Hide the {len(PLACES)} cities and towns</span></summary>',
-           '          <table id="nl-permit-table">',
+           '          <table id="nl-permit-table" aria-label="All 351 cities and towns">',
            '            <thead><tr><th scope="col">City or town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>',
            '            <tbody>']
     for p in sorted(PLACES, key=lambda p: p["name"]):
@@ -181,7 +181,7 @@ def every_town(published, c):
     tied = f' {("", "", "Two", "Three", "Four", "Five", "Six")[ties] if ties < 7 else ties} places tie at {top[-1]["appr"]}, so {len(top)} are shown.' if len(top) > TOP else ""
     out.append('        <h2 id="highest">Highest by ADUs approved</h2>')
     out.append(f'        <p>Our sort of the state\'s figures, highest first, January 2025 to June 2026{c(["csv"])}.{tied} The table above gives the months each one reported. A bigger place has more houses to add one to.</p>')
-    out.append('        <table>\n          <thead><tr><th scope="col">City or town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>\n          <tbody>')
+    out.append('        <table aria-labelledby="highest">\n          <thead><tr><th scope="col">City or town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>\n          <tbody>')
     for p in top:
         out.append(f'            <tr><th scope="row">{label(p)}</th><td>{n(p["apps"])}</td><td>{n(p["appr"])}</td></tr>')
     out.append('          </tbody>\n        </table>')
@@ -305,7 +305,7 @@ def split_section(label, c):
            f'        <p>Of the {det + att:,} ADUs approved statewide from January 2025 to June 2026, {det:,} were detached and {att:,} were attached or inside the house, our sum of the state\'s town figures{c(["csv"])}. The {len(pool)} places with {SPLIT_MIN} or more approvals range from one end to the other. These are the {SPLIT_TOP} at each end, by share; where shares tie, the place with more approvals comes first.</p>']
     for title, rows in lists:
         out.append(f'        <h3>{title}</h3>')
-        out.append('        <table>\n          <thead><tr><th scope="col">City or town</th><th scope="col">Detached</th><th scope="col">Attached or inside</th></tr></thead>\n          <tbody>')
+        out.append(f'        <table aria-label="{title}">\n          <thead><tr><th scope="col">City or town</th><th scope="col">Detached</th><th scope="col">Attached or inside</th></tr></thead>\n          <tbody>')
         for p in rows:
             out.append(f'            <tr><th scope="row">{label(p)}</th><td>{n(p["det"])}</td><td>{n(p["att"])}</td></tr>')
         out.append('          </tbody>\n        </table>')
@@ -358,7 +358,7 @@ def page():
     out.append(f'        <p>Below, by region, the towns with an ADU page here: applications for an ADU building permit and ADUs approved from January 2025 to June 2026, as each town reported them to the state{c(["csv"])}. Towns that did not answer a survey have no figures for that period, so a low number can mean a short reporting period rather than few projects. A town that answered neither survey shows as not reported, not as zero. Each town name links to its ADU rules. The last row of each table is our sum of that table\'s reporting towns, from the state\'s figures; the state does not publish a total for a region.</p>')
     for region, towns in groups:
         out.append(f'        <h2 id="{region_id(region)}">{e(region)}</h2>')
-        out.append('        <table>\n          <thead><tr><th scope="col">Town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>\n          <tbody>')
+        out.append(f'        <table aria-labelledby="{region_id(region)}">\n          <thead><tr><th scope="col">Town</th><th scope="col">Applications</th><th scope="col">Approved</th></tr></thead>\n          <tbody>')
         for t in towns:
             label = e(t["name"])
             if t["slug"] in published:
