@@ -2289,8 +2289,8 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-fam-save { margin: -12px 0 -12px 12px; }
 .nl-post-body .nl-inshort > .nl-fam-save { display: block; margin: -4px 0 -12px; padding: 10px 0; font-size: var(--nl-type-small); text-align: left; }
 @media print { .nl-fam-offer, .nl-next-step, .nl-fam-save { display: none; } }
-/* A closed list of sources still prints. */
-@media print { .nl-post-sources .nl-steps-fold::details-content, .nl-row::details-content { display: block; content-visibility: visible; } }
+/* A closed list of sources, a closed row and a closed question still print. */
+@media print { .nl-post-sources .nl-steps-fold::details-content, .nl-row::details-content, .nl-faq-item::details-content { display: block; content-visibility: visible; } }
 .nl-fam-note > p { margin: 0; }
 .nl-fam-say .nl-link-btn { margin: 0; }
 .nl-fam-repeat .nl-field-help { margin: -10px 0 var(--nl-space-m); }
@@ -2804,6 +2804,67 @@ h1, h2, h3 { text-wrap: balance; }
   .nl-sheet-table tr { height: 0.42in; break-inside: avoid; }
   .nl-sheet-table thead th:first-child { width: 24%; }
   .nl-post-body .nl-sheet-months th:not(:first-child) { padding: 3pt 0; text-align: center; }
+}
+
+/* ===== PRINTED PAGES =====
+   A guide, post, pillar page or town page printed whole. assets/print-page.js sets
+   nl-page-print on the body, marks what stays off the paper (nl-print-off) and adds the
+   last line. The text is 12 point: the parent reads it. A page's own print buttons
+   (nl-sheet-print and the like) never have this class. */
+.nl-print-line { display: none; }
+@media print {
+  @page nl-page { margin: 0.6in; }
+  .nl-page-print {
+    page: nl-page;
+    --nl-type-display: 20pt; --nl-type-h1: 20pt; --nl-type-h2: 15pt; --nl-type-h2s: 15pt; --nl-type-h3: 12.5pt; --nl-type-h4: 12.5pt;
+    --nl-type-lede: 12pt; --nl-type-body: 12pt; --nl-type-small: 12pt; --nl-type-fine: 10pt; --nl-type-eyebrow: 10pt;
+    --nl-space-m: 6pt; --nl-space-l: 8pt; --nl-space-xl: 12pt; --nl-space-2xl: 14pt; --nl-space-3xl: 16pt;
+  }
+  .nl-page-print .nl-print-off { display: none !important; }
+  .nl-page-print .nl-print-line { display: block; }
+  .nl-page-print main details:not(.nl-print-shut)::details-content { display: block; content-visibility: visible; }
+  .nl-page-print main * { line-height: 1.4; box-shadow: none; }
+  .nl-page-print main :is(p, li, td, dd, .nl-faq-a) { color: black; orphans: 2; widows: 2; }
+  .nl-page-print main :is(h1, h2, h3, h4, summary, legend) { margin-bottom: 4pt; line-height: 1.2; break-after: avoid; break-inside: avoid; }
+  .nl-page-print main :is(h2, h3, h4):not(summary *, .nl-step-title) { margin-top: 12pt; }
+  .nl-page-print main h2, .nl-page-print main .nl-split h3 { font-size: 15pt; }
+  .nl-page-print main :is(section, .nl-hero-inner, .nl-section-inner, .nl-section-head, .nl-blog, .nl-blog-inner, .nl-blog-lede, .nl-post-meta, .nl-post-body, .nl-post-faq, .nl-post-sources, .nl-split, .nl-rows, .nl-row-a) {
+    max-width: none; min-height: 0; margin-top: 0; margin-bottom: 0; padding: 0; border-top: 0; background: none; }
+  .nl-page-print main :is(.nl-post-body, .nl-section-inner, .nl-row-a) > * + * { margin-top: 7pt; }
+  .nl-page-print main :is(p, ul, ol, dl) { max-width: none; margin-bottom: 0; }
+  .nl-page-print main .nl-blog-inner > :is(.nl-eyebrow, .nl-trail, .nl-blog-h1, .nl-blog-lede, .nl-post-meta) { padding: 0 !important; margin: 0 0 6pt !important; }
+  .nl-page-print main p:has(+ :is(ol, ul, table)) { break-after: avoid; }
+  .nl-page-print main :is(.nl-post-body, .nl-faq-a) li + li { margin-top: 3pt; }
+  .nl-page-print main :is(li, tr, figure, .nl-ins-card, .nl-step, .nl-post-figure) { break-inside: avoid; }
+  .nl-page-print main thead { display: table-header-group; }
+  .nl-page-print main :is(th, td) { padding: 3pt 8pt 3pt 0; }
+  .nl-page-print main :is(table, .nl-post-sources li, .nl-post-note, .nl-field-help) { font-size: 10pt; }
+  .nl-page-print main .nl-post-body table:not(.nl-sheet *) { font-size: 12pt; }
+  /* Questions and rows: no plus sign, no button. */
+  .nl-page-print main summary { display: block; padding: 0; }
+  .nl-page-print main summary::after, .nl-page-print main .nl-steps-fold > summary, .nl-page-print main .nl-icon { display: none; }
+  .nl-page-print main :is(.nl-faq-item, .nl-row) { margin-top: 9pt; border: 0; }
+  .nl-page-print main .nl-faq-a { padding-top: 0; padding-right: 0; padding-bottom: 0; }
+  .nl-page-print main .nl-row > .nl-row-a { padding: 0; }
+  /* Numbered steps: the number beside its step. */
+  .nl-page-print main .nl-steps { display: block; margin-top: 7pt; padding: 0; }
+  .nl-page-print main .nl-step { position: relative; display: block; margin: 0 0 7pt; padding: 0 0 0 20pt; }
+  .nl-page-print main .nl-step-num { position: absolute; top: 0; left: 0; display: block; width: auto; height: auto; margin: 0; background: none; font-size: 12.5pt; line-height: 1.2; }
+  .nl-page-print main .nl-step-num::after { display: none; }
+  /* Cards become plain parts; photos are small. */
+  .nl-page-print main :is(.nl-ins-card, .nl-form-card, .nl-quickcheck, .nl-inshort, .nl-hero-form) { padding: 0; border: 0; background: none; }
+  .nl-page-print main :is(.nl-ins-grid, .nl-split) { display: block; }
+  .nl-page-print main .nl-ins-card { margin-top: 7pt; }
+  .nl-page-print main :is(img, .nl-split-img) { width: auto; max-width: 100%; height: auto; max-height: 2.2in; aspect-ratio: auto; }
+  .nl-page-print main .nl-post-figure { padding: 0; border: 0; background: none; }
+  .nl-page-print main .nl-post-figure svg { width: auto; max-height: 3.6in; margin: 0; }
+  /* What was typed prints as words on a line. */
+  .nl-page-print main .nl-field { margin: 0 0 4pt; }
+  .nl-page-print main .nl-field .nl-label { display: inline; margin-right: 6pt; }
+  .nl-page-print main .nl-field-help { display: none; }
+  .nl-page-print main :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { width: auto; min-height: 0; padding: 0; border: 0; border-bottom: 0.5pt solid black; border-radius: 0; background: none; color: black; appearance: none; -webkit-appearance: none; font-size: 12pt; }
+  .nl-page-print .nl-print-more ul { padding-left: 16pt; list-style: disc; }
+  .nl-page-print .nl-print-from { margin-top: 14pt; padding-top: 6pt; border-top: 0.5pt solid black; font-size: 10pt; break-inside: avoid; }
 }
 
 /* ===== TOUCH FORM FIELDS =====

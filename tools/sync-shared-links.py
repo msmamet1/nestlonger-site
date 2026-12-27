@@ -40,8 +40,10 @@ This script does that one job and nothing else:
    mark opens a small box with the source's name, its read date and a link out,
    filled from the list already on the page.
 
-7. Script versions: assets/keep-typing.js, on pages with boxes to fill in, gets the ?v= of
-   its own bytes.
+7. Script versions: assets/keep-typing.js, on pages with boxes to fill in, and
+   assets/print-page.js get the ?v= of their own bytes.
+8. Printing: loads assets/print-page.js on every guide, post, pillar and town page.
+   Pages that lay out their own paper (OWN_PAPER) don't get it.
 
 It keeps each page's own path prefix ("" at the root, "../" one level down,
 "/" on 404.html, taken from the page's existing Grab bars link) and its
@@ -95,7 +97,7 @@ SEARCH_SVG = (
     '<circle cx="7.5" cy="7.5" r="5.5"/><path d="M11.8 11.8 16.5 16.5"/></svg>'
 )
 
-VERSIONED = re.compile(r'(assets/(keep-typing\.js)\?v=)[0-9a-f]*')
+VERSIONED = re.compile(r'(assets/(keep-typing\.js|print-page\.js)\?v=)[0-9a-f]*')
 GRAB = re.compile(r'<a href="([^"]*?)grab-bars\.html"')
 NAV = re.compile(r'<nav class="nl-nav-links">.*?</nav>', re.S)
 NAV_CTA = re.compile(r'^[ \t]*<a href="[^"]*" class="nl-btn[^"]*">[^\n]*</a>\n', re.M)
@@ -489,6 +491,26 @@ def fix_track(html):
     return html[:i] + (SOURCES if '<sup><a href="#src-' in html else "") + MENU + TRACK + html[i:]
 
 
+# Pages whose own print rules lay out the whole page, and pages nobody prints to read.
+OWN_PAPER = {"guides/medication-list/index.html", "guides/important-papers/index.html",
+             "guides/coming-home-from-the-hospital/index.html", "printables/index.html",
+             "guides/index.html", "search/index.html", "404.html"}
+OWN_PAPER_DIRS = {"start", "family"}
+PRINT_RE = re.compile(r'[ \t]*<script defer src="[^"]*assets/print-page\.js[^"]*"></script>\n')
+
+
+def fix_print(html, page, prefix):
+    """assets/print-page.js, last before </body>, on pages people print to read. Retry-safe."""
+    html = PRINT_RE.sub("", html)
+    if page in OWN_PAPER or page.split("/")[0] in OWN_PAPER_DIRS:
+        return html
+    ends = list(BODY_END.finditer(html))
+    if not ends or not ("nl-post-body" in html or "nl-faq-item" in html):
+        return html
+    i = ends[-1].start()
+    return f'{html[:i]}  <script defer src="{prefix}assets/print-page.js?v="></script>\n{html[i:]}'
+
+
 def pages():
     for path in sorted(ROOT.rglob("*.html")):
         rel = path.relative_to(ROOT)
@@ -518,7 +540,7 @@ def main():
             print(f"  skip (no Grab bars link): {path.relative_to(ROOT)}")
             continue
         page = path.relative_to(ROOT).as_posix()
-        new = fix_versions(fix_track(fix_marks(fix_sources(fix_end(fix_plan(fix_landmarks(fix_nav(fix_footer(html, page, prefix), page, prefix)), prefix), prefix)))))
+        new = fix_versions(fix_print(fix_track(fix_marks(fix_sources(fix_end(fix_plan(fix_landmarks(fix_nav(fix_footer(html, page, prefix), page, prefix)), prefix), prefix)))), page, prefix))
         if new != html:
             path.write_text(new, encoding="utf-8")
             changed += 1
