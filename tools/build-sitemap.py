@@ -21,7 +21,8 @@ which renders /adu-permits/ from the figures in that script, and last
 tools/sync-shared-links.py, which keeps the product links in the nav and footer
 the same on every page, tools/checked.py, which says on each page when its
 sources were last read, then tools/build-search.py, which writes the site search
-index from the finished pages. A town piece is then the data file
+index from the finished pages. Then tools/page_dates.py says on which day each page's
+own words last changed, which is its <lastmod>. A town piece is then the data file
 alone. A failure in either generator is reported and does not stop the sitemap,
 so a bad town file can never block a blog post from publishing.
 """
@@ -30,6 +31,8 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+
+import page_dates
 
 SITE = "https://www.nestlonger.com"
 ROOT = Path(__file__).resolve().parent.parent
@@ -69,13 +72,8 @@ RULES = [
 ]
 DEFAULT = ("monthly", "0.5")
 
-NOINDEX = re.compile(
-    r'<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', re.I
-)
-
-# article:modified_time on a blog post is the one honest lastmod source on this
-# site. Only blog posts carry it, so only they get a <lastmod>; a fabricated
-# lastmod on the other pages would be worse than none.
+# A post's day is its article:modified_time. Every other page's is the day its own words last
+# changed, which tools/page_dates.py works out and keeps in tools/page-dates.json.
 MODIFIED = re.compile(
     r'<meta[^>]+property=["\']article:modified_time["\'][^>]*content=["\']([^"\']+)', re.I
 )
@@ -88,22 +86,24 @@ def discover():
         rel = path.relative_to(ROOT)
         if set(rel.parts) & SKIP_DIRS:
             continue
-        if NOINDEX.search(path.read_text(encoding="utf-8", errors="ignore")):
+        if page_dates.NOINDEX.search(path.read_text(encoding="utf-8", errors="ignore")):
             print(f"  skip (noindex): {rel}")
             continue
         pages.append(rel.as_posix())
     return pages
 
 
-def lastmod_for(rel):
-    if not BLOG_POST.match(rel):
-        return None
-    m = MODIFIED.search((ROOT / rel).read_text(encoding="utf-8", errors="ignore"))
-    return m.group(1) if m else None
+def days_for(pages):
+    """{page: the day it last changed}."""
+    posts = [p for p in pages if BLOG_POST.match(p)]
+    days = page_dates.dates([p for p in pages if p not in posts])
+    for rel in posts:
+        m = MODIFIED.search((ROOT / rel).read_text(encoding="utf-8", errors="ignore"))
+        days[rel] = m.group(1) if m else None
+    return days
 
 
-def entry(rel):
-    lastmod = lastmod_for(rel)
+def entry(rel, lastmod):
     for pattern, freq, prio, override in RULES:
         if re.match(pattern, rel):
             return (override or f"/{rel.removesuffix('index.html')}"), freq, prio, lastmod
@@ -133,8 +133,9 @@ def main():
     if not pages:
         sys.exit("No indexable pages found — refusing to write an empty sitemap.")
 
+    days = days_for(pages)
     entries = sorted(
-        (entry(p) for p in pages),
+        (entry(p, days[p]) for p in pages),
         key=lambda e: (-float(e[2]), e[0]),
     )
 

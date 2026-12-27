@@ -6,8 +6,8 @@ Usage:
   python3 tools/indexnow.py --all             every URL in sitemap.xml
   add --dry-run to print the URLs without sending
 
-A page whose only difference is in its header, its footer or the shared scripts is left out:
-a new menu is written on every page, and is not a change to any of them. The old copy is read
+A page whose only difference is in its header, its footer or another part that a script writes on
+every page (SHARED in tools/page_dates.py) is left out: a new menu is written on every page, and is not a change to any of them. The old copy is read
 from the commit named in --since REF or the BEFORE variable the workflow sets.
 
 Only URLs listed in sitemap.xml are sent, so noindex pages, drafts, the 404 page
@@ -21,6 +21,8 @@ import re
 import subprocess
 import sys
 import urllib.request
+
+from page_dates import SHARED  # the parts every page shares
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOST = "www.nestlonger.com"
@@ -41,13 +43,6 @@ def key():
 def sitemap_urls():
     with open(os.path.join(ROOT, "sitemap.xml")) as f:
         return re.findall(r"<loc>([^<]+)</loc>", f.read())
-
-
-SHARED = re.compile(r'<header class="nl-nav">.*?</header>|<footer class="nl-footer">.*?</footer>'
-                    r'|<script id="nl-(?:menu|cta-track|src)">.*?</script>|(?<=styles\.css)\?v=[0-9a-f]+'
-                    # the trail above the title, the label it replaced, and the same steps in the breadcrumb data
-                    r'|<nav class="nl-trail".*?</nav>|<div class="nl-eyebrow">.*?</div>'
-                    r'|"itemListElement": \[[^\[\]]*"ListItem"[^\[\]]*\]', re.S)
 
 
 def only_shared(path, since):

@@ -2,8 +2,10 @@
 """Structural check of the whole site: every JSON-LD block parses, and every
 internal link and asset reference resolves to a file in the repo, a link to a part of
 a page names a part that is there, and every page sits on one shelf in tools/topics.json,
-which the menu and /guides/ are written from. It also names, without failing, each phone
-number in page text that isn't a link (tools/phones.py links them), and the ten public
+which the menu and /guides/ are written from. No page may be dated after today in the
+sitemap (tools/page-dates.json). It also names, without failing, each phone
+number in page text that isn't a link (tools/phones.py links them), a day on which more than
+30 pages changed, and the ten public
 pages whose sources were read longest ago.
 
 Run it after the generators (tools/build-blog.py, tools/build-sitemap.py), so pages
@@ -25,6 +27,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 import checked
+import page_dates
 import phones
 import topics
 
@@ -124,12 +127,16 @@ def main():
                 line = text.count('\n', 0, m.start()) + 1
                 problems.append(f'{page}:{line}: link to "{ref}", and {gone[0]} has no part "{gone[1]}"')
     problems += topics.problems()
+    ahead, many = page_dates.problems()
+    problems += ahead
     for p in problems:
         print(p)
     for u in unlinked:
         print(f'warning: {u}; run python3 tools/phones.py {u.split(":")[0]}, or its generator')
     for u in plain_check.over({str(p): t for p, t in texts.items()}):
         print(f'warning: {u}; python3 tools/plain-check.py {u.split(":")[0]} lists them')
+    for m in many:
+        print(f'warning: {m}')
     print('sources read longest ago: ' + ', '.join(f'{p} {d}' for d, p in checked.oldest(10)))
     print(f'site-lint: {len(problems)} problem(s) across {len(texts)} page(s).')
     return 1 if problems else 0
