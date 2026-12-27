@@ -139,14 +139,13 @@ ASK_WRITE = [
     'When a cost, a claim or a rule is limited to some care, some people or some cases, or can be delayed or waived, the first line that names it says so.',
     'A figure from a study is about what the study measured. If the part says it measured something wider than the thing asked about, say that in the same line, or leave the figure out.',
     'The first thing to do comes from a part too: use only a step that its part names, and link it to that part, not to one that only shares a word with it. Never make up a step, such as looking at a card or calling an office the part does not name.',
-    'Link each line to the part whose words say it. Give a name the way the part does: do not say the state, a law or an agency calls something by a name that the part gives as the everyday one.',
+    'Link each line to the part whose words say it. Give a name the way the part does: do not say the state, a law or an agency calls something by a name that the part gives as the everyday one. Massachusetts calls a small house in the yard an accessory dwelling unit; "in-law suite" is what people call it.',
 ]
 ASK_READ = [
     'Also turn a line down as unsupported if it gives a rule and drops an "unless", "except" or "only if" that its source puts on that rule.',
     'Also turn a line down as unsupported if it says what the guides, the site or a source lack or do not say, or if it speaks of a lower or higher figure without giving that figure.',
-    'Also turn a line down as unsupported if its source puts a condition on the rule, limit, deadline or figure that the line leaves out: which zone, which care, which income counts, who else must sign, a later deadline, what a study measured.',
-    'Also turn a line down as unsupported if it answers a bare "Yes" or "No" where its source gives a condition, a delay or a waiver.',
-    'Read the first thing to do in the same way: turn it down as unsupported if its own source does not name that step.',
+    'Also turn a line down as unsupported if its source puts a condition on that very rule, limit, deadline or figure, no line of the answer gives the condition, and a reader would act wrongly without it: a later deadline, which income counts, who else must sign, which care, what a study measured. A shorter list, or a detail left out that changes nothing for the reader, is fine.',
+    'Also turn a line down as unsupported if it opens with a bare "Yes" or "No" where its source gives a condition, a delay or a waiver.',
 ]
 # Pages about us, or lists with nothing to answer from.
 ASK_SKIP = {"index.html", "about.html", "partners.html", "privacy.html", "guides/index.html", "blog/index.html", "towns/index.html", "equipment/index.html", "adu-permits/index.html"}
