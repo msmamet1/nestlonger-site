@@ -176,6 +176,10 @@
     .nl-post-body .nl-tl-answer table { margin: var(--nl-space-s) 0 0; }
     @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
   </style>
+  <style>
+    /* The smaller title: the first box or choice fits on the first phone screen. */
+    @media (max-width: 600px) { .nl-blog-inner > .nl-blog-h1 { font-size: var(--nl-type-h2); padding-bottom: 12px; } .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede { padding-bottom: 24px; margin-bottom: 24px; line-height: 1.5; } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -407,7 +411,7 @@
     <div class="nl-blog-inner">
       <nav class="nl-trail" aria-label="Breadcrumb"><a href="../readiness/">Tools</a> <span aria-hidden="true">/</span> <a href="../guides/#planners">Planners</a></nav>
       <h1 class="nl-blog-h1">Wheelchair ramp slope calculator: how long a ramp needs to be</h1>
-      <p class="nl-blog-lede">Measure the height the ramp has to climb, from the ground to the top of the step, porch or threshold. Enter it, or count the steps, to see how long the ramp has to be at the 1:12 slope in the ADA standard, how many landings it needs, and whether it needs handrails. Free, and no email needed. To compare a ramp with a stair lift or a home lift, see <a href="../stairlifts-ramps.html">stair lifts, ramps and home elevators</a>.</p>
+      <p class="nl-blog-lede">Enter the height to climb, or count the steps, to see how long a ramp has to be at the ADA’s 1:12 slope. Free, no email.</p>
 
       <div class="nl-post-body">
         <form class="nl-quickcheck" id="nl-ramp-form" action="./" method="get">
@@ -433,6 +437,7 @@
           </fieldset>
           <div id="nl-ramp-result" class="nl-qc-result" aria-live="polite" tabindex="-1" hidden></div>
         </form>
+        <p class="nl-post-note" id="good-to-know"><strong>Good to know.</strong> Measure the height the ramp has to climb, from the ground to the top of the step, porch or threshold. The answer is how long the ramp has to be at the 1:12 slope in the ADA standard, how many landings it needs, and whether it needs handrails. To compare a ramp with a stair lift or a home lift, see <a href="../stairlifts-ramps.html">stair lifts, ramps and home elevators</a>.</p>
 
         <h2 id="by-steps">Ramp length for 1 to 6 steps</h2>
         <p>Worked out at 1:12<sup><a href="#src-1">[1]</a></sup> with steps 8 1/4 inches high, the tallest the Massachusetts code allows (R311.7.5.1, on our <a href="../handrails/#stairs">handrail page</a>). Lower steps need less ramp, so measure yours. The last column adds a 60 inch landing at the top and bottom of each run.</p>
@@ -649,6 +654,11 @@
       button.className = 'nl-btn nl-btn-primary';
       button.textContent = 'Show the ramp';
       form.insertBefore(button, out);
+      // Puts the start of the answer on the screen, under the header, and moves the focus to it.
+      function land() {
+        out.focus({ preventScroll: true });
+        window.scrollTo(0, window.pageYOffset + out.getBoundingClientRect().top - 96);
+      }
       function el(tag, attrs, text) {
         var n = document.createElement(tag);
         if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
@@ -666,7 +676,7 @@
         while (out.firstChild) out.removeChild(out.firstChild);
         function say(text) {
           out.appendChild(el('p', null, text));
-          out.hidden = false; out.classList.add('is-match'); out.focus();
+          out.hidden = false; out.classList.add('is-match'); land();
         }
         // A count holding something that is not a number reads as '' but reports badInput.
         var counted = steps.value !== '' || (steps.validity && steps.validity.badInput);
@@ -709,7 +719,7 @@
         out.appendChild(el('a', {href: '../start/?src=ramp-calculator', 'class': 'nl-btn nl-btn-primary'}, 'Get a free plan'));
         out.hidden = false;
         out.classList.add('is-match');
-        out.focus();
+        land();
         if (window.gtag) gtag('event', 'ramp_calculator_result', {runs: runs});
       });
     })();

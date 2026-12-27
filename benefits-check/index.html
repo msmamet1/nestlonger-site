@@ -63,6 +63,10 @@
   "inLanguage": "en-US"
 }
   </script>
+  <style>
+    /* The smaller title: the first box or choice fits on the first phone screen. */
+    @media (max-width: 600px) { .nl-blog-inner > .nl-blog-h1 { font-size: var(--nl-type-h2); padding-bottom: 12px; } .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede { padding-bottom: 24px; margin-bottom: 24px; line-height: 1.5; } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -294,7 +298,7 @@
     <div class="nl-blog-inner">
       <nav class="nl-trail" aria-label="Breadcrumb"><a href="../readiness/">Tools</a> <span aria-hidden="true">/</span> <a href="../guides/#checks">Quick checks</a></nav>
       <h1 class="nl-blog-h1">Which programs to ask about for a parent’s care and home in Massachusetts</h1>
-      <p class="nl-blog-lede">Six questions about your parent. Your answers show which of the published rules of eleven programs they line up with, four for care at home, three for changes to the house and four for property taxes, what each program decides itself, and where to ask. Every rule links to the program’s own page. This does not tell you whether your parent qualifies; each program decides that. Free, and no email needed. For the house, the money and the care together, use the <a href="../readiness/">readiness check</a>.</p>
+      <p class="nl-blog-lede">Six questions. You see which programs’ published rules your answers line up with, and where to ask. Free, no email.</p>
 
       <div class="nl-post-body">
         <form class="nl-quickcheck" id="nl-bn-form" action="./" method="get" hidden>
@@ -340,10 +344,12 @@
             <label><input type="radio" name="own" value="rent"> Your parent rents it</label>
             <label><input type="radio" name="own" value="unsure"> Not sure</label>
           </fieldset>
+          <p class="nl-post-note" id="nl-bn-limit">This does not tell you whether your parent qualifies; each program decides that.</p>
 
           <div id="nl-bn-result" class="nl-qc-result" aria-live="polite" tabindex="-1" hidden></div>
         </form>
         <noscript><p>The check needs JavaScript. Each program’s rules and where to ask are below.</p></noscript>
+        <p class="nl-post-note" id="good-to-know"><strong>Good to know.</strong> Your answers show which of the published rules of eleven programs they line up with, four for care at home, three for changes to the house and four for property taxes, what each program decides itself, and where to ask. Every rule links to the program’s own page. For the house, the money and the care together, use the <a href="../readiness/">readiness check</a>.</p>
 
         <h2 id="rules">The rules for care at home</h2>
         <p>Each rule is the program’s own, from the mass.gov page it links to, read 2026-12-01. Programs change their rules; the linked page is the current word.</p>
@@ -663,6 +669,7 @@
           el('p', { 'class': 'nl-rd-count', text: (q.section ? q.section + ' · ' : '') + 'Question ' + (i + 1) + ' of ' + Q.length }),
           el('h2', { 'class': 'nl-rd-q', tabindex: '-1', text: fs.querySelector('legend').textContent.replace(/^\d+\.\s*/, '') })
         ];
+        if (i === Q.length - 1) kids.push(el('p', { 'class': 'nl-post-note', text: document.getElementById('nl-bn-limit').textContent }));
         if (radios.length) {
           var tiles = el('div', { 'class': 'nl-start-tiles' });
           radios.forEach(function (r) {
@@ -700,7 +707,7 @@
         form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
         out.focus({ preventScroll: true });
         var top = app.getBoundingClientRect().top;
-        if (top < 80) window.scrollTo(0, window.pageYOffset + top - 96);
+        if (top < 80 || top > 160) window.scrollTo(0, window.pageYOffset + top - 96);
       }
       ask();
     })();

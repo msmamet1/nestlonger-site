@@ -174,6 +174,10 @@
   ]
 }
   </script>
+  <style>
+    /* The smaller title: the first box or choice fits on the first phone screen. */
+    @media (max-width: 600px) { .nl-blog-inner > .nl-blog-h1 { font-size: var(--nl-type-h2); padding-bottom: 12px; } .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede { padding-bottom: 24px; margin-bottom: 24px; line-height: 1.5; } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -405,7 +409,7 @@
     <div class="nl-blog-inner">
       <nav class="nl-trail" aria-label="Breadcrumb"><a href="../aging-in-place-modifications/">House</a> <span aria-hidden="true">/</span> <a href="../guides/#equipment">Beds, walkers and chairs</a></nav>
       <h1 class="nl-blog-h1">Bed rails for adults: the federal safety rule and how to set one up</h1>
-      <p class="nl-blog-lede">A rail that fits beside a home bed, sold as a bed rail, a bed assist rail or a bed handle, is an adult portable bed rail. A federal safety standard has applied to it since 2023. What that standard requires, how the U.S. Consumer Product Safety Commission (CPSC) says to set one up, and where to check for recalls, each linked to its source. Then check the rail on your parent's bed. Free, and no email needed.</p>
+      <p class="nl-blog-lede">Six questions about the rail on your parent's bed. You see what to fix, and the safety rule behind it. Free, no email.</p>
 
       <div class="nl-post-body">
         <form class="nl-quickcheck" id="nl-br-form" action="./" method="get">
@@ -470,6 +474,7 @@
           <script>if (innerWidth > 880) document.currentScript.previousElementSibling.open = true;</script>
         </nav>
         <!-- /nl-on-page -->
+        <p class="nl-post-note" id="good-to-know"><strong>Good to know.</strong> A rail that fits beside a home bed, sold as a bed rail, a bed assist rail or a bed handle, is an adult portable bed rail. A federal safety standard has applied to it since 2023. Below is what that standard requires, how the U.S. Consumer Product Safety Commission (CPSC) says to set one up, and where to check for recalls, each linked to its source.</p>
 
         <h2 id="rule">The federal rule</h2>
         <p>The U.S. Consumer Product Safety Commission's Safety Standard for Adult Portable Bed Rails is 16 CFR part 1270, published at 88 FR 46979 on July 21, 2023. It applies to adult portable bed rails manufactured after August 21, 2023. It requires each one to meet ASTM F3186-17, Standard Specification for Adult Portable Bed Rails and Related Products, with the changes CPSC wrote into the rule (1270.1, 1270.2).<sup><a href="#src-1">[1]</a></sup></p>
@@ -825,7 +830,7 @@
         form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
         out.focus({ preventScroll: true });
         var top = app.getBoundingClientRect().top;
-        if (top < 80) window.scrollTo(0, window.pageYOffset + top - 96);
+        if (top < 80 || top > 160) window.scrollTo(0, window.pageYOffset + top - 96);
       }
       ask();
     })();

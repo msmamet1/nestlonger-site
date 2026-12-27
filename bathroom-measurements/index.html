@@ -229,6 +229,10 @@
     .nl-more-rows table { margin-bottom: var(--nl-space-m); }
     .nl-post-body .nl-more-rows tr:last-child > * { border-bottom: 0; }
   </style>
+  <style>
+    /* The smaller title: the first box or choice fits on the first phone screen. */
+    @media (max-width: 600px) { .nl-blog-inner > .nl-blog-h1 { font-size: var(--nl-type-h2); padding-bottom: 12px; } .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede { padding-bottom: 24px; margin-bottom: 24px; line-height: 1.5; } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -460,7 +464,7 @@
     <div class="nl-blog-inner">
       <nav class="nl-trail" aria-label="Breadcrumb"><a href="../readiness/">Tools</a> <span aria-hidden="true">/</span> <a href="../guides/#measure">Measurements</a></nav>
       <h1 class="nl-blog-h1">ADA bathroom measurements: toilet, grab bars, tub, shower and sink</h1>
-      <p class="nl-blog-lede">The ADA puts grab bars 33 to 36 inches above the floor, to the top of the bar (609.4). A toilet seat is 17 to 19 inches (604.4), or 15 to 19 in a home. Check your parent's bathroom below, free, with no email. Planning a wheelchair accessible bathroom? Start with <a href="#shower">the roll-in shower and the space outside it</a> and <a href="#sink">the knee and toe space under the sink</a>. For which bathroom change fits your parent, see <a href="../bathroom-safety.html">bathroom safety</a>.</p>
+      <p class="nl-blog-lede">ADA grab bars are 33 to 36 inches high, to the top of the bar (609.4). A toilet seat is 17 to 19 inches (604.4).</p>
 
       <div class="nl-post-body">
         <form class="nl-quickcheck" id="nl-bm-form" action="./" method="get">
@@ -491,6 +495,7 @@
           <script>if (innerWidth > 880) document.currentScript.previousElementSibling.open = true;</script>
         </nav>
         <!-- /nl-on-page -->
+        <p class="nl-post-note" id="good-to-know"><strong>Good to know.</strong> The ADA puts grab bars 33 to 36 inches above the floor, to the top of the bar (609.4). A toilet seat is 17 to 19 inches (604.4), or 15 to 19 in a home. Checking your parent's bathroom here is free, with no email. Planning a wheelchair accessible bathroom? Start with <a href="#shower">the roll-in shower and the space outside it</a> and <a href="#sink">the knee and toe space under the sink</a>. For which bathroom change fits your parent, see <a href="../bathroom-safety.html">bathroom safety</a>.</p>
 
         <h2 id="toilet">The toilet</h2>
         <p>An ADA toilet seat is 17 to 19 inches from the floor to the top of the seat. In a home the standard allows 15 to 19.<sup><a href="#src-1">[1]</a></sup></p>
@@ -733,6 +738,11 @@
       button.className = 'nl-btn nl-btn-primary';
       button.textContent = 'Check the measurements';
       form.insertBefore(button, out);
+      // Puts the start of the answer on the screen, under the header, and moves the focus to it.
+      function land() {
+        out.focus({ preventScroll: true });
+        window.scrollTo(0, window.pageYOffset + out.getBoundingClientRect().top - 96);
+      }
       function el(tag, attrs, text) {
         var n = document.createElement(tag);
         if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
@@ -746,7 +756,7 @@
         while (out.firstChild) out.removeChild(out.firstChild);
         if (s === null && b === null) {
           out.appendChild(el('p', null, 'Enter the toilet seat height, the grab bar height, or both, in inches.'));
-          out.hidden = false; out.classList.add('is-match'); out.focus();
+          out.hidden = false; out.classList.add('is-match'); land();
           return;
         }
         out.appendChild(el('p', {'class': 'nl-inshort-h'}, 'Against the ADA measurements'));
@@ -773,7 +783,7 @@
         out.appendChild(el('a', {href: '../start/?src=bathroom-measurements', 'class': 'nl-btn nl-btn-primary'}, 'Get a free plan'));
         out.hidden = false;
         out.classList.add('is-match');
-        out.focus();
+        land();
         if (window.gtag) gtag('event', 'bathroom_measurements_result', {seat: s === null ? 'none' : s, bar: b === null ? 'none' : b});
       });
     })();

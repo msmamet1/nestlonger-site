@@ -52,6 +52,10 @@
   "inLanguage": "en-US"
 }
   </script>
+  <style>
+    /* The smaller title: the first box or choice fits on the first phone screen. */
+    @media (max-width: 600px) { .nl-blog-inner > .nl-blog-h1 { font-size: var(--nl-type-h2); padding-bottom: 12px; } .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede { padding-bottom: 24px; margin-bottom: 24px; line-height: 1.5; } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -283,7 +287,7 @@
     <div class="nl-blog-inner">
       <nav class="nl-trail" aria-label="Breadcrumb"><a href="../readiness/">Tools</a> <span aria-hidden="true">/</span> <a href="../guides/#checks">Quick checks</a></nav>
       <h1 class="nl-blog-h1">Bathroom safety checklist for a parent: what to change first</h1>
-      <p class="nl-blog-lede">Eight questions about your parent's bathroom, from the way there at night to the bigger changes. Answer what you know and pick "Not sure" for the rest. You get a short list of what to change first, in order, and each step links to a guide with its sources. Free, and no email needed. For the whole house, the money and the care, use the <a href="../readiness/">readiness check</a>.</p>
+      <p class="nl-blog-lede">Eight questions about your parent's bathroom. You get a short list of what to change first, in order. Free, no email.</p>
 
       <div class="nl-post-body">
         <form class="nl-quickcheck" id="nl-rd-form" action="./" method="get">
@@ -350,6 +354,7 @@
 
           <div id="nl-rd-result" class="nl-qc-result" aria-live="polite" tabindex="-1" hidden></div>
         </form>
+        <p class="nl-post-note" id="good-to-know"><strong>Good to know.</strong> The questions run from the way there at night to the bigger changes. Answer what you know and pick "Not sure" for the rest. Each step on your list links to a guide with its sources. For the whole house, the money and the care, use the <a href="../readiness/">readiness check</a>.</p>
 
         <p>Do the papers say bathroom privileges? Here’s <a href="../guides/coming-home-from-the-hospital/#words">what that means</a>.</p>
 
@@ -552,7 +557,7 @@
         form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
         out.focus({ preventScroll: true });
         var top = app.getBoundingClientRect().top;
-        if (top < 80) window.scrollTo(0, window.pageYOffset + top - 96);
+        if (top < 80 || top > 160) window.scrollTo(0, window.pageYOffset + top - 96);
       }
       ask();
     })();

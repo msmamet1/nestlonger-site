@@ -159,6 +159,10 @@
   ]
 }
   </script>
+  <style>
+    /* The smaller title: the first box or choice fits on the first phone screen. */
+    @media (max-width: 600px) { .nl-blog-inner > .nl-blog-h1 { font-size: var(--nl-type-h2); padding-bottom: 12px; } .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede { padding-bottom: 24px; margin-bottom: 24px; line-height: 1.5; } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -390,7 +394,7 @@
     <div class="nl-blog-inner">
       <nav class="nl-trail" aria-label="Breadcrumb"><a href="../readiness/">Tools</a> <span aria-hidden="true">/</span> <a href="../guides/#measure">Measurements</a></nav>
       <h1 class="nl-blog-h1">ADA door width and threshold height: the doorway measurements</h1>
-      <p class="nl-blog-lede">A doorway needs at least 32 inches of clear width with the door open, and a threshold no more than 1/2 inch high, under sections 404.2.3 and 404.2.5 of the ADA standard.<sup><a href="#src-1">[1]</a></sup> Check a door in your parent’s home below. For the steps outside, see the <a href="../ramp-calculator/">ramp calculator</a>.</p>
+      <p class="nl-blog-lede">The ADA asks for at least 32 inches of clear width with the door open, and a threshold no more than 1/2 inch high.<sup><a href="#src-1">[1]</a></sup></p>
 
       <div class="nl-post-body">
         <form class="nl-quickcheck" id="nl-dw-form" action="./" method="get">
@@ -421,6 +425,7 @@
           <script>if (innerWidth > 880) document.currentScript.previousElementSibling.open = true;</script>
         </nav>
         <!-- /nl-on-page -->
+        <p class="nl-post-note" id="good-to-know"><strong>Good to know.</strong> A doorway needs at least 32 inches of clear width with the door open, and a threshold no more than 1/2 inch high, under sections 404.2.3 and 404.2.5 of the ADA standard.<sup><a href="#src-1">[1]</a></sup> For the steps outside, see the <a href="../ramp-calculator/">ramp calculator</a>.</p>
 
         <h2 id="doorway">The doorway</h2>
         <p>From section 404.2 of the 2010 ADA Standards for Accessible Design, as the U.S. Access Board publishes them.<sup><a href="#src-1">[1]</a></sup></p>
@@ -621,6 +626,11 @@
       button.className = 'nl-btn nl-btn-primary';
       button.textContent = 'Check the door';
       form.insertBefore(button, out);
+      // Puts the start of the answer on the screen, under the header, and moves the focus to it.
+      function land() {
+        out.focus({ preventScroll: true });
+        window.scrollTo(0, window.pageYOffset + out.getBoundingClientRect().top - 96);
+      }
       function el(tag, attrs, text) {
         var n = document.createElement(tag);
         if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
@@ -634,7 +644,7 @@
         while (out.firstChild) out.removeChild(out.firstChild);
         if (w === null && t === null) {
           out.appendChild(el('p', null, 'Enter the clear width, the threshold height, or both, in inches.'));
-          out.hidden = false; out.classList.add('is-match'); out.focus();
+          out.hidden = false; out.classList.add('is-match'); land();
           return;
         }
         out.appendChild(el('p', {'class': 'nl-inshort-h'}, 'Against the ADA measurements'));
@@ -663,7 +673,7 @@
         out.appendChild(el('a', {href: '../start/?src=doorways', 'class': 'nl-btn nl-btn-primary'}, 'Get a free plan'));
         out.hidden = false;
         out.classList.add('is-match');
-        out.focus();
+        land();
         if (window.gtag) gtag('event', 'doorways_result', {width: w === null ? 'none' : w, threshold: t === null ? 'none' : t});
       });
     })();

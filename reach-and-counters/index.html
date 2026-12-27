@@ -143,6 +143,10 @@
   ]
 }
   </script>
+  <style>
+    /* The smaller title: the first box or choice fits on the first phone screen. */
+    @media (max-width: 600px) { .nl-blog-inner > .nl-blog-h1 { font-size: var(--nl-type-h2); padding-bottom: 12px; } .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede { padding-bottom: 24px; margin-bottom: 24px; line-height: 1.5; } }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -374,7 +378,7 @@
     <div class="nl-blog-inner">
       <nav class="nl-trail" aria-label="Breadcrumb"><a href="../readiness/">Tools</a> <span aria-hidden="true">/</span> <a href="../guides/#measure">Measurements</a></nav>
       <h1 class="nl-blog-h1">ADA counter height and reach range: the kitchen, switch and outlet measurements</h1>
-      <p class="nl-blog-lede">Switches and outlets go 15 to 48 inches above the floor where nothing is in the way (308.2.1, 308.3.1), and a kitchen work surface no higher than 34 inches (804.3.2), under the ADA standard.<sup><a href="#src-1">[1]</a></sup> Check your parent’s kitchen below.</p>
+      <p class="nl-blog-lede">ADA switches and outlets go 15 to 48 inches up where nothing is in the way. A kitchen work surface is 34 inches at most.<sup><a href="#src-1">[1]</a></sup></p>
 
       <div class="nl-post-body">
         <form class="nl-quickcheck" id="nl-rc-form" action="./" method="get">
@@ -404,6 +408,7 @@
           <script>if (innerWidth > 880) document.currentScript.previousElementSibling.open = true;</script>
         </nav>
         <!-- /nl-on-page -->
+        <p class="nl-post-note" id="good-to-know"><strong>Good to know.</strong> Switches and outlets go 15 to 48 inches above the floor where nothing is in the way (308.2.1, 308.3.1), and a kitchen work surface no higher than 34 inches (804.3.2), under the ADA standard.<sup><a href="#src-1">[1]</a></sup></p>
 
         <h2 id="reach">How high and how low a person can reach</h2>
         <p>The reach ranges in section 308 of the 2010 ADA Standards for Accessible Design, as the U.S. Access Board publishes them, measured from the floor. For the bathroom, see the <a href="../bathroom-measurements/">bathroom measurements</a>. A forward reach is reaching straight ahead; a side reach is reaching to the side from beside the thing.<sup><a href="#src-1">[1]</a></sup></p>
@@ -549,6 +554,11 @@
       button.className = 'nl-btn nl-btn-primary';
       button.textContent = 'Check the measurements';
       form.insertBefore(button, out);
+      // Puts the start of the answer on the screen, under the header, and moves the focus to it.
+      function land() {
+        out.focus({ preventScroll: true });
+        window.scrollTo(0, window.pageYOffset + out.getBoundingClientRect().top - 96);
+      }
       function el(tag, attrs, text) {
         var n = document.createElement(tag);
         if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
@@ -563,7 +573,7 @@
         while (out.firstChild) out.removeChild(out.firstChild);
         if (c === null && k === null) {
           out.appendChild(el('p', null, 'Enter the counter height, the switch or outlet height, or both, in inches.'));
-          out.hidden = false; out.classList.add('is-match'); out.focus();
+          out.hidden = false; out.classList.add('is-match'); land();
           return;
         }
         out.appendChild(el('p', {'class': 'nl-inshort-h'}, 'Against the ADA measurements'));
@@ -588,7 +598,7 @@
         out.appendChild(el('a', {href: '../start/?src=reach-and-counters', 'class': 'nl-btn nl-btn-primary'}, 'Get a free plan'));
         out.hidden = false;
         out.classList.add('is-match');
-        out.focus();
+        land();
         if (window.gtag) gtag('event', 'reach_counters_result', {counter: c === null ? 'none' : c, control: k === null ? 'none' : k});
       });
     })();
