@@ -11,7 +11,7 @@
   <link rel="manifest" href="/family/app.webmanifest" />
   <link rel="apple-touch-icon" href="/family/icon-192.png" />
   <link rel="preload" href="/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/styles.css?v=86528904b2" />
+  <link rel="stylesheet" href="/assets/styles.css?v=1fc4558aed" />
 
   <style>
     @page { size: letter; margin: 0.5in; }
@@ -614,6 +614,11 @@
       var s = el('select', { 'class': 'nl-select' }, options.map(function (o) { return el('option', { value: o[0], text: o[1] }); }));
       s.value = value; return s;
     }
+    function lede(text, role) { return el('p', { 'class': 'nl-form-lede', role: role || null, text: text }); }
+    // The green opening of a screen for someone who isn't signed in.
+    function top(title, text, role) {
+      return el('div', { 'class': 'nl-top' }, [el('h1', { 'class': 'nl-form-h1', text: title }), text ? lede(text, role) : null]);
+    }
     function put(kids) {
       noSheet(); app.textContent = ''; kids.forEach(function (k) { if (k) app.appendChild(k); });
       if (app.className) settle();
@@ -848,11 +853,12 @@
       if (k) { look = round = null; message = (message && !/^You’re signed out/.test(message) ? message : 'You’re signed out.') + ' What you typed is still here. Sign in on this device and it will be waiting.'; }
       var box = input({ type: 'email', autocomplete: 'email', required: true });
       var slip = nlEmailSlip(box);
+      var what = 'One private place for your family to see who is doing what, who to call, and what happened. Free for families.';
       var trap = el('input', { name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', style: 'position:absolute;left:-9999px' });
       put([
-        el('h1', { 'class': 'nl-form-h1', text: 'Your family page' }),
+        top('Your family page', message ? '' : what),
         message ? el('p', { 'class': 'nl-plan-gone', role: 'alert', text: message }) : null,
-        el('p', { 'class': 'nl-form-lede', text: 'One private place for your family to see who is doing what, who to call, and what happened. Free for families.' }),
+        message ? lede(what) : null,
         w ? el('p', { 'class': 'nl-start-carried nl-fam-wait', text: 'Sign in and your ' + amount(items(w)) + ' from ' + w.name + ' will be waiting. Open the link in this same browser, or type the code here.' }) : null,
         formOf([
           field('Your email', box, 'We’ll email you a link and a code. Either one signs you in. No password.'), trap, submit('Email me a link')
@@ -861,8 +867,7 @@
           act('link', { email: box.value, website: trap.value }, btn, function () {
             var to = box.value.trim(), code = input({ type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 20, required: true });
             put([
-              el('h1', { 'class': 'nl-form-h1', text: 'Check your email' }),
-              el('p', { 'class': 'nl-form-lede', text: 'We sent a link and a 6-digit code to ' + to + '. Use either one, once, within the hour. If the email isn’t there in a few minutes, look in your spam folder for hello@nestlonger.com.' }),
+              top('Check your email', 'We sent a link and a 6-digit code to ' + to + '. Use either one, once, within the hour. If the email isn’t there in a few minutes, look in your spam folder for hello@nestlonger.com.'),
               formOf([field('The 6-digit code', code), submit('Sign in'), el('p', { 'class': 'nl-start-note', style: 'margin-top:var(--nl-space-m)', text: 'On someone else’s computer? Sign out on the Family tab when you’re done.' })], function (btn) {
                 act('code', { email: to, code: code.value }, btn, function (r) { asking = true; return load(r.family); });
               }),
@@ -878,8 +883,7 @@
     // Mail programs open links to check them, so the link is only used when the button is pressed.
     function openLink() {
       put([
-        el('h1', { 'class': 'nl-form-h1', text: 'Your family page' }),
-        el('p', { 'class': 'nl-form-lede', text: 'You’re one tap away.' }),
+        top('Your family page', 'You’re one tap away.'),
         button('Open my family page', function (e) {
           act('open', { token: token }, e.target, function (r) { token = ''; asking = true; load(r.family); }).then(function () {
             if (say.textContent && token) { var m = say.textContent; token = ''; signIn(m); }
@@ -890,8 +894,7 @@
     // The link sent to a new address. Like a sign-in link, it does nothing until the button is pressed.
     function movePage() {
       put([
-        el('h1', { 'class': 'nl-form-h1', text: 'Your family page' }),
-        el('p', { 'class': 'nl-form-lede', text: 'Sign in with this address from now on? It changes on every family page you’re on, and the old address stops working.' }),
+        top('Your family page', 'Sign in with this address from now on? It changes on every family page you’re on, and the old address stops working.'),
         button('Use this address from now on', function (e) {
           act('change', { token: moveToken }, e.target, function () { moveToken = ''; return load(0).then(function () { tell('Done. This is your address on NestLonger now.'); }); }).then(function () {
             if (moveToken && say.textContent && !unsure) { var m = say.textContent; moveToken = ''; moveFailed(m); }
@@ -901,7 +904,7 @@
     }
     function moveFailed(m) {
       tell('');
-      put([el('h1', { 'class': 'nl-form-h1', text: 'Your family page' }), el('p', { 'class': 'nl-plan-gone', role: 'alert', text: m }),
+      put([top('Your family page'), el('p', { 'class': 'nl-plan-gone', role: 'alert', text: m }),
         button('Open my family page', function () { load(); }, 'nl-btn nl-btn-primary')]);
     }
     function load(family) {
@@ -916,9 +919,8 @@
       offline = { family: family };
       unsure = false; tell('');
       put([
-        el('h1', { 'class': 'nl-form-h1', text: 'Your family page' }),
-        el('p', { 'class': 'nl-form-lede', role: 'alert', text: ours ? 'Your page didn’t load. This one is on us. Try again in a minute.'
-          : 'We couldn’t reach your family page. If you were signed in, you still are. Check your signal and try again.' }),
+        top('Your family page', ours ? 'Your page didn’t load. This one is on us. Try again in a minute.'
+          : 'We couldn’t reach your family page. If you were signed in, you still are. Check your signal and try again.', 'alert'),
         el('div', { 'class': 'nl-fam-btns' }, [
           button('Try again', function (e) { e.target.disabled = true; load(family); }, 'nl-btn nl-btn-primary'),
           button('See an example page', function () { history.pushState(null, '', EXAMPLE); example(true); })])
@@ -1022,8 +1024,7 @@
       if (use) use.addEventListener('change', offer);
       offer();
       put([
-        el('h1', { 'class': 'nl-form-h1', text: 'Start your family page' }),
-        el('p', { 'class': 'nl-form-lede', text: 'It starts private to you. You choose who to invite.' }),
+        top('Start your family page', 'It starts private to you. You choose who to invite.'),
         w ? el('p', { 'class': 'nl-start-carried nl-fam-wait', text: 'Your ' + amount(items(w)) + ' from ' + w.name + ' come next.' }) : null,
         formOf([
           field('Name of the page', title), field('Your first name', name, 'Your family sees this beside what you add.'),
