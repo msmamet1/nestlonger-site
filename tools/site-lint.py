@@ -49,6 +49,7 @@ GROUP = re.compile(r'<details class="nl-row nl-faq-group">.*?<h3 class="nl-row-q
                    r'(.*?)(?=<details class="nl-row nl-faq-group">|</section>|\Z)', re.S)
 ID = re.compile(r'''\s(?:id|name)\s*=\s*["']([^"']+)["']''', re.I)
 PARTS_BY_SCRIPT = {('family/index.html', 'example')}  # the page's script reads these
+CLOSED_PART = re.compile(r'<details\b[^>]*\bid="')
 MAX_LOOSE_QUESTIONS = 15  # a longer list is sorted into topics a reader can pick from
 TITLE = re.compile(r'<title>(.*?)</title>', re.S)
 DESCRIPTION = re.compile(r'<meta\s+name="description"\s+content="(.*?)"', re.S)
@@ -140,6 +141,9 @@ def main():
                 problems.append(f'{page}: topic "{name}" says {said} questions and holds another number')
         if 'nl-faq-group' in text and questions != text.count('"@type": "Question"'):
             problems.append(f'{page}: {questions} questions on the page, another number in its JSON-LD')
+        if CLOSED_PART.search(text) and 'id="nl-faq-open"' not in text:
+            problems.append(f'{page}: a link to one of its closed questions or rows would leave it closed; '
+                            'copy the nl-faq-open script from paying-for-it.html')
         problems += faq_words.problems(page, text)
         seen = set()
         for m in REF.finditer(text):
