@@ -2305,7 +2305,7 @@
         })))
       ];
       if (demo) return out;
-      if (form !== 'invite' && form !== 'rename') out.push(remindTick(), calendarBox());
+      if (form !== 'invite' && form !== 'rename') out.push(mailTick('remind', F.remind, 'Email me when a to-do is mine or comes due'), mailTick('note-mail', F.note_mail, 'Tell me about new notes too'), calendarBox());
       if (F.starter) {
         if (form === 'invite') {
           var name = input({ type: 'text', maxlength: 60, required: true }), email = input({ type: 'email', maxlength: 200, required: true }), slip = nlEmailSlip(email);
@@ -2403,10 +2403,10 @@
       if (demo || !F.starter || !p.email || BUSINESS.indexOf(p.role) > -1 || F.members.some(same) || F.invites.some(same)) return null;
       return button('Invite to this page', function () { bag('invite').invite = { v: { 0: cut(p.name, 60), 1: p.email }, words: true, tab: 'family', form: 'invite', open: 0 }; tab = 'family'; tell(''); openForm('invite'); }, 'nl-link-btn');
     }
-    function remindTick() {
-      var b = el('input', { type: 'checkbox', on: { change: function () { act('remind', { yes: b.checked }, b).then(function () { if (say.textContent) draw(); }); } } });
-      b.checked = F.remind === true;
-      return el('label', { 'class': 'nl-check nl-fam-remind' }, [b, el('span', { text: 'Email me when a to-do is mine or comes due' })]);
+    function mailTick(route, on, text) {
+      var b = el('input', { type: 'checkbox', on: { change: function () { act(route, { yes: b.checked }, b).then(function () { if (say.textContent) draw(); }); } } });
+      b.checked = on === true;
+      return el('label', { 'class': 'nl-check nl-fam-remind' }, [b, el('span', { text: text })]);
     }
 
     // ---------- a copy to keep ----------

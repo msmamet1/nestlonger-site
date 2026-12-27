@@ -301,3 +301,10 @@ CREATE TABLE IF NOT EXISTS family_visit_skips (
   visit_id INTEGER NOT NULL, family_id INTEGER NOT NULL, day TEXT NOT NULL, moved INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (visit_id, day));
 CREATE TABLE IF NOT EXISTS family_calendars (
   member_id INTEGER PRIMARY KEY, family_id INTEGER NOT NULL, key_hash TEXT NOT NULL UNIQUE, which TEXT NOT NULL, made_at TEXT NOT NULL);
+-- Added 2026-12-27: who asked to hear of new notes (at: counted from then on; told: when the
+-- last email with notes went), and how many questions a page asked each day. No question or
+-- answer is kept anywhere. The counts go after 30 days.
+CREATE TABLE IF NOT EXISTS family_note_mail (
+  member_id INTEGER PRIMARY KEY, family_id INTEGER NOT NULL, yes INTEGER NOT NULL, at TEXT NOT NULL, told TEXT);
+CREATE TABLE IF NOT EXISTS family_ask_counts (
+  family_id INTEGER NOT NULL, day TEXT NOT NULL, answered INTEGER NOT NULL DEFAULT 0, no_answer INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (family_id, day));

@@ -11,14 +11,20 @@ JSON-LD (found, not listed; town pages and the blog are left out), read from the
 answer. The url carries the question's own anchor. The Worker picks the few that match a
 family's words, so a question at the end of a long page can still be used and cited.
 
+And start/guides.json: every section and question of every live guide and main page, one part
+each, for "Ask a question" on the family page. "words" and "head" hold the word stems the
+Worker matches a question against, made the way its faqStem makes them. "open" lets families
+ask; while it is false only the test account can.
+
 Run by tools/build-sitemap.py on every push, after the generators that write the pages it
 reads. To add a page, add it to PAGES; its questions are found either way.
 """
-import html, json, re, sys
+import html, importlib.util, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "start" / "pages.json"
+GUIDES = ROOT / "start" / "guides.json"
 MAX_CHARS = 9000
 FAQ_CHARS = 900
 
@@ -118,6 +124,58 @@ def faqs():
     return out
 
 
+ASK_OPEN = False
+# Rules added to the ones the Worker has: for the model that writes, and the one that checks.
+ASK_WRITE = []
+ASK_READ = []
+# Pages about us, or lists with nothing to answer from.
+ASK_SKIP = {"index.html", "about.html", "partners.html", "privacy.html", "guides/index.html", "blog/index.html", "towns/index.html", "equipment/index.html", "adu-permits/index.html"}
+PART_CHARS = 1300
+
+
+def stems(text):
+    out = []
+    for w in re.findall(r"[a-z]{2,}", re.sub(r"[\u2019']", "", text.lower())):
+        w = (w[:-3] if len(w) > 5 and w.endswith("ing") else w[:-3] + "y" if len(w) > 4 and w.endswith("ies")
+             else w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w)
+        if w not in out:
+            out.append(w)
+    return " " + " ".join(out) + " "
+
+
+def guide_parts():
+    spec = importlib.util.spec_from_file_location("build_search", ROOT / "tools" / "build-search.py")
+    search = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(search)
+    parts = []
+    for f in sorted(ROOT.glob("*.html")) + sorted(ROOT.glob("*/index.html")) + sorted(ROOT.glob("guides/*/index.html")):
+        rel = f.relative_to(ROOT).as_posix()
+        raw = f.read_text(encoding="utf-8")
+        if NOINDEX.search(raw) or rel in ASK_SKIP:
+            continue
+        url = "/" + re.sub(r"index\.html$", "", rel)
+        page = search.Page()
+        page.feed(raw)
+        title = html.unescape(re.search(r"<title>(.*?)</title>", raw, re.S).group(1)).strip()
+        title = re.sub(r"\s*[,:|\u2014-]\s*NestLonger$", "", title)
+        for part in page.parts:
+            text = cut(for_plan(search.tidy("".join(part["text"]))), PART_CHARS)
+            head = title if part is page.top else part["title"]
+            if len(text) < 60 or not head or head.lower() in search.SKIP_HEADINGS:
+                continue
+            parts.append({"url": url + ("#" + part["anchor"] if part["anchor"] else ""), "page": title, "title": for_plan(head),
+                          "text": text, "head": stems(title + " " + head), "words": stems(title + " " + head + " " + text)})
+    return parts
+
+
+def save(path, data, what):
+    path.parent.mkdir(exist_ok=True)
+    new = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+    if not path.exists() or path.read_text(encoding="utf-8") != new:
+        path.write_text(new, encoding="utf-8")
+        print(f"start/{path.name}: {what}")
+
+
 def main():
     out = []
     for url, rel, topics in PAGES:
@@ -128,11 +186,9 @@ def main():
         title, text = page_text(f.read_text(encoding="utf-8"))
         out.append({"url": url, "title": title, "topics": topics, "text": text})
     questions = faqs()
-    OUT.parent.mkdir(exist_ok=True)
-    new = json.dumps({"pages": out, "faqs": questions}, ensure_ascii=False, indent=1) + "\n"
-    if not OUT.exists() or OUT.read_text(encoding="utf-8") != new:
-        OUT.write_text(new, encoding="utf-8")
-        print(f"start/pages.json: {len(out)} pages, {len(questions)} questions")
+    save(OUT, {"pages": out, "faqs": questions}, f"{len(out)} pages, {len(questions)} questions")
+    parts = guide_parts()
+    save(GUIDES, {"open": ASK_OPEN, "write": ASK_WRITE, "read": ASK_READ, "parts": parts}, f"{len(parts)} parts")
     return 0
 
 
