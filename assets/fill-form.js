@@ -36,6 +36,11 @@
 // data-fill="assets/forms/{which}.json" takes the form's name from the box called "which", for a
 // question that picks between two forms.
 //
+// data-fill-all="assets/all-forms.json" makes several forms from one set of boxes, in one file with a
+// first page that lists what is left. That file names the forms, the tick box each one hangs on, and
+// under "answers" which of our boxes stands for each of that form's own. A form's "others" says which
+// of its boxes to carry over when a reader goes from it to that set, in the same tab.
+//
 // "text" is a fixed word instead of a box. "lead" puts words before the rest when its box is filled.
 // "choose" with a spot in place of a field writes the mark there. A long answer in one of the
 // agency's tall boxes runs over several lines. "small" lets the words go below 9 points where a line
@@ -82,13 +87,15 @@
   }
 
   function setUp(root) {
-    var where = root.getAttribute('data-fill');
+    var several = root.hasAttribute('data-fill-all'), where = root.getAttribute(several ? 'data-fill-all' : 'data-fill');
     var make = root.querySelector('[data-fill-make]'), err = root.querySelector('.nl-start-err');
     var ready = root.querySelector('[data-fill-ready]'), open = root.querySelector('[data-fill-open]');
     var share = root.querySelector('[data-fill-share]'), save = root.querySelector('[data-fill-save]');
     var label = make.textContent, made = null, address = '', edits = 0, uses = {};
+    var given = null; // for several forms: which of our boxes stands for each box of the one being made
 
     function box(name) {
+      if (given && given[name] && given[name].from) name = [].concat(given[name].from)[0];
       var q = '[data-word="' + name + '"]';
       return root.querySelector(q) || document.querySelector(q);
     }
@@ -101,6 +108,8 @@
       return el.type !== 'hidden' && (el.tagName === 'SELECT' ? el.selectedIndex > 0 : el.value);
     }
     function typed(name) {
+      if (given && given[name]) return used(given[name]) ? words(given[name]) : '';
+      if (given && !/^all-/.test(name)) return ''; // that form's own box, not asked here
       var el = box(name);
       if (el.type === 'checkbox') return el.checked ? 'yes' : '';
       return el.value.normalize('NFC').replace(/[ \t]+/g, ' ').trim();
@@ -143,16 +152,17 @@
         var names = text.split(' ');
         return (names[0].charAt(0) + (names[1] ? names[names.length - 1].charAt(0) : '')).toUpperCase();
       }
+      if (place.as === 'first-letter') return text.charAt(0).toUpperCase();
       var name = [].concat(place.from)[0], part = place.as;
       if (/^phone/.test(part)) {
         var n = text.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
         if (n.length !== 10) throw new Fix('Type “' + called(name) + '” with its area code, like 617-555-0119.', box(name));
         return { phone: n, 'phone-area': n.slice(0, 3), 'phone-start': n.slice(3, 6), 'phone-end': n.slice(6) }[part];
       }
-      if (/^(street|city|state|zip)$/.test(part)) {
+      if (/^(street|city|state|zip|street-town|city-line)$/.test(part)) {
         var a = text.match(/^(.+?),\s*([^,]+?),?\s+([A-Za-z]{2})\.?,?\s+(\d{5})(?:-\d{4})?$/);
         if (!a) throw new Fix('Type “' + called(name) + '” with commas, like 48 Oak Road, Quincy, MA 02169.', box(name));
-        return { street: a[1], city: a[2], state: a[3].toUpperCase(), zip: a[4] }[part];
+        return { street: a[1], city: a[2], state: a[3].toUpperCase(), zip: a[4], 'street-town': a[1] + ', ' + a[2], 'city-line': a[2] + ', ' + a[3].toUpperCase() + ' ' + a[4] }[part];
       }
       if (part === 'month-year') {
         var m = text.match(/^(\d{1,2})\D+(\d{4})$/);
@@ -266,6 +276,75 @@
       });
     }
 
+    // Boxes can't move between files, so each one's looks are drawn on the page itself.
+    function drawn(L, doc) {
+      var name = L.PDFName.of;
+      doc.getPages().forEach(function (page) {
+        var all = page.node.Annots();
+        for (var i = 0; all && i < all.size(); i++) {
+          var one = all.lookup(i, L.PDFDict), flags = one.lookup(name('F')), looks = one.lookup(name('AP'));
+          flags = flags ? flags.asNumber() : 0;
+          if (one.get(name('Subtype')) !== name('Widget') || flags & 2 || !(flags & 4) || !looks) continue; // hidden, or a button that doesn't print
+          looks = looks.get(name('N'));
+          var kinds = doc.context.lookup(looks), state = one.lookup(name('AS'));
+          if (kinds instanceof L.PDFDict) looks = state && kinds.get(state); // a tick box: ticked or not
+          var form = looks && doc.context.lookup(looks);
+          if (!form || !form.dict) continue;
+          var at = one.lookup(name('Rect'), L.PDFArray).asRectangle(), own = form.dict.lookup(name('BBox'), L.PDFArray).asRectangle();
+          page.pushOperators(L.pushGraphicsState(), L.translate(at.x - own.x, at.y - own.y), L.drawObject(page.node.newXObject('Box' + i, looks)), L.popGraphicsState());
+        }
+        page.node.delete(name('Annots'));
+      });
+      return doc;
+    }
+
+    // The first page of several: each form, and what is left to do with it, in the order to do it.
+    function sheet(L, own, all, picked) {
+      return Promise.all([own.embedFont(L.StandardFonts.Helvetica), own.embedFont(L.StandardFonts.HelveticaBold)]).then(function (fonts) {
+        var page, y = 0;
+        function line(text, size, bold, x, after) {
+          var font = fonts[bold ? 1 : 0], row = '', rows = [];
+          text.split(' ').forEach(function (word) {
+            var longer = row ? row + ' ' + word : word;
+            if (row && font.widthOfTextAtSize(longer, size) > 556 - x) { rows.push(row); row = word; } else row = longer;
+          });
+          rows.push(row);
+          if (y - rows.length * size * 1.35 < 36) { page = own.addPage([612, 792]); y = 748; }
+          rows.forEach(function (words) { page.drawText(words, { x: x, y: y, size: size, font: font }); y -= size * 1.35; });
+          y -= after;
+        }
+        line(all.title, 18, true, 56, 4);
+        line(all.lede, 11, false, 56, 10);
+        picked.forEach(function (f, i) {
+          given = f.answers;
+          line((i + 1) + '. ' + f.name, 12.5, true, 56, 2);
+          (f.pen ? [{ title: f.pen }] : []).concat(f.form.todo.filter(used)).forEach(function (t) {
+            line(t.title + (t.detail ? '. ' + t.detail : /\.$/.test(t.title) ? '' : '.'), 10.5, false, 72, 3);
+          });
+          y -= 8;
+        });
+        given = null;
+        line(all.foot, 9, false, 56, 0);
+      });
+    }
+
+    // Several forms in one file.
+    function together(L, all, picked, files) {
+      return L.PDFDocument.create().then(function (own) {
+        var turn = sheet(L, own, all, picked);
+        function add(blank, places, hide) {
+          return written(L, blank, places, hide).then(function (doc) {
+            return own.copyPages(drawn(L, doc), doc.getPageIndices());
+          }).then(function (pages) { pages.forEach(function (page) { own.addPage(page); }); });
+        }
+        picked.forEach(function (f, i) {
+          turn = turn.then(function () { given = f.answers; return f.form.front && add(files[i][1], f.form.front.words); })
+            .then(function () { return add(files[i][0], f.form.words, f.form.hide); });
+        });
+        return turn.then(function () { given = null; return own.save(); });
+      });
+    }
+
     function build(L, form, blank, cover) {
       return written(L, blank, form.words, form.hide).then(function (doc) {
         if (form.pages) { // these pages alone, in a file of their own
@@ -278,21 +357,7 @@
         }
         if (!cover) return doc.save();
         return written(L, cover, form.front.words).then(function (first) {
-          // Boxes can't move between files, so what was filled in is drawn on the page itself.
-          var fields = first.getForm(), pages = first.getPages(), name = L.PDFName.of;
-          form.front.words.forEach(function (place, i) {
-            if (!place.field || !used(place) || !words(place)) return;
-            var widget = fields.getField(place.field).acroField.getWidgets()[0], at = widget.getRectangle();
-            var looks = widget.dict.lookup(name('AP')).get(name('N')), kinds = first.context.lookup(looks);
-            if (kinds instanceof L.PDFDict) looks = kinds.get(widget.getAppearanceState()); // a tick box: ticked or not
-            pages.forEach(function (page) {
-              if (!looks || page.ref !== widget.P()) return;
-              var key = page.node.newXObject('Box' + i, looks);
-              page.pushOperators(L.pushGraphicsState(), L.translate(at.x, at.y), L.drawObject(key), L.popGraphicsState());
-            });
-          });
-          pages.forEach(function (page) { page.node.delete(name('Annots')); });
-          return doc.copyPages(first, first.getPageIndices());
+          return doc.copyPages(drawn(L, first), first.getPageIndices());
         }).then(function (pages) {
           pages.forEach(function (page, i) { doc.insertPage(i, page); });
           return doc.save();
@@ -304,6 +369,7 @@
     function left(form) {
       var old = ready.querySelector('.nl-fill-next'), near = root.closest('[id]'), today = new Date().toISOString().slice(0, 10);
       if (old) old.remove();
+      if (form.others && !several) carry(form);
       if (!form.todo || !window.nlFamilyAdd) return;
       var tasks = form.todo.filter(used).map(function (t) {
         var day = t.due && document.getElementById(t.due).getAttribute('data-due');
@@ -323,14 +389,74 @@
       ready.appendChild(next);
     }
 
+    // The way from one form to the set, with what was typed. It waits in this tab only.
+    function carry(form) {
+      var old = ready.querySelector('.nl-fill-others'), p = document.createElement('p'), a = document.createElement('a');
+      if (old) old.remove();
+      p.className = 'nl-fill-others';
+      a.href = here.replace(/assets\/fill-form\.js.*$/, '') + 'paperwork.html#all-forms';
+      a.textContent = 'Need other forms too? Your answers come along.';
+      a.addEventListener('click', function () {
+        var kept = {};
+        Object.keys(form.others).forEach(function (to) {
+          var whole = true, text = form.others[to].replace(/\{([^}]+)\}/g, function (all, name) { var t = typed(name); whole = whole && !!t; return t; });
+          if (!whole) return;
+          var names = to.split('+'), last = text.lastIndexOf(' ');
+          if (!names[1]) kept[to] = text;
+          else if (last > 0) { kept[names[0]] = text.slice(0, last); kept[names[1]] = text.slice(last + 1); }
+        });
+        try { sessionStorage.setItem('nl-all-forms', JSON.stringify(kept)); } catch (e) { return; }
+        window.dispatchEvent(new Event('nl-all-forms')); // the set may be on this page
+      });
+      p.appendChild(a);
+      ready.appendChild(p);
+    }
+    function brought() {
+      var kept = {};
+      try { kept = JSON.parse(sessionStorage.getItem('nl-all-forms')) || {}; sessionStorage.removeItem('nl-all-forms'); } catch (e) { /* none */ }
+      Object.keys(kept).forEach(function (name) {
+        var el = /^all-[a-z-]+$/.test(name) && box(name);
+        if (!el || el.value) return;
+        el.value = kept[name];
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    }
+
     // Lines on the page that are for some answers only.
     function answer() {
       [].forEach.call(root.querySelectorAll('[data-fill-when]'), function (el) {
         el.hidden = !el.getAttribute('data-fill-when').split('&').every(function (part) {
           var ask = part.split('=');
-          return ask[1].split(',').indexOf(typed(ask[0])) > -1;
+          return ask[0].split('|').some(function (name) { return ask[1].split(',').indexOf(typed(name)) > -1; });
         });
       });
+    }
+
+    // Several forms: which are ticked, what they need, then one file.
+    function all(set) {
+      var folder = where.replace(/[^/]*$/, '') + 'forms/';
+      var picked = set.forms.filter(function (f) { return typed(f.box); });
+      if (!picked.length) throw new Fix(set.none, box(set.forms[0].box));
+      set.need.forEach(function (n) { if (used(n) && !typed(n.box)) throw new Fix(n.say, box(n.box)); });
+      picked.forEach(function (f) { if (!used(f)) throw new Fix(set.unsigned, box(f.box)); });
+      return Promise.all(picked.map(function (f) { return get(folder + f.form + '.json', 'json'); })).then(function (forms) {
+        picked = picked.map(function (f, i) { return { name: f.name, pen: f.pen, answers: f.answers, form: forms[i] }; });
+        picked.forEach(function (f) { given = f.answers; check(f.form); });
+        given = null;
+        set.picked = picked;
+        return Promise.all([lib()].concat(forms.map(function (f) {
+          return Promise.all([get(folder + f.file, 'arrayBuffer'), f.front && get(folder + f.front.file, 'arrayBuffer')]);
+        })));
+      }).then(function (got) { return together(got[0], set, picked, got.slice(1)); });
+    }
+    function rest(set) { // every form's to-dos, handed over together
+      var todo = [];
+      set.picked.forEach(function (f) {
+        given = f.answers;
+        todo = todo.concat(f.form.todo.filter(used).map(function (t) { return { title: t.title, detail: t.detail }; }));
+      });
+      given = null;
+      left({ form: set.form, called: set.called, todo: todo });
     }
 
     make.addEventListener('click', function () {
@@ -342,10 +468,11 @@
       var turn = edits, folder = where.replace(/[^/]*$/, ''), form;
       get(where.replace(/\{(.+)\}/, function (all, name) { return typed(name); }), 'json').then(function (f) {
         form = f;
+        if (several) return all(form);
         form.words.concat(form.front ? form.front.words : []).forEach(function (w) { [].concat(w.from || [], w.when ? w.when.box : [], w.lead ? w.lead.box : []).forEach(function (n) { uses[n] = true; }); });
         check(form);
         return Promise.all([lib(), get(folder + form.file, 'arrayBuffer'), form.front && get(folder + form.front.file, 'arrayBuffer')]);
-      }).then(function (got) { return build(got[0], form, got[1], got[2]); }).then(function (bytes) {
+      }).then(function (got) { return several ? got : build(got[0], form, got[1], got[2]); }).then(function (bytes) {
         if (turn !== edits) return; // something was changed while it was being made
         made = new File([bytes], form.saveAs, { type: 'application/pdf' });
         address = URL.createObjectURL(made);
@@ -355,11 +482,12 @@
         try { shares = !!(navigator.canShare && navigator.canShare({ files: [made] })); } catch (e) { shares = false; }
         share.hidden = !shares;
         save.hidden = shares;
-        left(form);
+        if (several) rest(form); else left(form);
         ready.hidden = false;
         ready.focus();
         if (window.gtag) gtag('event', 'form_made', { form: form.form });
       }).catch(function (e) {
+        given = null;
         if (e instanceof Fix) say(e.say, e.box);
         else say('We couldn’t make the file here. Your words are still in the boxes. You can open the blank form with the link below.');
       }).then(function () {
@@ -439,13 +567,14 @@
     });
     [].forEach.call(root.querySelectorAll('[data-word]'), function (el) { if (filled(el)) show(el); });
     [].forEach.call(root.querySelectorAll('[data-fill-when]'), function (el) {
-      el.getAttribute('data-fill-when').split('&').forEach(function (part) { uses[part.split('=')[0]] = true; });
+      el.getAttribute('data-fill-when').split('&').forEach(function (part) { part.split('=')[0].split('|').forEach(function (name) { uses[name] = true; }); });
     });
     answer();
     offerPeople();
+    if (several) { brought(); window.addEventListener('nl-all-forms', brought); }
     root.hidden = false;
   }
 
   if (!window.Promise || !window.fetch || !window.File) return; // the blank form's link stays
-  [].forEach.call(document.querySelectorAll('[data-fill]'), setUp);
+  [].forEach.call(document.querySelectorAll('[data-fill], [data-fill-all]'), setUp);
 })();

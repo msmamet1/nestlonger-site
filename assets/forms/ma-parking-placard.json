@@ -6,6 +6,7 @@
   "source": "https://www.mass.gov/doc/application-for-disabled-parking/download",
   "read": "2026-12-27",
   "called": "the parking placard form",
+  "others": {"all-first": "{pk-first}", "all-middle": "{pk-middle}", "all-last": "{pk-last}", "all-born": "{pk-born}", "all-address": "{pk-street}, {pk-city}, {pk-state} {pk-zip}", "all-phone": "{pk-phone}"},
   "todo": [
     {"title": "Sign page one of the parking placard form", "detail": "Your parent signs and dates it, and adds their Social Security number, gender and email by pen."},
     {"title": "Take page two of the placard form to the doctor", "detail": "The doctor fills in the rest of that page and signs it."},

@@ -6,6 +6,7 @@
   "source": "https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms1696.pdf",
   "read": "2026-12-27",
   "called": "Medicare’s representative form",
+  "others": {"all-first": "{med-first}", "all-middle": "{med-middle}", "all-last": "{med-last}", "all-address": "{med-address}", "all-phone": "{med-phone}", "all-h-first+all-h-last": "{med-helper}", "all-h-address": "{med-helper-address}", "all-h-phone": "{med-helper-phone}"},
   "todo": [
     {"title": "Both sign Medicare’s representative form", "detail": "Your parent adds their Medicare number and signs Section 1. The helper signs Section 2."},
     {"title": "Send in Medicare’s representative form", "detail": "Original Medicare: the address on the Medicare Summary Notice. A Medicare Advantage or drug plan: ask its member services."}

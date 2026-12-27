@@ -783,6 +783,50 @@
         </ol>
         <p class="nl-post-note">By the Central Massachusetts Partnership to Improve Care at the End of Life, two pages, dated 12/03. Read December 23, 2026.</p>
       </div>
+      <div class="nl-rows">
+      <details class="nl-row" id="all-forms">
+        <summary><span><h3 class="nl-row-q">Need more than the proxy? Type it all once</h3> <span class="nl-row-line">Up to six forms in one file, with a list of who signs what</span></span></summary>
+        <div class="nl-row-a">
+        <div class="nl-fill" data-fill-all="assets/all-forms.json" data-fill-people="all-h-first+all-h-last,all-h-phone" role="group" aria-label="Several forms from one set of answers" hidden>
+          <p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
+          <h4 class="nl-row-h">What do you need to do?</h4>
+          <label class="nl-check"><input type="checkbox" id="all-proxy" data-word="all-proxy"><span>Make medical decisions if they can’t</span></label><label class="nl-check"><input type="checkbox" id="all-medicare" data-word="all-medicare"><span>Talk to Medicare</span></label><label class="nl-check"><input type="checkbox" id="all-masshealth" data-word="all-masshealth"><span>Talk to MassHealth</span></label><label class="nl-check"><input type="checkbox" id="all-va" data-word="all-va"><span>Talk to the VA, for a veteran</span></label><label class="nl-check"><input type="checkbox" id="all-tax" data-word="all-tax"><span>Deal with state taxes</span></label><label class="nl-check"><input type="checkbox" id="all-placard" data-word="all-placard"><span>Park closer, with a placard</span></label>
+          <div class="nl-field"><label class="nl-label" for="all-sign">Can your parent sign?</label><select class="nl-select" id="all-sign" data-word="all-sign" autocomplete="off"><option value="">Choose one</option><option value="yes">Yes</option><option value="papers">No, but I have legal papers</option><option value="nobody">No, nobody has legal papers</option></select></div>
+          <p class="nl-fill-note" data-fill-when="all-sign=papers,nobody" hidden><strong>Only the MassHealth form has a way for that.</strong> For the others, ask each office what it accepts.</p>
+          <p class="nl-fill-note" data-fill-when="all-masshealth=yes&amp;all-sign=nobody" hidden>On the MassHealth form, you sign that nobody else can act for them. <a href="guides/masshealth-for-seniors/">Read what you’d be signing</a> first.</p>
+          <div class="nl-field" data-fill-when="all-masshealth=yes" hidden><label class="nl-label" for="all-stage">Where are they with MassHealth?</label><select class="nl-select" id="all-stage" data-word="all-stage" autocomplete="off"><option value="">Choose one</option><option value="applying">Applying now, at 65 or older</option><option value="has">They already have it</option></select></div>
+          <h4 class="nl-row-h">Your parent</h4>
+          <div class="nl-fill-two nl-fill-name"><div class="nl-field"><label class="nl-label" for="all-first">First name</label><input class="nl-input" id="all-first" data-word="all-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="all-middle">Middle</label><input class="nl-input" id="all-middle" data-word="all-middle" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="all-last">Last name</label><input class="nl-input" id="all-last" data-word="all-last" type="text" autocomplete="off"></div></div>
+          <div class="nl-field" data-fill-when="all-proxy|all-medicare|all-va|all-tax|all-placard=yes" hidden><label class="nl-label" for="all-address">Their street, city, state and ZIP</label><input class="nl-input" id="all-address" data-word="all-address" type="text" autocomplete="off" placeholder="48 Oak Road, Quincy, MA 02169"></div>
+          <div class="nl-fill-two"><div class="nl-field" data-fill-when="all-medicare|all-masshealth|all-placard=yes" hidden><label class="nl-label" for="all-born">Their date of birth</label><input class="nl-input" id="all-born" data-word="all-born" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/1942"></div><div class="nl-field" data-fill-when="all-medicare|all-tax|all-placard=yes" hidden><label class="nl-label" for="all-phone">Their phone</label><input class="nl-input" id="all-phone" data-word="all-phone" type="tel" autocomplete="off"></div></div>
+          <div class="nl-field" data-fill-when="all-proxy=yes" hidden><label class="nl-label" for="all-county">Their county</label><select class="nl-select" id="all-county" data-word="all-county" autocomplete="off"><option value="">Choose one</option><option>Barnstable</option><option>Berkshire</option><option>Bristol</option><option>Dukes</option><option>Essex</option><option>Franklin</option><option>Hampden</option><option>Hampshire</option><option>Middlesex</option><option>Nantucket</option><option>Norfolk</option><option>Plymouth</option><option>Suffolk</option><option>Worcester</option></select></div>
+          <div data-fill-when="all-proxy|all-medicare|all-masshealth|all-va|all-tax=yes" hidden>
+            <h4 class="nl-row-h">You, or whoever helps</h4>
+            <div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="all-h-first">First name</label><input class="nl-input" id="all-h-first" data-word="all-h-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="all-h-last">Last name</label><input class="nl-input" id="all-h-last" data-word="all-h-last" type="text" autocomplete="off"></div></div>
+            <div class="nl-field"><label class="nl-label" for="all-h-address">Street, city, state and ZIP</label><input class="nl-input" id="all-h-address" data-word="all-h-address" type="text" autocomplete="off" placeholder="48 Oak Road, Quincy, MA 02169"></div>
+            <div class="nl-field" data-fill-when="all-proxy|all-masshealth|all-tax=yes" hidden><label class="nl-label" for="all-h-phone">Phone</label><input class="nl-input" id="all-h-phone" data-word="all-h-phone" type="tel" autocomplete="off"></div>
+          </div>
+          <div data-fill-when="all-proxy=yes" hidden>
+            <div class="nl-fill-more"><button type="button" class="nl-link-btn" data-fill-more="all-part-second" aria-expanded="false" aria-controls="all-part-second">Add a second person for the proxy</button></div>
+            <div class="nl-fill-part" id="all-part-second" data-fill-part hidden><div class="nl-field"><label class="nl-label" for="all-second">Second person’s full name</label><input class="nl-input" id="all-second" data-word="all-second" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="all-second-address">Their street, city, state and ZIP</label><input class="nl-input" id="all-second-address" data-word="all-second-address" type="text" autocomplete="off" placeholder="48 Oak Road, Quincy, MA 02169"></div><div class="nl-field"><label class="nl-label" for="all-second-phone">Their phone</label><input class="nl-input" id="all-second-phone" data-word="all-second-phone" type="tel" autocomplete="off"></div></div>
+          </div>
+          <button type="button" class="nl-btn nl-btn-primary" data-fill-make>Make the forms (PDF)</button>
+          <p class="nl-start-err" role="alert"></p>
+          <div class="nl-fill-ready" data-fill-ready tabindex="-1" role="region" aria-labelledby="all-ready-h" hidden>
+            <h4 class="nl-row-h" id="all-ready-h">Your forms are ready</h4>
+            <div class="nl-send-row"><a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a><button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button><a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a></div>
+            <ol>
+              <li><strong>Print every page.</strong> Page one lists who signs what, in order.</li>
+              <li><strong>Read each form with your parent.</strong> Some leave a choice for a pen, like how much to share.</li>
+              <li><strong>Send each one</strong> to the address on page one.</li>
+            </ol>
+            <p>This isn’t legal advice. We put your words on each agency’s own form. We don’t check them.</p>
+          </div>
+        </div>
+        <p class="nl-post-note">The other blank forms: <a href="https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms10106.pdf">Medicare</a>, <a href="https://www.mass.gov/doc/authorized-representative-designation-form-1/download">MassHealth</a>, <a href="https://www.vba.va.gov/pubs/forms/VBA-21-0845-ARE.pdf">VA</a>, <a href="https://www.mass.gov/doc/form-m-2848-power-of-attorney-and-declaration-of-representative/download">state taxes</a>, <a href="https://www.mass.gov/doc/application-for-disabled-parking/download">placard</a>. Read December 27, 2026.</p>
+        </div>
+      </details>
+      </div>
       <aside class="nl-post-cta nl-plan-start" data-plan="mid" data-src="paperwork" aria-label="Free plan">
         <div class="nl-post-cta-h">Who are you asking about?</div>
         <div class="nl-start-tiles">
@@ -1314,7 +1358,7 @@
   <section class="nl-section">
     <div class="nl-section-inner">
       <!-- nl-next-step -->
-      <div class="nl-next-step" data-plan="end" data-family-todo="Get the health care proxy and power of attorney signed" data-phase="now" data-pro="elder law attorney" data-from="paperwork" data-name="the paperwork page">
+      <div class="nl-next-step" data-plan="end" data-family-todo="Get the health care proxy and power of attorney signed" data-phase="now" data-pro="elder law attorney" data-from="paperwork" data-name="the paperwork page" data-href="/paperwork.html#all-forms">
         <a class="nl-btn nl-btn-primary" href="start/?src=paperwork">Get a free plan</a>
       </div>
       <script src="assets/family-add.js?v=34dfbec2cf" defer></script>
@@ -1503,7 +1547,7 @@
     })();
   </script>
   <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);for(var p=d,n=0;p;p=p.parentElement)if(p.tagName==="DETAILS"&&!p.open){p.open=true;n=1;}if(n)d.scrollIntoView();}o();window.addEventListener("hashchange",o);})();</script>
-  <script defer src="assets/fill-form.js?v=087bcefe30"></script>
+  <script defer src="assets/fill-form.js?v=f677b54d9d"></script>
   <script defer src="assets/keep-typing.js?v=f079c3bbad"></script>
   <script id="nl-menu">
     // Menu and footer groups (tools/sync-shared-links.py).

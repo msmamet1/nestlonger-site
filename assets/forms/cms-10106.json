@@ -6,6 +6,7 @@
   "source": "https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms10106.pdf",
   "read": "2026-12-27",
   "called": "Medicare’s permission form",
+  "others": {"all-first": "{med-first}", "all-middle": "{med-middle}", "all-last": "{med-last}", "all-born": "{med-born}", "all-address": "{med-address}", "all-phone": "{med-phone}", "all-h-first+all-h-last": "{med-helper}", "all-h-address": "{med-helper-address}"},
   "todo": [
     {"title": "Finish and sign Medicare’s permission form", "detail": "Your parent adds their Medicare number, why they agree, how much to share and for how long, then signs and dates it."},
     {"title": "Mail Medicare’s permission form", "detail": "1-800-MEDICARE Written Authorization Dept., PO Box 1270, Lawrence, KS 66044."}

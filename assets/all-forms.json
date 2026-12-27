@@ -1,0 +1,25 @@
+{
+  "about": "Several agency forms from one set of boxes; assets/fill-form.js says how to read it. Each form's own file in forms/ says where its words go and what is left to do.",
+  "form": "all-forms",
+  "saveAs": "forms-to-sign.pdf",
+  "called": "your forms",
+  "title": "Sign these, in this order",
+  "lede": "Print every page. What you typed is on the forms. What is listed here is left for a pen.",
+  "foot": "Made with what you typed at www.nestlonger.com/paperwork.html on the agencies’ own forms. We don’t check the words. This isn’t legal advice.",
+  "none": "Tick at least one thing first.",
+  "unsigned": "We can make this one only when your parent can sign. Untick it, and ask that office what it accepts.",
+  "need": [
+    {"box": "all-sign", "say": "Choose who can sign."},
+    {"box": "all-first", "say": "Type your parent’s first name."},
+    {"box": "all-last", "say": "Type your parent’s last name."},
+    {"box": "all-stage", "say": "Choose where your parent is with MassHealth.", "when": {"box": "all-masshealth", "is": ["yes"]}}
+  ],
+  "forms": [
+    {"form": "ma-health-care-proxy", "box": "all-proxy", "when": {"box": "all-sign", "is": ["yes"]}, "name": "Massachusetts health care proxy", "pen": "Your parent can add limits on page one, if they want any.", "answers": {"parent": {"from": ["all-first", "all-middle", "all-last"]}, "home": {"from": "all-address", "as": "street-town"}, "county": {"from": "all-county"}, "agent": {"from": ["all-h-first", "all-h-last"]}, "agent-phone": {"from": "all-h-phone"}, "agent-street": {"from": "all-h-address", "as": "street"}, "agent-city": {"from": "all-h-address", "as": "city-line"}, "second": {"from": "all-second"}, "second-phone": {"from": "all-second-phone"}, "second-street": {"from": "all-second-address", "as": "street"}, "second-city": {"from": "all-second-address", "as": "city-line"}}},
+    {"form": "cms-10106", "box": "all-medicare", "when": {"box": "all-sign", "is": ["yes"]}, "name": "Medicare, form CMS-10106: Medicare may talk to you", "answers": {"med-first": {"from": "all-first"}, "med-middle": {"from": "all-middle"}, "med-last": {"from": "all-last"}, "med-born": {"from": "all-born"}, "med-address": {"from": "all-address"}, "med-phone": {"from": "all-phone"}, "med-helper": {"from": ["all-h-first", "all-h-last"]}, "med-helper-address": {"from": "all-h-address"}}},
+    {"form": "masshealth-ard", "box": "all-masshealth", "name": "MassHealth, Authorized Representative Designation: you act for your parent", "answers": {"sign": {"from": "all-sign"}, "stage": {"from": "all-stage"}, "parent": {"from": ["all-first", "all-middle", "all-last"]}, "born": {"from": "all-born"}, "helper": {"from": ["all-h-first", "all-h-last"]}, "helper-phone": {"from": "all-h-phone"}, "helper-address": {"from": "all-h-address"}}},
+    {"form": "va-21-0845", "box": "all-va", "when": {"box": "all-sign", "is": ["yes"]}, "name": "VA Form 21-0845: the VA may talk to you", "answers": {"vet-first": {"from": "all-first"}, "vet-last": {"from": "all-last"}, "vet-middle": {"from": "all-middle", "as": "first-letter"}, "vet-address": {"from": "all-address"}, "helper-first": {"from": "all-h-first"}, "helper-last": {"from": "all-h-last"}, "helper-address": {"from": "all-h-address"}}},
+    {"form": "ma-m-2848", "box": "all-tax", "when": {"box": "all-sign", "is": ["yes"]}, "name": "Massachusetts Form M-2848: you deal with the state tax office", "pen": "Add which taxes and which years, by pen, on page one.", "answers": {"tx-parent": {"from": ["all-first", "all-middle", "all-last"]}, "tx-street": {"from": "all-address", "as": "street"}, "tx-city": {"from": "all-address", "as": "city"}, "tx-state": {"from": "all-address", "as": "state"}, "tx-zip": {"from": "all-address", "as": "zip"}, "tx-phone": {"from": "all-phone"}, "tx-helper": {"from": ["all-h-first", "all-h-last"]}, "tx-h-address": {"from": "all-h-address"}, "tx-h-phone": {"from": "all-h-phone"}}},
+    {"form": "ma-parking-placard", "box": "all-placard", "when": {"box": "all-sign", "is": ["yes"]}, "name": "RMV parking placard application", "pen": "Mark the choices on page one by pen: the kind of phone, and the same mailing address or another. Add a license or ID number if they have one.", "answers": {"pk-first": {"from": "all-first"}, "pk-middle": {"from": "all-middle"}, "pk-last": {"from": "all-last"}, "pk-born": {"from": "all-born", "as": "date"}, "pk-street": {"from": "all-address", "as": "street"}, "pk-city": {"from": "all-address", "as": "city"}, "pk-state": {"from": "all-address", "as": "state"}, "pk-zip": {"from": "all-address", "as": "zip"}, "pk-phone": {"from": "all-phone"}, "pk-type": {"text": "Placard"}}}
+  ]
+}

@@ -6,6 +6,7 @@
   "source": "https://www.mass.gov/doc/form-m-2848-power-of-attorney-and-declaration-of-representative/download",
   "read": "2026-12-27",
   "called": "the state tax power of attorney form",
+  "others": {"all-first+all-last": "{tx-parent}", "all-address": "{tx-street}, {tx-city}, {tx-state} {tx-zip}", "all-phone": "{tx-phone}", "all-h-first+all-h-last": "{tx-helper}", "all-h-address": "{tx-h-address}", "all-h-phone": "{tx-h-phone}"},
   "todo": [
     {"title": "Finish and sign the state tax power of attorney form", "detail": "Your parent adds their Social Security number and any earlier power of attorney to keep, then signs and dates page one."},
     {"title": "The helper signs Part 2 of the state tax form", "detail": "Page two."},

@@ -6,6 +6,7 @@
   "source": "https://www.mass.gov/doc/authorized-representative-designation-form-1/download",
   "read": "2026-12-27",
   "called": "the MassHealth helper form",
+  "others": {"all-sign": "{sign}", "all-stage": "{stage}", "all-first+all-last": "{parent}", "all-born": "{born}", "all-h-first+all-h-last": "{helper}", "all-h-phone": "{helper-phone}", "all-h-address": "{helper-address}"},
   "todo": [
     {"title": "Finish and sign the MassHealth helper form", "detail": "Add your parent’s MassHealth number, or the last four digits of their Social Security number, by pen. Your parent signs Part A of Section 1. The helper signs Part B1.", "when": {"box": "sign", "is": ["yes"]}},
     {"title": "Finish and sign the MassHealth helper form", "detail": "Add your parent’s MassHealth number, or the last four digits of their Social Security number, by pen. The helper signs Section 2.", "when": {"box": "sign", "is": ["nobody"]}},

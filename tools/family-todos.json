@@ -34,7 +34,7 @@
     "bathroom-safety.html": {"name": "the bathroom safety page", "title": "Check the bathroom", "phase": "now", "pro": "handyman", "href": "/bathroom-check/"},
     "stairlifts-ramps.html": {"name": "the stair lifts and ramps page", "title": "Decide what happens with the stairs", "phase": "next", "pro": "contractor"},
     "in-home-care.html": {"name": "the in-home care page", "title": "Know who you would call for help at home", "phase": "next", "pro": "home care agency"},
-    "paperwork.html": {"name": "the paperwork page", "title": "Get the health care proxy and power of attorney signed", "phase": "now", "pro": "elder law attorney"},
+    "paperwork.html": {"name": "the paperwork page", "title": "Get the health care proxy and power of attorney signed", "phase": "now", "pro": "elder law attorney", "href": "/paperwork.html#all-forms"},
     "paying-for-it.html": {"name": "the paying for it page", "title": "See which programs to ask about", "phase": "next", "pro": "benefits specialist", "href": "/benefits-check/"},
     "aging-in-place-modifications/index.html": {"name": "the home changes page", "title": "Plan for living on one floor", "phase": "later", "pro": "contractor"},
     "contractors/index.html": {"name": "the contractors page", "title": "Check a contractor before we hire one", "phase": "now", "pro": "contractor", "part": "The home", "line": "Look up the license and complaints before you sign or pay."}
