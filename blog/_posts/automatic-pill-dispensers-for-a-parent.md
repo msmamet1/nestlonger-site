@@ -90,7 +90,7 @@ faq:
     a: "No. These machines are for solid pills. Hero says it does not work with half pills, gummies, dissolvable or sticky pills, liquids, or anything refrigerated. Ask the pharmacist which of your parent’s medicines can leave the bottle before you load any machine."
 ---
 
-If you don’t live with your parent, buy a dispenser that contacts you when a dose is missed. We would start with the [MedReady MR-357](https://medreadyinc.net/products/medication-dispensers/monitored-medication-dispensers/medready-mr-357/): $297, plus $16 a month for the alerts, and no Wi-Fi needed. If you live together, a $149 locked model may do.
+If you don’t live with your parent, buy a dispenser that contacts you when a dose is missed. We would start with the [MedReady MR-357](https://medreadyinc.net/products/medication-dispensers/monitored-medication-dispensers/medready-mr-357/): $297, plus $16 a month for the alerts, and no Wi-Fi needed. If you live together, a [$149 locked model](https://medreadyinc.net/products/medication-dispensers/non-monitored-medication-dispensers/medready-1700/) may do.
 
 <aside class="nl-inshort" markdown="1">
 <p class="nl-inshort-h">In short</p>
