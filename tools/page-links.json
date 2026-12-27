@@ -35,8 +35,8 @@
    "line": "Paying for some of this yourself? Check [whether you can claim your parent] on your taxes."},
   {"page": "guides/assisted-living-cost-massachusetts/", "section": "equal", "to": "guides/claiming-a-parent-as-a-dependent/",
    "line": "If the family is paying part of the bill, work out [whether one of you can claim your parent]."},
-  {"page": "blog/power-of-attorney-massachusetts-parent.html", "section": "bank", "to": "guides/help-paying-a-parents-bills/",
-   "line": "If it’s only the bills, start smaller: [three kinds of help, in the order to try them]."},
+  {"page": "blog/power-of-attorney-massachusetts-parent.html", "section": "bank", "to": "guides/help-paying-a-parents-bills/#bank",
+   "line": "If it’s only the bills, start smaller: [four ways to help at the bank]."},
   {"page": "guides/medication-list/", "section": "where", "to": "guides/help-paying-a-parents-bills/",
    "line": "Finding unopened mail beside the pills? Here is [how to help a parent keep up with the bills]."},
   {"page": "guides/property-tax-help-older-homeowners/", "section": "deferral-sum", "to": "guides/reverse-mortgage-massachusetts/",
@@ -225,6 +225,9 @@
    "line": "Did your parent stop working, and is the Medicare premium still high? Read about [asking for a lower one]."},
   {"page": "guides/massachusetts-estate-tax/", "section": "call", "to": "guides/writing-an-obituary/",
    "line": "If the paper is waiting for words, here is [a form that drafts the obituary]."},
-  {"page": "guides/dementia-care-at-home/", "section": "day", "to": "guides/what-to-say-to-a-parent-with-dementia/", "line": "When evenings are the hard part, see [what to do at the hard hour, and what to say]."}
+  {"page": "guides/dementia-care-at-home/", "section": "day", "to": "guides/what-to-say-to-a-parent-with-dementia/", "line": "When evenings are the hard part, see [what to do at the hard hour, and what to say]."},
+  {"page": "guides/coming-home-from-the-hospital/", "section": "day-before", "to": "paying-for-it.html#faq-what-if-my-parents-home-insurance-wont-be-renewed", "line": "House empty for a while? [Call the insurance company before 60 days]."},
+  {"page": "guides/finding-a-nursing-home-massachusetts/", "section": "bring", "to": "paying-for-it.html#faq-what-if-my-parents-home-insurance-wont-be-renewed", "line": "House empty for a while? [Call the insurance company before 60 days]."},
+  {"page": "guides/dementia-care-at-home/", "section": "house", "to": "in-home-care.html#faq-there-are-guns-in-the-house-and-my-parent-has-dementia", "line": "Guns in the house? [Call the police before you touch one]."}
  ]
 }

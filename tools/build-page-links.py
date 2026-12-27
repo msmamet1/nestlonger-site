@@ -3,7 +3,8 @@
 
 The sentences are in tools/page-links.json, one entry each: the page, the id of the section
 the line ends, the page it links, and the sentence with the words to link in [square brackets].
-Addresses are the ones in tools/topics.json ("guides/medication-list/", "grab-bars.html").
+Addresses are the ones in tools/topics.json ("guides/medication-list/", "grab-bars.html"),
+and "#id" after one sends the reader to that part of the page.
 
 The line is the section's last paragraph. A plan box that ends the section stays below it.
 Each line sits between two marks, so a second run changes no byte, and nobody edits one by hand.
@@ -145,7 +146,7 @@ def build(address, entries):
     there = linked(address, raw)
     new = raw
     for entry in entries:
-        target, where = topics.file_of(entry["to"]), f"section {entry['section']}"
+        target, where = topics.file_of(entry["to"].partition("#")[0]), f"section {entry['section']}"
         if len(WORDS.findall(entry["line"])) != 1:
             wrong.append(f"{where}: the sentence needs one [link]")
         if not target.exists():
@@ -153,7 +154,7 @@ def build(address, entries):
             continue
         if target == path:
             wrong.append(f"{where}: it links its own page")
-        elif target.resolve() in there:
+        elif target.resolve() in there and "#" not in entry["to"]:
             wrong.append(f"{where}: the page already links {entry['to']} in its text")
         with_line = write_line(address, entry, new)
         if with_line is None:
@@ -182,7 +183,7 @@ def thin():
 
 def waiting():
     """The guides and posts not out yet that no line in the list links, so none would show on their first day."""
-    lined = {entry["to"] for entry in json.loads(MAP.read_text(encoding="utf-8"))["lines"]}
+    lined = {entry["to"].partition("#")[0] for entry in json.loads(MAP.read_text(encoding="utf-8"))["lines"]}
     out = []
     for path in sorted([*ROOT.glob("guides/*/index.html"), *ROOT.glob("blog/*.html")]):
         address = topics.address_of(path.relative_to(ROOT).as_posix())
