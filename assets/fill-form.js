@@ -23,6 +23,8 @@
 // of one long line. "since" is the first year a date may have, and "old" what to say before it. "front" is a second PDF, such as a fax cover sheet, with its own "words"; its
 // pages go first in the same file.
 //
+// "pages" keeps only those pages of a file that has no boxes of its own, such as [1].
+//
 // "todo" is what is left to do once the file is made: a title, a line of detail, "when", and "due", the
 // id of the element whose data-due holds a day. A button in the ready part hands them to the family
 // page (assets/family-add.js, loaded on the page too). They are our words, the same for everyone.
@@ -266,6 +268,14 @@
 
     function build(L, form, blank, cover) {
       return written(L, blank, form.words, form.hide).then(function (doc) {
+        if (form.pages) { // these pages alone, in a file of their own
+          return L.PDFDocument.create().then(function (own) {
+            return own.copyPages(doc, form.pages.map(function (n) { return n - 1; })).then(function (pages) {
+              pages.forEach(function (page) { own.addPage(page); });
+              return own.save();
+            });
+          });
+        }
         if (!cover) return doc.save();
         return written(L, cover, form.front.words).then(function (first) {
           // Boxes can't move between files, so what was filled in is drawn on the page itself.

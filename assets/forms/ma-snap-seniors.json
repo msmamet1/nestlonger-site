@@ -1,0 +1,30 @@
+{
+  "about": "Where each box's words go on page one; va-10-0103.json says how to read it. The file has no boxes of its own. \"pages\" keeps page one alone: DTA takes an application that has a name, an address if any, and a signature. The homeless question, the kind of housing, the signature and the date are left for a pen.",
+  "form": "ma-snap-seniors",
+  "file": "ma-snap-seniors.pdf",
+  "saveAs": "snap-application-page-one.pdf",
+  "source": "https://www.mass.gov/doc/snap-application-for-seniors-snap-app-seniors/download",
+  "read": "2026-12-27",
+  "pages": [1],
+  "called": "the SNAP application",
+  "todo": [
+    {"title": "Finish and sign page one of the SNAP application", "detail": "Read all 23 pages with your parent first. They mark the two housing questions, then sign and date it, by pen."},
+    {"title": "Send in page one of the SNAP application", "detail": "Fax 617-887-8765, or mail to DTA Document Processing Center, P.O. Box 4406, Taunton, MA 02780-0420. DTAConnect and a local DTA office take it too."},
+    {"title": "Call DTA for the SNAP interview", "detail": "1-833-712-8027, Monday to Friday, 8:15 AM to 4:45 PM."}
+  ],
+  "need": [
+    {"box": "sn-first", "say": "Type your parent’s first name."},
+    {"box": "sn-last", "say": "Type your parent’s last name."}
+  ],
+  "differ": [],
+  "words": [
+    {"from": "sn-last", "page": 1, "x": 46, "y": 445, "width": 168, "small": 6.5},
+    {"from": "sn-first", "page": 1, "x": 220, "y": 445, "width": 152, "small": 6.5},
+    {"from": "sn-middle", "page": 1, "x": 379, "y": 445, "width": 192, "small": 6.5},
+    {"from": "sn-home", "page": 1, "x": 46, "y": 405, "width": 322},
+    {"from": "sn-home-city", "page": 1, "x": 379, "y": 405, "width": 192},
+    {"from": "sn-mail", "page": 1, "x": 46, "y": 365, "width": 322},
+    {"from": "sn-mail-city", "page": 1, "x": 379, "y": 365, "width": 192},
+    {"from": "sn-phone", "page": 1, "x": 46, "y": 325, "width": 322}
+  ]
+}
