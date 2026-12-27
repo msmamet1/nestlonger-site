@@ -113,13 +113,11 @@ Chapter 143 of the General Laws runs the state's elevator system. [Section 62](h
   <figcaption>The state elevator rules apply to a wheelchair lift or home elevator in a house, not to a stair lift. Source: Massachusetts General Laws chapter 143, sections 62, 64, 65, 71B and 71E, malegislature.gov, retrieved 2026-12-01.</figcaption>
 </figure>
 
-Two things follow for your parent's house.
+**For a stair lift,** chapter 143's approval, licensing and inspection steps do not apply. Ask your parent's town building department whether it wants a local permit, and treat the job as any other home improvement contract.
 
-For a stair lift, chapter 143's approval, licensing and inspection steps do not apply. Ask your parent's town building department whether it wants a local permit, and treat the job as any other home improvement contract.
+**For a wheelchair lift or home elevator,** the paperwork starts before the work. Section 62 says plans are filed "by the owner of the premises where such elevator is to be installed or altered, or by the manufacturer", and nothing is installed until the state issues a certificate of approval. Ask the installer who files, and do not schedule the install until the approval is in hand.
 
-For a wheelchair lift or home elevator, the paperwork starts before the work. Section 62 says plans are filed "by the owner of the premises where such elevator is to be installed or altered, or by the manufacturer", and nothing is installed until the state issues a certificate of approval. Ask the installer who files, and do not schedule the install until the approval is in hand.
-
-One gray zone is worth asking about in writing. Some quotes are for a platform that carries a wheelchair along the stairs on a rail. Chapter 143 does not name that equipment. Ask the installer whether the state treats it as a wheelchair lift, which needs approval, or a stair lift, which does not, and ask them to put the answer in the contract.
+**For a platform that carries a wheelchair along the stairs on a rail,** ask in writing. Chapter 143 does not name it. Have the contract say whether the state treats it as a wheelchair lift, which needs approval, or a stair lift, which does not.
 
 ## A home stair lift needs no state inspection {#steps}
 
@@ -202,12 +200,14 @@ The contract question is not optional in Massachusetts. [Chapter 142A, section 2
 
 If the chair is empty, go down this list. It comes from [a stair lift maker's own service page](https://harmar.com/blog/what-should-i-do-if-my-stairlift-needs-servicing), so your manual wins where it differs.
 
-1. Is it switched on? Look for a power switch or a key.
-2. Does the outlet work? Plug in a lamp. If the breaker tripped, reset it once, not twice.
-3. Is the seat turned all the way and locked?
-4. Is anything on the rail, the steps or the footrest? A shoe is enough to stop it.
-5. Is it parked where it charges? Some lifts charge only at the ends of the rail.
-6. Does the button on the chair work when the remote doesn't? Change the remote's battery.
+<ol class="nl-checklist">
+  <li><label><input type="checkbox"> <span>Is it switched on? Look for a power switch or a key.</span></label></li>
+  <li><label><input type="checkbox"> <span>Does the outlet work? Plug in a lamp. If the breaker tripped, reset it once, not twice.</span></label></li>
+  <li><label><input type="checkbox"> <span>Is the seat turned all the way and locked?</span></label></li>
+  <li><label><input type="checkbox"> <span>Is anything on the rail, the steps or the footrest? A shoe is enough to stop it.</span></label></li>
+  <li><label><input type="checkbox"> <span>Is it parked where it charges? Some lifts charge only at the ends of the rail.</span></label></li>
+  <li><label><input type="checkbox"> <span>Does the button on the chair work when the remote doesn't? Change the remote's battery.</span></label></li>
+</ol>
 
 **Stop and call the dealer** if it smells hot, sparks, grinds, jerks, got wet, or stops again after you've been through the list. Don't open a cover or change the batteries inside the chair.
 
@@ -219,6 +219,15 @@ Before you ring, write down the model and serial number, where on the stairs it 
 
 Each program decides who qualifies under its own rules for the current year. We list what each one says about stairs; we never promise that one will pay.
 
-The VA's Home Improvements and Structural Alterations benefit, HISA, provides [medically necessary improvements and structural alterations](https://www.prosthetics.va.gov/psas/HISA2.asp) to a veteran's or servicemember's primary residence. Its page lists [removable equipment "such as portable ramps; porch lifts, and stair glides"](https://www.prosthetics.va.gov/psas/HISA2.asp) among what HISA excludes. The [VA's own directive](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739), amended November 16, 2025 and read December 24, 2026, says stair glides "should be purchased using the Prosthetic Service's specific purpose funds and not HISA." Ask the prosthetics office at the VA medical center about that route. The lifetime amounts are [$6,800 or $2,000](https://www.prosthetics.va.gov/psas/HISA2.asp), depending on the disability, and the application needs a prescription written or approved by a VA physician. Our [HISA guide](how-va-hisa-grant-covers-grab-bars-2026.html) walks through the application.
+<div class="nl-rows">
+<details class="nl-row">
+  <summary><span><span class="nl-row-q">VA HISA benefit</span> <span class="nl-row-line">For a stair lift, ask the VA about a different fund</span></span></summary>
+  <div class="nl-row-a"><p class="nl-row-p">The VA's Home Improvements and Structural Alterations benefit provides <a href="https://www.prosthetics.va.gov/psas/HISA2.asp">medically necessary improvements and structural alterations</a> to a veteran's or servicemember's primary residence. Its page lists <a href="https://www.prosthetics.va.gov/psas/HISA2.asp">removable equipment "such as portable ramps; porch lifts, and stair glides"</a> among what HISA excludes. The <a href="https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739">VA's own directive</a>, amended November 16, 2025 and read December 24, 2026, says stair glides "should be purchased using the Prosthetic Service's specific purpose funds and not HISA." Ask the prosthetics office at the VA medical center about that route.</p><p class="nl-row-p">The lifetime amounts are <a href="https://www.prosthetics.va.gov/psas/HISA2.asp">$6,800 or $2,000</a>, depending on the disability, and the application needs a prescription written or approved by a VA physician. Our <a href="how-va-hisa-grant-covers-grab-bars-2026.html">HISA guide</a> walks through the application.</p></div>
+</details>
+<details class="nl-row">
+  <summary><span><span class="nl-row-q">Home Modification Loan Program</span> <span class="nl-row-line">A state loan at 0% interest</span></span></summary>
+  <div class="nl-row-a"><p class="nl-row-p">CEDAC administers it, and names <a href="https://cedac.org/hmlp/">installing a "ramp, stair-lift, or walk-in shower"</a> among the projects applicants bring to it. Loans run <a href="https://cedac.org/hmlp/">up to $50,000 for property owners at 0% interest</a>, with no monthly payments, repaid when the property is sold or transferred. On the South Shore, CEDAC names NeighborWorks Housing Solutions as <a href="https://cedac.org/hmlp/">the regional provider for all communities in Southeastern Massachusetts</a>. That office decides whether your parent's household and project qualify.</p></div>
+</details>
+</div>
 
-The state's Home Modification Loan Program is administered by CEDAC, which names [installing a "ramp, stair-lift, or walk-in shower"](https://cedac.org/hmlp/) among the projects applicants bring to it. Loans run [up to $50,000 for property owners at 0% interest](https://cedac.org/hmlp/), with no monthly payments, repaid when the property is sold or transferred. On the South Shore, CEDAC names NeighborWorks Housing Solutions as [the regional provider for all communities in Southeastern Massachusetts](https://cedac.org/hmlp/). That office decides whether your parent's household and project qualify. For the other public programs a family checks before paying, see [paying for it](../paying-for-it.html).
+For the other public programs a family checks before paying, see [paying for it](../paying-for-it.html).

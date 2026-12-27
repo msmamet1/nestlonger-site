@@ -58,11 +58,16 @@ Home health is skilled nursing or therapy at home that a doctor orders and a nur
 
 ## By law, home care doesn't include home health {#difference}
 
-The clearest line between the two is in the 2026 home care law itself. [Chapter 180](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180) defines home care services as "supportive services provided to an individual in their residence to enable such individual to remain in their residence safely and comfortably". It then lists what it does not include: hospice, home health services from an agency licensed under chapter 111, section 51K, the MassHealth Personal Care Attendant program and MassHealth Adult Foster Care. Home health is not a bigger version of home care. It is a different service, run under a different law.
+The clearest line between the two is in the 2026 home care law itself. [Chapter 180](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180) defines home care services as "supportive services provided to an individual in their residence to enable such individual to remain in their residence safely and comfortably". It then lists what it does not include: hospice, home health services from an agency licensed under chapter 111, section 51K, the MassHealth Personal Care Attendant program and MassHealth Adult Foster Care. Home health is a different service, under a different law.
 
-[Chapter 111, section 51K](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter111/Section51K) is that other law. It defines home health services as skilled nursing or other therapeutic services at home "with supervision by a physician or registered nurse," and puts licensing with the Department of Public Health.
+[Chapter 111, section 51K](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter111/Section51K) defines home health services as skilled nursing or other therapeutic services at home "with supervision by a physician or registered nurse," and puts licensing with the Department of Public Health.
 
-So the first question for your family is not which agency, but which kind of help. If your parent needs a wound dressed, an injection, or physical therapy after a fall, that is home health, and it starts with a doctor's order. If your parent needs someone to help with a shower, make lunch and be there in the afternoon, that is home care, and your family can arrange it directly.
+So the first question is not which agency, but which kind of help:
+
+| Your parent needs | That is | It starts with |
+| --- | --- | --- |
+| A wound dressed, an injection, or physical therapy after a fall | Home health | A doctor's order |
+| Help with a shower, lunch made, someone there in the afternoon | Home care | Your family, directly |
 
 <form class="nl-quickcheck">
   <fieldset>
@@ -112,17 +117,39 @@ If nobody in the family can keep track of it all, [a care manager can](../guides
 
 ## What Medicare's home health rules ask for {#medicare}
 
-Medicare's home health benefit has conditions, and they are written in one federal rule, [42 CFR 409.42](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-409/subpart-E/section-409.42). Your parent must be confined to the home, and under the care of a physician or allowed practitioner who sets up the plan of care. They must need intermittent skilled nursing, physical therapy or speech-language pathology, as that practitioner certifies. They must also be under a written plan of care and served by a participating home health agency. Whether your parent meets them is the practitioner's and Medicare's call. What a family can do is ask the doctor's office, before discharge from a hospital stay, whether home health is being ordered and which agency will come.
+Medicare's home health benefit has conditions, in one federal rule, [42 CFR 409.42](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-409/subpart-E/section-409.42). Your parent must be confined to the home, and under the care of a physician or allowed practitioner who sets up the plan of care. They must need intermittent skilled nursing, physical therapy or speech-language pathology, as that practitioner certifies. They must also be under a written plan of care and served by a participating home health agency. Whether your parent meets them is the practitioner's and Medicare's call. What a family can do is ask the doctor's office, before discharge from a hospital stay, whether home health is being ordered and which agency will come.
 
-Those rules are also why a certified agency's aides are trained to a known standard. Under [42 CFR 484.80](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.80), a training program runs at least 75 hours, with at least 16 hours in a classroom before at least 16 hours of supervised practice. Every aide gets at least 12 hours of in-service training each year. When your parent has an aide but no skilled nursing or therapy, a registered nurse must visit in person every 60 days to check the aide's care.
+The rules give your family paperwork to use. Under [42 CFR 484.50](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.50) a certified agency must give written notice at the first evaluation visit and before care starts. Check that you have been given:
 
-And they give your family paperwork to hold the agency to. [42 CFR 484.50](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.50) says a certified agency must give written notice at the first evaluation visit and before care starts. It covers your parent's rights and the agency's transfer and discharge policies, with the administrator's name and phone number for complaints. Your parent also has the right to be told, orally and in writing, what payment to expect from Medicare, Medicaid or other federal programs, and what charges they may have to pay before care begins.
+<ul class="nl-checklist">
+  <li><label><input type="checkbox"> <span>your parent's rights, in writing</span></label></li>
+  <li><label><input type="checkbox"> <span>the agency's transfer and discharge policies</span></label></li>
+  <li><label><input type="checkbox"> <span>the administrator's name and phone number, for complaints</span></label></li>
+  <li><label><input type="checkbox"> <span>what payment to expect from Medicare, Medicaid or other federal programs, told to your parent orally and in writing</span></label></li>
+  <li><label><input type="checkbox"> <span>what charges your parent may have to pay, before care begins</span></label></li>
+</ul>
+
+<div class="nl-rows">
+<details class="nl-row">
+  <summary><span><span class="nl-row-q">How a certified agency's aides are trained</span> <span class="nl-row-line">75 hours, and a nurse who checks</span></span></summary>
+  <div class="nl-row-a"><p class="nl-row-p">Under <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.80">42 CFR 484.80</a>, a training program runs at least 75 hours, with at least 16 hours in a classroom before at least 16 hours of supervised practice. Every aide gets at least 12 hours of in-service training each year. When your parent has an aide but no skilled nursing or therapy, a registered nurse must visit in person every 60 days to check the aide's care.</p></div>
+</details>
+</div>
 
 ## The 2026 law makes home care agencies get licensed {#new-law}
 
 Before this law, the Governor's office said, the home care industry was [operating without a statewide licensing system](https://www.mass.gov/news/governor-healey-signs-bill-strengthening-safety-quality-and-oversight-of-home-care). [Chapter 180 of the Acts of 2026](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180) asks for a license from the Executive Office of Health and Human Services. Without one, no one may operate a home care agency, provide home care services, or use the words "home care" to describe its services. A license lasts [3 years](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180), and the office can fine an agency that fails to comply [up to $500 a day](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180).
 
-The regulations the law requires are where a family's protections will sit. The law says they must cover background checks on every worker, including Massachusetts criminal checks, out-of-state checks for places the worker lived or worked in the [previous 5 years](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180), and the nurse aide registry. They must cover a written service plan and contract for each client, with a description of services, any subcontracting, and "a written unit rate and total cost of services, inclusive of any additional fees or deposits". They must also cover workers' compensation and liability insurance, training that includes falls prevention and dementia care, and a written process for complaints. The state must also [publicly post a list of licensed home care agencies](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180).
+The regulations the law requires are where a family's protections will sit.
+
+<div class="nl-rows">
+<details class="nl-row">
+  <summary><span><span class="nl-row-q">What the rules must include</span> <span class="nl-row-line">Checks on workers, a written contract, insurance, training</span></span></summary>
+  <div class="nl-row-a"><ul class="nl-row-list"><li><strong>Background checks on every worker,</strong> including Massachusetts criminal checks, out-of-state checks for places the worker lived or worked in the <a href="https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180">previous 5 years</a>, and the nurse aide registry.</li><li><strong>A written service plan and contract</strong> for each client, with a description of services, any subcontracting, and "a written unit rate and total cost of services, inclusive of any additional fees or deposits".</li><li><strong>Insurance:</strong> workers' compensation and liability.</li><li><strong>Training</strong> that includes falls prevention and dementia care.</li><li><strong>A written process</strong> for complaints.</li></ul></div>
+</details>
+</div>
+
+The state must also [publicly post a list of licensed home care agencies](https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter180).
 
 Those requirements take hold through the regulations, on a timeline the law sets from its effective date:
 

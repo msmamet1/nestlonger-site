@@ -152,7 +152,7 @@ The VA’s public page is short. Its [policy directive](https://www.va.gov/vhapu
 
 **A stair lift is a separate request.** The directive says stair glides, porch lifts and portable ramps “should be purchased using the [Prosthetic Service’s specific purpose funds and not HISA](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739).” So a no from HISA is not the VA’s last word on a stair lift. Ask the doctor for a prosthetics request instead, and ask whether it leaves the HISA balance alone.
 
-**Ask about grab bars by name.** We found no mention of [grab bars](../grab-bars.html) on the VA’s HISA page, in the directive or on the form. A VA [guide for its clinicians](https://www.ruralhealth.va.gov/products/docs/Home-Assessment-Modifications-Guide-for-Providers-508c.pdf) does list them among the equipment to recommend. Ask the Prosthetics office which route they use. If your parent needs a shower too, ask for the bars to be written into the same prescription.
+**Ask about grab bars by name.** We found no mention of [grab bars](../grab-bars.html) on the VA’s HISA page, in the directive or on the form. A VA [guide for its clinicians](https://www.ruralhealth.va.gov/products/docs/Home-Assessment-Modifications-Guide-for-Providers-508c.pdf) does list them among the equipment to recommend. Ask the Prosthetics office which route they use. If your parent needs a shower too, ask for the bars in the same prescription.
 
 **A shower chair is not a HISA project either.** It falls under the VA’s rule for [household items and equipment](https://www.law.cornell.edu/cfr/text/38/17.3230), and needs its own request.
 
@@ -331,9 +331,16 @@ If the answer is no, the letter must [say why and how to appeal](https://www.law
 
 **Free help nearby.** State law puts a Veterans’ Service Officer [in every city and town](https://www.mass.gov/info-details/local-veterans-service-officers). [Find your parent’s](../who-helps/#faq-who-helps-a-veteran-parent-apply-for-benefits) and bring the rating letter.
 
-**The deposit does not match the [advance](#what-is-left).** The VA’s advance is [half of the approved amount](https://www.law.cornell.edu/cfr/text/38/17.3130), and it goes to the veteran, not the contractor. Under state law a home improvement contractor cannot require more than [a third of the price up front](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2), or the cost of special-order materials if that is more. Hold the rest until the work is done, and [check the registration](../contractors/) before you sign.
-
-**If HISA does not stretch far enough.** The state’s [Home Modification Loan Program](https://www.mass.gov/home-modification-loan-program-hmlp) lists bathrooms, ramps and stair lifts among its projects. It is a loan, up to [$50,000 at zero interest for property owners](https://www.cedac.org/hmlp/), repaid when the home is sold or transferred. Income limits apply.
+<div class="nl-rows">
+<details class="nl-row">
+  <summary><span><span class="nl-row-q">The deposit does not match the advance</span> <span class="nl-row-line">Half against a third, and who gets it</span></span></summary>
+  <div class="nl-row-a"><p class="nl-row-p">The VA’s <a href="#what-is-left">advance</a> is <a href="https://www.law.cornell.edu/cfr/text/38/17.3130">half of the approved amount</a>, and it goes to the veteran, not the contractor. Under state law a home improvement contractor cannot require more than <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">a third of the price up front</a>, or the cost of special-order materials if that is more. Hold the rest until the work is done, and <a href="../contractors/">check the registration</a> before you sign.</p></div>
+</details>
+<details class="nl-row">
+  <summary><span><span class="nl-row-q">If HISA does not stretch far enough</span> <span class="nl-row-line">The state’s loan, at zero interest</span></span></summary>
+  <div class="nl-row-a"><p class="nl-row-p">The state’s <a href="https://www.mass.gov/home-modification-loan-program-hmlp">Home Modification Loan Program</a> lists bathrooms, ramps and stair lifts among its projects. It is a loan, up to <a href="https://www.cedac.org/hmlp/">$50,000 at zero interest for property owners</a>, repaid when the home is sold or transferred. Income limits apply.</p></div>
+</details>
+</div>
 
 Say your father in Weymouth gets VA care and has a bad hip that is not service-connected, and no single rating of 50 percent. His limit in the rule is [$2,000](https://www.law.cornell.edu/cfr/text/38/17.3105). You ask his VA doctor for two things: a HISA prescription for a seated shower with grab bars, and a separate prosthetics request for a stair lift. You send the loan program the part of the shower bill HISA leaves.
 

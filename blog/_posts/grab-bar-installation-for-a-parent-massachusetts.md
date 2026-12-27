@@ -32,18 +32,19 @@ Those three numbers come from two documents: the federal accessibility standard 
 
 ## Use the federal grab bar spec as your checklist
 
-A published federal standard for how a grab bar should be installed is the [2010 ADA Standards for Accessible Design](https://www.ada.gov/law-and-regs/design-standards/2010-stds/). One thing to know first: those standards are written for <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/">"State and local government facilities, public accommodations, and commercial facilities"</a>, and the portion of a home <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/">"used exclusively as a residence is not covered"</a>. They do not govern your parent's bathroom. They are still useful, because they are a specific, public description of a correct installation that you can hand to anyone you hire and ask them to meet.
+Hand this list to anyone you hire and ask them to meet it. It comes from section 609 of the [2010 ADA Standards for Accessible Design](https://www.ada.gov/law-and-regs/design-standards/2010-stds/), a published federal standard for how a grab bar should be installed.
 
-The parts that matter for a home bathroom are in section 609:
+<ul class="nl-checklist">
+  <li><label><input type="checkbox"> <span><strong>Height.</strong> Horizontal bars go <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/">33 inches minimum and 36 inches maximum above the finish floor, measured to the top of the gripping surface</a> (section 609.4).</span></label></li>
+  <li><label><input type="checkbox"> <span><strong>Grip.</strong> A round bar has <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/">an outside diameter of 1 1/4 inches minimum and 2 inches maximum</a> (section 609.2.1).</span></label></li>
+  <li><label><input type="checkbox"> <span><strong>Gap.</strong> The space between the wall and the bar is <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/">1 1/2 inches</a> (section 609.3).</span></label></li>
+  <li><label><input type="checkbox"> <span><strong>Strength.</strong> Nothing in the assembly can fail when <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/">a vertical or horizontal force of 250 pounds (1112 N) is applied at any point on the grab bar, fastener, mounting device, or supporting structure</a> (section 609.8).</span></label></li>
+  <li><label><input type="checkbox"> <span><strong>Place.</strong> Beside a toilet, <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/">a side wall bar 42 inches long minimum, located 12 inches maximum from the rear wall</a> (section 604.5.1), plus one on the rear wall. In a tub or shower, sections 607.4 and 608.3 set out the walls that get bars.</span></label></li>
+</ul>
 
-- **Height.** Horizontal bars go <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/">33 inches minimum and 36 inches maximum above the finish floor, measured to the top of the gripping surface</a> (section 609.4).
-- **Grip.** A round bar has <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/">an outside diameter of 1 1/4 inches minimum and 2 inches maximum</a> (section 609.2.1).
-- **Gap.** The space between the wall and the bar is <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/">1 1/2 inches</a> (section 609.3).
-- **Strength.** Nothing in the assembly can fail when <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/">a vertical or horizontal force of 250 pounds (1112 N) is applied at any point on the grab bar, fastener, mounting device, or supporting structure</a> (section 609.8).
+The strength line is the one to hold an installer to. It names the fastener, the mounting device and the supporting structure, not just the bar. A sturdy bar screwed into drywall alone has not met it. So don't ask "what bar do you use". Ask "what will each bar be anchored into, and will the whole assembly take 250 pounds?"
 
-That last line is the one to hold an installer to. It names the fastener, the mounting device and the supporting structure, not just the bar. A sturdy bar screwed into drywall alone has not met it. So the question to ask is not "what bar do you use" but "what will each bar be anchored into, and will the whole assembly take 250 pounds."
-
-The same standard also says where bars go. Beside a toilet, it calls for <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/">a side wall bar 42 inches long minimum, located 12 inches maximum from the rear wall</a> (section 604.5.1), plus one on the rear wall. In a tub or shower, sections 607.4 and 608.3 set out the walls that get bars. A home bathroom does not have to match a public restroom, and your parent's own needs come first, but if an installer proposes a layout, ask how it compares to these.
+The standards do not govern your parent's bathroom. They are written for <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/">"State and local government facilities, public accommodations, and commercial facilities"</a>, and the portion of a home <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/">"used exclusively as a residence is not covered"</a>. They are still a clear, public description of a correct installation. Your parent's own needs come first. If an installer proposes a layout, ask how it compares.
 
 ## Ask five questions before anyone drills
 
@@ -59,23 +60,29 @@ The first three come from the federal spec. The last two come from state law.
 
 ## What Massachusetts law requires of the contract
 
-Massachusetts regulates home improvement work through chapter 142A of the General Laws. It applies to <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section1">"the reconstruction, alteration, renovation, repair, modernization, conversion, improvement, removal, or demolition"</a> of an existing owner-occupied home with one to four units. On its plain wording, adding grab bars to that kind of home is an alteration or improvement.
+A job over $1,000 on the home your parent owns and lives in needs a written contract ([chapter 142A, section 2](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2)). Among other things, it has to include these. Check for them before anyone signs:
 
-The statute is written around the owner. If your parent owns the home and lives in it, your parent is the owner it protects, so it makes sense for the contract to be between your parent and the contractor, even if you are the one arranging it.
+<ul class="nl-checklist">
+  <li><label><input type="checkbox"> <span>the contractor's registration number and the date the contract was signed</span></label></li>
+  <li><label><input type="checkbox"> <span>the date work is scheduled to begin and the date it is scheduled to be substantially complete</span></label></li>
+  <li><label><input type="checkbox"> <span><a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">"a detailed description of the work to be done and the materials to be used"</a></span></label></li>
+  <li><label><input type="checkbox"> <span>the total price and a time schedule of payments, with each amount in dollars</span></label></li>
+  <li><label><input type="checkbox"> <span>a notice that all contractors and subcontractors must be registered, and notice of any three-day cancellation rights that apply</span></label></li>
+  <li><label><input type="checkbox"> <span>in bold type above the signature line, the words <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">"Do not sign this contract if there are any blank spaces"</a></span></label></li>
+</ul>
 
-Section 2 sets the rules for the contract itself. <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">"Every agreement to perform residential contracting services in an amount in excess of one thousand dollars shall be in writing"</a>, and it has to include, among other things:
+**Before you pay:** the deposit <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">"shall not exceed the greater of one-third of the total contract price or the actual cost of any materials or equipment of a special order or custom made nature"</a>. And <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">"No final payment shall be demanded until the contract is completed to the satisfaction of the parties"</a>.
 
-- the contractor's registration number and the date the contract was signed;
-- the date work is scheduled to begin and the date it is scheduled to be substantially complete;
-- <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">"a detailed description of the work to be done and the materials to be used"</a>;
-- the total price and a time schedule of payments, with each amount in dollars;
-- a notice that all contractors and subcontractors must be registered, and notice of any three-day cancellation rights that apply.
+**Whose name goes on it:** the law is written around the owner. If your parent owns the home and lives in it, make the contract between your parent and the contractor, even if you are the one arranging it. The state's Residential Contractor's Guaranty Fund, set up by the same chapter, takes claims from that owner.
 
-Two rules in that section are worth knowing before you pay anything. The deposit <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">"shall not exceed the greater of one-third of the total contract price or the actual cost of any materials or equipment of a special order or custom made nature"</a>. And <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">"No final payment shall be demanded until the contract is completed to the satisfaction of the parties"</a>. The contract must also carry, in bold type above the signature line, the words <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">"Do not sign this contract if there are any blank spaces"</a>.
+A job under $1,000 does not trigger the written-contract requirement. Get the scope, the heights and the anchoring in writing anyway, because those are what you will check when the work is done.
 
-The same chapter sets up a Residential Contractor's Guaranty Fund and defines who can claim against it: <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section1">"an owner and resident of a residential building, containing at least one but not more than four dwelling units"</a> who has a contract for work on that building. That is one more reason the contract belongs in your parent's name when your parent owns the home.
-
-A job under $1,000 does not trigger the written-contract requirement. It is still worth getting the scope, the heights and the anchoring in writing, because those are what you will check when the work is done.
+<div class="nl-rows">
+<details class="nl-row">
+  <summary><span class="nl-row-q">The law's own words</span></summary>
+  <div class="nl-row-a"><ul class="nl-row-list"><li><strong>Which work it covers:</strong> <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section1">"the reconstruction, alteration, renovation, repair, modernization, conversion, improvement, removal, or demolition"</a> of an existing owner-occupied home with one to four units. On its plain wording, adding grab bars to that kind of home is an alteration or improvement.</li><li><strong>When it has to be in writing:</strong> <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section2">"Every agreement to perform residential contracting services in an amount in excess of one thousand dollars shall be in writing"</a>.</li><li><strong>Who can claim on the fund:</strong> <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter142A/Section1">"an owner and resident of a residential building, containing at least one but not more than four dwelling units"</a> who has a contract for work on that building.</li></ul></div>
+</details>
+</div>
 
 ## Measure the bars before you pay the last bill
 
