@@ -11,7 +11,7 @@
   <link rel="manifest" href="/family/app.webmanifest" />
   <link rel="apple-touch-icon" href="/family/icon-192.png" />
   <link rel="preload" href="/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/styles.css?v=d67f18c16b" />
+  <link rel="stylesheet" href="/assets/styles.css?v=cc21e433c0" />
 
   <style>
     @page { size: letter; margin: 0.5in; }
@@ -283,6 +283,7 @@
   </section>
   </main>
 
+  <script src="/assets/email-slip.js?v=f97454ca9d"></script>
   <script src="/assets/calendar-file.js?v=142e1e548d"></script>
   <script src="/assets/contact-file.js?v=7aade0ad35"></script>
   <script src="/assets/family-add.js?v=a9ae27e5b0"></script>
@@ -688,6 +689,7 @@
       var w = waiting(), k = kept();
       if (k) { look = round = null; message = (message && !/^You’re signed out/.test(message) ? message : 'You’re signed out.') + ' What you typed is still here. Sign in on this device and it will be waiting.'; }
       var box = input({ type: 'email', autocomplete: 'email', required: true });
+      var slip = nlEmailSlip(box);
       var trap = el('input', { name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', style: 'position:absolute;left:-9999px' });
       put([
         el('h1', { 'class': 'nl-form-h1', text: 'Your family page' }),
@@ -697,6 +699,7 @@
         formOf([
           field('Your email', box, 'We’ll email you a link and a code. Either one signs you in. No password.'), trap, submit('Email me a link')
         ], function (btn) {
+          if (slip.ask()) return;
           act('link', { email: box.value, website: trap.value }, btn, function () {
             var to = box.value.trim(), code = input({ type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 20, required: true });
             put([
@@ -1597,12 +1600,14 @@
       var name = input({ type: 'text', maxlength: 100, required: true }), role = select(ROLES, p.role || 'home health aide');
       var phone = input({ type: 'tel', maxlength: 40 }), email = input({ type: 'email', maxlength: 200 }), about = area(p.about, 600, 2);
       name.value = p.name || ''; phone.value = p.phone || ''; email.value = p.email || '';
+      var slip = nlEmailSlip(email);
       return formOf([
         field('Name', name), field('What they do', role),
         el('div', { 'class': 'nl-field-row' }, [field('Phone (optional)', phone), field('Email (optional)', email)]),
         field('Good to know (optional)', about, 'Days they come, what they charge, who found them. No passwords, door codes or account numbers.'),
         el('div', { 'class': 'nl-fam-btns' }, [submit(p.id ? 'Save the person' : 'Add the person'), cancel(keep)])
       ], function (btn) {
+        if (slip.ask()) return;
         act('person', { id: p.id, name: name.value, role: role.value, phone: phone.value, email: email.value, about: about.value }, btn, function () { wipe(keep); form = ''; });
       }, keep);
     }
@@ -1856,13 +1861,13 @@
       if (form !== 'invite' && form !== 'rename') out.push(remindTick());
       if (F.starter) {
         if (form === 'invite') {
-          var name = input({ type: 'text', maxlength: 60, required: true }), email = input({ type: 'email', maxlength: 200, required: true });
+          var name = input({ type: 'text', maxlength: 60, required: true }), email = input({ type: 'email', maxlength: 200, required: true }), slip = nlEmailSlip(email);
           out.push(formOf([
             field('Their first name', name), field('Their email', email),
             el('p', { 'class': 'nl-start-note', text: 'They’ll see everything on this page and can add to it, change it and tick things off. The invitation shows your name and email.' }),
             el('p', { 'class': 'nl-start-note', text: 'An invitation lasts 14 days. If it ran out, send a new one here.' }),
             el('div', { 'class': 'nl-fam-btns' }, [submit('Send the invitation'), cancel('invite')])
-          ], function (btn) { act('invite', { name: name.value, email: email.value }, btn, function () { wipe('invite'); form = ''; tell('Invitation sent to ' + email.value.trim() + '.'); }); }, 'invite'));
+          ], function (btn) { if (slip.ask()) return; act('invite', { name: name.value, email: email.value }, btn, function () { wipe('invite'); form = ''; tell('Invitation sent to ' + email.value.trim() + '.'); }); }, 'invite'));
         } else out.push(el('p', { 'class': 'nl-fam-add' }, [button('Invite someone', function () { openForm('invite'); }, 'nl-btn nl-btn-primary')]));
         if (form === 'rename') {
           var title = input({ type: 'text', maxlength: 60, required: true }); title.value = F.title;

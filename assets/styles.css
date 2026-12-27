@@ -1053,6 +1053,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-field-help {
   font-size: var(--nl-type-fine); color: var(--nl-mid); margin-top: 5px; line-height: 1.5;
 }
+.nl-email-slip { font-size: var(--nl-type-small); }
+.nl-email-slip:empty { margin: 0; }
 /* Town checkboxes on the add-your-business form */
 .nl-town-picks { border: 0; padding: 0; margin-left: 0; margin-right: 0; min-width: 0; }
 .nl-town-picks legend { padding: 0; }

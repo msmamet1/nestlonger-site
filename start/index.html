@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://www.nestlonger.com/start/" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="preload" href="../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/styles.css?v=d67f18c16b" />
+  <link rel="stylesheet" href="../assets/styles.css?v=cc21e433c0" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -322,6 +322,7 @@
   </section>
   </main>
 
+  <script src="/assets/email-slip.js?v=f97454ca9d"></script>
   <script>
   (function () {
     'use strict';
@@ -664,12 +665,14 @@
         // model, which follows up on them and picks the closest topic.
         var text = el('textarea', { 'class': 'nl-textarea', rows: '4', maxlength: '600', 'aria-label': 'What brought you here, in your own words',
           placeholder: 'For example: Mom fell last month and the stairs worry me.' });
-        text.value = s.topic_text || '';
+        // Words not sent yet are kept apart from the answers: they go nowhere until Continue.
+        text.value = s.topic_draft || s.topic_text || '';
+        text.addEventListener('input', function () { s.topic_draft = text.value; persist(); });
         var err = el('p', { 'class': 'nl-start-err', role: 'alert' });
         function sendWords() {
           var v = text.value.trim();
           if (v.length < 3) { err.textContent = 'Write a few words, or pick a topic below.'; return; }
-          s.topic = 'other'; s.topic_text = v;
+          s.topic = 'other'; s.topic_text = v; s.topic_draft = '';
           gtagEv('flow_own_words', { length: v.length });
           go('intake');
         }
@@ -679,7 +682,7 @@
           el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Continue', on: { click: sendWords } }),
           el('p', { 'class': 'nl-start-or', text: 'Or pick a topic' }),
           tiles(TOPICS.filter(function (o) { return o[0] !== 'other'; }), s.topic_text ? '' : s.topic, function (v) {
-            s.topic = v; s.topic_text = '';
+            s.topic = v; s.topic_text = s.topic_draft = '';
             go('intake');
           })
         ]);
@@ -742,47 +745,60 @@
       contact: function () {
         var name = el('input', { 'class': 'nl-input', autocomplete: 'given-name', id: 'nl-st-name', value: s.name || '' });
         var email = el('input', { 'class': 'nl-input', type: 'email', autocomplete: 'email', id: 'nl-st-email', value: s.email || '' });
-        var phone = el('input', { 'class': 'nl-input', type: 'tel', autocomplete: 'tel', id: 'nl-st-phone' });
+        var phone = el('input', { 'class': 'nl-input', type: 'tel', autocomplete: 'tel', id: 'nl-st-phone', value: s.phone || '' });
         var hp = el('input', { name: 'website', tabindex: '-1', autocomplete: 'off' });
         var checkins = el('input', { type: 'checkbox', id: 'nl-st-checkins' });
+        checkins.checked = !!s.checkins;
+        function keep() { s.name = name.value; s.email = email.value; s.phone = phone.value; s.checkins = checkins.checked; persist(); }
+        var slip = nlEmailSlip(email);
         var steps = (s.answer && s.answer.steps) || [];
         var n_ = Math.min(s.help_step || 1, steps.length || 1);
         var err = el('p', { 'class': 'nl-start-err', role: 'alert' });
-        var btn = el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: s.path === 'help' ? 'Send my request' : 'Email me the plan' });
-        btn.addEventListener('click', function () {
+        var btn = el('button', { type: 'submit', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: s.path === 'help' ? 'Send my request' : 'Email me the plan' });
+        function send(ev) {
+          ev.preventDefault();
+          if (btn.disabled) return;
+          err.textContent = '';
           var n = name.value.trim(), e = email.value.trim();
           if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { err.textContent = 'Please add your first name and a working email.'; return; }
+          if (slip.ask()) return;
           btn.disabled = true;
           api('submit', { profile: profile(), answer: s.answer, brief: s.brief, path: s.path, name: n, email: e, phone: phone.value.trim(), website: hp.value,
             help_step: n_, checkins: checkins.checked, share: (s.share && s.share.token) || '' })
             .then(function (r) {
               btn.disabled = false;
               if (!r.ok) { err.textContent = r.error || 'Something went wrong. Please try again.'; return; }
-              s.name = n; s.email = e; s.claim = r.claim || ''; persist();
+              s.name = n; s.email = e; s.phone = ''; s.claim = r.claim || ''; persist();
               gtagEv('flow_complete', { path: s.path, checkins: checkins.checked ? 'yes' : 'no' });
               // A request for help is a lead: the same key event thanks.html sends for the old form.
               if (s.path === 'help') gtagEv('generate_lead', { form_type: 'start', src: s.src || 'direct' });
               go('save');
             })
             .catch(function () { btn.disabled = false; err.textContent = 'Something went wrong. Please try again.'; });
-        });
+        }
         var hpBox = el('div', { 'class': 'nl-hp', 'aria-hidden': 'true', style: 'position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden' }, [hp]);
         screen(s.path === 'help' ? 'Where can we reach you?' : 'Where should we send the plan?', [
           el('p', { 'class': 'nl-form-lede', text: s.path === 'help' ? "We'll email you the plan and follow up about step " + n_ + (steps[n_ - 1] ? ': ' + steps[n_ - 1].title : '') + '.' : "We'll email you the plan so you have it when you need it." }),
-          el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-name', text: 'First name' }), name]),
-          el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-email', text: 'Email' }), email]),
-          s.path === 'help' ? el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-phone' }, ['Phone ', el('span', { 'class': 'nl-label-opt', text: "(optional, if you'd like a call)" })]), phone]) : null,
-          el('label', { 'class': 'nl-check', 'for': 'nl-st-checkins' }, [checkins,
-            el('span', { text: 'Check in with me about once a month on the next step. Stop anytime.' })]),
-          hpBox, err, btn,
+          // The spam box stays outside the form: a browser that filled it in would lose the request.
+          hpBox,
+          el('form', { novalidate: '', on: { submit: send, input: keep, change: keep } }, [
+            el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-name', text: 'First name' }), name]),
+            el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-email', text: 'Email' }), email]),
+            s.path === 'help' ? el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-phone' }, ['Phone ', el('span', { 'class': 'nl-label-opt', text: "(optional, if you'd like a call)" })]), phone]) : null,
+            el('label', { 'class': 'nl-check', 'for': 'nl-st-checkins' }, [checkins,
+              el('span', { text: 'Check in with me about once a month on the next step. Stop anytime.' })]),
+            err, btn
+          ]),
           el('p', { 'class': 'nl-field-help' }, ['How we use what you tell us: ', el('a', { href: '../privacy.html', text: 'privacy' }), '.'])
         ]);
       },
       save: function () {
         var pw = el('input', { 'class': 'nl-input', type: 'password', autocomplete: 'new-password', id: 'nl-st-pw', minlength: '12' });
         var err = el('p', { 'class': 'nl-start-err', role: 'alert' });
-        var btn = el('button', { type: 'button', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Save my progress' });
-        btn.addEventListener('click', function () {
+        var btn = el('button', { type: 'submit', 'class': 'nl-btn nl-btn-primary nl-start-continue', text: 'Save my progress' });
+        function send(ev) {
+          ev.preventDefault();
+          if (btn.disabled) return;
           if (pw.value.length < 12) { err.textContent = 'Use at least 12 characters.'; return; }
           btn.disabled = true;
           api('save', { claim: s.claim, password: pw.value }).then(function (r) {
@@ -796,12 +812,13 @@
             gtagEv('flow_save', { saved: 'yes' });
             go('done');
           }).catch(function () { btn.disabled = false; err.textContent = 'Something went wrong. Please try again.'; });
-        });
+        }
         screen('Save your progress?', [
           el('p', { 'class': 'nl-form-lede', text: 'Pick a password to come back to your answer and add to it later.' }),
           el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', text: 'Username' }), el('p', { 'class': 'nl-start-user', text: s.email })]),
-          el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-pw', text: 'Password (12 characters or more)' }), pw]),
-          err, btn,
+          el('form', { novalidate: '', on: { submit: send } }, [
+            el('div', { 'class': 'nl-field' }, [el('label', { 'class': 'nl-label', 'for': 'nl-st-pw', text: 'Password (12 characters or more)' }), pw]),
+            err, btn]),
           el('button', { type: 'button', 'class': 'nl-start-skip', text: 'Not now',
             on: { click: function () { gtagEv('flow_save', { saved: 'no' }); go('done'); } } })
         ], { noBack: true });
