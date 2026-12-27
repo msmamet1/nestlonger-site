@@ -99,7 +99,7 @@
       ]
     }
   ],
-  "town_page": "https://uptonma.gov/842/Previous-Town-Meeting-Warrant-Articles",
+  "town_page": "https://uptonma.gov/842/Articles-Submitted-to-Town-Meeting",
   "sources": [
     {
       "id": "town-code",
@@ -119,7 +119,7 @@
     {
       "id": "town-meeting",
       "name": "Town of Upton Planning Board, Articles Submitted to Town Meeting",
-      "url": "https://uptonma.gov/842/Previous-Town-Meeting-Warrant-Articles"
+      "url": "https://uptonma.gov/842/Articles-Submitted-to-Town-Meeting"
     },
     {
       "id": "ag",

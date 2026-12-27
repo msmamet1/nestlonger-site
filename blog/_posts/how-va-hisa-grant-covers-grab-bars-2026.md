@@ -44,7 +44,7 @@ sources:
     retrieved: 2026-12-27
   - name: "VA Office of Inspector General, report 21-03906-226, September 22, 2022"
     title: "Home Improvements and Structural Alterations Program Needs Greater Oversight"
-    url: "https://www.oversight.gov/sites/default/files/oig-reports/VA/VAOIG-21-03906-226.pdf"
+    url: "https://www.oversight.gov/sites/default/files/documents/reports/2022-10/VAOIG-21-03906-226.pdf"
     retrieved: 2026-12-24
   - name: "VA Veterans Rural Health Resource Center, September 2024"
     title: "Home Assessments and Modifications: Comprehensive Guide"
@@ -122,7 +122,7 @@ It depends on what the work is for. “Service-connected” means the VA has tie
   </div>
 </form>
 
-**Watch the 50 percent rule.** The VA’s page says [no combining of percentages](https://www.prosthetics.va.gov/psas/HISA2.asp). A parent rated 30 percent for one condition and 30 for another does not reach it by adding them up. VA staff have got this wrong: the VA’s Inspector General found [an estimated 2,603 veterans overpaid](https://www.oversight.gov/sites/default/files/oig-reports/VA/VAOIG-21-03906-226.pdf) from October 2016 through September 2021. If someone quotes you $6,800, ask which single rating it rests on.
+**Watch the 50 percent rule.** The VA’s page says [no combining of percentages](https://www.prosthetics.va.gov/psas/HISA2.asp). A parent rated 30 percent for one condition and 30 for another does not reach it by adding them up. VA staff have got this wrong: the VA’s Inspector General found [an estimated 2,603 veterans overpaid](https://www.oversight.gov/sites/default/files/documents/reports/2022-10/VAOIG-21-03906-226.pdf) from October 2016 through September 2021. If someone quotes you $6,800, ask which single rating it rests on.
 
 If the job costs more than the balance, your parent agrees on the form to [pay the difference](https://www.va.gov/vaforms/medical/pdf/10-0103-fill.pdf).
 
@@ -200,7 +200,7 @@ Everything goes to the VA medical center where your parent gets care. If they ar
 <details class="nl-row" id="va-form-helper">
 <summary><span><h3 class="nl-row-q">Want the VA to talk to you about their benefits?</h3> <span class="nl-row-line">VA Form 21-0845 gives one person permission</span></span></summary>
 <div class="nl-row-a">
-<p class="nl-row-p">VA Form 21-0845 lets the VA give one person benefit and claim information. For health records, the VA has <a href="https://www.va.gov/find-forms/about-form-10-5345/">a different form</a>.</p>
+<p class="nl-row-p">VA Form 21-0845 lets the VA give one person benefit and claim information. For health records, the VA has <a href="https://www.va.gov/forms/10-5345/">a different form</a>.</p>
 <div class="nl-fill" data-fill="../assets/forms/va-21-0845.json" data-fill-people="helper-first+helper-last" role="group" aria-label="VA Form 21-0845" hidden>
 <p class="nl-fill-note">The veteran’s name and address come from the boxes in the grant form above.</p>
 <div class="nl-va-name"><div class="nl-field"><label class="nl-label" for="va-h-first">Your first name</label><input class="nl-input" id="va-h-first" data-word="helper-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="va-h-middle">Middle initial</label><input class="nl-input" id="va-h-middle" data-word="helper-middle" type="text" autocomplete="off" maxlength="1"></div></div>
@@ -229,7 +229,7 @@ The [rule](https://www.law.cornell.edu/cfr/text/38/17.3120) asks for five things
 
 <ul class="nl-checklist" id="hisa-list">
   <li><label><input type="checkbox"> <span><strong>The prescription.</strong> Written or approved by a VA doctor, naming the project, the diagnosis and why it is needed.</span></label></li>
-  <li><label><input type="checkbox"> <span><strong><a href="https://www.va.gov/find-forms/about-form-10-0103/">VA Form 10-0103</a>.</strong> One page, signed by the veteran. Tick box 7 if you want half the money up front.</span></label></li>
+  <li><label><input type="checkbox"> <span><strong><a href="https://www.va.gov/forms/10-0103/">VA Form 10-0103</a>.</strong> One page, signed by the veteran. Tick box 7 if you want half the money up front.</span></label></li>
   <li><label><input type="checkbox"> <span><strong>The owner’s permission.</strong> Notarized if the veteran does not own the home.</span></label></li>
   <li><label><input type="checkbox"> <span><strong>An itemized estimate.</strong> Labor, materials, permits and inspections, each on its own line.</span></label></li>
   <li><label><input type="checkbox"> <span><strong>A color photo</strong> of the space before any work.</span></label></li>
@@ -382,7 +382,7 @@ The rules set four deadlines. Three are the VA’s. One is yours.
 
 **The 60 days are the trap.** The work has to be done, photographed and billed inside them. Get a start date from the contractor before you turn in the application. If the job runs late, answer the VA’s reminder. You have [30 days to explain the delay](https://www.law.cornell.edu/cfr/text/38/17.3130) before it can close the file or ask for the advance back.
 
-**Do not count on the VA keeping track.** The VA’s Inspector General reported in 2022 that it found [no control in place](https://www.oversight.gov/sites/default/files/oig-reports/VA/VAOIG-21-03906-226.pdf) to make sure staff met these deadlines. That is why your own dated copies matter.
+**Do not count on the VA keeping track.** The VA’s Inspector General reported in 2022 that it found [no control in place](https://www.oversight.gov/sites/default/files/documents/reports/2022-10/VAOIG-21-03906-226.pdf) to make sure staff met these deadlines. That is why your own dated copies matter.
 
 If the answer is no, the letter must [say why and how to appeal](https://www.law.cornell.edu/cfr/text/38/17.3126).
 

@@ -10,7 +10,7 @@
     "listed_as": "Wakefield Senior Center",
     "address": "30 Converse Street, Wakefield, MA 01880",
     "phone": "(781) 245-3312",
-    "url": "https://www.wakefieldma.gov/548/Council-on-Aging-Senior-Center",
+    "url": "https://www.wakefieldma.gov/268/Senior-Center",
     "hours": "Monday to Thursday 8:00 a.m. to 4:00 p.m.; Friday 8:00 a.m. to 12:30 p.m.",
     "src": [
       "state-coa",
@@ -106,7 +106,7 @@
     {
       "id": "town",
       "name": "Town of Wakefield, \"Senior Center\", wakefieldma.gov",
-      "url": "https://www.wakefieldma.gov/548/Council-on-Aging-Senior-Center"
+      "url": "https://www.wakefieldma.gov/268/Senior-Center"
     },
     {
       "id": "town-resources",

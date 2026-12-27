@@ -53,7 +53,7 @@ PROGRAMS = [
              "url": "https://www.mass.gov/news/governor-healey-and-masshousing-launch-affordable-adu-financing-for-massachusetts-residents"},
      "figure": ("MassHousing lists loans of up to $250,000 for a detached ADU and up to $150,000 for an attached one.",
                 {"id": "fig-mh", "name": "MassHousing, \"Accessory Dwelling Unit Loan Program\"",
-                 "url": "https://www.masshousing.com/en/home-ownership/homeowners/adu"})},
+                 "url": "https://www.masshousing.com/maintain-your-home/homeowner-programs/adu/"})},
 ]
 
 # The cost benchmarks adus.html publishes, from the same sources.

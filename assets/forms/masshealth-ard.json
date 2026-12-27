@@ -49,7 +49,7 @@
   ],
   "front": {
     "file": "masshealth-cover-sheet.pdf",
-    "source": "https://www.mass.gov/doc/masshealth-health-coverage-mailfax-cover-sheet-0/download",
+    "source": "https://www.mass.gov/doc/health-coverage-mailfax-cover-sheet/download",
     "words": [
       {"from": "parent", "field": "Initials 1", "as": "initials"},
       {"from": "born", "field": "DOB mm", "as": "month"},

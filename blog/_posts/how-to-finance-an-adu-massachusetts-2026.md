@@ -8,7 +8,7 @@ category: ADUs
 sources:
   - name: "MassHousing"
     title: "Accessory Dwelling Unit Loan Program (ADULP)"
-    url: "https://www.masshousing.com/en/home-ownership/homeowners/adu"
+    url: "https://www.masshousing.com/maintain-your-home/homeowner-programs/adu/"
     retrieved: 2026-08-29
   - name: "Mass.gov (MassAbility)"
     title: "Home Modification Loan Program (HMLP)"
@@ -31,9 +31,9 @@ Massachusetts now has two state loan programs built specifically for adding an <
 
 ## MassHousing lends up to $250,000 for a detached ADU
 
-MassHousing, the state's housing finance agency, runs the Accessory Dwelling Unit Loan Program. It offers income-eligible homeowners <a href="https://www.masshousing.com/en/home-ownership/homeowners/adu">"loans of up to $250,000 for detached ADUs, and up to $150,000 for attached ADUs"</a> (MassHousing). The structure is the clever part: it <a href="https://www.masshousing.com/en/home-ownership/homeowners/adu">combines an amortizing, interest-bearing loan with additional zero-interest, deferred-repayment financing</a>, which lowers the effective rate and lets a homeowner borrow more than a standard home-equity product would allow.
+MassHousing, the state's housing finance agency, runs the Accessory Dwelling Unit Loan Program. It offers income-eligible homeowners <a href="https://www.masshousing.com/maintain-your-home/homeowner-programs/adu/">"loans of up to $250,000 for detached ADUs, and up to $150,000 for attached ADUs"</a> (MassHousing). The structure is the clever part: it <a href="https://www.masshousing.com/maintain-your-home/homeowner-programs/adu/">combines an amortizing, interest-bearing loan with additional zero-interest, deferred-repayment financing</a>, which lowers the effective rate and lets a homeowner borrow more than a standard home-equity product would allow.
 
-The conditions are specific. You have to own and occupy a single-family home as your primary residence, meet income guidelines that vary by location, and the money can only go to ADU construction. One requirement drives the whole timeline: you must <a href="https://www.masshousing.com/en/home-ownership/homeowners/adu">have all plans, permits, and pre-development materials in hand and be ready to move forward with construction</a> before you apply, and a project started before closing is not eligible. The loans run through a network of participating lenders across the state, including ones serving Plymouth County and the South Shore.
+The conditions are specific. You have to own and occupy a single-family home as your primary residence, meet income guidelines that vary by location, and the money can only go to ADU construction. One requirement drives the whole timeline: you must <a href="https://www.masshousing.com/maintain-your-home/homeowner-programs/adu/">have all plans, permits, and pre-development materials in hand and be ready to move forward with construction</a> before you apply, and a project started before closing is not eligible. The loans run through a network of participating lenders across the state, including ones serving Plymouth County and the South Shore.
 
 ## The Home Modification Loan Program charges no interest
 
