@@ -39,7 +39,12 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td[data-l]::before { content: attr(data-l) ": "; font-weight: 600; }
     }
-  </style>
+    .nl-row-a .nl-fill { margin: 16px 0; }
+    .nl-fill .nl-pair, .nl-fill .nl-three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 7.5em); gap: 0 12px; align-items: end; }
+    .nl-fill .nl-pair.is-even { grid-template-columns: repeat(auto-fit, minmax(min(8.5em, 100%), 1fr)); }
+    .nl-fill .nl-three { grid-template-columns: minmax(0, 1fr) minmax(0, 4.2em) minmax(0, 6em); }
+    @media (max-width: 22em) { .nl-fill .nl-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nl-fill .nl-three > :first-child { grid-column: 1 / -1; } }
+    </style>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -56,7 +61,7 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-27",
       "@id": "https://www.nestlonger.com/guides/disability-placard-massachusetts/#webpage",
       "url": "https://www.nestlonger.com/guides/disability-placard-massachusetts/",
       "name": "Disability placard in Massachusetts: how to get one for a parent",
@@ -369,12 +374,49 @@
         <!-- /nl-on-page -->
         <h2 id="apply">How to apply for a disability placard</h2>
         <ol>
-          <li><strong>Print the form.</strong> It is the RMV’s <a href="https://www.mass.gov/doc/application-for-disabled-parking/download">application for a disabled parking placard or plate</a>, two pages.<sup><a href="#src-2">[2]</a></sup></li>
+          <li><strong>Get the form.</strong> <a href="#placard-form">Fill in your parent’s page below</a>, or print it. It is the RMV’s <a href="https://www.mass.gov/doc/application-for-disabled-parking/download">application for a disabled parking placard or plate</a>, two pages.<sup><a href="#src-2">[2]</a></sup></li>
           <li><strong>Your parent fills in page one and signs it.</strong> It goes in their name, not yours. They don’t need to have a car.<sup><a href="#src-2">[2]</a></sup></li>
           <li><strong>The provider fills in page two and signs it.</strong> Check that every section is done: the RMV sends back an incomplete form.<sup><a href="#src-2">[2]</a></sup></li>
           <li><strong>Copy both pages, then mail the original.</strong> Send it within 30 days of the provider’s signature. It can’t be faxed.<sup><a href="#src-2">[2]</a></sup> Send it to:<br>Registry of Motor Vehicles, Attn: Medical Affairs<br>PO Box 55889, Boston, MA 02205-5889<sup><a href="#src-1">[1]</a></sup></li>
         </ol>
         <p>Dropping it at an RMV service center can add time, because the centers don’t process these.<sup><a href="#src-2">[2]</a></sup> Questions go to Medical Affairs at <a style="white-space:nowrap" href="tel:+18573688020">857-368-8020</a>.<sup><a href="#src-1">[1]</a></sup></p>
+<div class="nl-rows">
+<details class="nl-row" id="placard-form">
+<summary><span><h3 class="nl-row-q">Fill in your parent’s page here</h3> <span class="nl-row-line">Page one of the RMV’s form, to print and sign</span></span></summary>
+<div class="nl-row-a">
+<p>The form says it “may affect your driver’s license.” If your parent still drives, <a href="#license">read this first</a>.</p>
+<div class="nl-fill" data-fill="../../assets/forms/ma-parking-placard.json" role="group" aria-label="Application for Disabled Parking Placard/Plate" hidden>
+<p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="pk-first">Parent’s first name</label><input class="nl-input" id="pk-first" data-word="pk-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="pk-middle">Middle name</label><input class="nl-input" id="pk-middle" data-word="pk-middle" type="text" autocomplete="off"></div></div>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="pk-last">Last name</label><input class="nl-input" id="pk-last" data-word="pk-last" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="pk-born">Birth date</label><input class="nl-input" id="pk-born" data-word="pk-born" type="text" autocomplete="off" placeholder="MM/DD/YYYY"></div></div>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="pk-street">Street, with number</label><input class="nl-input" id="pk-street" data-word="pk-street" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="pk-apt">Apt.</label><input class="nl-input" id="pk-apt" data-word="pk-apt" type="text" autocomplete="off"></div></div>
+<div class="nl-three"><div class="nl-field"><label class="nl-label" for="pk-city">City or town</label><input class="nl-input" id="pk-city" data-word="pk-city" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="pk-state">State</label><input class="nl-input" id="pk-state" data-word="pk-state" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="pk-zip">ZIP</label><input class="nl-input" id="pk-zip" data-word="pk-zip" type="text" autocomplete="off" inputmode="numeric"></div></div>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="pk-phone">Phone</label><input class="nl-input" id="pk-phone" data-word="pk-phone" type="tel" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="pk-phone-kind">Kind of phone</label><select class="nl-select" id="pk-phone-kind" data-word="pk-phone-kind" autocomplete="off"><option value="">Leave for a pen</option><option>Cell</option><option>Home</option><option>Work</option></select></div></div>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="pk-type">Asking for</label><select class="nl-select" id="pk-type" data-word="pk-type" autocomplete="off"><option value="">Leave for a pen</option><option>Placard</option><option>Hospice placard</option><option>Plate</option><option>Motorcycle plate</option><option>Disabled veteran plate</option></select></div><div class="nl-field"><label class="nl-label" for="pk-mail">Mail goes</label><select class="nl-select" id="pk-mail" data-word="pk-mail" autocomplete="off"><option value="">Leave for a pen</option><option>To this address</option><option>To another address</option></select></div></div>
+<div class="nl-fill-more"><button type="button" class="nl-link-btn" data-fill-more="pk-more" aria-expanded="false" aria-controls="pk-more">Add a mailing address or emergency contact</button></div>
+<div class="nl-fill-part" id="pk-more" data-fill-part hidden>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="pk-m-street">Mailing street</label><input class="nl-input" id="pk-m-street" data-word="pk-m-street" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="pk-m-apt">Apt.</label><input class="nl-input" id="pk-m-apt" data-word="pk-m-apt" type="text" autocomplete="off"></div></div>
+<div class="nl-three"><div class="nl-field"><label class="nl-label" for="pk-m-city">City or town</label><input class="nl-input" id="pk-m-city" data-word="pk-m-city" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="pk-m-state">State</label><input class="nl-input" id="pk-m-state" data-word="pk-m-state" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="pk-m-zip">ZIP</label><input class="nl-input" id="pk-m-zip" data-word="pk-m-zip" type="text" autocomplete="off" inputmode="numeric"></div></div>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="pk-e-name">Emergency contact</label><input class="nl-input" id="pk-e-name" data-word="pk-e-name" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="pk-e-phone">Their phone</label><input class="nl-input" id="pk-e-phone" data-word="pk-e-phone" type="tel" autocomplete="off"></div></div>
+</div>
+<button type="button" class="nl-btn nl-btn-primary" data-fill-make>Make the form (PDF)</button>
+<p class="nl-start-err" role="alert"></p>
+<div class="nl-fill-ready" data-fill-ready tabindex="-1" role="region" aria-labelledby="pk-ready-h" hidden>
+<h4 class="nl-row-h" id="pk-ready-h">Your form is ready</h4>
+<div class="nl-send-row"><a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a><button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button><a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a></div>
+<ol>
+<li><strong>Add by pen:</strong> your parent’s Social Security number, license or ID number if they have one, gender and email.</li>
+<li><strong>Your parent signs and dates page one.</strong></li>
+<li><strong>Page two goes to the doctor.</strong> The doctor fills in the rest of this page. We put only your parent’s name at the top.</li>
+<li><strong>Mail it within 30 days</strong> of the doctor’s signature.</li>
+</ol>
+<p>This isn’t legal advice. We put your words on the RMV’s form. We don’t check them.</p>
+</div>
+</div>
+<p class="nl-post-note"><a href="https://www.mass.gov/doc/application-for-disabled-parking/download">Open the blank form on mass.gov (PDF)</a>. Two pages, dated August 2025. Read December 27, 2026.</p>
+</div>
+</details>
+</div>
         <!-- nl-first-offer -->
         <div data-plan="first" class="nl-next-step">
           <span>Want this worked out for your parent?</span>
@@ -505,12 +547,12 @@
       <!-- /nl-read-next -->
       <div class="nl-post-sources">
         <h2>Sources</h2>
-        <p class="nl-post-meta nl-checked">Sources last checked December 24, 2026.</p>
+        <p class="nl-post-meta nl-checked">Sources last checked between December 24 and December 27, 2026.</p>
         <details class="nl-steps-fold">
           <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the 11 sources</span><span class="nl-steps-fold-hide">Hide the 11 sources</span></summary>
         <ol>
           <li id="src-1"><a href="https://www.mass.gov/how-to/apply-for-a-disability-placard-or-license-plate">Massachusetts Registry of Motor Vehicles, "Apply for a disability placard or license plate", mass.gov</a>, read December 24, 2026.</li>
-          <li id="src-2"><a href="https://www.mass.gov/doc/application-for-disabled-parking/download">Massachusetts Registry of Motor Vehicles, "Application for Disabled Parking Placard/Plate" (PDF, form MAB100, August 2025), mass.gov</a>, read December 24, 2026.</li>
+          <li id="src-2"><a href="https://www.mass.gov/doc/application-for-disabled-parking/download">Massachusetts Registry of Motor Vehicles, "Application for Disabled Parking Placard/Plate" (PDF, form MAB100, August 2025), mass.gov</a>, read December 27, 2026.</li>
           <li id="src-3"><a href="https://www.mass.gov/info-details/eligibility-for-disability-plates-and-placards">Massachusetts Registry of Motor Vehicles, "Eligibility for disability plates and placards", mass.gov</a>, read December 24, 2026.</li>
           <li id="src-4"><a href="https://www.mass.gov/how-to/renew-your-temporary-disability-placard">Massachusetts Registry of Motor Vehicles, "Renew your temporary disability placard", mass.gov</a>, read December 24, 2026.</li>
           <li id="src-5"><a href="https://www.mass.gov/doc/dos-and-donts-of-disabled-parking/download">Massachusetts Registry of Motor Vehicles, "Do’s and Do Not’s of Disabled Parking" (PDF), mass.gov</a>, read December 24, 2026.</li>
@@ -602,6 +644,9 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
+  <script defer src="../../assets/fill-form.js?v=09b3033f4e"></script>
+  <script defer src="../../assets/keep-typing.js?v=f079c3bbad"></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {

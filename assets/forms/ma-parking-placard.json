@@ -1,0 +1,36 @@
+{
+  "about": "Where each box's words go on the form; va-10-0103.json says how to read it. \"when\" fills a place when another box holds one of the answers in \"is\"; \"\" is an empty box. Page two is the healthcare provider's, so only the name at its top is filled. The Social Security number, the license or ID number, gender, email, the signature and its date are left for a pen.",
+  "form": "ma-parking-placard",
+  "file": "ma-parking-placard.pdf",
+  "saveAs": "parking-placard-application.pdf",
+  "source": "https://www.mass.gov/doc/application-for-disabled-parking/download",
+  "read": "2026-12-27",
+  "need": [
+    {"box": "pk-first", "say": "Type your parent’s first name first."},
+    {"box": "pk-last", "say": "Type your parent’s last name too."}
+  ],
+  "differ": [],
+  "words": [
+    {"from": "pk-last", "field": "Last Name"},
+    {"from": "pk-first", "field": "First Name"},
+    {"from": "pk-middle", "field": "Middle Name"},
+    {"from": "pk-born", "field": "Date of Birth"},
+    {"from": "pk-street", "field": "Street"},
+    {"from": "pk-apt", "field": "Apartment #"},
+    {"from": "pk-city", "field": "City"},
+    {"from": "pk-state", "field": "State"},
+    {"from": "pk-zip", "field": "Zip Code"},
+    {"from": "pk-mail", "field": "same as above", "choose": {"To this address": "tick"}},
+    {"from": "pk-m-street", "field": "Street 2", "when": {"box": "pk-mail", "is": ["To another address", ""]}},
+    {"from": "pk-m-apt", "field": "Apartment # 2", "when": {"box": "pk-mail", "is": ["To another address", ""]}},
+    {"from": "pk-m-city", "field": "City 2", "when": {"box": "pk-mail", "is": ["To another address", ""]}},
+    {"from": "pk-m-state", "field": "State 2", "when": {"box": "pk-mail", "is": ["To another address", ""]}},
+    {"from": "pk-m-zip", "field": "Zip Code 2", "when": {"box": "pk-mail", "is": ["To another address", ""]}},
+    {"from": "pk-phone", "field": "Phone"},
+    {"from": "pk-phone-kind", "field": "Phone type", "choose": {"Cell": "Cell", "Home": "Home", "Work": "Work"}},
+    {"from": "pk-e-name", "field": "Name"},
+    {"from": "pk-e-phone", "field": "Phone 2"},
+    {"from": "pk-type", "field": "Service Type", "choose": {"Placard": "Placard", "Hospice placard": "Placard for Hospice Care", "Plate": "Plate", "Motorcycle plate": "Motorcycle Plate", "Disabled veteran plate": "DV Plate"}},
+    {"from": ["pk-first", "pk-middle", "pk-last"], "field": "Applicant's Name"}
+  ]
+}

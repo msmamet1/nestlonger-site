@@ -1,0 +1,28 @@
+{
+  "about": "Where each box's words go on the form; va-10-0103.json says how to read it. The Social Security number, the powers of attorney to keep, who gets copies, both signatures and their dates, and all of Part 2 on page two are left for a pen.",
+  "form": "ma-m-2848",
+  "file": "ma-m-2848.pdf",
+  "saveAs": "form-m-2848.pdf",
+  "source": "https://www.mass.gov/doc/form-m-2848-power-of-attorney-and-declaration-of-representative/download",
+  "read": "2026-12-27",
+  "need": [
+    {"box": "tx-parent", "say": "Type your parent’s name first."},
+    {"box": "tx-helper", "say": "Type the helper’s name."}
+  ],
+  "differ": [
+    {"boxes": ["tx-parent", "tx-helper"], "say": "Your parent and the helper must be two people."}
+  ],
+  "words": [
+    {"from": "tx-parent", "field": "Name of taxpayer(s) or principal reporting corporation"},
+    {"from": "tx-street", "field": "Mailing address"},
+    {"from": "tx-city", "field": "City/Town"},
+    {"from": "tx-state", "field": "state"},
+    {"from": "tx-zip", "field": "Zip code"},
+    {"from": "tx-phone", "field": "Phone number"},
+    {"from": "tx-helper", "field": "Name of individual and firm Row #1"},
+    {"from": "tx-h-address", "field": "Address Row #1"},
+    {"from": "tx-h-phone", "field": "Email address/ phone number #1"},
+    {"from": "tx-type", "field": "Tax types Row #1"},
+    {"from": "tx-years", "field": "Filing periods Row #1"}
+  ]
+}

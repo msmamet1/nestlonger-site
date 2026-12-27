@@ -3,6 +3,7 @@ title: "Power of Attorney in Massachusetts for a Parent: What It Does, and Where
 search_title: "Power of Attorney in Massachusetts for a Parent (2026)"
 description: "A Massachusetts power of attorney for a parent needs durable wording. Selling the house adds a notary, and Social Security needs a separate application."
 date: 2026-12-22
+updated: 2026-12-27
 category: The paperwork
 sources:
   - name: "Massachusetts General Laws (malegislature.gov)"
@@ -32,7 +33,7 @@ sources:
   - name: "Massachusetts Department of Revenue (mass.gov)"
     title: "Form M-2848, Power of Attorney and Declaration of Representative, with instructions"
     url: "https://www.mass.gov/doc/form-m-2848-power-of-attorney-and-declaration-of-representative/download"
-    retrieved: 2026-12-22
+    retrieved: 2026-12-27
   - name: "MassHealth (mass.gov)"
     title: "Authorized Representative Designation Form (ARD-1122)"
     url: "https://www.mass.gov/doc/authorized-representative-designation-form-1/download"
@@ -186,6 +187,50 @@ Three of these are worth planning for:
 - **Federal taxes.** A general document can fall short because it does not name tax types, forms and years. If it grants authority broad enough to include federal taxes, [Publication 947](https://www.irs.gov/publications/p947) lets the attorney in fact sign Form 2848 for your parent, with a signed statement that the original is valid under state law.
 - **State taxes.** Form M-2848 is also titled "Power of Attorney," and it turns up in searches for one. It reaches [state tax matters only](https://www.mass.gov/doc/form-m-2848-power-of-attorney-and-declaration-of-representative/download). It does not let you pay your parent's bills.
 
+<style>
+  .nl-row-a .nl-fill { margin: 16px 0; }
+  .nl-fill .nl-pair, .nl-fill .nl-three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 7.5em); gap: 0 12px; align-items: end; }
+  .nl-fill .nl-pair.is-even { grid-template-columns: repeat(auto-fit, minmax(min(8.5em, 100%), 1fr)); }
+  .nl-fill .nl-three { grid-template-columns: minmax(0, 1fr) minmax(0, 4.2em) minmax(0, 6em); }
+  @media (max-width: 22em) { .nl-fill .nl-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nl-fill .nl-three > :first-child { grid-column: 1 / -1; } }
+</style>
+<div class="nl-rows">
+<details class="nl-row" id="state-tax-form">
+<summary><span><h3 class="nl-row-q">Fill in the state tax form here</h3> <span class="nl-row-line">Form M-2848, so you can deal with the state about your parent’s taxes</span></span></summary>
+<div class="nl-row-a">
+<p>It lets the person your parent names get their tax information and act for them on the taxes and years you list.</p>
+<ul>
+<li><strong>It cancels earlier ones.</strong> Every tax power of attorney already on file for the same taxes and years ends, unless your parent lists the ones to keep.</li>
+<li><strong>It doesn’t cover refunds.</strong> The helper can’t receive refund checks with it.</li>
+</ul>
+<div class="nl-fill" data-fill="../assets/forms/ma-m-2848.json" role="group" aria-label="Form M-2848" hidden>
+<p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="tx-parent">Parent’s full name</label><input class="nl-input" id="tx-parent" data-word="tx-parent" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="tx-phone">Their phone</label><input class="nl-input" id="tx-phone" data-word="tx-phone" type="tel" autocomplete="off"></div></div>
+<div class="nl-field"><label class="nl-label" for="tx-street">Parent’s mailing address</label><input class="nl-input" id="tx-street" data-word="tx-street" type="text" autocomplete="off"></div>
+<div class="nl-three"><div class="nl-field"><label class="nl-label" for="tx-city">City or town</label><input class="nl-input" id="tx-city" data-word="tx-city" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="tx-state">State</label><input class="nl-input" id="tx-state" data-word="tx-state" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="tx-zip">ZIP</label><input class="nl-input" id="tx-zip" data-word="tx-zip" type="text" autocomplete="off" inputmode="numeric"></div></div>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="tx-helper">Helper’s full name</label><input class="nl-input" id="tx-helper" data-word="tx-helper" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="tx-h-phone">Their phone</label><input class="nl-input" id="tx-h-phone" data-word="tx-h-phone" type="tel" autocomplete="off"></div></div>
+<div class="nl-field"><label class="nl-label" for="tx-h-address">Helper’s street, city, state and ZIP</label><input class="nl-input" id="tx-h-address" data-word="tx-h-address" type="text" autocomplete="off"></div>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="tx-type">Which taxes</label><input class="nl-input" id="tx-type" data-word="tx-type" type="text" autocomplete="off" placeholder="Personal income"></div><div class="nl-field"><label class="nl-label" for="tx-years">Which years</label><input class="nl-input" id="tx-years" data-word="tx-years" type="text" autocomplete="off"></div></div>
+<button type="button" class="nl-btn nl-btn-primary" data-fill-make>Make the form (PDF)</button>
+<p class="nl-start-err" role="alert"></p>
+<div class="nl-fill-ready" data-fill-ready tabindex="-1" role="region" aria-labelledby="tx-ready-h" hidden>
+<h4 class="nl-row-h" id="tx-ready-h">Your form is ready</h4>
+<div class="nl-send-row"><a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a><button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button><a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a></div>
+<ol>
+<li><strong>Your parent adds by pen:</strong> their Social Security number, and any earlier power of attorney to keep.</li>
+<li><strong>Want copies of the letters?</strong> Mark box 1. The originals go to your parent.</li>
+<li><strong>Your parent signs and dates page one.</strong></li>
+<li><strong>The helper fills in Part 2</strong> on page two and signs. A husband, wife, parent, child, brother or sister is number 6 on its list.</li>
+<li><strong>Send it to the tax office</strong> you’re dealing with. The state asks for one at each office.</li>
+</ol>
+<p>This isn’t legal advice. We put your words on the state’s form. We don’t check them.</p>
+</div>
+</div>
+<p class="nl-post-note"><a href="https://www.mass.gov/doc/form-m-2848-power-of-attorney-and-declaration-of-representative/download">Open the blank form on mass.gov (PDF)</a>. Three pages, the last two with the helper’s part and the instructions. Read December 27, 2026.</p>
+</div>
+</details>
+</div>
+
 ## What if the bank says no? {#bank}
 
 The law gives you three things to bring to that conversation:
@@ -217,3 +262,6 @@ The document may be durable, but the sale also needs one that can be [acknowledg
 <p class="nl-checklist-count" data-for="poa-list" aria-live="polite"></p>
 
 For forms, the state's Trial Court Law Libraries [ask you to contact them](https://www.mass.gov/info-details/massachusetts-legal-forms-for-subjects-m-p) for help finding one.
+
+<script src="../assets/fill-form.js?v=0" defer></script>
+<script src="../assets/keep-typing.js?v=0" defer></script>
