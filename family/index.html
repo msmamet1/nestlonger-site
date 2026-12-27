@@ -35,6 +35,32 @@
     .nl-fam-home h2 { margin: 0; }
     .nl-fam-home ol { margin: var(--nl-space-s) 0; padding-left: 20px; }
     .nl-fam-end .nl-fam-keep { justify-self: stretch; margin: 0; }
+    /* Until the first screen is drawn, the footer waits below the fold and "Loading..." waits half a second. */
+    #nl-fam-app.is-opening { min-height: 100vh; }
+    .is-opening > .nl-fam-loading { animation: nl-fam-loading 1ms 0.5s both; }
+    @keyframes nl-fam-loading { from { opacity: 0; } to { opacity: 1; } }
+    /* Large text on a small screen: the tabs go two by two. */
+    @media (max-width: 19em) { nav.nl-fam-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--nl-space-l); } }
+    .nl-fam-now .nl-start-note, .nl-fam-now .nl-field-help { margin: 0 0 var(--nl-space-m); }
+    .nl-fam-now .nl-ch-asks:last-of-type { margin-bottom: var(--nl-space-s); }
+    /* "Print a sheet for a helper": nothing under 14 point. Not only for print, because it is measured before it prints. */
+    .nl-fam-sheet.is-helper { font-family: var(--nl-font-sans); font-size: 14pt; line-height: 1.35; color: black; }
+    .nl-fam-sheet.is-helper h1 { margin: 0; font-family: var(--nl-font-serif); font-size: 24pt; line-height: 1.2; }
+    .nl-fam-sheet.is-helper h2 { margin: 16pt 0 4pt; padding: 0; border: 0; font-family: var(--nl-font-serif); font-size: 17pt; line-height: 1.3; break-after: avoid; }
+    .nl-fam-sheet.is-helper p { margin: 3pt 0 0; font-size: 14pt; line-height: 1.35; overflow-wrap: anywhere; }
+    .nl-fam-sheet.is-helper .nl-fam-call { display: flex; align-items: flex-end; gap: 6pt; max-width: 5.5in; padding: 2pt 0; break-inside: avoid; }
+    .nl-fam-call > :first-child { min-width: 0; overflow-wrap: anywhere; }
+    .nl-fam-call > i { flex: 1 0 12pt; margin-bottom: 4pt; border-bottom: 1.5pt dotted black; }
+    .nl-fam-call > :last-child { flex: none; max-width: 3in; overflow-wrap: anywhere; }
+    .nl-fam-sheet.is-helper .nl-fam-box { display: flex; gap: 10pt; padding: 3pt 0; overflow-wrap: anywhere; break-inside: avoid; }
+    .nl-fam-sheet.is-helper .nl-fam-box > span { flex: none; width: 12pt; height: 12pt; margin-top: 3pt; border: 0.75pt solid black; }
+    .nl-fam-sheet.is-helper .nl-fam-know { white-space: pre-wrap; orphans: 2; widows: 2; }
+    .nl-fam-sheet.is-helper .nl-fam-foot { margin-top: 18pt; }
+    .nl-fam-sheet.is-tight, .nl-fam-sheet.is-tight p { line-height: 1.2; }
+    .nl-fam-sheet.is-tight h2 { margin: 9pt 0 1pt; }
+    .nl-fam-sheet.is-tight .nl-fam-call, .nl-fam-sheet.is-tight .nl-fam-box { padding: 0; }
+    .nl-fam-sheet.is-tight .nl-fam-foot { margin-top: 9pt; }
+    .nl-fam-sheet.is-measured { display: block; position: absolute; visibility: hidden; left: 0; top: 0; width: 7.5in; }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -276,7 +302,8 @@
   <main id="main">
   <section class="nl-form-page nl-start nl-fam">
     <div class="nl-form-inner">
-      <div id="nl-fam-app"><p class="nl-form-lede">Loading...</p></div>
+      <div id="nl-fam-app"><p class="nl-form-lede nl-fam-loading">Loading...</p></div>
+      <script>document.getElementById('nl-fam-app').className = 'is-opening';</script>
       <p class="nl-start-err nl-fam-say" id="nl-fam-say" role="status"></p>
       <div class="nl-fam-sheet" id="nl-fam-sheet"></div>
       <noscript><p class="nl-form-lede">Your family page needs JavaScript. Turn it on in your browser, then open this page again.</p></noscript>
@@ -392,6 +419,15 @@
       ['Someone named in the papers can’t do it any more', [NEW_PAPERS[1]]],
       ['Someone in the family can do less than before', ['Agree who does what']]
     ];
+    // Something just happened: [what, the to-dos that go with it]. Their words are the ones in IDEAS.
+    var EVENTS = [
+      ['A fall', ['Check the bathroom', 'Walk through the house with the safety checklist', 'Get grab bars put in by the toilet and the shower', 'Get the right cane or walker'], true],
+      ['A hospital stay', [HOME_LIST, 'Fill in the medicine list', 'Find out how to get a hospital bed', PAPERS], true],
+      ['We were told it’s dementia', [PAPERS, 'Talk to one care manager', 'Agree who talks with your parent about driving', 'Visit an adult day program near us', 'Set up a way to help with the bills']],
+      ['No more driving', ['Find out about rides in town', 'Call the Council on Aging in your parent’s town', 'Agree who does what']],
+      ['Moving in together', ['Agree who does what', 'Check the bathroom', 'Decide who is there at night', 'Talk about the house']],
+      ['Help at home for the first time', ['Write down what a caregiver would do', 'Know who you would call for help at home', 'Work out what help at home would cost', 'Decide who is there at night']]
+    ];
     var look = null;                    // the look back that is open: nothing in it is sent before Save
 
     var demo = null;                    // the example page, when it is open: who was signed in before it, and how it was opened
@@ -436,10 +472,11 @@
         if (d.left) out.push([id, 'notes', 'left']);
         Object.keys(d.kinds).forEach(function (k) { if (d.kinds[k].a.concat(d.kinds[k].next).some(function (x) { return x && x.trim(); })) out.push([id, 'notes', 'kind ' + k]); });
         if (d.list.words.trim()) out.push([id, 'todo', 'list']);
+        var h = d.boxes.helper, printed = h && d.helper && d.helper.printed === JSON.stringify(h.v); // on paper already
         Object.keys(d.boxes).forEach(function (k) {
           var b = d.boxes[k], m = /(\d+)$/.exec(k), all = F && F.id === id && m && (/^person/.test(k) ? F.people : /^change/.test(k) ? F.notes : F.tasks);
           if (all && !all.some(function (x) { return x.id === Number(m[1]); })) return void delete d.boxes[k]; // what it was about is gone
-          if (b.words) out.push([id, b.tab, b.form, b.open]);
+          if (b.words && !(k === 'helper' && printed)) out.push([id, b.tab, b.form, b.open]);
         });
       });
       if (look && look.note !== undefined && look.note !== look.words) out.push([look.family, 'todo', '']);
@@ -552,7 +589,17 @@
       var s = el('select', { 'class': 'nl-select' }, options.map(function (o) { return el('option', { value: o[0], text: o[1] }); }));
       s.value = value; return s;
     }
-    function put(kids) { noSheet(); app.textContent = ''; kids.forEach(function (k) { if (k) app.appendChild(k); }); }
+    function put(kids) {
+      noSheet(); app.textContent = ''; kids.forEach(function (k) { if (k) app.appendChild(k); });
+      if (app.className) settle();
+    }
+    // The room kept while the page loads goes with the first screen that fills it. A short first screen keeps it
+    // until something is pressed, or the footer would jump into view.
+    var pressed = false;
+    function settle() {
+      app.className = '';
+      if (!pressed && app.parentNode.parentNode.getBoundingClientRect().bottom < innerHeight) app.className = 'is-opening';
+    }
     function day(iso, year) {
       var d = new Date(iso.length === 10 ? iso + 'T12:00:00' : iso);
       return d.toLocaleDateString('en-US', year || d.getFullYear() !== new Date().getFullYear() ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' });
@@ -1005,8 +1052,8 @@
     }
     // The browser's own Print never asked about the notes, so it gets the sheet without them.
     // Put back at the next touch or key, not at afterprint: a phone can send that before its preview is drawn.
-    ['pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, function () { if (F && paper.firstChild) sheet(['people', 'todo']); }, true); });
-    function noSheet() { paper.textContent = ''; paper.classList.remove('is-week'); document.body.classList.remove('nl-fam-paper'); }
+    ['pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, function () { pressed = true; if (F && paper.firstChild) sheet(['people', 'todo']); }, true); });
+    function noSheet() { paper.textContent = ''; paper.className = 'nl-fam-sheet'; document.body.classList.remove('nl-fam-paper'); }
     function sheet(on) {
       noSheet();
       if (!canPrint()) return;
@@ -1042,6 +1089,72 @@
       paper.classList.add('is-week'); document.body.classList.add('nl-fam-paper');
     }
 
+    // One page for whoever is helping today: only what was picked. What is typed goes on the paper and nowhere else.
+    function helperForm() {
+      var d = draft(), h = d.helper = d.helper || { ticks: {} };
+      var aide = F.people.filter(function (p) { return p.role === 'home health aide'; })[0] || F.people[0];
+      var who = select(F.people.map(function (p) { return ['p' + p.id, p.name]; }).concat([['other', 'Someone else']]), aide ? 'p' + aide.id : 'other');
+      var name = input({ type: 'text', maxlength: 100 }), named = field('Their name', name);
+      var phone = input({ type: 'tel', maxlength: 40, autocomplete: 'tel' }), know = area('', 400, 3);
+      function row(key, words, on) {
+        var b = el('input', { type: 'checkbox', on: { change: function () { h.ticks[key] = b.checked; } } });
+        b.checked = key in h.ticks ? h.ticks[key] : on;
+        return { key: key, box: b, line: el('label', { 'class': 'nl-check' }, [b, el('span', {}, words)]) };
+      }
+      var calls = F.people.filter(function (p) { return p.phone; }).map(function (p) {
+        var r = row('p' + p.id, called(p.name, p.phone), p.role === 'doctor or nurse' || p.role === 'neighbor or friend'); r.p = p; return r;
+      });
+      var jobs = todos().filter(function (t) { return t.due && t.due >= today() && inWeek(t); }).sort(byDate).map(function (t) {
+        var r = row('t' + t.id, [t.title + ', ' + day(t.due)], false); r.t = t; return r;
+      });
+      function group(title, list, none) {
+        return el('fieldset', { 'class': 'nl-ch-asks' }, [el('legend', { 'class': 'nl-label', text: title })].concat(list.length ? list.map(function (r) { return r.line; }) : el('p', { 'class': 'nl-field-help', text: none })));
+      }
+      var phones = group('Who can they call?', calls, '');
+      function choose() {
+        named.hidden = who.value !== 'other'; name.required = !named.hidden;
+        calls.forEach(function (r) { r.line.hidden = r.key === who.value; });
+        phones.hidden = calls.every(function (r) { return r.line.hidden; });
+      }
+      who.addEventListener('change', choose);
+      var f = formOf([
+        el('h2', { 'class': 'nl-fam-h3', text: 'A sheet for someone who is helping' }),
+        F.people.length ? field('Who is it for?', who) : null, named, phones, field('Your number, for the sheet', phone),
+        group('What needs doing?', jobs, 'Nothing has a date in the next 7 days.'),
+        field('Anything they should know', know, 'This goes on the paper only. We don’t keep it. No passwords, door codes or account numbers.'),
+        el('div', { 'class': 'nl-fam-btns' }, [submit('Print the sheet'), button('Cancel', function () { delete d.helper; wipe('helper'); form = ''; draw(); }, 'nl-link-btn')])
+      ], function () {
+        if (demo) return act('person');
+        var p = F.people.filter(function (x) { return 'p' + x.id === who.value; })[0];
+        tell('');
+        helperSheet(p ? p.name : name.value.trim(), phone.value.trim(),
+          calls.filter(function (r) { return r.box.checked && !r.line.hidden; }).map(function (r) { return r.p; }),
+          jobs.filter(function (r) { return r.box.checked; }).map(function (r) { return r.t; }), know.value.trim());
+        if (d.boxes.helper) h.printed = JSON.stringify(d.boxes.helper.v);
+        window.print();
+      }, 'helper');
+      choose();
+      return f;
+    }
+    function helperSheet(to, mine, people, list, know) {
+      noSheet();
+      function long(iso) { return (iso ? new Date(iso + 'T12:00:00') : new Date()).toLocaleDateString('en-US', iso ? { month: 'long', day: 'numeric' } : { month: 'long', day: 'numeric', year: 'numeric' }); }
+      function line(name, tel) { return el('div', { 'class': 'nl-fam-call' }, [el('span', { text: name }), el('i'), el('span', { text: tel })]); }
+      var me = member(F.me).name;
+      [el('h1', { text: 'For ' + to }), el('p', { text: F.title + '. Printed ' + long() + ', by ' + me + '.' }),
+        el('h2', { text: 'Who to call' }), el('p', {}, [el('strong', { text: 'In an emergency, 911' })]), mine ? line(me, mine) : null]
+        .concat(people.map(function (p) { return line(p.name, p.phone); }), list.length ? el('h2', { text: 'To do' }) : null,
+          list.map(function (t) { return el('div', { 'class': 'nl-fam-box' }, [el('span'), el('div', { text: t.title + (/[.?!]$/.test(t.title) ? ' ' : ', ') + long(t.due) })]); }),
+          know ? [el('h2', { text: 'Good to know' }), el('p', { 'class': 'nl-fam-know', text: know })] : [],
+          el('p', { 'class': 'nl-fam-foot', text: 'For how the day went, print the daily log: www.nestlonger.com/printables/' }))
+        .forEach(function (x) { if (x) paper.appendChild(x); });
+      // Too long for one page: the space closes up first. The letters never shrink, so the rest goes on a second page.
+      paper.className = 'nl-fam-sheet is-helper is-measured';
+      var tight = paper.offsetHeight > 930; // a Letter page has 960 between its margins
+      paper.className = 'nl-fam-sheet is-helper' + (tight ? ' is-tight' : '');
+      document.body.classList.add('nl-fam-paper');
+    }
+
     // ---------- to do ----------
     function todoTab() {
       if (look) return look.step === 1 ? lookChanges() : lookMoves();
@@ -1067,6 +1180,7 @@
       var done = F.tasks.filter(function (t) { return t.done_at; }).sort(function (a, b) { return a.done_at < b.done_at ? 1 : -1; });
       if (done.length) out.push(fold('Done (' + done.length + ')', 'done', [el('ul', { 'class': 'nl-plan-steps nl-plan-steps--tick' }, done.map(taskItem))]));
       var left = IDEAS.filter(function (i) { return !F.tasks.some(function (t) { return isLook(i) ? isLook(t) && !t.done_at : t.title === i[1]; }) && (i[1] !== HOME_LIST || missed.indexOf(HOME_LIST) > -1); });
+      if (F.tasks.length) out.push(happened());
       if (left.length) out.push(fold('Ideas for the long run', 'ideas', [el('p', { 'class': 'nl-start-note', text: 'Ready-made to-dos. Add the ones that fit; you can change them after.' })].concat(ideas(left))));
       return out;
     }
@@ -1151,6 +1265,57 @@
       var d = el('details', { 'class': 'nl-fam-fold', open: !!folds[key] }, [el('summary', { text: title })].concat(kids));
       d.addEventListener('toggle', function () { folds[key] = d.open; });
       return d;
+    }
+    // Did something just happen? A pick, and the to-dos for it. The pick and the ticks stay in this tab.
+    function happened() {
+      var d = draft(), s = d.event = d.event || { at: '', ticks: {} }, e = EVENTS[s.at], at = F.id;
+      var box = select([['', 'Choose one']].concat(EVENTS.map(function (x, i) { return [String(i), x[0]]; })), s.at);
+      box.addEventListener('change', function () { s.at = box.value; s.ticks = {}; folds.event = true; draw(); });
+      var kids = [el('p', { 'class': 'nl-start-note', text: 'Pick it, and choose what goes on the list.' }), field('What happened?', box)];
+      function isOpen(title) { return F.tasks.some(function (t) { return !t.done_at && t.title === title; }); }
+      if (e) {
+        var had = e[1].filter(isOpen), offer = e[1].filter(function (x) { return !isOpen(x); }), gone = away();
+        var boxes = offer.map(function (title) {
+          var b = el('input', { type: 'checkbox', on: { change: function () { s.ticks[title] = b.checked; count(); } } });
+          // Done before, or put away with "Not for us": there to pick, but not picked for them.
+          b.checked = title in s.ticks ? s.ticks[title] : gone.indexOf(title) < 0 && !F.tasks.some(function (t) { return t.title === title; });
+          return b;
+        });
+        var go = button('', add, 'nl-btn nl-btn-primary');
+        if (e[2]) kids.push(el('p', { 'class': 'nl-field-help', text: 'If someone is hurt or suddenly confused, call 911 or the doctor before this list.' }));
+        if (offer.length) kids.push(el('fieldset', { 'class': 'nl-ch-asks' }, [el('legend', { 'class': 'nl-label', text: 'Add to the list' })]
+          .concat(offer.map(function (x, i) { return el('label', { 'class': 'nl-check' }, [boxes[i], el('span', { text: x })]); }))));
+        kids.push(!offer.length ? el('p', { 'class': 'nl-fam-meta', text: 'All of these are on your list.' }) : had.length ? el('p', { 'class': 'nl-fam-meta', text: 'Already on the list: ' + had.join('; ') }) : null);
+        if (offer.length) { kids.push(el('div', { 'class': 'nl-fam-btns' }, [go])); count(); }
+      }
+      function picked() { return offer.filter(function (x, i) { return boxes[i].checked; }); }
+      function count() { var n = picked().length; go.disabled = !n; go.textContent = n ? 'Add ' + many(n, 'to-do', 'to-dos') : 'Add'; }
+      function add() {
+        if (demo) return act('task');
+        var list = picked();
+        go.disabled = true; tell('');
+        sendAll(at, list.map(function (title) {
+          var i = IDEAS.filter(function (x) { return x[1] === title; })[0];
+          return ['task', { title: i[1], detail: i[2], href: i[3], phase: 'now', pro: i[5] }];
+        })).then(function (sent) {
+          if (sent.signed_out) return signIn(sent.error);
+          function done() { delete d.event; folds.event = false; if (!shown('')) only = ''; week = false; }
+          function good() { tell('Added ' + many(list.length, 'to-do', 'to-dos') + '. Who has ' + (list.length === 1 ? 'it?' : 'each one?')); }
+          if (!sent.error) { done(); show(sent.last); return good(); }
+          // An answer can be lost after the to-do was saved, so the page is read again before anything is said.
+          return call('me?family=' + at).catch(function () { return {}; }).then(function (now) {
+            if (now.signed_out) return signIn(now.error);
+            var f = now.families ? now.family : sent.last && sent.last.family;
+            var left = list.filter(function (x) { return !f || !f.tasks.some(function (t) { return !t.done_at && t.title === x; }); });
+            offer.forEach(function (x) { s.ticks[x] = left.indexOf(x) > -1; });
+            if (!left.length) done();
+            if (now.families) show(now); else if (sent.last) show(sent.last); else draw();
+            if (!left.length) return good();
+            tell((/^This page is full/.test(sent.error) ? sent.error + ' ' : '') + 'Not on the list yet: ' + left.join('; ') + '.' + (/^This page is full/.test(sent.error) ? '' : ' Please try again.'), true);
+          });
+        });
+      }
+      return fold('Did something just happen?', 'event', [el('div', { 'class': 'nl-start-carried nl-fam-now' }, kids)]);
     }
     // Ideas put away are kept by title, on this device only.
     var AWAY = 'nl_family_away', awayAll = null;
@@ -1680,6 +1845,8 @@
             twoTap('Remove', 'Yes, remove them', function (b) { act('person', { id: p.id, remove: true }, b); })])
         ]);
       })) : el('p', { 'class': 'nl-form-lede', text: 'Add everyone who helps: the aide, the plumber you trust, the neighbor with a key. Then anyone in the family can call them.' }));
+      if (form === 'helper') out.push(helperForm());
+      else if (F.people.length || todos().length) out.push(el('p', { 'class': 'nl-fam-add' }, [button('Print a sheet for a helper', function () { openForm('helper'); var s = app.querySelector('.nl-fam-form select'); if (s) s.focus(); }, 'nl-link-btn')]));
       if (demo) return out;
       out.push(el('h2', { 'class': 'nl-fam-h', text: 'Find one for us' }));
       out.push(el('p', { 'class': 'nl-start-note' }, ['Tell us who you need. We read every request and answer by email. Free, with no obligation. ', el('a', { href: '/who-helps/', target: '_blank', rel: 'noopener', text: 'What each one does' }), '.']));
