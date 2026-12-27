@@ -6,7 +6,8 @@ which the menu and /guides/ are written from. No page may be dated after today i
 sitemap (tools/page-dates.json), and every public page names a picture that is in
 the repo. It also names, without failing, each phone
 number in page text that isn't a link (tools/phones.py links them), a day on which more than
-30 pages changed, a page whose shared picture isn't drawn yet, and the ten public
+30 pages changed, a page whose shared picture isn't drawn yet, a live guide or post that
+fewer than three other pages link in their text (tools/build-page-links.py), and the ten public
 pages whose sources were read longest ago.
 
 Run it after the generators (tools/build-blog.py, tools/build-sitemap.py), so pages
@@ -34,6 +35,7 @@ import share_pictures
 import topics
 
 plain_check = importlib.import_module('plain-check')
+page_links = importlib.import_module('build-page-links')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {'.git', '.github', 'tools', 'worker', 'node_modules'}
@@ -162,6 +164,8 @@ def main():
         print(f'warning: {u}; python3 tools/plain-check.py {u.split(":")[0]} lists them')
     for u in undrawn:
         print(f'warning: {u}; run python3 tools/build-share-pictures.py, then tools/build-sitemap.py')
+    for address, n in page_links.thin().items():
+        print(f'warning: {address} is linked in the text of {n} other live page(s); add lines to tools/page-links.json until {page_links.FEWEST} link it')
     for m in many:
         print(f'warning: {m}')
     print('sources read longest ago: ' + ', '.join(f'{p} {d}' for d, p in checked.oldest(10)))

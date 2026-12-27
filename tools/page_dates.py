@@ -41,6 +41,7 @@ SHARED = re.compile("|".join((
     r'<!-- nl-read-next -->.*?<!-- /nl-read-next -->',
     r'<!-- nl-on-page -->.*?<!-- /nl-on-page -->',
     r'<!-- nl-next-step -->.*?<!-- /nl-next-step -->',
+    r'<!-- nl-page-link -->.*?<!-- /nl-page-link -->',
     r'<!-- nl-family-todo -->.*?<!-- /nl-family-todo -->',
     # the plan strip and the closing invitation it replaced, the "Sources last checked" line, and the button that opens a closed list
     r'<aside class="nl-post-cta\b.*?</aside>',

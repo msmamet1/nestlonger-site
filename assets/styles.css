@@ -2648,6 +2648,7 @@ h1, h2, h3 { text-wrap: balance; }
 .nl-post-body h2[data-step]::before { content: attr(data-step); top: 0; }
 
 .nl-post-note { padding-left: 18px; border-left: 3px solid var(--nl-accent); }
+.nl-page-link { margin-top: 16px; } /* tools/build-page-links.py: the line that ends a section */
 .nl-town-fold[open] > summary { margin-bottom: 16px; }
 
 .nl-on-page.is-wide-only { display: none; }
