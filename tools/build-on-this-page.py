@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MAP = ROOT / "tools" / "on-this-page.json"
 BLOCK = re.compile(r"[ \t]*<!-- nl-on-page -->.*?<!-- /nl-on-page -->\n", re.S)
-HERO_LEDE = re.compile(r'<section id="hero".*?<p class="nl-lede">.*?</p>\n', re.S)
+HERO_LEDE = re.compile(r'<section id="hero".*?<p class="nl-lede">.*?</p>\n(?:\s*<nav class="nl-choices".*?</nav>\n)?', re.S)
 BODY = re.compile(r'<div class="nl-post-body[^"]*">')
 FIRST_SECTION = re.compile(r"^[ \t]*(?:<section[^>]*>\s*)?<h2\b", re.M)
 FEWEST, MOST = 5, 8
@@ -121,7 +121,10 @@ def main():
             continue
         indent = re.match(r"\n*([ \t]*)", bare[at:]).group(1)
         kind = " is-side" if any(path.match(pattern) for pattern in SIDE) else ""
-        new = bare[:at] + block([link[:2] for link in kept], indent, kind) + bare[at:]
+        listed = block([link[:2] for link in kept], indent, kind)
+        if 'class="nl-choices"' in bare:  # the choice tiles come first, so the list stays closed
+            listed = re.sub(r"[ \t]*<script>if \(innerWidth > 880\).*?</script>\n", "", listed)
+        new = bare[:at] + listed + bare[at:]
         if new != raw:
             path.write_text(new, encoding="utf-8")
             changed += 1

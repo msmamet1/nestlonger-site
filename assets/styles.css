@@ -111,7 +111,7 @@ body { font-family: var(--nl-font-sans); background: var(--nl-linen); color: var
 a { color: var(--nl-sage); text-decoration: none; }
 
 /* Links in a sentence are underlined, so color is never the only sign. No weight of its own: a tile, card or button keeps its own. */
-:where(main) :where(p, li, dd, td, th, figcaption, .nl-step-body, .nl-approach-body, .nl-form-fine, .nl-faq-a) a:where(:not(.nl-btn, .nl-tile h3 a, .nl-privacy-toc a)) { text-decoration: underline;
+:where(main) :where(p, li, dd, td, th, figcaption, .nl-step-body, .nl-approach-body, .nl-form-fine, .nl-faq-a) a:where(:not(.nl-btn, .nl-tile h3 a, .nl-privacy-toc a, .nl-choices a)) { text-decoration: underline;
   text-underline-offset: 3px; text-decoration-thickness: 1px; }
 /* The number after a fact is small, so it takes room to press without moving its line. */
 sup { font-size: var(--nl-type-fine); line-height: 0; }
@@ -1362,6 +1362,23 @@ h1, h2, h3 { text-wrap: balance; }
 .nl-hero-copy .nl-hero-stat-num { color: var(--nl-porch); }
 .nl-hero-copy .nl-hero-stats, .nl-hero-copy .nl-hero-stat, .nl-hero-copy .nl-hero-stat:last-child { border-color: rgba(220, 235, 216, 0.28); }
 .nl-hero-copy .nl-hero-stat:first-child { padding-left: 0; }
+
+/* --- What a reader came to choose: two to four tiles in the opening band --- */
+.nl-choices { margin-top: var(--nl-space-l); }
+.nl-hero-copy .nl-choices p { font-size: var(--nl-type-body); font-weight: 600; margin-bottom: var(--nl-space-s); }
+.nl-choices ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--nl-space-s); list-style: none; }
+.nl-choices a { display: flex; align-items: center; justify-content: space-between; gap: var(--nl-space-s); height: 100%; min-height: 56px;
+  padding: var(--nl-space-s) var(--nl-space-m); background: white; border-radius: var(--nl-radius-m); color: var(--nl-sage);
+  font-size: var(--nl-type-body); font-weight: 500; line-height: 1.35; text-decoration: none; }
+.nl-choices a:hover { background: var(--nl-sage-light); }
+.nl-choices a:focus-visible { outline-color: var(--nl-porch); }
+.nl-choices svg { width: 18px; height: 18px; flex: none; }
+@media (max-width: 880px) { .nl-choices ~ .nl-on-page { display: none; } } /* on a phone the tiles do its job */
+@media (max-width: 23em) { .nl-choices ul { grid-template-columns: minmax(0, 1fr); } }
+@media print { .nl-choices { display: none; } }
+.nl-section-inner > .nl-lede { margin-top: var(--nl-space-l); font-size: var(--nl-type-body); } /* a note that closes a section */
+.nl-section-head .nl-lede + .nl-lede { margin-top: var(--nl-space-m); }
+
 /* A guide, post, town or tool page is one column, so its title and first paragraph
    paint the band themselves, edge to edge. */
 .nl-blog { padding-top: 0; }
@@ -1471,6 +1488,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .nl-checklist inpu
 .nl-home-stat small { display: block; margin-top: var(--nl-space-m); font-size: var(--nl-type-fine); color: var(--nl-light); }
 .nl-home-hero + .nl-section { padding-bottom: var(--nl-space-2xl); }
 @media (max-width: 1024px) { .nl-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* On a phone a step's number, and a card's drawing, stand beside the words. */
+@media (max-width: 880px) {
+  .nl-step { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--nl-space-m); }
+  .nl-step > * { grid-column: 2; }
+  .nl-step > .nl-step-num { grid-area: 1 / 1 / span 9; width: 40px; height: 40px; margin-bottom: 0; }
+  .nl-ins-card:has(> .nl-ins-fold) > .nl-icon { display: none; }
+  .nl-ins-card:has(> .nl-icon + .nl-ins-name) { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--nl-space-m); align-items: center; }
+  .nl-ins-card > .nl-icon ~ :not(.nl-ins-name) { grid-column: 1 / -1; }
+  main .nl-split-img { aspect-ratio: 3 / 2; height: auto; object-fit: cover; }
+  main .nl-split-img--whole { aspect-ratio: 1; object-position: 50% 80%; }
+  .nl-ins-card > .nl-icon, .nl-ins-card > .nl-icon + .nl-ins-name { margin-bottom: var(--nl-space-s); }
+}
 @media (max-width: 880px) {
   .nl-home-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; }
   .nl-home-hero-copy { padding: var(--nl-space-l) var(--nl-space-l) var(--nl-space-xl); }
@@ -1500,7 +1529,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .nl-checklist inpu
 .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede:has(+ .nl-band-steps) { margin-bottom: 0; padding-bottom: var(--nl-space-l); }
 .nl-band-steps li { position: relative; counter-increment: nl-band; min-height: 60px;
   padding: var(--nl-space-m) 0 var(--nl-space-m) var(--nl-space-2xl); border-top: 1px solid rgba(220, 235, 216, 0.28); line-height: 1.68; }
-.nl-hero-copy a:not(.nl-btn), .nl-about-hero a:not(.nl-btn), .nl-partner-hero a:not(.nl-btn), .nl-blog-inner > .nl-eyebrow a, .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede a, .nl-blog-inner > .nl-blog-h1 + .nl-post-meta a, .nl-band-steps a { color: white; text-decoration: underline; text-underline-offset: 3px; }
+.nl-hero-copy a:not(.nl-btn, .nl-choices a), .nl-about-hero a:not(.nl-btn), .nl-partner-hero a:not(.nl-btn), .nl-blog-inner > .nl-eyebrow a, .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede a, .nl-blog-inner > .nl-blog-h1 + .nl-post-meta a, .nl-band-steps a { color: white; text-decoration: underline; text-underline-offset: 3px; }
 .nl-band-steps li::before, .nl-post-body h2[data-step]::before { position: absolute; left: 0; width: 38px; height: 38px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; background: var(--nl-sage-light); color: var(--nl-sage);
   font: 600 var(--nl-type-body) / 1 var(--nl-font-serif); letter-spacing: 0; }
