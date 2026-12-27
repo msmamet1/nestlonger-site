@@ -19,6 +19,8 @@
 // "as" turns what was typed into the form's own way: a date like 3/14/1942 (date, digits, month,
 // day, year), a month and year (month-year), a name (initials), a phone (phone for its ten digits,
 // or phone-area, phone-start, phone-end), an address on one line (street, city, state, zip).
+// "house" and "road" are the two halves of the street, "money" a sum in dollars, "sum" several added
+// up, "tax-year" a town's tax year and "july" the July that begins it.
 // "tick" ticks a box when its words are there. "at" lines several boxes' words up under the labels
 // of one long line. "since" is the first year a date may have, and "old" what to say before it. "front" is a second PDF, such as a fax cover sheet, with its own "words"; its
 // pages go first in the same file.
@@ -43,7 +45,7 @@
 //
 // "text" is a fixed word instead of a box. "lead" puts words before the rest when its box is filled.
 // "choose" with a spot in place of a field writes the mark there. A long answer in one of the
-// agency's tall boxes runs over several lines. "small" lets the words go below 9 points where a line
+// agency's tall boxes runs over several lines. "big" starts them smaller than 11 in a low box. "small" lets the words go below 9 points where a line
 // is too short for what it asks, such as 17 letters of a car's number. "hide", beside "words", names
 // the form's own buttons to leave out when two of them share a name; the printed boxes under them stay.
 //
@@ -154,15 +156,28 @@
       }
       if (place.as === 'first-letter') return text.charAt(0).toUpperCase();
       var name = [].concat(place.from)[0], part = place.as;
+      if (part === 'money' || part === 'sum') { // sum adds the boxes; money is one of them, both as 1,200.00
+        var cents = [].concat(place.from).reduce(function (sum, one) {
+          var amount = typed(one).replace(/[$,\s]/g, '');
+          if (amount && !/^\d{1,9}(\.\d{1,2})?$/.test(amount)) throw new Fix('Type “' + called(one) + '” in dollars, like 1,200.', box(one));
+          return sum + Math.round(amount * 100);
+        }, 0);
+        return (Math.floor(cents / 100) + '').replace(/\B(?=(\d{3})+$)/g, ',') + '.' + ('0' + cents % 100).slice(-2);
+      }
+      if (part === 'tax-year' || part === 'july') { // a town's tax year begins the July before
+        if (!/^20\d\d$/.test(text)) throw new Fix('Type “' + called(name) + '” as four numbers, like 2027.', box(name));
+        return part === 'july' ? String(text - 1) : text;
+      }
       if (/^phone/.test(part)) {
         var n = text.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
         if (n.length !== 10) throw new Fix('Type “' + called(name) + '” with its area code, like 617-555-0119.', box(name));
         return { phone: n, 'phone-area': n.slice(0, 3), 'phone-start': n.slice(3, 6), 'phone-end': n.slice(6) }[part];
       }
-      if (/^(street|city|state|zip|street-town|city-line)$/.test(part)) {
+      if (/^(street|house|road|city|state|zip|street-town|city-line)$/.test(part)) {
         var a = text.match(/^(.+?),\s*([^,]+?),?\s+([A-Za-z]{2})\.?,?\s+(\d{5})(?:-\d{4})?$/);
         if (!a) throw new Fix('Type “' + called(name) + '” with commas, like 48 Oak Road, Quincy, MA 02169.', box(name));
-        return { street: a[1], city: a[2], state: a[3].toUpperCase(), zip: a[4], 'street-town': a[1] + ', ' + a[2], 'city-line': a[2] + ', ' + a[3].toUpperCase() + ' ' + a[4] }[part];
+        var no = a[1].match(/^(\d\S*)\s+(.+)$/) || [0, '', a[1]];
+        return { street: a[1], house: no[1], road: no[2], city: a[2], state: a[3].toUpperCase(), zip: a[4], 'street-town': a[1] + ', ' + a[2], 'city-line': a[2] + ', ' + a[3].toUpperCase() + ' ' + a[4] }[part];
       }
       if (part === 'month-year') {
         var m = text.match(/^(\d{1,2})\D+(\d{4})$/);
@@ -189,7 +204,7 @@
         }
       });
       if (place.letters && text.length > place.letters) throw new Fix('The form has room for ' + place.letters + ' letters in “' + called(name) + '”. Shorten it, or leave that box empty and write it in by hand.', box(name));
-      for (var size = BIG; size >= (place.small || SMALL); size -= 0.5) {
+      for (var size = place.big || BIG; size >= (place.small || SMALL); size -= 0.5) {
         var lines = [];
         text.split('\n').forEach(function (part) {
           var line = '';
@@ -321,7 +336,7 @@
           (f.pen ? [{ title: f.pen }] : []).concat(f.form.todo.filter(used)).forEach(function (t) {
             line(t.title + (t.detail ? '. ' + t.detail : /\.$/.test(t.title) ? '' : '.'), 10.5, false, 72, 3);
           });
-          y -= 8;
+          y -= 5;
         });
         given = null;
         line(all.foot, 9, false, 56, 0);
