@@ -93,7 +93,6 @@
   --nl-content-max: 960px;
   --nl-page-pad: 40px;
   --nl-side: 248px; /* "On this page" beside the text: a 200px list and 48px */
-  --nl-page-pad-mobile: 24px;
   --nl-section-pad: 80px;
   --nl-section-pad-mobile: 52px;
 }
@@ -870,7 +869,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-ins-name { margin-bottom: var(--nl-space-s); }
 
 @media (max-width: 880px) {
-  .nl-trust .nl-hero-proof { padding: var(--nl-space-m) var(--nl-page-pad-mobile); justify-content: flex-start; }
+  .nl-trust .nl-hero-proof { padding: var(--nl-space-m) var(--nl-page-pad); justify-content: flex-start; }
   .nl-ins-grid { grid-template-columns: 1fr; }
 }
 
@@ -879,14 +878,14 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   .nl-parts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 880px) {
-  .nl-section { padding: var(--nl-section-pad-mobile) var(--nl-page-pad-mobile); }
+  .nl-section { padding: var(--nl-section-pad-mobile) var(--nl-page-pad); }
   /* Photo above the headline on small screens; the stat card drops below the form. */
   .nl-steps { grid-template-columns: 1fr; }
   .nl-steps .nl-step:not(:last-child) .nl-step-num::after { display: none; }
   .nl-callout { grid-template-columns: 1fr; gap: var(--nl-space-l); padding: var(--nl-space-l) var(--nl-space-l); }
   .nl-founder-moment { grid-template-columns: 1fr; gap: var(--nl-space-l); padding: var(--nl-space-l); }
-  .nl-email-cta { padding: var(--nl-section-pad) var(--nl-page-pad-mobile); }
-  .nl-footer { padding: var(--nl-space-2xl) var(--nl-page-pad-mobile) var(--nl-space-l); }
+  .nl-email-cta { padding: var(--nl-section-pad) var(--nl-page-pad); }
+  .nl-footer { padding: var(--nl-space-2xl) var(--nl-page-pad) var(--nl-space-l); }
   .nl-footer-inner { grid-template-columns: 1fr; gap: var(--nl-space-xl); }
 }
 @media (max-width: 620px) {
@@ -1107,7 +1106,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-search-end { margin-top: var(--nl-space-xl); padding: var(--nl-space-l); background: var(--nl-cream); border: var(--nl-border-thin);
   border-radius: var(--nl-radius-xl); }
 .nl-search-end p { font-size: var(--nl-type-body); line-height: 1.6; color: var(--nl-mid); margin-bottom: var(--nl-space-m); }
-@media (max-width: 880px) { .nl-search { padding: var(--nl-space-xl) var(--nl-page-pad-mobile) var(--nl-space-2xl); } }
+@media (max-width: 880px) { .nl-search { padding: var(--nl-space-xl) var(--nl-page-pad) var(--nl-space-2xl); } }
 .nl-search [hidden] { display: none; }
 
 /* ===== PLAN: SHARE, TICK OFF, CHECK IN ===== */
@@ -1649,7 +1648,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .nl-checklist inpu
 }
 @media (min-width: 1100px) and (max-width: 1199px) { .nl-nav-links { gap: var(--nl-space-m); } }
 @media (min-width: 1240px) { .nl-nav-links { gap: var(--nl-space-l); } }
-@media (max-width: 880px) { .nl-nav-mobile-panel { padding-left: var(--nl-page-pad-mobile); padding-right: var(--nl-page-pad-mobile); } }
+@media (max-width: 880px) { .nl-nav-mobile-panel { padding-left: var(--nl-page-pad); padding-right: var(--nl-page-pad); } }
 @media (max-width: 620px) {
   .nl-footer-cols { display: block; }
   .nl-footer-col { border-bottom: 1px solid rgba(220, 235, 216, 0.2); }
@@ -1660,7 +1659,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .nl-checklist inpu
     line-height: 1.35; }
   .nl-footer-col[open] { padding-bottom: var(--nl-space-s); }
 }
-@media (max-width: 359px) { .nl-nav-links .nl-btn-sm { padding: var(--nl-space-s) var(--nl-space-s); font-size: var(--nl-type-fine); } }
+@media (max-width: 374px) { .nl-nav-inner { padding: 0 var(--nl-space-m); } .nl-nav-links .nl-btn-sm { padding: var(--nl-space-s) var(--nl-space-s); font-size: var(--nl-type-fine); } }
 
 /* ===== PAGE TRAIL =====
    "Care / Help at home" above a title, on the green band, written by tools/build-trail.py.
