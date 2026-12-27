@@ -1,0 +1,153 @@
+{
+  "about": "Where each box's words go on the form; va-10-0103.json says how to read it. One line holds a whole name with its labels printed under it, so \"at\" gives the start of each part. \"since\" refuses a year before the Registry's records start and says \"old\" instead. The number of copies and the total have no boxes in the file, so they are written on the page. The signature, the date of the request and the part about a Social Security number are left for a pen.",
+  "form": "ma-vital-record",
+  "file": "ma-vital-record.pdf",
+  "saveAs": "vital-record-request.pdf",
+  "source": "https://www.mass.gov/doc/vital-records-mail-order-form-0/download",
+  "read": "2026-12-27",
+  "need": [
+    {
+      "box": "cr-b-first",
+      "say": "Type their first name.",
+      "when": {
+        "box": "cr-which",
+        "is": [
+          "Birth"
+        ]
+      }
+    },
+    {
+      "box": "cr-b-born",
+      "say": "Type their last name at birth.",
+      "when": {
+        "box": "cr-which",
+        "is": [
+          "Birth"
+        ]
+      }
+    },
+    {
+      "box": "cr-b-date",
+      "say": "Type a birth date. A best guess is fine.",
+      "when": {
+        "box": "cr-which",
+        "is": [
+          "Birth"
+        ]
+      }
+    },
+    {
+      "box": "cr-a-first",
+      "say": "Type the first person’s first name.",
+      "when": {
+        "box": "cr-which",
+        "is": [
+          "Marriage"
+        ]
+      }
+    },
+    {
+      "box": "cr-a-last",
+      "say": "Type the first person’s last name.",
+      "when": {
+        "box": "cr-which",
+        "is": [
+          "Marriage"
+        ]
+      }
+    },
+    {
+      "box": "cr-c-first",
+      "say": "Type the second person’s first name.",
+      "when": {
+        "box": "cr-which",
+        "is": [
+          "Marriage"
+        ]
+      }
+    },
+    {
+      "box": "cr-c-last",
+      "say": "Type the second person’s last name.",
+      "when": {
+        "box": "cr-which",
+        "is": [
+          "Marriage"
+        ]
+      }
+    },
+    {
+      "box": "cr-m-date",
+      "say": "Type a wedding date. A best guess is fine.",
+      "when": {
+        "box": "cr-which",
+        "is": [
+          "Marriage"
+        ]
+      }
+    },
+    {
+      "box": "cr-d-first",
+      "say": "Type their first name.",
+      "when": {
+        "box": "cr-which",
+        "is": [
+          "Death"
+        ]
+      }
+    },
+    {
+      "box": "cr-d-last",
+      "say": "Type their last name.",
+      "when": {
+        "box": "cr-which",
+        "is": [
+          "Death"
+        ]
+      }
+    },
+    {
+      "box": "cr-d-date",
+      "say": "Type a date of death. A best guess is fine.",
+      "when": {
+        "box": "cr-which",
+        "is": [
+          "Death"
+        ]
+      }
+    }
+  ],
+  "differ": [],
+  "words": [
+    {"from": ["cr-b-first", "cr-b-middle", "cr-b-born"], "field": "Name of Subject- Birth", "at": [75, 190, 310], "small": 8, "when": {"box": "cr-which", "is": ["Birth"]}},
+    {"from": ["cr-p1-first", "cr-p1-middle", "cr-p1-last", "cr-p1-born"], "field": "Parent 1 Name-Birth", "at": [8, 85, 190, 315], "small": 8, "when": {"box": "cr-which", "is": ["Birth"]}},
+    {"from": ["cr-p2-first", "cr-p2-middle", "cr-p2-last", "cr-p2-born"], "field": "Parent 2 Name-Birth", "at": [8, 85, 190, 315], "small": 8, "when": {"box": "cr-which", "is": ["Birth"]}},
+    {"from": ["cr-a-first", "cr-a-middle", "cr-a-last", "cr-a-born"], "field": "PARTY A- Marriage", "at": [25, 105, 205, 335], "small": 8, "when": {"box": "cr-which", "is": ["Marriage"]}},
+    {"from": ["cr-c-first", "cr-c-middle", "cr-c-last", "cr-c-born"], "field": "PARTY B- Marriage", "at": [25, 105, 205, 335], "small": 8, "when": {"box": "cr-which", "is": ["Marriage"]}},
+    {"from": ["cr-d-first", "cr-d-middle", "cr-d-last", "cr-d-born"], "field": "Name of Deceased", "at": [4, 72, 170, 300], "small": 8, "when": {"box": "cr-which", "is": ["Death"]}},
+    {"from": ["cr-s-first", "cr-s-middle", "cr-s-last", "cr-s-born"], "field": "Name of Deceased Spouse", "at": [4, 72, 170, 300], "small": 8, "when": {"box": "cr-which", "is": ["Death"]}},
+    {"from": "cr-b-date", "field": "Date of Birth", "as": "date", "since": 1936, "old": "The state’s copies start in 1936. For an older one, call the State Archives at 617-727-2816.", "when": {"box": "cr-which", "is": ["Birth"]}},
+    {"from": "cr-b-town", "field": "Massachusetts City Town of Birth", "when": {"box": "cr-which", "is": ["Birth"]}},
+    {"from": "cr-copies", "page": 1, "x": 256, "y": 634, "width": 22, "when": {"box": "cr-which", "is": ["Birth"]}},
+    {"from": "cr-total", "page": 1, "x": 471, "y": 634, "width": 60, "when": {"box": "cr-which", "is": ["Birth"]}},
+    {"from": "cr-m-date", "field": "Date of Marriage", "as": "date", "since": 1936, "old": "The state’s copies start in 1936. For an older one, call the State Archives at 617-727-2816.", "when": {"box": "cr-which", "is": ["Marriage"]}},
+    {"from": "cr-m-town", "field": "City/Town of Intentions", "when": {"box": "cr-which", "is": ["Marriage"]}},
+    {"from": "cr-copies", "page": 1, "x": 256, "y": 481, "width": 22, "when": {"box": "cr-which", "is": ["Marriage"]}},
+    {"from": "cr-total", "page": 1, "x": 469, "y": 481, "width": 60, "when": {"box": "cr-which", "is": ["Marriage"]}},
+    {"from": "cr-d-date", "field": "Date of Death", "as": "date", "since": 1936, "old": "The state’s copies start in 1936. For an older one, call the State Archives at 617-727-2816.", "when": {"box": "cr-which", "is": ["Death"]}},
+    {"from": "cr-d-town", "field": "Massachusetts City Town of Death", "when": {"box": "cr-which", "is": ["Death"]}},
+    {"from": "cr-copies", "page": 1, "x": 256, "y": 360, "width": 22, "when": {"box": "cr-which", "is": ["Death"]}},
+    {"from": "cr-total", "page": 1, "x": 469, "y": 360, "width": 60, "when": {"box": "cr-which", "is": ["Death"]}},
+    {"from": "cr-kin", "field": "Relationship to Subject"},
+    {"from": "cr-why", "field": "Citizenship check box", "choose": {"Dual citizenship": "tick"}},
+    {"from": "cr-why", "field": "Passport DL check box", "choose": {"Passport or driver’s license": "tick"}},
+    {"from": "cr-why", "field": "Education check box", "choose": {"Education": "tick"}},
+    {"from": "cr-why", "field": "Benefits check box", "choose": {"Benefits": "tick"}},
+    {"from": "cr-why", "field": "Other check box", "choose": {"Other": "tick"}},
+    {"from": "cr-other", "field": "Other-Reason", "small": 7, "when": {"box": "cr-why", "is": ["Other"]}},
+    {"from": "cr-name", "field": "Mail to Name"},
+    {"from": "cr-street", "field": "Address", "small": 7},
+    {"from": "cr-apt", "field": "Address Apartment #"},
+    {"from": ["cr-city", "cr-state", "cr-zip"], "field": "CityStateZIP Code"}
+  ]
+}

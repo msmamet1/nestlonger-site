@@ -391,7 +391,7 @@
         </nav>
         <!-- /nl-on-page -->
         <p class="nl-ip-paper" id="nl-ip-date">nestlonger.com/guides/important-papers/</p>
-        <div id="nl-ip-list">
+        <div id="nl-ip-list" data-nokeep>
           <section class="nl-ch-group" id="them">
             <h2>Papers about them: birth, marriage, military service</h2>
             <ul class="nl-ch-list">
@@ -450,7 +450,7 @@
         </section>
 
         <div class="nl-ip-keep" id="nl-ip-tools" hidden>
-          <label class="nl-check"><input type="checkbox" id="nl-ip-keep" /><span>Keep this on this device. Leave it off on a shared computer: your ticks stay, but where the papers are does not.</span></label>
+          <label class="nl-check"><input type="checkbox" id="nl-ip-keep" data-nokeep /><span>Keep this on this device. Leave it off on a shared computer: your ticks stay, but where the papers are does not.</span></label>
           <div class="nl-plan-cta-btns">
             <button type="button" class="nl-btn nl-btn-primary" id="nl-ip-print">Print the list</button>
             <button type="button" class="nl-btn nl-btn-ghost" id="nl-ip-erase">Erase it</button>
@@ -531,7 +531,7 @@
         </ul>
 
         <h2 id="birth-marriage">How to replace a birth or marriage certificate</h2>
-        <p>Start with where it happened, and when. Massachusetts can only copy a birth or a marriage that took place here. For another state or country, ask there. For 1935 or earlier, see the State Archives line below before you pay. If your parent is able to, let them do the asking. It’s their own record.</p>
+        <p>Start with where it happened, and when. Massachusetts can only copy a birth or a marriage that took place here. For anywhere else, ask there. For 1935 or earlier, see the State Archives line below first. If your parent can, let them ask. It’s their own record.</p>
         <table class="nl-eq-stack" id="birth-marriage-ways">
           <thead><tr><th scope="col">How you ask</th><th scope="col">What a copy costs</th><th scope="col">How long</th></tr></thead>
           <tbody>
@@ -540,12 +540,85 @@
             <tr><th scope="row">Online or by phone, through VitalChek, <a style="white-space:nowrap" href="tel:+18663008535">(866) 300-8535</a></th><td data-l="What a copy costs"><a href="https://www.mass.gov/info-details/vital-records-service-fees">$54 for the first, $42 for each one more</a></td><td data-l="How long"><a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">7 to 10 business days</a></td></tr>
           </tbody>
         </table>
+<!-- the state's order form -->
+<div class="nl-rows">
+<details class="nl-row" id="order-form">
+<summary><span><h3 class="nl-row-q">Fill in the order form here</h3> <span class="nl-row-line">Birth, marriage or death, 1936 on</span></span></summary>
+<div class="nl-row-a">
+<div class="nl-fill" data-fill="../../assets/forms/ma-vital-record.json" role="group" aria-label="Application for Vital Record" hidden>
+<p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
+<div class="nl-field"><label class="nl-label" for="cr-which">Which record</label><select class="nl-select" id="cr-which" data-word="cr-which" autocomplete="off"><option>Birth</option><option>Marriage</option><option>Death</option></select></div>
+<div data-fill-when="cr-which=Birth">
+<h4 class="nl-row-h">The person born</h4>
+<div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="cr-b-first">First name</label><input class="nl-input" id="cr-b-first" data-word="cr-b-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cr-b-middle">Middle name</label><input class="nl-input" id="cr-b-middle" data-word="cr-b-middle" type="text" autocomplete="off"></div></div>
+<div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="cr-b-born">Last name at birth</label><input class="nl-input" id="cr-b-born" data-word="cr-b-born" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cr-b-date">Date of birth</label><input class="nl-input" id="cr-b-date" data-word="cr-b-date" type="text" autocomplete="off" placeholder="MM/DD/YYYY"></div></div>
+<div class="nl-field"><label class="nl-label" for="cr-b-town">Massachusetts city or town of birth</label><input class="nl-input" id="cr-b-town" data-word="cr-b-town" type="text" autocomplete="off"></div>
+<h4 class="nl-row-h">One parent</h4>
+<div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="cr-p1-first">First name</label><input class="nl-input" id="cr-p1-first" data-word="cr-p1-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cr-p1-middle">Middle name</label><input class="nl-input" id="cr-p1-middle" data-word="cr-p1-middle" type="text" autocomplete="off"></div></div>
+<div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="cr-p1-last">Last name</label><input class="nl-input" id="cr-p1-last" data-word="cr-p1-last" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cr-p1-born">Last name at birth</label><input class="nl-input" id="cr-p1-born" data-word="cr-p1-born" type="text" autocomplete="off"></div></div>
+<h4 class="nl-row-h">The other parent</h4>
+<div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="cr-p2-first">First name</label><input class="nl-input" id="cr-p2-first" data-word="cr-p2-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cr-p2-middle">Middle name</label><input class="nl-input" id="cr-p2-middle" data-word="cr-p2-middle" type="text" autocomplete="off"></div></div>
+<div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="cr-p2-last">Last name</label><input class="nl-input" id="cr-p2-last" data-word="cr-p2-last" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cr-p2-born">Last name at birth</label><input class="nl-input" id="cr-p2-born" data-word="cr-p2-born" type="text" autocomplete="off"></div></div>
+</div>
+<div data-fill-when="cr-which=Marriage">
+<h4 class="nl-row-h">One person</h4>
+<div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="cr-a-first">First name</label><input class="nl-input" id="cr-a-first" data-word="cr-a-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cr-a-middle">Middle name</label><input class="nl-input" id="cr-a-middle" data-word="cr-a-middle" type="text" autocomplete="off"></div></div>
+<div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="cr-a-last">Last name</label><input class="nl-input" id="cr-a-last" data-word="cr-a-last" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cr-a-born">Last name at birth</label><input class="nl-input" id="cr-a-born" data-word="cr-a-born" type="text" autocomplete="off"></div></div>
+<h4 class="nl-row-h">The other person</h4>
+<div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="cr-c-first">First name</label><input class="nl-input" id="cr-c-first" data-word="cr-c-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cr-c-middle">Middle name</label><input class="nl-input" id="cr-c-middle" data-word="cr-c-middle" type="text" autocomplete="off"></div></div>
+<div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="cr-c-last">Last name</label><input class="nl-input" id="cr-c-last" data-word="cr-c-last" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cr-c-born">Last name at birth</label><input class="nl-input" id="cr-c-born" data-word="cr-c-born" type="text" autocomplete="off"></div></div>
+<div class="nl-field"><label class="nl-label" for="cr-m-date">Wedding date</label><input class="nl-input" id="cr-m-date" data-word="cr-m-date" type="text" autocomplete="off" placeholder="MM/DD/YYYY"></div>
+<div class="nl-field"><label class="nl-label" for="cr-m-town">City or town where they filed to marry</label><input class="nl-input" id="cr-m-town" data-word="cr-m-town" type="text" autocomplete="off"></div>
+</div>
+<div data-fill-when="cr-which=Death">
+<h4 class="nl-row-h">The person who died</h4>
+<div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="cr-d-first">First name</label><input class="nl-input" id="cr-d-first" data-word="cr-d-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cr-d-middle">Middle name</label><input class="nl-input" id="cr-d-middle" data-word="cr-d-middle" type="text" autocomplete="off"></div></div>
+<div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="cr-d-last">Last name</label><input class="nl-input" id="cr-d-last" data-word="cr-d-last" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cr-d-born">Last name at birth</label><input class="nl-input" id="cr-d-born" data-word="cr-d-born" type="text" autocomplete="off"></div></div>
+<h4 class="nl-row-h">Their husband or wife, if any</h4>
+<div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="cr-s-first">First name</label><input class="nl-input" id="cr-s-first" data-word="cr-s-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cr-s-middle">Middle name</label><input class="nl-input" id="cr-s-middle" data-word="cr-s-middle" type="text" autocomplete="off"></div></div>
+<div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="cr-s-last">Last name</label><input class="nl-input" id="cr-s-last" data-word="cr-s-last" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cr-s-born">Last name at birth</label><input class="nl-input" id="cr-s-born" data-word="cr-s-born" type="text" autocomplete="off"></div></div>
+<div class="nl-field"><label class="nl-label" for="cr-d-date">Date of death</label><input class="nl-input" id="cr-d-date" data-word="cr-d-date" type="text" autocomplete="off" placeholder="MM/DD/YYYY"></div>
+<div class="nl-field"><label class="nl-label" for="cr-d-town">Massachusetts city or town of death</label><input class="nl-input" id="cr-d-town" data-word="cr-d-town" type="text" autocomplete="off"></div>
+</div>
+<p class="nl-fill-note">Not sure? Give your best guess. They search five years each side of the date, and every city and town. The fee pays for the search. If they find nothing, you get a Negative Statement instead of a copy.</p>
+<h4 class="nl-row-h">Your request</h4>
+<div class="nl-field"><label class="nl-label" for="cr-copies">How many copies</label><select class="nl-select" id="cr-copies" data-word="cr-copies" autocomplete="off"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+<div class="nl-field"><label class="nl-label" for="cr-why">Why you need it</label><select class="nl-select" id="cr-why" data-word="cr-why" autocomplete="off"><option value="">Leave for a pen</option><option>Dual citizenship</option><option>Passport or driver’s license</option><option>Education</option><option>Benefits</option><option>Other</option></select></div><div data-fill-when="cr-why=Other"><div class="nl-field"><label class="nl-label" for="cr-other">What for, in a word or two</label><input class="nl-input" id="cr-other" data-word="cr-other" type="text" autocomplete="off"></div></div>
+<div class="nl-field"><label class="nl-label" for="cr-speed">How fast</label><select class="nl-select" id="cr-speed" data-word="cr-speed" autocomplete="off"><option value="32">Standard, $32 each</option><option value="42">Expedited, $42 each</option></select></div>
+<p class="nl-fill-note"><strong>Your check: <span id="cr-sum">$32</span></strong></p>
+<input type="hidden" data-word="cr-total" value="32.00">
+<div class="nl-field"><label class="nl-label" for="cr-kin">How you’re related to them</label><input class="nl-input" id="cr-kin" data-word="cr-kin" type="text" autocomplete="off"></div>
+<h4 class="nl-row-h">Where to mail it</h4>
+<div class="nl-field"><label class="nl-label" for="cr-name">Your name</label><input class="nl-input" id="cr-name" data-word="cr-name" type="text" autocomplete="off"></div>
+<div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="cr-street">Street, with number</label><input class="nl-input" id="cr-street" data-word="cr-street" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cr-apt">Apt.</label><input class="nl-input" id="cr-apt" data-word="cr-apt" type="text" autocomplete="off"></div></div>
+<div class="nl-field"><label class="nl-label" for="cr-city">City or town</label><input class="nl-input" id="cr-city" data-word="cr-city" type="text" autocomplete="off"></div>
+<div class="nl-fill-two"><div class="nl-field"><label class="nl-label" for="cr-state">State</label><input class="nl-input" id="cr-state" data-word="cr-state" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cr-zip">ZIP code</label><input class="nl-input" id="cr-zip" data-word="cr-zip" type="text" autocomplete="off"></div></div>
+<button type="button" class="nl-btn nl-btn-primary" data-fill-make>Make the form (PDF)</button>
+<p class="nl-start-err" role="alert"></p>
+<div class="nl-fill-ready" data-fill-ready tabindex="-1" role="region" aria-labelledby="cr-ready-h" hidden>
+<h4 class="nl-row-h" id="cr-ready-h">Your form is ready</h4>
+<div class="nl-send-row"><a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a><button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button><a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a></div>
+<ol>
+<li><strong>Print page one.</strong> Sign it and date it by pen.</li>
+<li><strong>Add a copy of your photo ID,</strong> such as a driver’s license or passport.</li>
+<li><strong>Add a stamped envelope with your address on it,</strong> letter size or larger.</li>
+<li><strong>Add a check or money order for <span id="cr-sum-2">$32</span>,</strong> made out to “The Commonwealth of Massachusetts”. Don’t staple or tape it, and don’t send cash.</li>
+<li><strong>Mail it to</strong> Massachusetts Registry of Vital Records and Statistics (RVRS), 150 Mt. Vernon St, 1st floor, Dorchester, MA 02125.</li>
+</ol>
+<p data-fill-when="cr-which=Death">The form has a box for asking that the Social Security number be shown. We left it empty.</p>
+<p>This isn’t legal advice. We put your words on the state’s form. We don’t check them.</p>
+</div>
+</div>
+<p class="nl-post-note"><a href="https://www.mass.gov/doc/vital-records-mail-order-form-0/download">Open the blank form on mass.gov (PDF)</a>. Two pages. Prices, address and list read from it on December 27, 2026.</p>
+</div>
+</details>
+</div>
+<!-- /the state's order form -->
         <ul>
           <li><strong>Have ready</strong> the full name, the date and the place, and <a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">your own ID</a>. For a mother’s birth certificate, that means her name at birth.</li>
-          <li><strong>Bring proof of how you’re related.</strong> The Registry <a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">may ask for it</a>. A power of attorney or guardianship paper is worth bringing too.</li>
-          <li><strong>Born or married in 1935 or earlier?</strong> The State Archives has <a href="https://www.mass.gov/info-details/learn-about-conducting-genealogical-research">records from 1841 to 1935</a>. The ones from 1931 to 1935 <a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">moved there recently</a>. Call <a style="white-space:nowrap" href="tel:+16177272816">617-727-2816</a>.</li>
-          <li><strong>The city or town clerk</strong> <a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">may have those older ones too</a>. For a marriage, ask where the couple filed their intentions.</li>
-          <li><strong>If they can’t find it,</strong> they send a <a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">Negative Statement</a>. Keep it: you need it to ask for a delayed record.</li>
+          <li><strong>Bring proof of how you’re related.</strong> The Registry <a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">may ask for it</a>. Bring a power of attorney or guardianship paper too.</li>
+          <li><strong>Born or married in 1935 or earlier?</strong> The State Archives has <a href="https://www.mass.gov/info-details/learn-about-conducting-genealogical-research">records from 1841 to 1935</a>. The ones from 1931 to 1935 <a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">moved there recently</a>. The city or town clerk <a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">may have them too</a>. For a marriage, ask where the couple filed their intentions. Call the Archives at <a style="white-space:nowrap" href="tel:+16177272816">617-727-2816</a>.</li>
+          <li><strong>If they can’t find it,</strong> you get a <a href="https://www.mass.gov/how-to/order-a-birth-marriage-or-death-certificate">Negative Statement</a>. Keep it: you need it to ask for a delayed record.</li>
           <li><strong>Questions?</strong> Call the Registry at <a style="white-space:nowrap" href="tel:+16177402600">(617) 740-2600</a>.</li>
         </ul>
 
@@ -721,6 +794,23 @@
     })();
   </script>
 
+  <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);for(var p=d,n=0;p;p=p.parentElement)if(p.tagName==="DETAILS"&&!p.open){p.open=true;n=1;}if(n)d.scrollIntoView();}o();window.addEventListener("hashchange",o);})();</script>
+  <script>
+    // The check for the order form: copies times the price of one, on the page and on the form.
+    (function () {
+      var copies = document.getElementById('cr-copies'), speed = document.getElementById('cr-speed');
+      function sum() {
+        var total = copies.value * speed.value;
+        document.getElementById('cr-sum').textContent = document.getElementById('cr-sum-2').textContent = '$' + total;
+        document.querySelector('[data-word="cr-total"]').value = total + '.00';
+      }
+      [copies, speed].forEach(function (el) { el.addEventListener('input', sum); });
+      sum();
+    })();
+  </script>
+
+  <script defer src="../../assets/fill-form.js?v=2f46a00b68"></script>
+  <script defer src="../../assets/keep-typing.js?v=f079c3bbad"></script>
   </main>
 
   <footer class="nl-footer">

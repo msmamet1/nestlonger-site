@@ -20,7 +20,7 @@
 // day, year), a month and year (month-year), a name (initials), a phone (phone for its ten digits,
 // or phone-area, phone-start, phone-end), an address on one line (street, city, state, zip).
 // "tick" ticks a box when its words are there. "at" lines several boxes' words up under the labels
-// of one long line. "front" is a second PDF, such as a fax cover sheet, with its own "words"; its
+// of one long line. "since" is the first year a date may have, and "old" what to say before it. "front" is a second PDF, such as a fax cover sheet, with its own "words"; its
 // pages go first in the same file.
 //
 // data-fill="assets/forms/{which}.json" takes the form's name from the box called "which", for a
@@ -86,7 +86,10 @@
       var el = box(name), l = document.querySelector('label[for="' + el.id + '"]');
       return l ? l.firstChild.textContent.trim() : name;
     }
-    function filled(el) { return el.type === 'checkbox' ? el.checked : el.value; } // an empty tick box has a value too
+    function filled(el) { // an empty tick box has a value too, and so does a list on its first choice
+      if (el.type === 'checkbox') return el.checked;
+      return el.type !== 'hidden' && (el.tagName === 'SELECT' ? el.selectedIndex > 0 : el.value);
+    }
     function typed(name) {
       var el = box(name);
       if (el.type === 'checkbox') return el.checked ? 'yes' : '';
@@ -151,6 +154,7 @@
       if (!day || day.getMonth() !== d[1] - 1 || day.getDate() !== +d[2] || day > new Date()) {
         throw new Fix('Type “' + called(name) + '” as month, day and year, like 3/14/1942.', box(name));
       }
+      if (place.since && d[3] < place.since) throw new Fix(place.old, box(name));
       var month = ('0' + d[1]).slice(-2), date = ('0' + d[2]).slice(-2);
       return { month: month, day: date, year: d[3], date: month + '/' + date + '/' + d[3], digits: month + date + d[3] }[part];
     }
@@ -199,13 +203,15 @@
       own.rows = field.isMultiline() ? Math.max(1, Math.floor((room.height - 4) / (BIG * 1.2))) : 1;
       var set = fit(font, own);
       var line = set.lines.join('\n');
-      if (place.at) { // each name under its own label, with spaces between
+      for (var size = set.size; place.at && size >= (place.small || SMALL); size -= 0.5) { // each name under its own label, with spaces between
         line = '';
         place.from.forEach(function (name, i) {
-          while (line && font.widthOfTextAtSize(line, set.size) < place.at[i]) line += ' ';
-          line += typed(name) && line.slice(-1).trim() ? ' ' + typed(name) : typed(name);
+          if (!typed(name)) return;
+          while (font.widthOfTextAtSize(line, size) < place.at[i]) line += ' ';
+          line += (line.slice(-1).trim() ? ' ' : '') + typed(name);
         });
-        if (font.widthOfTextAtSize(line, set.size) > width) line = set.lines.join('');
+        if (font.widthOfTextAtSize(line, size) <= width) { set.size = size; break; }
+        line = set.lines.join('');
       }
       field.setText(line);
       field.acroField.setDefaultAppearance(INK.join(' ') + ' rg /Helv ' + set.size + ' Tf');
