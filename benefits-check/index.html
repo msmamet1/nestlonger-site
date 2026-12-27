@@ -66,6 +66,15 @@
   <style>
     /* The smaller title: the first box or choice fits on the first phone screen. */
     @media (max-width: 600px) { .nl-blog-inner > .nl-blog-h1 { font-size: var(--nl-type-h2); padding-bottom: 12px; } .nl-blog-inner > .nl-blog-h1 + .nl-blog-lede { padding-bottom: 24px; margin-bottom: 24px; line-height: 1.5; } }
+    .nl-tl { margin: var(--nl-space-m) 0 var(--nl-space-l); }
+    .nl-tl [hidden] { display: none; }
+    .nl-tl .nl-input, .nl-tl .nl-select { min-height: 44px; font-size: var(--nl-type-body); }
+    .nl-tl .nl-field, .nl-tl .nl-field:last-of-type { margin-bottom: var(--nl-space-m); }
+    .nl-post-body .nl-tl .nl-field-help { margin: 5px 0 0; font-size: var(--nl-type-fine); }
+    .nl-post-body .nl-tl-answer p { margin: 0 0 8px; }
+    .nl-post-body .nl-tl-answer p:last-child { margin-bottom: 0; }
+    .nl-post-body .nl-tl-answer .nl-tl-day { font-size: var(--nl-type-h3); font-weight: 600; line-height: 1.3; }
+    @media (max-width: 600px) { .nl-tl { padding: var(--nl-space-m); } }
   </style>
 </head>
 <body id="top">
@@ -298,7 +307,7 @@
     <div class="nl-blog-inner">
       <nav class="nl-trail" aria-label="Breadcrumb"><a href="../readiness/">Tools</a> <span aria-hidden="true">/</span> <a href="../guides/#checks">Quick checks</a></nav>
       <h1 class="nl-blog-h1">Which programs to ask about for a parent’s care and home in Massachusetts</h1>
-      <p class="nl-blog-lede">Six questions. You see which programs’ published rules your answers line up with, and where to ask. Free, no email.</p>
+      <p class="nl-blog-lede">Six questions. You see which programs’ published rules your answers line up with, and where to ask. Free, no email. <a href="#letter">Already have a letter that says no?</a></p>
 
       <div class="nl-post-body">
         <form class="nl-quickcheck" id="nl-bn-form" action="./" method="get" hidden>
@@ -502,6 +511,40 @@
           </ul>
           <p data-part="decides"><strong>The program decides:</strong> whether the town has accepted section 5K and runs a program (<a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section5K">section 5K</a>).</p>
           <p data-part="ask"><strong>Where to ask:</strong> the city or town hall (<a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section5K">section 5K</a>).</p>
+          </div>
+        </details>
+        </div>
+
+        <h2 id="letter">Got a letter that says no? Count the days</h2>
+        <section class="nl-form-card nl-tl" id="lt" aria-label="The last day to appeal" hidden>
+          <div class="nl-field"><label class="nl-label" for="lt-who">Who sent it?</label><select class="nl-select" id="lt-who"><option value="">Choose one</option><option value="mh">MassHealth</option><option value="home">A nursing home, telling my parent to leave</option><option value="snap">SNAP (DTA)</option><option value="pfml">Paid Family and Medical Leave</option><option value="hcp">The state home care program</option><option value="town">The town assessors, about a tax exemption</option><option value="med">Original Medicare</option><option value="ssa">Social Security</option><option value="va">The VA</option></select></div>
+          <div class="nl-field" id="lt-which-f" hidden><label class="nl-label" for="lt-which">Which letter is it?</label><select class="nl-select" id="lt-which"><option value="">Choose one</option><option value="30">It gives 30 days or more</option><option value="14">It gives less, or says emergency</option><option value="back">They won’t take my parent back from the hospital</option></select></div>
+          <div class="nl-field"><label class="nl-label" for="lt-date">Date on the letter</label><input class="nl-input" id="lt-date" type="text" inputmode="numeric" autocomplete="off" placeholder="3/14/2026"></div>
+          <div class="nl-tl-answer" id="lt-answer" aria-live="polite"></div>
+          <div id="lt-family"></div>
+          <p class="nl-field-help">What you type stays in this tab until you close it.</p>
+        </section>
+        <p>Medicare says hospital, rehab or home care is about to end? That is a faster appeal, by the day on the notice. <a href="../guides/coming-home-from-the-hospital/#too-soon">Call the number on it today</a>.</p>
+        <p>From a health plan, such as Senior Care Options? Follow the letter: the plan has its own steps. For The RIDE or fuel assistance, follow the letter too.</p>
+        <div class="nl-rows">
+        <details class="nl-row" id="letter-days">
+          <summary><span><h3 class="nl-row-q">All nine, with their sources</h3> <span class="nl-row-line">How long each one gives you to ask</span></span></summary>
+          <div class="nl-row-a">
+          <table>
+            <thead><tr><th scope="col">Who sent it</th><th scope="col">How long you have</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">MassHealth</th><td>60 days from getting it</td><td><a href="https://www.mass.gov/doc/130-cmr-610000-masshealth-fair-hearing-rules/download">130 CMR 610.015(B)(1)</a></td></tr>
+              <tr><th scope="row">A nursing home, telling your parent to leave</th><td>30 days from getting it. 14 days when it gives less than 30 days’ notice, or they won’t take your parent back from the hospital</td><td><a href="https://www.mass.gov/doc/130-cmr-610000-masshealth-fair-hearing-rules/download">130 CMR 610.015(B)(3) to (6)</a></td></tr>
+              <tr><th scope="row">SNAP, from the Department of Transitional Assistance (DTA)</th><td>90 days from the date on it</td><td><a href="https://www.mass.gov/info-details/faq-on-dta-appeal-process">mass.gov</a></td></tr>
+              <tr><th scope="row">Paid Family and Medical Leave</th><td>10 days from getting it</td><td><a href="https://www.mass.gov/how-to/appealing-a-paid-family-or-medical-leave-decision">mass.gov</a></td></tr>
+              <tr><th scope="row">The state Home Care Program, from your regional agency</th><td>14 days from getting it, for a review. Then 14 days from the review’s answer</td><td><a href="https://www.mass.gov/doc/651-cmr-1-adjudicatory-rules-of-practice-and-procedure/download">651 CMR 1.06 and 1.07</a></td></tr>
+              <tr><th scope="row">The town assessors, about a property tax exemption</th><td>Three months from their decision, or from the day no answer counts as a no</td><td><a href="https://www.mass.gov/doc/form-96-1-application-for-personal-property-tax-exemptions-for-seniors/download">Form 96-1</a></td></tr>
+              <tr><th scope="row">Original Medicare</th><td>120 days, by the date printed in a box on the notice</td><td><a href="https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms20027.pdf">Form CMS-20027</a></td></tr>
+              <tr><th scope="row">Social Security</th><td>60 days from getting it</td><td><a href="https://www.ssa.gov/apply/appeal-decision-we-made/request-reconsideration">ssa.gov</a></td></tr>
+              <tr><th scope="row">The VA</th><td>One year from the date on it</td><td><a href="https://www.va.gov/decision-reviews/higher-level-review/">va.gov</a></td></tr>
+            </tbody>
+          </table>
+          <p>Each source was read December 27, 2026. If the letter gives its own date, go by the letter. This isn’t legal advice.</p>
           </div>
         </details>
         </div>
@@ -758,6 +801,103 @@
       } catch (e) {}
     });
   </script>
+
+  <script src="../assets/days.js?v=3b64021ed6"></script>
+  <script>
+    // The last day to appeal, from who sent the letter and the date on it. Nothing typed here is sent;
+    // GA4 gets the sender's name and never the date.
+    (function () {
+      function el(id) { return document.getElementById('lt-' + id); }
+      function tel(n) { return '<a href="tel:+1' + n.replace(/\D/g, '') + '" style="white-space:nowrap">' + n + '</a>'; }
+      function link(to, words) { return '<a href="' + to + '">' + words + '</a>'; }
+      var who = el('who'), which = el('which'), date = el('date'), out = el('answer'), family = el('family'), said = '', due = '';
+      var BOARD = 'fax ' + tel0('(617) 887-8797') + ', or mail to Board of Hearings, Office of Medicaid, One Enterprise Drive, 4th Floor, Quincy, MA 02171.';
+      var HEARING = 'the hearing request, signed, and a copy of the letter. ' + link('../guides/masshealth-for-seniors/#hearing-form', 'Fill it in here');
+      // For each sender: the days (or months), the to-do, the phone when the day has passed, and the lines under the day.
+      var FROM = {
+        mh: { days: 60, todo: 'Send the appeal to MassHealth', phone: '(617) 847-1200', lines: function (day) {
+          var ten = nlDays.add(day, 10);
+          return [['To keep what your parent has now', (ten < nlDays.today() ? 'the 10 days are over. If the change on the letter hasn’t started yet, get it there before it does.'
+            : 'have it there by <strong>' + full(ten) + '</strong>' + aim(ten) + '. Or before the change starts, if that is later.') + ' If you lose, you may have to pay it back.'],
+          ['What to send', HEARING], ['Where', BOARD]];
+        } },
+        home: { todo: 'Send the appeal about the nursing home’s letter', phone: '(617) 847-1200', lines: function () {
+          return [['Meanwhile', { 30: 'if it’s there in time, your parent stays until 30 days after the decision.', 14: 'get it there before the day of the move, and your parent stays until the hearing is decided.', back: 'the bed isn’t held. If you win, the home has to take your parent back in the next free one.' }[which.value]],
+            ['Call today', 'the Long-Term Care Ombudsman, free: ' + tel('(617) 222-7495') + '.'], ['What to send', HEARING], ['Where', BOARD]];
+        } },
+        snap: { days: 90, todo: 'Send the appeal to DTA about SNAP', phone: '(617) 348-5321', lines: function () {
+          return [['To keep benefits going', 'they need it before the day the change starts. Lose, and you pay that part back. It stops when the SNAP period ends.'],
+            ['Where', 'DTA’s Division of Hearings. Call ' + tel('(617) 348-5321') + ' or fax ' + tel0('(617) 348-5311') + '.']];
+        } },
+        pfml: { days: 10, todo: 'Send the appeal to Paid Family and Medical Leave', phone: '(833) 344-7365', lines: function () {
+          return [['Where', 'online at ' + link('https://paidleave.mass.gov', 'paidleave.mass.gov') + ' if you applied there. Or call ' + tel('(833) 344-7365') + '.'],
+            ['From a private carrier?', 'You appeal to the carrier first. Follow its letter.']];
+        } },
+        hcp: { days: 14, todo: 'Ask the home care agency for a review', phone: '800-243-4636', lines: function () {
+          return [['Where', 'the agency that sent the letter. Ask for a review.'],
+            ['If the letter ends all services', 'they go on while the review is open when you ask in time. They don’t when the program is out of money, or the agency says home is no longer safe with that help.'],
+            ['If it cuts hours', 'the old hours go on only for the 14 days.'],
+            ['Still no after the review?', 'You have 14 days from its answer to appeal to the state.']];
+        } },
+        town: { months: 3, todo: 'Send the appeal to the Appellate Tax Board', phone: '(617) 727-3100', lines: function () {
+          return [['Where', 'the state’s Appellate Tax Board, not the town. Its ' + link('https://www.mass.gov/how-to/local-real-estate-tax-appeals', 'forms are on mass.gov') + '. Questions: ' + tel('(617) 727-3100') + '.'],
+            ['Meanwhile', 'keep paying the tax bill. Some appeals need it paid on time.'],
+            ['No answer from the town?', 'Three months after you applied, that counts as a no, and your three months start.']];
+        } },
+        med: { days: 120, first: 'Your notice prints a date in a box. Medicare has to have it by then. Use ours only if there is no date.', todo: 'Send the appeal to Medicare', phone: '800-633-4227', lines: function () {
+          return [['What to send', link('https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms20027.pdf', 'form CMS-20027') + ' (PDF) and a copy of the notice.'], ['Where', 'the address on the notice.']];
+        } },
+        ssa: { days: 60, todo: 'Send the appeal to Social Security', phone: '800-772-1213', lines: function () {
+          return [['Where', link('https://www.ssa.gov/apply/appeal-decision-we-made/request-reconsideration', 'online at ssa.gov') + ', or call ' + tel('800-772-1213') + '. Ask for a reconsideration.']];
+        } },
+        va: { months: 12, last: 'The last day to ask.', todo: 'Send the appeal to the VA', phone: '800-827-1000', lines: function () {
+          return [['What to send', 'a request for a Higher-Level Review, VA Form 20-0996.'], ['Where', link('https://www.va.gov/decision-reviews/higher-level-review/', 'online or by mail, at va.gov') + '. A veterans’ service officer can do it with you, free.']];
+        } }
+      };
+      function tel0(n) { return '<span style="white-space:nowrap">' + n + '</span>'; } // a fax number is no link
+      function full(day) { return day.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
+      function aim(day) { // offices are shut that day: the working day before
+        var why = nlDays.shut(day), to = nlDays.working(day);
+        return !why ? '' : why === 'a state holiday' ? '. That’s a state holiday, so ' + (to < nlDays.today() ? 'send it now' : 'have it there by ' + nlDays.words(to, 'day')) : '. Offices are shut, so ' + (to < nlDays.today() ? 'send it now' : 'have it there by ' + nlDays.words(to, 'day'));
+      }
+      function months(day, n) { // the same day of the month, or its last when it has no such day
+        var last = new Date(day.getFullYear(), day.getMonth() + n + 1, 0);
+        return new Date(last.getFullYear(), last.getMonth(), Math.min(day.getDate(), last.getDate()));
+      }
+      function say(html) { if (out.innerHTML !== html) out.innerHTML = html; }
+      function show() {
+        var from = FROM[who.value], text = date.value.trim(), day = nlDays.read(text), last, left, html;
+        el('which-f').hidden = who.value !== 'home';
+        family.hidden = true; due = '';
+        if (!from || who.value === 'home' && !which.value || !text) return say(''); // nothing to count yet
+        if (!day) return say(/\d{4}$/.test(text) ? '<p>Type the date on the letter as month, day and year, like 3/14/2026.</p>' : '');
+        last = from.months ? months(day, from.months) : nlDays.add(day, from.days || (which.value === '30' ? 30 : 14));
+        left = Math.round((last - nlDays.today()) / 864e5);
+        if (left < 0) return say('<p><strong>That day has passed.</strong> Call and ask if they still take it: ' + tel(from.phone) + '.</p>');
+        html = (from.first ? '<p>' + from.first + '</p>' : '')
+          + '<p class="nl-tl-day">' + full(last) + ', ' + last.getFullYear() + '</p><p>' + (from.last || 'The last day for your request to get there.') + ' '
+          + (left ? left + (left === 1 ? ' day' : ' days') + ' left' : 'That’s today') + aim(last) + '.</p><ul>'
+          + from.lines(day).map(function (l) { return '<li><strong>' + l[0] + (/\?$/.test(l[0]) ? '' : ':') + '</strong> ' + l[1] + '</li>'; }).join('')
+          + '</ul><p>We count from the date on the letter, so this is the safe day. If the letter gives its own date, go by the letter.</p>';
+        say(html);
+        var to = nlDays.working(last);
+        due = nlDays.iso(to < nlDays.today() ? last : to);
+        family.hidden = false;
+        if (said !== who.value && window.gtag) gtag('event', 'appeal_days', { sender: who.value });
+        said = who.value;
+      }
+      if (window.nlFamilyAdd) {
+        var add = nlFamilyAdd.offer({ from: 'benefits-check', name: 'the benefits check', text: 'Put it on our family page', note: false, items: function () {
+          return { tasks: [{ title: FROM[who.value].todo, due: due, phase: 'now' }], people: [] };
+        } });
+        if (add) family.appendChild(add);
+      }
+      [who, which, date].forEach(function (box) { box.addEventListener('input', show); });
+      el('answer').parentNode.hidden = false;
+      show();
+    })();
+  </script>
+  <script src="../assets/keep-typing.js?v=f079c3bbad" defer></script>
 
   </main>
 

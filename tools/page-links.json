@@ -63,6 +63,8 @@
    "line": "Put the recorded copy with [your parent’s other important papers]."},
   {"page": "guides/masshealth-estate-recovery/", "section": "house", "to": "guides/massachusetts-estate-tax/",
    "line": "This isn’t the estate tax, which is separate. See [whether the family will owe that]."},
+  {"page": "benefits-check/", "section": "letter", "to": "guides/medicare-home-health/",
+   "line": "For a claim Original Medicare turned down, [fill in the appeal form here]."},
   {"page": "benefits-check/", "section": "rules", "to": "guides/masshealth-for-seniors/",
    "line": "For the income and savings limits themselves, see [the MassHealth limits for someone 65 or older]."},
   {"page": "guides/home-care-cost-massachusetts/", "section": "three-ways", "to": "guides/masshealth-or-medicare/",
