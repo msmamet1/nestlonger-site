@@ -116,7 +116,7 @@ a { color: var(--nl-sage); text-decoration: none; }
 /* The number after a fact is small, so it takes room to press without moving its line. */
 sup { font-size: var(--nl-type-fine); line-height: 0; }
 strong, b, th { font-weight: 600; }
-main sup > a[href^="#"] { padding: var(--nl-space-s) var(--nl-space-xs); margin: 0 calc(-1 * var(--nl-space-xs)); }
+main sup > a[href^="#"] { padding: var(--nl-space-s) 5px; margin: 0 -5px; /* "[2]" is 16px of type in a small table; a finger needs 24 */ }
 main .nl-mark-next { margin-left: var(--nl-space-s); }
 :where(main) :is(td, th) > a:where(:not(.nl-btn)) { padding: var(--nl-space-xs); margin: 0 calc(-1 * var(--nl-space-xs)); }
 /* Words for a screen reader only. */
