@@ -17,6 +17,7 @@ anywhere else until rich results or rankings quietly drop.
 Usage: python3 tools/site-lint.py      exit 1 when anything is found
 """
 import html
+import importlib
 import json
 import os
 import re
@@ -26,6 +27,8 @@ from urllib.parse import unquote, urlsplit
 import checked
 import phones
 import topics
+
+plain_check = importlib.import_module('plain-check')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {'.git', '.github', 'tools', 'worker', 'node_modules'}
@@ -125,6 +128,8 @@ def main():
         print(p)
     for u in unlinked:
         print(f'warning: {u}; run python3 tools/phones.py {u.split(":")[0]}, or its generator')
+    for u in plain_check.over({str(p): t for p, t in texts.items()}):
+        print(f'warning: {u}; python3 tools/plain-check.py {u.split(":")[0]} lists them')
     print('sources read longest ago: ' + ', '.join(f'{p} {d}' for d, p in checked.oldest(10)))
     print(f'site-lint: {len(problems)} problem(s) across {len(texts)} page(s).')
     return 1 if problems else 0

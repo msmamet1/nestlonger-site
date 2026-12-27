@@ -1129,6 +1129,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .nl-row-a { padding: 4px 0 32px; }
 .nl-row-h { margin: 0 0 12px; font-size: var(--nl-type-h4); font-weight: 600; line-height: 1.35; }
 .nl-row-p { max-width: 640px; margin: 0 0 16px; line-height: 1.7; color: var(--nl-mid); }
+.nl-row-list { padding-left: 1.3em; }
+.nl-row-list li + li { margin-top: 4px; }
+.nl-row-list li::marker { color: var(--nl-sage); }
 .nl-row-a > :last-child { margin-bottom: 0; }
 /* A topic of questions: each question in it is a step smaller than the topic. */
 .nl-faq-group > .nl-row-a { padding: 0 0 20px; }
@@ -1182,6 +1185,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   padding: 0 0 24px;
 }
 .nl-faq-a a { color: var(--nl-sage); text-decoration: underline; text-underline-offset: 3px; }
+/* An answer in parts: short paragraphs, a list, and the source on its own small line. */
+div.nl-faq-a > :is(p, ul, ol) { margin: 0 0 10px; }
+div.nl-faq-a > :is(ul, ol) { padding-left: 1.3em; }
+div.nl-faq-a > :last-child { margin-bottom: 0; }
+div.nl-faq-a li { margin-bottom: 4px; }
+div.nl-faq-a li::marker { color: var(--nl-sage); }
+.nl-faq-src { font-size: var(--nl-type-fine); line-height: 1.55; color: var(--nl-mid); }
 .nl-faq-a.nl-faq-lead { padding-bottom: 8px; }
 .nl-faq-a.nl-faq-steps { margin: 0; padding: 0 0 24px 1.4em; }
 .nl-faq-steps li { margin-bottom: 8px; padding-left: 4px; }
