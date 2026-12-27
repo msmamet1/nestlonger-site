@@ -398,6 +398,14 @@
   ]
 }
   </script>
+  <style>
+    .nl-row-a .nl-fill { margin: 16px 0; }
+    .nl-fill .nl-pair, .nl-fill .nl-three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 7.5em); gap: 0 12px; align-items: end; }
+    .nl-fill .nl-pair.is-even { grid-template-columns: repeat(auto-fit, minmax(min(8.5em, 100%), 1fr)); }
+    .nl-fill .nl-three { grid-template-columns: minmax(0, 1fr) minmax(0, 4.2em) minmax(0, 6em); }
+    @media (max-width: 22em) { .nl-fill .nl-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nl-fill .nl-three > :first-child { grid-column: 1 / -1; } }
+    .nl-fill .nl-fill-h { margin: 16px 0 4px; }
+  </style>
 </head>
 <body id="top">
   <a class="nl-skip" href="#main">Skip to content</a>
@@ -1013,6 +1021,49 @@
         <details class="nl-faq-item" id="faq-what-is-va-aid-and-attendance">
           <summary><h3 class="nl-faq-q">What is VA Aid and Attendance, and how does a veteran parent apply?</h3></summary>
           <div class="nl-faq-a"><p>Aid and Attendance and Housebound “provide monthly payments added to the amount of a monthly VA pension for qualified Veterans and survivors.” A person can’t get both at once.</p><p>Aid and Attendance may be for someone on a VA pension who:</p><ul><li>needs help with daily activities like bathing, feeding and dressing</li><li>has to stay in bed because of illness</li><li>is in a nursing home because of lost mental or physical abilities related to a disability</li><li>has severely limited eyesight</li></ul><p>Housebound is for someone on a VA pension kept home by a permanent disability.</p><p>To apply, a veteran or survivor can go online, mail VA Form 21-2680, or visit a VA regional office. A medical examiner fills out the form’s examination section. Someone in a nursing home also fills out VA Form 21-0779. VA decides who qualifies.</p><p class="nl-faq-src">Source: <a href="https://www.va.gov/pension/aid-attendance-housebound/">VA, Aid and Attendance and Housebound</a>, last updated May 8, 2026, read December 26, 2026.</p></div> <!-- claim-ok: VA Aid and Attendance exception, decisions 2026-12-14; quoted from and linked to va.gov with the date read and the page's last-updated date -->
+<div class="nl-rows">
+<details class="nl-row" id="aa-form">
+<summary><span><h4 class="nl-row-q">Fill in your part of Form 21-2680</h4> <span class="nl-row-line">The VA’s form. The examiner does the rest</span></span></summary>
+<div class="nl-row-a">
+<div class="nl-fill" data-fill="assets/forms/va-21-2680.json" role="group" aria-label="VA Form 21-2680" hidden>
+<p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
+<h5 class="nl-row-h nl-fill-h">The veteran</h5>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="aa-first">First name</label><input class="nl-input" id="aa-first" data-word="aa-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="aa-middle">Middle initial</label><input class="nl-input" id="aa-middle" data-word="aa-middle" type="text" autocomplete="off" maxlength="1"></div></div>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="aa-last">Last name</label><input class="nl-input" id="aa-last" data-word="aa-last" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="aa-born">Date of birth</label><input class="nl-input" id="aa-born" data-word="aa-born" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/1942"></div></div>
+<div class="nl-field"><label class="nl-label" for="aa-who">Who is the claim for?</label><select class="nl-select" id="aa-who" data-word="aa-who" autocomplete="off"><option value="">Choose one</option><option value="self">The veteran</option><option value="spouse">Their husband or wife</option><option value="parent">Their parent</option><option value="child">Their child</option></select></div>
+<div data-fill-when="aa-who=spouse,parent,child" hidden>
+<h5 class="nl-row-h nl-fill-h">The person the claim is for</h5>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="aa-c-first">First name</label><input class="nl-input" id="aa-c-first" data-word="aa-c-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="aa-c-middle">Middle initial</label><input class="nl-input" id="aa-c-middle" data-word="aa-c-middle" type="text" autocomplete="off" maxlength="1"></div></div>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="aa-c-last">Last name</label><input class="nl-input" id="aa-c-last" data-word="aa-c-last" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="aa-c-born">Date of birth</label><input class="nl-input" id="aa-c-born" data-word="aa-c-born" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/1942"></div></div>
+</div>
+<div class="nl-field"><label class="nl-label" for="aa-address">Mailing address of the person the claim is for</label><input class="nl-input" id="aa-address" data-word="aa-address" type="text" autocomplete="off" placeholder="48 Oak Road, Quincy, MA 02169"></div>
+<div class="nl-field"><label class="nl-label" for="aa-phone">Their phone</label><input class="nl-input" id="aa-phone" data-word="aa-phone" type="tel" autocomplete="off"></div>
+<div class="nl-field"><label class="nl-label" for="aa-in">Are they in a hospital now?</label><select class="nl-select" id="aa-in" data-word="aa-in" autocomplete="off"><option value="">Choose one</option><option value="no">No</option><option value="yes">Yes</option></select></div>
+<div data-fill-when="aa-in=yes" hidden>
+<div class="nl-field"><label class="nl-label" for="aa-in-date">Date they went in</label><input class="nl-input" id="aa-in-date" data-word="aa-in-date" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/2026"></div>
+<div class="nl-field"><label class="nl-label" for="aa-in-name">Name of the hospital</label><input class="nl-input" id="aa-in-name" data-word="aa-in-name" type="text" autocomplete="off"></div>
+<div class="nl-field"><label class="nl-label" for="aa-in-address">Address of the hospital</label><input class="nl-input" id="aa-in-address" data-word="aa-in-address" type="text" autocomplete="off"></div>
+</div>
+<p class="nl-fill-note">We leave one choice for a pen. The form asks which benefit: “Special Monthly Compensation” or “Special Monthly Pension.” Ask <a href="who-helps/">the veterans’ service officer for the town</a> before you mark one.</p>
+<button type="button" class="nl-btn nl-btn-primary" data-fill-make>Make the form (PDF)</button>
+<p class="nl-start-err" role="alert"></p>
+<div class="nl-fill-ready" data-fill-ready tabindex="-1" role="region" aria-labelledby="aa-ready-h" hidden>
+<h5 class="nl-row-h" id="aa-ready-h">Your form is ready</h5>
+<div class="nl-send-row"><a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a><button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button><a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a></div>
+<ol>
+<li><strong>Mark one benefit</strong> in section three.</li>
+<li><strong>Add by pen:</strong> each Social Security number, and the VA file and service numbers if there are any.</li>
+<li><strong>The person the claim is for signs</strong> and dates section five.</li>
+<li><strong>Give it to the examiner.</strong> From section six on, they fill it in: a doctor, a physician assistant or an advanced practice registered nurse.</li>
+<li><strong>Then send it</strong> online, by mail or at a VA regional office.</li>
+</ol>
+<p>This isn’t legal advice. We put your words on the VA’s form. We don’t check them.</p>
+</div>
+</div>
+<p class="nl-post-note"><a href="https://www.vba.va.gov/pubs/forms/VBA-21-2680-ARE.pdf">Open the blank form on va.gov (PDF)</a>. Four pages, dated June 2026. Read December 27, 2026.</p>
+</div>
+</details>
+</div>
         </details>
           </div>
         </details>
@@ -1213,6 +1264,8 @@
     })();
   </script>
   <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);for(var p=d,n=0;p;p=p.parentElement)if(p.tagName==="DETAILS"&&!p.open){p.open=true;n=1;}if(n)d.scrollIntoView();}o();window.addEventListener("hashchange",o);})();</script>
+  <script defer src="assets/fill-form.js?v=9a307bdeda"></script>
+  <script defer src="assets/keep-typing.js?v=f079c3bbad"></script>
   <script id="nl-menu">
     // Menu and footer groups (tools/sync-shared-links.py).
     (function () {

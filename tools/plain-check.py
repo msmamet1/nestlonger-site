@@ -25,7 +25,7 @@ SOURCES = re.compile(r'<(section|div|details)\b[^>]*class="[^"]*nl-post-sources.
 LEFT_OUT = re.compile(r'<!--.*?-->|<(script|style|svg|table|nav|form|template)\b.*?</\1>', re.S)
 BLOCK = re.compile(r'<(p|li|dd)\b([^>]*)>((?:(?!<(?:p|li|dd)\b).)*?)</\1>', re.S)  # the innermost one
 ANSWER = re.compile(r'<(p|div|ol|ul) class="nl-faq-a[^"]*"[^>]*>(.*?)</\1>', re.S)
-QUESTION = re.compile(r'<details class="nl-faq-item"[^>]*?(?:id="([^"]*)")?[^>]*>(.*?)</details>', re.S)
+QUESTION = re.compile(r'<details class="nl-faq-item"[^>]*?(?:id="([^"]*)")?[^>]*>(.*?)(?:</details>|<div class="nl-rows">)', re.S)
 SOURCE_LINE = re.compile(r'nl-faq-src|nl-post-meta|nl-post-note')
 SPLIT = re.compile(r'(?<=[.?!])\s+(?=[A-Z“0-9])')
 

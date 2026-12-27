@@ -23,7 +23,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LD = re.compile(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', re.S | re.I)
 # A question may sit inside a topic, which is a <details> too, so each one is read from
 # its own opening tag to the first close.
-QUESTION = re.compile(r'<details\b[^>]*>\s*<summary[^>]*>((?:(?!<details\b).)*?)</summary>((?:(?!<details\b).)*?)</details>', re.S)
+# A row of its own inside the answer, such as a form to fill in, isn't part of the answer's words.
+QUESTION = re.compile(r'<details\b[^>]*>\s*<summary[^>]*>((?:(?!<details\b).)*?)</summary>((?:(?!<details\b).)*?)(?:</details>|<div class="nl-rows">)', re.S)
 NOT_READ = re.compile(r'<!--.*?-->|<(sup|svg|script)\b.*?</\1>|<p class="nl-faq-src">.*?</p>|<thead>.*?</thead>|'
                       r'<span class="nl-post-note">[^<]*</span>|\[\d+\]', re.S)
 BLOCK = re.compile(r'</?(?:p|li|ul|ol|t[dhr]|table|br|div|h\d)\b[^>]*>')

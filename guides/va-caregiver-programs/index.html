@@ -39,6 +39,12 @@
       .nl-post-body .nl-eq-stack th[scope="row"] { font-size: var(--nl-type-body); font-weight: 600; }
       .nl-eq-stack td[data-l]::before { content: attr(data-l) ": "; font-weight: 600; }
     }
+    .nl-row-a .nl-fill { margin: 16px 0; }
+    .nl-fill .nl-pair, .nl-fill .nl-three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 7.5em); gap: 0 12px; align-items: end; }
+    .nl-fill .nl-pair.is-even { grid-template-columns: repeat(auto-fit, minmax(min(8.5em, 100%), 1fr)); }
+    .nl-fill .nl-three { grid-template-columns: minmax(0, 1fr) minmax(0, 4.2em) minmax(0, 6em); }
+    @media (max-width: 22em) { .nl-fill .nl-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nl-fill .nl-three > :first-child { grid-column: 1 / -1; } }
+    .nl-fill .nl-fill-h { margin: 16px 0 4px; }
   </style>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
@@ -56,7 +62,7 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-27",
       "@id": "https://www.nestlonger.com/guides/va-caregiver-programs/#webpage",
       "url": "https://www.nestlonger.com/guides/va-caregiver-programs/",
       "name": "VA caregiver programs: the two, side by side, and how to apply",
@@ -396,10 +402,72 @@
         <h2 id="apply">How to apply for PCAFC: Form 10-10CG</h2>
         <ol>
           <li><strong>Check that the veteran is enrolled in VA health care.</strong> That comes first.<sup><a href="#src-1">[1]</a></sup></li>
-          <li><strong>Fill in <a href="https://www.va.gov/family-and-caregiver-benefits/health-and-disability/comprehensive-assistance-for-family-caregivers/">VA Form 10-10CG</a> together.</strong> You both sign and date it. Don’t send medical records with it.<sup><a href="#src-1">[1]</a></sup></li>
+          <li><strong>Fill in <a href="https://www.va.gov/family-and-caregiver-benefits/health-and-disability/comprehensive-assistance-for-family-caregivers/">VA Form 10-10CG</a> together.</strong> You can <a href="#cg-form">do it below</a>. You both sign and date it. Don’t send medical records with it.<sup><a href="#src-1">[1]</a></sup></li>
           <li><strong>Send it one of three ways:</strong> online; in person to the caregiver team at a VA medical center; or by mail to 10-10CG Evidence Intake Center, PO Box 5154, Janesville, WI 53547-5154.<sup><a href="#src-1">[1]</a></sup></li>
           <li><strong>Expect a call.</strong> The caregiver team talks with both of you, and the caregiver does the VA’s training. The VA says it assigns a caregiver no later than 90 days after it gets the application.<sup><a href="#src-1">[1]</a></sup></li>
         </ol>
+<div class="nl-rows">
+<details class="nl-row" id="cg-form">
+<summary><span><h3 class="nl-row-q">Fill in Form 10-10CG here</h3> <span class="nl-row-line">The VA’s form, for the veteran and up to three caregivers</span></span></summary>
+<div class="nl-row-a">
+<p>The form says <a href="https://www.va.gov/family-and-caregiver-benefits/health-and-disability/comprehensive-assistance-for-family-caregivers/">applying online</a> is “the fastest way.”<sup><a href="#src-14">[14]</a></sup> Use this to mail it or hand it in.</p>
+<div class="nl-fill" data-fill="../../assets/forms/va-10-10cg.json" role="group" aria-label="VA Form 10-10CG" hidden>
+<p class="nl-fill-note">Nothing you type is sent to us. It stays in this tab until you close it.</p>
+<h4 class="nl-row-h nl-fill-h">The veteran</h4>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="cv-first">First name</label><input class="nl-input" id="cv-first" data-word="cv-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cv-middle">Middle</label><input class="nl-input" id="cv-middle" data-word="cv-middle" type="text" autocomplete="off"></div></div>
+<div class="nl-field"><label class="nl-label" for="cv-last">Last name</label><input class="nl-input" id="cv-last" data-word="cv-last" type="text" autocomplete="off"></div>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="cv-born">Date of birth</label><input class="nl-input" id="cv-born" data-word="cv-born" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/1942"></div><div class="nl-field"><label class="nl-label" for="cv-sex">Sex</label><select class="nl-select" id="cv-sex" data-word="cv-sex" autocomplete="off"><option value="">Choose one</option><option>Male</option><option>Female</option></select></div></div>
+<div class="nl-field"><label class="nl-label" for="cv-street">Street, with number</label><input class="nl-input" id="cv-street" data-word="cv-street" type="text" autocomplete="off"><p class="nl-field-help">Where they live, not a PO box.</p></div>
+<div class="nl-three"><div class="nl-field"><label class="nl-label" for="cv-city">City or town</label><input class="nl-input" id="cv-city" data-word="cv-city" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cv-state">State</label><input class="nl-input" id="cv-state" data-word="cv-state" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cv-zip">ZIP</label><input class="nl-input" id="cv-zip" data-word="cv-zip" type="text" autocomplete="off" inputmode="numeric"></div></div>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="cv-county">County</label><input class="nl-input" id="cv-county" data-word="cv-county" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cv-phone">Phone</label><input class="nl-input" id="cv-phone" data-word="cv-phone" type="tel" autocomplete="off"></div></div>
+<div class="nl-field"><label class="nl-label" for="cv-center">VA medical center or clinic they use</label><input class="nl-input" id="cv-center" data-word="cv-center" type="text" autocomplete="off"></div>
+<h4 class="nl-row-h nl-fill-h">The main caregiver</h4>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="cg-first">First name</label><input class="nl-input" id="cg-first" data-word="cg-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cg-middle">Middle</label><input class="nl-input" id="cg-middle" data-word="cg-middle" type="text" autocomplete="off"></div></div>
+<div class="nl-field"><label class="nl-label" for="cg-last">Last name</label><input class="nl-input" id="cg-last" data-word="cg-last" type="text" autocomplete="off"></div>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="cg-born">Date of birth</label><input class="nl-input" id="cg-born" data-word="cg-born" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/1942"></div><div class="nl-field"><label class="nl-label" for="cg-sex">Sex</label><select class="nl-select" id="cg-sex" data-word="cg-sex" autocomplete="off"><option value="">Choose one</option><option>Male</option><option>Female</option></select></div></div>
+<div class="nl-field"><label class="nl-label" for="cg-street">Street, with number</label><input class="nl-input" id="cg-street" data-word="cg-street" type="text" autocomplete="off"><p class="nl-field-help">Where they live, not a PO box.</p></div>
+<div class="nl-three"><div class="nl-field"><label class="nl-label" for="cg-city">City or town</label><input class="nl-input" id="cg-city" data-word="cg-city" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cg-state">State</label><input class="nl-input" id="cg-state" data-word="cg-state" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cg-zip">ZIP</label><input class="nl-input" id="cg-zip" data-word="cg-zip" type="text" autocomplete="off" inputmode="numeric"></div></div>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="cg-county">County</label><input class="nl-input" id="cg-county" data-word="cg-county" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cg-phone">Phone</label><input class="nl-input" id="cg-phone" data-word="cg-phone" type="tel" autocomplete="off"></div></div>
+<div class="nl-field"><label class="nl-label" for="cg-tie">They are the veteran’s</label><input class="nl-input" id="cg-tie" data-word="cg-tie" type="text" autocomplete="off" placeholder="Spouse, son, daughter"></div>
+<div class="nl-fill-more"><button type="button" class="nl-link-btn" data-fill-more="cb-more" aria-expanded="false" aria-controls="cb-more">Add a backup caregiver</button></div>
+<div class="nl-fill-part" id="cb-more" data-fill-part hidden>
+<p class="nl-fill-note">The form calls this a secondary family caregiver.</p>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="cb-first">First name</label><input class="nl-input" id="cb-first" data-word="cb-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cb-middle">Middle</label><input class="nl-input" id="cb-middle" data-word="cb-middle" type="text" autocomplete="off"></div></div>
+<div class="nl-field"><label class="nl-label" for="cb-last">Last name</label><input class="nl-input" id="cb-last" data-word="cb-last" type="text" autocomplete="off"></div>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="cb-born">Date of birth</label><input class="nl-input" id="cb-born" data-word="cb-born" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/1942"></div><div class="nl-field"><label class="nl-label" for="cb-sex">Sex</label><select class="nl-select" id="cb-sex" data-word="cb-sex" autocomplete="off"><option value="">Choose one</option><option>Male</option><option>Female</option></select></div></div>
+<div class="nl-field"><label class="nl-label" for="cb-street">Street, with number</label><input class="nl-input" id="cb-street" data-word="cb-street" type="text" autocomplete="off"><p class="nl-field-help">Where they live, not a PO box.</p></div>
+<div class="nl-three"><div class="nl-field"><label class="nl-label" for="cb-city">City or town</label><input class="nl-input" id="cb-city" data-word="cb-city" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cb-state">State</label><input class="nl-input" id="cb-state" data-word="cb-state" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cb-zip">ZIP</label><input class="nl-input" id="cb-zip" data-word="cb-zip" type="text" autocomplete="off" inputmode="numeric"></div></div>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="cb-county">County</label><input class="nl-input" id="cb-county" data-word="cb-county" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cb-phone">Phone</label><input class="nl-input" id="cb-phone" data-word="cb-phone" type="tel" autocomplete="off"></div></div>
+<div class="nl-field"><label class="nl-label" for="cb-tie">They are the veteran’s</label><input class="nl-input" id="cb-tie" data-word="cb-tie" type="text" autocomplete="off" placeholder="Spouse, son, daughter"></div>
+<div class="nl-fill-more"><button type="button" class="nl-link-btn" data-fill-more="cc-more" aria-expanded="false" aria-controls="cc-more">Add another backup caregiver</button></div>
+<div class="nl-fill-part" id="cc-more" data-fill-part hidden>
+<div class="nl-pair"><div class="nl-field"><label class="nl-label" for="cc-first">First name</label><input class="nl-input" id="cc-first" data-word="cc-first" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cc-middle">Middle</label><input class="nl-input" id="cc-middle" data-word="cc-middle" type="text" autocomplete="off"></div></div>
+<div class="nl-field"><label class="nl-label" for="cc-last">Last name</label><input class="nl-input" id="cc-last" data-word="cc-last" type="text" autocomplete="off"></div>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="cc-born">Date of birth</label><input class="nl-input" id="cc-born" data-word="cc-born" type="text" autocomplete="off" inputmode="numeric" placeholder="3/14/1942"></div><div class="nl-field"><label class="nl-label" for="cc-sex">Sex</label><select class="nl-select" id="cc-sex" data-word="cc-sex" autocomplete="off"><option value="">Choose one</option><option>Male</option><option>Female</option></select></div></div>
+<div class="nl-field"><label class="nl-label" for="cc-street">Street, with number</label><input class="nl-input" id="cc-street" data-word="cc-street" type="text" autocomplete="off"><p class="nl-field-help">Where they live, not a PO box.</p></div>
+<div class="nl-three"><div class="nl-field"><label class="nl-label" for="cc-city">City or town</label><input class="nl-input" id="cc-city" data-word="cc-city" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cc-state">State</label><input class="nl-input" id="cc-state" data-word="cc-state" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cc-zip">ZIP</label><input class="nl-input" id="cc-zip" data-word="cc-zip" type="text" autocomplete="off" inputmode="numeric"></div></div>
+<div class="nl-pair is-even"><div class="nl-field"><label class="nl-label" for="cc-county">County</label><input class="nl-input" id="cc-county" data-word="cc-county" type="text" autocomplete="off"></div><div class="nl-field"><label class="nl-label" for="cc-phone">Phone</label><input class="nl-input" id="cc-phone" data-word="cc-phone" type="tel" autocomplete="off"></div></div>
+<div class="nl-field"><label class="nl-label" for="cc-tie">They are the veteran’s</label><input class="nl-input" id="cc-tie" data-word="cc-tie" type="text" autocomplete="off" placeholder="Spouse, son, daughter"></div>
+</div>
+</div>
+<button type="button" class="nl-btn nl-btn-primary" data-fill-make>Make the form (PDF)</button>
+<p class="nl-start-err" role="alert"></p>
+<div class="nl-fill-ready" data-fill-ready tabindex="-1" role="region" aria-labelledby="cg-ready-h" hidden>
+<h4 class="nl-row-h" id="cg-ready-h">Your form is ready</h4>
+<div class="nl-send-row"><a class="nl-btn nl-btn-primary" data-fill-open target="_blank">Open it</a><button type="button" class="nl-btn nl-btn-ghost" data-fill-share hidden>Send it to yourself</button><a class="nl-btn nl-btn-ghost" data-fill-save>Save it</a></div>
+<ol>
+<li><strong>Add by pen:</strong> each Social Security number.</li>
+<li><strong>Each person signs and dates their own part.</strong> Someone who signs for the veteran sends the paper that lets them, such as a power of attorney.</li>
+<li><strong>Leave no box with a star empty.</strong> The form says a missing answer can mean a delay or a no.</li>
+<li><strong>Mail it</strong> to 10-10CG Evidence Intake Center, PO Box 5154, Janesville, WI 53547-5154, or hand it to the caregiver team. Questions: <a style="white-space:nowrap" href="tel:+18552603274">1-855-260-3274</a>.</li>
+</ol>
+<p>This isn’t legal advice. We put your words on the VA’s form. We don’t check them.</p>
+</div>
+</div>
+<p class="nl-post-note"><a href="https://www.va.gov/vaforms/medical/pdf/10-10CG.pdf">Open the blank form on va.gov (PDF)</a>. Six pages, dated February 2025. The first two are instructions. Read December 27, 2026.</p>
+</div>
+</details>
+</div>
         <p>After that, the VA checks in at least once every 120 days, and visits the home once a year.<sup><a href="#src-1">[1]</a></sup> If the answer is no, the VA has a review and appeal process, and the second program may still be open to you.<sup><a href="#src-1">[1]</a></sup></p>
 
         <h2 id="more-help">Other VA help at home to ask about</h2>
@@ -540,9 +608,9 @@
       <!-- /nl-read-next -->
       <div class="nl-post-sources">
         <h2>Sources</h2>
-        <p class="nl-post-meta nl-checked">Sources last checked between December 24 and December 26, 2026.</p>
+        <p class="nl-post-meta nl-checked">Sources last checked between December 24 and December 27, 2026.</p>
         <details class="nl-steps-fold">
-          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the 13 sources</span><span class="nl-steps-fold-hide">Hide the 13 sources</span></summary>
+          <summary class="nl-btn nl-btn-ghost"><span class="nl-steps-fold-show">Show the 14 sources</span><span class="nl-steps-fold-hide">Hide the 14 sources</span></summary>
         <ol>
           <li id="src-1"><a href="https://www.va.gov/family-and-caregiver-benefits/health-and-disability/comprehensive-assistance-for-family-caregivers/">VA, “The Program of Comprehensive Assistance for Family Caregivers,” va.gov</a>, last updated November 10, 2026, read December 24, 2026.</li>
           <li id="src-2"><a href="https://www.caregiver.va.gov/Care_Caregivers.asp">VA Caregiver Support Program, “Program of General Caregiver Support Services,” caregiver.va.gov</a>, last updated September 14, 2026, read December 24, 2026.</li>
@@ -557,6 +625,7 @@
           <li id="src-11"><a href="https://www.vba.va.gov/pubs/forms/VBA-21P-534EZ-ARE.pdf">VA Form 21P-534EZ, November 2026 (PDF), vba.va.gov</a>, read December 26, 2026.</li>
           <li id="src-12"><a href="https://www.va.gov/resources/your-intent-to-file-a-va-claim/">VA, “Your intent to file a VA claim”, last updated September 22, 2026, va.gov</a>, read December 26, 2026.</li>
           <li id="src-13"><a href="https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/survivors-pension/">VA, “Survivors Pension”, va.gov</a>, read December 26, 2026.</li>
+          <li id="src-14"><a href="https://www.va.gov/vaforms/medical/pdf/10-10CG.pdf">VA Form 10-10CG, February 2025 (PDF), va.gov</a>, read December 27, 2026.</li>
         </ol>
         </details>
       </div>
@@ -639,6 +708,9 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     })();
   </script>
+  <script id="nl-faq-open">(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS")d.open=true;}o();window.addEventListener("hashchange",o);})();</script>
+  <script defer src="../../assets/fill-form.js?v=9a307bdeda"></script>
+  <script defer src="../../assets/keep-typing.js?v=f079c3bbad"></script>
   <script id="nl-src">
     // Source marks (tools/sync-shared-links.py).
     (function () {
