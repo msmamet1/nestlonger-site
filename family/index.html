@@ -69,6 +69,7 @@
     .nl-fam-visit { display: block; width: 100%; min-height: 44px; padding: 10px 0; background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--nl-border); text-underline-offset: 4px; }
     .nl-fam-visit.is-off { color: var(--nl-mid); }
     .nl-fam-open { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--nl-space-m); padding: 10px 0; color: var(--nl-mid); }
+    .nl-fam-gaps { display: flex; flex-wrap: wrap; gap: 0 var(--nl-space-m); padding: 10px 0; } /* 10px: as .nl-fam-days strong */
     .nl-fam-days .nl-link-btn { margin: -10px 0; padding: 10px 0; font-size: var(--nl-type-small); }
     .nl-fam-days .nl-fam-btns { gap: 0 var(--nl-space-l); margin: 0 0 var(--nl-space-s); }
     .nl-fam-days .nl-fam-btns .nl-link-btn { margin: 0; }
@@ -1368,13 +1369,19 @@
       if (form === 'visit new' || x) return [visitForm(x)];
       if (!comes()) return [];
       var days = [0, 1, 2, 3, 4, 5, 6].map(homeDay), last = days[6];
+      // Today, then each day with someone on it. The empty days share one row.
+      var empty = days.slice(1).filter(function (d) { return !visitsOn(d).length; });
+      var full = !empty.length && visitsOn(days[0]).some(function (x) { return !x.off; });
       // The rest of what is planned: single days after this week, and weekly ones that haven't started.
       var later = F.visits.filter(function (v) { return v.day > last; }).sort(function (a, b) { return a.day < b.day ? -1 : 1; });
-      return [el('h2', { 'class': 'nl-fam-h', style: 'margin-top:0', text: 'Who’s there this week' }), el('ul', { 'class': 'nl-fam-days' }, days.map(function (d) { return dayLine(d); })),
+      return [el('h2', { 'class': 'nl-fam-h', style: 'margin-top:0', text: 'Who’s there this week' }), el('ul', { 'class': 'nl-fam-days' }, days.filter(function (d) { return empty.indexOf(d) < 0; }).map(function (d) { return dayLine(d); })
+        .concat(empty.length ? el('li', { 'data-at': 'empty' }, [el('strong', { text: 'Nobody yet' }), el('div', { 'class': 'nl-fam-gaps' }, empty.map(function (d) {
+          return el('button', { type: 'button', 'class': 'nl-link-btn', 'aria-label': 'Add a visit, ' + shortHead(d), text: shortHead(d).slice(0, 3), on: { click: function () { newVisit(d); } } });
+        }))]) : [])),
         later.length ? fold('Later (' + later.length + ')', 'later visits', [el('ul', { 'class': 'nl-fam-days' }, later.map(function (v) {
           return el('li', { 'data-at': 'l' + v.id }, [el('strong', { text: shortHead(v.day) }), visitLine({ v: v, day: v.day, off: false })]);
         }))]) : null,
-        el('p', { 'class': 'nl-fam-add' }, [button('Add a visit', function () { newVisit(homeDay(0)); }, 'nl-link-btn')])];
+        full ? el('p', { 'class': 'nl-fam-add' }, [button('Add a visit', function () { newVisit(homeDay(0)); }, 'nl-link-btn')]) : null];
     }
     function visitForm(x) {
       var v = x && x.v, keep = form, d = draft(), ticks = d.ticks = d.ticks || {};
