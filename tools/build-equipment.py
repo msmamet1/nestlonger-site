@@ -76,6 +76,26 @@ def src_link(m, key, page=None):
             f'read <time datetime="{m["read"]}">{m["read"]}</time></span>')
 
 
+def model_name(m):
+    return f'{m["model"]} {m["model_number"]}' if m["model_number"] not in m["model"] else m["model"]
+
+
+def model_cards(models, at, level):
+    """One card a model: its name, maker, staircase, what it is rated for and its manual."""
+    out = ['        <ul class="nl-models">']
+    for m in models:
+        man = m["sources"][m["manual"]["src"]]
+        out += [
+            '          <li>',
+            f'            <{level} class="nl-models-h"><a href="{at}{m["slug"]}.html">{E(model_name(m))}</a></{level}>',
+            f'            <p class="nl-models-by">{E(m["maker"])}</p>',
+            f'            <dl><div><dt>Staircase</dt><dd>{E(m["type"])}</dd></div>'
+            f'<div><dt>Rated capacity</dt><dd>{E(m["capacity"]["value"])}</dd></div></dl>',
+            f'            <p class="nl-models-src">{src_link(m, m["capacity"]["src"], m["capacity"].get("page"))} · <a href="{E(man["url"], quote=True)}">Manual</a></p>',
+            '          </li>']
+    return out + ['        </ul>']
+
+
 def host_of(url):
     return (urlparse(url).hostname or "").removeprefix("www.")
 
@@ -233,15 +253,7 @@ def category_page(cat, models):
     out.append('        </div>')
     heading = "The models, side by side" if len(shown) > 1 else "The model read so far"
     out.append(f'        <h2 id="compare">{heading}</h2>')
-    out.append('        <div class="nl-post-figure-scroll">\n        <table>')
-    out.append('          <thead><tr><th scope="col">Model</th><th scope="col">Staircase</th><th scope="col">Rated capacity</th><th scope="col">Manual</th></tr></thead>\n          <tbody>')
-    for m in shown:
-        name = f'{m["model"]} {m["model_number"]}' if m["model_number"] not in m["model"] else m["model"]
-        man = m["sources"][m["manual"]["src"]]
-        out.append(f'            <tr><td><a href="{m["slug"]}.html"><strong>{E(name)}</strong></a><br><span class="nl-post-note">{E(m["maker"])}</span></td>'
-                   f'<td>{E(m["type"])}</td><td>{E(m["capacity"]["value"])}<br>{src_link(m, m["capacity"]["src"], m["capacity"].get("page"))}</td>'
-                   f'<td><a href="{E(man["url"], quote=True)}">Manual</a></td></tr>')
-    out.append('          </tbody>\n        </table>\n        </div>')
+    out += model_cards(shown, "", "h3")
     out.append('        <h2>How to read these sheets</h2>')
     out.append('        <ol>')
     out.append('          <li><strong>Every value has its source.</strong> The line under each figure links the maker\'s page or PDF it came from, with the page number and the date it was read.</li>')
@@ -284,10 +296,10 @@ def index_page(cats):
     out.append('      <div class="nl-post-body">')
     out.append('        <p>One page per model, with the specs, the model number and the maker\'s manual, for the moment a lift beeps or stops, or when you are comparing two models. '
                'Every figure links the maker\'s own page or PDF with the date it was read. No prices, rankings or dealer names.</p>')
-    out.append('        <ul>')
     for c, ms in shown:
-        out.append(f'          <li><a href="{c["slug"]}/"><strong>{E(c["name"])}</strong></a>: {len(ms)} models. {E(c["summary"])}</li>')
-    out.append('        </ul>')
+        out.append(f'        <h2><a href="{c["slug"]}/">{E(c["name"])}</a></h2>')
+        out.append(f'        <p>{len(ms)} models. {E(c["summary"])}</p>')
+        out += model_cards(ms if staged else [m for m in ms if not is_staged(m)], f'{c["slug"]}/', "h3")
     out.append('        <p>More categories are being added.</p>')
     out.append('      </div>')
     out.append(bt.plan("end", "equipment"))
