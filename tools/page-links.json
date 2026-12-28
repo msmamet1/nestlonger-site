@@ -234,6 +234,8 @@
   {"page": "guides/house-through-the-year/", "section": "oil-tank", "to": "paying-for-it.html#faq-theres-no-heat-at-my-parents-house", "line": "Out of oil, or the heat is off? Here is [who to call tonight]."},
   {"page": "guides/disability-placard-massachusetts/", "section": "who-signs", "to": "guides/home-safety-assessment/#faq-how-does-my-parent-register-as-legally-blind", "line": "Legally blind? [The state’s certificate can stand in for that page]."},
   {"page": "guides/when-a-parent-dies-massachusetts/", "section": "tell", "to": "paperwork.html#faq-how-do-we-get-into-my-parents-phone-and-accounts", "line": "Did they [name someone for the phone and the email]?"},
-  {"page": "guides/hearing-aid-care/", "section": "safe", "to": "guides/home-safety-assessment/#faq-my-parent-cant-hear-or-use-the-phone-anymore", "line": "Still can’t hear on the phone? [The state has louder ones]."}
+  {"page": "guides/hearing-aid-care/", "section": "safe", "to": "guides/home-safety-assessment/#faq-my-parent-cant-hear-or-use-the-phone-anymore", "line": "Still can’t hear on the phone? [The state has louder ones]."},
+  {"page": "guides/when-caring-takes-over/", "section": "time-off", "to": "paying-for-it.html#faq-i-may-quit-my-job-to-care-for-my-parent", "line": "Thinking of quitting? [Four things to check first]."},
+  {"page": "guides/settling-a-small-estate/", "section": "unclaimed-money", "to": "paying-for-it.html#faq-how-do-i-find-out-if-my-parent-had-life-insurance", "line": "A policy or a pension you can’t find? [Two free searches]."}
  ]
 }
