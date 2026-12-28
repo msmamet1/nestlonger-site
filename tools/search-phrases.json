@@ -80,7 +80,7 @@
    "asked": ["jury duty", "jury summons", "juror", "jury"]},
   {"page": "/in-home-care.html#faq-there-are-guns-in-the-house-and-my-parent-has-dementia", "asked": ["gun", "guns", "firearm", "firearms", "gun safe", "rifle", "shotgun"]},
   {"page": "/paying-for-it.html#faq-does-my-parent-have-to-take-money-out-of-an-ira", "asked": ["required minimum distribution", "minimum distribution", "rmd", "ira withdrawal", "ira", "withdraw from ira", "turned 73"]},
-  {"page": "/paying-for-it.html#faq-what-if-my-parents-home-insurance-wont-be-renewed", "asked": ["homeowners insurance", "homeowner's insurance", "home insurance", "house insurance", "fair plan", "insurance cancelled", "insurance canceled", "nonrenewal", "vacant house"]},
+  {"page": "/paying-for-it.html#faq-what-if-my-parents-home-insurance-wont-be-renewed", "asked": ["homeowners insurance", "homeowner's insurance", "home insurance", "house insurance", "fair plan", "insurance cancelled", "insurance canceled", "nonrenewal", "vacant house", "empty house insurance", "vacant house insurance", "house is sitting empty"]},
   {"page": "/guides/help-paying-a-parents-bills/#shutoff", "asked": ["shutoff notice", "shut off notice", "shut-off notice", "shutoff", "shut off the heat", "shut off the electric", "shut off the gas", "electricity shut off", "turn off the heat", "disconnect notice"]},
   {"page": "/guides/help-paying-a-parents-bills/#bank", "asked": ["joint account", "joint bank account", "convenience account", "trusted contact"]},
   {"page": "/guides/help-paying-a-parents-bills/#faq-how-do-i-freeze-my-parents-credit", "asked": ["credit freeze", "freeze credit", "freeze my parent's credit", "credit bureau", "equifax", "experian", "transunion", "stolen identity", "identity theft", "junk mail"]},
@@ -145,7 +145,11 @@
   {"page": "/guides/when-caring-takes-over/#never-enough",
    "asked": ["mom hates me", "i hate caring for my mother"]},
   {"page": "/guides/overnight-and-live-in-care/#from-a-distance",
-   "asked": ["camera in the house"]},
+   "asked": ["camera in the house", "camera in parent's house", "record the aide", "legal to record", "hidden camera", "nanny cam"]},
   {"page": "/guides/disability-placard-massachusetts/",
-   "asked": ["handicap plate", "handicap sticker"]}
+   "asked": ["handicap plate", "handicap sticker"]},
+  {"page": "/guides/reporting-elder-abuse-massachusetts/#fake-emergency", "asked": ["grandson in jail", "granddaughter in jail", "grandparent scam", "gift card scam"]},
+  {"page": "/in-home-care.html#faq-how-do-i-get-my-parent-to-stop-driving-in-massachusetts", "asked": ["take the keys away", "shouldnt be driving", "unsafe driver"]},
+  {"page": "/guides/what-to-say-to-a-parent-with-dementia/", "asked": ["repeats herself", "repeats himself", "same question over and over", "keeps asking the same thing"]},
+  {"page": "/guides/getting-around-without-driving/", "asked": ["charlie card", "senior charliecard"]}
 ]
