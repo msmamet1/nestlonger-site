@@ -1216,7 +1216,18 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
   .nl-fam-sheet.is-week .nl-fam-box > span { flex: none; width: 14pt; height: 14pt; margin-top: 4.5pt; }
   .nl-fam-sheet.is-week .is-calls { margin-top: 14pt; border-top: 1pt solid black; break-inside: avoid; }
   .nl-fam-sheet.is-week .is-calls h2 { margin-top: 10pt; }
+  /* For the doctor: each question with two lines to write on. */
+  .nl-fam-sheet.is-doctor, .nl-fam-sheet.is-doctor p { font-size: 11.5pt; line-height: 1.35; }
+  .nl-fam-sheet.is-doctor ol { margin: 0; padding-left: 16pt; }
+  .nl-fam-sheet.is-doctor li { padding: 5pt 0 22pt; border-bottom: 0.5pt solid #999; font-weight: 600; break-inside: avoid; overflow-wrap: anywhere; }
+  .nl-fam-sheet .nl-fam-blank { min-height: 20pt; border-bottom: 0.5pt solid #999; }
+  .nl-fam-sheet.is-doctor .nl-fam-words { margin-top: 6pt; break-inside: avoid; overflow-wrap: anywhere; }
 }
+.nl-fam-more { display: flex; flex-wrap: wrap; gap: 0 var(--nl-space-l); }
+.nl-fam-more .nl-link-btn { margin: 0; padding: var(--nl-space-s) 0; }
+.nl-fam-asks { list-style: decimal; padding-left: 1.4em; /* 1.4em: room for two digits */ }
+.nl-fam-asks .nl-fam-btns { margin-top: 0; }
+.nl-check .nl-fam-words { white-space: pre-wrap; }
 
 /* ===== COMING HOME LIST ===== */
 .nl-ch-form { margin: 0 0 var(--nl-space-xl); }
