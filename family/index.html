@@ -481,7 +481,7 @@
 
     var demo = null;                    // the example page, when it is open: who was signed in before it, and how it was opened
     var round = null;                   // going through the list: the to-dos it started with, where it is, and what changed
-    var appt = null;                    // the doctor's visit that is open
+    var appt = null;                    // the visit, or the to-do's prices, that is open
     var me = null, F = null;            // what the server last said, and the page open now
     var tab = 'todo', open = 0, form = ''; // the tab, the to-do that is open, the form that is open
     // What is typed and not saved yet, by page. Only in this tab, and gone at sign-out.
@@ -528,6 +528,7 @@
         var h = d.boxes.helper, printed = h && d.helper && d.helper.printed === JSON.stringify(h.v); // on paper already
         Object.keys(d.boxes).forEach(function (k) {
           var b = d.boxes[k], m = /(\d+)$/.exec(k), all = F && F.id === id && m && (/^person/.test(k) ? F.people : /^change/.test(k) ? F.notes : F.tasks);
+          if (F && F.id === id && /^price /.test(k) && !priceTask(k)) return void delete d.boxes[k];
           if (all && !all.some(function (x) { return x.id === Number(m[1]); })) return void delete d.boxes[k]; // what it was about is gone
           if (b.words && !(k === 'helper' && printed)) out.push([id, b.tab, b.form, b.open]);
         });
@@ -542,6 +543,7 @@
       d.at = d.at || {}; d.at[tab] = form;
       tab = t; form = '';
       all = unsaved().filter(function (x) { return x[0] === F.id && x[1] === t; });
+      if (t === 'todo' && appt && appt.step === 'prices') form = priceDraft(appt.id);
       if (!all.length || t === 'todo' && (look || round || appt)) return;
       had = all.filter(function (x) { return x[2] === (d.at[t] || '') && (!x[3] || x[2] === 'task' || x[3] === open); })[0] || all[0];
       form = had[2]; if (had[3]) { open = had[3]; week = false; }
@@ -1353,7 +1355,7 @@
     }
     // What the family wrote since the last visit of this kind: [its note, the notes after it, the falls among them].
     function sinceLast(kind) {
-      var own = posts().sort(function (a, b) { return b.id - a.id; });
+      var own = posts().filter(function (n) { return !priceOf(n) && !choiceOf(n); }).sort(function (a, b) { return b.id - a.id; });
       var last = own.filter(function (n) { return noteOf(kind, n); })[0], from = last ? last.created_at : ahead(-90);
       var since = own.filter(function (n) { return n !== last && n.created_at > from && !noteOf(kind, n); });
       return [last, since.slice(0, 20), since.filter(isFall).sort(function (a, b) { return fallAt(a) - fallAt(b); })];
@@ -1388,7 +1390,7 @@
           : who ? who.id === F.me ? 'you’re going' : who.name + ' is going' : 'nobody is going along yet'].join(' · ') }),
         t.detail ? el('p', { 'class': 'nl-fam-text', text: t.detail }) : null];
     }
-    function apptScreen(t) { return appt.step === 'in' ? apptIn(t) : apptReady(t); }
+    function apptScreen(t) { return appt.step === 'prices' ? pricesScreen(t) : appt.step === 'in' ? apptIn(t) : apptReady(t); }
     function apptReady(t) {
       var asks = asksOf(t), have = asks.map(function (n) { return n.body; }), box = input({ type: 'text', maxlength: 500, autocomplete: 'off', required: true });
       var news = newsFor(t), on = roomOf(t.id).on, soon = !t.due || t.due > today(), last = sinceLast(kindOf(t))[0], doc = isDoctor(t), m = meetOf(t);
@@ -1549,6 +1551,8 @@
     function todoTab() {
       if (look) return look.step === 1 ? lookChanges() : lookMoves();
       if (round) return roundScreen();
+      if (/^price /.test(form) && !priceTask(form)) form = ''; // its to-do or its note is gone
+      if (!appt && /^price /.test(form)) appt = { family: F.id, id: priceTask(form).id, step: 'prices' };
       if (appt) return apptScreen(F.tasks.filter(function (t) { return t.id === appt.id; })[0]);
       var out = [newsBox(), remindBox(), waitBox()], todo = todos();
       if (form === 'list') return out.concat(listForm());
@@ -2120,7 +2124,9 @@
         if (t.every) bits.push(often(t));
         if (t.every && t.last_done) bits.push('last done ' + day(t.last_done) + ' by ' + byWhom(t.last_by));
       }
-      if (notes.length) bits.push(isAppt(t) ? many(notes.length, 'question', 'questions') + (notes.some(function (n) { return isNew('notes', n.id); }) ? ', some new' : '') : many(notes.length, 'note', 'notes'));
+      var prices = isAppt(t) ? 0 : notes.filter(priceOf).length;
+      if (prices) bits.push(many(prices, 'price', 'prices'));
+      if (notes.length > prices) bits.push(isAppt(t) ? many(notes.length, 'question', 'questions') + (notes.some(function (n) { return isNew('notes', n.id); }) ? ', some new' : '') : many(notes.length - prices, 'note', 'notes'));
       if (asked.length) bits.push('asked for ' + expert(asked[0].role));
       var tick = el('input', { type: 'checkbox', 'aria-label': 'Done: ' + t.title, on: { change: function () { act('task', { id: t.id, done: tick.checked, seen: t.due }, null, function (r) { if (r.tick) cameBack(r.tick); }).then(function () { if (say.textContent) draw(); }); } } });
       tick.checked = !!t.done_at;
@@ -2172,11 +2178,113 @@
         // The look back sets its own next one, a year on.
         t.done_at || isLook(t) || isAppt(t) ? null : repeatField(repeat),
         to || cal ? el('div', { 'class': 'nl-fam-cal' }, [to ? el('div', {}, [to]) : null, cal, cal ? el('p', { 'class': 'nl-field-help', text: 'If the date changes here, add it again and delete the old one if it’s still there.' }) : null]) : null,
+        canPrice(t) ? el('p', {}, [button('Compare prices', function () { pricesGo(t); }, 'nl-link-btn')]) : null,
         noteList(notes, true), noteForm(t.id),
         t.pro && !t.done_at ? (form === 'ask' ? askForm(t.pro, t) : el('p', {}, [button('Help us find ' + expert(t.pro), function () { openForm('ask'); }, 'nl-btn nl-btn-ghost')])) : null,
         el('div', { 'class': 'nl-fam-btns' }, [button('Change the words', function () { openForm('edit'); }, 'nl-link-btn'),
           twoTap('Remove', 'Yes, remove it and its notes', function (b) { act('task', { id: t.id, remove: true }, b, function () { open = 0; }); })])
       ].filter(Boolean);
+    }
+
+    // ---------- prices for one job ----------
+    // Each price is an ordinary note on the to-do, in fixed lines, so anyone can read it without this screen.
+    // The page takes no side: the order they were added, and no cheapest.
+    var WE_GO = 'We’re going with ', WE_DONT = 'We’re not going with ', PRICE_LINES = ['Includes: ', 'Not included: ', 'Can start: '], WRITTEN = 'In writing: yes';
+    function canPrice(t) { return !t.done_at && !t.every && !isAppt(t) && !isLook(t); }
+    function priceOf(n) {
+      var l = n.body.split('\n');
+      if (l.length < 2 || l[0].indexOf('Price from ') || l[1].indexOf('Price: ')) return null;
+      return { n: n, who: l[0].slice(11), price: l[1].slice(7), lines: l.slice(2).filter(function (x) { return x !== WRITTEN; }), written: l.indexOf(WRITTEN) > 1 };
+    }
+    function choiceOf(n) { return !!n.task_id && (n.body.indexOf(WE_GO) === 0 || n.body.indexOf(WE_DONT) === 0) ? n.body.split('\n') : null; }
+    function goingWith(p) { return WE_GO + p.who + ', ' + p.price.replace(/\.$/, '') + '.'; }
+    // The newest of these notes decides. A price changed since then is still known by its name.
+    function chosenOf(notes, prices) {
+      var last = notes.filter(choiceOf).pop(), l = last && choiceOf(last);
+      if (!l || l[0].indexOf(WE_GO)) return null;
+      var p = prices.filter(function (x) { return goingWith(x) === l[0]; })[0] || prices.filter(function (x) { return l[0].indexOf(WE_GO + x.who + ', ') === 0; })[0];
+      return p ? { p: p, why: l.slice(1).join('\n') } : null;
+    }
+    // A form here is "price", its to-do, its note if it has one, and what it does.
+    function priceTask(name) {
+      var m = /^price (\d+) (?:(\d+) )?/.exec(name);
+      return m && (!m[2] || F.notes.some(function (n) { return n.id === Number(m[2]); })) && F.tasks.filter(function (t) { return t.id === Number(m[1]); })[0];
+    }
+    function priceDraft(id) { return Object.keys(draft().boxes).filter(function (k) { return k.indexOf('price ' + id + ' ') === 0 && draft().boxes[k].words; })[0] || ''; }
+    function pricesGo(t) {
+      appt = { family: F.id, id: t.id, step: 'prices' }; tab = 'todo'; open = 0; form = priceDraft(t.id); tell(''); draw();
+      var h = document.getElementById('nl-fam-appt'); if (h) h.focus({ preventScroll: true });
+      scrollTo(0, 0);
+    }
+    function priceForm(t, p) {
+      var keep = form, ticks = draft().ticks = draft().ticks || {};
+      var known = F.people.map(function (x) { return x.name; }).filter(function (x, i, l) { return l.indexOf(x) === i; });
+      var who = select([['', 'Someone else']].concat(known.map(function (x) { return [x, x]; })), p && known.indexOf(p.who) > -1 ? p.who : '');
+      var name = input({ type: 'text', maxlength: 100, autocomplete: 'off' }), price = input({ type: 'text', maxlength: 400, autocomplete: 'off', required: true });
+      var named = field(known.length ? 'Their name' : 'Who gave it?', name), rest = PRICE_LINES.map(function () { return input({ type: 'text', maxlength: 400, autocomplete: 'off' }); });
+      if (p) {
+        name.value = who.value ? '' : p.who; price.value = p.price;
+        p.lines.forEach(function (l) { PRICE_LINES.forEach(function (x, i) { if (l.indexOf(x) === 0) rest[i].value = l.slice(x.length); }); });
+      }
+      var written = el('input', { type: 'checkbox', on: { change: function () { ticks[keep] = written.checked; } } });
+      written.checked = keep in ticks ? ticks[keep] : !!p && p.written;
+      function choose() { named.hidden = !!who.value; name.required = !who.value; }
+      who.addEventListener('change', choose);
+      var f = formOf([
+        el('h3', { 'class': 'nl-fam-h3', style: 'margin-top:0', text: p ? 'Change this price' : 'Add a price' }),
+        known.length ? field('Who gave it?', who) : null, named,
+        field('Price', price, 'As they said it: $450, or $35 an hour.'),
+        field('What does it include? (optional)', rest[0]), field('What isn’t included? (optional)', rest[1]), field('When can they start? (optional)', rest[2]),
+        el('label', { 'class': 'nl-check' }, [written, el('span', { text: 'It’s in writing' })]),
+        el('div', { 'class': 'nl-fam-btns' }, [submit('Save this price'), button('Cancel', function () { delete ticks[keep]; wipe(keep); form = ''; draw(); }, 'nl-link-btn')])
+      ], function (btn) {
+        var by = who.value || oneLine(name.value);
+        if (!by || !oneLine(price.value)) return tell('Add who gave it and the price.', true);
+        var body = ['Price from ' + by, 'Price: ' + oneLine(price.value)].concat(PRICE_LINES.map(function (x, i) { var v = oneLine(rest[i].value); return v && x + v; }), written.checked ? WRITTEN : '').filter(Boolean).join('\n');
+        act('note', p ? { id: p.n.id, body: body } : { body: body, task_id: t.id }, btn, function () { delete ticks[keep]; wipe(keep); form = ''; tell('Saved.'); });
+      }, keep);
+      choose();
+      return f;
+    }
+    function pickForm(t, p) {
+      var keep = form, why = input({ type: 'text', maxlength: 500, autocomplete: 'off' });
+      return formOf([field('Why this one? (optional)', why), el('div', { 'class': 'nl-fam-btns' }, [submit('Yes, go with this one'), cancel(keep)])], function (btn) {
+        act('note', { body: goingWith(p) + (oneLine(why.value) ? '\n' + oneLine(why.value) : ''), task_id: t.id }, btn, function () { wipe(keep); form = ''; });
+      }, keep);
+    }
+    function pricesScreen(t) {
+      var notes = asksOf(t), prices = notes.map(priceOf).filter(Boolean), won = chosenOf(notes, prices), key = 'price ' + t.id + ' ';
+      if (won) prices.sort(function (a, b) { return (b === won.p) - (a === won.p); });
+      function formGo(name) { return function () { openForm(name); }; }
+      function row(p) {
+        var id = p.n.id, mine = p.n.member_id === F.me, is = won && won.p === p;
+        if (form === key + id + ' change') return el('li', { 'data-at': 'n' + id }, [priceForm(t, p)]);
+        return el('li', { 'data-at': 'n' + id }, [
+          is ? el('strong', { 'class': 'nl-fam-meta', style: 'margin:0;font-weight:600', text: 'Chosen' }) : null,
+          el('h3', { 'class': 'nl-fam-h3 nl-fam-t', style: 'margin:0', text: p.who }),
+          el('p', { 'class': 'nl-fam-t', style: 'margin:var(--nl-space-xs) 0 0;font-size:var(--nl-type-h3);line-height:1.35', text: p.price }),
+          p.lines.length || p.written ? el('p', { 'class': 'nl-fam-text', text: p.lines.concat(p.written ? 'In writing' : []).join('\n') }) : null,
+          is && won.why ? el('p', { 'class': 'nl-fam-text', text: 'Why: ' + won.why }) : null,
+          el('span', { 'class': 'nl-fam-meta', text: (isNew('notes', id) ? 'New · ' : '') + 'Added by ' + (mine ? 'you' : p.n.author) + ' · ' + day(p.n.created_at) }),
+          form === key + id + ' pick' && !won ? el('div', { style: 'margin-top:var(--nl-space-m)' }, [pickForm(t, p)]) : el('div', { 'class': 'nl-fam-btns' }, [
+            is ? button('Change our mind', function (e) { act('note', { body: WE_DONT + p.who + ' after all.', task_id: t.id }, e.target); }) : won || t.done_at ? null
+              : el('button', { type: 'button', 'class': 'nl-btn nl-btn-ghost', 'aria-label': 'Go with this one: ' + p.who, text: 'Go with this one', on: { click: formGo(key + id + ' pick') } }),
+            mine ? button('Change', formGo(key + id + ' change'), 'nl-link-btn') : null,
+            mine || F.starter ? twoTap('Remove', 'Yes, remove it', function (b) { act('note', { id: id, remove: true }, b); }) : null])
+        ]);
+      }
+      var tellThem = won && 'Tell ' + won.p.who + ' yes, and set the day', loose = prices.filter(function (p) { return !p.written; });
+      return [el('h2', { 'class': 'nl-fam-h nl-fam-t', id: 'nl-fam-appt', tabindex: '-1', style: 'margin-top:0', text: 'Prices for: ' + t.title }),
+        el('p', { 'class': 'nl-start-note', style: 'margin-bottom:var(--nl-space-m)', text: 'Each price a person gives you goes here, so the family sees them side by side.' }),
+        tellThem && !F.tasks.some(function (x) { return x.title === tellThem; }) ? el('section', { 'class': 'nl-start-carried nl-fam-note', 'aria-label': 'What’s next' }, [
+          el('p', { 'class': 'nl-fam-t', text: 'Add “' + tellThem + '” to the list?' }),
+          el('div', { 'class': 'nl-fam-btns' }, [button('Add it', function (e) { act('task', { title: tellThem, detail: 'For: ' + t.title, phase: 'now' }, e.target, function () { tell('Added to the list.'); }); }, 'nl-btn nl-btn-primary')])]) : null,
+        prices.length ? el('ul', { 'class': 'nl-fam-list' }, prices.map(row)) : null
+      ].concat(loose.map(function (p) { return el('p', { 'class': 'nl-start-note nl-fam-t', text: p.who + ' hasn’t put it in writing.' }); }), [
+        form === key + 'new' ? priceForm(t) : t.done_at ? null : el('div', { 'class': 'nl-fam-btns' }, [button('Add a price', formGo(key + 'new'), prices.length > 1 ? 'nl-btn nl-btn-ghost' : 'nl-btn nl-btn-primary')]),
+        fold('What to ask each one', 'price asks', [el('ul', {}, ['Tell each one the same job, in the same words.', 'What isn’t in the price?', 'When can you start, and how long will it take?', 'Can you put that in writing?'].map(function (x) { return el('li', { text: x }); })),
+          el('p', {}, [el('a', { href: '/contractors/', target: '_blank', rel: 'noopener', text: 'Check a contractor’s registration' })])]),
+        el('p', {}, [button('Back to the to-do', function () { goTodo(t); }, 'nl-link-btn')])]);
     }
 
     // ---------- going through the list together ----------
