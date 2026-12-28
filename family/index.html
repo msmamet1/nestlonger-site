@@ -82,6 +82,11 @@
     .nl-fam-dates ul { margin: var(--nl-space-s) 0; padding-left: 20px; font-size: var(--nl-type-small); line-height: 1.55; }
     .nl-fam-days + .nl-fam-fold { margin-top: 0; }
     .nl-fam-meta + .nl-fam-form { margin-top: var(--nl-space-m); }
+    .nl-fam-ask { margin-bottom: var(--nl-space-l); }
+    .nl-fam-ask .nl-fam-note { margin: 0; }
+    .nl-fam-ask .nl-fam-note > * + * { margin-top: var(--nl-space-m); }
+    .nl-fam-ask .nl-fam-note > p + p:has(> a) { margin-top: var(--nl-space-xs); }
+    .nl-fam-ask .nl-fam-note .nl-btn, .nl-fam-ask .nl-fam-note .nl-link-btn { margin: 0; }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -1581,6 +1586,7 @@
       var done = F.tasks.filter(function (t) { return t.done_at; }).sort(function (a, b) { return a.done_at < b.done_at ? 1 : -1; });
       if (done.length) out.push(fold('Done (' + done.length + ')', 'done', [el('ul', { 'class': 'nl-plan-steps nl-plan-steps--tick' }, done.map(taskItem))]));
       var left = IDEAS.filter(function (i) { return !F.tasks.some(function (t) { return isLook(i) ? isLook(t) && !t.done_at : t.title === i[1]; }) && (i[1] !== HOME_LIST || missed.indexOf(HOME_LIST) > -1); });
+      out.push(questionBox(null));
       if (F.tasks.length) out.push(letterCame(), yearly(), happened());
       if (left.length) out.push(fold('Ideas for the long run', 'ideas', [el('p', { 'class': 'nl-start-note', text: 'Ready-made to-dos. Add the ones that fit; you can change them after.' })].concat(ideas(left))));
       return out;
@@ -2182,7 +2188,7 @@
         t.done_at || isLook(t) || isAppt(t) ? null : repeatField(repeat),
         to || cal ? el('div', { 'class': 'nl-fam-cal' }, [to ? el('div', {}, [to]) : null, cal, cal ? el('p', { 'class': 'nl-field-help', text: 'If the date changes here, add it again and delete the old one if it’s still there.' }) : null]) : null,
         canPrice(t) ? el('p', {}, [button('Compare prices', function () { pricesGo(t); }, 'nl-link-btn')]) : null,
-        noteList(notes, true), noteForm(t.id),
+        noteList(notes, true), noteForm(t.id), t.done_at ? null : questionBox(t),
         t.pro && !t.done_at ? (form === 'ask' ? askForm(t.pro, t) : el('p', {}, [button('Help us find ' + expert(t.pro), function () { openForm('ask'); }, 'nl-btn nl-btn-ghost')])) : null,
         el('div', { 'class': 'nl-fam-btns' }, [button('Change the words', function () { openForm('edit'); }, 'nl-link-btn'),
           twoTap('Remove', 'Yes, remove it and its notes', function (b) { act('task', { id: t.id, remove: true }, b, function () { open = 0; }); })])
@@ -2441,6 +2447,84 @@
         fold('What to ask each one', 'price asks', [el('ul', { style: 'margin:var(--nl-space-s) 0 0;padding-left:var(--nl-space-l)' }, ['Tell each one the same job, in the same words.', 'What isn’t in the price?', 'When can you start, and how long will it take?', 'Can you put that in writing?'].map(function (x) { return el('li', { text: x }); })),
           el('p', {}, [el('a', { href: '/contractors/', target: '_blank', rel: 'noopener', text: 'Check a contractor’s registration' })])]),
         el('p', {}, [button('Back to the to-do', function () { goTodo(t); }, 'nl-link-btn')])]);
+    }
+
+    // ---------- ask a question ----------
+    // Only what is typed in the box is sent. The question and its answer live here and nowhere
+    // else, so closing the box or leaving the page loses them.
+    var quiz = null;
+    var ASK_WHO = {
+      doctor: 'For a symptom or a medicine, call the doctor or the pharmacist.',
+      lawyer: 'An elder law attorney can say what it means for your family.',
+      program: 'The program decides that, not us. For Medicare or MassHealth, a SHINE counselor can help you ask, free.',
+      council: 'Your town’s Council on Aging is a good place to start.'
+    };
+    function openQuestion(t) {
+      quiz = { family: F.id, task: t ? t.id : 0, text: t ? t.title : '', answer: null, busy: false };
+      tell(''); draw();
+      var b = app.querySelector('.nl-fam-ask textarea'); if (b) { b.focus(); b.setSelectionRange(b.value.length, b.value.length); }
+    }
+    function questionBox(t) {
+      var q = quiz;
+      if (!q || q.family !== F.id || q.task !== (t ? t.id : 0)) return el('p', { 'class': 'nl-fam-add' }, [button(t ? 'Ask about this' : 'Ask a question', function () { openQuestion(t); }, t ? 'nl-link-btn' : 'nl-btn nl-btn-ghost')]);
+      var box = area(q.text, 500, 3), go = submit('Get an answer');
+      box.required = true;
+      box.addEventListener('input', function () { q.text = box.value; });
+      go.disabled = q.busy;
+      var kids = [
+        field('What do you want to know?', box, 'We send only what you type here to an AI model, with parts of our own guides. Nothing else on this page. Leave out names and numbers.'),
+        el('div', { 'class': 'nl-fam-btns' }, [go, button('Close', function () { quiz = null; draw(); }, 'nl-link-btn')]),
+        el('p', { 'class': 'nl-field-help', role: 'status', text: q.busy ? 'Reading our guides. This can take half a minute.' : '' })
+      ];
+      return el('div', { 'class': 'nl-fam-ask', 'data-at': 'question' + q.task }, [formOf(kids, function () { sendQuestion(q); }), q.answer && !q.busy ? answerBox(q) : null]);
+    }
+    function sendQuestion(q) {
+      if (q.busy || !q.text.trim()) return;
+      if (demo) return act('question');
+      q.busy = true; q.answer = null; tell(''); draw();
+      call('question', { family: q.family, text: q.text }).catch(function () { return { answer: { state: 'failed' } }; }).then(function (r) {
+        q.busy = false;
+        if (r.signed_out) return signIn(r.error);
+        if (r.answer) { q.answer = r.answer; q.asked = q.text.trim(); }
+        if (quiz !== q || !F || F.id !== q.family) return;
+        draw();
+        if (r.error) return tell(r.error, true);
+        var a = document.getElementById('nl-fam-answer'); if (a) a.focus();
+      });
+    }
+    function answerBox(q) {
+      var a = q.answer, kids = [];
+      function p(text, kind) { return el('p', { 'class': kind || null, text: text }); }
+      function guide(x) { return el('p', {}, [el('a', { href: x.url, target: '_blank', rel: 'noopener', text: x.title })]); }
+      function call911(n, before, after) { return el('p', {}, [before, el('a', { href: 'tel:' + n, text: n }), after]); }
+      function search() {
+        var s = input({ type: 'search', maxlength: 100 });
+        return formOf([field('Search our guides', s), submit('Search')], function () { location.href = '/search/#q=' + encodeURIComponent(s.value.trim()); });
+      }
+      if (a.state === '911') kids = [el('strong', { text: 'Call 911 now.' }), call911('911', 'Call ', ' if someone can’t breathe, won’t wake up, has chest pain or may be having a stroke. Don’t wait for an answer here.')];
+      else if (a.state === '988') kids = [el('strong', { text: 'Call or text 988 now.' }), call911('988', 'Call or text ', ', the Suicide and Crisis Lifeline. It’s free, day and night, for the person who is hurting and for anyone worried about them.'), call911('911', 'If someone is in danger right now, call ', '.')];
+      else if (a.state === 'limit') kids = [p('No more questions today. Our guides are still here.'), search()];
+      else if (a.state === 'failed') kids = [p('We couldn’t get an answer just now.'), search()];
+      else if (a.state === 'none') {
+        kids = [p('Our guides don’t answer that.')];
+        if (ASK_WHO[a.who]) kids.push(p(ASK_WHO[a.who]));
+        if (a.near.length) kids = kids.concat(p(a.near.length > 1 ? 'The nearest two:' : 'The nearest one:', 'nl-fam-meta'), a.near.map(guide));
+      } else {
+        // Lines from the same place stand together, over one link.
+        var parts = [];
+        a.lines.forEach(function (x) { var l = parts[parts.length - 1]; if (l && l.url === x.url) l.text += ' ' + x.text; else parts.push({ url: x.url, title: x.title, text: x.text }); });
+        parts.forEach(function (x) { kids.push(p(x.text), guide(x)); });
+        if (ASK_WHO[a.who]) kids.push(p(ASK_WHO[a.who]));
+        kids.push(el('h3', { text: 'What to do first' }), p(a.first.text),
+          q.added ? p('It’s on the list.', 'nl-fam-meta') : el('p', {}, [button('Add it to the list', function (e) {
+            act('task', { title: a.first.text, href: a.first.url, phase: 'now' }, e.target, function () { q.added = true; });
+          }, 'nl-btn nl-btn-primary')]),
+          p('This comes from our guides. It isn’t medical, legal or financial advice.', 'nl-field-help'),
+          q.kept ? p('It’s in the notes.', 'nl-fam-meta') : el('p', {}, [button('Keep it as a note', function (e) {
+            act('note', { body: cut(q.asked + '\n\n' + parts.map(function (x) { return x.text + '\nhttps://www.nestlonger.com' + x.url; }).join('\n\n') + '\n\nWhat to do first: ' + a.first.text + '\n\nFrom NestLonger’s guides. Not medical, legal or financial advice.', 2000) }, e.target, function () { q.kept = true; });
+          }, 'nl-link-btn')]));
+      }
+      return el('section', { id: 'nl-fam-answer', tabindex: '-1', 'class': 'nl-start-carried nl-fam-note', 'aria-label': 'The answer' }, kids);
     }
 
     // ---------- going through the list together ----------

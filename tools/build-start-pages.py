@@ -124,7 +124,7 @@ def faqs():
     return out
 
 
-ASK_OPEN = False
+ASK_OPEN = True
 # Rules added to the ones the Worker has: for the model that writes, and the one that checks.
 ASK_WRITE = [
     'Whether to take, stop, skip or change a medicine, or whether one causes something they feel: always choose none, with who set to doctor.',
