@@ -1,0 +1,126 @@
+{
+  "about": "Where each box's words go on the form; assets/fill-form.js says how to read it. Page 1 only. The Phone and Email ticks, the income question on page 2, all of page 3, which a licensed medical professional fills in, and both signatures are left for a pen.",
+  "form": "ma-massedp",
+  "file": "ma-massedp.pdf",
+  "saveAs": "phone-program-application.pdf",
+  "source": "https://www.mass.gov/doc/massedp-application/download",
+  "read": "2026-12-27",
+  "called": "the phone form",
+  "todo": [
+    {
+      "title": "Answer the income question on page 2 of the phone form"
+    },
+    {
+      "title": "Take page 3 of the phone form to the doctor, eye doctor or audiologist",
+      "detail": "They fill in all of it and sign."
+    },
+    {
+      "title": "Sign the phone form, and add page 1 of the phone bill"
+    },
+    {
+      "title": "Mail the phone form",
+      "detail": "MassEDP, 151 Campanelli Drive, Suite A, Middleborough, MA 02346."
+    }
+  ],
+  "need": [
+    {
+      "box": "ph-name",
+      "say": "Type your parent’s name first."
+    },
+    {
+      "box": "ph-home",
+      "say": "Type your parent’s home address."
+    }
+  ],
+  "differ": [],
+  "words": [
+    {
+      "from": "ph-name",
+      "page": 1,
+      "x": 252,
+      "y": 550.2,
+      "width": 322
+    },
+    {
+      "from": "ph-born",
+      "page": 1,
+      "x": 191,
+      "y": 525.3,
+      "width": 380,
+      "as": "date"
+    },
+    {
+      "from": "ph-home",
+      "page": 1,
+      "x": 146,
+      "y": 500.3,
+      "width": 348,
+      "as": "street"
+    },
+    {
+      "from": "ph-apt",
+      "page": 1,
+      "x": 525,
+      "y": 500.3,
+      "width": 50
+    },
+    {
+      "from": "ph-home",
+      "page": 1,
+      "x": 92,
+      "y": 475.4,
+      "width": 262,
+      "as": "city"
+    },
+    {
+      "from": "ph-home",
+      "page": 1,
+      "x": 483,
+      "y": 475.4,
+      "width": 90,
+      "as": "zip"
+    },
+    {
+      "from": "ph-phone",
+      "page": 1,
+      "x": 200,
+      "y": 450.5,
+      "width": 370
+    },
+    {
+      "from": "ph-email",
+      "page": 1,
+      "x": 101,
+      "y": 401.6,
+      "width": 468
+    },
+    {
+      "from": "ph-day",
+      "page": 1,
+      "x": 211,
+      "y": 375.5,
+      "width": 150
+    },
+    {
+      "from": "ph-helper",
+      "page": 1,
+      "x": 314,
+      "y": 350.3,
+      "width": 256
+    },
+    {
+      "from": "ph-helper-email",
+      "page": 1,
+      "x": 101,
+      "y": 326.3,
+      "width": 468
+    },
+    {
+      "from": "ph-helper-phone",
+      "page": 1,
+      "x": 211,
+      "y": 300.2,
+      "width": 150
+    }
+  ]
+}

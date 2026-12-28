@@ -228,6 +228,10 @@
   {"page": "guides/dementia-care-at-home/", "section": "day", "to": "guides/what-to-say-to-a-parent-with-dementia/", "line": "When evenings are the hard part, see [what to do at the hard hour, and what to say]."},
   {"page": "guides/coming-home-from-the-hospital/", "section": "day-before", "to": "paying-for-it.html#faq-what-if-my-parents-home-insurance-wont-be-renewed", "line": "House empty for a while? [Call the insurance company before 60 days]."},
   {"page": "guides/finding-a-nursing-home-massachusetts/", "section": "bring", "to": "paying-for-it.html#faq-what-if-my-parents-home-insurance-wont-be-renewed", "line": "House empty for a while? [Call the insurance company before 60 days]."},
-  {"page": "guides/dementia-care-at-home/", "section": "house", "to": "in-home-care.html#faq-there-are-guns-in-the-house-and-my-parent-has-dementia", "line": "Guns in the house? [Call the police before you touch one]."}
+  {"page": "guides/dementia-care-at-home/", "section": "house", "to": "in-home-care.html#faq-there-are-guns-in-the-house-and-my-parent-has-dementia", "line": "Guns in the house? [Call the police before you touch one]."},
+  {"page": "guides/house-through-the-year/", "section": "oil-tank", "to": "paying-for-it.html#faq-theres-no-heat-at-my-parents-house", "line": "Out of oil, or the heat is off? Here is [who to call tonight]."},
+  {"page": "guides/disability-placard-massachusetts/", "section": "who-signs", "to": "guides/home-safety-assessment/#faq-how-does-my-parent-register-as-legally-blind", "line": "Legally blind? [The state’s certificate can stand in for that page]."},
+  {"page": "guides/when-a-parent-dies-massachusetts/", "section": "tell", "to": "paperwork.html#faq-how-do-we-get-into-my-parents-phone-and-accounts", "line": "Did they [name someone for the phone and the email]?"},
+  {"page": "guides/hearing-aid-care/", "section": "safe", "to": "guides/home-safety-assessment/#faq-my-parent-cant-hear-or-use-the-phone-anymore", "line": "Still can’t hear on the phone? [The state has louder ones]."}
  ]
 }
