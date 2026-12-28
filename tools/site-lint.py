@@ -102,6 +102,18 @@ def resolves(page, ref):
     return os.path.isfile(full) or os.path.isfile(full + '.html')
 
 
+def search_answers_gone(ids):
+    """Lines of tools/search-asked.json whose page or part is gone. The file holds what people type and the
+    address the search should open for it."""
+    with open(os.path.join(ROOT, 'tools', 'search-asked.json'), encoding='utf-8') as f:
+        for line in json.load(f):
+            url = urlsplit(line['page'])
+            page = url.path.lstrip('/')
+            page = page + 'index.html' if page == '' or page.endswith('/') else page
+            if page not in ids or part_missing(page, line['page'], ids):
+                yield f'tools/search-asked.json: {line["page"]} is gone, and it answers: {", ".join(line["typed"])}'
+
+
 def head_lengths(text):
     """The title and the description a search result prints, each with the most characters it may have."""
     for what, pattern, most in (('title', TITLE, MAX_TITLE), ('description', DESCRIPTION, MAX_DESCRIPTION)):
@@ -176,6 +188,8 @@ def main():
         print(f'warning: {u}; run python3 tools/phones.py {u.split(":")[0]}, or its generator')
     for u in plain_check.over({str(p): t for p, t in texts.items()}):
         print(f'warning: {u}; python3 tools/plain-check.py {u.split(":")[0]} lists them')
+    for u in search_answers_gone(ids):
+        print(f'warning: {u}')
     for u in undrawn:
         print(f'warning: {u}; run python3 tools/build-share-pictures.py, then tools/build-sitemap.py')
     for address, n in page_links.thin().items():

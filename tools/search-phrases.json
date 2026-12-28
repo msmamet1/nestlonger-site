@@ -51,7 +51,7 @@
   {"page": "/guides/hiring-a-caregiver/",
    "asked": ["background check", "cori", "hire a caregiver", "hiring a caregiver"]},
   {"page": "/guides/companion-care/",
-   "asked": ["house cleaning", "housekeeping", "housekeeper", "cleaning lady", "homemaker"]},
+   "asked": ["house cleaning", "housekeeping", "housekeeper", "cleaning lady", "homemaker", "house is a mess", "dirty house"]},
   {"page": "/guides/when-caring-takes-over/",
    "asked": ["sibling not helping", "brother not helping", "sister not helping", "sibling wont help", "brother wont help", "sister wont help"]},
   {"page": "/guides/parent-refuses-help/#never-happy",
@@ -59,7 +59,7 @@
   {"page": "/guides/help-paying-a-parents-bills/#care-policy",
    "asked": ["long-term care insurance", "long term care insurance", "ltc policy", "claim denied", "policy lapsed"]},
   {"page": "/guides/what-to-say-to-a-parent-with-dementia/#evenings",
-   "asked": ["sundowning", "sundowner", "sundowners", "worse at night", "worse in the evening", "wants to go home"]},
+   "asked": ["sundowning", "sundowner", "sundowners", "worse at night", "worse in the evening", "wants to go home", "hits me"]},
   {"page": "/guides/parent-living-alone/#eating",
    "asked": ["not eating", "wont eat", "stopped eating", "not drinking", "wont drink", "dehydrated", "dehydration", "sleeps all day", "sleeping all day", "sleeping all the time"]},
   {"page": "/guides/house-through-the-year/#oxygen",
@@ -92,5 +92,8 @@
   {"page": "/guides/assisted-living-or-care-at-home/#faq-can-assisted-living-make-my-parent-leave", "asked": ["evicted from assisted living", "assisted living eviction", "assisted living discharge", "assisted living kicked out", "kicked out of assisted living", "assisted living says they have to leave", "assisted living notice"]},
   {"page": "/guides/home-safety-assessment/#faq-how-does-my-parent-register-as-legally-blind", "asked": ["legally blind", "blind", "blindness", "going blind", "losing sight", "losing their sight", "macular degeneration", "macular", "glaucoma", "certificate of blindness", "commission for the blind"]},
   {"page": "/paperwork.html#faq-how-do-we-get-into-my-parents-phone-and-accounts", "asked": ["iphone", "iphone passcode", "passcode", "password", "passwords", "legacy contact", "locked phone", "get into phone", "email account after death", "gmail", "google account", "apple id", "digital accounts", "account after death"]},
-  {"page": "/guides/home-safety-assessment/#faq-my-parent-cant-hear-or-use-the-phone-anymore", "asked": ["amplified phone", "can't hear the phone", "cant hear the phone", "big button phone", "captioned phone", "phone for hard of hearing", "picture phone", "massedp", "easier phone", "louder phone", "phone for deaf", "hard of hearing"]}
+  {"page": "/guides/home-safety-assessment/#faq-my-parent-cant-hear-or-use-the-phone-anymore", "asked": ["amplified phone", "can't hear the phone", "cant hear the phone", "big button phone", "captioned phone", "phone for hard of hearing", "picture phone", "massedp", "easier phone", "louder phone", "phone for deaf", "hard of hearing", "free phone", "phone for seniors", "easy phone"]},
+  {"page": "/guides/when-caring-takes-over/#time-off", "asked": ["quit my job", "quitting my job", "leave my job"]},
+  {"page": "/in-home-care.html#faq-how-does-my-parent-apply-for-state-public-housing-for-older-adults", "asked": ["senior housing", "senior apartment", "subsidized housing", "elderly housing", "section 8", "low income apartment"]},
+  {"page": "/guides/parent-refuses-help/#safety", "asked": ["house is a mess", "dirty house"]}
 ]
