@@ -221,6 +221,8 @@
    "line": "A trust doesn’t replace a will. Here is [how to make one in Massachusetts]."},
   {"page": "guides/coming-home-from-the-hospital/", "section": "too-soon", "to": "guides/medicare-rehab-after-hospital/",
    "line": "If rehab comes first, read [Medicare’s rules for a rehab stay]."},
+  {"page": "guides/help-paying-a-parents-bills/", "section": "bank", "to": "paying-for-it.html#faq-does-my-parent-have-to-take-money-out-of-an-ira",
+   "line": "Is there an IRA statement in the pile? See [if money has to come out this year]."},
   {"page": "guides/help-paying-a-parents-bills/", "section": "yourself", "to": "guides/form-ssa-44-medicare-premium/",
    "line": "Did your parent stop working, and is the Medicare premium still high? Read about [asking for a lower one]."},
   {"page": "guides/massachusetts-estate-tax/", "section": "call", "to": "guides/writing-an-obituary/",
