@@ -3,12 +3,13 @@
 //   nlFamilyAdd.offer({ from: 'bathroom-check', name: 'the bathroom check', items: function () {
 //     return { tasks: [{ title: 'Call', detail: '', href: '../grab-bars.html', pro: 'handyman' }], people: [] }; } })
 // gives a button to put on the page, or null where the browser keeps nothing. A to-do can carry
-// phase ('now', 'next', 'later') and due ('2027-01-04'); without a phase the first two are now.
+// phase ('now', 'next', 'later') and due ('2027-01-04'); without a phase the first two are now. One with
+// a day can come back: repeat is 'month', '3months' or 'year', and anything else is dropped.
 // note is the line under the button, or false for none.
 // Two kinds of page need no script of their own: the to-do tools/build-family-todos.py writes
 // (data-family-todo) and the phone numbers on the town pages (data-family-town, data-family-list).
 (function () {
-  var KEY = 'nl_family_add', DAY = 864e5, store = null;
+  var KEY = 'nl_family_add', DAY = 864e5, OFTEN = ['month', '3months', 'year'], store = null;
   try { store = window.localStorage; store.setItem(KEY + '_ok', '1'); store.removeItem(KEY + '_ok'); } catch (e) { store = null; }
   // A page of this site, as a path. Anything else is no link.
   function path(href) {
@@ -18,11 +19,12 @@
   function list(x) { return Array.isArray(x) ? x.filter(function (i) { return i && typeof i === 'object'; }) : []; }
   function clear() { if (store) store.removeItem(KEY); }
   function save(w) { try { store.setItem(KEY, JSON.stringify(w)); return true; } catch (e) { return false; } }
+  function fit(t) { if (OFTEN.indexOf(t.repeat) < 0 || !t.due) delete t.repeat; return t; }
   function read() {
     var w = null;
     try { w = JSON.parse(store.getItem(KEY)); } catch (e) {}
     if (!w) return null;
-    w.tasks = list(w.tasks); w.people = list(w.people); w.name = String(w.name || '');
+    w.tasks = list(w.tasks); w.tasks.forEach(fit); w.people = list(w.people); w.name = String(w.name || '');
     var age = Date.now() - w.t;
     if (!(age >= 0 && age < DAY) || !w.tasks.length && !w.people.length) { clear(); return null; }
     return w;
@@ -31,7 +33,7 @@
     var got = o.items(), tasks = got.tasks || [], people = got.people || [];
     if (!tasks.length && !people.length) return;
     tasks = tasks.map(function (t, i) {
-      return { title: t.title, detail: t.detail || '', href: path(t.href), pro: t.pro || '', phase: t.phase || (i < 2 ? 'now' : 'next'), due: t.due || '' };
+      return fit({ title: t.title, detail: t.detail || '', href: path(t.href), pro: t.pro || '', phase: t.phase || (i < 2 ? 'now' : 'next'), due: t.due || '', repeat: t.repeat });
     });
     if (!save({ t: Date.now(), from: o.from, name: o.name, tasks: tasks, people: people })) return;
     if (window.gtag) gtag('event', 'family_add', { from: o.from, count: tasks.length + people.length, transport_type: 'beacon' });

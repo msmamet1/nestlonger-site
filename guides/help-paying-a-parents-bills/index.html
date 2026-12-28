@@ -25,7 +25,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=8a5723b47e" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=067eab4da1" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -452,6 +452,13 @@
             <button type="button" class="nl-btn nl-btn-ghost" data-print="bill-list">Print the bill list</button>
           </div>
         </section>
+        <details class="nl-row nl-fam-bills" id="bills-to-dos" hidden>
+          <summary><span><h3 class="nl-row-q">Or put the bills on your family page</h3> <span class="nl-row-line">One to-do for each, back every month</span></span></summary>
+          <div class="nl-row-a">
+            <fieldset class="nl-ch-asks"><legend class="nl-label">Which bills?</legend></fieldset>
+            <p class="nl-start-note">Leave out account numbers. If you aren’t sure of a day, look at the last bill.</p>
+          </div>
+        </details>
         <section class="nl-form-card nl-sheet" id="sheet-bill-year">
           <h3>Paid, month by month</h3>
           <p>One row for each bill and a box for each month. Hang it where the mail gets opened.</p>
@@ -623,7 +630,7 @@
       <div class="nl-next-step" data-plan="end" data-family-todo="Set up a way to help with the bills" data-phase="now" data-pro="" data-from="help-paying-a-parents-bills" data-name="the bill paying guide">
         <a class="nl-btn nl-btn-primary" href="../../start/?src=guide-help-paying-a-parents-bills">Get a free plan</a>
       </div>
-      <script src="../../assets/family-add.js?v=34dfbec2cf" defer></script>
+      <script src="../../assets/family-add.js?v=215c72a0f0" defer></script>
       <!-- /nl-next-step -->
       <!-- nl-read-next -->
       <section class="nl-post-related nl-read-next">
@@ -697,6 +704,64 @@
         line([put('ul-addr', 5)]);
         line(['I understand that this person does not owe this bill.'], true);
         line(['Signed: ', blank(3), ' Date: ', blank(1.4)], true);
+      });
+    })();
+  </script>
+  <script>
+    // The bills as to-dos for the family page. Nothing is sent: family-add.js hands over what is ticked.
+    // The boxes are made at once, so keep-typing.js finds them; the button waits for family-add.js.
+    (function () {
+      var row = document.getElementById('bills-to-dos'), set = row.querySelector('fieldset'), made = 0;
+      var BILLS = [['Mortgage or rent', 'mortgage or rent'], ['Electricity', 'electricity bill'], ['Heat', 'heat bill'], ['Water and sewer', 'water and sewer bill'], ['Phone', 'phone bill'],
+        ['Internet and TV', 'internet and TV bill'], ['Health insurance', 'health insurance'], ['Home insurance', 'home insurance'], ['Car insurance', 'car insurance'],
+        ['Property tax', 'property tax'], ['Credit card', 'credit card bill']];
+      function make(tag, name, text) { var e = document.createElement(tag); if (name) e.className = name; if (text) e.textContent = text; return e; }
+      function today() { var d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
+      function tick(id, words) {
+        var l = make('label', 'nl-check'), b = make('input');
+        b.type = 'checkbox'; b.id = id; l.appendChild(b); l.appendChild(make('span', '', words));
+        return { line: l, box: b };
+      }
+      function field(words, box, id) {
+        var f = make('div', 'nl-field'), l = make('label', 'nl-label', words);
+        box.id = l.htmlFor = id; f.appendChild(l); f.appendChild(box);
+        return f;
+      }
+      var list = BILLS.map(function (bill) {
+        var id = 'bill-' + (++made), on = tick(id, bill[0]), auto = tick(id + '-auto', 'Paid automatically');
+        var under = make('div', 'nl-fam-under'), two = make('div', 'nl-field-row'), due = make('input', 'nl-input'), often = make('select', 'nl-select');
+        var tax = bill[0] === 'Property tax';
+        due.type = 'date'; due.min = today();
+        [['month', 'Every month'], ['3months', 'Every 3 months'], ['year', 'Every year']].forEach(function (x) {
+          often.appendChild(new Option(x[1], x[0], x[0] === (tax ? '3months' : 'month'), x[0] === (tax ? '3months' : 'month')));
+        });
+        two.appendChild(field('Next due', due, id + '-due')); two.appendChild(field('How often?', often, id + '-often'));
+        under.appendChild(two);
+        if (tax) under.appendChild(make('p', 'nl-start-note', 'Does the town bill twice a year? Pick Every year for one bill, and type the other on your family page.'));
+        under.appendChild(auto.line); under.hidden = true;
+        on.box.addEventListener('change', function () {
+          under.hidden = !on.box.checked;
+          if (on.box.checked && window.nlPutting) row.open = true; // back after a reload
+        });
+        set.appendChild(on.line); set.appendChild(under);
+        return { name: bill[1], on: on.box, due: due, often: often, auto: auto.box };
+      });
+      var says = make('p', 'nl-start-err');
+      set.addEventListener('change', function () { says.textContent = ''; });
+      says.setAttribute('role', 'alert');
+      document.addEventListener('DOMContentLoaded', function () {
+        var add = window.nlFamilyAdd && nlFamilyAdd.offer({ from: 'bills', name: 'the bill list', items: function () {
+          var picked = list.filter(function (b) { return b.on.checked; }), bad = picked.filter(function (b) { return !b.due.value || b.due.value < today(); })[0];
+          says.textContent = '';
+          if (!picked.length) says.textContent = 'Tick a bill first.';
+          else if (bad) { says.textContent = (bad.due.value ? 'Pick today or a later day for the ' : 'When is the next one due? Pick a day for the ') + bad.name + '.'; bad.due.focus(); }
+          return { tasks: bad ? [] : picked.map(function (b) {
+            return { title: b.auto.checked ? 'Check that the ' + b.name + ' was paid' : 'Pay the ' + b.name, href: '#bill-list', phase: 'now', due: b.due.value, repeat: b.often.value };
+          }) };
+        } });
+        if (!add) return;
+        set.parentNode.appendChild(says); set.parentNode.appendChild(add);
+        row.hidden = false;
       });
     })();
   </script>

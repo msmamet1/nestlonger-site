@@ -11,7 +11,7 @@
   <link rel="manifest" href="/family/app.webmanifest" />
   <link rel="apple-touch-icon" href="/family/icon-192.png" />
   <link rel="preload" href="/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/styles.css?v=8a5723b47e" />
+  <link rel="stylesheet" href="/assets/styles.css?v=067eab4da1" />
 
   <style>
     @page { size: letter; margin: 0.5in; }
@@ -47,7 +47,6 @@
     /* Large text on a small screen: the tabs go two by two. */
     @media (max-width: 19em) { nav.nl-fam-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--nl-space-l); } }
     .nl-fam-now .nl-start-note, .nl-fam-now .nl-field-help { margin: 0 0 var(--nl-space-m); }
-    .nl-fam-under { margin: 0 0 0 calc(22px + var(--nl-space-m)); } /* 22px: the tick box, so the words line up */
     .nl-fam-letter p { margin: 0 0 var(--nl-space-s); }
     .nl-fam-now .nl-ch-asks:last-of-type { margin-bottom: var(--nl-space-s); }
     /* "Print a sheet for a helper": nothing under 14 point. Not only for print, because it is measured before it prints. */
@@ -353,7 +352,7 @@
   <script src="/assets/calendar-file.js?v=142e1e548d"></script>
   <script src="/assets/contact-file.js?v=7aade0ad35"></script>
   <script src="/assets/days.js?v=feb805b6d6"></script>
-  <script src="/assets/family-add.js?v=34dfbec2cf"></script>
+  <script src="/assets/family-add.js?v=215c72a0f0"></script>
   <script>
   (function () {
     var app = document.getElementById('nl-fam-app');
@@ -532,6 +531,7 @@
         if (d.note.trim()) out.push([id, 'notes', '']);
         if (d.left) out.push([id, 'notes', 'left']);
         if (d.update && d.update.text.trim() && d.update.text !== d.update.sent) out.push([id, 'notes', 'update']);
+        if (d.come && d.come.text !== d.come.base && d.come.text !== d.come.sent) out.push([id, 'todo', 'come']);
         Object.keys(d.kinds).forEach(function (k) { if (d.kinds[k].a.concat(d.kinds[k].next).some(function (x) { return x && x.trim(); })) out.push([id, 'notes', 'kind ' + k]); });
         if (d.list.words.trim()) out.push([id, 'todo', 'list']);
         if (d.trip && d.trip.sent.length) out.push([id, 'todo', 'away']); // some went over, and the note hasn't
@@ -540,7 +540,7 @@
         Object.keys(d.room || {}).forEach(function (k) { if (roomWords(d.room[k])) out.push([id, 'todo', '']); });
         var h = d.boxes.helper, printed = h && d.helper && d.helper.printed === JSON.stringify(h.v); // on paper already
         Object.keys(d.boxes).forEach(function (k) {
-          var b = d.boxes[k], m = /(\d+)$/.exec(k), all = F && F.id === id && m && (/^person/.test(k) ? F.people : /^(change|check|house|paid)/.test(k) ? F.notes : F.tasks);
+          var b = d.boxes[k], m = /(\d+)$/.exec(k), all = F && F.id === id && m && (/^person/.test(k) ? F.people : /^(change|check|house|paid|paper|about)/.test(k) ? F.notes : F.tasks);
           if (F && F.id === id && /^price /.test(k) && !priceTask(k)) return void delete d.boxes[k];
           if (all && !all.some(function (x) { return x.id === Number(m[1]); })) return void delete d.boxes[k]; // what it was about is gone
           if (b.words && !(k === 'helper' && printed)) out.push([id, b.tab, b.form, b.open]);
@@ -574,7 +574,8 @@
     // nothing older is found. The rest is written down only when the clock signs someone out.
     function keepNow() {
       if (!me || !F || demo) return;
-      if (inRoom() || unsaved().some(function (x) { return x[0] === F.id && /^(kind fall|doctor|price |away|check|house|paid|update)/.test(x[2]); })) keepAll(); else forget();
+      var b = drafts[F.id] ? drafts[F.id].boxes : {};
+      if (inRoom() || Object.keys(b).some(function (k) { return /^answer /.test(k) && b[k].words; }) || unsaved().some(function (x) { return x[0] === F.id && /^(kind fall|doctor|price |away|check|house|paid|update|paper|about|come|everyone|decided )/.test(x[2]); })) keepAll(); else forget();
     }
     ['input', 'change'].forEach(function (e) { app.addEventListener(e, keepNow); });
     function giveBack(k) {
@@ -863,7 +864,7 @@
         go.disabled = true; tell('');
         sendAll(at, list.map(function (x) {
           var i = x[1];
-          return x[0] === 'task' ? ['task', { title: i.title, detail: i.detail, href: i.href, phase: i.phase, due: i.due, pro: i.pro }]
+          return x[0] === 'task' ? ['task', { title: i.title, detail: i.detail, href: i.href, phase: i.phase, due: i.due, pro: i.pro, repeat: i.repeat }]
             : ['person', { name: i.name, role: i.role, phone: i.phone, email: i.email, about: i.about }];
         })).then(function (sent) {
           if (sent.signed_out) return signIn(sent.error);
@@ -888,7 +889,7 @@
       ].concat(fresh.map(function (x) {
         var box = el('input', { type: 'checkbox', on: { change: function () { x[1].off = !box.checked; nlFamilyAdd.save(w); count(); } } });
         box.checked = !x[1].off;
-        return el('label', { 'class': 'nl-check' }, [box, el('span', {}, x[0] === 'task' ? [x[1].title] : called(x[1].name, x[1].phone))]);
+        return el('label', { 'class': 'nl-check' }, [box, el('span', {}, x[0] === 'task' ? [x[1].title + (x[1].repeat && x[1].due ? ', ' + day(x[1].due) + ', ' + often({ every: x[1].repeat }) : '')] : called(x[1].name, x[1].phone))]);
       }), [
         had ? el('p', { 'class': 'nl-fam-meta', text: !fresh.length ? 'These are already on your page.' : had === 1 ? '1 is already on your page.' : had + ' are already on your page.' }) : null,
         el('div', { 'class': 'nl-fam-btns' }, fresh.length ? [go, button('No thanks', drop, 'nl-link-btn')] : [button('OK', drop)])
@@ -1021,6 +1022,9 @@
           { id: 2, role: 'doctor or nurse', name: 'Dr. Lee’s office', phone: '617-555-0118', about: 'Ask for the nurse line.' },
           { id: 3, role: 'neighbor or friend', name: 'Pat next door', phone: '617-555-0177', about: 'Has a key.' }],
         notes: [
+          { id: 13, member_id: 2, author: 'Dan', task_id: 5, body: 'My answer\nTry sleeping downstairs first. She won’t like a lift.', created_at: ahead(-1) },
+          { id: 12, member_id: 1, author: 'Ana', task_id: null, body: 'Paper: Health care proxy, signed\nSigned: ' + day(ahead(-300), true) + '\nNames: Dan\nOriginal: Top drawer of the desk, blue folder', created_at: ahead(-5) },
+          { id: 11, member_id: 1, author: 'Ana', task_id: null, body: 'Good to know about them: The morning\nTea first, then the shower. She’s slow until ten.', created_at: ahead(-6) },
           { id: 9, member_id: 2, author: 'Dan', task_id: null, body: 'Checked in, ' + day(homeDay(-1), true) + ': called\nHow they were: Tired, but ate lunch.', created_at: ahead(-1) },
           { id: 8, member_id: 1, author: 'Ana', task_id: null, body: 'Paid $43.20, ' + day(ahead(-2), true) + '\nFor: pads and wipes\nBy: Ana\nTo pay back: yes', created_at: ahead(-2) },
           { id: 7, member_id: 1, author: 'Ana', task_id: null, body: 'Around the house: Water shutoff\nIn the cellar, left of the heater. Turn the red handle to the right.', created_at: ahead(-3) },
@@ -1235,6 +1239,15 @@
         var r = row('h' + g.list[0].n.id, [el('strong', { text: g.what + ': ' }), cut(oneLine(g.list[0].words), 120)], ['Water shutoff', 'Breaker box', HOUSE[3], 'Trash and recycling day'].indexOf(g.what) > -1);
         r.g = g; return r;
       });
+      var them = abouts().map(function (g) {
+        var r = row('n' + g.list[0].n.id, [el('strong', { text: g.what + ': ' }), cut(oneLine(g.list[0].words), 120)], true);
+        r.g = g; return r;
+      });
+      var signed = toCarry().map(function (g) {
+        var r = row('n' + g.list[0].n.id, [el('strong', { text: g.what + ': ' }), 'signed. ' + cut(oneLine(g.list[0].where), 120)], false);
+        r.g = g; return r;
+      });
+      function ticked(list) { return list.filter(function (r) { return r.box.checked; }).map(function (r) { return r.g; }); }
       function choose() {
         named.hidden = who.value !== 'other'; name.required = !named.hidden;
         calls.forEach(function (r) { r.line.hidden = r.key === who.value; });
@@ -1245,7 +1258,7 @@
         el('h2', { 'class': 'nl-fam-h3', text: 'A sheet for someone who is helping' }),
         F.people.length ? field('Who is it for?', who) : null, named, phones, field('Your number, for the sheet', phone),
         group('What needs doing?', jobs, 'Nothing has a date in the next 7 days.'),
-        places.length ? group('Around the house', places, '') : null,
+        them.length ? group('About them', them, '') : null, places.length ? group('Around the house', places, '') : null, signed.length ? group('Papers', signed, '') : null,
         field('Anything they should know', know, 'This goes on the paper only. We don’t keep it. No passwords, door codes or account numbers.'),
         el('div', { 'class': 'nl-fam-btns' }, [submit('Print the sheet'), button('Cancel', function () { delete d.helper; wipe('helper'); form = ''; draw(); }, 'nl-link-btn')])
       ], function () {
@@ -1255,14 +1268,14 @@
         helperSheet(p ? p.name : name.value.trim(), phone.value.trim(),
           calls.filter(function (r) { return r.box.checked && !r.line.hidden; }).map(function (r) { return r.p; }),
           jobs.filter(function (r) { return r.box.checked; }).map(function (r) { return r.t; }), know.value.trim(),
-          places.filter(function (r) { return r.box.checked; }).map(function (r) { return r.g; }));
+          ticked(them), ticked(places), ticked(signed));
         if (d.boxes.helper) h.printed = JSON.stringify(d.boxes.helper.v);
         window.print();
       }, 'helper');
       choose();
       return f;
     }
-    function helperSheet(to, mine, people, list, know, places) {
+    function helperSheet(to, mine, people, list, know, them, places, signed) {
       noSheet();
       function long(iso) { return (iso ? new Date(iso + 'T12:00:00') : new Date()).toLocaleDateString('en-US', iso ? { month: 'long', day: 'numeric' } : { month: 'long', day: 'numeric', year: 'numeric' }); }
       function line(name, tel) { return el('div', { 'class': 'nl-fam-call' }, [el('span', { text: name }), el('i'), el('span', { text: tel })]); }
@@ -1271,8 +1284,9 @@
         el('h2', { text: 'Who to call' }), el('p', {}, [el('strong', { text: 'In an emergency, 911' })]), mine ? line(me, mine) : null]
         .concat(people.map(function (p) { return line(p.name, p.phone); }), list.length ? el('h2', { text: 'To do' }) : null,
           list.map(function (t) { return el('div', { 'class': 'nl-fam-box' }, [el('span'), el('div', { text: t.title + (/[.?!]$/.test(t.title) ? ' ' : ', ') + long(t.due) })]); }),
-          know || places.length ? el('h2', { text: 'Good to know' }) : null,
-          places.map(function (g) { return el('p', { 'class': 'nl-fam-know' }, [el('strong', { text: g.what + ': ' }), g.list[0].words]); }),
+          know || them.length || places.length || signed.length ? el('h2', { text: 'Good to know' }) : null,
+          them.concat(places).map(function (g) { return el('p', { 'class': 'nl-fam-know' }, [el('strong', { text: g.what + ': ' }), g.list[0].words]); }),
+          signed.map(function (g) { return el('p', { 'class': 'nl-fam-know' }, [el('strong', { text: g.what + ', signed. ' }), 'The original: ' + g.list[0].where]); }),
           know ? el('p', { 'class': 'nl-fam-know', text: know }) : null,
           el('p', { 'class': 'nl-fam-foot', text: 'For how the day went, print the daily log: www.nestlonger.com/printables/' }))
         .forEach(function (x) { if (x) paper.appendChild(x); });
@@ -1589,13 +1603,14 @@
       if (form === 'away') return out.concat(tripForm());
       out.push(handed && handed.family === F.id ? tripSent() : tripBack(), apptSoon());
       if (form === 'list check') return out.concat(listCheck());
-      var pick = form !== 'task' && weekPick(todo);
+      var pick = form !== 'task' && form !== 'everyone' && weekPick(todo);
       out.push(checkBox());
-      if (/^visit/.test(form) || comes() && !week) out = out.concat(visitWeek());
+      if (/^(visit|come$)/.test(form) || comes() && !week) out = out.concat(visitWeek());
       if (form === 'task') out.push(taskForm());
-      else out.push(el('div', { 'class': 'nl-fam-btns nl-fam-add' }, [button('Add a to-do', function () { openForm('task'); }, 'nl-btn nl-btn-primary'), button('Add a list', function () { openForm('list'); }, 'nl-link-btn')]));
-      if (form !== 'task') out.push(el('p', { 'class': 'nl-fam-add nl-fam-more' }, [button('Get ready for a visit or a meeting', function () { openForm('doctor'); }, 'nl-link-btn'), canTrip() ? button('I’ll be away', function () { handed = null; openForm('away'); }, 'nl-link-btn') : null, canGo() ? button(TOGETHER, startRound, 'nl-link-btn') : null]));
-      if (form !== 'task') out.push(pick, showBox(todo));
+      else if (form === 'everyone') out.push(everyoneForm());
+      else out.push(el('div', { 'class': 'nl-fam-btns nl-fam-add' }, [button('Add a to-do', function () { openForm('task'); }, 'nl-btn nl-btn-primary'), button('Add a list', function () { openForm('list'); }, 'nl-link-btn'), button('Ask everyone something', function () { tell(''); openForm('everyone'); }, 'nl-link-btn')]));
+      if (form !== 'task' && form !== 'everyone') out.push(el('p', { 'class': 'nl-fam-add nl-fam-more' }, [button('Get ready for a visit or a meeting', function () { openForm('doctor'); }, 'nl-link-btn'), canTrip() ? button('I’ll be away', function () { handed = null; openForm('away'); }, 'nl-link-btn') : null, canGo() ? button(TOGETHER, startRound, 'nl-link-btn') : null]));
+      if (form !== 'task' && form !== 'everyone') out.push(pick, showBox(todo));
       var mine = todo.filter(function (t) { return shown(t.owner_id); });
       if (week) return out.concat(weekView(mine));
       if (only && !mine.length) out.push(el('p', { 'class': 'nl-form-lede', text: only === 'nobody' ? 'Every to-do has someone’s name on it.' : 'Nothing here for ' + lowerYou(whose(Number(only))) + '.' }));
@@ -1735,6 +1750,8 @@
       var m = /^visit (\d+) (\S+) change$/.exec(form), x = m && visitsOn(m[2]).filter(function (x) { return x.v.id === Number(m[1]); })[0];
       if (m && !x) { wipe(form); form = ''; } // it was changed or ended by someone else
       if (form === 'visit new' || x) return [visitForm(x)];
+      if (form === 'come' && !openDays().length) form = '';
+      if (form === 'come') return [comeForm()];
       if (!comes()) return [];
       var days = [0, 1, 2, 3, 4, 5, 6].map(homeDay), last = days[6];
       // Today, then each day with someone on it. The empty days share one row.
@@ -1746,10 +1763,71 @@
         .concat(empty.length ? el('li', { 'data-at': 'empty' }, [el('strong', { text: 'Nobody yet' }), el('div', { 'class': 'nl-fam-gaps' }, empty.map(function (d) {
           return el('button', { type: 'button', 'class': 'nl-link-btn', 'aria-label': 'Add a visit, ' + shortHead(d), text: shortHead(d).slice(0, 3), on: { click: function () { newVisit(d); } } });
         }))]) : [])),
+        openDays().length ? el('p', { 'class': 'nl-fam-add' }, [button('Ask who can come', function () { tell(''); openForm('come'); }, 'nl-link-btn')]) : null, saidYes(),
         later.length ? fold('Later (' + later.length + ')', 'later visits', [el('ul', { 'class': 'nl-fam-days' }, later.map(function (v) {
           return el('li', { 'data-at': 'l' + v.id }, [el('strong', { text: shortHead(v.day) }), visitLine({ v: v, day: v.day, off: false })]);
         }))]) : null,
         full ? el('p', { 'class': 'nl-fam-add' }, [button('Add a visit', function () { newVisit(homeDay(0)); }, 'nl-link-btn')]) : null];
+    }
+    // ---------- who can come ----------
+    // One message about the days with nobody, from the person's own phone. Nothing is sent to us and no note is written.
+    function openDays() { return comes() ? [0, 1, 2, 3, 4, 5, 6].map(homeDay).filter(function (d) { return !visitsOn(d).some(function (x) { return !x.off; }); }) : []; }
+    function longDate(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
+    // The message in its parts: the ask, what would help, the end.
+    function comeParts(s) {
+      var on = openDays().filter(function (d) { return s.on[d]; }).map(longDate), m = /^(mom|dad)['’]s\b/i.exec(F.title), whom = m ? cap(m[1].toLowerCase()) : 'our parent';
+      function at(t) { return t === '12:00' ? 'noon' : t === '00:00' ? 'midnight' : clock(t); }
+      var time = s.from && s.to ? at(s.from) + ' to ' + at(s.to) + (s.to < s.from ? ' the next morning' : '') : s.from ? 'from ' + at(s.from) : s.to ? 'until ' + at(s.to) : '';
+      return ['Could you be with ' + whom + (!on.length ? '' : on.length === 1 ? ' on ' + on[0] + (time ? ', ' + time : '') : ' on any of these' + (time ? ', ' + time : '') + ': ' + on.join('; ')) + '?',
+        oneLine(s.help) ? stopped(cap(oneLine(s.help))) : '', 'Tell me if you can, and I’ll put you down.'];
+    }
+    function comeForm() {
+      var d = draft(), s = d.come, days = openDays();
+      if (!s) { s = d.come = { on: {}, from: '', to: '', help: '' }; s.text = s.base = comeParts(s).filter(Boolean).join(' '); }
+      var from = input({ type: 'time' }), to = input({ type: 'time' }), help = input({ type: 'text', maxlength: 200, autocomplete: 'off', placeholder: 'Company and lunch' }), box = area(s.text, 1000, 5);
+      from.value = s.from; to.value = s.to; help.value = s.help;
+      box.addEventListener('input', function () { s.text = box.value; });
+      // A tick or a time changes its own part of the message. A part the person rewrote is theirs, and is left alone.
+      function change(set) {
+        var was = comeParts(s), now, text = s.text;
+        set(); now = comeParts(s);
+        if (text === was.filter(Boolean).join(' ') || !text.trim()) text = now.filter(Boolean).join(' ');
+        else {
+          if (was[0] !== now[0]) { if (text.indexOf(was[0]) > -1) text = text.replace(was[0], function () { return now[0]; }); else tell('You changed the first line, so check the days in it.', true); }
+          if (was[1] !== now[1]) text = was[1] && text.indexOf(was[1]) > -1 ? text.replace(was[1], function () { return now[1]; }).replace(/  +/g, ' ') : now[1] && text.indexOf(now[0]) > -1 ? text.replace(now[0], function () { return now[0] + ' ' + now[1]; }) : text;
+        }
+        s.text = box.value = text;
+      }
+      from.addEventListener('input', function () { change(function () { s.from = from.value; }); });
+      to.addEventListener('input', function () { change(function () { s.to = to.value; }); });
+      help.addEventListener('input', function () { change(function () { s.help = help.value; }); });
+      var send = submit('Send it'), shut = button(s.sent ? 'Done' : 'Cancel', function () { delete d.come; form = ''; tell(''); draw(); }, 'nl-link-btn'), yes = el('div', { role: 'status' }, [saidYes()]);
+      return formOf([
+        el('h2', { 'class': 'nl-fam-h3', style: 'margin-top:0', text: 'Ask who can come' }),
+        el('fieldset', { 'class': 'nl-ch-asks' }, [el('legend', { 'class': 'nl-label', text: 'Which days?' })].concat(days.map(function (x) {
+          var b = el('input', { type: 'checkbox', on: { change: function () { tell(''); change(function () { s.on[x] = b.checked; }); } } });
+          b.checked = !!s.on[x];
+          return el('label', { 'class': 'nl-check' }, [b, el('span', { text: longDate(x) })]);
+        }))),
+        el('div', { 'class': 'nl-field-row' }, [field('From (optional)', from), field('To (optional)', to)]), field('What would help? (optional)', help), field('The message', box),
+        el('p', { 'class': 'nl-start-note', text: 'We send nothing and keep nothing. It goes from your own phone, to whoever you pick.' }),
+        el('div', { 'class': 'nl-fam-btns' }, [el('div', {}, [send]), shut]), yes
+      ], function () {
+        var on = days.filter(function (x) { return s.on[x]; });
+        if (!on.length) return tell('Tick at least one day.', true);
+        if (!s.text.trim()) { tell('Write the message first.', true); return box.focus(); }
+        handOver(s.text, send, 'Copied. Paste it in a message.', function () {
+          s.sent = s.text; d.asked = on[0]; shut.textContent = 'Done'; keepNow();
+          yes.textContent = ''; yes.appendChild(saidYes());
+        });
+      });
+    }
+    // Stays until it is closed or its day has gone by.
+    function saidYes() {
+      var d = draft();
+      if (!d.asked || d.asked < homeDay(0)) return null;
+      return el('p', { 'class': 'nl-start-note nl-fam-yes' }, ['Someone said yes? ', button('Add the visit', function () { var x = d.asked; delete d.asked; delete d.come; newVisit(x); }, 'nl-link-btn'), ' · ',
+        button('Close this', function () { delete d.asked; tell(''); draw(); }, 'nl-link-btn')]);
     }
     function visitForm(x) {
       var v = x && x.v, keep = form, d = draft(), ticks = d.ticks = d.ticks || {};
@@ -2158,12 +2236,15 @@
       }
       var prices = isAppt(t) ? 0 : notes.filter(priceOf).length;
       if (prices) bits.push(many(prices, 'price', 'prices'));
+      var votes = notes.filter(answerOf).length, said = t.done_at && notes.map(decidedOf).filter(Boolean).pop();
+      if (decides(t) && !t.done_at) bits.push(answersOf(t).filter(function (x) { return x.here && x.a; }).length + ' of ' + F.members.length + ' answered');
+      prices += votes;
       if (notes.length > prices) bits.push(isAppt(t) ? many(notes.length, 'question', 'questions') + (notes.some(function (n) { return isNew('notes', n.id); }) ? ', some new' : '') : many(notes.length - prices, 'note', 'notes'));
       if (asked.length) bits.push('asked for ' + expert(asked[0].role));
       var tick = el('input', { type: 'checkbox', 'aria-label': 'Done: ' + t.title, on: { change: function () { act('task', { id: t.id, done: tick.checked, seen: t.due }, null, function (r) { if (r.tick) cameBack(r.tick); }).then(function () { if (say.textContent) draw(); }); } } });
       tick.checked = !!t.done_at;
       var d = el('details', { open: open === t.id }, [
-        el('summary', {}, [el('span', { 'class': 'nl-fam-t' }, [el('span', { 'class': 'nl-fam-title', text: t.title }), el('span', { 'class': 'nl-fam-meta', text: bits.join(' · ') })])]),
+        el('summary', {}, [el('span', { 'class': 'nl-fam-t' }, [el('span', { 'class': 'nl-fam-title', text: t.title }), el('span', { 'class': 'nl-fam-meta', text: bits.join(' · ') }), said ? el('span', { 'class': 'nl-fam-meta', text: 'Decided: ' + said }) : null])]),
         el('div', { 'class': 'nl-plan-step-body' }, open === t.id ? taskBody(t, notes) : [])
       ]);
       d.querySelector('summary').addEventListener('click', function (e) { e.preventDefault(); open = open === t.id ? 0 : t.id; form = ''; draw(); var s = document.getElementById('nl-fam-t' + t.id); if (s) s.focus({ preventScroll: true }); });
@@ -2204,6 +2285,7 @@
           : isLook(t) ? (t.done_at ? null : el('p', {}, [button('Start the look back', function () { startLook(t); }, 'nl-btn nl-btn-ghost')]))
           : t.href ? el('p', {}, [el('a', { 'class': 'nl-plan-step-link', href: t.href, target: '_blank', rel: 'noopener', text: 'Read the guide' })]) : null,
         !demo && !t.done_at && FORMS.some(function (f) { return f[1] === t.href; }) ? el('p', {}, [button('Fill in this form with names from here', function () { goForm(t.href); }, 'nl-link-btn')]) : null,
+        decides(t) ? el('div', {}, answerRows(t)) : null,
         !t.done_at && t.title === AGREE && canGo() ? el('p', {}, [button(TOGETHER, startRound, 'nl-btn nl-btn-ghost')]) : null,
         t.done_at ? null : el('div', { 'class': 'nl-field-row' }, [field('Who has it?', owner), field('When?', phase)]),
         t.done_at ? null : field('Date', due),
@@ -2211,11 +2293,93 @@
         t.done_at || isLook(t) || isAppt(t) ? null : repeatField(repeat),
         to || cal ? el('div', { 'class': 'nl-fam-cal' }, [to ? el('div', {}, [to]) : null, cal, cal ? el('p', { 'class': 'nl-field-help', text: 'If the date changes here, add it again and delete the old one if it’s still there.' }) : null]) : null,
         canPrice(t) ? el('p', {}, [button('Compare prices', function () { pricesGo(t); }, 'nl-link-btn')]) : null,
-        noteList(notes, true), noteForm(t.id), t.done_at ? null : questionBox(t),
+        noteList(notes.filter(function (n) { return !answerOf(n); }), true), noteForm(t.id), t.done_at ? null : questionBox(t),
         t.pro && !t.done_at ? (form === 'ask' ? askForm(t.pro, t) : el('p', {}, [button('Help us find ' + expert(t.pro), function () { openForm('ask'); }, 'nl-btn nl-btn-ghost')])) : null,
         el('div', { 'class': 'nl-fam-btns' }, [button('Change the words', function () { openForm('edit'); }, 'nl-link-btn'),
           twoTap('Remove', 'Yes, remove it and its notes', function (b) { act('task', { id: t.id, remove: true }, b, function () { open = 0; }); })])
       ].filter(Boolean);
+    }
+
+    // ---------- decide together ----------
+    // A question is a to-do whose title starts "Decide: ", and each person's answer is their own note on it. Two of the
+    // ready-made to-dos work the same way, but not with a yes or a no. The page counts who answered, never which way.
+    var DECIDE = 'Decide: ', OPEN_ONES = ['Decide what happens with the stairs', 'Decide who is there at night'], MINE = 'My answer';
+    function decides(t) { return !!t && (t.title.indexOf(DECIDE) === 0 ? 'yes or no' : OPEN_ONES.indexOf(t.title) > -1 ? 'words' : ''); }
+    function decidesOn(n) { return n.task_id ? decides(F.tasks.filter(function (t) { return t.id === n.task_id; })[0]) : ''; }
+    function answerOf(n) {
+      var kind = decidesOn(n), l = n.body.split('\n'), m = kind && /^My answer(?:: (Yes|No|Not sure))?$/.exec(l[0]), words = l.slice(1).join('\n').trim();
+      return m && (kind === 'words' ? words : m[1]) ? { n: n, says: m[1] || '', words: words } : null;
+    }
+    function decidedOf(n) { return decidesOn(n) && n.body.indexOf('Decided: ') === 0 ? n.body.slice(9) : ''; }
+    // A row for each person in the order they joined, then the answers of those who left: { id, name, here, a }.
+    function answersOf(t) {
+      var all = F.notes.filter(function (n) { return n.task_id === t.id; }).map(answerOf).filter(Boolean).sort(function (a, b) { return b.n.id - a.n.id; }), gone = {};
+      return payers().map(function (p) { return { id: p.id, name: p.name, here: true, a: all.filter(function (x) { return x.n.member_id === p.id; })[0] }; })
+        .concat(all.filter(function (x) { var id = x.n.member_id; return member(id) || gone[id] ? false : gone[id] = true; }).map(function (x) { return { id: x.n.member_id, name: x.n.author, here: false, a: x }; }));
+    }
+    function everyoneForm() {
+      var what = input({ type: 'text', maxlength: 120, autocomplete: 'off', placeholder: 'Should Mom keep driving?' }), know = area('', 1000, 2), due = input({ type: 'date' });
+      return formOf([
+        el('h2', { 'class': 'nl-fam-h3', style: 'margin-top:0', text: 'Ask everyone something' }),
+        field('What do you need to decide?', what), field('What should everyone know first? (optional)', know), field('Answer by (optional)', due),
+        el('p', { 'class': 'nl-start-note', text: 'This is for the family to talk. If your parent can make this decision, ask them first.' }),
+        el('div', { 'class': 'nl-fam-btns' }, [submit('Ask everyone'), cancel('everyone')])
+      ], function (btn) {
+        if (demo) return act('task');
+        var q = oneLine(what.value).replace(/^decide: */i, '');
+        if (!q) { tell('Write the question first.', true); return what.focus(); }
+        if (due.value && due.value < today()) { tell('Pick today or a later day.', true); return due.focus(); }
+        act('task', { title: DECIDE + q, detail: know.value, due: due.value, phase: 'now', owner_id: String(F.me) }, btn, function (r) {
+          wipe('everyone'); form = ''; if (!shown(F.me)) only = ''; leaveWeek(due.value);
+          var t = r.family && r.family.tasks.filter(function (t) { return !t.done_at && t.title === DECIDE + q; }).pop();
+          if (t) open = t.id;
+          tell('Added. Everyone on this page can answer it.');
+        });
+      }, 'everyone');
+    }
+    function answerRows(t) {
+      var rows = answersOf(t), mine = rows.filter(function (x) { return x.id === F.me; })[0], keep = 'answer ' + t.id, last = 'decided ' + t.id, out = [];
+      if (!t.done_at && (!mine.a || form === keep)) out.push(answerForm(t, mine.a, keep));
+      out.push(el('ul', { 'class': 'nl-fam-list' }, rows.map(function (x) {
+        var a = x.a, me = x.here && x.id === F.me;
+        return el('li', a ? { 'data-at': 'n' + a.n.id } : {}, [el('strong', { text: x.name }),
+          el('span', { 'class': 'nl-fam-meta', text: (a && isNew('notes', a.n.id) ? 'New · ' : '') + (!a ? 'No answer yet' : [a.says, x.here ? '' : 'not on this page any more', day((a.n.changed_at || a.n.created_at))].filter(Boolean).join(' · ')) }),
+          a && a.words ? el('p', { 'class': 'nl-fam-text', text: a.words }) : null,
+          a && !t.done_at && (me || F.starter) && form !== keep ? el('div', { 'class': 'nl-fam-btns' }, [me ? button('Change my answer', function () { tell(''); openForm(keep); }, 'nl-link-btn') : null,
+            twoTap('Remove', 'Yes, remove it', function (b) { act('note', { id: a.n.id, remove: true }, b); })]) : null]);
+      })));
+      if (!demo && !t.done_at) out.push(el('p', { 'class': 'nl-start-note' }, ['Someone missing? ', button('Invite them', function () { tab = 'family'; tell(''); openForm('invite'); }, 'nl-link-btn')]));
+      if (t.done_at) return out;
+      out.push(form === last ? decidedForm(t, last) : el('p', { 'class': 'nl-fam-add' }, [button('Write down what we decided', function () { tell(''); openForm(last); }, 'nl-link-btn')]));
+      return out;
+    }
+    function answerForm(t, a, keep) {
+      var yes = decides(t) !== 'words', says = select([['', 'Pick one'], ['Yes', 'Yes'], ['No', 'No'], ['Not sure', 'Not sure']], a ? a.says : ''), why = area(a && a.words, 1000, 2);
+      return formOf([
+        yes ? el('h3', { 'class': 'nl-fam-h3', style: 'margin-top:0', text: 'What do you think?' }) : null,
+        yes ? field('Your answer', says) : null, field(yes ? 'Why? (optional)' : 'What do you think?', why, 'Everyone on this page can read it.'),
+        el('div', { 'class': 'nl-fam-btns' }, [submit('Save my answer'), a ? cancel(keep) : null])
+      ], function (btn) {
+        if (demo) return act('note');
+        if (yes && !says.value) { tell('Pick yes, no or not sure.', true); return says.focus(); }
+        if (!yes && !why.value.trim()) { tell('Write something first.', true); return why.focus(); }
+        act('note', { id: a ? a.n.id : undefined, task_id: t.id, body: MINE + (yes ? ': ' + says.value : '') + (why.value.trim() ? '\n' + flat(why.value) : '') }, btn, function () { wipe(keep); form = ''; tell('Saved.'); });
+      }, keep);
+    }
+    function decidedForm(t, keep) {
+      var words = area('', 500, 2), at = F.id;
+      return formOf([field('What did we decide?', words, 'This finishes the to-do. The answers stay on it.'), el('div', { 'class': 'nl-fam-btns' }, [submit('Save what we decided'), cancel(keep)])], function (btn) {
+        if (demo) return act('note');
+        if (!words.value.trim()) { tell('Write something first.', true); return words.focus(); }
+        act('note', { task_id: t.id, body: 'Decided: ' + flat(words.value) }, btn, function () {
+          wipe(keep); form = '';
+          function sorry() { tell('Saved what you decided. Tick the to-do to finish it.', true); }
+          return call('task', { family: at, id: t.id, done: true, seen: t.due }).then(function (r) {
+            if (r.error || !r.families) return sorry();
+            open = 0; folds.done = true; tell('Saved, and moved to Done.'); return r;
+          }, sorry);
+        });
+      }, keep);
     }
 
     // ---------- someone covers while you're away ----------
@@ -2661,20 +2825,21 @@
       handOver(words, btn, 'Copied. Paste it in a message' + (t.owner_id ? ' to ' + whose(t.owner_id) : '') + '.');
     }
     // The phone's own share menu, or the clipboard, or a box to copy from.
-    function handOver(words, btn, copied) {
+    // out: told when the words went out, and not when the share menu was closed without sending.
+    function handOver(words, btn, copied, out) {
       function show() {
         var box = area(words, 2000, 4), was = btn.parentNode.querySelector('.nl-field');
         box.readOnly = true;
         if (was) was.remove();
-        btn.parentNode.appendChild(field('Copy this into a message', box)); box.focus(); box.select();
+        btn.parentNode.appendChild(field('Copy this into a message', box)); if (out) out(); box.focus(); box.select();
       }
       function copy() {
         if (!navigator.clipboard) return show();
-        navigator.clipboard.writeText(words).then(function () { tell(copied); }, show);
+        navigator.clipboard.writeText(words).then(function () { tell(copied); if (out) out(); }, show);
       }
       tell('');
       if (!navigator.share) return copy();
-      navigator.share({ text: words }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
+      navigator.share({ text: words }).then(function () { if (out) out(); }, function (e) { if (!e || e.name !== 'AbortError') copy(); });
     }
 
     // ---------- the yearly look back ----------
@@ -2891,9 +3056,9 @@
           filling === p.id && !demo ? formList(p) : null
         ]);
       })) : el('p', { 'class': 'nl-form-lede', text: 'Add everyone who helps: the aide, the plumber you trust, the neighbor with a key. Then anyone in the family can call them.' }));
-      out = out.concat(houseBox());
+      out = out.concat(aboutBox(), houseBox(), paperBox());
       if (form === 'helper') out.push(helperForm());
-      else if (F.people.length || todos().length || houses().length) out.push(el('p', { 'class': 'nl-fam-add' }, [button('Print a sheet for a helper', function () { openForm('helper'); var s = app.querySelector('.nl-fam-form select'); if (s) s.focus(); }, 'nl-link-btn')]));
+      else if (F.people.length || todos().length || houses().length || abouts().length || toCarry().length) out.push(el('p', { 'class': 'nl-fam-add' }, [button('Print a sheet for a helper', function () { openForm('helper'); var s = app.querySelector('.nl-fam-form select'); if (s) s.focus(); }, 'nl-link-btn')]));
       if (demo) return out;
       if (!comes()) out.push(el('p', { 'class': 'nl-start-note' }, ['Someone comes on set days? ', button('Add their visits', function () { newVisit(homeDay(0)); }, 'nl-link-btn'), '.']));
       out.push(el('h2', { 'class': 'nl-fam-h', text: 'Find one for us' }));
@@ -3179,9 +3344,9 @@
     }
 
     // ---------- notes with a list of their own ----------
-    // Who checked in, where things are in the house and what was paid are ordinary notes in fixed lines, so anyone can
+    // Who checked in, what a helper should know, where things and papers are, what was paid and what each one answered are ordinary notes in fixed lines, so anyone can
     // read them without this page. The first line alone says which kind it is. None of them shows among the notes.
-    function apart(n) { return !!(checkOf(n) || houseOf(n) || paidOf(n)); }
+    function apart(n) { return !!(checkOf(n) || thingOf(n) || paidOf(n) || answerOf(n)); }
     // "Dec 28, 2026" as a day, or nothing when it isn't one.
     function isoOf(words) {
       var d = new Date(words + ' 12:00');
@@ -3199,9 +3364,10 @@
     }
     // From a word that was found, to the note in its own list.
     function goApart(n) {
-      var h = houseOf(n), p = paidOf(n);
+      var h = thingOf(n), p = paidOf(n);
+      if (answerOf(n)) return goTodo(F.tasks.filter(function (t) { return t.id === n.task_id; })[0]);
       leave(h ? 'people' : 'notes');
-      if (h) houses().forEach(function (g) { if (g.list.some(function (x, i) { return i && x.n === n; })) folds['house ' + g.key] = true; });
+      if (h) houses().concat(papers(), abouts()).forEach(function (g) { if (g.list.some(function (x, i) { return i && x.n === n; })) folds['before ' + g.list[0].n.id] = true; });
       else if (p) paid = { family: F.id, year: p.day.slice(0, 4), more: 10 + paidIn(p.day.slice(0, 4)).map(function (x) { return x.n; }).indexOf(n) };
       else { folds.checks = true; draft().checks = 20 + checks().map(function (c) { return c.n; }).indexOf(n); }
       draw(); goTo('nl-fam-n' + n.id);
@@ -3299,6 +3465,48 @@
       });
     }
 
+    // ---------- one note for each thing ----------
+    // Where something is in the house, a paper, and what a helper should know: the newest note on a thing is the one that
+    // counts, whoever wrote it, and the older ones are folded under it.
+    function thingOf(n) { return houseOf(n) || paperOf(n) || aboutOf(n); }
+    // In the order of the form, each with its newest first: { key, what, list }.
+    function byThing(read, order) {
+      var out = [];
+      F.notes.map(read).filter(Boolean).sort(function (a, b) { return b.n.id - a.n.id; }).forEach(function (h) {
+        var key = h.what.toLowerCase(), g = out.filter(function (x) { return x.key === key; })[0], fixed = order.filter(function (x) { return x.toLowerCase() === key; })[0];
+        if (g) g.list.push(h); else out.push({ key: key, what: fixed || h.what, at: fixed ? order.indexOf(fixed) : order.length, list: [h] });
+      });
+      return out.sort(function (a, b) { return a.at - b.at || (a.key < b.key ? -1 : 1); });
+    }
+    // name: of the form, and of what "Write a newer one" fills in (draft()[name]). says: [a word before the writer, the text].
+    function thingBox(name, head, all, empty, link, make, says, copy, end) {
+      var d = draft();
+      function item(g, h, old) {
+        if (form === name + ' change ' + h.n.id) return el('li', { 'data-at': 'n' + h.n.id }, [make(h)]);
+        var x = says(h);
+        return el('li', { 'data-at': 'n' + h.n.id, id: 'nl-fam-n' + h.n.id, tabindex: '-1' }, [
+          old ? null : el('strong', { text: g.what }),
+          el('span', { 'class': 'nl-fam-meta', text: (isNew('notes', h.n.id) ? 'New · ' : '') + (x[0] ? x[0] + ' · ' : '') + cap(who(h.n)) + ' · ' + day(h.n.created_at) }),
+          x[1] ? el('p', { 'class': 'nl-fam-text', text: x[1] }) : null,
+          ownButtons(h.n, name, old || h.n.member_id === F.me ? null : button('Write a newer one', function () {
+            wipe(name); d[name] = copy(h); tell(''); openForm(name);
+          }, 'nl-link-btn')),
+          !old && g.list.length > 1 ? fold('Before that (' + (g.list.length - 1) + ')', 'before ' + h.n.id, [el('ul', { 'class': 'nl-fam-list' }, g.list.slice(1).map(function (x) { return item(g, x, true); }))]) : null]);
+      }
+      return [el('h2', { 'class': 'nl-fam-h', text: head }),
+        all.length ? el('ul', { 'class': 'nl-fam-list' }, all.map(function (g) { return item(g, g.list[0]); }))
+          : el('p', { 'class': 'nl-start-note', style: 'margin-bottom:var(--nl-space-m)', text: empty }),
+        all.length && end ? el('p', { 'class': 'nl-start-note', style: 'margin:var(--nl-space-m) 0', text: end }) : null,
+        form === name ? make() : el('p', { 'class': 'nl-fam-add' }, [button(link, function () { if (d[name]) wipe(name); delete d[name]; tell(''); openForm(name); }, 'nl-link-btn')])];
+    }
+    // The pick of a thing, with a box for the name of something else. { box, named, value(), pick }
+    function thingPick(order, was) {
+      var fixed = order.filter(function (x) { return x.toLowerCase() === was.toLowerCase(); })[0];
+      var pick = select(order.map(function (x) { return [x, x]; }).concat([['', 'Something else']]), fixed || ''), name = input({ type: 'text', maxlength: 60 }), named = field('What is it called?', name);
+      name.value = fixed ? '' : was;
+      return { pick: pick, named: named, value: function () { return pick.value || oneLine(name.value); }, fit: function () { named.hidden = !!pick.value; name.required = !pick.value; } };
+    }
+
     // ---------- around the house ----------
     var HOUSE = ['Water shutoff', 'Breaker box', 'Gas shutoff', 'Heat: the switch and who services it', 'Spare key', 'Smoke and carbon monoxide alarms', 'Wifi', 'Trash and recycling day', 'Important papers'];
     var HOUSE_HELP = { 'Spare key': 'Who has one. Not where one is hidden. ', Wifi: 'Where the password is written down. Not the password. ' };
@@ -3306,52 +3514,131 @@
       var l = n.body.split('\n'), m = !n.task_id && /^Around the house: (.*\S)$/.exec(l[0]), words = l.slice(1).join('\n').trim();
       return m && words ? { n: n, what: m[1], words: words } : null;
     }
-    // One for each thing, in the order of the form, its newest first: { key, what, list }.
-    function houses() {
-      var out = [];
-      F.notes.map(houseOf).filter(Boolean).sort(function (a, b) { return b.n.id - a.n.id; }).forEach(function (h) {
-        var key = h.what.toLowerCase(), g = out.filter(function (x) { return x.key === key; })[0], fixed = HOUSE.filter(function (x) { return x.toLowerCase() === key; })[0];
-        if (g) g.list.push(h); else out.push({ key: key, what: fixed || h.what, at: fixed ? HOUSE.indexOf(fixed) : HOUSE.length, list: [h] });
-      });
-      return out.sort(function (a, b) { return a.at - b.at || (a.key < b.key ? -1 : 1); });
-    }
+    function houses() { return byThing(houseOf, HOUSE); }
     function houseBox() {
-      var all = houses(), d = draft();
-      function item(g, h, old) {
-        if (form === 'house change ' + h.n.id) return el('li', { 'data-at': 'n' + h.n.id }, [houseForm(h)]);
-        return el('li', { 'data-at': 'n' + h.n.id, id: 'nl-fam-n' + h.n.id, tabindex: '-1' }, [
-          old ? null : el('strong', { text: g.what }),
-          el('span', { 'class': 'nl-fam-meta', text: (isNew('notes', h.n.id) ? 'New · ' : '') + cap(who(h.n)) + ' · ' + day(h.n.created_at) }),
-          el('p', { 'class': 'nl-fam-text', text: h.words }),
-          ownButtons(h.n, 'house', old || h.n.member_id === F.me ? null : button('Write a newer one', function () {
-            wipe('house'); d.house = { what: g.what, words: h.words }; tell(''); openForm('house');
-          }, 'nl-link-btn')),
-          !old && g.list.length > 1 ? fold('Before that (' + (g.list.length - 1) + ')', 'house ' + g.key, [el('ul', { 'class': 'nl-fam-list' }, g.list.slice(1).map(function (x) { return item(g, x, true); }))]) : null]);
-      }
-      return [el('h2', { 'class': 'nl-fam-h', text: 'Around the house' }),
-        all.length ? el('ul', { 'class': 'nl-fam-list' }, all.map(function (g) { return item(g, g.list[0]); }))
-          : el('p', { 'class': 'nl-start-note', style: 'margin-bottom:var(--nl-space-m)', text: 'The water shutoff, the breaker box, the spare key. Write it once, and whoever is there can find it.' }),
-        form === 'house' ? houseForm() : el('p', { 'class': 'nl-fam-add' }, [button('Write down where something is', function () { if (d.house) wipe('house'); delete d.house; tell(''); openForm('house'); }, 'nl-link-btn')])];
+      return thingBox('house', 'Around the house', houses(), 'The water shutoff, the breaker box, the spare key. Write it once, and whoever is there can find it.', 'Write down where something is', houseForm,
+        function (h) { return ['', h.words]; }, function (h) { return { what: h.what, words: h.words }; });
     }
     function houseForm(h) {
       var d = draft(), keep = h ? 'house change ' + h.n.id : 'house', from = h || d.house || { what: HOUSE[0], words: '' };
-      var fixed = HOUSE.filter(function (x) { return x.toLowerCase() === from.what.toLowerCase(); })[0];
-      var what = select(HOUSE.map(function (x) { return [x, x]; }).concat([['', 'Something else']]), fixed || ''), name = input({ type: 'text', maxlength: 60 }), words = area(from.words, 400, 3);
-      name.value = fixed ? '' : from.what; words.required = true;
-      var named = field('What is it called?', name), gas = el('p', { 'class': 'nl-start-note', style: 'margin-bottom:var(--nl-space-m)' }, [el('strong', { text: 'Smell gas? Get out, then call 911. Don’t look for the shutoff.' })]);
+      var thing = thingPick(HOUSE, from.what), what = thing.pick, words = area(from.words, 400, 3);
+      words.required = true;
+      var gas = el('p', { 'class': 'nl-start-note', style: 'margin-bottom:var(--nl-space-m)' }, [el('strong', { text: 'Smell gas? Get out, then call 911. Don’t look for the shutoff.' })]);
       var box = field('Where, or how?', words, ' '), help = box.querySelector('.nl-field-help');
       function choose() {
-        named.hidden = !!what.value; name.required = !what.value; gas.hidden = what.value !== 'Gas shutoff';
+        thing.fit(); gas.hidden = what.value !== 'Gas shutoff';
         help.textContent = (HOUSE_HELP[what.value] || '') + 'No door codes, alarm codes or passwords. Everyone on this page can read it.';
       }
       what.addEventListener('change', choose);
       var f = formOf([
         el('h3', { 'class': 'nl-fam-h3', style: 'margin-top:0', text: 'Write down where something is' }),
-        field('What is it?', what), named, gas, box,
+        field('What is it?', what), thing.named, gas, box,
         el('div', { 'class': 'nl-fam-btns' }, [submit('Save it'), button('Cancel', function () { wipe(keep); if (!h) delete d.house; form = ''; draw(); }, 'nl-link-btn')])
       ], function (btn) {
-        if (!demo && !(what.value || name.value.trim()) || !demo && !words.value.trim()) return tell('Write something first.', true);
-        act('note', { id: h ? h.n.id : undefined, body: 'Around the house: ' + (what.value || oneLine(name.value)) + '\n' + flat(words.value) }, btn, function () { wipe(keep); if (!h) delete d.house; form = ''; tell('Saved.'); });
+        if (!demo && (!thing.value() || !words.value.trim())) return tell('Write something first.', true);
+        act('note', { id: h ? h.n.id : undefined, body: 'Around the house: ' + thing.value() + '\n' + flat(words.value) }, btn, function () { wipe(keep); if (!h) delete d.house; form = ''; tell('Saved.'); });
+      }, keep);
+      choose();
+      return f;
+    }
+
+    // ---------- papers ----------
+    // The page holds what was said about a paper, never the paper.
+    // [paper, the to-do when it isn't signed, the part of our page on it].
+    var PAPER_KINDS = [['Health care proxy', 'Get the health care proxy signed', '/paperwork.html#health-care-proxy-form'], ['Power of attorney', 'Get the power of attorney signed', '/paperwork.html'],
+      ['Will', 'Get the will signed', '/paperwork.html'], ['MOLST', 'Ask the doctor about a MOLST', '/paperwork.html#faq-what-is-a-molst-form-and-what-is-polst'],
+      ['HIPAA release', 'Get the HIPAA release signed', '/paperwork.html#faq-do-i-need-a-hipaa-form-to-talk-to-my-parents-doctor'], ['Homestead', 'File the homestead', '/paperwork.html#homestead']];
+    var STATES = [['signed', 'Signed'], ['not yet', 'Not yet'], ['not sure', 'Not sure']];
+    function paperOf(n) {
+      var l = n.body.split('\n'), m = !n.task_id && /^Paper: (.*\S), (signed|not yet|not sure)$/.exec(l[0]), at = '', x = { day: '', named: '', where: '' };
+      if (!m) return null;
+      l.slice(1).forEach(function (line) {
+        var k = /^(Signed|Names|Original): (.*)$/.exec(line);
+        if (k) { at = { Signed: 'day', Names: 'named', Original: 'where' }[k[1]]; x[at] = at === 'day' ? isoOf(k[2]) : k[2]; } else if (at === 'where') x.where += '\n' + line;
+      });
+      return { n: n, what: m[1], state: m[2], day: x.day, named: x.named, where: x.where.trim(), words: l.slice(1).join('\n').trim() };
+    }
+    function papers() { return byThing(paperOf, PAPER_KINDS.map(function (p) { return p[0]; })); }
+    // The two a helper may be asked for in an emergency, when they are signed and the page says where they are.
+    function toCarry() { return papers().filter(function (g) { return (g.what === 'MOLST' || g.what === 'Health care proxy') && g.list[0].state === 'signed' && g.list[0].where; }); }
+    function paperBox() {
+      return thingBox('paper', 'Papers', papers(), 'The proxy, the power of attorney, the will. Say if it’s signed, who is named and where the original is.', 'Write down a paper', paperForm,
+        function (p) { return [cap(p.state), p.words]; }, function (p) { return { what: p.what, state: p.state, day: p.day, named: p.named, where: p.where }; },
+        'This page doesn’t hold the papers and doesn’t check them. In an emergency the hospital needs the paper itself.');
+    }
+    function paperForm(p) {
+      var d = draft(), ticks = d.ticks = d.ticks || {}, keep = p ? 'paper change ' + p.n.id : 'paper', from = p || d.paper || { what: PAPER_KINDS[0][0], state: 'signed', day: '', named: '', where: '' };
+      var thing = thingPick(PAPER_KINDS.map(function (x) { return x[0]; }), from.what), state = select(STATES, from.state);
+      var when = input({ type: 'date' }), named = input({ type: 'text', maxlength: 100, autocomplete: 'off' }), where = area(from.where, 300, 2);
+      when.value = from.day; named.value = from.named;
+      var more = el('div', {}, [field('When? (optional)', when), field('Who is named in it? (optional)', named), field('Where is the original?', where, 'The place, not a safe’s code. No account or Social Security numbers. Everyone on this page can read it.')]);
+      var add = el('input', { type: 'checkbox', on: { change: function () { ticks[keep] = add.checked; } } }), says = el('span'), line = el('label', { 'class': 'nl-check' }, [add, says]);
+      add.checked = ticks[keep] !== false;
+      // The to-do this paper would get, or nothing when it is on the list.
+      function todo() {
+        var x = PAPER_KINDS.filter(function (x) { return x[0] === thing.pick.value; })[0] || ['', 'Get this signed: ' + thing.value(), '/paperwork.html'];
+        var on = todos().some(function (t) { return t.title === x[1] || t.title === PAPERS && (x[0] === PAPER_KINDS[0][0] || x[0] === PAPER_KINDS[1][0]); });
+        return state.value !== 'not yet' || on || !thing.value() ? null : { title: x[1], detail: '', href: x[2], phase: 'now' };
+      }
+      function choose() {
+        var t = todo();
+        thing.fit(); more.hidden = state.value !== 'signed'; line.hidden = !t;
+        says.textContent = t ? 'Add a to-do for it: “' + t.title + '”' : '';
+      }
+      function out() { delete ticks[keep]; wipe(keep); if (!p) delete d.paper; form = ''; }
+      var f = formOf([
+        el('h3', { 'class': 'nl-fam-h3', style: 'margin-top:0', text: 'Write down a paper' }),
+        field('Which paper?', thing.pick), thing.named, field('Is it signed?', state), more, line,
+        el('div', { 'class': 'nl-fam-btns' }, [submit('Save it'), button('Cancel', function () { out(); draw(); }, 'nl-link-btn')])
+      ], function (btn) {
+        if (demo) return act('note');
+        var on = state.value === 'signed', t = add.checked && todo(), at = F.id;
+        if (!thing.value()) return tell('Say which paper it is.', true);
+        if (on && when.value && when.value > today()) { tell('Pick today or a day before. It can’t be signed on a day to come.', true); return when.focus(); }
+        act('note', { id: p ? p.n.id : undefined, body: ['Paper: ' + thing.value() + ', ' + state.value, on && when.value ? 'Signed: ' + day(when.value, true) : '',
+          on && named.value.trim() ? 'Names: ' + oneLine(named.value) : '', on && where.value.trim() ? 'Original: ' + flat(where.value) : ''].filter(Boolean).join('\n') }, btn, function () {
+          out(); tell('Saved.');
+          if (!t) return;
+          function sorry() { tell('Saved. The to-do may not have been added. Look for “' + t.title + '” on the To do tab.', true); }
+          return call('task', Object.assign({ family: at }, t)).then(function (r) {
+            if (r.error || !r.families) return sorry();
+            tell('Saved, and added to the to-dos.'); return r;
+          }, sorry);
+        });
+      }, keep);
+      f.addEventListener('input', choose); f.addEventListener('change', choose);
+      choose();
+      return f;
+    }
+
+    // ---------- what a helper should know ----------
+    var ABOUT = ['What they like to be called', 'The morning', 'Eating and drinking', 'Washing and dressing', 'Getting around', 'Hearing, seeing and talking', 'What upsets them, and what calms them', 'The night'];
+    var ABOUT_HELP = { 'Eating and drinking': 'An allergy, or food that must be cut up or thickened, goes first. ', 'Getting around': 'What they use, and when someone should walk beside them. ' };
+    function aboutOf(n) {
+      var l = n.body.split('\n'), m = !n.task_id && /^Good to know about them: (.*\S)$/.exec(l[0]), words = l.slice(1).join('\n').trim();
+      return m && words ? { n: n, what: m[1], words: words } : null;
+    }
+    function abouts() { return byThing(aboutOf, ABOUT); }
+    function aboutBox() {
+      return thingBox('about', 'What a helper should know', abouts(), 'What to call them, how the morning goes, what upsets them. Write it once, and print it for each new helper.', 'Write something down', aboutForm,
+        function (a) { return ['', a.words]; }, function (a) { return { what: a.what, words: a.words }; });
+    }
+    function aboutForm(a) {
+      var d = draft(), keep = a ? 'about change ' + a.n.id : 'about', from = a || d.about || { what: ABOUT[0], words: '' };
+      var thing = thingPick(ABOUT, from.what), words = area(from.words, 400, 3), box = field('What should a helper know?', words, ' '), help = box.querySelector('.nl-field-help');
+      words.required = true;
+      function choose() {
+        thing.fit();
+        help.textContent = (ABOUT_HELP[thing.pick.value] || '') + 'Everyone on this page can read it. Write it as you’d say it in front of them.';
+      }
+      thing.pick.addEventListener('change', choose);
+      var f = formOf([
+        el('h3', { 'class': 'nl-fam-h3', style: 'margin-top:0', text: 'What a helper should know' }),
+        field('What is it about?', thing.pick), thing.named, box,
+        el('div', { 'class': 'nl-fam-btns' }, [submit('Save it'), button('Cancel', function () { wipe(keep); if (!a) delete d.about; form = ''; draw(); }, 'nl-link-btn')])
+      ], function (btn) {
+        if (!demo && (!thing.value() || !words.value.trim())) return tell('Write something first.', true);
+        act('note', { id: a ? a.n.id : undefined, body: 'Good to know about them: ' + thing.value() + '\n' + flat(words.value) }, btn, function () { wipe(keep); if (!a) delete d.about; form = ''; tell('Saved.'); });
       }, keep);
       choose();
       return f;

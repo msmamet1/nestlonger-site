@@ -1164,6 +1164,8 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-fam-wait .nl-fam-h3 { margin: 0 0 var(--nl-space-xs); }
 .nl-fam-offer { margin-top: var(--nl-space-m); }
 .nl-fam-offer .nl-start-note { margin: var(--nl-space-s) 0 0; }
+/* Boxes that open under a tick, in line with its words. */
+.nl-fam-under { margin: 0 0 0 calc(22px + var(--nl-space-m)); } /* 22px: the tick box */
 .nl-plan-cta-btns .nl-fam-offer { flex: 1 1 200px; margin-top: 0; }
 .nl-plan-cta-btns .nl-fam-offer .nl-btn { width: 100%; }
 .nl-plan-family .nl-plan-cta-btns { margin-bottom: var(--nl-space-m); }
@@ -1171,7 +1173,7 @@ main h2[id] { scroll-margin-top: 88px; } /* clears the sticky nav */
 .nl-fam-save { margin: -12px 0 -12px 12px; /* 12: room to press around the words */ }
 .nl-post-body .nl-inshort > .nl-fam-save { display: block; margin: calc(-1 * var(--nl-space-xs)) 0 -12px; /* 12: room to press around the words */
   padding: var(--nl-space-s) 0; font-size: var(--nl-type-small); text-align: left; }
-@media print { .nl-fam-offer, .nl-next-step, .nl-fam-save { display: none; } }
+@media print { .nl-fam-offer, .nl-next-step, .nl-fam-save, .nl-fam-bills { display: none; } }
 /* A closed list of sources, a closed row and a closed question still print. */
 @media print { .nl-post-sources .nl-steps-fold::details-content, .nl-town-fold::details-content, .nl-row::details-content, .nl-faq-item::details-content { display: block;
     content-visibility: visible; } }
