@@ -522,6 +522,7 @@
         if (d.left) out.push([id, 'notes', 'left']);
         Object.keys(d.kinds).forEach(function (k) { if (d.kinds[k].a.concat(d.kinds[k].next).some(function (x) { return x && x.trim(); })) out.push([id, 'notes', 'kind ' + k]); });
         if (d.list.words.trim()) out.push([id, 'todo', 'list']);
+        if (d.trip && d.trip.sent.length) out.push([id, 'todo', 'away']); // some went over, and the note hasn't
         if (d.yearly && d.yearly.words.trim()) out.push([id, 'todo', '']);
         if (d.letter && d.letter.words.trim()) out.push([id, 'todo', '']);
         Object.keys(d.room || {}).forEach(function (k) { if (roomWords(d.room[k])) out.push([id, 'todo', '']); });
@@ -1355,7 +1356,7 @@
     }
     // What the family wrote since the last visit of this kind: [its note, the notes after it, the falls among them].
     function sinceLast(kind) {
-      var own = posts().filter(function (n) { return !priceOf(n) && !choiceOf(n); }).sort(function (a, b) { return b.id - a.id; });
+      var own = posts().filter(function (n) { return !priceOf(n) && !choiceOf(n) && !tripOf(n); }).sort(function (a, b) { return b.id - a.id; });
       var last = own.filter(function (n) { return noteOf(kind, n); })[0], from = last ? last.created_at : ahead(-90);
       var since = own.filter(function (n) { return n !== last && n.created_at > from && !noteOf(kind, n); });
       return [last, since.slice(0, 20), since.filter(isFall).sort(function (a, b) { return fallAt(a) - fallAt(b); })];
@@ -1557,13 +1558,15 @@
       var out = [newsBox(), remindBox(), waitBox()], todo = todos();
       if (form === 'list') return out.concat(listForm());
       if (form === 'doctor') return out.concat(apptForm());
-      out.push(apptSoon());
+      if (form === 'away' && !canTrip()) form = '';
+      if (form === 'away') return out.concat(tripForm());
+      out.push(handed && handed.family === F.id ? tripSent() : tripBack(), apptSoon());
       if (form === 'list check') return out.concat(listCheck());
       var pick = form !== 'task' && weekPick(todo);
       if (/^visit/.test(form) || comes() && !week) out = out.concat(visitWeek());
       if (form === 'task') out.push(taskForm());
       else out.push(el('div', { 'class': 'nl-fam-btns nl-fam-add' }, [button('Add a to-do', function () { openForm('task'); }, 'nl-btn nl-btn-primary'), button('Add a list', function () { openForm('list'); }, 'nl-link-btn')]));
-      if (form !== 'task') out.push(el('p', { 'class': 'nl-fam-add nl-fam-more' }, [button('Get ready for a visit or a meeting', function () { openForm('doctor'); }, 'nl-link-btn'), canGo() ? button(TOGETHER, startRound, 'nl-link-btn') : null]));
+      if (form !== 'task') out.push(el('p', { 'class': 'nl-fam-add nl-fam-more' }, [button('Get ready for a visit or a meeting', function () { openForm('doctor'); }, 'nl-link-btn'), canTrip() ? button('I’ll be away', function () { handed = null; openForm('away'); }, 'nl-link-btn') : null, canGo() ? button(TOGETHER, startRound, 'nl-link-btn') : null]));
       if (form !== 'task') out.push(pick, showBox(todo));
       var mine = todo.filter(function (t) { return shown(t.owner_id); });
       if (week) return out.concat(weekView(mine));
@@ -2186,6 +2189,159 @@
       ].filter(Boolean);
     }
 
+    // ---------- someone covers while you're away ----------
+    // Hands over to-dos and single visits one request at a time, then says so in one note, written last.
+    // handed: what just went over, for the message to whoever covers. Never kept.
+    var handed = null;
+    function tripDays(a, b) {
+      function short(iso) { return iso > ahead(300) ? day(iso) : new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+      return short(a) + (a === b ? '' : ' to ' + short(b));
+    }
+    function mine() { return todos().filter(function (t) { return t.owner_id === F.me; }); }
+    function canTrip() {
+      if (F.members.length < 2) return false;
+      return !!(draft().trip && draft().trip.sent.length) || mine().some(function (t) { return t.due; })
+        || (F.visits || []).some(function (v) { return v.member_id === F.me && (v.weekly ? !v.until || v.until >= homeDay(0) : v.day >= homeDay(0)); });
+    }
+    // What is mine from one day to the other: late to-dos too, and each day of a weekly visit.
+    function tripItems(a, b) {
+      if (!a || !b || b < a) return [];
+      var out = mine().filter(function (t) { return t.due && t.due <= b && (t.due >= a || t.due < today()); }).map(function (t) {
+        return { key: 't' + t.id, due: t.due, t: t, title: t.title, say: t.title.replace(/\.$/, '') + (t.due < today() ? ', was due ' : ', by ') + day(t.due) };
+      });
+      for (var d = a < homeDay(0) ? homeDay(0) : a, i = 0; d <= b && i < 92; d = addDays(d, 1), i++) visitsOn(d).forEach(function (x) {
+        if (x.v.member_id !== F.me || x.off) return;
+        var words = 'Visit, ' + day(d) + (visitTimes(x.v) ? ', ' + visitTimes(x.v) : '');
+        out.push({ key: 'v' + x.v.id + ' ' + d, due: d, v: x.v, title: words, say: words });
+      });
+      return out.sort(function (x, y) { return x.due < y.due ? -1 : x.due > y.due ? 1 : 0; });
+    }
+    // One title to a line. What doesn't fit in a note is counted.
+    function tripNote(who, a, b, titles, know) {
+      var head = member(F.me).name + ' is away ' + tripDays(a, b) + '. ' + who.name + ' has:', end = know ? '\nTo know: ' + know : '', n = titles.length;
+      function text() { return [head].concat(titles.slice(0, n), n < titles.length ? 'and ' + (titles.length - n) + ' more' : []).join('\n') + end; }
+      while (text().length > 1970) n--; // 30 letters are for the "Back" line
+      return text();
+    }
+    function tripForm() {
+      var d = draft(), s = d.trip = d.trip || { ticks: {}, sent: [] }, others = F.members.filter(function (m) { return m.id !== F.me; });
+      var from = input({ type: 'date', min: today(), required: true }), to = input({ type: 'date', min: today(), required: true });
+      var who = select(others.map(function (m) { return [String(m.id), m.name]; }), String(others[0].id)), know = area('', 500, 2);
+      var knowBox = field('Anything ' + others[0].name + ' should know? (optional)', know), list = el('div', {}), go = submit(''), shown = [];
+      from.value = today(); to.value = ahead(6);
+      function cover() { return member(Number(who.value)); }
+      function ticked(x) { return x.key in s.ticks ? s.ticks[x.key] : !!x.due; }
+      function picked() { return shown.filter(ticked); }
+      function line(x) {
+        var b = el('input', { type: 'checkbox', on: { change: function () { s.ticks[x.key] = b.checked; count(); } } });
+        b.checked = ticked(x);
+        return el('label', { 'class': 'nl-check' }, [b, el('span', { 'class': 'nl-fam-t' }, [x.say, x.t && x.t.every ? el('span', { 'class': 'nl-fam-meta', text: cap(often(x.t)) + '. It stays with ' + cover().name + ' until you take it back.' }) : null])]);
+      }
+      function count() { var n = picked().length; go.textContent = n ? 'Hand ' + many(n, 'thing', 'things') + ' to ' + cover().name : s.sent.length ? 'Finish' : 'Hand it to ' + cover().name; }
+      function fill() {
+        var dated = tripItems(from.value, to.value), loose = mine().filter(function (t) { return !t.due; }).map(function (t) { return { key: 't' + t.id, t: t, title: t.title, say: t.title }; });
+        shown = dated.concat(loose); list.textContent = '';
+        list.appendChild(el('fieldset', { 'class': 'nl-ch-asks' }, [el('legend', { 'class': 'nl-label', text: 'Yours on those days' })].concat(dated.length ? dated.map(line) : el('p', { 'class': 'nl-start-note', text: 'Nothing with a date.' }))));
+        if (loose.length) list.appendChild(fold('Yours with no date (' + loose.length + ')', 'away loose', [el('fieldset', { 'class': 'nl-ch-asks', 'aria-label': 'Yours with no date' }, loose.map(line))]));
+        knowBox.querySelector('label').textContent = 'Anything ' + cover().name + ' should know? (optional)';
+        reminded.textContent = 'If ' + cover().name + ' gets reminder emails, the next one lists these.';
+        count();
+      }
+      var reminded = el('p', { 'class': 'nl-start-note' });
+      [from, to, who].forEach(function (b) { b.addEventListener('change', fill); });
+      var f = formOf([
+        el('h2', { 'class': 'nl-fam-h3', style: 'margin-top:0', text: 'I’ll be away' }),
+        el('p', { 'class': 'nl-start-note', style: 'margin-bottom:var(--nl-space-m)', text: 'Pick the days and who covers. They get your to-dos and visits for those days, and you can take the to-dos back after.' }),
+        el('div', { 'class': 'nl-field-row' }, [field('First day away', from), field('Last day away', to)]),
+        field('Who covers?', who), list, knowBox, reminded,
+        el('div', { 'class': 'nl-fam-btns' }, [go, s.sent.length ? null : button('Cancel', function () { delete d.trip; wipe('away'); form = ''; draw(); }, 'nl-link-btn')]),
+        el('p', { 'class': 'nl-start-note', style: 'margin-top:var(--nl-space-m)' }, [el('a', { href: '/in-home-care.html#faq-is-there-respite-care-for-family-caregivers-in-massachusetts', target: '_blank', rel: 'noopener', text: 'If nobody can cover: respite care in Massachusetts' })])
+      ], function (btn) {
+        var a = from.value, b = to.value, him = cover(), all = picked(), at = F.id;
+        if (b < a) return tell('The last day has to be on or after the first.', true);
+        if (!all.length && !s.sent.length) return tell('Tick at least one.', true);
+        var gone = s.sent.concat(all.map(function (x) { return [x.title, x.say]; })), extra = oneLine(know.value);
+        var note = tripNote(him, a, b, gone.map(function (x) { return x[0]; }), extra);
+        btn.disabled = true; tell('');
+        sendAll(at, all.map(function (x) {
+          return x.t ? ['task', { id: x.t.id, owner_id: String(him.id) }]
+            : ['visit', Object.assign({ id: x.v.id, on: x.due, who: 'member:' + him.id, name: '', day: x.due, from: x.v.from_at || '', to: x.v.to_at || '', weekly: false, note: x.v.note || '' }, x.v.weekly ? { reach: 'one' } : {})];
+        }).concat([['note', { body: note }]])).then(function (sent) {
+          if (demo) { btn.disabled = false; return tell(sent.error, true); }
+          if (sent.signed_out) return signIn(sent.error);
+          function good(r) {
+            delete d.trip; wipe('away'); form = ''; only = '';
+            handed = { family: at, who: him.name, n: gone.length, days: tripDays(a, b), words: 'I’m away ' + tripDays(a, b) + '. You have:\n' + gone.map(function (x) { return x[1]; }).join('\n') + (extra ? '\nTo know: ' + extra : '') + '\nIt’s on ' + F.title + ': https://www.nestlonger.com/family/' };
+            keepNow(); show(r); scrollTo(0, 0);
+          }
+          if (!sent.error) return good(sent.last);
+          // An answer can be lost after the change was saved, so the page is read again before anything is said.
+          return call('me?family=' + at).catch(function () { return {}; }).then(function (now) {
+            if (now.signed_out) return signIn(now.error);
+            var r = now.families ? now : sent.last;
+            if (r && (!r.family || r.family.id !== at)) return show(r);
+            if (r) { me = r; F = r.family; }
+            if (F.notes.some(function (n) { return n.member_id === F.me && n.body === note; })) return good(r);
+            var left = now.families ? tripItems(a, b).map(function (x) { return x.key; }) : null;
+            var went = all.filter(function (x, i) { return left ? x.t ? F.tasks.some(function (t) { return t.id === x.t.id && t.owner_id === him.id; }) : left.indexOf(x.key) < 0 : i < sent.n; });
+            s.sent = s.sent.concat(went.map(function (x) { return [x.title, x.say]; }));
+            draw(); keepNow();
+            var why = sent.error === LOST ? '' : sent.error + ' ';
+            tell(!s.sent.length ? sent.error : why + (s.sent.length < gone.length ? 'Handed over ' + s.sent.length + ' of ' + gone.length + '. Press again for the rest.' : 'Handed over ' + gone.length + ' of ' + gone.length + ', but the note for the family didn’t save. Press again.'), true);
+          });
+        });
+      }, 'away');
+      // Once some went over, the days and the person are settled.
+      [from, to, who].forEach(function (b) { b.disabled = !!s.sent.length; });
+      fill();
+      return f;
+    }
+    function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
+    function tripSent() {
+      var h = handed, btn = button('Send ' + h.who + ' the list', function () { handOver(h.words, btn, 'Copied. Paste it in a message to ' + h.who + '.'); }, 'nl-btn nl-btn-primary');
+      return el('section', { 'class': 'nl-start-carried nl-fam-note', 'aria-label': 'Handed over' }, [
+        el('p', { text: h.who + ' has ' + many(h.n, 'thing', 'things') + ' of yours, ' + h.days + '. Tell ' + h.who + ' so nothing is missed.' }),
+        el('div', { 'class': 'nl-fam-btns' }, [el('div', {}, [btn]), button('Done', function () { handed = null; draw(); }, 'nl-link-btn')])
+      ]);
+    }
+    // The note read back: who covers, the last day, and the titles.
+    function tripOf(n) {
+      var l = n.body.split('\n'), m = !n.task_id && / is away (?:.+ to )?([A-Z][a-z]{2} \d{1,2})(?:, (\d{4}))?\. (.+) has:$/.exec(l[0]);
+      if (!m) return null;
+      // The year is only in the note when the day is far off. Otherwise it is the first such day after the note.
+      var wrote = addDays(n.created_at.slice(0, 10), -1), y = m[2] || wrote.slice(0, 4), to = new Date(m[1] + ', ' + y + ' 12:00');
+      if (isNaN(to)) return null;
+      function iso() { return to.getFullYear() + '-' + ('0' + (to.getMonth() + 1)).slice(-2) + '-' + ('0' + to.getDate()).slice(-2); }
+      if (!m[2] && iso() < wrote) to.setFullYear(to.getFullYear() + 1);
+      return { n: n, who: m[3], to: iso(), titles: l.slice(1), back: l.some(function (x) { return /^Back [A-Z][a-z]{2} \d{1,2}(, \d{4})?\.$/.test(x); }) };
+    }
+    function tripBack() {
+      var last = F.notes.filter(function (n) { return n.member_id === F.me && tripOf(n); }).sort(function (a, b) { return b.id - a.id; })[0], x = last && tripOf(last);
+      if (!x || x.back || today() < x.to) return null;
+      var still = todos().filter(function (t) { var m = member(t.owner_id); return m && m.id !== F.me && m.name === x.who && x.titles.indexOf(t.title) > -1; });
+      if (!still.length) return null;
+      var it = still.length === 1 ? 'it' : 'them', body = last.body + '\nBack ' + day(today()) + '.';
+      var take = button('Take ' + it + ' back', function () {
+        var at = F.id;
+        take.disabled = leaveIt.disabled = true; tell('');
+        sendAll(at, still.map(function (t) { return ['task', { id: t.id, owner_id: String(F.me) }]; }).concat([['note', { id: last.id, body: body }]])).then(function (sent) {
+          if (sent.signed_out) return signIn(sent.error);
+          if (!sent.error) { show(sent.last); return tell('Yours again.'); }
+          return call('me?family=' + at).catch(function () { return {}; }).then(function (now) {
+            if (now.signed_out) return signIn(now.error);
+            if (now.families) show(now); else if (sent.last) show(sent.last); else draw();
+            tell(sent.error, true);
+          });
+        });
+      }, 'nl-btn nl-btn-primary');
+      var leaveIt = button('Leave ' + it + ' with ' + x.who, function (e) { act('note', { id: last.id, body: body }, e.target); }, 'nl-link-btn');
+      return el('section', { 'class': 'nl-start-carried nl-fam-note', 'aria-label': 'Back?' }, [
+        el('p', { text: 'Back? ' + x.who + ' still has ' + still.length + ' of the things you handed over.' }),
+        el('ul', { style: 'margin:var(--nl-space-s) 0 0;padding-left:var(--nl-space-l)' }, still.map(function (t) { return el('li', { 'class': 'nl-fam-t', text: t.title }); })),
+        el('div', { 'class': 'nl-fam-btns' }, [take, leaveIt])
+      ]);
+    }
+
     // ---------- prices for one job ----------
     // Each price is an ordinary note on the to-do, in fixed lines, so anyone can read it without this screen.
     // The page takes no side: the order they were added, and no cheapest.
@@ -2282,7 +2438,7 @@
         prices.length ? el('ul', { 'class': 'nl-fam-list' }, prices.map(row)) : null
       ].concat(loose.map(function (p) { return el('p', { 'class': 'nl-start-note nl-fam-t', text: p.who + ' hasn’t put it in writing.' }); }), [
         form === key + 'new' ? priceForm(t) : t.done_at ? null : el('div', { 'class': 'nl-fam-btns' }, [button('Add a price', formGo(key + 'new'), prices.length > 1 ? 'nl-btn nl-btn-ghost' : 'nl-btn nl-btn-primary')]),
-        fold('What to ask each one', 'price asks', [el('ul', {}, ['Tell each one the same job, in the same words.', 'What isn’t in the price?', 'When can you start, and how long will it take?', 'Can you put that in writing?'].map(function (x) { return el('li', { text: x }); })),
+        fold('What to ask each one', 'price asks', [el('ul', { style: 'margin:var(--nl-space-s) 0 0;padding-left:var(--nl-space-l)' }, ['Tell each one the same job, in the same words.', 'What isn’t in the price?', 'When can you start, and how long will it take?', 'Can you put that in writing?'].map(function (x) { return el('li', { text: x }); })),
           el('p', {}, [el('a', { href: '/contractors/', target: '_blank', rel: 'noopener', text: 'Check a contractor’s registration' })])]),
         el('p', {}, [button('Back to the to-do', function () { goTodo(t); }, 'nl-link-btn')])]);
     }
