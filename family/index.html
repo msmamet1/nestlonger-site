@@ -23,6 +23,11 @@
     .nl-fam-fold .nl-fam-fold { margin: 0; }
     .nl-fam-idea .nl-link-btn { margin: 0; padding: 10px 0; font-size: var(--nl-type-small); }
     .nl-fam-idea > .nl-btn { flex: none; }
+    .nl-fam-check { align-items: center; margin-bottom: var(--nl-space-l); padding: 0; border: 0; }
+    @media print {
+      .nl-fam-sheet .is-paid th { padding: 0 12pt 4pt 0; text-align: left; font-size: 9pt; }
+      .nl-fam-sheet .is-paid tr > :nth-child(2) { width: 40%; }
+    }
     .nl-fam-list > li:focus { outline: none; }
     .nl-fam-find .nl-fam-list { margin-bottom: var(--nl-space-m); }
     .nl-fam-hits > .nl-fam-h:first-child { margin-top: 0; }
@@ -487,6 +492,7 @@
     var demo = null;                    // the example page, when it is open: who was signed in before it, and how it was opened
     var round = null;                   // going through the list: the to-dos it started with, where it is, and what changed
     var appt = null;                    // the visit, or the to-do's prices, that is open
+    var paid = null;                    // the screen for what was paid: { family, year, more }
     var me = null, F = null;            // what the server last said, and the page open now
     var tab = 'todo', open = 0, form = ''; // the tab, the to-do that is open, the form that is open
     // What is typed and not saved yet, by page. Only in this tab, and gone at sign-out.
@@ -525,6 +531,7 @@
         id = Number(id);
         if (d.note.trim()) out.push([id, 'notes', '']);
         if (d.left) out.push([id, 'notes', 'left']);
+        if (d.update && d.update.text.trim() && d.update.text !== d.update.sent) out.push([id, 'notes', 'update']);
         Object.keys(d.kinds).forEach(function (k) { if (d.kinds[k].a.concat(d.kinds[k].next).some(function (x) { return x && x.trim(); })) out.push([id, 'notes', 'kind ' + k]); });
         if (d.list.words.trim()) out.push([id, 'todo', 'list']);
         if (d.trip && d.trip.sent.length) out.push([id, 'todo', 'away']); // some went over, and the note hasn't
@@ -533,7 +540,7 @@
         Object.keys(d.room || {}).forEach(function (k) { if (roomWords(d.room[k])) out.push([id, 'todo', '']); });
         var h = d.boxes.helper, printed = h && d.helper && d.helper.printed === JSON.stringify(h.v); // on paper already
         Object.keys(d.boxes).forEach(function (k) {
-          var b = d.boxes[k], m = /(\d+)$/.exec(k), all = F && F.id === id && m && (/^person/.test(k) ? F.people : /^change/.test(k) ? F.notes : F.tasks);
+          var b = d.boxes[k], m = /(\d+)$/.exec(k), all = F && F.id === id && m && (/^person/.test(k) ? F.people : /^(change|check|house|paid)/.test(k) ? F.notes : F.tasks);
           if (F && F.id === id && /^price /.test(k) && !priceTask(k)) return void delete d.boxes[k];
           if (all && !all.some(function (x) { return x.id === Number(m[1]); })) return void delete d.boxes[k]; // what it was about is gone
           if (b.words && !(k === 'helper' && printed)) out.push([id, b.tab, b.form, b.open]);
@@ -561,18 +568,18 @@
     function same(a, b) { return !!a && !!b && a.toLowerCase() === b.toLowerCase(); }
     function keepAll() {
       if (!me || demo || !unsaved().length) return;
-      try { sessionStorage.setItem(KEPT, JSON.stringify({ email: me.email, family: F ? F.id : 0, tab: tab, form: form, open: open, drafts: drafts, look: look, round: round, appt: appt, folds: folds })); } catch (e) {}
+      try { sessionStorage.setItem(KEPT, JSON.stringify({ email: me.email, family: F ? F.id : 0, tab: tab, form: form, open: open, drafts: drafts, look: look, round: round, appt: appt, paid: paid, folds: folds })); } catch (e) {}
     }
     // Words typed at a visit or in one of the longer forms are kept as they are typed, so a reload finds them, and
     // nothing older is found. The rest is written down only when the clock signs someone out.
     function keepNow() {
       if (!me || !F || demo) return;
-      if (inRoom() || unsaved().some(function (x) { return x[0] === F.id && /^(kind fall|doctor|price |away)/.test(x[2]); })) keepAll(); else forget();
+      if (inRoom() || unsaved().some(function (x) { return x[0] === F.id && /^(kind fall|doctor|price |away|check|house|paid|update)/.test(x[2]); })) keepAll(); else forget();
     }
     ['input', 'change'].forEach(function (e) { app.addEventListener(e, keepNow); });
     function giveBack(k) {
       forget();
-      drafts = k.drafts; look = k.look; round = k.round; appt = k.appt || null; folds = k.folds || {};
+      drafts = k.drafts; look = k.look; round = k.round; appt = k.appt || null; paid = k.paid || null; folds = k.folds || {};
       if (!k.family || !me.families.some(function (x) { return x.id === k.family; })) return show(me);
       tab = k.tab; form = k.form; open = k.open;
       if (F && F.id === k.family) show(me); else load(k.family);
@@ -604,7 +611,7 @@
       var at = [], n = x, name = nameOf(x), heads = [].filter.call(app.querySelectorAll('h2'), function (h) { return h.compareDocumentPosition(x) & 4; });
       while ((n = n.parentNode.closest('[data-at]'))) at.push([n.getAttribute('data-at'), controls(n).indexOf(x)]);
       var twins = controls(app).filter(function (c) { return nameOf(c) === name && (!at.length || c.closest('[data-at="' + at[0][0] + '"]')); });
-      return { at: at, name: name, nth: twins.indexOf(x), head: heads.length ? heads[heads.length - 1].textContent.replace(/ \(\d+\)$/, '') : '', form: !!x.closest('.nl-fam-form'), opener: opener };
+      return { item: x.tagName === 'LI' && x.id, at: at, name: name, nth: twins.indexOf(x), head: heads.length ? heads[heads.length - 1].textContent.replace(/ \(\d+\)$/, '') : '', form: !!x.closest('.nl-fam-form'), opener: opener };
     }
     function take(x) { if (!x) return false; x.focus({ preventScroll: true }); return document.activeElement === x; }
     function find(p) {
@@ -613,7 +620,7 @@
       return take(twins[Math.min(p.nth, twins.length - 1)]);
     }
     function putBack(p) {
-      if (find(p) || p.form && p.opener && find(p.opener)) return;
+      if (p.item && take(document.getElementById(p.item)) || find(p) || p.form && p.opener && find(p.opener)) return;
       if (p.at.some(function (a) {
         var root = app.querySelector('[data-at="' + a[0] + '"]'), all = root ? controls(root) : [];
         return all.length && take(all[Math.min(a[1], all.length - 1)]);
@@ -1014,6 +1021,9 @@
           { id: 2, role: 'doctor or nurse', name: 'Dr. Lee’s office', phone: '617-555-0118', about: 'Ask for the nurse line.' },
           { id: 3, role: 'neighbor or friend', name: 'Pat next door', phone: '617-555-0177', about: 'Has a key.' }],
         notes: [
+          { id: 9, member_id: 2, author: 'Dan', task_id: null, body: 'Checked in, ' + day(homeDay(-1), true) + ': called\nHow they were: Tired, but ate lunch.', created_at: ahead(-1) },
+          { id: 8, member_id: 1, author: 'Ana', task_id: null, body: 'Paid $43.20, ' + day(ahead(-2), true) + '\nFor: pads and wipes\nBy: Ana\nTo pay back: yes', created_at: ahead(-2) },
+          { id: 7, member_id: 1, author: 'Ana', task_id: null, body: 'Around the house: Water shutoff\nIn the cellar, left of the heater. Turn the red handle to the right.', created_at: ahead(-3) },
           { id: 6, member_id: 2, author: 'Dan', task_id: 7, body: 'Could any of the medicines be causing the dizziness?', created_at: ahead(-1) },
           { id: 5, member_id: 1, author: 'Ana', task_id: 7, body: 'She held on to the counter twice this week. Would physical therapy help?', created_at: ahead(-1) },
           { id: 4, member_id: 2, author: 'Dan', task_id: 3, body: 'The handyman can come that morning. He’ll bring both bars.', created_at: ahead(-1) },
@@ -1025,7 +1035,7 @@
       F = madeUp(); me = { email: 'ana@example.com', plan: null, families: [{ id: 0, title: F.title }] };
       fresh();
     }
-    function fresh() { tab = 'todo'; week = false; open = 0; form = ''; look = appt = null; folds = {}; delete drafts[0]; tell(''); if (F) draw(); scrollTo(0, 0); }
+    function fresh() { tab = 'todo'; week = false; open = 0; form = ''; look = appt = paid = null; folds = {}; delete drafts[0]; tell(''); if (F) draw(); scrollTo(0, 0); }
     // Back to the screen it was opened from. What a tool left waiting is untouched.
     function closeExample(own) {
       var was = demo;
@@ -1132,7 +1142,7 @@
           canPrint() ? (others.length === 1 && tab !== 'family' ? ' · ' : ' ') : null, canPrint() ? button('Print this page', function () { openForm('print'); }, 'nl-link-btn') : null]),
         form === 'print' ? printForm() : null,
         el('nav', { 'class': 'nl-fam-tabs', 'data-at': 'tabs', 'aria-label': 'Parts of this page' }, TABS.map(function (t) {
-          return el('button', { type: 'button', 'aria-current': t[0] === tab ? 'page' : null, text: t[1], on: { click: function () { if (t[0] === 'todo' && tab === 'todo') appt = null; toTab(t[0]); tell(''); draw(); } } });
+          return el('button', { type: 'button', 'aria-current': t[0] === tab ? 'page' : null, text: t[1], on: { click: function () { if (t[0] === tab) { if (tab === 'todo') appt = null; if (tab === 'notes') paid = null; } toTab(t[0]); tell(''); draw(); } } });
         }))
       ].concat(body));
       sheet(['people', 'todo']);
@@ -1221,6 +1231,10 @@
         return el('fieldset', { 'class': 'nl-ch-asks' }, [el('legend', { 'class': 'nl-label', text: title })].concat(list.length ? list.map(function (r) { return r.line; }) : el('p', { 'class': 'nl-field-help', text: none })));
       }
       var phones = group('Who can they call?', calls, '');
+      var places = houses().map(function (g) {
+        var r = row('h' + g.list[0].n.id, [el('strong', { text: g.what + ': ' }), cut(oneLine(g.list[0].words), 120)], ['Water shutoff', 'Breaker box', HOUSE[3], 'Trash and recycling day'].indexOf(g.what) > -1);
+        r.g = g; return r;
+      });
       function choose() {
         named.hidden = who.value !== 'other'; name.required = !named.hidden;
         calls.forEach(function (r) { r.line.hidden = r.key === who.value; });
@@ -1231,6 +1245,7 @@
         el('h2', { 'class': 'nl-fam-h3', text: 'A sheet for someone who is helping' }),
         F.people.length ? field('Who is it for?', who) : null, named, phones, field('Your number, for the sheet', phone),
         group('What needs doing?', jobs, 'Nothing has a date in the next 7 days.'),
+        places.length ? group('Around the house', places, '') : null,
         field('Anything they should know', know, 'This goes on the paper only. We don’t keep it. No passwords, door codes or account numbers.'),
         el('div', { 'class': 'nl-fam-btns' }, [submit('Print the sheet'), button('Cancel', function () { delete d.helper; wipe('helper'); form = ''; draw(); }, 'nl-link-btn')])
       ], function () {
@@ -1239,14 +1254,15 @@
         tell('');
         helperSheet(p ? p.name : name.value.trim(), phone.value.trim(),
           calls.filter(function (r) { return r.box.checked && !r.line.hidden; }).map(function (r) { return r.p; }),
-          jobs.filter(function (r) { return r.box.checked; }).map(function (r) { return r.t; }), know.value.trim());
+          jobs.filter(function (r) { return r.box.checked; }).map(function (r) { return r.t; }), know.value.trim(),
+          places.filter(function (r) { return r.box.checked; }).map(function (r) { return r.g; }));
         if (d.boxes.helper) h.printed = JSON.stringify(d.boxes.helper.v);
         window.print();
       }, 'helper');
       choose();
       return f;
     }
-    function helperSheet(to, mine, people, list, know) {
+    function helperSheet(to, mine, people, list, know, places) {
       noSheet();
       function long(iso) { return (iso ? new Date(iso + 'T12:00:00') : new Date()).toLocaleDateString('en-US', iso ? { month: 'long', day: 'numeric' } : { month: 'long', day: 'numeric', year: 'numeric' }); }
       function line(name, tel) { return el('div', { 'class': 'nl-fam-call' }, [el('span', { text: name }), el('i'), el('span', { text: tel })]); }
@@ -1255,7 +1271,9 @@
         el('h2', { text: 'Who to call' }), el('p', {}, [el('strong', { text: 'In an emergency, 911' })]), mine ? line(me, mine) : null]
         .concat(people.map(function (p) { return line(p.name, p.phone); }), list.length ? el('h2', { text: 'To do' }) : null,
           list.map(function (t) { return el('div', { 'class': 'nl-fam-box' }, [el('span'), el('div', { text: t.title + (/[.?!]$/.test(t.title) ? ' ' : ', ') + long(t.due) })]); }),
-          know ? [el('h2', { text: 'Good to know' }), el('p', { 'class': 'nl-fam-know', text: know })] : [],
+          know || places.length ? el('h2', { text: 'Good to know' }) : null,
+          places.map(function (g) { return el('p', { 'class': 'nl-fam-know' }, [el('strong', { text: g.what + ': ' }), g.list[0].words]); }),
+          know ? el('p', { 'class': 'nl-fam-know', text: know }) : null,
           el('p', { 'class': 'nl-fam-foot', text: 'For how the day went, print the daily log: www.nestlonger.com/printables/' }))
         .forEach(function (x) { if (x) paper.appendChild(x); });
       // Too long for one page: the space closes up first. The letters never shrink, so the rest goes on a second page.
@@ -1300,8 +1318,8 @@
     // Is it the note of a meeting of this kind?
     function noteOf(kind, n) { return !n.task_id && (kind === SEEN ? n.body.indexOf(SEEN) === 0 : n.body.indexOf(kind) === 0 && /^(, [A-Z][a-z]{2} \d{1,2}(, \d{4})?)?(, part \d+)?$/.test(n.body.split('\n')[0].slice(kind.length))); }
     function asksOf(t) { return F.notes.filter(function (n) { return n.task_id === t.id; }).sort(function (a, b) { return a.id - b.id; }); }
-    // The notes without the questions, which are read on their visit.
-    function posts() { return F.notes.filter(function (n) { return !n.task_id || !F.tasks.some(function (t) { return t.id === n.task_id && isAppt(t); }); }); }
+    // The notes without the questions, which are read on their visit, and without the kinds that have a list of their own.
+    function posts() { return F.notes.filter(function (n) { return !n.task_id || !F.tasks.some(function (t) { return t.id === n.task_id && isAppt(t); }); }).filter(function (n) { return !apart(n); }); }
     function flat(x) { return (x || '').trim().replace(/\n\s*\n+/g, '\n'); }
     function oneLine(x) { return (x || '').replace(/\s+/g, ' ').trim(); }
     function apptDay(iso) { return iso === ahead(0) ? 'today' : iso === ahead(1) ? 'tomorrow' : weekday(iso) + ', ' + day(iso); }
@@ -1384,6 +1402,10 @@
       if (w) out.push(['w' + s[0].id, 'To watch for, from the last ' + visitOr(t), w, true]);
       out = out.concat(s[1].map(function (n) {
         return ['n' + n.id, (n.member_id === F.me ? 'You' : n.author) + ' · ' + day(n.created_at), n.body, n.body.indexOf(KINDS.week[1]) === 0 || isFall(n)];
+      }));
+      // What they said when someone checked in. A call with no words has nothing for a doctor.
+      if (isDoctor(t)) out = out.concat(checks().filter(function (c) { return c.words && c.n.created_at > (s[0] ? s[0].created_at : ahead(-90)); }).slice(0, 20).map(function (c) {
+        return ['n' + c.n.id, cap(who(c.n)) + ' · ' + c.how + ', ' + day(c.day), c.words, false];
       }));
       // How the week went is not a lawyer's business unless someone says so.
       if (kind === 'Lawyer') out.forEach(function (x) { x[3] = false; });
@@ -1568,6 +1590,7 @@
       out.push(handed && handed.family === F.id ? tripSent() : tripBack(), apptSoon());
       if (form === 'list check') return out.concat(listCheck());
       var pick = form !== 'task' && weekPick(todo);
+      out.push(checkBox());
       if (/^visit/.test(form) || comes() && !week) out = out.concat(visitWeek());
       if (form === 'task') out.push(taskForm());
       else out.push(el('div', { 'class': 'nl-fam-btns nl-fam-add' }, [button('Add a to-do', function () { openForm('task'); }, 'nl-btn nl-btn-primary'), button('Add a list', function () { openForm('list'); }, 'nl-link-btn')]));
@@ -2868,8 +2891,9 @@
           filling === p.id && !demo ? formList(p) : null
         ]);
       })) : el('p', { 'class': 'nl-form-lede', text: 'Add everyone who helps: the aide, the plumber you trust, the neighbor with a key. Then anyone in the family can call them.' }));
+      out = out.concat(houseBox());
       if (form === 'helper') out.push(helperForm());
-      else if (F.people.length || todos().length) out.push(el('p', { 'class': 'nl-fam-add' }, [button('Print a sheet for a helper', function () { openForm('helper'); var s = app.querySelector('.nl-fam-form select'); if (s) s.focus(); }, 'nl-link-btn')]));
+      else if (F.people.length || todos().length || houses().length) out.push(el('p', { 'class': 'nl-fam-add' }, [button('Print a sheet for a helper', function () { openForm('helper'); var s = app.querySelector('.nl-fam-form select'); if (s) s.focus(); }, 'nl-link-btn')]));
       if (demo) return out;
       if (!comes()) out.push(el('p', { 'class': 'nl-start-note' }, ['Someone comes on set days? ', button('Add their visits', function () { newVisit(homeDay(0)); }, 'nl-link-btn'), '.']));
       out.push(el('h2', { 'class': 'nl-fam-h', text: 'Find one for us' }));
@@ -2942,14 +2966,19 @@
     }
     function fallDay(n) { var m = /^A fall, (.+)/.exec(n.body.split('\n')[0]); return m ? m[1] : day(n.created_at); }
     function notesTab() {
+      if (/^paid change/.test(form) && !paid) paid = { family: F.id, year: '', more: 10 };
+      if (paid && paid.family === F.id) return paidScreen();
+      if (form === 'update') return updateForm();
       var kind = form.indexOf('kind ') === 0 && form.slice(5), d = draft(), all = posts();
-      var rest = el('div', {}, [form === 'left' ? leftForm() : kind ? kindForm(kind) : noteForm(0),
-        all.length ? noteList(all.slice(0, draft().older)) : el('p', { 'class': 'nl-form-lede', text: 'Nothing here yet. Write what the doctor said, how the week went, or what the plumber quoted, so nobody has to be told twice.' }),
+      var rest = el('div', {}, [form === 'left' ? leftForm() : form === 'paid' ? paidForm() : kind ? kindForm(kind) : noteForm(0),
+        F.notes.length || F.tasks.length ? el('p', { 'class': 'nl-fam-add' }, [button('Send an update to someone', function () { tell(''); openForm('update'); }, 'nl-link-btn')]) : null,
+        paidRow(), checkList(),
+        all.length ? noteList(all.slice(0, draft().older)) : F.notes.some(apart) ? null : el('p', { 'class': 'nl-form-lede', text: 'Nothing here yet. Write what the doctor said, how the week went, or what the plumber quoted, so nobody has to be told twice.' }),
         all.length > d.older ? el('p', {}, [button('Show older notes', function () {
           var at = d.older;
           d.older += 20; draw(); goTo('nl-fam-n' + all[at].id);
         }, 'nl-btn nl-btn-ghost')]) : null]);
-      return all.length < 10 ? [rest] : [findBox(rest), rest];
+      return all.length + F.notes.filter(apart).length < 10 ? [rest] : [findBox(rest), rest];
     }
 
     // ---------- find a word ----------
@@ -2987,6 +3016,7 @@
       });
       group('Notes', F.notes.filter(function (n) { return has([n.body]); }), function (n) {
         return [function () {
+          if (apart(n)) return goApart(n);
           var d = draft(), at = posts().indexOf(n);
           if (at < 0) return goTodo(F.tasks.filter(function (t) { return t.id === n.task_id; })[0]);
           d.older = Math.max(d.older, Math.ceil((at + 1) / 20) * 20);
@@ -2995,7 +3025,7 @@
       });
       return out.length ? out : [el('p', { 'class': 'nl-form-lede', text: 'Nothing here has “' + typed.trim() + '” in it.' })];
     }
-    function leave(to) { draft().find = ''; form = ''; look = round = appt = null; tab = to; tell(''); draw(); }
+    function leave(to) { draft().find = ''; form = ''; look = round = appt = paid = null; tab = to; tell(''); draw(); }
     function goTodo(t) {
       open = t.id; only = ''; week = false;
       if (t.done_at) folds.done = true;
@@ -3041,7 +3071,7 @@
       return formOf([field(task ? 'Add a note' : 'Write a note for the family', t, task ? '' : 'Everyone on this page can read it.'), submit('Post the note'),
         task ? null : el('div', { 'class': 'nl-fam-btns nl-fam-kinds' }, [el('span', { text: 'Or start from:' })].concat(Object.keys(KINDS).map(function (k) {
           return button(KINDS[k][0], function () { tell(''); openForm('kind ' + k); }, 'nl-link-btn');
-        })))
+        })).concat(button('Something you paid for', function () { tell(''); openForm('paid'); }, 'nl-link-btn')))
       ], function (btn) {
         act('note', { body: t.value, task_id: task || null }, btn, function () { if (task) wipe('note to' + task); else d.note = ''; });
       }, task ? 'note to' + task : '');
@@ -3146,6 +3176,380 @@
             twoTap('Remove', 'Yes, remove it', function (b) { act('note', { id: n.id, remove: true }, b); })]) : null
         ]);
       })) : null;
+    }
+
+    // ---------- notes with a list of their own ----------
+    // Who checked in, where things are in the house and what was paid are ordinary notes in fixed lines, so anyone can
+    // read them without this page. The first line alone says which kind it is. None of them shows among the notes.
+    function apart(n) { return !!(checkOf(n) || houseOf(n) || paidOf(n)); }
+    // "Dec 28, 2026" as a day, or nothing when it isn't one.
+    function isoOf(words) {
+      var d = new Date(words + ' 12:00');
+      if (isNaN(d)) return '';
+      var iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      return day(iso, true) === words ? iso : '';
+    }
+    function who(n) { return n.member_id === F.me ? 'you' : n.author; }
+    function newest(a, b) { return a.day === b.day ? b.n.id - a.n.id : a.day < b.day ? 1 : -1; }
+    // Change is the writer's. Remove is also for the person who runs the page.
+    function ownButtons(n, name, first) {
+      var mine = n.member_id === F.me;
+      return el('div', { 'class': 'nl-fam-btns' }, [first, mine ? button('Change', function () { openForm(name + ' change ' + n.id); }, 'nl-link-btn') : null,
+        mine || F.starter ? twoTap('Remove', 'Yes, remove it', function (b) { act('note', { id: n.id, remove: true }, b); }) : null]);
+    }
+    // From a word that was found, to the note in its own list.
+    function goApart(n) {
+      var h = houseOf(n), p = paidOf(n);
+      leave(h ? 'people' : 'notes');
+      if (h) houses().forEach(function (g) { if (g.list.some(function (x, i) { return i && x.n === n; })) folds['house ' + g.key] = true; });
+      else if (p) paid = { family: F.id, year: p.day.slice(0, 4), more: 10 + paidIn(p.day.slice(0, 4)).map(function (x) { return x.n; }).indexOf(n) };
+      else { folds.checks = true; draft().checks = 20 + checks().map(function (c) { return c.n; }).indexOf(n); }
+      draw(); goTo('nl-fam-n' + n.id);
+    }
+
+    // ---------- who checked in ----------
+    // The day is the home's, as a visit's is. The page can't know who called and didn't say, so it only counts days.
+    var HOWS = [['called', 'Called'], ['stopped by', 'Stopped by'], ['video', 'Video'], ['texted', 'Texted']], WERE = 'How they were: ', TURN = 'Call them';
+    function checkOf(n) {
+      var l = n.body.split('\n'), m = !n.task_id && /^Checked in, ([A-Z][a-z]{2} \d{1,2}, \d{4}): (called|stopped by|video|texted)$/.exec(l[0]), iso = m && isoOf(m[1]);
+      return iso ? { n: n, day: iso, how: m[2], words: l.slice(1).join('\n').replace(WERE, '') } : null;
+    }
+    function checks() { return F.notes.map(checkOf).filter(Boolean).sort(newest); }
+    function checkBox() {
+      if (F.members.length < 2) return null;
+      if (form === 'check') return checkForm();
+      var c = checks()[0], n = c && (Date.parse(homeDay(0)) - Date.parse(c.day)) / 864e5;
+      return el('div', { 'class': 'nl-fam-idea nl-fam-check', 'data-at': 'check' }, [
+        c ? el('span', { 'class': 'nl-fam-t' }, [el('strong', { text: 'Last checked in: ' }), who(c.n) + ', ' + (n < 1 ? 'today' : n === 1 ? 'yesterday' : n + ' days ago') + '.'])
+          : el('span', { 'class': 'nl-fam-t', text: 'Talked to them, or stopped by? Say so here, and the others won’t wonder.' }),
+        button('I checked in', function () { tell(''); openForm('check'); })]);
+    }
+    function checkForm(c) {
+      var keep = c ? 'check change ' + c.n.id : 'check', from = homeDay(-7);
+      var how = select(HOWS, c ? c.how : 'called'), when = input({ type: 'date', required: true, min: c && c.day < from ? c.day : from, max: homeDay(0) }), words = area(c && c.words, 300, 2);
+      when.value = c ? c.day : homeDay(0);
+      return formOf([
+        el('h2', { 'class': 'nl-fam-h3', style: 'margin-top:0', text: 'I checked in' }),
+        field('How?', how), field('When?', when), field('How were they? (optional)', words),
+        el('p', { 'class': 'nl-start-note', text: 'Worried right now and can’t reach them? Call a neighbor, or 911 and ask for a well-being check.' }),
+        el('div', { 'class': 'nl-fam-btns' }, [submit('Save'), cancel(keep)])
+      ], function (btn) {
+        var body = 'Checked in, ' + day(when.value, true) + ': ' + how.value + (flat(words.value) ? '\n' + WERE + flat(words.value) : '');
+        act('note', { id: c ? c.n.id : undefined, body: body }, btn, function () { wipe(keep); form = ''; tell('Saved.'); });
+      }, keep);
+    }
+    // One closed row on the Notes tab.
+    function checkList() {
+      var all = checks(), d = draft(), some = all.slice(0, d.checks || 20), n = all.filter(function (c) { return c.day > homeDay(-30); }).length;
+      if (!all.length) return null;
+      return fold('Checked in: ' + (n ? many(n, 'time', 'times') : 'nobody') + ' in the last 30 days', 'checks', [
+        el('ul', { 'class': 'nl-fam-list' }, some.map(function (c) {
+          if (form === 'check change ' + c.n.id) return el('li', { 'data-at': 'n' + c.n.id }, [checkForm(c)]);
+          return el('li', { 'data-at': 'n' + c.n.id, id: 'nl-fam-n' + c.n.id, tabindex: '-1' }, [
+            el('span', { 'class': 'nl-fam-meta' }, [isNew('notes', c.n.id) ? 'New · ' : null, el('strong', { text: cap(who(c.n)) }), ' · ' + c.how + ' · ' + day(c.day)]),
+            c.words ? el('p', { 'class': 'nl-fam-text', text: c.words }) : null, ownButtons(c.n, 'check')]);
+        })),
+        some.length < all.length ? el('p', {}, [button('Show older ones', function () { d.checks = some.length + 20; draw(); goTo('nl-fam-n' + all[some.length].n.id); }, 'nl-link-btn')]) : null,
+        F.members.length < 2 ? null : form === 'turns' ? turnsForm() : el('p', { 'class': 'nl-fam-add' }, [button('Take turns calling', function () { openForm('turns'); }, 'nl-link-btn')])
+      ]);
+    }
+    // One to-do a week for each person ticked, each on a day of its own.
+    function turnsForm() {
+      var d = draft(), s = d.turns = d.turns || { on: {}, day: {} }, at = F.id, go = submit('');
+      function has(f, id) { return f.tasks.some(function (t) { return !t.done_at && t.title === TURN && t.every && t.owner_id === id; }); }
+      function picked() { return F.members.filter(function (m) { return s.on[m.id] && !has(F, m.id); }); }
+      function dayOf(m, i) { return s.day[m.id] || (s.day[m.id] = String([1, 4, 0, 2, 5, 3, 6][i % 7])); }
+      function count() { var n = picked().length; go.disabled = !n; go.textContent = n ? 'Add ' + many(n, 'to-do', 'to-dos') : 'Add'; }
+      var rows = [];
+      F.members.forEach(function (m, i) {
+        var name = m.id === F.me ? 'Me' : m.name;
+        if (has(F, m.id)) return rows.push(el('p', { 'class': 'nl-fam-meta', text: name + ': on the list already' }));
+        var which = select([0, 1, 2, 3, 4, 5, 6].map(function (n) { return [String(n), new Date(2026, 1, 1 + n).toLocaleDateString('en-US', { weekday: 'long' })]; }), dayOf(m, i));
+        var under = el('div', { 'class': 'nl-fam-under' }, [field('Which day?', which)]), b = el('input', { type: 'checkbox', on: { change: function () { s.on[m.id] = b.checked; under.hidden = !b.checked; count(); } } });
+        b.checked = !!s.on[m.id]; under.hidden = !b.checked;
+        which.addEventListener('change', function () { s.day[m.id] = which.value; });
+        rows.push(el('label', { 'class': 'nl-check' }, [b, el('span', { text: name })]), under);
+      });
+      count();
+      return formOf([
+        el('fieldset', { 'class': 'nl-ch-asks' }, [el('legend', { 'class': 'nl-label', text: 'Who takes a day?' })].concat(rows)),
+        el('p', { 'class': 'nl-start-note', text: 'Each of them can get the usual reminder email, if they turned it on.' }),
+        el('div', { 'class': 'nl-fam-btns' }, [go, button('Cancel', function () { delete d.turns; form = ''; draw(); }, 'nl-link-btn')])
+      ], function () {
+        if (demo) return act('task');
+        var list = picked(), days = list.map(function (m) { return s.day[m.id]; });
+        if (days.some(function (x, i) { return days.indexOf(x) < i; })) return tell('Two people have the same day. Pick another for one of them.', true);
+        go.disabled = true; tell('');
+        sendAll(at, list.map(function (m, i) {
+          var n = 0; while (new Date(ahead(n) + 'T12:00:00').getDay() !== Number(days[i])) n++;
+          return ['task', { title: TURN, detail: '', phase: 'now', due: ahead(n), repeat: 'week', owner_id: String(m.id) }];
+        })).then(function (sent) {
+          if (sent.signed_out) return signIn(sent.error);
+          function good(r) { delete d.turns; form = ''; show(r); tell('Added ' + many(list.length, 'to-do', 'to-dos') + ', one a week for each.'); }
+          if (!sent.error) return good(sent.last);
+          // An answer can be lost after its to-do was saved, so the page is read again before anything is said.
+          return call('me?family=' + at).catch(function () { return {}; }).then(function (now) {
+            if (now.signed_out) return signIn(now.error);
+            var r = now.families ? now : sent.last;
+            if (r && list.every(function (m) { return has(r.family, m.id); })) return good(r);
+            if (r) show(r); else draw();
+            tell(sent.error, true);
+          });
+        });
+      });
+    }
+
+    // ---------- around the house ----------
+    var HOUSE = ['Water shutoff', 'Breaker box', 'Gas shutoff', 'Heat: the switch and who services it', 'Spare key', 'Smoke and carbon monoxide alarms', 'Wifi', 'Trash and recycling day', 'Important papers'];
+    var HOUSE_HELP = { 'Spare key': 'Who has one. Not where one is hidden. ', Wifi: 'Where the password is written down. Not the password. ' };
+    function houseOf(n) {
+      var l = n.body.split('\n'), m = !n.task_id && /^Around the house: (.*\S)$/.exec(l[0]), words = l.slice(1).join('\n').trim();
+      return m && words ? { n: n, what: m[1], words: words } : null;
+    }
+    // One for each thing, in the order of the form, its newest first: { key, what, list }.
+    function houses() {
+      var out = [];
+      F.notes.map(houseOf).filter(Boolean).sort(function (a, b) { return b.n.id - a.n.id; }).forEach(function (h) {
+        var key = h.what.toLowerCase(), g = out.filter(function (x) { return x.key === key; })[0], fixed = HOUSE.filter(function (x) { return x.toLowerCase() === key; })[0];
+        if (g) g.list.push(h); else out.push({ key: key, what: fixed || h.what, at: fixed ? HOUSE.indexOf(fixed) : HOUSE.length, list: [h] });
+      });
+      return out.sort(function (a, b) { return a.at - b.at || (a.key < b.key ? -1 : 1); });
+    }
+    function houseBox() {
+      var all = houses(), d = draft();
+      function item(g, h, old) {
+        if (form === 'house change ' + h.n.id) return el('li', { 'data-at': 'n' + h.n.id }, [houseForm(h)]);
+        return el('li', { 'data-at': 'n' + h.n.id, id: 'nl-fam-n' + h.n.id, tabindex: '-1' }, [
+          old ? null : el('strong', { text: g.what }),
+          el('span', { 'class': 'nl-fam-meta', text: (isNew('notes', h.n.id) ? 'New · ' : '') + cap(who(h.n)) + ' · ' + day(h.n.created_at) }),
+          el('p', { 'class': 'nl-fam-text', text: h.words }),
+          ownButtons(h.n, 'house', old || h.n.member_id === F.me ? null : button('Write a newer one', function () {
+            wipe('house'); d.house = { what: g.what, words: h.words }; tell(''); openForm('house');
+          }, 'nl-link-btn')),
+          !old && g.list.length > 1 ? fold('Before that (' + (g.list.length - 1) + ')', 'house ' + g.key, [el('ul', { 'class': 'nl-fam-list' }, g.list.slice(1).map(function (x) { return item(g, x, true); }))]) : null]);
+      }
+      return [el('h2', { 'class': 'nl-fam-h', text: 'Around the house' }),
+        all.length ? el('ul', { 'class': 'nl-fam-list' }, all.map(function (g) { return item(g, g.list[0]); }))
+          : el('p', { 'class': 'nl-start-note', style: 'margin-bottom:var(--nl-space-m)', text: 'The water shutoff, the breaker box, the spare key. Write it once, and whoever is there can find it.' }),
+        form === 'house' ? houseForm() : el('p', { 'class': 'nl-fam-add' }, [button('Write down where something is', function () { if (d.house) wipe('house'); delete d.house; tell(''); openForm('house'); }, 'nl-link-btn')])];
+    }
+    function houseForm(h) {
+      var d = draft(), keep = h ? 'house change ' + h.n.id : 'house', from = h || d.house || { what: HOUSE[0], words: '' };
+      var fixed = HOUSE.filter(function (x) { return x.toLowerCase() === from.what.toLowerCase(); })[0];
+      var what = select(HOUSE.map(function (x) { return [x, x]; }).concat([['', 'Something else']]), fixed || ''), name = input({ type: 'text', maxlength: 60 }), words = area(from.words, 400, 3);
+      name.value = fixed ? '' : from.what; words.required = true;
+      var named = field('What is it called?', name), gas = el('p', { 'class': 'nl-start-note', style: 'margin-bottom:var(--nl-space-m)' }, [el('strong', { text: 'Smell gas? Get out, then call 911. Don’t look for the shutoff.' })]);
+      var box = field('Where, or how?', words, ' '), help = box.querySelector('.nl-field-help');
+      function choose() {
+        named.hidden = !!what.value; name.required = !what.value; gas.hidden = what.value !== 'Gas shutoff';
+        help.textContent = (HOUSE_HELP[what.value] || '') + 'No door codes, alarm codes or passwords. Everyone on this page can read it.';
+      }
+      what.addEventListener('change', choose);
+      var f = formOf([
+        el('h3', { 'class': 'nl-fam-h3', style: 'margin-top:0', text: 'Write down where something is' }),
+        field('What is it?', what), named, gas, box,
+        el('div', { 'class': 'nl-fam-btns' }, [submit('Save it'), button('Cancel', function () { wipe(keep); if (!h) delete d.house; form = ''; draw(); }, 'nl-link-btn')])
+      ], function (btn) {
+        if (!demo && !(what.value || name.value.trim()) || !demo && !words.value.trim()) return tell('Write something first.', true);
+        act('note', { id: h ? h.n.id : undefined, body: 'Around the house: ' + (what.value || oneLine(name.value)) + '\n' + flat(words.value) }, btn, function () { wipe(keep); if (!h) delete d.house; form = ''; tell('Saved.'); });
+      }, keep);
+      choose();
+      return f;
+    }
+
+    // ---------- what was paid ----------
+    // The page adds up what was typed and takes no side. Amounts are counted in cents, so nothing is lost to rounding.
+    var OWN = 'Their own money', PAY = 'To pay back: ';
+    function money(cents) { return '$' + Math.floor(cents / 100).toLocaleString('en-US') + '.' + ('0' + cents % 100).slice(-2); }
+    // What was typed, in cents, or 0. A comma counts only between thousands.
+    function centsOf(x) {
+      var m = /^\$?\s*(\d{1,7}|\d{1,3}(?:,\d{3}){1,2})(?:\.(\d{1,2}))?$/.exec(x.trim());
+      return m ? Number(m[1].replace(/,/g, '')) * 100 + Number(((m[2] || '') + '00').slice(0, 2)) : 0;
+    }
+    function paidOf(n) {
+      var l = n.body.split('\n'), m = !n.task_id && /^Paid (\$[\d,]+\.\d\d), ([A-Z][a-z]{2} \d{1,2}, \d{4})$/.exec(l[0]), iso = m && isoOf(m[2]), cents = iso ? centsOf(m[1]) : 0;
+      function line(word) { var x = l.filter(function (y, i) { return i && y.indexOf(word) === 0; })[0]; return x ? x.slice(word.length) : ''; }
+      return cents ? { n: n, day: iso, cents: cents, what: line('For: '), by: line('By: ') || n.author, back: line(PAY) } : null;
+    }
+    function paidAll() { return F.notes.map(paidOf).filter(Boolean).sort(newest); }
+    function paidIn(year) { return paidAll().filter(function (x) { return x.day.slice(0, 4) === year; }); }
+    function sum(list) { return list.reduce(function (n, x) { return n + x.cents; }, 0); }
+    // The people on the page in the order they joined. Two with one name are told apart: "Ana (2)".
+    function payers() {
+      var seen = {};
+      return F.members.slice().sort(function (a, b) { return a.id - b.id; }).map(function (m) {
+        var n = seen[m.name] = (seen[m.name] || 0) + 1;
+        return { id: m.id, name: n > 1 ? m.name + ' (' + n + ')' : m.name };
+      });
+    }
+    function paidRow() {
+      return paidAll().length ? el('p', { 'class': 'nl-fam-add' }, [button('What was paid: ' + money(sum(paidIn(today().slice(0, 4)))) + ' this year', function () {
+        paid = { family: F.id, year: '', more: 10 }; form = ''; tell(''); draw(); goTo('nl-fam-paid');
+      }, 'nl-link-btn')]) : null;
+    }
+    function paidForm(x) {
+      var d = draft(), ticks = d.ticks = d.ticks || {}, keep = x ? 'paid change ' + x.n.id : 'paid', all = payers();
+      var list = all.filter(function (p) { return p.id === F.me; }).concat(all.filter(function (p) { return p.id !== F.me; })).map(function (p) { return [p.name, p.id === F.me ? 'Me' : p.name]; }).concat([[OWN, OWN]]);
+      if (x && !list.some(function (o) { return o[0] === x.by; })) list.unshift([x.by, x.by]); // the name as it was that day
+      var what = input({ type: 'text', maxlength: 200, autocomplete: 'off' }), much = input({ type: 'text', inputmode: 'decimal', maxlength: 20, autocomplete: 'off' }), when = input({ type: 'date' }), by = select(list, x ? x.by : list[0][0]);
+      what.value = x ? x.what : ''; much.value = x ? money(x.cents) : ''; when.value = x ? x.day : today();
+      much.addEventListener('change', function () { var c = centsOf(much.value); if (c) much.value = money(c); });
+      var back = el('input', { type: 'checkbox', on: { change: function () { ticks[keep] = back.checked; } } });
+      back.checked = keep in ticks ? ticks[keep] : !!x && x.back === 'yes';
+      function out() { delete ticks[keep]; wipe(keep); form = ''; }
+      function stop(text, box) { tell(text, true); box.focus(); }
+      return formOf([
+        el('h2', { 'class': 'nl-fam-h3', style: 'margin-top:0', text: 'Something you paid for' }),
+        field('What was it for?', what), field('How much?', much, 'In dollars, like 43.20'), field('Which day?', when), field('Who paid?', by),
+        el('label', { 'class': 'nl-check' }, [back, el('span', { text: 'I’d like to be paid back' })]),
+        el('p', { 'class': 'nl-start-note', text: 'No card or account numbers. Keep the receipt.' }),
+        el('div', { 'class': 'nl-fam-btns' }, [submit('Save it'), button('Cancel', function () { out(); draw(); }, 'nl-link-btn')])
+      ], function (btn) {
+        if (demo) return act('note');
+        var cents = centsOf(much.value);
+        if (!what.value.trim()) return stop('Say what it was for.', what);
+        if (!cents) return stop('Type it as a number, like 43.20', much);
+        if (!when.value || when.value > today()) return stop('Pick today or a day before.', when);
+        var pay = back.checked ? 'yes' : x && x.back === 'done' ? 'done' : '';
+        act('note', { id: x ? x.n.id : undefined, body: 'Paid ' + money(cents) + ', ' + day(when.value, true) + '\nFor: ' + oneLine(what.value) + '\nBy: ' + by.value + (pay ? '\n' + PAY + pay : '') }, btn, function () {
+          out(); if (paid) paid.year = when.value.slice(0, 4); tell('Saved: ' + money(cents) + '.');
+        });
+      }, keep);
+    }
+    // What each one paid, in the order they joined, then names that are gone, then the parent's own money.
+    function paidTotals(list) {
+      var names = payers().map(function (p) { return p.name; });
+      list.forEach(function (x) { if (names.indexOf(x.by) < 0 && x.by !== OWN) names.push(x.by); });
+      return names.concat(OWN).map(function (name) {
+        var own = list.filter(function (x) { return x.by === name; });
+        return { name: name, all: sum(own), owed: sum(own.filter(function (x) { return x.back === 'yes'; })), n: own.length };
+      }).filter(function (t) { return t.n; });
+    }
+    function owedWords(totals) {
+      return and(totals.filter(function (t) { return t.owed; }).map(function (t) { return money(t.owed) + ' to ' + (t.name === OWN ? lower(OWN) : t.name); }));
+    }
+    function paidScreen() {
+      var now = today().slice(0, 4), years = [now], m = /^paid change (\d+)$/.exec(form), x = m && paidAll().filter(function (e) { return e.n.id === Number(m[1]); })[0];
+      if (m && !x) { wipe(form); form = ''; } // it was removed by someone else
+      if (x) paid.year = x.day.slice(0, 4);
+      paidAll().forEach(function (e) { var y = e.day.slice(0, 4); if (years.indexOf(y) < 0) years.push(y); });
+      years.sort().reverse();
+      if (years.indexOf(paid.year) < 0) paid.year = now;
+      var year = select(years.map(function (y) { return [y, y]; }), paid.year), list = paidIn(paid.year), totals = paidTotals(list), owed = owedWords(totals), some = list.slice(0, paid.more);
+      if (x) some = list.slice(0, Math.max(paid.more, list.indexOf(list.filter(function (e) { return e.n === x.n; })[0]) + 1));
+      year.addEventListener('change', function () { paid.year = year.value; paid.more = 10; draw(); });
+      function a(href, text) { return el('p', { style: 'margin-bottom:var(--nl-space-s)' }, [el('a', { href: href, target: '_blank', rel: 'noopener', text: text })]); }
+      return [
+        el('h2', { 'class': 'nl-fam-h', id: 'nl-fam-paid', tabindex: '-1', style: 'margin-top:0', text: 'What was paid' }), field('Which year?', year),
+        totals.length ? el('ul', { 'class': 'nl-fam-list' }, totals.map(function (t) { return el('li', {}, [el('strong', { text: t.name + ': ' }), money(t.all)]); }))
+          : el('p', { 'class': 'nl-form-lede', text: 'Nothing written down for ' + paid.year + '.' }),
+        owed ? el('p', {}, [el('strong', { text: 'Still to pay back: ' }), owed]) : null,
+        el('p', { 'class': 'nl-start-note', style: 'margin-bottom:var(--nl-space-m)', text: 'This adds up what was typed. It isn’t a bill, and it doesn’t say who owes what.' }),
+        a('/guides/sharing-care-with-siblings/', 'Sharing the costs with brothers and sisters'), a('/guides/family-caregiver-agreement/', 'A written agreement, before a parent pays you'),
+        some.length ? el('h2', { 'class': 'nl-fam-h', text: 'Each one' }) : null,
+        some.length ? el('ul', { 'class': 'nl-fam-list' }, some.map(function (e) {
+          if (x && e.n === x.n) return el('li', { 'data-at': 'n' + e.n.id }, [paidForm(e)]);
+          return el('li', { 'data-at': 'n' + e.n.id, id: 'nl-fam-n' + e.n.id, tabindex: '-1' }, [
+            el('strong', { 'class': 'nl-fam-t', text: money(e.cents) + (e.what ? ', ' + e.what : '') }),
+            el('span', { 'class': 'nl-fam-meta', text: [isNew('notes', e.n.id) ? 'New' : '', e.by, day(e.day), e.back === 'yes' ? 'to pay back' : e.back === 'done' ? 'paid back' : '', e.n.author !== e.by.replace(/ \(\d+\)$/, '') ? 'written by ' + who(e.n) : ''].filter(Boolean).join(' · ') }),
+            ownButtons(e.n, 'paid', e.back === 'yes' && e.n.member_id === F.me ? button('Paid back', function (ev) {
+              act('note', { id: e.n.id, body: e.n.body.replace('\n' + PAY + 'yes', '\n' + PAY + 'done') }, ev.target);
+            }, 'nl-link-btn') : null)]);
+        })) : null,
+        some.length < list.length ? el('p', {}, [button('Show more', function () { var at = some.length; paid.more = at + 10; draw(); goTo('nl-fam-n' + list[at].n.id); }, 'nl-btn nl-btn-ghost')]) : null,
+        form === 'paid' ? paidForm() : el('p', { 'class': 'nl-fam-add' }, [button('Add something you paid for', function () { tell(''); openForm('paid'); }, 'nl-btn nl-btn-primary')]),
+        el('div', { 'class': 'nl-fam-btns' }, [
+          demo || !list.length ? null : button('Print the list', function () { tell(''); paidSheet(paid.year, list, totals, owed); window.print(); }, 'nl-link-btn'),
+          demo || !list.length ? null : button('Save it as a file', function () { tell(''); giveFile(paidFile(list), 'what-was-paid-' + paid.year + '.csv', 'text/csv'); }, 'nl-link-btn'),
+          button('Back to the notes', function () { paid = null; form = ''; tell(''); draw(); scrollTo(0, 0); }, 'nl-link-btn')])
+      ];
+    }
+    function backWords(x) { return x.back === 'yes' ? 'to pay back' : x.back === 'done' ? 'paid back' : ''; }
+    function paidSheet(year, list, totals, owed) {
+      noSheet();
+      function table(rows, head) {
+        return el('table', { 'class': 'is-paid' }, [head ? el('thead', {}, [el('tr', {}, head.map(function (c) { return el('th', { scope: 'col', text: c }); }))]) : null, el('tbody', {}, rows.map(function (r) { return el('tr', {}, r.map(function (c) { return el('td', { text: c || ' ' }); })); }))]);
+      }
+      [el('h1', { text: F.title }), el('p', { text: 'What was paid in ' + year + '. Printed ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + ', by ' + member(F.me).name + '.' }),
+        el('h2', { text: 'What each one paid' })]
+        .concat(totals.map(function (t) { return el('p', {}, [el('strong', { text: t.name + ': ' }), money(t.all)]); }), owed ? el('p', {}, [el('strong', { text: 'Still to pay back: ' }), owed]) : null,
+          el('p', { text: 'This adds up what was typed. It isn’t a bill, and it doesn’t say who owes what.' }), el('h2', { text: 'Each one' }),
+          table(list.slice().reverse().map(function (x) { return [day(x.day, true), x.what, x.by, money(x.cents), backWords(x)]; }), ['Day', 'What for', 'Who paid', 'Amount', 'Paid back']))
+        .forEach(function (x) { if (x) paper.appendChild(x); });
+      document.body.classList.add('nl-fam-paper');
+    }
+    // For a spreadsheet. Words that start like a sum get a mark in front, so they are read as words.
+    function paidFile(list) {
+      function cell(x) { return '"' + String(x).replace(/^[=+\-@\t]/, "'$&").replace(/"/g, '""') + '"'; }
+      return '\ufeff' + [['Day', 'What for', 'Who paid', 'Amount', 'Paid back']].concat(list.slice().reverse().map(function (x) {
+        return [x.day, x.what, x.by, (x.cents / 100).toFixed(2), x.back === 'yes' ? 'not yet' : x.back === 'done' ? 'yes' : ''];
+      })).map(function (r) { return r.map(cell).join(','); }).join('\r\n') + '\r\n';
+    }
+
+    // ---------- an update to send ----------
+    // Lines from two weeks of the page, for someone who isn't on it. What goes is what is in the box, from the person's
+    // own phone: nothing is sent to us and no note is written.
+    var HEADS = Object.keys(KINDS).map(function (k) { return KINDS[k][1]; }).concat(MEETS.map(function (m) { return m[2]; }));
+    // The first line with real words. A ready-made note opens with a heading, which goes in front of the line after it.
+    function gist(n) {
+      var l = n.body.split('\n').map(oneLine).filter(Boolean), head = l[0] && HEADS.some(function (h) { return l[0].indexOf(h) === 0 && /^(, [A-Z][a-z]{2} \d{1,2}(, \d{4})?)?(, part \d+)?$/.test(l[0].slice(h.length)); });
+      if (!l.length || head && !l[1]) return '';
+      var words = head ? l[0] + ': ' + l[1] : l[0], short = cut(words, 120);
+      return short.length < words.length ? short + '...' : short;
+    }
+    function stopped(x) { return /[.?!]$/.test(x) ? x : x + '.'; }
+    // [what it's called, its lines]. A line: { key, says, by }. Who has a to-do and who comes are left out.
+    function updateGroups() {
+      var soon = ahead(14), done = F.tasks.filter(function (t) { return t.done_at && t.done_at.slice(0, 10) >= ahead(-14); }).sort(function (a, b) { return a.done_at < b.done_at ? 1 : -1; });
+      var next = todos().filter(function (t) { return t.due && t.due >= today() && t.due <= soon; }).map(function (t) { return { key: 't' + t.id, day: t.due, says: day(t.due) + ': ' + stopped(t.title) }; });
+      for (var i = 0; i < 15; i++) visitsOn(homeDay(i)).forEach(function (x) {
+        var at = visitTimes(x.v);
+        if (!x.off) next.push({ key: 'v' + x.v.id + ' ' + x.day, day: x.day, says: weekday(x.day) + ', ' + day(x.day) + ': someone is there' + (at ? ', ' + at : '') + '.' });
+      });
+      var notes = posts().filter(function (n) { return n.created_at.slice(0, 10) >= ahead(-14) && !priceOf(n) && !choiceOf(n) && !tripOf(n) && gist(n); });
+      return [['Done', done.map(function (t) { return { key: 'd' + t.id, says: 'Done: ' + stopped(t.title) }; })],
+        ['Coming up', next.sort(function (a, b) { return a.day < b.day ? -1 : a.day > b.day ? 1 : 0; })],
+        ['Notes', notes.map(function (n) { return { key: 'n' + n.id, says: stopped(gist(n)), by: n.member_id === F.me ? '' : n.author }; })]].filter(function (g) { return g[1].length; });
+    }
+    function updateForm() {
+      var d = draft(), s = d.update = d.update || { start: '', text: '', on: {}, okay: {}, asking: '', more: {} }, groups = updateGroups();
+      var first = input({ type: 'text', maxlength: 300, autocomplete: 'off' }), box = area(s.text, 4000, 6);
+      first.value = s.start;
+      box.addEventListener('input', function () { s.text = box.value; });
+      // The box is the person's: a tick adds its line at the end or takes that line out, and leaves the rest as it was typed.
+      function lines(x) { s.text = box.value = x.filter(Boolean).join('\n'); }
+      function take(says) { var l = s.text.split('\n'), i = l.indexOf(says); if (i > -1) l.splice(i, 1); return l; }
+      first.addEventListener('input', function () { var l = s.start && s.text.split('\n')[0] === s.start ? take(s.start) : s.text.split('\n'); s.start = first.value; lines([s.start].concat(l)); });
+      function put(x, on) { s.on[x.key] = on; lines(on ? s.text.split('\n').concat(x.says) : take(x.says)); }
+      function row(x) {
+        var b = el('input', { type: 'checkbox', on: { change: function () {
+          if (b.checked && x.by && !s.okay[x.by]) { s.asking = x.key; draw(); var y = app.querySelector('.nl-fam-okay button'); if (y) y.focus(); return; }
+          put(x, b.checked);
+        } } });
+        b.checked = !!s.on[x.key];
+        return [el('label', { 'class': 'nl-check' }, [b, el('span', { 'class': 'nl-fam-t' }, [x.says, x.by ? el('span', { 'class': 'nl-fam-meta', text: x.by + ' wrote this' }) : null])]),
+          s.asking !== x.key ? null : el('div', { 'class': 'nl-fam-under nl-fam-okay', role: 'group', 'aria-label': 'Okay with ' + x.by + '?' }, [
+            el('p', { 'class': 'nl-start-note', text: x.by + ' wrote this for the family. Okay with ' + x.by + '?' }),
+            el('div', { 'class': 'nl-fam-btns' }, [button('Yes, it’s okay', function () { s.asking = ''; s.okay[x.by] = true; put(x, true); draw(); }), button('No, leave it out', function () { s.asking = ''; draw(); }, 'nl-link-btn')])])];
+      }
+      var send = submit('Send it'), shut = button(s.sent ? 'Done' : 'Cancel', function () { delete d.update; form = ''; tell(''); draw(); }, 'nl-link-btn');
+      return [formOf([
+        el('h2', { 'class': 'nl-fam-h3', style: 'margin-top:0', text: 'Send an update to someone' }),
+        el('p', { 'class': 'nl-start-note', style: 'margin-bottom:var(--nl-space-m)', text: 'Pick what goes in. We send nothing and keep nothing: it goes from your own phone.' }),
+        field('Start with a line of your own (optional)', first)
+      ].concat(groups.map(function (g) {
+        var some = s.more[g[0]] ? g[1] : g[1].slice(0, 10), rows = [];
+        some.forEach(function (x) { rows = rows.concat(row(x)); });
+        return el('fieldset', { 'class': 'nl-ch-asks' }, [el('legend', { 'class': 'nl-label', text: g[0] })].concat(rows, some.length < g[1].length ? button('Show more', function () { s.more[g[0]] = true; draw(); }, 'nl-link-btn') : null));
+      }), groups.length ? null : el('p', { 'class': 'nl-form-lede', text: 'Nothing on this page from the last two weeks, or for the next two.' }),
+        field('What goes in the message', box, 'You can change it. What is in this box is what goes.'),
+        el('div', { 'class': 'nl-fam-btns' }, [el('div', {}, [send]), shut])
+      ), function () {
+        if (!s.text.trim()) { tell('Pick something, or write it in the box.', true); return box.focus(); }
+        s.sent = s.text; shut.textContent = 'Done';
+        handOver(s.text, send, 'Copied. Paste it in a message.');
+        keepNow();
+      })];
     }
 
     // ---------- family ----------
@@ -3312,17 +3716,21 @@
       return html;
     }
     function saveCopy() {
-      var name = (F.title.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'family-page') + '-' + today() + '.html';
-      var saved = 'Saved. Anyone who has the file can read it, so keep it somewhere private.', html = copyOf(), file;
+      giveFile(copyOf(), today() + '.html', 'text/html');
+    }
+    // A file made here, named after the page.
+    function giveFile(words, end, type) {
+      var name = (F.title.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'family-page') + '-' + end;
+      var saved = 'Saved. Anyone who has the file can read it, so keep it somewhere private.', file;
       function down() {
-        var a = el('a', { href: URL.createObjectURL(new Blob([html], { type: 'text/html' })), download: name });
+        var a = el('a', { href: URL.createObjectURL(new Blob([words], { type: type })), download: name });
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
         tell(saved);
       }
       tell('');
       // On an iPhone the share menu is where "Save to Files" is.
-      try { file = IPHONE && new File([html], name, { type: 'text/html' }); } catch (e) {}
+      try { file = IPHONE && new File([words], name, { type: type }); } catch (e) {}
       if (!file || !navigator.canShare || !navigator.canShare({ files: [file] })) return down();
       navigator.share({ files: [file] }).then(function () { tell(saved); }, function (e) { if (!e || e.name !== 'AbortError') down(); });
     }
