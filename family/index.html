@@ -1257,7 +1257,7 @@
       document.body.classList.add('nl-fam-paper');
     }
 
-    // ---------- a doctor's visit ----------
+    // ---------- a doctor's visit, or another meeting ----------
     // The visit is a to-do, known by its link, and what to ask is the notes on it: so the date, the reminder, the
     // calendar and who can read it are the ones every to-do has. Afterwards it all goes in one note of its own.
     // appt: { family, id, step }, step 'ready' or 'in'. What is typed at the visit is in draft().room, by to-do.
@@ -1269,8 +1269,28 @@
       ['Eating and sleeping', ['Is the weight change something to look into?', 'What can we try for the trouble sleeping?']],
       ['Before you leave', ['What should make us call you, and what should make us call 911?', 'Who do we call after hours?', 'What happens next, and when do you want to see us again?']]
     ];
-    function isAppt(t) { return t.href === '/family/#doctor'; }
-    function doctorOf(t) { return t.title.replace(/^Doctor’s visit: /, ''); }
+    // The other kinds of meeting work the same way, under a link of their own. The kind is the first words of the title:
+    // [key, in the list, first words, "get ready for", the box for who, its help, what to ask].
+    var MEETS = [
+      ['plan', 'A care plan meeting at a nursing home or rehab', 'Care plan meeting', 'a care plan meeting', 'Where?', 'The name of the place.',
+        ['What needs help today that didn’t before?', 'What are you working on, and how will we know it’s working?', 'What has to be true before going home?', 'Which medicines changed, and why?', 'Who do we call between meetings?']],
+      ['leaving', 'Leaving the hospital: the discharge team', 'Discharge meeting', 'the discharge meeting', 'Which hospital?', '',
+        ['Who do we call tonight if something goes wrong?', 'Which medicines are new, changed or stopped?', 'Who orders the equipment, and will it be there first?', 'Who is coming to the house, and on what day?', 'Which kinds of help need one of us in the house?']],
+      ['assess', 'A home care assessment', 'Home care assessment', 'a home care assessment', 'Who is coming?', 'A name or an agency.',
+        ['What will you ask, and can I be there?', 'Should we tell you about the bad days too?', 'Which services could start, and when?', 'What would it cost each month?', 'Who do we call if things change?']],
+      ['lawyer', 'A lawyer', 'Lawyer', 'a meeting with a lawyer', 'Who are you seeing?', 'A name or an office.',
+        ['What do you charge for this, and what does that include?', 'Which papers should be signed now, while that’s still possible?', 'What happens to the house?', 'Is there anything we should stop doing with the money until we talk again?', 'What do you need from us, and by when?']]
+    ];
+    var MEETING = '/family/#meeting';
+    function isDoctor(t) { return t.href === '/family/#doctor'; }
+    function isAppt(t) { return isDoctor(t) || t.href === MEETING; }
+    // Its row in MEETS. None for a doctor, or when someone changed the title: then it opens without questions to pick from.
+    function meetOf(t) { return isDoctor(t) ? null : MEETS.filter(function (m) { return t.title.indexOf(m[2] + ': ') === 0; })[0] || null; }
+    function kindOf(t) { var m = meetOf(t); return isDoctor(t) ? SEEN : m ? m[2] : 'Meeting'; }
+    function visitOr(t) { return isDoctor(t) ? 'visit' : 'meeting'; }
+    function doctorOf(t) { var k = kindOf(t) + ': '; return t.title.indexOf(k) === 0 ? t.title.slice(k.length) : t.title; }
+    // Is it the note of a meeting of this kind?
+    function noteOf(kind, n) { return !n.task_id && (kind === SEEN ? n.body.indexOf(SEEN) === 0 : n.body.indexOf(kind) === 0 && /^(, [A-Z][a-z]{2} \d{1,2}(, \d{4})?)?(, part \d+)?$/.test(n.body.split('\n')[0].slice(kind.length))); }
     function asksOf(t) { return F.notes.filter(function (n) { return n.task_id === t.id; }).sort(function (a, b) { return a.id - b.id; }); }
     // The notes without the questions, which are read on their visit.
     function posts() { return F.notes.filter(function (n) { return !n.task_id || !F.tasks.some(function (t) { return t.id === n.task_id && isAppt(t); }); }); }
@@ -1291,7 +1311,7 @@
       var t = todos().filter(function (t) { return isAppt(t) && t.due && t.due >= ahead(-3) && t.due <= ahead(7); }).sort(byDate)[0];
       if (!t) return null;
       var n = asksOf(t).length, past = t.due < today();
-      return el('section', { 'class': 'nl-start-carried nl-fam-note', 'aria-label': SEEN }, [
+      return el('section', { 'class': 'nl-start-carried nl-fam-note', 'aria-label': kindOf(t) }, [
         el('p', { text: past ? doctorOf(t) + ' was ' + weekday(t.due) + ', ' + day(t.due) + '. What did they say?'
           : doctorOf(t) + ' is ' + apptDay(t.due) + '. ' + (n ? many(n, 'question', 'questions') + ' to ask so far.' : 'What should we ask?') }),
         el('div', { 'class': 'nl-fam-btns' }, [button(past ? 'Write down what they said' : 'Get ready for it', function () { apptGo(t, past ? 'in' : 'ready'); }, 'nl-btn nl-btn-primary')])
@@ -1302,65 +1322,80 @@
       var who = select(doctors.map(function (p) { return [p.name, p.name]; }).concat([['', 'Someone else']]), doctors.length ? doctors[0].name : '');
       var name = input({ type: 'text', maxlength: 100 }), named = field(doctors.length ? 'Their name' : 'Who are you seeing?', name, 'A name or an office, like “Dr. Lee” or “the eye doctor”.');
       var due = input({ type: 'date' }), at = input({ type: 'time' }), owner = select(owners(), ''), why = input({ type: 'text', maxlength: 300 });
-      function choose() { named.hidden = !!who.value; name.required = !who.value; }
-      who.addEventListener('change', choose);
+      var kind = select([['', 'A doctor’s visit']].concat(MEETS.map(function (m) { return [m[0], m[1]]; })), ''), whoBox = field('Who are you seeing?', who), going = field('Who is going along?', owner);
+      var label = named.querySelector('label'), help = named.querySelector('.nl-field-help'), was = [label.textContent, help.textContent], head = el('h2', { 'class': 'nl-fam-h3', style: 'margin-top:0' });
+      function meet() { return MEETS.filter(function (m) { return m[0] === kind.value; })[0]; }
+      function choose() {
+        var m = meet();
+        whoBox.hidden = !!m;
+        named.hidden = !m && !!who.value; name.required = !named.hidden;
+        head.textContent = 'Get ready for ' + (m ? m[3] : 'a doctor’s visit');
+        label.textContent = m ? m[4] : was[0]; help.textContent = m ? m[5] : was[1]; help.hidden = !help.textContent;
+        going.querySelector('label').textContent = kind.value === 'assess' ? 'Who will be there?' : 'Who is going along?';
+      }
+      [who, kind].forEach(function (b) { b.addEventListener('change', choose); });
       var f = formOf([
-        el('h2', { 'class': 'nl-fam-h3', style: 'margin-top:0', text: 'Get ready for a doctor’s visit' }),
+        head,
         el('p', { 'class': 'nl-start-note', style: 'margin-bottom:var(--nl-space-m)', text: 'Everyone on this page can add a question. Bring the list, write down the answers there, and the family gets one note.' }),
-        doctors.length ? field('Who are you seeing?', who) : null, named,
+        field('What kind?', kind), doctors.length ? whoBox : null, named,
         el('div', { 'class': 'nl-field-row' }, [field('What day?', due), field('What time? (optional)', at)]),
-        field('Who is going along?', owner), field('What is it for? (optional)', why),
+        going, field('What is it for? (optional)', why),
         el('div', { 'class': 'nl-fam-btns' }, [submit('Start the list'), cancel('doctor')])
       ], function (btn) {
-        var title = SEEN + ': ' + (who.value || oneLine(name.value)), id = 0;
-        act('task', { title: title, detail: [at.value ? 'At ' + clock(at.value) + '.' : '', why.value.trim()].filter(Boolean).join(' '), href: '/family/#doctor', phase: 'now', due: due.value, owner_id: owner.value }, btn, function (r) {
+        var m = meet(), title = (m ? m[2] : SEEN) + ': ' + (!m && who.value || oneLine(name.value)), href = m ? MEETING : '/family/#doctor', id = 0;
+        act('task', { title: title, detail: [at.value ? 'At ' + clock(at.value) + '.' : '', why.value.trim()].filter(Boolean).join(' '), href: href, phase: 'now', due: due.value, owner_id: owner.value }, btn, function (r) {
           wipe('doctor'); form = ''; only = '';
-          r.family.tasks.forEach(function (t) { if (isAppt(t) && t.title === title && t.id > id) id = t.id; });
+          r.family.tasks.forEach(function (t) { if (t.href === href && t.title === title && t.id > id) id = t.id; });
         }).then(function () { var t = F && F.tasks.filter(function (x) { return x.id === id; })[0]; if (t) apptGo(t, 'ready'); });
       }, 'doctor');
       choose();
       return f;
     }
-    // What the family wrote since the last visit: [last visit's note, the notes after it, the falls among them].
-    function sinceLast() {
+    // What the family wrote since the last visit of this kind: [its note, the notes after it, the falls among them].
+    function sinceLast(kind) {
       var own = posts().sort(function (a, b) { return b.id - a.id; });
-      var last = own.filter(function (n) { return !n.task_id && n.body.indexOf(SEEN) === 0; })[0], from = last ? last.created_at : ahead(-90);
-      var since = own.filter(function (n) { return n !== last && n.created_at > from && n.body.indexOf(SEEN) !== 0; });
+      var last = own.filter(function (n) { return noteOf(kind, n); })[0], from = last ? last.created_at : ahead(-90);
+      var since = own.filter(function (n) { return n !== last && n.created_at > from && !noteOf(kind, n); });
       return [last, since.slice(0, 20), since.filter(isFall).sort(function (a, b) { return fallAt(a) - fallAt(b); })];
     }
     // The lines of a ready-made note under one of its words, such as "Watch for".
     function lineOf(body, word) {
       var on = false;
       return body.split('\n').map(function (l) {
-        var m = /^(Saw|Asked|Said|Changed|Watch for|Not asked yet|Next|Next visit): /.exec(l);
+        var m = /^(Saw|With|Asked|Said|Changed|Watch for|Not asked yet|Next|Next visit|Next meeting): /.exec(l);
         if (m) on = m[1] === word;
         return on ? m ? l.slice(m[0].length) : l : '';
       }).filter(Boolean).join('; ');
     }
     // What can go on the sheet: [key, who and when, words, ticked at first].
-    function newsFor() {
-      var s = sinceLast(), out = [], head = s[0] && s[0].body.split('\n')[0].replace(/, part \d+$/, '');
+    function newsFor(t) {
+      var kind = kindOf(t), s = sinceLast(kind), out = [], head = s[0] && s[0].body.split('\n')[0].replace(/, part \d+$/, '');
       // A long visit is in more than one note.
       var w = head && F.notes.filter(function (n) { return !n.task_id && n.body.split('\n')[0].replace(/, part \d+$/, '') === head; }).map(function (n) { return lineOf(n.body, 'Watch for'); }).filter(Boolean).join(' ');
       if (s[2].length > 1) out.push(['falls', '', 'Falls written down ' + (s[0] ? 'since ' + day(s[0].created_at) : 'in the last 90 days') + ': ' + s[2].length + ' (' + s[2].map(fallDay).join(', ') + ')', true]);
-      if (w) out.push(['w' + s[0].id, 'To watch for, from the last visit', w, true]);
-      return out.concat(s[1].map(function (n) {
+      if (w) out.push(['w' + s[0].id, 'To watch for, from the last ' + visitOr(t), w, true]);
+      out = out.concat(s[1].map(function (n) {
         return ['n' + n.id, (n.member_id === F.me ? 'You' : n.author) + ' · ' + day(n.created_at), n.body, n.body.indexOf(KINDS.week[1]) === 0 || isFall(n)];
       }));
+      // How the week went is not a lawyer's business unless someone says so.
+      if (kind === 'Lawyer') out.forEach(function (x) { x[3] = false; });
+      return out;
     }
     function apptHead(t, title) {
       var who = member(t.owner_id);
       return [el('h2', { 'class': 'nl-fam-h', id: 'nl-fam-appt', tabindex: '-1', style: 'margin-top:0', text: title }),
-        el('p', { 'class': 'nl-start-note', text: [t.due ? apptDay(t.due).replace(/^t/, 'T') : 'No day yet', who ? who.id === F.me ? 'you’re going' : who.name + ' is going' : 'nobody is going along yet'].join(' · ') }),
+        el('p', { 'class': 'nl-start-note', text: [t.due ? apptDay(t.due).replace(/^t/, 'T') : 'No day yet', kindOf(t) === 'Home care assessment' ? who ? who.id === F.me ? 'you’ll be there' : who.name + ' will be there' : 'nobody will be there yet'
+          : who ? who.id === F.me ? 'you’re going' : who.name + ' is going' : 'nobody is going along yet'].join(' · ') }),
         t.detail ? el('p', { 'class': 'nl-fam-text', text: t.detail }) : null];
     }
     function apptScreen(t) { return appt.step === 'in' ? apptIn(t) : apptReady(t); }
     function apptReady(t) {
       var asks = asksOf(t), have = asks.map(function (n) { return n.body; }), box = input({ type: 'text', maxlength: 500, autocomplete: 'off', required: true });
-      var news = newsFor(), on = roomOf(t.id).on, soon = !t.due || t.due > today(), last = sinceLast()[0];
+      var news = newsFor(t), on = roomOf(t.id).on, soon = !t.due || t.due > today(), last = sinceLast(kindOf(t))[0], doc = isDoctor(t), m = meetOf(t);
+      var groups = doc ? ASKS : m ? [['', m[6]]] : [];
       function print() { tell(''); apptSheet(t, asks, news.filter(function (x) { return x[0] in on ? on[x[0]] : x[3]; })); window.print(); }
-      var there = button(soon ? 'We’re at the visit' : 'Write down the answers', function () { apptGo(t, 'in'); }, soon ? 'nl-btn nl-btn-ghost' : 'nl-btn nl-btn-primary');
-      var paper = demo ? null : button('Print it for the doctor', print, soon ? 'nl-btn nl-btn-primary' : 'nl-btn nl-btn-ghost');
+      var there = button(soon ? 'We’re at the ' + visitOr(t) : 'Write down the answers', function () { apptGo(t, 'in'); }, soon ? 'nl-btn nl-btn-ghost' : 'nl-btn nl-btn-primary');
+      var paper = demo ? null : button(doc ? 'Print it for the doctor' : 'Print it', print, soon ? 'nl-btn nl-btn-primary' : 'nl-btn nl-btn-ghost');
       var text = demo || F.members.length < 2 ? null : button('Ask the family what to add', function () {
         handOver(doctorOf(t) + (t.due && t.due >= today() ? ' is ' + (t.due > ahead(1) ? apptDay(t.due) : weekday(t.due) + ', ' + day(t.due)) : ' is coming up') + '. What should we ask? Add it on ' + F.title + ': https://www.nestlonger.com/family/', text, 'Copied. Paste it in a message to your family.');
       }, 'nl-link-btn');
@@ -1377,16 +1412,16 @@
           if (!box.value.trim()) return tell('Write something first.', true);
           act('note', { body: box.value, task_id: t.id }, btn, function () { wipe('note to' + t.id); });
         }, 'note to' + t.id),
-        fold('Questions you could ask', 'asks', ASKS.map(function (g) {
+        groups.length ? fold('Questions you could ask', 'asks', groups.map(function (g) {
           var left = g[1].filter(function (q) { return have.indexOf(q) < 0; });
-          return left.length ? el('div', {}, [el('h4', { 'class': 'nl-fam-h3', text: g[0] })].concat(left.map(function (q) {
+          return left.length ? el('div', {}, [g[0] ? el('h4', { 'class': 'nl-fam-h3', text: g[0] }) : null].concat(left.map(function (q) {
             return el('div', { 'class': 'nl-fam-idea' }, [el('span', { 'class': 'nl-fam-t', text: q }),
               el('button', { type: 'button', 'class': 'nl-btn nl-btn-ghost', 'aria-label': 'Add: ' + q, text: 'Add', on: { click: function (e) { act('note', { body: q, task_id: t.id }, e.target); } } })]);
           }))) : null;
-        }).concat(el('p', { 'class': 'nl-start-note' }, ['New confusion, chest pain, trouble breathing or a fall with a head knock can’t wait for a visit. Call 911 or the doctor. ',
-          el('a', { href: 'https://medlineplus.gov/ency/article/001927.htm', target: '_blank', rel: 'noopener', text: 'Signs of an emergency, from the National Library of Medicine' }), '.']))),
+        }).concat(!doc && m[0] !== 'leaving' ? [] : el('p', { 'class': 'nl-start-note' }, ['New confusion, chest pain, trouble breathing or a fall with a head knock can’t wait for a visit. Call 911 or the doctor. ',
+          el('a', { href: 'https://medlineplus.gov/ency/article/001927.htm', target: '_blank', rel: 'noopener', text: 'Signs of an emergency, from the National Library of Medicine' }), '.']))) : null,
         el('h3', { 'class': 'nl-fam-h', text: last ? 'What’s new since ' + day(last.created_at) : 'What’s new' }),
-        news.length ? el('fieldset', { 'class': 'nl-ch-asks' }, [el('legend', { 'class': 'nl-field-help', text: 'From your notes. Tick what the doctor should see.' })].concat(news.map(function (x) {
+        news.length ? el('fieldset', { 'class': 'nl-ch-asks' }, [el('legend', { 'class': 'nl-field-help', text: 'From your notes. Tick what ' + (doc ? 'the doctor' : 'they') + ' should see.' })].concat(news.map(function (x) {
           var b = el('input', { type: 'checkbox', on: { change: function () { on[x[0]] = b.checked; } } });
           b.checked = x[0] in on ? on[x[0]] : x[3];
           return el('label', { 'class': 'nl-check' }, [b, el('span', { 'class': 'nl-fam-t' }, [x[1] ? el('span', { 'class': 'nl-fam-meta', text: x[1] }) : null, el('span', { 'class': 'nl-fam-words', text: cut(x[2], 280) + (x[2].length > 280 ? '...' : '') })])]);
@@ -1407,30 +1442,30 @@
       var owner = field('Who has these?', keep(select(owners(), ''), function () { return r.owner; }, function (x) { r.owner = x; }));
       function hide() { owner.hidden = !r.next.trim(); }
       hide();
-      return apptHead(t, 'At the visit: ' + doctorOf(t)).concat([
+      return apptHead(t, 'At the ' + visitOr(t) + ': ' + doctorOf(t)).concat([
         el('p', { 'class': 'nl-start-note', style: 'margin-bottom:var(--nl-space-m)', text: 'Type what they say. It stays in this tab until you save it. Then the family can read it.' }),
         formOf(asks.map(function (n) {
           return field(n.body, keep(area('', 800, 2), function () { return r.a[n.id] || ''; }, function (x) { r.a[n.id] = x; }));
         }).concat([
           line(asks.length ? 'What else did they say?' : 'What did they say?', 'more'),
-          line('What changed?', 'changed', 'A new medicine, one stopped, a new test'),
+          line('What changed?', 'changed', kindOf(t) === 'Lawyer' ? '' : 'A new medicine, one stopped, a new test'),
           line('What should we watch for?', 'watch'),
           line('What do we have to do now?', 'next', 'Put each one on its own line. Each goes on the to-do list.'), owner,
-          field('When is the next visit? (optional)', keep(input({ type: 'date' }), function () { return r.again; }, function (x) { r.again = x; }), asks.length ? 'It goes on the list, with any question here that has no answer.' : ''),
+          field('When is the next ' + visitOr(t) + '? (optional)', keep(input({ type: 'date' }), function () { return r.again; }, function (x) { r.again = x; }), asks.length ? 'It goes on the list, with any question here that has no answer.' : ''),
           el('div', { 'class': 'nl-fam-btns' }, [submit('Save it for the family'), button('Back', function () { apptGo(t, 'ready'); }, 'nl-link-btn')])
         ]), function (btn) { if (demo) return act('note'); saveAppt(t.id, btn); })
       ]);
     }
     // The visit as notes: one, or more when there is too much for one. A question and its answer stay together.
     function apptNotes(t, r) {
-      var asks = asksOf(t), when = t.due && t.due <= today() ? t.due : today(), head = SEEN + ', ' + day(when), out = [], parts = ['Saw: ' + doctorOf(t)], left = [];
+      var asks = asksOf(t), when = t.due && t.due <= today() ? t.due : today(), head = kindOf(t) + ', ' + day(when), out = [], parts = [(isDoctor(t) ? 'Saw: ' : 'With: ') + doctorOf(t)], left = [];
       asks.forEach(function (n) { if (flat(r.a[n.id])) parts.push('Asked: ' + oneLine(n.body) + '\nSaid: ' + flat(r.a[n.id])); else left.push(n.body); });
       if (flat(r.more)) parts.push('Said: ' + flat(r.more));
       if (flat(r.changed)) parts.push('Changed: ' + flat(r.changed));
       if (flat(r.watch)) parts.push('Watch for: ' + flat(r.watch));
       if (left.length) parts.push('Not asked yet: ' + left.map(oneLine).join(' '));
       if (r.next.trim()) parts.push('Next: ' + linesOf(r.next).join('; '));
-      if (r.again) parts.push('Next visit: ' + day(r.again));
+      if (r.again) parts.push('Next ' + visitOr(t) + ': ' + day(r.again));
       parts.forEach(function (p) {
         while (p) {
           var now = out.length ? out[out.length - 1] : head, bit = p.slice(0, 1900);
@@ -1439,7 +1474,7 @@
           else out.push(head + (out.length ? ', part ' + (out.length + 1) : '') + '\n' + bit);
         }
       });
-      return { notes: out, left: left, from: 'From the ' + lower(SEEN) + ', ' + day(when) };
+      return { notes: out, left: left, from: 'From the ' + lower(kindOf(t)) + ', ' + day(when) };
     }
     // What is still to be sent, worked out from the page as the server has it, so a second press sends only the rest.
     // The next visit has to be there before its questions can go on it, and this one is ticked off last.
@@ -1451,8 +1486,8 @@
         if (!open.some(function (o) { return o.title === title; })) out.push(['task', { title: title, detail: (title === oneLine(x) ? '' : x + '\n') + n.from, phase: 'now', owner_id: r.owner }]);
       });
       if (r.again) {
-        var next = open.filter(function (o) { return isAppt(o) && o.id !== id && o.title === t.title && o.due === r.again; })[0];
-        if (!next) return out.concat([['task', { title: t.title, detail: '', href: '/family/#doctor', phase: 'now', due: r.again, owner_id: t.owner_id }], null]);
+        var next = open.filter(function (o) { return o.href === t.href && o.id !== id && o.title === t.title && o.due === r.again; })[0];
+        if (!next) return out.concat([['task', { title: t.title, detail: '', href: t.href, phase: 'now', due: r.again, owner_id: t.owner_id }], null]);
         var has = asksOf(next).map(function (x) { return x.body; });
         n.left.forEach(function (q) { if (has.indexOf(q) < 0) out.push(['note', { body: q, task_id: next.id }]); });
       }
@@ -1460,10 +1495,10 @@
       return out;
     }
     function saveAppt(id, btn) {
-      var at = F.id, r = roomOf(id), jobs = linesOf(r.next).length;
+      var at = F.id, what = visitOr(F.tasks.filter(function (x) { return x.id === id; })[0] || { href: MEETING }), r = roomOf(id), jobs = linesOf(r.next).length;
       if (!roomWords(r)) return tell('Write something first.', true);
       if (jobs > LIST_MAX) return tell('That’s ' + jobs + ' things to do. Add up to ' + LIST_MAX + ' at a time.', true);
-      if (r.again && r.again < today()) return tell('The next visit has to be a day from today on.', true);
+      if (r.again && r.again < today()) return tell('The next ' + what + ' has to be a day from today on.', true);
       btn.disabled = true; tell('');
       function fresh() { return call('me?family=' + at); }
       function stop(text) { btn.disabled = false; tell(text, true); }
@@ -1472,14 +1507,14 @@
         if (now.signed_out) return signIn(now.error);
         if (now.error || !now.family || now.family.id !== at) return stop(now.error || OOPS);
         me = now; F = now.family;
-        if (!F.tasks.some(function (t) { return t.id === id; })) return stop('Someone removed this visit from the page. Copy your words into a note.');
+        if (!F.tasks.some(function (t) { return t.id === id; })) return stop('Someone removed this ' + what + ' from the page. Copy your words into a note.');
         var list = apptSends(id, r), more = list.indexOf(null) > -1 && ++rounds < 3;
         return sendAll(at, list.filter(Boolean)).then(function (sent) {
           if (sent.signed_out) return signIn(sent.error);
           if (!sent.error && more) return go(sent.last);
           if (!sent.error) {
             delete draft().room[id]; appt = null; forget(); open = 0; form = ''; tab = 'notes';
-            tell('Saved. The note is here' + (jobs || r.again ? ', and ' + [jobs ? many(jobs, 'to-do', 'to-dos') : '', r.again ? 'the next visit' : ''].filter(Boolean).join(' and ') + (jobs === 1 && !r.again || !jobs ? ' is' : ' are') + ' on the list' : '') + '.');
+            tell('Saved. The note is here' + (jobs || r.again ? ', and ' + [jobs ? many(jobs, 'to-do', 'to-dos') : '', r.again ? 'the next ' + what : ''].filter(Boolean).join(' and ') + (jobs === 1 && !r.again || !jobs ? ' is' : ' are') + ' on the list' : '') + '.');
             show(sent.last || now); return scrollTo(0, 0);
           }
           // An answer can be lost on the way back, so ask what was saved before the next try.
@@ -1499,13 +1534,13 @@
       var who = member(t.owner_id);
       [el('h1', { text: 'For ' + doctorOf(t) }),
         el('p', { text: [t.due ? long(t.due) : '', t.detail, who ? 'Coming along: ' + who.name + '.' : ''].filter(Boolean).join('. ').replace(/\.\./g, '.') }),
-        el('p', { 'class': 'nl-fam-blank', text: 'Patient’s name and date of birth' }),
+        el('p', { 'class': 'nl-fam-blank', text: kindOf(t) === 'Lawyer' ? 'Name and date of birth' : 'Patient’s name and date of birth' }),
         asks.length ? el('h2', { text: 'What we want to ask' }) : null,
         asks.length ? el('ol', {}, asks.map(function (n) { return el('li', { text: n.body }); })) : null,
         news.length ? el('h2', { text: 'What’s new' }) : null]
         .concat(news.map(function (x) { return el('p', { 'class': 'nl-fam-words' }, [x[1] ? el('strong', { text: x[1].replace(/^You /, member(F.me).name + ' ') + '\n' }) : null, x[2]]); }),
           [el('h2', { text: 'What to do now, and what to watch for' }), el('p', { 'class': 'nl-fam-blank' }), el('p', { 'class': 'nl-fam-blank' }), el('p', { 'class': 'nl-fam-blank' }),
-            el('p', { text: 'Bring the medicine list too: www.nestlonger.com/guides/medication-list/' })])
+            isDoctor(t) || meetOf(t) && meetOf(t)[0] !== 'lawyer' ? el('p', { text: 'Bring the medicine list too: www.nestlonger.com/guides/medication-list/' }) : null])
         .forEach(function (x) { if (x) paper.appendChild(x); });
       paper.classList.add('is-doctor'); document.body.classList.add('nl-fam-paper');
     }
@@ -1524,7 +1559,7 @@
       if (/^visit/.test(form) || comes() && !week) out = out.concat(visitWeek());
       if (form === 'task') out.push(taskForm());
       else out.push(el('div', { 'class': 'nl-fam-btns nl-fam-add' }, [button('Add a to-do', function () { openForm('task'); }, 'nl-btn nl-btn-primary'), button('Add a list', function () { openForm('list'); }, 'nl-link-btn')]));
-      if (form !== 'task') out.push(el('p', { 'class': 'nl-fam-add nl-fam-more' }, [button('Get ready for a doctor’s visit', function () { openForm('doctor'); }, 'nl-link-btn'), canGo() ? button(TOGETHER, startRound, 'nl-link-btn') : null]));
+      if (form !== 'task') out.push(el('p', { 'class': 'nl-fam-add nl-fam-more' }, [button('Get ready for a visit or a meeting', function () { openForm('doctor'); }, 'nl-link-btn'), canGo() ? button(TOGETHER, startRound, 'nl-link-btn') : null]));
       if (form !== 'task') out.push(pick, showBox(todo));
       var mine = todo.filter(function (t) { return shown(t.owner_id); });
       if (week) return out.concat(weekView(mine));
