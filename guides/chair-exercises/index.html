@@ -27,7 +27,7 @@
 
   <link rel="icon" type="image/png" href="../../assets/favicon.png" />
   <link rel="preload" href="../../assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/styles.css?v=88a9594932" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=61707a985f" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2CB1LRG5P"></script>
   <script>
@@ -633,20 +633,38 @@
         });
       }
       if (wide) { groups(); if (wide.addEventListener) wide.addEventListener('change', groups); }
-      // A table that scrolls inside itself (larger text, a narrow screen) can be reached with Tab.
+      // A table wider than its place (larger text, wider letter spacing) scrolls inside itself, and Tab reaches it.
       function wideTables() {
         each(document.querySelectorAll('main table'), function (t) {
+          t.classList.remove('is-wide');
+          if (t.offsetWidth > t.parentNode.clientWidth + 1 && getComputedStyle(t.parentNode).overflowX === 'visible') t.classList.add('is-wide');
           if (t.scrollWidth > t.clientWidth + 1 && getComputedStyle(t).overflowX === 'auto') t.tabIndex = 0;
           else t.removeAttribute('tabindex');
         });
       }
+      // Runs again when a reader's own spacing or text size changes what is in the box.
+      var queued, sizes = window.ResizeObserver && new ResizeObserver(function () {
+        if (!queued) queued = requestAnimationFrame(function () { queued = 0; wideTables(); fits(); });
+      });
+      function watch(n) { if (sizes && n) sizes.observe(n); }
+      each(document.querySelectorAll('main table'), function (t) { watch(t); watch(t.rows[0] && t.rows[0].cells[0]); });
       window.addEventListener('load', wideTables); window.addEventListener('resize', wideTables);
+      // The bar: when its links don't fit, they stand closer, then the phone menu takes their place.
+      // In that menu a button with no room wraps under the bar, out of sight (stylesheet, LARGER
+      // TEXT). It is the first row of the menu, so skip it here.
+      var links = nav && nav.querySelector('.nl-nav-links'), cta = nav && nav.querySelector('.nl-nav-links > .nl-btn'), bars = nav && nav.querySelector('.nl-nav-mobile');
+      function fits() {
+        if (!links || !bars) return;
+        var inner = links.parentNode, was = nav.classList.contains('is-phone');
+        nav.classList.remove('is-tight', 'is-phone');
+        function over() { return !bars.offsetParent && links.getBoundingClientRect().right > inner.getBoundingClientRect().right - parseFloat(getComputedStyle(inner).paddingRight) + 1; }
+        if (over()) nav.classList.add('is-tight');
+        if (over()) nav.classList.add('is-phone');
+        if (was !== nav.classList.contains('is-phone')) shut();
+        if (cta) cta.style.visibility = bars.offsetParent && cta.offsetTop > bars.offsetTop + 20 ? 'hidden' : '';
+      }
+      if (links) { each([links, cta, links.parentNode, nav.querySelector('.nl-wordmark')], watch); fits(); }
       if (!nav) return;
-      // Larger text: a button that no longer fits beside the menu wraps under the bar, out of
-      // sight (stylesheet, LARGER TEXT). It is the first row of the menu, so skip it here.
-      var links = nav.querySelector('.nl-nav-links'), cta = nav.querySelector('.nl-nav-links > .nl-btn'), bars = nav.querySelector('.nl-nav-mobile');
-      function fits() { cta.style.visibility = bars.offsetParent && cta.offsetTop > bars.offsetTop + 20 ? 'hidden' : ''; }
-      if (links && cta && bars && window.ResizeObserver) { var ro = new ResizeObserver(fits); ro.observe(links); ro.observe(cta); }
       function send(name) { if (typeof gtag === 'function') gtag('event', name); }
       function opened() { return nav.querySelectorAll('.nl-menu[open], .nl-nav-mobile[open]'); }
       function shut() { each(opened(), function (d) { d.open = false; }); }

@@ -1700,6 +1700,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .nl-checklist inpu
   .nl-partner-pillars { grid-template-columns: 1fr; }
   .nl-partner-pillar { padding-left: 0; padding-right: 0; border-right: 0; }
 }
+/* A screen wide enough for the links, but a reader's own spacing or text size leaves no room: the
+   nl-menu script sets them closer (is-tight), then shows the phone menu (is-phone). */
+@media screen and (min-width: 1100px) {
+  .nl-nav.is-tight .nl-nav-links { gap: var(--nl-space-s); }
+  html:has(.nl-nav.is-phone .nl-nav-mobile[open]) { overflow: hidden; }
+  .nl-nav.is-phone .nl-nav-links { flex: 1 1 0; flex-flow: row-reverse wrap; justify-content: flex-start; gap: var(--nl-space-l) var(--nl-space-m); height: 60px;
+    min-width: 50px; padding: var(--nl-space-s); margin-right: calc(-1 * var(--nl-space-s)); overflow: hidden; }
+  .nl-nav.is-phone .nl-nav-links > a:not(.nl-btn), .nl-nav.is-phone .nl-menu { display: none; }
+  .nl-nav.is-phone .nl-nav-mobile { display: block; order: -1; }
+  .nl-nav.is-phone .nl-nav-plan { font-weight: 600; color: var(--nl-sage); }
+}
 /* A narrow screen or larger text: an em here is the reader's own text size, so 23em is a 360px
    phone as it comes, or a 390px one from 110%. A table that can't get narrower scrolls inside
    itself (the nl-menu script lets the Tab key reach it), and a long address breaks. */
@@ -1707,6 +1718,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .nl-checklist inpu
   main table { display: block; overflow-x: auto; max-width: 100%; overflow-wrap: normal; }
   main, .nl-post-body { overflow-wrap: anywhere; }
 }
+@media screen { main table.is-wide { display: block; overflow-x: auto; max-width: 100%; overflow-wrap: normal; } } /* set by the nl-menu script when it doesn't fit */
 @media (max-width: 19em) {
   .nl-town-picks-grid, .nl-ins-grid, .nl-flow { grid-template-columns: minmax(0, 1fr); }
   main .nl-btn { max-width: 100%; }
