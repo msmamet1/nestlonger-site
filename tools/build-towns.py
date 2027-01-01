@@ -211,7 +211,7 @@ FOOTER = """  <footer class="nl-footer">
         </div>
       </div>
     </div>
-    <div class="nl-footer-fine">© 2026 NestLonger. The home you love, for as long as possible.</div>
+    <div class="nl-footer-fine">© 2027 NestLonger. The home you love, for as long as possible.</div>
   </footer>"""
 
 

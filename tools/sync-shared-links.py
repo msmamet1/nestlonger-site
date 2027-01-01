@@ -86,7 +86,7 @@ COMPANY = [
     ("privacy.html", "Privacy policy"),
 ]
 FINE = (
-    '<div class="nl-footer-fine"><span>© 2026 NestLonger.</span>'
+    '<div class="nl-footer-fine"><span>© 2027 NestLonger.</span>'
     '<span>The home you love, for as long as possible.</span></div>'
 )
 MENU_SVG = (
