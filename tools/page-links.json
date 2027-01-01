@@ -240,6 +240,8 @@
   {"page": "guides/when-a-parent-dies-massachusetts/", "section": "tell", "to": "paperwork.html#faq-how-do-we-get-into-my-parents-phone-and-accounts", "line": "Did they [name someone for the phone and the email]?"},
   {"page": "guides/hearing-aid-care/", "section": "safe", "to": "guides/home-safety-assessment/#faq-my-parent-cant-hear-or-use-the-phone-anymore", "line": "Still can’t hear on the phone? [The state has louder ones]."},
   {"page": "guides/when-caring-takes-over/", "section": "time-off", "to": "paying-for-it.html#faq-i-may-quit-my-job-to-care-for-my-parent", "line": "Thinking of quitting? [Four things to check first]."},
-  {"page": "guides/settling-a-small-estate/", "section": "unclaimed-money", "to": "paying-for-it.html#faq-how-do-i-find-out-if-my-parent-had-life-insurance", "line": "A policy or a pension you can’t find? [Two free searches]."}
+  {"page": "guides/settling-a-small-estate/", "section": "unclaimed-money", "to": "paying-for-it.html#faq-how-do-i-find-out-if-my-parent-had-life-insurance", "line": "A policy or a pension you can’t find? [Two free searches]."},
+  {"page": "guides/claiming-a-parent-as-a-dependent/", "section": "worksheet", "to": "guides/family-caregiver-agreement/", "line": "Is one of you giving the care? If your parent will pay for it, sign [a caregiver agreement first]."},
+  {"page": "guides/putting-a-child-on-the-deed/", "section": "ask", "to": "guides/family-caregiver-agreement/", "line": "Is the house meant as thanks for a child’s care? Paying them is another way, with [a written agreement first]."}
  ]
 }
