@@ -173,7 +173,7 @@
     }
   ],
   "home_health": {
-    "read": "2026-12-13",
+    "read": "2027-01-01",
     "dataset_modified": "2026-09-21",
     "zips": [
       "02043"
@@ -515,7 +515,7 @@
     ]
   },
   "hospice": {
-    "read": "2026-12-13",
+    "read": "2027-01-01",
     "dataset_modified": "2026-11-05",
     "zips": [
       "02043"
@@ -700,8 +700,32 @@
       }
     ]
   },
-  "nursing_homes": {
+  "money": {
     "read": "2026-12-23",
+    "shine": {
+      "name": "Health and Social Services Consortium, Inc. (HESSCO), Walpole office",
+      "phone": "(781) 327-5254"
+    },
+    "heat": {
+      "name": "South Shore Community Action Council",
+      "phone": "(508) 746-6707",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(781) 741-1455",
+      "ext": "",
+      "url": "https://www.hingham-ma.gov/m/directory/department?did=13"
+    },
+    "clause_41c_age": null,
+    "court": {
+      "name": "Plymouth Probate and Family Court",
+      "address": "52 Obery St., Plymouth, MA 02360",
+      "phone": "(508) 747-6204",
+      "url": "https://www.mass.gov/locations/plymouth-probate-and-family-court"
+    }
+  },
+  "nursing_homes": {
+    "read": "2027-01-01",
     "dataset_modified": "2026-11-01",
     "homes": [
       {
@@ -735,29 +759,5 @@
         "abuse_icon": false
       }
     ]
-  },
-  "money": {
-    "read": "2026-12-23",
-    "shine": {
-      "name": "Health and Social Services Consortium, Inc. (HESSCO), Walpole office",
-      "phone": "(781) 327-5254"
-    },
-    "heat": {
-      "name": "South Shore Community Action Council",
-      "phone": "(508) 746-6707",
-      "note": ""
-    },
-    "assessors": {
-      "phone": "(781) 741-1455",
-      "ext": "",
-      "url": "https://www.hingham-ma.gov/m/directory/department?did=13"
-    },
-    "clause_41c_age": null,
-    "court": {
-      "name": "Plymouth Probate and Family Court",
-      "address": "52 Obery St., Plymouth, MA 02360",
-      "phone": "(508) 747-6204",
-      "url": "https://www.mass.gov/locations/plymouth-probate-and-family-court"
-    }
   }
 }

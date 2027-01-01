@@ -142,7 +142,7 @@
     }
   ],
   "home_health": {
-    "read": "2026-12-14",
+    "read": "2027-01-01",
     "dataset_modified": "2026-09-21",
     "zips": [
       "02481",
@@ -616,7 +616,7 @@
     ]
   },
   "hospice": {
-    "read": "2026-12-14",
+    "read": "2027-01-01",
     "dataset_modified": "2026-11-05",
     "zips": [
       "02481",
@@ -818,32 +818,6 @@
       }
     ]
   },
-  "nursing_homes": {
-    "read": "2026-12-23",
-    "dataset_modified": "2026-11-01",
-    "homes": [
-      {
-        "ccn": "225222",
-        "name": "Adviniacare Newton Wellesley",
-        "phone": "(781) 237-6400",
-        "beds": 110,
-        "star": "3",
-        "star_footnote": null,
-        "special_focus": null,
-        "abuse_icon": false
-      },
-      {
-        "ccn": "225266",
-        "name": "Elizabeth Seton",
-        "phone": "(781) 997-1130",
-        "beds": 84,
-        "star": "5",
-        "star_footnote": null,
-        "special_focus": null,
-        "abuse_icon": false
-      }
-    ]
-  },
   "money": {
     "read": "2026-12-23",
     "shine": {
@@ -867,5 +841,31 @@
       "phone": "(781) 830-1200",
       "url": "https://www.mass.gov/locations/norfolk-probate-and-family-court"
     }
+  },
+  "nursing_homes": {
+    "read": "2027-01-01",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225222",
+        "name": "Adviniacare Newton Wellesley",
+        "phone": "(781) 237-6400",
+        "beds": 110,
+        "star": "3",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      },
+      {
+        "ccn": "225266",
+        "name": "Elizabeth Seton",
+        "phone": "(781) 997-1130",
+        "beds": 84,
+        "star": "5",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      }
+    ]
   }
 }

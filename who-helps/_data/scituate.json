@@ -98,7 +98,7 @@
     }
   ],
   "home_health": {
-    "read": "2026-12-13",
+    "read": "2027-01-01",
     "dataset_modified": "2026-09-21",
     "zips": [
       "02066"
@@ -348,7 +348,7 @@
     ]
   },
   "hospice": {
-    "read": "2026-12-13",
+    "read": "2027-01-01",
     "dataset_modified": "2026-11-05",
     "zips": [
       "02066"
@@ -516,32 +516,6 @@
       }
     ]
   },
-  "nursing_homes": {
-    "read": "2026-12-23",
-    "dataset_modified": "2026-11-01",
-    "homes": [
-      {
-        "ccn": "225722",
-        "name": "Cardigan Nursing & Rehabilitation Center",
-        "phone": "(781) 545-9477",
-        "beds": 65,
-        "star": "5",
-        "star_footnote": null,
-        "special_focus": null,
-        "abuse_icon": false
-      },
-      {
-        "ccn": "225282",
-        "name": "Life Care Center of the South Shore",
-        "phone": "(781) 544-7210",
-        "beds": 117,
-        "star": "4",
-        "star_footnote": null,
-        "special_focus": null,
-        "abuse_icon": false
-      }
-    ]
-  },
   "money": {
     "read": "2026-12-23",
     "shine": {
@@ -565,5 +539,31 @@
       "phone": "(508) 747-6204",
       "url": "https://www.mass.gov/locations/plymouth-probate-and-family-court"
     }
+  },
+  "nursing_homes": {
+    "read": "2027-01-01",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225722",
+        "name": "Cardigan Nursing & Rehabilitation Center",
+        "phone": "(781) 545-9477",
+        "beds": 65,
+        "star": "5",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      },
+      {
+        "ccn": "225282",
+        "name": "Life Care Center of the South Shore",
+        "phone": "(781) 544-7210",
+        "beds": 117,
+        "star": "4",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      }
+    ]
   }
 }

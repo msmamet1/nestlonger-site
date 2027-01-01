@@ -165,7 +165,7 @@
     }
   ],
   "home_health": {
-    "read": "2026-12-13",
+    "read": "2027-01-01",
     "dataset_modified": "2026-09-21",
     "zips": [
       "01720"
@@ -585,7 +585,7 @@
     ]
   },
   "hospice": {
-    "read": "2026-12-13",
+    "read": "2027-01-01",
     "dataset_modified": "2026-11-05",
     "zips": [
       "01720"
@@ -787,22 +787,6 @@
       }
     ]
   },
-  "nursing_homes": {
-    "read": "2026-12-23",
-    "dataset_modified": "2026-11-01",
-    "homes": [
-      {
-        "ccn": "225191",
-        "name": "Life Care Center of Acton",
-        "phone": "(978) 795-2021",
-        "beds": 155,
-        "star": "2",
-        "star_footnote": null,
-        "special_focus": null,
-        "abuse_icon": false
-      }
-    ]
-  },
   "money": {
     "read": "2026-12-23",
     "shine": {
@@ -826,5 +810,21 @@
       "phone": "(978) 656-7700",
       "url": "https://www.mass.gov/locations/middlesex-probate-and-family-court-north-lowell"
     }
+  },
+  "nursing_homes": {
+    "read": "2027-01-01",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225191",
+        "name": "Life Care Center of Acton",
+        "phone": "(978) 795-2021",
+        "beds": 155,
+        "star": "2",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      }
+    ]
   }
 }

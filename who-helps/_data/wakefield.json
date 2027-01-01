@@ -130,7 +130,7 @@
     }
   ],
   "home_health": {
-    "read": "2026-12-14",
+    "read": "2027-01-01",
     "dataset_modified": "2026-09-21",
     "zips": [
       "01880"
@@ -627,7 +627,7 @@
     ]
   },
   "hospice": {
-    "read": "2026-12-14",
+    "read": "2027-01-01",
     "dataset_modified": "2026-11-05",
     "zips": [
       "01880"
@@ -793,32 +793,6 @@
       }
     ]
   },
-  "nursing_homes": {
-    "read": "2026-12-23",
-    "dataset_modified": "2026-11-01",
-    "homes": [
-      {
-        "ccn": "225736",
-        "name": "Greenwood Nursing & Rehabilitation Center",
-        "phone": "(781) 246-0211",
-        "beds": 36,
-        "star": "5",
-        "star_footnote": null,
-        "special_focus": null,
-        "abuse_icon": false
-      },
-      {
-        "ccn": "225400",
-        "name": "RegalCare at Wakefield",
-        "phone": "(781) 245-7600",
-        "beds": 149,
-        "star": "1",
-        "star_footnote": null,
-        "special_focus": "SFF Candidate",
-        "abuse_icon": false
-      }
-    ]
-  },
   "money": {
     "read": "2026-12-23",
     "shine": {
@@ -842,5 +816,31 @@
       "phone": "(781) 865-4008",
       "url": "https://www.mass.gov/locations/middlesex-probate-and-family-court-south-woburn"
     }
+  },
+  "nursing_homes": {
+    "read": "2027-01-01",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225736",
+        "name": "Greenwood Nursing & Rehabilitation Center",
+        "phone": "(781) 246-0211",
+        "beds": 36,
+        "star": "5",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      },
+      {
+        "ccn": "225400",
+        "name": "RegalCare at Wakefield",
+        "phone": "(781) 245-7600",
+        "beds": 149,
+        "star": "1",
+        "star_footnote": null,
+        "special_focus": "SFF Candidate",
+        "abuse_icon": false
+      }
+    ]
   }
 }

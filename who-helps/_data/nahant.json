@@ -145,7 +145,7 @@
     }
   ],
   "home_health": {
-    "read": "2026-12-22",
+    "read": "2027-01-01",
     "dataset_modified": "2026-09-21",
     "zips": [
       "01908"
@@ -284,7 +284,7 @@
     ]
   },
   "hospice": {
-    "read": "2026-12-22",
+    "read": "2027-01-01",
     "dataset_modified": "2026-11-05",
     "zips": [
       "01908"
@@ -382,22 +382,6 @@
       }
     ]
   },
-  "nursing_homes": {
-    "read": "2026-12-23",
-    "dataset_modified": "2026-11-01",
-    "homes": [
-      {
-        "ccn": "225471",
-        "name": "Jesmond Skilled Nursing & Rehabilitation Center",
-        "phone": "(781) 581-0420",
-        "beds": 57,
-        "star": "3",
-        "star_footnote": null,
-        "special_focus": null,
-        "abuse_icon": false
-      }
-    ]
-  },
   "money": {
     "read": "2026-12-23",
     "shine": {
@@ -421,5 +405,21 @@
       "phone": "(978) 744-1020",
       "url": "https://www.mass.gov/locations/essex-probate-and-family-court"
     }
+  },
+  "nursing_homes": {
+    "read": "2027-01-01",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225471",
+        "name": "Jesmond Skilled Nursing & Rehabilitation Center",
+        "phone": "(781) 581-0420",
+        "beds": 57,
+        "star": "3",
+        "star_footnote": null,
+        "special_focus": null,
+        "abuse_icon": false
+      }
+    ]
   }
 }

@@ -141,7 +141,7 @@
     }
   ],
   "home_health": {
-    "read": "2026-12-14",
+    "read": "2027-01-01",
     "dataset_modified": "2026-09-21",
     "zips": [
       "02053"
@@ -511,7 +511,7 @@
     ]
   },
   "hospice": {
-    "read": "2026-12-14",
+    "read": "2027-01-01",
     "dataset_modified": "2026-11-05",
     "zips": [
       "02053"
@@ -691,22 +691,6 @@
       }
     ]
   },
-  "nursing_homes": {
-    "read": "2026-12-23",
-    "dataset_modified": "2026-11-01",
-    "homes": [
-      {
-        "ccn": "225412",
-        "name": "Medway Country Manor Skilled Nursing & Rehabilitat",
-        "phone": "(508) 259-7883",
-        "beds": 123,
-        "star": null,
-        "star_footnote": "18",
-        "special_focus": "SFF",
-        "abuse_icon": false
-      }
-    ]
-  },
   "money": {
     "read": "2026-12-23",
     "shine": {
@@ -730,5 +714,21 @@
       "phone": "(781) 830-1200",
       "url": "https://www.mass.gov/locations/norfolk-probate-and-family-court"
     }
+  },
+  "nursing_homes": {
+    "read": "2027-01-01",
+    "dataset_modified": "2026-11-01",
+    "homes": [
+      {
+        "ccn": "225412",
+        "name": "Medway Country Manor Skilled Nursing & Rehabilitat",
+        "phone": "(508) 259-7883",
+        "beds": 123,
+        "star": null,
+        "star_footnote": "18",
+        "special_focus": "SFF",
+        "abuse_icon": false
+      }
+    ]
   }
 }

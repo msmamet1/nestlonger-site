@@ -141,7 +141,7 @@
     }
   ],
   "home_health": {
-    "read": "2026-12-14",
+    "read": "2027-01-01",
     "dataset_modified": "2026-09-21",
     "zips": [
       "01760"
@@ -688,7 +688,7 @@
     ]
   },
   "hospice": {
-    "read": "2026-12-14",
+    "read": "2027-01-01",
     "dataset_modified": "2026-11-05",
     "zips": [
       "01760"
@@ -937,8 +937,32 @@
       }
     ]
   },
-  "nursing_homes": {
+  "money": {
     "read": "2026-12-23",
+    "shine": {
+      "name": "Needham Council on Aging",
+      "phone": "(781) 453-8076"
+    },
+    "heat": {
+      "name": "South Middlesex Opportunity Council",
+      "phone": "(508) 620-2342",
+      "note": ""
+    },
+    "assessors": {
+      "phone": "(508) 647-6420",
+      "ext": "",
+      "url": "https://www.natickma.gov/303/Assessors"
+    },
+    "clause_41c_age": 65,
+    "court": {
+      "name": "Middlesex Probate and Family Court North",
+      "address": "370 Jackson Street, 5th floor, Lowell, MA 01852",
+      "phone": "(978) 656-7700",
+      "url": "https://www.mass.gov/locations/middlesex-probate-and-family-court-north-lowell"
+    }
+  },
+  "nursing_homes": {
+    "read": "2027-01-01",
     "dataset_modified": "2026-11-01",
     "homes": [
       {
@@ -972,29 +996,5 @@
         "abuse_icon": false
       }
     ]
-  },
-  "money": {
-    "read": "2026-12-23",
-    "shine": {
-      "name": "Needham Council on Aging",
-      "phone": "(781) 453-8076"
-    },
-    "heat": {
-      "name": "South Middlesex Opportunity Council",
-      "phone": "(508) 620-2342",
-      "note": ""
-    },
-    "assessors": {
-      "phone": "(508) 647-6420",
-      "ext": "",
-      "url": "https://www.natickma.gov/303/Assessors"
-    },
-    "clause_41c_age": 65,
-    "court": {
-      "name": "Middlesex Probate and Family Court North",
-      "address": "370 Jackson Street, 5th floor, Lowell, MA 01852",
-      "phone": "(978) 656-7700",
-      "url": "https://www.mass.gov/locations/middlesex-probate-and-family-court-north-lowell"
-    }
   }
 }
