@@ -204,7 +204,7 @@ You can borrow the idea at home. Write down when your parent gets up for a week.
 - **Light the way.** The National Institute on Aging suggests [night lights in the bedroom, hall and bathroom](https://www.nia.nih.gov/health/sleep/managing-sleep-problems-alzheimers-disease).
 - **Shift the drinks.** For a parent with dementia, the Alzheimer’s Association suggests [cutting back on liquids, not stopping them](https://www.alz.org/help-support/caregiving/stages-behaviors/wandering), for up to two hours before bed.
 - **Call the doctor** if the night waking is new. The same Institute page says a medical condition or a medicine can cause sleep problems.
-- **Check the bed.** Our guide to [bed rails](../bed-rails/) covers when one helps and when it is a danger.
+- **Check the bed.** Our guide to [bed rails](../bed-rails/) covers when one helps and when it is a danger. If they struggle to sit up, a [bed ladder or bed handle](bed-ladder-for-a-parent.html) may help.
 
 **Before you buy, ask about borrowing.** MassAbility, the state disability agency, lends assistive equipment [free for up to four weeks](https://www.mass.gov/info-details/assistive-technology-available-inventory-and-resources) through centers in Boston, Worcester and Pittsfield. We could not confirm that a bed alarm is in stock, so call first.
 
