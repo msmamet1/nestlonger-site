@@ -4224,6 +4224,8 @@
     }
     function paidAll() { return F.notes.map(paidOf).filter(Boolean).sort(newest); }
     function paidIn(year) { return paidAll().filter(function (x) { return x.day.slice(0, 4) === year; }); }
+    // The newest year with anything in it, so what was paid in December is still in view in January.
+    function paidYear() { return paidAll().reduce(function (y, x) { return x.day.slice(0, 4) > y ? x.day.slice(0, 4) : y; }, ''); }
     function sum(list) { return list.reduce(function (n, x) { return n + x.cents; }, 0); }
     // The people on the page in the order they joined. Two with one name are told apart: "Ana (2)".
     function payers() {
@@ -4234,7 +4236,8 @@
       });
     }
     function paidRow() {
-      return paidAll().length ? el('p', { 'class': 'nl-fam-add' }, [button('What was paid: ' + money(sum(paidIn(today().slice(0, 4)))) + ' this year', function () {
+      var y = paidYear();
+      return y ? el('p', { 'class': 'nl-fam-add' }, [button('What was paid: ' + money(sum(paidIn(y))) + (y === today().slice(0, 4) ? ' this year' : ' in ' + y), function () {
         paid = { family: F.id, year: '', more: 10 }; form = ''; tell(''); draw(); goTo('nl-fam-paid');
       }, 'nl-link-btn')]) : null;
     }
@@ -4285,8 +4288,10 @@
       if (x) paid.year = x.day.slice(0, 4);
       paidAll().forEach(function (e) { var y = e.day.slice(0, 4); if (years.indexOf(y) < 0) years.push(y); });
       years.sort().reverse();
-      if (years.indexOf(paid.year) < 0) paid.year = now;
-      var year = select(years.map(function (y) { return [y, y]; }), paid.year), list = paidIn(paid.year), totals = paidTotals(list), owed = owedWords(totals), some = list.slice(0, paid.more);
+      if (years.indexOf(paid.year) < 0) paid.year = paidYear() || now;
+      var year = select(years.map(function (y) { return [y, y]; }), paid.year), list = paidIn(paid.year), totals = paidTotals(list), some = list.slice(0, paid.more);
+      // Money still to pay back doesn't end with the year. The printed list and the file are one year's.
+      var every = paidAll(), owed = owedWords(paidTotals(every)), many = every.some(function (e) { return e.day.slice(0, 4) !== every[0].day.slice(0, 4); });
       if (x) some = list.slice(0, Math.max(paid.more, list.indexOf(list.filter(function (e) { return e.n === x.n; })[0]) + 1));
       year.addEventListener('change', function () { paid.year = year.value; paid.more = 10; draw(); });
       function a(href, text) { return el('p', { style: 'margin-bottom:var(--nl-space-s)' }, [el('a', { href: href, target: '_blank', rel: 'noopener', text: text })]); }
@@ -4294,7 +4299,7 @@
         el('h2', { 'class': 'nl-fam-h', id: 'nl-fam-paid', tabindex: '-1', style: 'margin-top:0', text: 'What was paid' }), field('Which year?', year),
         totals.length ? el('ul', { 'class': 'nl-fam-list' }, totals.map(function (t) { return el('li', {}, [el('strong', { text: t.name + ': ' }), money(t.all)]); }))
           : el('p', { 'class': 'nl-form-lede', text: 'Nothing written down for ' + paid.year + '.' }),
-        owed ? el('p', {}, [el('strong', { text: 'Still to pay back: ' }), owed]) : null,
+        owed ? el('p', {}, [el('strong', { text: 'Still to pay back' + (many ? ', all years' : '') + ': ' }), owed]) : null,
         el('p', { 'class': 'nl-start-note', style: 'margin-bottom:var(--nl-space-m)', text: 'This adds up what was typed. It isn’t a bill, and it doesn’t say who owes what.' }),
         a('/guides/sharing-care-with-siblings/', 'Sharing the costs with brothers and sisters'), a('/guides/family-caregiver-agreement/', 'A written agreement, before a parent pays you'),
         some.length ? el('h2', { 'class': 'nl-fam-h', text: 'Each one' }) : null,
@@ -4310,7 +4315,7 @@
         some.length < list.length ? el('p', {}, [button('Show more', function () { var at = some.length; paid.more = at + 10; draw(); goTo('nl-fam-n' + list[at].n.id); }, 'nl-btn nl-btn-ghost')]) : null,
         form === 'paid' ? paidForm() : el('p', { 'class': 'nl-fam-add' }, [button('Add something you paid for', function () { tell(''); openForm('paid'); }, 'nl-btn nl-btn-primary')]),
         el('div', { 'class': 'nl-fam-btns' }, [
-          demo || !list.length ? null : button('Print the list', function () { tell(''); paidSheet(paid.year, list, totals, owed); window.print(); }, 'nl-link-btn'),
+          demo || !list.length ? null : button('Print the list', function () { tell(''); paidSheet(paid.year, list, totals, owedWords(totals)); window.print(); }, 'nl-link-btn'),
           demo || !list.length ? null : button('Save it as a file', function () { tell(''); giveFile(paidFile(list), 'what-was-paid-' + paid.year + '.csv', 'text/csv'); }, 'nl-link-btn'),
           button('Back to the notes', function () { paid = null; form = ''; tell(''); draw(); scrollTo(0, 0); }, 'nl-link-btn')])
       ];
@@ -4323,7 +4328,7 @@
       }
       [el('h1', { text: F.title }), el('p', { text: 'What was paid in ' + year + '. Printed ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + ', by ' + member(F.me).name + '.' }),
         el('h2', { text: 'What each one paid' })]
-        .concat(totals.map(function (t) { return el('p', {}, [el('strong', { text: t.name + ': ' }), money(t.all)]); }), owed ? el('p', {}, [el('strong', { text: 'Still to pay back: ' }), owed]) : null,
+        .concat(totals.map(function (t) { return el('p', {}, [el('strong', { text: t.name + ': ' }), money(t.all)]); }), owed ? el('p', {}, [el('strong', { text: 'Still to pay back from ' + year + ': ' }), owed]) : null,
           el('p', { text: 'This adds up what was typed. It isn’t a bill, and it doesn’t say who owes what.' }), el('h2', { text: 'Each one' }),
           table(list.slice().reverse().map(function (x) { return [day(x.day, true), x.what, x.by, money(x.cents), backWords(x)]; }), ['Day', 'What for', 'Who paid', 'Amount', 'Paid back']))
         .forEach(function (x) { if (x) paper.appendChild(x); });
