@@ -13,7 +13,7 @@ sources:
   - name: "MassHealth (mass.gov)"
     title: "Frail Elder Waiver Fact Sheet (FEW-FS 2026-02)"
     url: "https://www.mass.gov/doc/frail-elder-waiver-fact-sheet-0/download"
-    retrieved: 2026-12-24
+    retrieved: 2027-01-01
   - name: "Centers for Medicare & Medicaid Services (medicaid.gov)"
     title: "CMCS Informational Bulletin: 2027 SSI, Spousal Impoverishment, and Medicare Savings Program Resource Standards, November 24, 2026"
     url: "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf"
@@ -25,7 +25,7 @@ sources:
   - name: "MassHealth (mass.gov)"
     title: "Program financial guidelines for certain MassHealth applicants and members"
     url: "https://www.mass.gov/info-details/program-financial-guidelines-for-certain-masshealth-applicants-and-members"
-    retrieved: 2026-12-24
+    retrieved: 2027-01-01
   - name: "MassHealth (mass.gov)"
     title: "2026 MassHealth Income Standards and Federal Poverty Guidelines, effective March 1, 2026"
     url: "https://www.mass.gov/doc/2026-masshealth-income-standards-and-federal-poverty-guidelines-0/download"
@@ -43,7 +43,7 @@ faq:
     a: "The regulation, 130 CMR 519.007(B)(3), says a person whose income, assets or both are over the waiver standards may still establish eligibility for MassHealth Standard by reducing assets, by meeting a deductible, or both. MassHealth decides each application, so ask MassHealth or the local Aging Services Access Point how that would work for your parent."
 ---
 
-The Frail Elder Waiver is a MassHealth program for a parent [60 or older](https://www.mass.gov/info-details/frail-elder-waiver-information-for-applicants-and-participants) who meets the level of care for a nursing facility but wants to live at home. In 2027 it counts your parent's own income only, [up to $3,087 a month](https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf). That is the federal 2027 figure; MassHealth's own fact sheet still showed 2026 on December 24, 2026: [$2,982 a month in 2026, and $162,660 in 2026 for a spouse's assets](https://www.mass.gov/doc/frail-elder-waiver-fact-sheet-0/download). The local [Aging Services Access Point](../who-helps/#towns) is where you start.
+The Frail Elder Waiver is a MassHealth program for a parent [60 or older](https://www.mass.gov/info-details/frail-elder-waiver-information-for-applicants-and-participants) who meets the level of care for a nursing facility but wants to live at home. In 2027 it counts your parent's own income only, [up to $3,087 a month](https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf). [MassHealth's own list](https://www.mass.gov/info-details/program-financial-guidelines-for-certain-masshealth-applicants-and-members) gives the same figure for 2027. Its fact sheet on the waiver still showed 2026 on January 1, 2027: [$2,982 a month in 2026, and $162,660 in 2026 for a spouse's assets](https://www.mass.gov/doc/frail-elder-waiver-fact-sheet-0/download). The local [Aging Services Access Point](../who-helps/#towns) is where you start.
 
 <aside class="nl-inshort" markdown="1">
 <p class="nl-inshort-h">In short</p>
@@ -125,7 +125,7 @@ A parent 65 or older living at home who applies for regular MassHealth Standard 
   <figcaption>For a parent at home, the waiver's income line is more than twice the regular single limit, and a spouse's income stays out of it. Sources: the 100% federal poverty level figures for a household of one and two from the <a href="https://www.mass.gov/doc/2026-masshealth-income-standards-and-federal-poverty-guidelines-0/download">2026 MassHealth Income Standards and Federal Poverty Guidelines</a>, effective March 1, 2026 (rounded by the state); the $3,087 figure from the federal <a href="https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf">bulletin of November 24, 2026</a>, which sets it for 2027; the rules from <a href="https://www.mass.gov/regulations/130-CMR-519000-masshealth-coverage-types">130 CMR 519.005 and 519.007(B)</a>. Retrieved 2026-12-01; the bulletin 2026-12-24.</figcaption>
 </figure>
 
-Assets work differently for a married parent. Regular MassHealth Standard at home allows a married couple living together [$3,000](https://www.mass.gov/regulations/130-CMR-519000-masshealth-coverage-types). Under the waiver, your parent's limit is $2,000, and the spouse's countable assets can be [$168,720 or less in 2027](https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf). That is the federal maximum for a spouse at home, the same measure [the state's fact sheet](https://www.mass.gov/doc/frail-elder-waiver-fact-sheet-0/download) used for 2026.
+Assets work differently for a married parent. Regular MassHealth Standard at home allows a married couple living together [$3,000](https://www.mass.gov/regulations/130-CMR-519000-masshealth-coverage-types). Under the waiver, your parent's limit is $2,000, and the spouse's countable assets can be [$168,720 or less in 2027](https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf). [MassHealth's list](https://www.mass.gov/info-details/program-financial-guidelines-for-certain-masshealth-applicants-and-members) has the same 2027 amount. It is the maximum for a spouse at home, the same measure [the state's fact sheet](https://www.mass.gov/doc/frail-elder-waiver-fact-sheet-0/download) used for 2026.
 
 <figure class="nl-post-figure">
   <p class="nl-post-figure-title">The two routes for a parent 65 or older at home, side by side</p>
