@@ -50,7 +50,9 @@ def with_todo(raw, page, item, version):
     m = STEP.search(raw)
     if not m:
         return None if item else raw
-    script = f'{m.group("ind")}<script src="{"../" * page.count("/")}assets/family-add.js?v={version}" defer></script>\n' if item else ""
+    # A page with a form to fill in loads the script itself, before fill-form.js. Twice would show the link twice.
+    own = re.search(r'<script[^>]*src="[^"]*family-add\.js', raw[: m.start()] + raw[m.end():])
+    script = f'{m.group("ind")}<script src="{"../" * page.count("/")}assets/family-add.js?v={version}" defer></script>\n' if item and not own else ""
     return (raw[: m.start()] + m.group("ind") + '<div class="nl-next-step" data-plan="end"' + (attributes(page, item) if item else "") + ">"
             + m.group("body") + script + m.group("end") + raw[m.end():])
 
