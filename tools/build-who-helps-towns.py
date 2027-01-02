@@ -656,13 +656,14 @@ def page(t, all_listings=()):
             sys.exit(f"{slug}: unknown source id(s) {missing}")
     cite = lambda ids: bt.cite(ids, order)
     coa, asap = t["coa"], t["asap"]
-    title = f"Who helps older adults in {name}, MA"
+    title = f"{name}, MA home care and Council on Aging: who to call"
+    h1 = f"Home care and help for older adults in {name}, MA"
     path = f"who-helps/{slug}.html"
-    desc = (f"{name}'s Council on Aging and the regional Aging Services Access Point: "
-            f"phone, address and what each offers, from the town and the state.")
+    desc = (f"{name} Council on Aging, home care, rides and meals: who to call, "
+            f"with phone numbers from the town and the state.")
     if t.get("home_health"):
-        desc = (f"{name}'s Council on Aging, Aging Services Access Point, and Medicare-certified "
-                f"home health agencies and hospices, from the town, the state and CMS.")
+        desc = (f"{name} Council on Aging, home care, rides, meals and home health agencies: who to call, "
+                f"with phone numbers from the town, the state and Medicare.")
     office = lambda o, kind: {"@type": "GovernmentOffice" if kind == "coa" else "Organization",
                               "name": o["name"], "telephone": o["phone"], "url": o["url"],
                               "address": {"@type": "PostalAddress", "streetAddress": o["address"].split(",")[0],
@@ -695,7 +696,7 @@ def page(t, all_listings=()):
     out.append('  <main id="main">')
     out.append('  <article class="nl-blog">\n    <div class="nl-blog-inner">')
     out.append(f'      <div class="nl-eyebrow"><a href="./">Who helps</a> · {e(t.get("region", "South Shore"))}</div>')
-    out.append(f'      <h1 class="nl-blog-h1">{e(title)}</h1>')
+    out.append(f'      <h1 class="nl-blog-h1">{e(h1)}</h1>')
     out.append(f'      <div class="nl-post-meta">Checked against the state and town sources <time datetime="{t["checked"]}">{bt.human(t["checked"])}</time></div>')
     out.append('      <div class="nl-post-body">')
     out.append(f'        <p>{e(t["summary"])}</p>')
@@ -704,7 +705,9 @@ def page(t, all_listings=()):
     out.append(f'          <p><strong>Call first:</strong> the {e(coa["name"])}, <a href="tel:{tel(coa["phone"])}" data-family-name="{e(coa["name"], quote=True)}" data-family-about="Council on Aging, for what the town runs">{e(coa["phone"])}</a>, for what the town runs. Then {e(asap["name"])}, <a href="tel:{tel(asap["phone"])}" data-family-name="{e(asap["name"], quote=True)}" data-family-about="Aging Services Access Point, for help at home">{e(asap["phone"])}</a>, for help at home.</p>')
     out.append('        </div>')
 
-    out.append(f'        <h2 id="council">{e(name)} Council on Aging</h2>')
+    # "Senior center" only where that is the name of the place, as the town or the state's list gives it.
+    center = " and senior center" if "Senior Center" in coa["name"] + coa.get("listed_as", "") else ""
+    out.append(f'        <h2 id="council">{e(name)} Council on Aging{center}</h2>')
     out.append('        <table>\n          <tbody>')
     # No listed_as means the state's council map has no entry for the town, so only the town's page is cited.
     listed = f' (the state lists it as {e(coa["listed_as"])})' if coa.get("listed_as") else ""
@@ -727,8 +730,9 @@ def page(t, all_listings=()):
     out += offers(t, cite)
     out.append(borrow(t))
 
-    out.append('        <h2 id="aging-services">The regional Aging Services Access Point</h2>')
+    out.append(f'        <h2 id="aging-services">Help at home in {e(name)}: {e(re.sub(r", Inc[.]?$", "", asap["name"]))}</h2>')
     out.append(f'        <p>An Aging Services Access Point is an agency under contract with the state\'s Executive Office of Aging &amp; Independence for adults 60 and older and their caregivers. For {e(name)} it is {e(asap["name"].rstrip("."))}.{cite(asap["src"])}</p>')
+    out.append(f'        <p><strong>Daily help, or someone there day and night?</strong> Ask them for Options Counseling, which goes over the services available nearby.{cite(["state-asap"])} First read <a href="../guides/overnight-and-live-in-care/">overnight or live-in care: which one</a>.</p>')
     out.append('        <table>\n          <tbody>')
     out.append(f'            <tr><th scope="row">Agency</th><td>{e(asap["name"])}</td></tr>')
     out.append(f'            <tr><th scope="row">Address</th><td>{e(asap["address"])}</td></tr>')
