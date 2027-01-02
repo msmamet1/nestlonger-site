@@ -3,17 +3,17 @@ title: "Power of Attorney in Massachusetts for a Parent: What It Does, and Where
 search_title: "Power of Attorney in Massachusetts for a Parent (2026)"
 description: "A Massachusetts power of attorney for a parent needs durable wording. Selling the house adds a notary, and Social Security needs a separate application."
 date: 2026-12-22
-updated: 2026-12-27
+updated: 2027-01-02
 category: The paperwork
 sources:
   - name: "Massachusetts General Laws (malegislature.gov)"
     title: "Chapter 190B, Section 5-501: Definition of a durable power of attorney (with sections 5-502 to 5-507)"
     url: "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-501"
-    retrieved: 2026-12-22
+    retrieved: 2027-01-02
   - name: "Massachusetts General Laws (malegislature.gov)"
     title: "Chapter 183, Section 32: Letters of attorney; applicability of law (with sections 29 and 30)"
     url: "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183/Section32"
-    retrieved: 2026-12-22
+    retrieved: 2027-01-02
   - name: "Massachusetts General Laws (malegislature.gov)"
     title: "Chapter 201D, Section 5: Authority of a health care agent (with section 2)"
     url: "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter201D/Section5"
@@ -41,7 +41,11 @@ sources:
   - name: "National Institute on Aging (alzheimers.gov)"
     title: "Planning After a Dementia Diagnosis"
     url: "https://www.alzheimers.gov/life-with-dementia/planning-after-diagnosis"
-    retrieved: 2026-12-22
+    retrieved: 2027-01-02
+  - name: "Trial Court Law Libraries (mass.gov)"
+    title: "Massachusetts legal forms for subjects M to P: Power of attorney"
+    url: "https://www.mass.gov/info-details/massachusetts-legal-forms-for-subjects-m-p"
+    retrieved: 2027-01-02
 faq:
   - q: "Does a power of attorney have to be notarized in Massachusetts?"
     a: "The durable power of attorney law, M.G.L. chapter 190B, sections 5-501 to 5-507, does not ask for a notary or witnesses. Real estate is different. Chapter 183, section 32 applies the rules for acknowledging and recording deeds to a power of attorney used to convey real estate, and section 30 says an acknowledgment made in Massachusetts is made before a justice of the peace or notary public. If your parent owns a home, ask the attorney to have the document acknowledged when it is signed."
@@ -64,6 +68,16 @@ A durable power of attorney lets your parent name you, in writing, to handle the
 
 This page explains what the law and the agencies say. It is not legal advice, and an attorney should read your parent's document before you rely on it.
 {: .nl-post-note }
+
+## How to get a power of attorney in Massachusetts {#how-to}
+
+There's no state form for this. The state's Trial Court Law Libraries say there are "[no official or standard power of attorney forms for Massachusetts](https://www.mass.gov/info-details/massachusetts-legal-forms-for-subjects-m-p#power-of-attorney)."
+
+1. **Your parent picks the person,** and a backup. It's their choice, and they have to [understand what they sign](https://www.alzheimers.gov/life-with-dementia/planning-after-diagnosis).
+2. **Get the document written.** An attorney can write one. The law libraries send samples free if you ask.
+3. **Check the wording.** It needs a [durable sentence](#durable). It should also say whether you may sell the house and handle taxes.
+4. **Your parent signs before a notary.** The law asks for one only when [the house is involved](#notary), but a later sale can depend on it.
+5. **Show the bank now,** while your parent can answer its questions. Keep the original where you can find it.
 
 ## Which paper does the job in front of you need? {#which-paper}
 
@@ -99,6 +113,17 @@ Pick the thing you are trying to do, then say whether your parent can still unde
     <div class="nl-qc-none">Pick one answer for each question to see which paper fits.</div>
   </div>
 </form>
+
+## Massachusetts power of attorney requirements {#requirements}
+
+| What | Does the law ask for it? |
+| --- | --- |
+| In writing | Yes, [naming the person who will act](https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-501) |
+| Durable wording | Yes, if it has to [keep working](#durable) after your parent loses capacity |
+| Your parent understands it | Yes, [when they sign](https://www.alzheimers.gov/life-with-dementia/planning-after-diagnosis) |
+| A notary or justice of the peace | Only to [sell or transfer real estate](https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183/Section32) |
+| Witnesses | Not mentioned in the power of attorney law, sections 5-501 to 5-507 |
+| A state form | [There isn't one](https://www.mass.gov/info-details/massachusetts-legal-forms-for-subjects-m-p#power-of-attorney). Form M-2848 is for [state taxes only](#state-tax-form) |
 
 ## What words make it durable? {#durable}
 
@@ -174,13 +199,18 @@ Each office below has its own rule. The table is the list to keep.
   <figcaption>Each row comes from the statute or agency page linked in it, all retrieved 2026-12-22.</figcaption>
 </figure>
 
-Three of these are worth planning for:
-
-- **Social Security.** The agency says a power of attorney or a joint bank account [does not give you legal authority](https://www.ssa.gov/payee/faqrep.htm) to manage your parent's benefits. If your parent cannot manage them, you apply at a Social Security office.
-- **Federal taxes.** A general document can fall short because it does not name tax types, forms and years. If it grants authority broad enough to include federal taxes, [Publication 947](https://www.irs.gov/publications/p947) lets the attorney in fact sign Form 2848 for your parent, with a signed statement that the original is valid under state law.
-- **State taxes.** Form M-2848 is also titled "Power of Attorney," and it turns up in searches for one. It reaches [state tax matters only](https://www.mass.gov/doc/form-m-2848-power-of-attorney-and-declaration-of-representative/download). It does not let you pay your parent's bills.
-
 <div class="nl-rows">
+<details class="nl-row" id="three-offices">
+<summary><span><span class="nl-row-q">Social Security, federal taxes and state taxes</span> <span class="nl-row-line">Three offices that want their own paper</span></span></summary>
+<div class="nl-row-a">
+<p>Three of these are worth planning for:</p>
+<ul>
+<li><strong>Social Security.</strong> The agency says a power of attorney or a joint bank account <a href="https://www.ssa.gov/payee/faqrep.htm">does not give you legal authority</a> to manage your parent's benefits. If your parent cannot manage them, you apply at a Social Security office.</li>
+<li><strong>Federal taxes.</strong> A general document can fall short because it does not name tax types, forms and years. If it grants authority broad enough to include federal taxes, <a href="https://www.irs.gov/publications/p947">Publication 947</a> lets the attorney in fact sign Form 2848 for your parent, with a signed statement that the original is valid under state law.</li>
+<li><strong>State taxes.</strong> Form M-2848 is also titled "Power of Attorney," and it turns up in searches for one. It reaches <a href="https://www.mass.gov/doc/form-m-2848-power-of-attorney-and-declaration-of-representative/download">state tax matters only</a>. It does not let you pay your parent's bills.</li>
+</ul>
+</div>
+</details>
 <details class="nl-row" id="state-tax-form">
 <summary><span><h3 class="nl-row-q">Fill in the state tax form here</h3> <span class="nl-row-line">Form M-2848, so you can deal with the state about your parent’s taxes</span></span></summary>
 <div class="nl-row-a">
@@ -227,11 +257,15 @@ The law gives you three things to bring to that conversation:
 
 A simpler step comes first. While your parent is well, take the document to their bank together and ask whether anything is missing.
 
-## An example: signed, but not enough to sell
-
-Say your mother lives in Scituate and names you in a durable power of attorney. She signs it at the kitchen table with no notary. Two years later she has dementia and needs to move, and you want to sell the house.
-
-The document may be durable, but the sale also needs one that can be [acknowledged and recorded](https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183/Section32), and she may no longer be able to sign a new one. That can leave you asking the court for a [conservator](https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-401). A notary at the first signing would have avoided that question. Her Social Security still takes its own application either way.
+<div class="nl-rows">
+<details class="nl-row">
+<summary><span><h3 class="nl-row-q">An example: signed, but not enough to sell</h3> <span class="nl-row-line">What a missing notary can cost two years later</span></span></summary>
+<div class="nl-row-a">
+<p>Say your mother lives in Scituate and names you in a durable power of attorney. She signs it at the kitchen table with no notary. Two years later she has dementia and needs to move, and you want to sell the house.</p>
+<p>The document may be durable, but the sale also needs one that can be <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183/Section32">acknowledged and recorded</a>, and she may no longer be able to sign a new one. That can leave you asking the court for a <a href="https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter190B/ArticleV/Section5-401">conservator</a>. A notary at the first signing would have avoided that question. Her Social Security still takes its own application either way.</p>
+</div>
+</details>
+</div>
 
 ## Before your parent signs, check the durable wording {#before-signing}
 
@@ -246,8 +280,6 @@ The document may be durable, but the sale also needs one that can be [acknowledg
   <li><label><input type="checkbox"> <span>You know where the original is kept.</span></label></li>
 </ul>
 <p class="nl-checklist-count" data-for="poa-list" aria-live="polite"></p>
-
-For forms, the state's Trial Court Law Libraries [ask you to contact them](https://www.mass.gov/info-details/massachusetts-legal-forms-for-subjects-m-p) for help finding one.
 
 <script src="../assets/family-add.js?v=0" defer></script>
 <script src="../assets/fill-form.js?v=0" defer></script>
