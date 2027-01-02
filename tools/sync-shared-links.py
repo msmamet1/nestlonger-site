@@ -436,18 +436,26 @@ def fix_landmarks(html):
 
 
 def fix_plan(html, prefix):
-    """Fill each plan block. Retry-safe."""
+    """Fill each plan block. data-town puts the town in the question; data-zip goes in the links,
+    with one more link for a parent who lives in another town. Retry-safe."""
     def fill(m):
         i, src = m.group("ind"), m.group("src")
+        opening = m.group(0)[: m.group(0).index(">")]
+        known = {k: v for k, v in re.findall(r' data-(town|zip)="([^"]*)"', opening)}
+        town, zip_code = known.get("town", ""), known.get("zip", "")
+        keep = "".join(f' data-{k}="{v}"' for k, v in known.items())
+        ask = f"Who in {town} are you asking about?" if town else "Who are you asking about?"
+        zip_part = f"&amp;zip={zip_code}" if zip_code else ""
         tiles = "".join(
-            f'{i}    <a class="nl-start-tile" href="{prefix}start/?src={src}&amp;who={who}">{label}</a>\n'
+            f'{i}    <a class="nl-start-tile" href="{prefix}start/?src={src}{zip_part}&amp;who={who}">{label}</a>\n'
             for who, label in WHO)
-        return (f'{i}<aside class="nl-post-cta nl-plan-start" data-plan="{m.group("place")}" data-src="{src}" '
+        elsewhere = (f'{i}  <p><a href="{prefix}start/?src={src}">My parent lives somewhere else</a></p>\n' if zip_code else "")
+        return (f'{i}<aside class="nl-post-cta nl-plan-start" data-plan="{m.group("place")}" data-src="{src}"{keep} '
                 f'aria-label="Free plan">\n'
-                f'{i}  <div class="nl-post-cta-h">Who are you asking about?</div>\n'
+                f'{i}  <div class="nl-post-cta-h">{ask}</div>\n'
                 f'{i}  <div class="nl-start-tiles">\n{tiles}{i}  </div>\n'
                 f'{i}  <p>A few questions, then a plan with a first step. Free, and no email needed to see it.</p>\n'
-                f'{i}</aside>')
+                f'{elsewhere}{i}</aside>')
     return PLAN_RE.sub(fill, html)
 
 

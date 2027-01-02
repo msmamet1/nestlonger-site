@@ -730,6 +730,11 @@ def page(t, all_listings=()):
     out += offers(t, cite)
     out.append(borrow(t))
 
+    # The plan's first question, with the town in it. One ZIP code: the links carry it, so the plan doesn't ask.
+    zips = (t.get("home_health") or {}).get("zips") or []
+    known = f' data-town="{e(name, quote=True)}"' + (f' data-zip="{zips[0]}"' if len(zips) == 1 else "")
+    out.append(bt.plan("mid", src).replace("></aside>", f"{known}></aside>"))
+
     out.append(f'        <h2 id="aging-services">Help at home in {e(name)}: {e(re.sub(r", Inc[.]?$", "", asap["name"]))}</h2>')
     out.append(f'        <p>An Aging Services Access Point is an agency under contract with the state\'s Executive Office of Aging &amp; Independence for adults 60 and older and their caregivers. For {e(name)} it is {e(asap["name"].rstrip("."))}.{cite(asap["src"])}</p>')
     out.append(f'        <p><strong>Daily help, or someone there day and night?</strong> Ask them for Options Counseling, which goes over the services available nearby.{cite(["state-asap"])} First read <a href="../guides/overnight-and-live-in-care/">overnight or live-in care: which one</a>.</p>')
@@ -779,7 +784,7 @@ def page(t, all_listings=()):
     for n, s in enumerate(sources, 1):
         out.append(f'          <li id="src-{n}"><a href="{e(s["url"], quote=True)}">{e(s["name"])}</a>. Retrieved {bt.human(s.get("read", t["checked"]))}.</li>')
     out.append('        </ol>\n        </details>\n      </div>')
-    # End block only: several of these pages are near the height limit on a phone.
+    # The block above asks already, so tools/sync-shared-links.py makes this one a button.
     out.append(bt.plan("end", src))
     out.append('    </div>\n  </article>\n  </main>\n')
     out += [bt.FOOTER, "", bt.NAV_SCRIPT, FAMILY_SCRIPT, "</body>", "</html>", ""]

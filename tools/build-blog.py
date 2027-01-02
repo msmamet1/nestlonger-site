@@ -267,15 +267,11 @@ PRODUCT_LINK_RE = re.compile(
 )
 
 
-# Posts already near the height limit on a phone get the plan block at the end only.
-LONG_POSTS = {"jubileetv-review", "home-care-vs-home-health-massachusetts"}
-
-
 def with_plan(fragment, slug):
     """The plan block after the first answered section: before the second <h2>, in a
     post with three or more. tools/sync-shared-links.py writes what goes in it."""
     heads = [m.start() for m in re.finditer(r"<h2\b", fragment)]
-    if len(heads) < 3 or slug in LONG_POSTS:
+    if len(heads) < 3:
         return fragment
     block = f'<aside class="nl-post-cta nl-plan-start" data-plan="mid" data-src="blog/{slug}"></aside>\n'
     return fragment[: heads[1]] + block + fragment[heads[1]:]
