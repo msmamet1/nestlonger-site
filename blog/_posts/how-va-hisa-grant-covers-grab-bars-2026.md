@@ -3,7 +3,7 @@ title: "VA HISA Grant 2026: The Limits, What Is on the List, How to Apply and Ho
 search_title: "VA HISA Grant 2026: The Limits, the List and How to Apply"
 description: "The VA’s HISA grant has a lifetime limit of $6,800 or $2,000. See which limit applies, what is on the VA’s list, how to apply and how long it takes."
 date: 2026-08-29
-updated: 2026-12-27
+updated: 2027-01-02
 category: Paying for it
 sources:
   - name: "VA Prosthetic and Sensory Aids Service, HISA page"
@@ -13,7 +13,7 @@ sources:
   - name: "VHA Directive 1173.14(2), amended November 16, 2025 (va.gov)"
     title: "Home Improvements and Structural Alterations (HISA) Program"
     url: "https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739"
-    retrieved: 2026-12-24
+    retrieved: 2027-01-02
   - name: "38 CFR 17.3105, lifetime limits"
     title: "HISA benefit lifetime limits"
     url: "https://www.law.cornell.edu/cfr/text/38/17.3105"
@@ -145,20 +145,36 @@ The VA’s public page is short. Its [policy directive](https://www.va.gov/vhapu
       <tr><td>Interior and exterior lighting</td><td>Within HISA</td></tr>
       <tr><td>Grab bars</td><td>Not named. See below</td></tr>
       <tr><td>Stair lift, porch lift, portable ramp, hospital bed</td><td>Not HISA. A different VA fund</td></tr>
+      <tr><td>Shower chair</td><td>Not HISA. Its own request, under the <a href="https://www.law.cornell.edu/cfr/text/38/17.3230">household items rule</a></td></tr>
       <tr><td>Walk-in tub, jetted tub or spa</td><td>Outside HISA</td></tr>
       <tr><td>Elevator, new construction, exterior deck</td><td>Outside HISA</td></tr>
       <tr><td>New roof, furnace or other upkeep</td><td>Outside HISA</td></tr>
     </tbody>
   </table>
   </div>
-  <figcaption>Source: <a href="https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739">VHA Directive 1173.14(2)</a>, section 7, read December 24, 2026. These are the policy’s examples. The VA still has to find each project medically justified.</figcaption>
+  <figcaption>Source: <a href="https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739">VHA Directive 1173.14(2)</a>, section 7, read January 2, 2027. These are the policy’s examples. The VA still has to find each project medically justified.</figcaption>
 </figure>
 
-**A stair lift is a separate request.** The directive says stair glides, porch lifts and portable ramps “should be purchased using the [Prosthetic Service’s specific purpose funds and not HISA](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739).” So a no from HISA is not the VA’s last word on a stair lift. Ask the doctor for a prosthetics request instead, and ask whether it leaves the HISA balance alone.
+### A roll-in shower through HISA {#roll-in-shower}
+
+VA policy lists “[roll-in, barrier-free showers, or conversion from bathtub to seated shower](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739)” as HISA projects. The VA still decides each case. Ask the doctor to put both of these in one prescription:
+
+- **The shower,** and why the tub isn’t safe for your parent.
+- **A wider doorway,** if a wheelchair has to get through.
+
+Ask the contractor to list permit and inspection fees on the estimate. The same policy counts them as part of the project.
+
+The policy puts walk-in tubs, the kind with a door, outside HISA. See [what changing a tub to a shower involves](tub-to-shower-conversion-massachusetts.html).
+
+### A stair lift: ask for it outside HISA {#stair-lift}
+
+The VA calls it a stair glide. Its policy says stair glides, porch lifts and portable ramps “should be purchased using the [Prosthetic Service’s specific purpose funds and not HISA](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739).” So a no from HISA isn’t the VA’s last word.
+
+1. **Ask the VA doctor** for a prosthetics request for a stair glide.
+2. **Ask the Prosthetics office** whether it leaves the HISA balance alone.
+3. **Look at the stairs** with the questions for [the first installer visit](stair-lift-installation-massachusetts.html#ask).
 
 **Ask about grab bars by name.** We found no mention of [grab bars](../grab-bars.html) on the VA’s HISA page, in the directive or on the form. A VA [guide for its clinicians](https://www.ruralhealth.va.gov/products/docs/Home-Assessment-Modifications-Guide-for-Providers-508c.pdf) does list them among the equipment to recommend. Ask the Prosthetics office which route they use. If your parent needs a shower too, ask for the bars in the same prescription.
-
-**A shower chair is not a HISA project either.** It falls under the VA’s rule for [household items and equipment](https://www.law.cornell.edu/cfr/text/38/17.3230), and needs its own request.
 
 ## How do you apply? {#apply}
 
@@ -223,6 +239,10 @@ Everything goes to the VA medical center where your parent gets care. If they ar
 <p class="nl-post-note">The veteran can stop it at any time, in writing or at <a href="tel:+18008271000" style="white-space:nowrap">1-800-827-1000</a>. <a href="https://www.vba.va.gov/pubs/forms/VBA-21-0845-ARE.pdf">Open the blank form on va.gov (PDF)</a>. Three pages, dated May 2026. Read December 27, 2026.</p>
 </div>
 </details>
+<details class="nl-row">
+<summary><span><span class="nl-row-q">You do not need three bids</span> <span class="nl-row-line">An older VA brochure still asks for them</span></span></summary>
+<div class="nl-row-a"><p class="nl-row-p">An older <a href="https://www.prosthetics.va.gov/Docs/HISA_NEW.pdf">VA brochure</a> still online asks for quotes from at least three contractors. The current directive says there is <a href="https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739">no longer a requirement for three</a>. It does ask that the contractor be licensed, bonded or insured.</p></div>
+</details>
 </div>
 
 The [rule](https://www.law.cornell.edu/cfr/text/38/17.3120) asks for five things. Tick them off as you go.
@@ -236,8 +256,6 @@ The [rule](https://www.law.cornell.edu/cfr/text/38/17.3120) asks for five things
   <li><label><input type="checkbox"> <span><strong>Your own copies.</strong> Write the date you handed each one in.</span></label></li>
 </ul>
 <p class="nl-checklist-count" data-for="hisa-list" aria-live="polite"></p>
-
-**You do not need three bids.** An older [VA brochure](https://www.prosthetics.va.gov/Docs/HISA_NEW.pdf) still online asks for quotes from at least three contractors. The current directive says there is [no longer a requirement for three](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739). It does ask that the contractor be licensed, bonded or insured.
 
 **Wait for the approval letter.** The directive lets a VA office pay for work done without approval only in [narrow cases](https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=5739). If the work is already finished, call Prosthetics now: one of those cases turns on filing within 30 days of completion.
 
@@ -365,7 +383,7 @@ The rules set four deadlines. Three are the VA’s. One is yours.
     <text class="hs-t" x="62" y="332">Days from your request, or from</text>
     <text class="hs-t" x="62" y="350">its inspection if it does one</text>
   </svg>
-  <figcaption>Green steps are the VA’s, the brown one is yours. Sources: <a href="https://www.law.cornell.edu/cfr/text/38/17.3125">38 CFR 17.3125</a> and <a href="https://www.law.cornell.edu/cfr/text/38/17.3130">17.3130</a>, read December 24, 2026.</figcaption>
+  <figcaption>The 60 days are yours. The other three are the VA’s. Sources: <a href="https://www.law.cornell.edu/cfr/text/38/17.3125">38 CFR 17.3125</a> and <a href="https://www.law.cornell.edu/cfr/text/38/17.3130">17.3130</a>, read December 24, 2026.</figcaption>
 </figure>
 
 **The 60 days are the trap.** The work has to be done, photographed and billed inside them. Get a start date from the contractor before you turn in the application. If the job runs late, answer the VA’s reminder. You have [30 days to explain the delay](https://www.law.cornell.edu/cfr/text/38/17.3130) before it can close the file or ask for the advance back.
@@ -393,9 +411,11 @@ If the answer is no, the letter must [say why and how to appeal](https://www.law
   <summary><span><span class="nl-row-q">If HISA does not stretch far enough</span> <span class="nl-row-line">The state’s loan, at zero interest</span></span></summary>
   <div class="nl-row-a"><p class="nl-row-p">The state’s <a href="https://www.mass.gov/home-modification-loan-program-hmlp">Home Modification Loan Program</a> lists bathrooms, ramps and stair lifts among its projects. It is a loan, up to <a href="https://www.cedac.org/hmlp/">$50,000 at zero interest for property owners</a>, repaid when the home is sold or transferred. Income limits apply.</p></div>
 </details>
+<details class="nl-row">
+  <summary><span><span class="nl-row-q">An example: a shower and a stair lift</span> <span class="nl-row-line">Two requests, and a loan for the rest</span></span></summary>
+  <div class="nl-row-a"><p class="nl-row-p">Say your father in Weymouth gets VA care and has a bad hip that is not service-connected, and no single rating of 50 percent. His limit in the rule is <a href="https://www.law.cornell.edu/cfr/text/38/17.3105">$2,000</a>. You ask his VA doctor for two things: a HISA prescription for a seated shower with grab bars, and a separate prosthetics request for a stair lift. You send the loan program the part of the shower bill HISA leaves.</p></div>
+</details>
 </div>
-
-Say your father in Weymouth gets VA care and has a bad hip that is not service-connected, and no single rating of 50 percent. His limit in the rule is [$2,000](https://www.law.cornell.edu/cfr/text/38/17.3105). You ask his VA doctor for two things: a HISA prescription for a seated shower with grab bars, and a separate prosthetics request for a stair lift. You send the loan program the part of the shower bill HISA leaves.
 
 ## Is this the same as the bigger VA housing grants? {#bigger-grants}
 
