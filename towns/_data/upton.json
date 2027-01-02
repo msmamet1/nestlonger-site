@@ -133,9 +133,10 @@
     "address": "Room 201, 1 Main Street",
     "phone": "508-529-2633",
     "hours": "Monday, Wednesday and Thursday 8:00 am to 4:00 pm; Tuesday to 6:00 pm; Friday to noon",
-    "permit_name": "PermitPro",
-    "permit_url": "https://upton.patriotpermitpro.com/",
+    "permit_name": "the town's permits page",
+    "permit_url": "https://uptonma.gov/190/Permits",
+    "filing": "The online site the town links to, PermitPro, said “no longer active” on January 1, 2027. Call and ask how to file.",
     "src": "https://uptonma.gov/180/Code-Enforcement-Inspection-Services",
-    "checked": "2026-12-23"
+    "checked": "2027-01-01"
   }
 }

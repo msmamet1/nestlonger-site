@@ -95,9 +95,10 @@
     "phone": "978-264-1726",
     "hours": "Monday to Thursday 8:00 am to 4:00 pm",
     "inspector_hours": "Monday and Tuesday 7:00 am to 2:00 pm; Thursday 7:00 am to noon",
-    "permit_name": "PermitPro",
-    "permit_url": "https://boxborough.patriotpermitpro.com/",
+    "permit_name": "the town's permit applications page",
+    "permit_url": "https://www.boxborough-ma.gov/161/Permit-Applications",
+    "filing": "Send the form to the office. The old online site, PermitPro, has closed.",
     "src": "https://www.boxborough-ma.gov/159/Building",
-    "checked": "2026-12-23"
+    "checked": "2027-01-01"
   }
 }

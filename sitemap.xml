@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://www.nestlonger.com/blog/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -195,6 +195,12 @@
   <url>
     <loc>https://www.nestlonger.com/blog/power-of-attorney-massachusetts-parent.html</loc>
     <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/blog/raised-toilet-seat-or-safety-frame-for-a-parent.html</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -302,7 +308,7 @@
   </url>
   <url>
     <loc>https://www.nestlonger.com/guides/home-care-cost-massachusetts/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -464,13 +470,13 @@
   </url>
   <url>
     <loc>https://www.nestlonger.com/towns/boxborough.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.nestlonger.com/towns/carlisle.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -620,7 +626,7 @@
   </url>
   <url>
     <loc>https://www.nestlonger.com/towns/upton.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

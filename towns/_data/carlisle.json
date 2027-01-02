@@ -121,9 +121,10 @@
     "phone": "978-369-6689",
     "hours": "Monday to Thursday 8:30 am to 4:30 pm; Friday 9:00 am to noon",
     "inspector_hours": "By appointment",
-    "permit_name": "PermitPro",
-    "permit_url": "https://carlisle.patriotpermitpro.com/",
+    "permit_name": "the town's list of what to send",
+    "permit_url": "https://www.carlislema.gov/429/Building-Permit-Application-Requirements",
+    "filing": "The online site the town links to, PermitPro, said “no longer active” on January 1, 2027. Call and ask how to file.",
     "src": "https://www.carlislema.gov/179/Building-Department",
-    "checked": "2026-12-23"
+    "checked": "2027-01-01"
   }
 }
