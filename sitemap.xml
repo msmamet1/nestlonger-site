@@ -14,19 +14,19 @@
   </url>
   <url>
     <loc>https://www.nestlonger.com/bathroom-safety.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.nestlonger.com/grab-bars.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.nestlonger.com/in-home-care.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -38,13 +38,13 @@
   </url>
   <url>
     <loc>https://www.nestlonger.com/paying-for-it.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.nestlonger.com/stairlifts-ramps.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://www.nestlonger.com/aging-in-place-modifications/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -223,6 +223,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/a-parents-car-massachusetts/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/accessible-bathroom-remodel/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/adult-day-programs-massachusetts/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -231,6 +243,12 @@
   <url>
     <loc>https://www.nestlonger.com/guides/adult-foster-care-massachusetts/</loc>
     <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/applying-for-disability-massachusetts/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -247,8 +265,44 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/bedside-commode/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/blood-pressure-log/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/blood-sugar-log/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/building-a-wheelchair-ramp-massachusetts/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/cane-walker-or-rollator/</loc>
     <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/chair-exercises/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/changing-a-parents-address-massachusetts/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -265,6 +319,36 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/communication-board/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/companion-care/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/conservatorship-massachusetts/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/credit-for-the-elderly-or-disabled/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/cremation-cost-massachusetts/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/declaration-of-homestead-massachusetts/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -277,8 +361,26 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/dementia-care-at-home/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/disability-placard-massachusetts/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/family-caregiver-agreement/</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/finding-a-nursing-home-massachusetts/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -289,8 +391,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/getting-around-without-driving/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/guardianship-massachusetts/</loc>
     <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/hands-with-arthritis/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -301,8 +415,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/hearing-aid-care/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/help-paying-a-parents-bills/</loc>
     <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/helping-a-parent-bathe/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -319,8 +445,26 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/home-elevator-cost/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/home-inventory/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/home-safety-assessment/</loc>
     <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/hospice-and-palliative-care-at-home/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -331,8 +475,38 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/hospital-delirium/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/house-through-the-year/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/how-to-use-a-patient-lift/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/important-papers/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/is-caregiver-pay-taxable/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/kinds-of-care-for-a-parent/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -343,8 +517,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/mass-save-for-a-parents-house/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/massachusetts-estate-tax/</loc>
     <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/massachusetts-veterans-homes/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -373,6 +559,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/medicare-home-equipment/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/medicare-home-health/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -391,8 +583,44 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/moving-a-parent-to-massachusetts/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/older-house-wiring/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/overnight-and-live-in-care/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/parent-fell-cannot-get-up/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/parent-living-alone/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/parent-refuses-help/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/porch-and-wheelchair-lifts/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -415,6 +643,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/railing-for-outside-steps-massachusetts/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/reporting-elder-abuse-massachusetts/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/respite-care-massachusetts/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -433,6 +673,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/sharing-care-with-siblings/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/things-to-do-with-a-parent-with-dementia/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/transport-chair-or-wheelchair/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/guides/trusts-and-the-house/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -440,7 +698,43 @@
   </url>
   <url>
     <loc>https://www.nestlonger.com/guides/va-caregiver-programs/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/what-to-say-to-a-parent-with-dementia/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/when-a-parent-dies-massachusetts/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/when-caring-takes-over/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/which-doctor-for-memory-loss/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/writing-a-eulogy/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nestlonger.com/guides/writing-an-obituary/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -703,8 +997,14 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.nestlonger.com/guides/form-ssa-44-medicare-premium/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.nestlonger.com/who-helps/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
