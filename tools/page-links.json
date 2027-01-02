@@ -119,8 +119,6 @@
    "line": "Another bill to bring down is the heat. Here is [what to ask Mass Save for first]."},
   {"page": "guides/help-paying-a-parents-bills/", "section": "bill-list", "to": "guides/changing-a-parents-address-massachusetts/",
    "line": "If the bills should come to you, here is [how to change a parent’s address]."},
-  {"page": "stairlifts-ramps.html", "section": "paying", "to": "guides/medicare-home-equipment/",
-   "line": "For chairs, read [what Medicare’s own pages say about lift chairs and shower chairs]."},
   {"page": "guides/hospital-bed-at-home/", "section": "rent", "to": "guides/medicare-home-equipment/",
    "line": "Getting a shower chair or a lift chair too? See [what Medicare’s pages say about each]."},
   {"page": "readiness/", "section": "caring-for-aging-parents", "to": "guides/parent-living-alone/",
@@ -131,12 +129,8 @@
    "line": "To see them all in order, read [the kinds of care, lightest first]."},
   {"page": "guides/assisted-living-or-care-at-home/", "section": "compare", "to": "guides/kinds-of-care-for-a-parent/",
    "line": "There are steps in between. See [nine kinds of care, lightest first]."},
-  {"page": "stairlifts-ramps.html", "section": "options", "to": "guides/home-elevator-cost/",
-   "line": "Thinking of an elevator? Here is [what one costs]."},
   {"page": "readiness/", "section": "home-safety-assessment", "to": "guides/getting-around-without-driving/",
    "line": "If the car is the worry, here is [how a parent gets around once they stop driving]."},
-  {"page": "guides/hospital-bed-at-home/", "section": "bed-to-chair", "to": "guides/how-to-use-a-patient-lift/",
-   "line": "If they can’t help you at all, don’t lift. Here is [how to use a patient lift]."},
   {"page": "guides/hiring-a-caregiver/", "section": "agreement", "to": "guides/companion-care/",
    "line": "If it’s company you want and not hands-on help, read about [companion care]."},
   {"page": "guides/home-care-cost-massachusetts/", "section": "hours", "to": "guides/companion-care/",
@@ -159,8 +153,6 @@
    "line": "If these papers are out because your parent is very ill, read [how hospice and palliative care differ]."},
   {"page": "guides/masshealth-estate-recovery/", "section": "call", "to": "guides/cremation-cost-massachusetts/",
    "line": "If the funeral is still ahead, see [what cremation costs, and who has to sign]."},
-  {"page": "stairlifts-ramps.html", "section": "lift-kinds", "to": "guides/porch-and-wheelchair-lifts/",
-   "line": "For a wheelchair at the front steps, compare [a porch lift with a ramp]."},
   {"page": "ramp-calculator/", "section": "by-steps", "to": "guides/porch-and-wheelchair-lifts/",
    "line": "No room for a ramp that long? See [whether a porch lift would do]."},
   {"page": "guides/hiring-a-caregiver/", "section": "daily-log", "to": "guides/dementia-care-at-home/",
@@ -203,8 +195,6 @@
    "line": "If you’re the one doing it all now, read [what to do when caring takes over your life]."},
   {"page": "guides/overnight-and-live-in-care/", "section": "week", "to": "guides/hearing-aid-care/",
    "line": "If your parent wears hearing aids, add [the cleaning steps] to the page."},
-  {"page": "ramp-calculator/", "section": "massachusetts", "to": "guides/building-a-wheelchair-ramp-massachusetts/",
-   "line": "When you have the length, here is [how to get the ramp built]."},
   {"page": "stairlifts-ramps.html", "section": "permits", "to": "guides/building-a-wheelchair-ramp-massachusetts/",
    "line": "For a ramp, see [the permit and the order of work]."},
   {"page": "guides/claiming-a-parent-as-a-dependent/", "section": "what-it-gets-you", "to": "guides/credit-for-the-elderly-or-disabled/",
@@ -231,7 +221,6 @@
    "line": "Did your parent stop working, and is the Medicare premium still high? Read about [asking for a lower one]."},
   {"page": "guides/massachusetts-estate-tax/", "section": "call", "to": "guides/writing-an-obituary/",
    "line": "If the paper is waiting for words, here is [a form that drafts the obituary]."},
-  {"page": "guides/dementia-care-at-home/", "section": "day", "to": "guides/what-to-say-to-a-parent-with-dementia/", "line": "When evenings are the hard part, see [what to do at the hard hour, and what to say]."},
   {"page": "guides/coming-home-from-the-hospital/", "section": "day-before", "to": "paying-for-it.html#faq-what-if-my-parents-home-insurance-wont-be-renewed", "line": "House empty for a while? [Call the insurance company before 60 days]."},
   {"page": "guides/finding-a-nursing-home-massachusetts/", "section": "bring", "to": "paying-for-it.html#faq-what-if-my-parents-home-insurance-wont-be-renewed", "line": "House empty for a while? [Call the insurance company before 60 days]."},
   {"page": "guides/dementia-care-at-home/", "section": "house", "to": "in-home-care.html#faq-there-are-guns-in-the-house-and-my-parent-has-dementia", "line": "Guns in the house? [Call the police before you touch one]."},
@@ -270,6 +259,216 @@
   {"page": "guides/cane-walker-or-rollator/", "section": "borrow", "to": "blog/lift-chair-for-a-parent.html",
    "line": "If getting up from the chair is the hard part, see [which lift chair to buy, and what size]."},
   {"page": "blog/raised-toilet-seat-or-safety-frame-for-a-parent.html", "section": "skip", "to": "blog/lift-chair-for-a-parent.html",
-   "line": "Hard to get up from the living room chair too? See [which lift chair fits]."}
+   "line": "Hard to get up from the living room chair too? See [which lift chair fits]."},
+  {
+    "page": "bathroom-safety.html",
+    "section": "permits",
+    "to": "guides/accessible-bathroom-remodel/",
+    "line": "Doing the whole room? Here is [what comes first]."
+  },
+  {
+    "page": "bathroom-safety.html",
+    "section": "shower-chairs",
+    "to": "guides/helping-a-parent-bathe/",
+    "line": "When they need a hand with washing, here is [how to help a parent bathe]."
+  },
+  {
+    "page": "paying-for-it.html",
+    "section": "care",
+    "to": "guides/finding-a-nursing-home-massachusetts/",
+    "line": "If home isn’t working any more, here is [how to get a parent into a nursing home]."
+  },
+  {
+    "page": "guides/helping-a-parent-bathe/",
+    "section": "easier",
+    "to": "guides/accessible-bathroom-remodel/",
+    "line": "If the tub is the problem, see [what a remodel takes]."
+  },
+  {
+    "page": "guides/helping-a-parent-bathe/",
+    "section": "pads",
+    "to": "guides/bedside-commode/",
+    "line": "For the nights, a [commode beside the bed] can save the walk."
+  },
+  {
+    "page": "guides/parent-fell-cannot-get-up/",
+    "section": "dizzy",
+    "to": "guides/blood-pressure-log/",
+    "line": "The doctor may ask for readings. Here is [a blood pressure log to print]."
+  },
+  {
+    "page": "guides/porch-and-wheelchair-lifts/",
+    "section": "compare-options",
+    "to": "guides/building-a-wheelchair-ramp-massachusetts/",
+    "line": "Have the room for a ramp? Here is [the order to build one in]."
+  },
+  {
+    "page": "guides/parent-fell-cannot-get-up/",
+    "section": "steadier",
+    "to": "guides/chair-exercises/",
+    "line": "To practice at home, here are [three exercises from a chair]."
+  },
+  {
+    "page": "guides/finding-a-nursing-home-massachusetts/",
+    "section": "sign",
+    "to": "guides/changing-a-parents-address-massachusetts/",
+    "line": "Once they’ve moved, here is [who needs the new address]."
+  },
+  {
+    "page": "guides/hospital-delirium/",
+    "section": "chair",
+    "to": "guides/communication-board/",
+    "line": "If they can’t find the words, print [a board to point to]."
+  },
+  {
+    "page": "guides/hearing-aid-care/",
+    "section": "stopped",
+    "to": "guides/communication-board/",
+    "line": "While it’s being fixed, try [a board they can point to]."
+  },
+  {
+    "page": "guides/dementia-and-legal-papers/",
+    "section": "cant-sign",
+    "to": "guides/conservatorship-massachusetts/",
+    "line": "For money alone, see [how a conservatorship works]."
+  },
+  {
+    "page": "guides/applying-for-disability-massachusetts/",
+    "section": "programs",
+    "to": "guides/credit-for-the-elderly-or-disabled/",
+    "line": "At tax time, check [the federal credit for people who are disabled]."
+  },
+  {
+    "page": "guides/is-caregiver-pay-taxable/",
+    "section": "keep",
+    "to": "guides/credit-for-the-elderly-or-disabled/",
+    "line": "Doing your parent’s taxes too? Check [the federal credit for the elderly]."
+  },
+  {
+    "page": "guides/making-a-will-massachusetts/",
+    "section": "who-gets-what",
+    "to": "guides/cremation-cost-massachusetts/",
+    "line": "A will isn’t the place for the funeral. Use [a page for their wishes]."
+  },
+  {
+    "page": "guides/masshealth-phone-numbers/",
+    "section": "other-numbers",
+    "to": "guides/form-ssa-44-medicare-premium/",
+    "line": "For a higher Medicare premium, the form goes to Social Security: [how to fill in SSA-44]."
+  },
+  {
+    "page": "guides/chair-exercises/",
+    "section": "sheet",
+    "to": "guides/hands-with-arthritis/",
+    "line": "If their hands hurt, here is [what to change around the house]."
+  },
+  {
+    "page": "guides/communication-board/",
+    "section": "how",
+    "to": "guides/hearing-aid-care/",
+    "line": "Check the hearing aids first. Here is [how to clean them]."
+  },
+  {
+    "page": "guides/porch-and-wheelchair-lifts/",
+    "section": "cost",
+    "to": "guides/home-elevator-cost/",
+    "line": "Need to reach another floor inside? See [what a home elevator costs]."
+  },
+  {
+    "page": "guides/accessible-bathroom-remodel/",
+    "section": "need-it",
+    "to": "guides/home-elevator-cost/",
+    "line": "If the only full bathroom is upstairs, see [what a home elevator costs]."
+  },
+  {
+    "page": "guides/parent-living-alone/",
+    "section": "look",
+    "to": "guides/house-through-the-year/",
+    "line": "For the house itself, here are [the jobs for each season]."
+  },
+  {
+    "page": "guides/older-house-wiring/",
+    "section": "today",
+    "to": "guides/house-through-the-year/",
+    "line": "Put the alarm test on [the list of jobs by season]."
+  },
+  {
+    "page": "guides/bedside-commode/",
+    "section": "out-of-bed",
+    "to": "guides/how-to-use-a-patient-lift/",
+    "line": "If they can’t stand at all, see [how to use a patient lift]."
+  },
+  {
+    "page": "guides/helping-a-parent-bathe/",
+    "section": "changing-a-brief",
+    "to": "guides/how-to-use-a-patient-lift/",
+    "line": "If moving them takes two people, see [how to use a patient lift]."
+  },
+  {
+    "page": "guides/house-through-the-year/",
+    "section": "alarms",
+    "to": "guides/older-house-wiring/",
+    "line": "If the house is older, here are [the signs of bad wiring]."
+  },
+  {
+    "page": "guides/home-elevator-cost/",
+    "section": "price",
+    "to": "guides/older-house-wiring/",
+    "line": "In an old house, ask about [the wiring] first."
+  },
+  {
+    "page": "guides/building-a-wheelchair-ramp-massachusetts/",
+    "section": "over-steps",
+    "to": "guides/porch-and-wheelchair-lifts/",
+    "line": "No room for a ramp either way? Compare [a porch lift]."
+  },
+  {
+    "page": "guides/house-through-the-year/",
+    "section": "first",
+    "to": "guides/railing-for-outside-steps-massachusetts/",
+    "line": "Do the steps have a rail? Here is [what to ask for]."
+  },
+  {
+    "page": "guides/parent-fell-cannot-get-up/",
+    "section": "next-time",
+    "to": "guides/railing-for-outside-steps-massachusetts/",
+    "line": "If it was the front steps, see [what a good outside railing needs]."
+  },
+  {
+    "page": "guides/what-to-say-to-a-parent-with-dementia/",
+    "section": "evenings",
+    "to": "guides/things-to-do-with-a-parent-with-dementia/",
+    "line": "For earlier in the day, here are [things to do together]."
+  },
+  {
+    "page": "guides/companion-care/",
+    "section": "first",
+    "to": "guides/things-to-do-with-a-parent-with-dementia/",
+    "line": "If your parent has dementia, leave [a short list of things to do]."
+  },
+  {
+    "page": "guides/building-a-wheelchair-ramp-massachusetts/",
+    "section": "measure",
+    "to": "guides/transport-chair-or-wheelchair/",
+    "line": "Still choosing the chair? Here is [which kind, and its width]."
+  },
+  {
+    "page": "guides/hospital-delirium/",
+    "section": "dementia",
+    "to": "guides/what-to-say-to-a-parent-with-dementia/",
+    "line": "If it is dementia, here is [what to say, and what to leave out]."
+  },
+  {
+    "page": "guides/dementia-care-at-home/",
+    "section": "knows",
+    "to": "guides/which-doctor-for-memory-loss/",
+    "line": "No diagnosis yet? Here is [which doctor to see first]."
+  },
+  {
+    "page": "guides/hospital-delirium/",
+    "section": "home",
+    "to": "guides/which-doctor-for-memory-loss/",
+    "line": "If the confusion stays, here is [which doctor to see about memory]."
+  }
  ]
 }
