@@ -6,7 +6,8 @@ which the menu and /guides/ are written from. No page may be dated after today i
 sitemap (tools/page-dates.json), and every public page names a picture that is in
 the repo. An answer in a page's FAQPage data has the page's own words
 (tools/faq_words.py). A typed text size, color, corner, shadow or space, a pasted style
-block or a skipped heading level is one too (tools/style-lint.py). It also names, without failing, each phone
+block or a skipped heading level is one too (tools/style-lint.py). So is a link to the plan from a
+page whose topic the plan doesn't know (SRC_TOPIC in start/index.html); a new post only gets a warning. It also names, without failing, each phone
 number in page text that isn't a link (tools/phones.py links them), a day on which more than
 30 pages changed, a page whose shared picture isn't drawn yet, a live guide or post that
 fewer than three other pages link in their text (tools/build-page-links.py), a waiting one
@@ -29,7 +30,7 @@ import json
 import os
 import re
 import sys
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 import checked
 import faq_words
@@ -58,6 +59,10 @@ DESCRIPTION = re.compile(r'<meta\s+name="description"\s+content="(.*?)"', re.S)
 MAX_TITLE, MAX_DESCRIPTION = 61, 160
 PICTURE = re.compile(r'<meta property="og:image" content="([^"]*)"')
 SITE = 'https://www.nestlonger.com/'
+PLAN_LINK = re.compile(r'''<a\b[^>]*?\bhref="[^"]*?start/\?([^"#]*)''')
+# Pages about no one topic. The plan asks a reader who comes from one what brought them.
+NO_ONE_TOPIC = {'homepage', 'about', 'privacy', 'blog', 'guides', 'search', 'printables', 'readiness', '404',
+                'family', 'shared-plan', 'aging-in-place', 'who-helps'}
 SERVED_ELSEWHERE = ('api/',)  # the forms Worker answers /api/*
 
 
@@ -121,12 +126,34 @@ def head_lengths(text):
         yield what, html.unescape(m.group(1)).strip() if m else '', most
 
 
+def plan_topics():
+    """The pages in the plan's own list (SRC_TOPIC in start/index.html), whose topic it doesn't ask for."""
+    with open(os.path.join(ROOT, 'start', 'index.html'), encoding='utf-8') as f:
+        listed = re.search(r'var SRC_TOPIC = \{(.*?)\};', f.read(), re.S).group(1)
+    return set(re.findall(r"'([^']+)':", listed))
+
+
+def topic_unknown(text, known):
+    """Each src in a page's links to the plan that the plan can't tell the topic of."""
+    asked = [parse_qs(html.unescape(q)) for q in PLAN_LINK.findall(text)]
+    for src in sorted({a['src'][0] for a in asked if 'src' in a and 'topic' not in a}):
+        first = src.split('/')[0]
+        # A town's help page is about no one topic, as /who-helps/ is. A post is about its own.
+        if not {src, first} & known and src not in NO_ONE_TOPIC and first != 'who-helps':
+            yield src
+
+
 def main():
     problems = []
     texts = {page: open(os.path.join(ROOT, page), encoding='utf-8').read() for page in sorted(pages())}
     ids = {page: {html.unescape(i) for i in ID.findall(text)} for page, text in texts.items()}
-    unlinked, undrawn = [], []
+    unlinked, undrawn, new_posts = [], [], []
+    known = plan_topics()
     for page, text in texts.items():
+        for src in topic_unknown(text, known):
+            said = f'{page}: the plan asks its readers for a topic, because "{src}" is not in SRC_TOPIC in start/index.html; add it there'
+            # The post routine commits only its post, so a post's line may come with the next site build.
+            (new_posts if src.startswith('blog/') else problems).append(said)
         unlinked += [f'{page}: phone number {n} is not a link' for n in phones.find(text)]
         for i, m in enumerate(LD.finditer(text), 1):
             try:
@@ -184,6 +211,8 @@ def main():
     problems += style_lint.problems(texts)
     for p in problems:
         print(p)
+    for u in new_posts:
+        print(f'warning: {u}')
     for u in unlinked:
         print(f'warning: {u}; run python3 tools/phones.py {u.split(":")[0]}, or its generator')
     for u in plain_check.over({str(p): t for p, t in texts.items()}):
