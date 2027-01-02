@@ -179,6 +179,8 @@ The slug is the filename. Fields are required unless marked optional.
 | `faq` | Optional list of `{q, a}`. Rendered as a visible FAQ block and as `FAQPage` JSON-LD with identical text. Omit the key and neither appears. |
 | `release` | Optional; the only value is `staged`. The post is built and live with `noindex` and `<meta name="nl-release" content="staged">`, and is left out of the blog index, its JSON-LD, `llms.txt`, related posts and the sitemap. Remove the line to release it on the next build. Town data files take the same key, `"release": "staged"`, with the same effect on the town page, `/towns/`, `llms.txt`, the ADU planner and the permit page. |
 
+A new post also gets a line in `SRC_TOPIC` in `start/index.html`, such as `'blog/<slug>': 'house'`, so a reader who starts a plan from it isn't asked for the topic. `tools/site-lint.py` warns when the line is missing.
+
 Example:
 
 ```markdown
