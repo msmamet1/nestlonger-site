@@ -52,8 +52,8 @@
     },
     {
       "label": "Property tax help",
-      "how": "Fiscal 2027 forms due December 31, 2026, with exceptions",
-      "text": "Lincoln's assessors list the town's property tax relief programs on one page: an exemption from the Community Preservation Act tax, a deferral that starts at age 60, a temporary hardship deferral and others. For fiscal 2027 the page gives a filing deadline of December 31, 2026, with exceptions, and the town takes the forms down once the deadline has passed. A deferral is recorded as a lien on the house, with interest, and is repaid when the property changes hands or the homeowner dies.",
+      "how": "Forms go up each July and are due within 3 months of the fall tax bill",
+      "text": "Lincoln's assessors list the town's property tax relief programs on one page: an exemption from the Community Preservation Act tax, a deferral that starts at age 60, a temporary hardship deferral and others. The page has applications due within 3 months after the fall tax bill, with exceptions. The fiscal 2027 deadline was December 31, 2026. The town takes the forms down after the deadline and posts new ones each July. A deferral is recorded as a lien on the house, with interest, and is repaid when the property changes hands or the homeowner dies.",
       "src": [
         "town-exempt"
       ]
@@ -119,7 +119,7 @@
       "id": "town-exempt",
       "name": "Town of Lincoln, \"Property Tax Relief Programs\" (Assessors), lincolntown.org",
       "url": "https://www.lincolntown.org/1001/Property-Tax-Relief-Programs",
-      "read": "2026-12-23"
+      "read": "2027-01-01"
     },
     {
       "id": "asap-own",

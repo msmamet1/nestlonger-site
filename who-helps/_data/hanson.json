@@ -69,7 +69,7 @@
     {
       "label": "Day program",
       "how": "For people with dementia, weekday mornings",
-      "text": "Leah's Club is a supportive day program for people with dementia that gives their families a break. The town's December 2026 calendar has it at 9:00 a.m. on weekdays.",
+      "text": "Leah's Club is a supportive day program for people with dementia that gives their families a break. The town's December 2026 calendar had it at 9:00 a.m. on weekdays.",
       "src": [
         "express",
         "town-cal"
@@ -78,7 +78,7 @@
     {
       "label": "Support groups and classes",
       "how": "For caregivers and for grief",
-      "text": "A caregivers' support group and a bereavement support group meet at the center, and the December 2026 calendar also lists a blood pressure clinic, tech help, chair yoga and tai chi.",
+      "text": "A caregivers' support group and a bereavement support group meet at the center, and the December 2026 calendar also listed a blood pressure clinic, tech help, chair yoga and tai chi.",
       "src": [
         "town-cal"
       ]
@@ -94,7 +94,7 @@
     {
       "label": "Who can use it",
       "how": "Every Hanson resident, any age",
-      "text": "Center programs are open to every Hanson resident, whatever their age. The December calendar adds line dancing, mahjong, a knitting group, American Sign Language, Scrabble and separate men's and women's groups.",
+      "text": "Center programs are open to every Hanson resident, whatever their age. The December 2026 calendar added line dancing, mahjong, a knitting group, American Sign Language, Scrabble and separate men's and women's groups.",
       "src": [
         "town-open",
         "town-cal"
